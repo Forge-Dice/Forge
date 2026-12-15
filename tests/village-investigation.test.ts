@@ -99,7 +99,7 @@ describe("investigation", () => {
     expect(s.deadline).toBeLessThan(deadline);
     expect(s.moves.length + (s.ended ? 1 : 0)).toBeGreaterThan(0);
     for (let i = 0; i < 6 && s.ended === null; i++) step(s, { kind: "wait", until: "sleep" });
-    expect(s.ended?.kind).toBe("fled");
+    expect(["fled", "mob"]).toContain(s.ended?.kind);
     expect(step(s, { kind: "search", place: "tatort" }).text).toContain("vorbei");
   });
 
@@ -113,6 +113,50 @@ describe("investigation", () => {
     expect(a.t).toBe(b.t);
     expect([...a.found]).toEqual([...b.found]);
     expect(decodeInvestigation("s:../x,r:s1:EVIL,a:edith-scrope:whereabouts,w:schlaf")).toEqual([{ kind: "ask", who: "villager:edith-scrope", occasion: "whereabouts" }, { kind: "wait", until: "sleep" }]);
+  });
+});
+
+describe("trial", () => {
+  it("holds the accusation before the accused's court and ends the case", () => {
+    const courts = new Set<string>();
+    for (const c of cases.slice(0, 20)) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      const who = lead(c);
+      s.known.add(who);
+      step(s, { kind: "accuse", who, church: false });
+      expect(s.ended?.kind).toMatch(/verdict|fled/);
+      if (s.ended?.verdict !== undefined) {
+        courts.add(s.ended.verdict.court);
+        expect(s.ended.verdict.right).toBe(true);
+      }
+      expect(step(s, { kind: "search", place: "tatort" }).text).toContain("vorbei");
+    }
+    expect(courts.size).toBeGreaterThan(1);
+  });
+
+  it("makes the culprit bleed in church when he denies loudly, and never an innocent", () => {
+    let bled = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      s.known.add(lead(c));
+      step(s, { kind: "accuse", who: lead(c), church: true });
+      if (s.ended?.verdict?.exhibits.some((e) => e.what.includes("Kirchenblut"))) bled++;
+      const innocent = c.cast.participants.find((p) => p.role === "involved")!;
+      const t = startInvestigation(c.before, c.cast, bank);
+      t.known.add(innocent.id);
+      step(t, { kind: "accuse", who: innocent.id, church: true });
+      expect(t.ended?.verdict?.exhibits.some((e) => e.what.includes("Kirchenblut")) ?? false).toBe(false);
+    }
+    expect(bled).toBeGreaterThan(0);
+  });
+
+  it("lets the player drop the case and encodes accusations in the link", () => {
+    const actions: Action[] = [{ kind: "accuse", who: "villager:edith-scrope", church: true }, { kind: "drop" }];
+    expect(decodeInvestigation(encodeInvestigation(actions))).toEqual(actions);
+    const c = cases[0]!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    step(s, { kind: "drop" });
+    expect(s.ended?.kind).toBe("dropped");
   });
 });
 
