@@ -14,15 +14,17 @@ Beispiel:
 
 | Feld | Pflicht | Inhalt |
 |---|---|---|
-| `id` | ja | Eindeutig im ganzen Repo. Schema: `<occasion>.<feeling>.<stance>.<fünfstellige Nummer>`, Signatursätze `figur.<slug>.<nummer>`. |
+| `id` | ja | Eindeutig im ganzen Repo. Schema: `<occasion>.<feeling>.<stance>.<fünfstellige Nummer>`, für `*` steht in der ID `any`. Signatursätze `figur.<slug>.<nummer>`. |
 | `occasion` | ja | Anlass, siehe unten. |
 | `feeling` | ja | Gefühl, siehe unten, oder `"*"` für alle. |
 | `stance` | ja | Haltung (bei Fragen), Reaktion (bei `pressured`) oder `"*"`. |
 | `text` | ja | Der Satz, 2 bis 320 Zeichen, mit Platzhaltern in `{}`. |
 | `temperament` | nein | Nur für diese Temperamente, zum Beispiel `["hard","sly"]`. |
 | `victimKind` | nein | Nur wenn das Opfer das ist: `"human"`, `"animal"`, `"object"`, `"place"`. |
+| `victimForm` | nein | Nur wenn das Opfer grammatisch das ist: `"f"`, `"m"`, `"n"`, `"pl"` (zwei Opfer oder „die neun Stricke“). Pflicht, sobald der Satz ein Pronomen für das Opfer benutzt („er“, „sie“, „ihn“, „es“). |
 | `tags` | nein | Stil-Tags, siehe unten. Personen können Tags verbieten. |
 | `villager` | nur bei Signatursätzen | `"villager:<slug>"`: nur diese Person sagt den Satz. |
+| `secret` | nein, nur bei Signatursätzen | ID eines Geheimnisses dieser Person: Der Satz kommt nur, wenn es um genau dieses Geheimnis geht (`secret_exposed`, `own_secret`, `pressured`). |
 | `weight` | nein | Relatives Gewicht (Standard 1). |
 
 ## Anlässe (`occasion`)

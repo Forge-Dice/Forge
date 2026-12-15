@@ -1,4 +1,4 @@
-import type { Villager } from "../register.ts";
+import type { Genus, Villager } from "../register.ts";
 import { FEELINGS, placeholdersOf, type Bank, type Block, type Feeling, type Occasion, type Placeholder, type VictimKind } from "./blocks.ts";
 
 // Stimmfilter (voice filter): picks a text block that fits the moment and the speaker, fills it
@@ -12,6 +12,10 @@ export type BlockQuery = {
   /** A stance, a pressure response, or "*" for occasions without one. */
   readonly stance: string;
   readonly victimKind: VictimKind;
+  /** Grammatical form of the victim; null when unknown (then blocks with a form filter are skipped). */
+  readonly victimForm: Genus | null;
+  /** The secret this moment is about (exposed or asked about), if any. */
+  readonly secret?: string | undefined;
 };
 
 /** If no block fits a feeling, the engine tries these neighbours before giving up. */
@@ -54,6 +58,8 @@ function fits(b: Block, q: BlockQuery, speaker: Villager, facts: Facts, feeling:
   if (b.villager !== undefined && b.villager !== speaker.id) return false;
   if (b.temperament !== undefined && !b.temperament.includes(speaker.temperament)) return false;
   if (b.victimKind !== undefined && !b.victimKind.includes(q.victimKind)) return false;
+  if (b.victimForm !== undefined && (q.victimForm === null || !b.victimForm.includes(q.victimForm))) return false;
+  if (b.secret !== undefined && b.secret !== q.secret) return false;
   if (b.tags.some((t) => speaker.voiceRules.forbiddenTags.includes(t))) return false;
   if (b.tags.includes("child") && speaker.age >= 16) return false;
   if (b.tags.includes("old") && speaker.age <= 70) return false;

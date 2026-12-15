@@ -32,6 +32,9 @@ export const TEMPERAMENTS = ["soft", "hard", "cold", "sly", "mad"] as const;
 /** owes: this person owes the other; owed: the other owes this person. */
 export const BOND_KINDS = ["family", "love", "loyalty", "owes", "owed", "feud", "complicity"] as const;
 export const HEARTPIECE_KINDS = ["animal", "object", "place"] as const;
+/** Grammatical form of a victim, for pronouns in text blocks: feminine, masculine, neuter, plural. */
+export const GENERA = ["f", "m", "n", "pl"] as const;
+export type Genus = (typeof GENERA)[number];
 export const HEARTPIECE_STATUSES = ["intact", "dead", "stolen", "desecrated"] as const;
 /** How a villager names other living people when speaking. */
 export const NAME_STYLES = ["full", "surname", "firstname"] as const;
@@ -70,6 +73,8 @@ export const HeartpieceSchema = z.strictObject({
   name: Text,
   text: Text,
   strength: z.int().min(1).max(5),
+  /** Needed when the name has no article or "die" means plural ("die neun Stricke"). */
+  genus: z.enum(GENERA).optional(),
   status: z.enum(HEARTPIECE_STATUSES).default("intact"),
 });
 
@@ -192,6 +197,13 @@ export type CaseOutcome = z.output<typeof CaseOutcomeSchema>;
 export type VillageState = z.output<typeof VillageStateSchema>;
 export type VillageInput = z.input<typeof VillageStateSchema>;
 export type Capability = (typeof CAPABILITIES)[number];
+
+/** Grammatical form of a heartpiece: explicit, else from the article ("die" counts as feminine). */
+export function genusOf(h: { readonly name: string; readonly genus?: Genus | undefined }): Genus | null {
+  if (h.genus !== undefined) return h.genus;
+  const art = h.name.trim().split(/\s+/)[0]!.toLowerCase();
+  return art === "der" ? "m" : art === "die" ? "f" : art === "das" ? "n" : null;
+}
 
 /** Parses a village; structure only. The rules of the village are checked by checkVillage. */
 export function parseVillage(input: unknown): VillageState {

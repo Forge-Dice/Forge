@@ -1,5 +1,5 @@
 import type { Cast, Participant } from "./casting.ts";
-import { prng, type BondKind, type VillageState, type Villager } from "./register.ts";
+import { genusOf, prng, type BondKind, type Genus, type VillageState, type Villager } from "./register.ts";
 import { type Bank, type Feeling, type Occasion, type Stance, type VictimKind } from "./voice/blocks.ts";
 import { nameAs, pickBlock, renderBlock, timeAs, type Facts } from "./voice/voice.ts";
 
@@ -261,6 +261,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   const victims = cast.participants.filter((x) => x.role === "victim").map((x) => byId.get(x.id)!);
   const others = cast.participants.filter((x) => x.id !== v.id && x.role !== "victim").map((x) => byId.get(x.id)!);
   const victimKind: VictimKind = cast.target === null ? "human" : cast.target.heartpiece.kind;
+  const victimForm: Genus | null = cast.target !== null ? genusOf(cast.target.heartpiece) : victims.length > 1 ? "pl" : victims[0]?.sex ?? null;
   const owner = cast.target === null ? null : byId.get(cast.target.owner)!;
   const surname = ctx.investigatorSurname ?? "Brack";
 
@@ -324,7 +325,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   for (const a of asks) {
     if (a.stance !== null) questions++;
     if (questions > patience) {
-      answers.push(speak(ctx, v, "out_of_patience", null, feeling, base, victimKind, rng, surname, null));
+      answers.push(speak(ctx, v, "out_of_patience", null, feeling, base, { victimKind, victimForm }, rng, surname, null));
       break;
     }
     // Täter verraten sich ab und zu: das echte Gefühl rutscht durch.
@@ -334,14 +335,16 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: v.standingLie.claim, truthful: false });
       continue;
     }
-    answers.push(speak(ctx, v, a.occasion, a.stance, shown, a.facts, victimKind, rng, surname, a.truthful));
+    answers.push(speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm }, rng, surname, a.truthful));
   }
 
   return { villager: v, role: p.role, stake, feeling, secondFeeling, realFeeling, patience, answers, why };
 }
 
-function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: Stance | null, feeling: Feeling, facts: Facts, victimKind: VictimKind, rng: () => number, surname: string, truthful: boolean | null): Answer {
-  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind }, v, facts, ctx.used, rng);
+type Victim = { readonly victimKind: VictimKind; readonly victimForm: Genus | null };
+
+function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: Stance | null, feeling: Feeling, facts: Facts, victim: Victim, rng: () => number, surname: string, truthful: boolean | null): Answer {
+  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", ...victim }, v, facts, ctx.used, rng);
   if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful };
   return { occasion, stance, feeling, blockId: block.id, text: renderBlock(block, v, facts, rng, surname), truthful };
 }

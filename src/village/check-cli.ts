@@ -100,7 +100,8 @@ function stimmen(): number {
   const village = readVillageDir(dirUrl(opt("dorf"), HAGSEND_DIR)).input;
   const known = new Set((village?.villagers ?? []).map((v) => v.id as string));
   const target = Number(opt("target") ?? COVERAGE_TARGET);
-  const report = checkBank(loaded.bank, { knownVillagers: known, parseIssues: loaded.issues, target });
+  const secretsOf = new Map((village?.villagers ?? []).map((v) => [v.id as string, new Set(v.secrets.map((x) => x.id))]));
+  const report = checkBank(loaded.bank, { knownVillagers: known, secretsOf, parseIssues: loaded.issues, target });
   const shown = report.findings.slice(0, 200);
   for (const f of shown) console.log(`${f.severity === "error" ? "FEHLER " : "Hinweis"} ${f.code}${f.block === null ? "" : ` [${f.block}]`}: ${f.text}`);
   if (report.findings.length > shown.length) console.log(`… und ${report.findings.length - shown.length} weitere.`);

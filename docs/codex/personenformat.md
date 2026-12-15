@@ -33,7 +33,7 @@ Vollständiges Beispiel: `content/dorf/hagsend/personen/edith-scrope.json`.
 | `feuds` | Mindestens eine Feindschaft: `{ "with": "villager:…", "cause": "…" }`. Jede Person soll auch von jemandem gehasst werden. |
 | `protects` | Mindestens eine Person, die sie decken würde: `{ "who": "villager:…", "why": "…" }`. |
 | `bonds` | Mindestens 2 weitere Bindungen: `{ "to": "villager:…", "kind": "…", "strength": 1-5, "note": "…" }`. Arten: `family`, `love` (nicht unter 18), `loyalty`, `owes` (diese Person schuldet der anderen), `owed` (die andere schuldet ihr), `feud`, `complicity` (gemeinsames Geheimnis). Familie in beide Richtungen eintragen. |
-| `heartpieces` | 1 bis 3 Herzstücke: `{ "id": "slug", "kind": "animal" \| "object" \| "place", "name": "Kater Pfennig", "text": "…", "strength": 1-5 }`. Etwas, das ihr unersetzlich ist. Ein ganzer Fall kann sich darum drehen („Wer hat Ediths Kater vergiftet?“). `name` so, wie andere es im Satz sagen würden („die Feinwaage“, „Kater Pfennig“). |
+| `heartpieces` | 1 bis 3 Herzstücke: `{ "id": "slug", "kind": "animal" \| "object" \| "place", "name": "Kater Pfennig", "text": "…", "strength": 1-5 }`. Etwas, das ihr unersetzlich ist. Ein ganzer Fall kann sich darum drehen („Wer hat Ediths Kater vergiftet?“). `name` so, wie andere es im Satz sagen würden („die Feinwaage“, „Kater Pfennig“). Optional `"genus": "f" \| "m" \| "n" \| "pl"`, Pflicht, wenn der Name keinen Artikel hat („Kater Pfennig“: `"m"`) oder „die“ Mehrzahl ist („die neun Stricke“: `"pl"`). |
 
 ## voiceRules
 

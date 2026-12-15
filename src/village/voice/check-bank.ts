@@ -50,7 +50,10 @@ export function stancesFor(occasion: Occasion): readonly string[] {
   return ["*"];
 }
 
-export function checkBank(bank: Bank, opts: { knownVillagers?: ReadonlySet<string>; parseIssues?: readonly ParseIssue[]; target?: number } = {}): BankReport {
+export function checkBank(
+  bank: Bank,
+  opts: { knownVillagers?: ReadonlySet<string>; secretsOf?: ReadonlyMap<string, ReadonlySet<string>>; parseIssues?: readonly ParseIssue[]; target?: number } = {},
+): BankReport {
   const findings: BankFinding[] = [];
   const add = (severity: "error" | "warning", code: string, b: Block | null, text: string) => findings.push({ severity, code, block: b?.id ?? null, text });
   for (const p of opts.parseIssues ?? []) findings.push({ severity: "error", code: "PARSE", block: null, text: `${p.file}:${p.line}: ${p.text}` });
@@ -75,6 +78,10 @@ export function checkBank(bank: Bank, opts: { knownVillagers?: ReadonlySet<strin
     if (b.occasion === "pressured" && b.stance === "*" && b.villager === undefined) add("warning", "PRESSURE_ANY", b, "Druck-Baustein ohne Reaktion passt zu jeder Reaktion.");
     if (b.villager !== undefined && opts.knownVillagers !== undefined && !opts.knownVillagers.has(b.villager)) {
       add("error", "UNKNOWN_VILLAGER", b, `Signatursatz für unbekannte Person ${b.villager}.`);
+    }
+    if (b.secret !== undefined) {
+      if (b.villager === undefined) add("error", "SECRET_WITHOUT_VILLAGER", b, "Ein Geheimnis-Filter gibt es nur bei Signatursätzen (mit villager).");
+      else if (opts.secretsOf !== undefined && !(opts.secretsOf.get(b.villager)?.has(b.secret) ?? false)) add("error", "UNKNOWN_SECRET", b, `${b.villager} hat kein Geheimnis „${b.secret}“.`);
     }
     if (/TODO|XXX|lorem/i.test(b.text)) add("error", "PLACEHOLDER_TEXT", b, "Platzhaltertext.");
   }
