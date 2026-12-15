@@ -149,6 +149,8 @@ export function checkVillage(village: VillageState): VillageReport {
     if (hpIds.size !== v.heartpieces.length) add("error", "DUPLICATE_HEARTPIECE", v, "Zwei Herzstücke haben dieselbe ID.");
     if (v.sect !== null && !sects.has(v.sect)) add("error", "UNKNOWN_SECT", v, `Sekte ${v.sect} gibt es nicht.`);
     if (v.sect !== null && v.age < 14) add("error", "CHILD_IN_SECT", v, "Kinder unter 14 sind in keiner Sekte.");
+    if (v.wealth === undefined || v.price === undefined) add("warning", "NO_PRICE", v, "Vermögen (wealth) oder Preis (price) fehlt: Was nimmt sie als Bezahlung, was beleidigt sie?");
+    if (v.price !== undefined && v.price.takes.some((t) => v.price!.insultedBy.includes(t))) add("error", "PRICE_CONFLICT", v, "Dieselbe Bezahlung steht in takes und insultedBy.");
     const r = v.voiceRules;
     if (r.address === "" && r.prefixes.length + r.suffixes.length + r.replace.length === 0 && r.nameStyle === "full" && r.timeStyle === "plain") {
       add("warning", "THIN_VOICE_RULES", v, "Stimmregeln leer: Anrede, Vor- oder Nachsatz, Wortersatz oder Namensstil fehlen, die generierten Sätze klingen dann nach niemandem.");

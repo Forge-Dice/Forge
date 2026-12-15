@@ -35,6 +35,9 @@ Vollständiges Beispiel: `content/dorf/hagsend/personen/edith-scrope.json`.
 | `bonds` | Mindestens 2 weitere Bindungen: `{ "to": "villager:…", "kind": "…", "strength": 1-5, "note": "…" }`. Arten: `family`, `love` (nicht unter 18), `loyalty`, `owes` (diese Person schuldet der anderen), `owed` (die andere schuldet ihr), `feud`, `complicity` (gemeinsames Geheimnis). Familie in beide Richtungen eintragen. |
 | `heartpieces` | 1 bis 3 Herzstücke: `{ "id": "slug", "kind": "animal" \| "object" \| "place", "name": "Kater Pfennig", "text": "…", "strength": 1-5 }`. Etwas, das ihr unersetzlich ist. Ein ganzer Fall kann sich darum drehen („Wer hat Ediths Kater vergiftet?“). `name` so, wie andere es im Satz sagen würden („die Feinwaage“, „Kater Pfennig“). Optional `"genus": "f" \| "m" \| "n" \| "pl"`, Pflicht, wenn der Name keinen Artikel hat („Kater Pfennig“: `"m"`) oder „die“ Mehrzahl ist („die neun Stricke“: `"pl"`). |
 
+| `wealth` | Wie viel Geld ihr bedeutet: `"poor"`, `"modest"`, `"rich"`. Mischung im Dorf: etwa die Hälfte arm, ein Zehntel reich. |
+| `price` | Wofür sie redet: `{ "takes": [...], "insultedBy": [...], "favourite": "…", "favourAsk": "…" }`. `takes` und `insultedBy` aus `"coin"` (Schilling), `"gift"` (Gaben), `"favour"` (Gefallen), `"gossip"` (Gerede über andere); nie dasselbe in beiden. `favourite`: die eine konkrete Gabe, für die sie fast alles tut („eine Flasche Wacholdergin“, „ein Band für den Kater“). `favourAsk`: der konkrete Gefallen, den sie vom Ermittler verlangt („Bring Jonahs Strick aus der Wachstube“). Beispiel Pfarrer: nimmt Gaben und Gerede, Geld beleidigt ihn. |
+
 ## voiceRules
 
 | Feld | Inhalt |
