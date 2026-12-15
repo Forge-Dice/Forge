@@ -1,0 +1,170 @@
+{
+  "tier": "core",
+  "name": "Selina Sproat",
+  "sex": "f",
+  "age": 48,
+  "trade": "Schankköchin",
+  "home": "Backsteinanbau der Taverne „Zum Ersoffenen Hund“",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:witwenwache",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "bruder",
+      "text": "Erkannte an der Bestellung seiner Sauerampfersuppe, dass die Witwenwache ihren Bruder zum Essen lud. Verriet ihm, weshalb seine Frau bei Mercy saß, und jagte ihn noch in der Küchenschürze zur Hintertür hinaus. Den anderen Frauen sagte sie, er sei mit dem Boot gekentert.",
+      "severity": 5,
+      "knownBy": [
+        "villager:sally-sproat",
+        "villager:mercy-heskett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "heimkehr",
+      "text": "Ihren Bruder hat sie vor drei Wochen an der Mühlbrücke wiedergetroffen. Er wollte den Schlüssel zum Haus seiner Frau zurück. Selina gab ihm den zum leeren Eiskeller der Taverne, sperrte hinter ihm zu und ließ ihn erst heraus, als seine Frau fort war. Die sucht er jetzt bei der Badestube.",
+      "severity": 4,
+      "knownBy": [
+        "villager:winifred-gall",
+        "villager:wilmot-sproat"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ratsessen",
+      "text": "Kocht das Essen für den Gemeinderat seit der letzten Kürzung der Armenküche aus den Resten, die von den Armen zurückkommen. Der Rat hat beschlossen, den Koch für die Sparsamkeit auszuzeichnen. Das Geld für den Braten zahlt sie Sarah aus.",
+      "severity": 3,
+      "knownBy": [
+        "villager:wallace-sproat"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Boot kam kieloben bei der Mühle an. Von meinem Bruder hat mir bloß noch die Schürze am Rechen gehangen.",
+    "protects": "bruder"
+  },
+  "quirks": [
+    {
+      "text": "Lässt sonntags ein kleines Boot mit Besteck und der Lieblingssuppe ihres Bruders den Mühlgraben hinunterschwimmen. Der Löffel muss mit der Mulde nach unten liegen.",
+      "behaviour": "Wartet man am Rechen, treibt das Boot leer zurück ins Kehrwasser. Liegt der Löffel mit der Mulde nach oben, bekommt an der Badestube noch vor dem Abend einer Wache zugeteilt."
+    },
+    {
+      "text": "Verlangt von jedem, der am Herd abschmeckt, dass er beim Schlucken einen Eid auf das Essen ablegt. Zögert einer, kippt sie ihm den ganzen Topf zum Nachwürzen hin.",
+      "behaviour": "Wer die Lippen zusammenpresst, bekommt zum Topf die Schöpfkelle der Armenküche in die Hand. Unter dem Griff klemmt noch der Speisezettel vom Vortag. Der stimmt bis zur letzten Beilage mit dem heutigen Ratsessen überein."
+    }
+  ],
+  "voice": {
+    "syntax": "Kommandiert die Hände des Gegenübers. Ein Lob muss mit zwei Wörtern auskommen.",
+    "favouriteWord": "Langt.",
+    "tic": "Schiebt das Kinn vor und prüft mit der Zunge den Rand des Kochlöffels.",
+    "addressesInvestigatorAs": "Topfgucker",
+    "sampleLines": [
+      "Hier, halt. Fester. Wenn ich dich zum Essen einlad, darfst du so weiß werden. Heut sollst du bloß abgießen.",
+      "Salz? Langt. Der Herr vom Rat hat schon zweimal in seinen Teller geheult.",
+      "Ich kann den Kerl lieb haben und trotzdem froh sein, dass er fort ist. Wasch ab."
+    ]
+  },
+  "voiceRules": {
+    "address": "Topfgucker",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Fass mit an."
+    ],
+    "suffixes": [
+      "Langt."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Reißt die Hintertür auf und ruft Wilmot zum Ablösen an den Herd. Geht mit dem Ermittler zur Badestube und brüllt auf dem ganzen Weg die Männer zusammen, die dort hätten Wache stehen sollen.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "poison"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:sally-sproat",
+      "cause": "Sally hat vor dem Müller in der Stimme der geflohenen Frau gefragt, ob der Schlüssel noch passt. Wer bei der Wägung zugehört hat, weiß jetzt, dass Selinas Bruder wieder hier ist."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:mercy-heskett",
+      "why": "Mercy hat sie nach dem Verrat einen ganzen Abend schweigend Kartoffeln schälen lassen. Auf dem Heimweg drückte sie ihr das Lorbeerblatt wieder in die Schürzentasche."
+    },
+    {
+      "who": "villager:sarah-sturges",
+      "why": "Sarah fängt die Leute an der Armenhaustür ab, bevor sie mit dem vollen Topf über den Markt gehen und jeder sehen kann, wo das Ratsessen herkommt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:wallace-sproat",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihrem Mann stellt sie am Ratstag einen Teller vom guten Essen in den Keller. Für das saure Bier dort unten hat sie ihm einen Krug von ihrem besten Essig geschenkt."
+    },
+    {
+      "to": "villager:wilmot-sproat",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Sohn spielte damals vorm Eiskeller, bis das Klopfen aufhörte. Zum Dank bekommt er jeden Sonntag den trockenen Platz am Herd für seine Geige."
+    },
+    {
+      "to": "villager:sally-sproat",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hatte für die Tochter schon die zweite Schürze genäht. An der Stelle für das Lorbeerblatt steht jetzt ein Flicken aus mehligem Sackzeug."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Gall hat ihr den alten Kellerschlüssel über den Tresen geschoben und für die Nacht das Klopfen als Arbeit am Bierfass ausgegeben."
+    },
+    {
+      "to": "villager:sarah-sturges",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Im Speisekorb unten liegt das Fleischgeld für Sarah. Obenauf kommt das Stück Fett, das kein Ratsherr essen mag."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "nachen",
+      "kind": "object",
+      "name": "das Suppenboot",
+      "text": "Ihr Bruder schnitzte es ihr aus einem Holzschuh, als sie noch beide am Graben spielten. In der Ferse liegt der Napf, in der Spitze das Besteck.",
+      "strength": 5
+    },
+    {
+      "id": "hintertritt",
+      "kind": "place",
+      "name": "die Stufe hinter der Schankküche",
+      "text": "Nach Dienstschluss bekam hier jeder, der seinen Teller selber mitbrachte, einen Schlag ab. Selina wärmt den Stein im Winter mit zwei Ziegeln vom Herd.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Bündel junger Sauerampfer mit der Wurzel dran",
+    "favourAsk": "Warte am Sonntag am Rechen und sag mir, wie der Löffel im Boot liegt. Lass die Hände aus dem Wasser."
+  }
+}

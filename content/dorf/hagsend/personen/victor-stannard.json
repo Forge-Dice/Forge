@@ -1,0 +1,162 @@
+{
+  "tier": "core",
+  "name": "Victor Stannard",
+  "sex": "m",
+  "age": 47,
+  "trade": "Buchbinder",
+  "home": "Alte Fahrkartendruckerei am Bahnhof, Leimküche",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "vorsatz",
+      "text": "Hat aus den abgegebenen Schundromanen die Deckel der neuen Gesangbücher gemacht. In Vantrys Exemplar blieb ein ganzes Kapitel unter dem Vorsatz hängen. Für die Rückgabe des Kapitels verlangt der Pfarrer die Namen aller, die ihm die Romane zum Vernichten gebracht haben. Victor hat schon zwei fremde Namen genannt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hosea-vantry",
+        "villager:florence-cripps"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "gesichter",
+      "text": "Hat hinter das Familienbild der Tredwells ein altes Bild des Mannes mit dem umgeknickten Ohr gelegt. Sollte das alte Bild verbrennen. Im Umschlag mit den ausgeschnittenen Gesichtern bewahrt er für Ellen einen zweiten Abzug davon auf. Fürs Schweigen kassiert er bei der Krankenwärterin jedes Jahr neu.",
+      "severity": 5,
+      "knownBy": [
+        "villager:verity-tredwell",
+        "villager:ellen-forster"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "lage",
+      "text": "Bekam die Zeugenaussagen zu Tollers Prozess zum Neubinden. Auf Dunnages Wunsch ließ er die Lage weg, in der von einem abgenommenen Horn die Rede war. Beim Einbinden der Fortsetzungshefte fürs Armenhaus steckte er Unity die Blätter gegen Bezahlung wieder zu.",
+      "severity": 4,
+      "knownBy": [
+        "villager:unity-toller",
+        "villager:watkin-sykes"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Romane sind zu Brei gestampft worden. Lösen Sie mir mal aus einem Brei ein ganzes Kapitel heraus.",
+    "protects": "vorsatz"
+  },
+  "quirks": [
+    {
+      "text": "Steht sonntags an der Kirchentür und bittet jeden, der beim Singen rot geworden ist, um die Seitenzahl. Trägt sie mit dem Fingernagel in den weichen Lederrücken ein.",
+      "behaviour": "Nennt man die Seite dreihundert, eine mehr als das Buch hat, prüft Victor den Messingverschluss am Buch des Pfarrers. Das lose Vorsatzblatt öffnet sich an der Stelle mit dem Hauptmann im Wäscheschrank."
+    },
+    {
+      "text": "Lässt einen fertigen Band eine Nacht im Bett neben sich liegen. Am Morgen sucht er nach dem Blatt, das sich im Schlaf zuerst aus der Bindung drängen wollte.",
+      "behaviour": "Bringt man ihm das Gerichtsprotokoll zurück, stellt er das Bettzeug auf den Kopf. Im Bezug stecken die abgeschnittenen Fadenenden der fehlenden Lage samt einer Ecke mit der Blattnummer."
+    }
+  ],
+  "voice": {
+    "syntax": "Verbessert den Namen jedes Buchteils. Gibt auf eine Frage genau einen Arbeitsschritt preis.",
+    "favouriteWord": "Seitenzahl.",
+    "tic": "Reibt die Fingerkuppen aneinander, als klebten zwei Seiten dazwischen.",
+    "addressesInvestigatorAs": "Herr Besteller",
+    "sampleLines": [
+      "Vorsatz heißt das, Herr Besteller. Den hat auch der Pfarrer. Bis zum nächsten Sonntag hält er.",
+      "Sie möchten das Ende wissen? Das liegt unter der Presse. Morgen um vier.",
+      "Sie brauchen mir die Stelle nicht vorzulesen. Ein Finger drauf und die Nummer reichen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Besteller",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Der Reihe nach."
+    ],
+    "suffixes": [
+      "Bitte die Seitenzahl."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Löst vor den Augen des Ermittlers den Vorsatz aus einem zweiten Gesangbuch. Zeigt auf das blanke Papier und schiebt Vantrys Exemplar mit dem Ellbogen unter die Presse.",
+  "patience": 7,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:verity-tredwell",
+      "cause": "Verity hat im Beisein des Notars seine Rechnung unter „Familiensorgen“ abgelegt. Seither müssen seine Bücher zur Prüfung ins Arzthaus, und der Notar prüft jedes Mal mit feuchtem Daumen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:florence-cripps",
+      "why": "Sie hat ihm den Leimkessel in der Druckerei gelassen. Den fehlenden Betrag auf ihrer Quittung kann er aus den Abdrücken im Fensterkitt lesen. Er setzt keinen davon in Tinte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:verity-tredwell",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Die Krankenwärterin bestellt vor jedem Besuch des Notars einen unversehrten Abzug zum Vorzeigen. Er bringt ihn im Umschlag für die Rechnung mit."
+    },
+    {
+      "to": "villager:ellen-forster",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Ellen lässt die ausgeschnittenen Gesichter im verschlossenen Umschlag bei ihm. Für ein unberührtes Paar Augen liefert sie ihm zwei Abzüge ohne Eintrag im Bestellbuch."
+    },
+    {
+      "to": "villager:watkin-sykes",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Watkin trug das Gerichtsprotokoll heimlich aus der Wache. Victor schuldet ihm dafür einen wasserfesten Einband um sein Verzeichnis der Unterzeichner."
+    },
+    {
+      "to": "villager:unity-toller",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Hat der Vorleserin die unterschlagene Lage mitten ins neunte Heft gebunden. Was sie dafür gab, reicht zum Heizen der Leimküche für einen Winter."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "falzbein",
+      "kind": "object",
+      "name": "das Falzbein mit der stumpfen Nase",
+      "text": "Der alte Meister hat ihm ein kleines Ohr in den Griff geschnitten. Victor hält es bei jedem neuen Band erst einmal an die Seite, die leise knackt.",
+      "strength": 5
+    },
+    {
+      "id": "presse",
+      "kind": "object",
+      "name": "die kleine Handpresse",
+      "text": "Die erste Arbeit darin war ein Heft mit einem einzigen Lied für seine Mutter. Das Heft musste er ihr festklemmen, weil sie schon keine Hand mehr ruhig halten konnte.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Stück ungebleichtes Leinen für den Rücken eines Folianten",
+    "favourAsk": "Bitte Vantry um das Gesangbuch mit dem schiefen Verschluss und lege mir einen Faden an die Stelle, wo sich das Papier doppelt anfühlt."
+  }
+}

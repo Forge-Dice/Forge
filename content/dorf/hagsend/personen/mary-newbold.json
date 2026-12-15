@@ -1,0 +1,151 @@
+{
+  "tier": "core",
+  "name": "Mary Newbold",
+  "sex": "f",
+  "age": 53,
+  "trade": "Obstdörrerin",
+  "home": "Dörrhaus am Kirchweg zwischen Friedhof und Mühle",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:haarbund",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "birnensuppe",
+      "text": "Hat Ediths dreibeinigem Kater beigebracht, ihr für einen Löffel Birnensuppe Haare von der Bürste seiner Herrin zu bringen. Beim Verbrennen des Zopfs im Kloster ließ sie Edith im Totenbuch bestätigen, dass sie den alten Gutsverwalter gewaschen habe. Edith hat nie einen Leib zu dem Namen gesehen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:cuthbert-marl",
+        "villager:judith-haxby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachlese",
+      "text": "Schickte der alten Krankenwärterin auf jeder Birne ein Haar von Silas. Verlangte das Geld für sein halbes Jahr Hausbesuche zurück. Als Verity mit den Früchten zum Kloster lief, ließ Mary vor ihren Augen einen Zopf aus Pferdehaar verbrennen. Das Haar des Arztes hat sie noch.",
+      "severity": 4,
+      "knownBy": [
+        "villager:verity-tredwell",
+        "villager:cyril-enderby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Pfennig frisst bei mir vom Löffel. Wenn da irgendwo ein Haar dran ist, dann doch wohl eins von dem Vieh.",
+    "protects": "birnensuppe"
+  },
+  "quirks": [
+    {
+      "text": "Für jede Lieferung darf Pfennig die Pfote ins offene Gebetbuch setzen. Mit dem Ruß vom Dörrblech hat er ihr inzwischen sämtliche Apostel geschwärzt.",
+      "behaviour": "Zwischen den Seiten liegt unter jedem Abdruck ein eingedrehtes Haar. Bei einem leeren Fach zieht Mary die Hand zurück. Hat man Marls herausgetrennte Seite dabei, kann man den Abdruck beim Verwalter mit dem bei Judas vergleichen."
+    },
+    {
+      "text": "Schneidet jedem Kunden eine Birne in so viele Ringe, wie er Jahre alt sein will. Fädelt die Ringe auf und lässt den Betreffenden vor ihr durch das oberste Loch sehen.",
+      "behaviour": "Im Ring für den Arzt ist ein einzelnes Haar mitgedörrt. Hält man ihn vor die Lampe, sieht man, wie der Faden unter der Schale weiterläuft. Mary will dann das ganze Bündel zurückkaufen."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet nur über die Ware, die gerade vor ihr liegt. Lässt eine Frage so lange stehen, bis der Kunde sie in Stück oder Gewicht stellen kann.",
+    "favouriteWord": "Ohne Gehäuse.",
+    "tic": "Streicht beim Sprechen mit der Messerrückseite die Kerne zu einem Häufchen zusammen.",
+    "addressesInvestigatorAs": "Abholer",
+    "sampleLines": [
+      "Eine Birne, Abholer? Mit Schale wiegt sie mehr. Ohne Gehäuse passt mehr in die Tasche.",
+      "Der Kater zahlt pünktlich. Die andern warten, bis ich ihnen was nach Hause schick.",
+      "Von Edith nehm ich keinen Apfel. Mir langt’s, wenn ich ihren Mann einmal im Jahr auf dem Friedhof vermissen muss."
+    ]
+  },
+  "voiceRules": {
+    "address": "Abholer",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Aufs Blech damit."
+    ],
+    "suffixes": [
+      "Sonst noch Ware?"
+    ],
+    "affixChance": 0.21,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Stößt dem Ermittler das heiße Dörrblech gegen die Brust und schiebt die Haarpäckchen in die Glut. Das Gebetbuch hält sie sich dabei fest unter den Arm.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "curse",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:william-sherratt",
+      "cause": "Für Ediths Eintrag hatte der Tischler ihr einen neuen Boden im Dörrhaus versprochen. Jetzt behauptet er vor Marl, Mary allein habe sich das mit der falschen Leichenwäsche ausgedacht. Beim nächsten Besuch der Erben soll sie es erklären."
+    },
+    {
+      "with": "villager:edith-scrope",
+      "cause": "Edith hat vor den Frauen der Wache ihre rechte Hand auf den Tisch gelegt und gefragt, wer sie beim Schreiben geführt hat. Pfennig blieb ausgerechnet an Marys Schürze sitzen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:cuthbert-marl",
+      "why": "Er hat den alten Eintrag herausgetrennt, ehe der Pfarrer nach der Handschrift fragte. Nur wenn Marl Wache hält, kommt sie an das Buch in der Halle."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Die ausgeschnittene Seite verwahrt er im Deckel seiner Käuferliste. Dafür erhält er von Mary die Apfelringe für den langen Abend im Schuppen."
+    },
+    {
+      "to": "villager:judith-haxby",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Die Köchin stand im Kloster neben ihr und hielt ihr die Hand ruhig, als Edith in der Ferne die Feder ansetzte. Für Judith bleibt ein Blech voll Birnen frei."
+    },
+    {
+      "to": "villager:cyril-enderby",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Cyril schuldet ihr die Hälfte des Kaufpreises zurück. Im Bündel für Silas lagen so viele graue Pferdehaare, dass sie einen eigenen Zopf daraus flechten konnte."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "apostel",
+      "kind": "object",
+      "name": "das geschwärzte Gebetbuch",
+      "text": "Ihre Mutter hat bei jedem Apostel den Tag angekreuzt, an dem Mary den Namen endlich lesen konnte. Pfennig darf auf den Text, nie auf die Zahlen.",
+      "strength": 5
+    },
+    {
+      "id": "reihe",
+      "kind": "place",
+      "name": "die letzte Reihe alter Birnbäume",
+      "text": "Als der Mühlgraben breiter wurde, hob sie jeden Baum mit den Nachbarn einzeln aus. Von der alten Reihe zum neuen Platz sind es achtzehn Schritte. Sie zählt sie bei jeder Ernte.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein langer Suppenlöffel aus Horn mit einer flachen Mulde",
+    "favourAsk": "Halte Ediths Bürste über ein weißes Tuch und bring mir das Tuch gefaltet zurück. Fass die Borsten nicht an."
+  }
+}

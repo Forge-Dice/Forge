@@ -1,0 +1,171 @@
+{
+  "tier": "core",
+  "name": "Ralph Quick",
+  "sex": "m",
+  "age": 75,
+  "trade": "Altbäcker",
+  "home": "Stube am alten Backofen in der Mühlgasse",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "zuschauerbrot",
+      "text": "Dunnage bezahlte ihm schon zwei Tage vor dem Urteil das Brot für die Zuschauer bei Jonahs Hinrichtung. Ralph schrieb noch „bei Freispruch Geld zurück“ auf den Zettel. Der Wachtmeister strich es durch. Auf dem Foto vom Galgenplatz hängt der ganze Zettel am Brotsack.",
+      "severity": 5,
+      "knownBy": [
+        "villager:reuben-dunnage",
+        "villager:ellen-forster",
+        "villager:watkin-sykes"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ofenloch",
+      "text": "Hat dem Mann, der seit dem letzten Gefangenentransport in der alten Backstube haust, den Schlüssel für die Aschentür gegeben. Wenn Dunnage bei Martha die Pastetendeckel besieht, kehrt Ralph beim Nachbarn. Der Mann darf dort aus dem Ofengang steigen, solange die Wache im Backhaus ist.",
+      "severity": 4,
+      "knownBy": [
+        "villager:martha-quick",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "erstes-brot",
+      "text": "Jonah hatte ihn aus dem Arrest um eine Feile im Brot gebeten. Ralph brachte ihm ein gewöhnliches Brötchen und berechnete Prudence den Botengang und den Preis für die Feile. Als Ralph am Morgen nach der Hinrichtung ins eigene Brötchen biss, hat sie das blanke Ende zwischen seinen Zähnen gesehen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:prudence-crowle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Erst das Urteil, dann das Geld. Fürs Zugucken gab’s Brot vom Vortag, da hast du dein früheres Datum.",
+    "protects": "zuschauerbrot"
+  },
+  "quirks": [
+    {
+      "text": "Backt sich morgens ein Brötchen mit einer Feile darin. Setzt sich ans Fenster und knabbert sie mit Blick auf die Wachstube frei.",
+      "behaviour": "Bittet man Ralph, am nächsten Morgen mit dem Frühstück zu warten, kann Prudence einem am blanken Ende die beiden Buchstaben zeigen, die sie damals für ihren Onkel eingeritzt hat."
+    },
+    {
+      "text": "Sperrt abends den Brotteig ein, weil der ja gehen soll und man bei dem Gesindel in der Gasse nie weiß, wohin. Zieht vor der Aschentür eine dicke Linie aus Mehl.",
+      "behaviour": "Lässt sich Dunnage eine Pastete zeigen, zieht sich eine weiße Spur bis in den Hof des Nachbarn. Wer Ralphs Besen festhält, sieht im Abdruck noch die Nummer der Arrestschuhe."
+    }
+  ],
+  "voice": {
+    "syntax": "Widerspricht mit einem Wort. Lässt den anderen den Einwand noch einmal ganz vorbringen, ehe er antwortet.",
+    "favouriteWord": "Von wegen.",
+    "tic": "Beißt in die Kruste und redet erst nach dem letzten Krachen weiter.",
+    "addressesInvestigatorAs": "Krümelsucher",
+    "sampleLines": [
+      "Frisch? Von wegen. Das lag schon hier, als du mir die erste Frage gestellt hast.",
+      "Willst du auch so eins? Bei deinen Zähnen tät ich’s vorher tunken.",
+      "Schreib hin, ich hab gebacken. Den Namen von dem, der bestellt hat, schreibst du gefälligst drüber."
+    ]
+  },
+  "voiceRules": {
+    "address": "Krümelsucher",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Von wegen."
+    ],
+    "suffixes": [
+      "Und jetzt kau oder geh."
+    ],
+    "affixChance": 0.22,
+    "forbiddenTags": [
+      "child",
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Knallt die freie Feile aufs Fensterbrett und schreit die Bestellung von vor neun Jahren Wort für Wort zur Wachstube hinüber. Bei der durchgestrichenen Zeile zeigt er mit dem ganzen Arm auf Dunnage.",
+  "patience": 4,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:watkin-sykes",
+      "cause": "Watkin legte Jonahs Gnadengesuch in den Regen und kam unter Ralphs trockenes Vordach, um sein Brot zu essen. Als Ralph das Blatt hereinholte, konnte er den eigenen Namen nicht mehr lesen."
+    },
+    {
+      "with": "villager:temperance-sherratt",
+      "cause": "Hat ihn mit der Enkelin des Tischlers zur eigenen Grabstelle geschickt. Auf dem Stein sah er noch den Rest von seinem Q und darüber schon den Anfang von Rawdon."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:martha-quick",
+      "why": "Sie hat für den Mann in der alten Backstube jeden Mittag gekocht. Ralph wird der Wache auch noch den letzten Pastetendeckel als sein eigenes Gesicht vorführen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:naomi-quick",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seine Tochter wollte für die Teigfigur im Fenster einmal wissen, wie lang seine Nase ist. Er hat ihr die Form für einen Esel gegeben."
+    },
+    {
+      "to": "villager:philip-quick",
+      "kind": "family",
+      "strength": 4,
+      "note": "Den Sohn weckt er seit dem Verlust des Barts mit dem Stiel vom Brotschieber, damit er ihm nicht versehentlich einen Befehl ins Ohr sagt."
+    },
+    {
+      "to": "villager:martha-quick",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Jüngste hat die erste Pastete nach seinem Gesicht geformt. Sie wussten beide nicht, ob er dem Mann die Tür öffnen würde."
+    },
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "owes",
+      "strength": 5,
+      "note": "Schuldet Prudence die Feile mit Jonahs Buchstaben und die sechs Pence, die er ihr für die ausgebliebene Lieferung abgenommen hat."
+    },
+    {
+      "to": "villager:florence-cripps",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Für die Druckerin lässt er sonntags den Ofen länger warm. An den schwersten Laib kommt kein Messer, bis sie selber die Kruste verlangt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "feile",
+      "kind": "object",
+      "name": "die Feile im Brötchen",
+      "text": "Auf dem Griff steht J. C. Beim Kauen hat er die Spitze in neun Jahren blank gekriegt. Die Buchstaben spart er aus.",
+      "strength": 5
+    },
+    {
+      "id": "vordach",
+      "kind": "place",
+      "name": "das Vordach am alten Backhaus",
+      "text": "Als sein erster Ofen gerissen war, verkaufte er hier Teig zum Selberbacken. Bis zum Abend hatte ihm das halbe Dorf einen neuen Ofen zusammengesetzt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein irdenes Näpfchen Butter mit einer dicken Salzkruste",
+    "favourAsk": "Lass Prudence den Rand vom Bild am Galgenplatz ausbreiten und lies mir vor, was unter dem Strich noch zu erkennen ist."
+  }
+}

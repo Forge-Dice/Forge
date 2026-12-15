@@ -1,0 +1,158 @@
+{
+  "tier": "core",
+  "name": "Winnie Sherratt",
+  "sex": "f",
+  "age": 14,
+  "trade": "Gehilfin der Kranzbinderin",
+  "home": "Stallwohnung am Friedhofstor",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "blau",
+      "text": "Gießt jeden Morgen den Gin vom Grab des Wirtssohns an Mutters Rosenstock, weil sie die Blüten blau kriegen will. Bei der ersten half sie mit Schultinte nach und legte Gall die Rose als Dank des Jungen auf die Theke. Die Wirtin stellt jetzt jeden Abend zwei Becher hin.",
+      "severity": 4,
+      "knownBy": [
+        "villager:temperance-sherratt",
+        "villager:tabitha-tredwell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zwei-wege",
+      "text": "Hat für Vater beide Wege vom Friedhofstor bis zu demselben Rosenstock mit verschieden langen Schritten abgezählt. Bekam von jeder der beiden Familien einen Penny für die Führung. Beim Bäcker musste sie sich am Ende die Schuhe ausziehen, damit er die Füße nachmessen konnte.",
+      "severity": 3,
+      "knownBy": [
+        "villager:uriah-sherratt",
+        "villager:ralph-quick"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab sie schon so abgeschnitten. Frag Mutter, wenn ich im Garten an der Tinte wär, dann hätten doch die ganzen weißen auch was abgekriegt.",
+    "protects": "blau"
+  },
+  "quirks": [
+    {
+      "text": "Stülpt jeder Knospe vor der Nacht einen kleinen weißen Fingerhut aus Papier über. Will herauskriegen, ob die Farbe von unten kommt oder aus dem Himmel tropft.",
+      "behaviour": "Im Papier der blauen Blüte sitzen innen drei Spritzer. Faltet man es auseinander, steht auf der Rückseite die halbe Rechenaufgabe mit demselben Klecks wie in Winnies Heft."
+    },
+    {
+      "text": "Gibt für jeden gegossenen Stock auf dem Friedhof dem Toten einen kleinen Schluck Regenwasser in einem Puppentässchen. Die leeren Tassen holt sie rückwärts wieder ein.",
+      "behaviour": "Folgt man ihr, stehen vor einem einzigen Stein zwei volle Tassen. Wartet man dort bis zum Morgen, holt Winnie für die Rosen den Inhalt der beiden Zinnbecher ab."
+    }
+  ],
+  "voice": {
+    "syntax": "Will, dass man miträt. Verrät die Hälfte selbst, sobald einer falsch tippt.",
+    "favouriteWord": "Warm!",
+    "tic": "Versteckt die blauen Fingerspitzen im Ärmel und deutet mit dem Ellbogen.",
+    "addressesInvestigatorAs": "Ratefuchs",
+    "sampleLines": [
+      "Rot? Kalt. Veilchen? Warm! Na komm, du hast drei Versuche, du bist ja von auswärts.",
+      "Zweiunddreißig Schritte sind’s. Wenn du so große Füße hast, musst du eben kleinere machen.",
+      "Sie hat die Rose ganz vorsichtig hingelegt. Die kann sonst mit einer Hand sechs Teller abräumen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Ratefuchs",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Dreimal darfst du."
+    ],
+    "suffixes": [
+      "Warm!"
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "drink",
+      "crude",
+      "old"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Zieht die Finger aus dem Ärmel und zeigt, wie sie den Tropfen über die Blätter laufen ließ. Bittet den Ermittler, die Rose noch bis zum Abend bei der Wirtin stehen zu lassen.",
+  "patience": 6,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:tabitha-tredwell",
+      "cause": "Die Botin ist bei ihrem Rückwärtsgang durch Winnies ordentlich aufgereihte Tassen gelaufen. Ausgerechnet die mit dem goldenen W fürs eigene Grab hat jetzt einen Sprung."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:temperance-sherratt",
+      "why": "Hat Mutter beim Zeichnen der beiden Wege so fest auf den Bleistift beißen sehen, dass sie ihr den letzten Strich selber eingezeichnet hat. Bei der Wache würde sie die ganze Zeichnung für ihre Schularbeit ausgeben."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:william-sherratt",
+      "kind": "family",
+      "strength": 4,
+      "note": "Opa hat ihr ein Stück blau angemaltes Holz mit einem Astloch geschenkt. Durch das Loch sehen die Rosen schon fast richtig aus."
+    },
+    {
+      "to": "villager:uriah-sherratt",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vater lässt das Pferd für sie rückwärts gehen. Wenn sie auf dem Kutschbock steht, kommt der ganze Friedhof auf sie zu."
+    },
+    {
+      "to": "villager:temperance-sherratt",
+      "kind": "family",
+      "strength": 5,
+      "note": "Bei Mutter darf sie die Kränze für Leute, die keiner besucht, selber binden. Das schönste Band kommt nach hinten, wo bloß der Tote es sieht."
+    },
+    {
+      "to": "villager:seth-sherratt",
+      "kind": "family",
+      "strength": 4,
+      "note": "Onkel Seth hat sie gefragt, ob der Weg an die frische Luft blau sein kann. Sie hat ihm die Pfeile mit dem schönsten Stück Kreide gemalt."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Gall hat ihr nach der ersten Rose eine Schale Kirschen hingestellt. Zum ersten Mal beim Abholen der leeren Schale hat Winnie die Wirtin singen hören."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "taesschen",
+      "kind": "object",
+      "name": "die Tasse mit dem goldenen W",
+      "text": "Mutter hat sie auf dem Markt aus einer Kiste mit lauter V herausgesucht. Die zwei V sitzen so dicht zusammen, dass nur Winnie die Lücke sieht.",
+      "strength": 5
+    },
+    {
+      "id": "leinwand",
+      "kind": "animal",
+      "name": "Schnecke Bandmaß",
+      "text": "Von allen Schnecken schafft sie den Weg um den dicksten Rosenstiel am schnellsten. Auf dem Häuschen sitzt ein winziger blauer Punkt, damit die Siegerin nicht aus Versehen ein zweites Mal antreten muss.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Bogen himmelblaues Löschpapier",
+    "favourAsk": "Leg vor Galls Tür ein weißes Blatt unter die Rose und bring es mir nach dem nächsten Regen zurück."
+  }
+}

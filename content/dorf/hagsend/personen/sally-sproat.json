@@ -1,0 +1,172 @@
+{
+  "tier": "core",
+  "name": "Sally Sproat",
+  "sex": "f",
+  "age": 21,
+  "trade": "Dienstmagd",
+  "home": "Dachboden der Taverne „Zum Ersoffenen Hund“",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:waage",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "doppelzimmer",
+      "text": "Verspricht jedem zahlenden Gast das Zimmer mit der dünnen Wand. Schläft im Schrank zwischen den beiden Zimmern und liefert bei der Wägung beide Seiten der Unterhaltung ab. Für ein Gespräch, bei dem der eine Gast bloß schnarchte, erfand sie die zweite Stimme. Der Mann verlor seine Pacht.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:wilmot-sproat"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schluesselbund",
+      "text": "Hat Hamish die Bitte einer Frau vorgespielt, die sich davor fürchtete, dass ihr Mann noch einen Schlüssel hatte. Den Satz ihres Onkels, dass er den Schlüssel bei Selina holen wollte, ließ sie aus. Für die Stimme der Frau kriegte sie zwei Pfund Mehl. Ihren Onkel hätte die Witwenwache umsonst geholt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:selina-sproat",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "vorschuss",
+      "text": "Reichte Polly den Vorschuss für die Nachtschicht aus dem Geld, das ein Witwer für die erste Nacht seiner aus dem Zug zurückerwarteten Frau hinterlegt hat. Jeden Mittwoch bezieht sie das Bett frisch und berechnet ihm eine weitere Woche.",
+      "severity": 3,
+      "knownBy": [
+        "villager:polly-prowse"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich schlaf oben auf dem Boden neben meinem Bruder. Zwischen den Zimmern sind zwei Bretter und ein Fach für die schmutzige Wäsche.",
+    "protects": "doppelzimmer"
+  },
+  "quirks": [
+    {
+      "text": "Klopft beim Ankleiden die Unterhaltung vom Vorabend aus den Röcken. Erst die Frage am linken Ärmel, dann die Antwort am rechten, beides in der fremden Stimme.",
+      "behaviour": "Hängt man die Röcke vertauscht hin, verbessert Sally die Anrede. Bei einer frei erfundenen Antwort hört man aus derselben Kehle zweimal ihr eigenes kurzes Räuspern."
+    },
+    {
+      "text": "Wiegt im Schrank jedes Kopfkissen vor und nach der Nacht auf einer kleinen Federwaage. Was schwerer geworden ist, setzt sie als Kummer auf die Rechnung.",
+      "behaviour": "Im Bezug vom Kissen der toten Frau steckt ein Päckchen feuchtes Salz. Nimmt man es heraus, passt die Rechnung nicht mehr zum Gewicht. Sally verlangt eine zweite Wägung bei Hamish."
+    }
+  ],
+  "voice": {
+    "syntax": "Wiederholt eine kurze Frage im Ton des Gastes und antwortet in ruhigem Hochdeutsch. Bei Preisen wird sie knapp.",
+    "favouriteWord": "Inbegriffen.",
+    "tic": "Streicht sich vor dem Stimmenwechsel mit dem Daumen über den Kehlkopf.",
+    "addressesInvestigatorAs": "Zimmerherr",
+    "sampleLines": [
+      "„Hört man den Nachbarn?“ Durchaus, Zimmerherr. Dafür zahlen Sie doch den Aufschlag.",
+      "Die Frage war von links. Die Antwort hab ich schon beim Aufschütteln gehört.",
+      "Zwei Laken, eine Nacht. Das Heulen ist inbegriffen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Zimmerherr",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Wie bestellt."
+    ],
+    "suffixes": [
+      "Inbegriffen."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Hängt die Waage ab, setzt sich im Schrank auf das unterste Brett und spricht beide Seiten des erfundenen Gesprächs vor. Bei der zweiten Stimme bleibt sie bei ihrer eigenen und nennt den Hof, den der Mann verlor.",
+  "patience": 6,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:selina-sproat",
+      "cause": "Mutter hat vor den Gästen die Schranktüren ausgehängt und Sallys Decke auf die Treppe gelegt. Drei Wochen lang zahlte keiner für die dünne Wand."
+    },
+    {
+      "with": "villager:wilmot-sproat",
+      "cause": "Ihr Bruder hat eine von Sally erfundene Antwort beim Tanzabend zwischen zwei Strophen gesungen. Ein Pächter in der ersten Reihe kannte den Satz von seiner Kündigung."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:polly-prowse",
+      "why": "Kommt Pollys Vorschuss zur Sprache, ist die nächste Frage, wer für die leere Bettstelle zahlt. Bis dahin lässt sie die Fahrerin durch den Hof hinaus."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:wallace-sproat",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vater überlässt ihr den Platz zwischen den leeren Fässern, wenn oben beide Zimmer still sind. Bei ihm darf sie die Stimmen einmal weglassen."
+    },
+    {
+      "to": "villager:selina-sproat",
+      "kind": "family",
+      "strength": 3,
+      "note": "Soll vor dem Gewichtsbund noch einmal mit der Stimme ihrer Mutter reden. Sie sagt jedes Mal, die Köchin sei heiser."
+    },
+    {
+      "to": "villager:wilmot-sproat",
+      "kind": "family",
+      "strength": 3,
+      "note": "Auf dem Dachboden legt sie die Decke ordentlich zurück, wenn er aufsteht. Er hält die Hand darauf und sagt ihr, ob das Bett warm genug für ihre Geschichte ist."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Er bringt zum Monatsersten zwei Stühle für Sally mit. Erst wenn sie vom einen auf den anderen gewechselt ist, legt er das zweite Gewicht auf."
+    },
+    {
+      "to": "villager:polly-prowse",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Hat der Mehlfahrerin zwei Schilling vorgestreckt. Bis zur Rückzahlung steht Sally der erste Griff in den obersten Sack jeder Fuhre zu."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "wandschrank",
+      "kind": "place",
+      "name": "der Schrank zwischen den Gastzimmern",
+      "text": "Hinter der Fußleiste steht die Körpergröße beider Geschwister. Von innen kann Sally das Kinn genau auf den letzten Strich für Wilmot legen.",
+      "strength": 5
+    },
+    {
+      "id": "klopfer",
+      "kind": "object",
+      "name": "der Kleiderklopfer aus Weide",
+      "text": "Vom ersten Monatslohn. Im Griff hat Wallace ihr einen Finger aus heller Weide mit eingeflochten. Der zeigt auf den Ärmel, der noch dran ist.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Stück feine weiße Seife ohne jeden Duft",
+    "favourAsk": "Leg im linken Zimmer ein Ohr ans Kopfende und sag mir hinterher, ob du das Räuspern vor oder nach der Antwort gehört hast."
+  }
+}

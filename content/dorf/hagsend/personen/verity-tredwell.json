@@ -1,0 +1,175 @@
+{
+  "tier": "core",
+  "name": "Verity Tredwell",
+  "sex": "f",
+  "age": 73,
+  "trade": "Krankenwärterin",
+  "home": "Arzthaus am Markt, Alkoven am Herd",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "kissen",
+      "text": "Silas weiß bis heute nicht, dass der Sterbende, dem er auf dessen Bitte das Kissen aufs Gesicht drückte, sein Vater war. Verity erkannte den Mann schon an der Tür. Sie wartete, bis Silas herauskam, und ließ sich von ihm ausgerechnet erzählen, die Ehefrau habe darum gebeten.",
+      "severity": 5,
+      "knownBy": [
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "aussteuer",
+      "text": "Hat ihren Sohn aus dem Testament gestrichen, nachdem er ihr die Geschichte von der Ehefrau erzählte. Beim jährlichen Besuch des Notars zeigt sie Silas einen zweiten, unversehrten Abzug überm Herd. Er bezahlt ihr dafür weiter Kostgeld. Den Notar lässt sie über die Hintertreppe herein.",
+      "severity": 4,
+      "knownBy": [
+        "villager:victor-stannard",
+        "villager:ellen-forster"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fruehdienst",
+      "text": "Hat nach dem Zugunglück die Krankenrunde im Lazarett nachträglich in Silas’ Besuchsbuch eingetragen. Sie wusste von Agatha, dass der Arzt an der Schranke festsaß. Eine Witwe bezahlt noch immer in Raten für die Nacht, in der ihr Mann auf den Doktor wartete.",
+      "severity": 3,
+      "knownBy": [
+        "villager:agatha-clegg"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Mann kam als Fremder aus dem Armenhaus. Als ich zum ersten Mal ins Zimmer kam, war er schon zugedeckt.",
+    "protects": "kissen"
+  },
+  "quirks": [
+    {
+      "text": "Schneidet jedem, den sie aus ihrem Testament streicht, das Gesicht aus dem Familienbild. Klebt es auf ein Einmachglas mit dem, was derjenige am liebsten mochte. Silas sitzt auf den grünen Walnüssen.",
+      "behaviour": "Schiebt man den Abzug im Rahmen ein Stück zur Seite, erscheint in der Lücke das alte Bild eines Mannes. Hält man das Glas daneben, sieht man die gleiche umgeknickte Ohrspitze bei beiden."
+    },
+    {
+      "text": "Fragt jeden Kranken, an welcher Seite der Tod schon einmal gesessen hat. Dort rückt sie ihren Stuhl hin, damit er sich bei der Rückkehr hinten anstellen muss.",
+      "behaviour": "Bittet man sie, den letzten Besuch des Fremden nachzustellen, rückt sie den Stuhl aus Gewohnheit an seine linke Seite und öffnet die Schublade, in der noch sein Nachthemd liegt. Am Kragen steht ihr Mädchenname."
+    }
+  ],
+  "voice": {
+    "syntax": "Bescheidet jede Bitte mit einer genauen Menge oder einer Uhrzeit. Spricht über Verwandte wie über Patienten.",
+    "favouriteWord": "Das genügt.",
+    "tic": "Streicht mit einem trockenen Finger über den Glasrand und prüft, ob der Deckel sitzt.",
+    "addressesInvestigatorAs": "Herr Besucher",
+    "sampleLines": [
+      "Eine Viertelstunde, Herr Besucher. Von seinem Erbe brauchen Sie ihm nichts zu erzählen, das kriegt er nicht mehr mit.",
+      "Silas mochte die grünen. Nein, der lebt noch. Ich mach die bloß nicht mehr auf.",
+      "Sie können ihm die Hand halten. Die andere brauch ich selber."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Besucher",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Besuchszeit."
+    ],
+    "suffixes": [
+      "Das genügt."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "flirt",
+      "laugh",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt das Glas mit den Nüssen und sagt den Namen des Mannes einmal ganz aus. Schiebt das Glas zum Familienbild und bittet, dem Doktor den Unterschied zwischen einem Fremden und seinem Vater zu erklären.",
+  "patience": 6,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:mary-newbold",
+      "cause": "Mary hat ihr zum Einwecken einen Korb Birnen geschickt. Auf jeder lag ein Haar aus Silas’ Kamm. Beim Zurückbringen sah Verity an der Klostermauer schon den ersten Rauch."
+    },
+    {
+      "with": "villager:victor-stannard",
+      "cause": "Hat dem Mann für jeden Abzug Schweigegeld bezahlt. Jetzt verlangt er einen Platz auf dem nächsten Bild, um selber zu sehen, wo er beim Ausschneiden bleibt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:silas-tredwell",
+      "why": "Hat die Bitte des Sterbenden mit eigenen Ohren gehört. Wenn es zum Prozess kommt, wird sie sagen, sie habe dem Sohn den Auftrag gegeben. Den Mann hat sie einmal geliebt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:silas-tredwell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Sohn nimmt bei ihr noch immer am Fußende Platz. Seit der Nacht mit dem fremden Mann lässt sie ihn dort nicht mehr nach seinem Vater fragen."
+    },
+    {
+      "to": "villager:susannah-tredwell",
+      "kind": "family",
+      "strength": 3,
+      "note": "Die Schwiegertochter hat ihr für das Besuchsbuch einen Abschnitt ohne Familiennamen gelassen. Verity verlangt dafür auch keine Namen zu den Schühchen am Fenster."
+    },
+    {
+      "to": "villager:walter-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Wenn der Enkel vor Gästen umfällt, zieht sie ihm den Teppich unter den Kopf. Dann fragt sie ihn ganz sachlich, wie lang es heute dauern wird."
+    },
+    {
+      "to": "villager:tabitha-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Enkelin darf mit geschlossenen Augen die Gläser aussuchen, die am Sonntag geöffnet werden. Vorher stellt Verity die Nüsse nach oben."
+    },
+    {
+      "to": "villager:victor-stannard",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Stannard montiert die Bilder übereinander in einen Rahmen. Er verwahrt für Ellen einen Umschlag mit den ausgeschnittenen Gesichtern, bis Verity entschieden hat, wer wieder zu Ehren kommt."
+    },
+    {
+      "to": "villager:edith-scrope",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Edith gab ihr am Morgen den Kissenbezug zurück. Über das, was sie in der Nacht von dem Mann hörte, sprach sie nur mit Verity."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "walnuesse",
+      "kind": "object",
+      "name": "das Glas mit den grünen Walnüssen",
+      "text": "Als Silas seine erste eigene Praxis bekam, hat sie die Nüsse mit ihm zusammen eingelegt. Unter dem Gesicht sitzen noch die beiden braunen Daumenabdrücke.",
+      "strength": 5
+    },
+    {
+      "id": "herdstelle",
+      "kind": "place",
+      "name": "der Alkoven am Herd",
+      "text": "An der Wand hängt das Bild, das sie damals mit in den Alkoven nahm, weil der Junge wissen wollte, wie sein Vater aussah. Sie hat ihm die Pferde auf der Rückseite gezeigt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Dutzend runder Pergamentblätter für die Einmachgläser",
+    "favourAsk": "Hol bei Stannard den Umschlag mit den ausgeschnittenen Köpfen ab und zähl die Ohren, ehe du ihn mir bringst."
+  }
+}

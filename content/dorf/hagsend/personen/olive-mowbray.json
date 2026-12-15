@@ -1,0 +1,177 @@
+{
+  "tier": "core",
+  "name": "Olive Mowbray",
+  "sex": "f",
+  "age": 16,
+  "trade": "Gänsemagd",
+  "home": "Kammer am Taubenschlag des Dornhofs",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "fruehstueck",
+      "text": "Treibt die Gänse vor Tau und Tag auf den Pfarracker. Den gesparten Hafer verkauft sie Ernest für den Herrn aus London. Vantry zieht den Fraß dem Gärtner vom Lohn ab.",
+      "severity": 3,
+      "knownBy": [
+        "villager:nell-bunce",
+        "villager:constance-chislett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "pfeife",
+      "text": "Hat auf Rolands brachliegendem Streifen die Dienstpfeife des vermissten Feldhüters aufgelesen. Als die Wache mit dem Hund kam, ließ sie die Gänse durchs ganze Feld zum Bach laufen. Hängt die Pfeife neben einen Messingring an den Hals ihrer Leitgans. Beim Laufen klingelt beides zusammen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:peter-mowbray",
+        "villager:ernest-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das bimmelt schon, seit die geschlüpft ist. Wenn du meinst, die hat was vom Amt, dann frag doch, wer das Ei gelegt hat.",
+    "protects": "pfeife"
+  },
+  "quirks": [
+    {
+      "text": "Ruft ihre Schar mit dem Morgensegen heim. Seit im Sommer die Kirchentür offen steht, hat Vantry schon beim ersten Vers die Gänse im Mittelgang. Olive singt hinten eine Strophe weiter.",
+      "behaviour": "Folgt man der letzten Gans zum Seitentor, kommt man durch die Lücke im Zaun an die abgefressenen Reihen. Lässt Nell die Orgel verstummen, hört man unter dem Geschnatter ein einzelnes Bimmeln."
+    },
+    {
+      "text": "Behauptet, dass jede Gans beim Anblick eines Diebs auf den Zeh zeigt, auf dem er beim Stehlen stand. Streut den Beschuldigten vor der Probe Körner in die Schuhfalten.",
+      "behaviour": "Bringt man frische Stiefel zur Probe mit, wechselt die Schar zu Olive. Beim Picken steht Kanzel so still, dass man das Wappen der Gemeinde auf der Pfeife lesen kann."
+    }
+  ],
+  "voice": {
+    "syntax": "Tut, als müsste der Frager die Sache selber vormachen. Mitten in der Erklärung wechselt sie vom Du zum Ihr für die ganze Schar.",
+    "favouriteWord": "Na, mach mal.",
+    "tic": "Holt Luft zum Singen und lässt sie bei einem schlechten Angebot durch die Zahnlücke raus.",
+    "addressesInvestigatorAs": "Langhals",
+    "sampleLines": [
+      "Na, mach mal. Einmal den Segen bis zum Amen. Schön, jetzt musst du sie bloß wieder loswerden.",
+      "Du hier rüber, Langhals. Ihr bleibt da. Der da hat noch alle Knöpfe, der kommt wieder.",
+      "Wenn sie auf dem Pfarracker wärn, wär bei uns kein Dreck im Hof. Guck, wie viel Dreck wir haben."
+    ]
+  },
+  "voiceRules": {
+    "address": "Langhals",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Na, mach mal."
+    ],
+    "suffixes": [
+      "Habt ihr’s gehört?"
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "drink",
+      "crude",
+      "old",
+      "child"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Pfeift mitten in die Frage das Ende vom Morgensegen. Während die Schar zum Tor hinausdrängt, klemmt sie sich die Leitgans unter den Arm und verschwindet im Taubenschlag.",
+  "patience": 5,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:miriam-nettleby",
+      "cause": "Miriam hat im Grenzstreit dem Feldmesser Olives Gänse als Zeugen angeboten. Jetzt muss Olive jeden Morgen vor zwei Männern vom Amt zeigen, wo die Tiere früher getrunken haben. Sie fehlt beim Frühstück."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:roland-mowbray",
+      "why": "Beim Suchen nach dem Feldhüter kam Roland zum ersten Mal seit Wochen zum Essen herein und setzte sich neben sie. Sie will ihn wieder jeden Abend da haben."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:matthew-mowbray",
+      "kind": "family",
+      "strength": 3,
+      "note": "Opa hat ihr eine neue Tränke graben lassen. Immer wenn ein Fremder auf dem Hof steht, schickt er sie mit der Schar dorthin."
+    },
+    {
+      "to": "villager:nathaniel-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Stellt dem Vater fürs Aufsteigen schon den Schemel hin. Dann kriegt er seine Knie leichter wieder gerade. Den Stern hat sie ihm noch nie vor den Witwen abgewaschen."
+    },
+    {
+      "to": "villager:marian-mowbray",
+      "kind": "family",
+      "strength": 3,
+      "note": "Mutter zählt die leeren Säcke selber. Wenn sie dabei einmal die Küchentür offen lässt, schiebt Olive dem kleinen Bruder ein Stück vom Brot hinüber."
+    },
+    {
+      "to": "villager:ruth-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ruth lässt ihr die tauben Körner zum Üben. An denen hat Olive herausgekriegt, wie man auch den faulsten Vogel zum Arbeiten bringt."
+    },
+    {
+      "to": "villager:roland-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Dem Bruder hat sie den alten Lederriemen der Pfeife gegeben. Seither fragt er sie täglich nach dem Rest."
+    },
+    {
+      "to": "villager:peter-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Peter hält ihr die Vogelscheuche frei, wenn sie auf den alten Acker sehen will. Sie steckt dem fremden Jungen mit den Bonbons das Wechselgeld in den grünen Handschuh."
+    },
+    {
+      "to": "villager:nell-bunce",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Wenn Nell am Schleppen der Flügel hört, dass die Schar nicht mehr umkehren mag, setzt der Balg aus. Olive beteiligt sie an den Eiern."
+    },
+    {
+      "to": "villager:josiah-jopling",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Schuldet dem Pfarrgärtner den abgezogenen Lohn. Bis sie ihn beisammen hat, jätet sie ihm jeden Donnerstag die langen Beete."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kanzel",
+      "kind": "animal",
+      "name": "Gans Kanzel",
+      "text": "Geht selbst im Sturm als Erste voran. Beim ersten Alleingang durchs Dorf hielt Olive sich mit zwei Fingern am Bürzel fest.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "taubenloch",
+      "kind": "place",
+      "name": "die Luke überm Taubenschlag",
+      "text": "Zum Hinaussehen muss sie das Kinn auf die Kante legen. Peter hat von innen eine zweite, niedrigere Öffnung für sich geschnitzt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Tüte Erbsen, so rund, dass sie die ganze Treppe runterkullern",
+    "favourAsk": "Hol mir am Pfarracker den Eimer mit dem weißen Henkel, ehe der Gärtner den Namen vom Dornhof drauf liest."
+  }
+}
