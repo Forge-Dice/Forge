@@ -1,0 +1,167 @@
+import { closeness } from "./reaction.ts";
+import type { Villager } from "./register.ts";
+import type { InvestigationState } from "./investigation.ts";
+
+// Anklage und Urteil (concept „Anklage und Urteil“). Where and before whom an accusation is heard
+// depends on the accused: every faction has its own court. The verdict follows evidence weight and
+// mood, not the truth alone, so the right one can walk free and the wrong one can hang.
+
+export const COURTS = ["kirche", "waage", "moor", "kreisrichter"] as const;
+export type Court = (typeof COURTS)[number];
+
+export const COURT_DE: Readonly<Record<Court, { name: string; counts: string }>> = {
+  kirche: { name: "Dorfversammlung in der Kirche, der Pfarrer leitet", counts: "Beweise und Kirchenblut: wer dort laut lügt, blutet." },
+  waage: { name: "Die Waage in der Mühle: Hamish Crowle wiegt Schuld gegen Beweise", counts: "Schriftstücke, Schulden, Geld. Wer Crowle etwas schuldet, wird geschont." },
+  moor: { name: "Das Moorurteil: nachts über den Bohlenweg", counts: "Vorher bewiesene Schuld, sonst entscheidet das Moor, und es irrt in einem von drei Fällen." },
+  kreisrichter: { name: "Der Kreisrichter, per Postkutsche, in der alten Wartehalle", counts: "Nur Sachspuren und Schriftstücke, kein Gerede. Dauert zwei Tage." },
+};
+
+const COURT_OF: Readonly<Record<string, Court>> = { "faction:kirchspiel": "kirche", "faction:muehle": "waage", "faction:moorleute": "moor", "faction:bahnleute": "kreisrichter" };
+
+export type Exhibit = { readonly what: string; readonly weight: number; readonly counted: boolean; /** Confession or Kirchenblut: settles it alone. */ readonly decisive?: boolean };
+
+export type Verdict = {
+  readonly accused: string;
+  readonly court: Court;
+  /** The investigator moved the case into the church, at a cost with the accused's faction. */
+  readonly movedToChurch: boolean;
+  readonly exhibits: readonly Exhibit[];
+  readonly weight: number;
+  readonly level: "high" | "medium" | "low";
+  readonly convicted: boolean;
+  /** Whether the accused really did it (GM only). */
+  readonly right: boolean;
+  readonly sentence: string;
+  /** What happened in court, in order. */
+  readonly story: readonly string[];
+  /** Consequences for later (Ruf, Rache, Rückforderung). */
+  readonly consequences: readonly string[];
+};
+
+export const courtOf = (v: Villager): Court => COURT_OF[v.faction] ?? "kirche";
+
+const HIGH = 9;
+const MEDIUM = 4;
+
+/** Mood of the case's people towards the accused: sum of their ties (negative: hated). */
+function mood(s: InvestigationState, accused: Villager): number {
+  return s.cast.participants
+    .filter((p) => p.id !== accused.id && !s.dead.has(p.id))
+    .map((p) => closeness(s.village.villagers.find((v) => v.id === p.id)!, accused))
+    .reduce((a, b) => a + b, 0);
+}
+
+export function hold(s: InvestigationState, accusedId: string, church: boolean): Verdict {
+  const byId = new Map(s.village.villagers.map((v) => [v.id as string, v]));
+  const accused = byId.get(accusedId)!;
+  const right = s.cast.participants.some((p) => p.id === accusedId && p.role === "culprit");
+  const own = courtOf(accused);
+  const court: Court = church ? "kirche" : own;
+  const movedToChurch = church && own !== "kirche";
+  const story: string[] = [];
+  const consequences: string[] = [];
+  const exhibits: Exhibit[] = [];
+  const materialOnly = court === "kreisrichter";
+
+  // Beweise: jede gedeutete Spur, die den Angeklagten nennt; selbsterklärende, die auf ihn passen.
+  for (const [id, r] of s.readings) {
+    const t = [...s.evidence.traces, ...s.forged].find((x) => x.id === id)!;
+    const fits = r.reader === "" ? t.pointsTo.includes(accusedId) : r.names.includes(accusedId);
+    if (!fits) {
+      // Die Verteidigung hält jede gefundene Spur dagegen, die nicht auf den Angeklagten passt.
+      if (t.kind === "physical" || t.kind === "body" || t.kind === "document") exhibits.push({ what: `Dagegen: ${t.text}`, weight: -Math.ceil(t.weight / 2), counted: true });
+      continue;
+    }
+    const gossip = t.kind === "statement";
+    const counted = !(materialOnly && (gossip || t.kind === "supernatural"));
+    // Je weniger Leute eine Spur nennt, desto mehr wiegt sie gegen jeden davon.
+    const named = r.reader === "" ? t.pointsTo.length : Math.max(1, r.names.length);
+    exhibits.push({ what: t.text, weight: Math.max(1, Math.round((t.weight * 3) / named)), counted });
+  }
+  for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId)) {
+    const w = l.kind === "alibi" ? 2 : l.kind === "accusation" ? 1 : l.kind === "lie" ? 1 : 0;
+    if (w === 0) continue;
+    exhibits.push({ what: l.text, weight: w, counted: !materialOnly });
+  }
+  if (s.seenPayments > 0) exhibits.push({ what: `Dagegen: Im Dorf erzählt man, der Ermittler kauft Aussagen (${s.seenPayments}× gesehen).`, weight: -s.seenPayments, counted: true });
+  if (s.verhoer.confessed.has(accusedId)) exhibits.push({ what: `${accused.name} hat gestanden.`, weight: 6, counted: true, decisive: true });
+
+  // Kirchenblut: in der Kirche blutet, wer laut lügt.
+  if (court === "kirche") {
+    if (right && !s.verhoer.confessed.has(accusedId)) {
+      if (accused.supernatural === "afflicted" && accused.capableOf.includes("curse")) story.push(`${accused.name} leugnet, und nichts geschieht. Wer einen Pakt hat, blutet vielleicht nicht.`);
+      else if (accused.temperament === "cold" || accused.temperament === "sly") story.push(`${accused.name} schweigt. Schweigen beweist nichts.`);
+      else {
+        story.push(`${accused.name} sagt laut: „Ich war es nicht.“ Dann läuft Blut aus der Nase, auf den Kirchenboden.`);
+        exhibits.push({ what: "Kirchenblut beim Leugnen.", weight: 5, counted: true, decisive: true });
+      }
+    } else if (!right) story.push(`${accused.name} sagt laut: „Ich war es nicht.“ Die Nase bleibt trocken.`);
+    // Wer falsch beschuldigt hat und dort als Zeuge aussagt, blutet.
+    for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId && x.kind === "accusation" && !x.true)) {
+      const w = byId.get(l.from)!;
+      story.push(`${w.name} wiederholt die Beschuldigung und blutet. Die Aussage fällt.`);
+      const ex = exhibits.findIndex((e) => e.what === l.text);
+      if (ex >= 0) exhibits.splice(ex, 1, { ...exhibits[ex]!, counted: false });
+    }
+    if (movedToChurch) consequences.push(`Das Lager ${s.village.factions.find((f) => f.id === accused.faction)?.name ?? accused.faction} nimmt dir übel, dass du ihm sein Gericht weggenommen hast.`);
+  }
+
+  const weight = exhibits.filter((e) => e.counted).reduce((a, e) => a + e.weight, 0);
+  // Drei Stützen: wer (Spuren), wie (Gelegenheit: ein geplatztes Alibi), und was alles schlägt (Geständnis, Kirchenblut).
+  const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi");
+  const decisive = exhibits.some((e) => e.counted && e.decisive === true);
+  const level = decisive || (weight >= HIGH && opportunity) ? "high" : weight >= HIGH || (opportunity && weight >= MEDIUM - 2) || weight >= MEDIUM + 2 ? "medium" : "low";
+  if (!opportunity && !decisive && weight >= HIGH) story.push("Viele Spuren, aber niemand kann sagen, wann der Angeklagte die Gelegenheit hatte.");
+  const m = mood(s, accused);
+  let convicted: boolean;
+
+  if (court === "waage") {
+    // Käuflich: wer Crowle etwas schuldet, wird geschont, wer ihm im Weg steht, nicht.
+    const crowle = s.village.villagers.find((v) => /Müller/.test(v.trade) && v.status === "alive");
+    const tie = crowle === undefined ? 0 : closeness(crowle, accused);
+    const owes = accused.bonds.some((b) => b.to === crowle?.id && b.kind === "owes");
+    if (crowle !== undefined) story.push(`${crowle.name} legt die Beweise auf die eine Schale, ${owes ? "einen Schuldschein" : "nichts"} auf die andere.`);
+    convicted = level === "high" ? !owes : level === "medium" ? tie <= 0 && !owes : tie <= -3;
+    if (owes && level === "high") story.push("Die Schale mit dem Schuldschein wiegt schwerer. Wer Crowle schuldet, gehört Crowle.");
+  } else if (court === "moor") {
+    story.push(`Nachts geht ${accused.name} über den Bohlenweg.`);
+    if (level === "high") convicted = true;
+    else {
+      // Ohne gute Beweise entscheidet das Moor und irrt in einem von drei Fällen.
+      const errs = s.rng() < 1 / 3;
+      convicted = errs ? !right : right;
+      if (errs) consequences.push("Das Moor hat sich geirrt. Es schuldet jetzt jemandem etwas.");
+    }
+    story.push(convicted ? "Auf halbem Weg gibt das Holz nach. Das Moor nimmt die Schuldigen." : "Am Morgen steht der Angeklagte am anderen Ufer, nass bis zur Brust. Das Moor hat ihn nicht gewollt.");
+  } else {
+    if (court === "kreisrichter") story.push("Der Kreisrichter liest nur, was man anfassen kann. Gerede und Gespenster legt er beiseite.");
+    if (level === "high") convicted = true;
+    else if (level === "medium") {
+      // Die Lager stimmen ab: das eigene dagegen, die Feinde dafür. Den Ausschlag gibt die Stimmung.
+      const enemy = s.village.factions.find((f) => f.hates === accused.faction);
+      story.push(`Die Lager stimmen ab. ${accused.name}s Leute stimmen gegen dich${enemy !== undefined ? `, ${enemy.name} dafür` : ""}.`);
+      convicted = m <= -3;
+    } else convicted = m <= -6;
+    if (level === "low" && convicted) story.push(`Die Beweise sind dünn, aber ${accused.name} ist verhasst. Das reicht.`);
+  }
+
+  const crime = s.cast.crime;
+  const sentence = !convicted ? "Freispruch." : crime === "murder" || crime === "curse" || crime === "disappearance" ? "Galgen am nächsten Morgen." : crime === "heartpiece" ? "Wachstube; der Besitzer rächt sich oft selbst." : "Verbannung aus Hagsend.";
+  if (convicted && !right) {
+    consequences.push("Ein Unschuldiger ist verurteilt. Fliegt es in einem späteren Fall auf, fordert der Kreisrichter das Honorar zurück, plus die Hälfte als Strafe, und die Familie wird zur Gefahr.");
+    if (crime === "murder" || crime === "curse" || crime === "disappearance") consequences.push("Eine Nacht bleibt, in der neue Beweise das Urteil noch kippen könnten.");
+  }
+  // Fehde: wer am Verurteilten hing, vergisst es nicht. Beim Herzstück rächt sich der Besitzer oft selbst.
+  if (convicted) {
+    const avengers = s.village.villagers.filter((x) => x.status === "alive" && x.id !== accusedId && !s.dead.has(x.id) && (x.bonds.some((b) => b.to === accusedId && (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3) || x.protects.some((p) => p.who === accusedId)));
+    if (avengers.length > 0) consequences.push(`Rache: ${avengers.map((x) => x.name).join(", ")} ${avengers.length === 1 ? "wird" : "werden"} dir das heimzahlen, ${right ? "auch wenn das Urteil stimmt" : "und diesmal zu Recht"}. Daraus kann ein späterer Fall werden.`);
+    if (s.cast.target !== null) {
+      const owner = byId.get(s.cast.target.owner)!;
+      if (owner.temperament === "hard" || owner.temperament === "mad") consequences.push(`${owner.name} wartet nicht auf die Wachstube und rächt sich selbst. Das wird ein eigener Folgefall.`);
+    }
+  }
+  if (convicted) consequences.push("Der Kreisrichter schickt das Honorar für ein Urteil, auch für ein falsches.");
+  if (!convicted && right) consequences.push("Der Täter ist frei und weiß jetzt, dass du ihn kennst.");
+  if (!convicted && !right) consequences.push(`${accused.name} vergisst diese Anklage nicht.`);
+  return { accused: accusedId, court, movedToChurch, exhibits, weight, level, convicted, right, sentence, story, consequences };
+}
