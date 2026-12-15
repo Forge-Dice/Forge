@@ -6,6 +6,7 @@ import type { Occasion } from "../village/voice/blocks.ts";
 import { escape, layout } from "./web-page.ts";
 import { COURT_DE, courtOf } from "../village/trial.ts";
 import { GIFTS, infoPrice } from "../village/purse.ts";
+import { BAND_DE, bandOf } from "../village/sects.ts";
 
 // Ermittlung page of the case tester: a whole case with clock, places, traces and the notebook.
 // Like /dorf/verhoer it keeps no state: every link carries the action list, the server replays it.
@@ -75,7 +76,7 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
     const m = moonOn(s.moonAge, s.runDay + i);
     return `<span title="Tag ${i + 1}${m.phase === "new" ? ": Neumond, Nachtzug 0:14" : ""}">${m.symbol}</span>`;
   }).join("");
-  const head = `<section class="card"><p class="clock"><b>${escape(clockText(s.t))}</b>${exhausted(s) ? " · <b>übermüdet</b>" : ""}</p>
+  const head = `<section class="card"><p class="clock"><b>${escape(clockText(s.t))}</b>${exhausted(s) ? " · <b>übermüdet</b>" : ""}${s.wounded ? " · <b>verletzt</b> (Suchen dauert länger)" : ""}</p>
 <p>Mondkalender, Tag 1 bis 7: <span class="moon">${moon}</span> <span class="muted">(● Neumond: Nachtzug um 0:14)</span></p>
 <p class="lead-ink">${escape(s.evidence.report.text)}</p>
 ${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}` : ""}
@@ -93,6 +94,14 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     })
     .join("");
 
+  const sectName = (id: string) => s.village.sects.find((x) => x.id === id)?.name ?? id;
+  const sectActs = (id: string) => {
+    if (s.exposedMembers.has(id)) return `<p class="meta">entlarvt: ${escape(sectName(byId.get(id)!.sect ?? ""))}</p>`;
+    const sign = s.signs.get(id);
+    const signLine = sign !== undefined ? `<p class="meta">Zeichen: ${escape(s.village.sects.find((x) => x.id === sign)?.sign ?? "")}</p>` : "";
+    if (s.ended !== null || s.dead.has(id)) return signLine;
+    return `${signLine}<details><summary class="muted">Öffentlich entlarven als …</summary><div class="acts">${s.village.sects.map((x) => btn({ kind: "expose", who: id, sect: x.id }, x.name)).join("")}</div></details>`;
+  };
   const payLabel = (w: string) => (w === "coin" ? "Schilling" : w === "favour" ? "Gefallen" : w.startsWith("gossip:") ? `Gerede #${w.slice(7)}` : (GIFTS.find((g) => g.id === w)?.name ?? w));
   const payActs = (id: string) => {
     const v = byId.get(id)!;
@@ -126,7 +135,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
       return `<section class="card person${closed ? " closed" : ""}"><h3>${escape(v.name)}</h3>
 <p class="meta">${escape(v.trade)} · ${v.sex === "f" ? "Frau" : "Mann"}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)}</p>
 <p class="meta">${escape(status)}</p>
-${closed ? "" : `<div class="acts">${asks}${presses}</div>${payActs(id)}`}${accuseActs(id)}</section>`;
+${closed ? "" : `<div class="acts">${asks}${presses}</div>${payActs(id)}`}${sectActs(id)}${accuseActs(id)}</section>`;
     })
     .join("");
 
@@ -157,7 +166,7 @@ ${closed ? "" : `<div class="acts">${asks}${presses}</div>${payActs(id)}`}${accu
       : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEV_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
 
   const what = (a: Action) =>
-    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} deutet ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.until === "evening" ? "Warten" : "Schlafen";
+    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} deutet ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.until === "evening" ? "Warten" : "Schlafen";
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`
@@ -168,7 +177,7 @@ ${closed ? "" : `<div class="acts">${asks}${presses}</div>${payActs(id)}`}${accu
   const status = (t: Trace) => (s.destroyed.has(t.id) ? "vernichtet" : s.found.has(t.id) ? "gefunden" : t.decaysAt !== null && s.t >= t.decaysAt ? "verfallen" : "liegt");
   const source = (t: Trace) => (t.source.kind === "crime" ? `Tat, Kette ${t.chain}` : t.source.kind === "secret" ? `Nebenspur: Geheimnis „${t.source.secretId}“ von ${name(t.source.person)}` : `gefälscht von ${name(t.source.by)}`);
   const gm = `<details class="card gm"><summary>Spielleitung</summary>
-<p>Täter: ${escape(culprits.join(" und "))}. Frist des Täters: ${escape(clockText(s.deadline))}. Gewarnt seit dem letzten Abend: ${s.heat}×. Furcht im Dorf: ${s.fear}/${s.mobAt} (dann kommt der Mob).</p>
+<p>Täter: ${escape(culprits.join(" und "))}. Frist des Täters: ${escape(clockText(s.deadline))}. Gewarnt seit dem letzten Abend: ${s.heat}×. Furcht im Dorf: ${s.fear}/${s.mobAt} (dann kommt der Mob). Sektengunst: ${escape(s.village.sects.map((x) => `${x.name} ${s.favour.get(x.id) ?? 0}`).join(", "))}.</p>
 ${s.ended?.verdict !== undefined ? `<p>Urteil ${s.ended.verdict.convicted ? "Schuldspruch" : "Freispruch"}, Angeklagter ${s.ended.verdict.right ? "war der Täter" : "war unschuldig"}.</p>` : ""}
 <p>Ketten: ${s.evidence.chains.map((c) => `${c.id} = ${escape(c.label)} (${escape(c.fits.map(name).join(", "))})`).join(" · ")}</p>
 <p>Offene Verdächtige nach jeder Spur, billigste zuerst: ${s.evidence.openCurve.join(" → ")} (von ${s.evidence.suspects.length})</p>
@@ -190,6 +199,12 @@ ${head}
 <h2>Notizbuch</h2>
 <div class="grid">${people}</div>
 <section class="card"><h2>Deine Druckmittel</h2>${lev}</section>
+<section class="card"><h2>Sekten</h2><ul>${s.village.sects
+    .map((x) => {
+      const f = s.favour.get(x.id) ?? 0;
+      return `<li><b>${escape(x.name)}</b>: ${escape(BAND_DE[bandOf(f)])}${s.sectsKnown.has(x.id) ? ` · ihr Zeichen: ${escape(x.sign)}` : ""}${f < 0 && s.ended === null ? ` ${btn({ kind: "appease", sect: x.id }, "Gefallen tun (3 Std.)")}` : ""}</li>`;
+    })
+    .join("")}</ul><p class="muted">Wer ein Mitglied entlarvt, macht sich die Sekte zum Feind und ihre Feinde zu Freunden. Vor einem Mord kommt immer eine Warnung.</p></section>
 <section class="card"><h2>Verlauf</h2>${log}</section>
 ${gm}
 </main>`,

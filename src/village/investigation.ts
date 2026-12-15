@@ -6,6 +6,7 @@ import { closeness } from "./reaction.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import type { Bank } from "./voice/blocks.ts";
 import { COURT_DE, hold, type Verdict } from "./trial.ts";
+import { ATTACK, bandOf, exposeEffect, MURDER, SECT_ENEMIES, WARNING } from "./sects.ts";
 import { EVIDENCE_PRICE, FEE, GIFTS, giftEffect, infoPrice, priceOf, SEEN, START_PURSE, wealthOf } from "./purse.ts";
 
 // Ermittlung (investigation): one case as the player works it. It wraps the interrogation
@@ -33,6 +34,10 @@ export type Action =
   | { readonly kind: "pay"; readonly who: string; readonly with: string }
   /** Sell a found trace to someone (worth money only to the one it hurts). */
   | { readonly kind: "sell"; readonly trace: string; readonly to: string }
+  /** Name someone publicly as a member of a sect. */
+  | { readonly kind: "expose"; readonly who: string; readonly sect: string }
+  /** Do a favour for a sect to win back its favour (3 hours). */
+  | { readonly kind: "appease"; readonly sect: string }
   /** Answer the culprit's bribe. */
   | { readonly kind: "bribe"; readonly accept: boolean };
 
@@ -42,7 +47,7 @@ export type Reading = { readonly reader: string; readonly text: string; readonly
 
 export type CulpritMove = { readonly t: number; readonly text: string };
 
-export type CaseEnd = { readonly t: number; readonly kind: "fled" | "verdict" | "dropped" | "mob" | "deal"; readonly text: string; readonly verdict?: Verdict };
+export type CaseEnd = { readonly t: number; readonly kind: "fled" | "verdict" | "dropped" | "mob" | "deal" | "murdered"; readonly text: string; readonly verdict?: Verdict };
 
 export type InvestigationState = {
   readonly cast: Cast;
@@ -70,6 +75,14 @@ export type InvestigationState = {
   readonly sold: Set<string>;
   /** The culprit's offer, if he made one. */
   bribe: number | null;
+  /** Favour of each sect towards the investigator (-6..5). */
+  readonly favour: Map<string, number>;
+  /** Signs the investigator noticed on people (person → sect), and sects whose sign he can read. */
+  readonly signs: Map<string, string>;
+  readonly sectsKnown: Set<string>;
+  readonly warned: Set<string>;
+  readonly exposedMembers: Set<string>;
+  wounded: boolean;
   /** Fear in the village: every night without an accusation and every new victim raise it. */
   fear: number;
   readonly mobAt: number;
@@ -121,6 +134,12 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     seenPayments: 0,
     sold: new Set(),
     bribe: null,
+    favour: new Map(village.sects.map((x) => [x.id as string, 0])),
+    signs: new Map(),
+    sectsKnown: new Set(),
+    warned: new Set(),
+    exposedMembers: new Set(),
+    wounded: false,
     fear: 0,
     mobAt: 3 + Math.floor(prng(cast.seed ^ 0x30b)() * 3),
     lastEvening: -1,
@@ -147,7 +166,7 @@ export function placeOpen(s: InvestigationState, p: Place): string | null {
 }
 
 function learn(s: InvestigationState, ids: readonly string[], effects: string[]): void {
-  const fresh = ids.filter((id) => !s.known.has(id) && s.cast.participants.some((p) => p.id === id));
+  const fresh = [...new Set(ids)].filter((id) => !s.known.has(id) && s.cast.participants.some((p) => p.id === id));
   for (const id of fresh) s.known.add(id);
   if (fresh.length > 0) effects.push(`Neu im Notizbuch: ${fresh.map((id) => person(s, id).name).join(", ")}.`);
 }
@@ -176,9 +195,12 @@ function culpritEvening(s: InvestigationState, effects: string[]): void {
     return;
   }
   if (s.fear === s.mobAt - 1) effects.push("In der Taverne wird nicht mehr geflüstert. Sie wollen einen Namen, und zwar bald.");
-  if (s.heat === 0) return;
+  sectsEvening(s, effects);
+  if (s.ended !== null || s.heat === 0) return;
   const lead = leadOf(s.cast);
   const v = person(s, lead);
+  // Ist der Täter in einer Sekte, nimmt die Sekte übel, dass du ihm nahe kommst.
+  if (v.sect !== null) s.favour.set(v.sect, Math.max(-6, (s.favour.get(v.sect) ?? 0) - 1));
   s.deadline = Math.max(s.t + 60, s.deadline - HEAT_STEP * Math.min(s.heat, 2));
   s.heat = 0;
   effects.push("Abends in der Taverne reden sie über deine Fragen. Jemand hört sehr genau zu.");
@@ -218,6 +240,48 @@ function culpritEvening(s: InvestigationState, effects: string[]): void {
     };
     s.forged.push(forged);
     s.moves.push({ t: s.t, text: `${v.name} schiebt ${enemy.name} eine Spur unter (${forged.id}).` });
+  }
+}
+
+/** Every evening each sect acts on its favour: hints, warnings, attacks, murder. */
+function sectsEvening(s: InvestigationState, effects: string[]): void {
+  for (const sect of s.village.sects) {
+    const f = s.favour.get(sect.id) ?? 0;
+    const band = bandOf(f);
+    const protector = (SECT_ENEMIES[sect.id] ?? []).find((e) => (s.favour.get(e) ?? 0) >= 3);
+    if (band === "high") {
+      // Ein Hinweis mit dem Zeichen: eine gefundene, ungedeutete Täterspur wird gedeutet.
+      const t = allTraces(s).find((x) => x.source.kind === "crime" && s.found.has(x.id) && !s.readings.has(x.id));
+      if (t !== undefined) {
+        s.readings.set(t.id, { reader: "", text: `${t.reading} (Ein Zettel mit dem Zeichen: ${sect.sign})`, names: [...t.pointsTo], lied: false });
+        learn(s, t.pointsTo, effects);
+        effects.push(`Unter deiner Tür ein Zettel, gezeichnet: ${sect.sign} Jemand meint es gut mit dir.`);
+      }
+      continue;
+    }
+    if (band === "neutral") continue;
+    if (!s.warned.has(sect.id) || band === "low") {
+      if (!s.warned.has(sect.id)) {
+        s.warned.add(sect.id);
+        effects.push(WARNING[sect.id] ?? `Eine Warnung: ${sect.sign}`);
+        s.moves.push({ t: s.t, text: `${sect.name} warnt dich.` });
+      }
+      continue;
+    }
+    if (protector !== undefined) {
+      effects.push(`Etwas sollte dir heute Nacht zustoßen, aber ${s.village.sects.find((x) => x.id === protector)?.name ?? "jemand"} stand dazwischen.`);
+      continue;
+    }
+    if (band === "very_low" && !s.wounded) {
+      s.wounded = true;
+      effects.push(ATTACK[sect.id] ?? "Ein Anschlag. Du bist verletzt.");
+      s.moves.push({ t: s.t, text: `${sect.name} verletzt dich.` });
+    } else if (band === "bottom") {
+      s.ended = { t: s.t, kind: "murdered", text: `${MURDER[sect.id] ?? "Du stirbst."} Der Run ist vorbei.` };
+      s.moves.push({ t: s.t, text: `${sect.name} ermordet dich.` });
+      effects.push(s.ended.text);
+      return;
+    }
   }
 }
 
@@ -269,7 +333,7 @@ function search(s: InvestigationState, placeId: PlaceId, effects: string[]): str
   if (p === undefined) return "(diesen Ort gibt es in diesem Fall nicht)";
   const closed = placeOpen(s, p);
   if (closed !== null) return `(${p.name}: ${closed})`;
-  advance(s, s.t + p.minutes, effects);
+  advance(s, s.t + (s.wounded ? Math.round(p.minutes * 1.5) : p.minutes), effects);
   if (s.ended !== null) return "(zu spät)";
   const here = allTraces(s).filter((t) => t.place === placeId && !s.found.has(t.id));
   const lines: string[] = [];
@@ -310,6 +374,7 @@ function read(s: InvestigationState, traceId: string, readerId: string, effects:
     text = `${t.reading.split(".")[0]}.`;
   }
   s.readings.set(t.id, { reader: readerId, text, names, lied: lies });
+  if (t.feature.startsWith("sect:")) s.sectsKnown.add(t.feature);
   if (names.some((id) => isCulprit(s, id))) s.heat++; // wer herumfragt, wessen Spur das ist, warnt ihn
   learn(s, names, effects);
   const who = names.map((id) => person(s, id).name);
@@ -388,6 +453,25 @@ function pay(s: InvestigationState, who: string, means: string, effects: string[
   return e.text;
 }
 
+function expose(s: InvestigationState, who: string, sectId: string, effects: string[]): string {
+  const sect = s.village.sects.find((x) => x.id === sectId);
+  if (sect === undefined || !s.known.has(who) || s.dead.has(who)) return "(so kannst du niemanden entlarven)";
+  if (s.exposedMembers.has(who)) return "(das weiß das Dorf schon)";
+  const v = person(s, who);
+  advance(s, s.t + 30, effects);
+  if (s.ended !== null) return "(zu spät)";
+  s.verhoer.closed.add(who);
+  s.fear++;
+  if (v.sect === sectId) {
+    s.exposedMembers.add(who);
+    exposeEffect(s.favour, sectId);
+    effects.push(`${sect.name} wird dir das nicht verzeihen. Ihre Feinde schon.`);
+    return `Du sagst es laut, in der Taverne: ${v.name} gehört zu ${sect.name}. Es wird sehr still. ${sect.fear}`;
+  }
+  s.favour.set(sectId, Math.max(-6, (s.favour.get(sectId) ?? 0) - 1));
+  return `Du sagst es laut: ${v.name} gehört zu ${sect.name}. Niemand glaubt dir, und ${v.name} redet nie wieder mit dir.`;
+}
+
 function sell(s: InvestigationState, traceId: string, to: string, effects: string[]): string {
   const t = allTraces(s).find((x) => x.id === traceId);
   if (t === undefined || !s.found.has(traceId) || s.sold.has(traceId)) return "(diese Spur hast du nicht)";
@@ -423,8 +507,15 @@ export function step(s: InvestigationState, action: Action): Entry {
   if (action.kind === "ask" || action.kind === "press") {
     if (!s.known.has(action.who)) return done("(diese Person kennst du noch nicht)");
     if (s.dead.has(action.who)) return done("(tot)", action.who);
+    const first = ![...s.verhoer.asked].some((k) => k.startsWith(`${action.who}|`));
     const r = act(s.verhoer, action);
     effects.push(...r.effects);
+    const met = person(s, action.who);
+    if (first && met.sect !== null && !s.signs.has(met.id) && s.rng() < 0.5) {
+      s.signs.set(met.id, met.sect);
+      const sign = s.village.sects.find((x) => x.id === met.sect)?.sign ?? "";
+      effects.push(`Dir fällt etwas auf: ${sign.charAt(0).toLowerCase()}${sign.slice(1)}`);
+    }
     // Wen die Antwort nennt, steht danach im Notizbuch.
     const ans = action.kind === "ask" ? s.verhoer.reactions.get(action.who)?.answers.find((a) => a.occasion === action.occasion) : undefined;
     const named = [ans?.about?.suspect, ans?.about?.person, ans?.about?.witness].filter((x): x is string => x !== undefined);
@@ -438,6 +529,16 @@ export function step(s: InvestigationState, action: Action): Entry {
   }
   if (action.kind === "search") return done(search(s, action.place, effects));
   if (action.kind === "buy") return done(buy(s, action.gift, effects));
+  if (action.kind === "expose") return done(expose(s, action.who, action.sect, effects), action.who);
+  if (action.kind === "appease") {
+    const sect = s.village.sects.find((x) => x.id === action.sect);
+    if (sect === undefined) return done("(diese Sekte gibt es nicht)");
+    if ((s.favour.get(sect.id) ?? 0) >= 0) return done(`(${sect.name} schuldet dir nichts und du ihr nichts)`);
+    advance(s, s.t + 180, effects);
+    if (s.ended !== null) return done("(zu spät)");
+    s.favour.set(sect.id, (s.favour.get(sect.id) ?? 0) + 2);
+    return done(`Du tust ${sect.name} einen Gefallen, über den du nie reden wirst. ${sect.ritual.split(".")[0]}. Die Gunst steigt.`);
+  }
   if (action.kind === "pay") return done(pay(s, action.who, action.with, effects), action.who);
   if (action.kind === "sell") return done(sell(s, action.trace, action.to, effects), action.to);
   if (action.kind === "bribe") {
@@ -508,6 +609,8 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "pay") return `z:${slug(a.who)}:${a.with.replace(":", "-")}`;
       if (a.kind === "sell") return `v:${a.trace}:${slug(a.to)}`;
       if (a.kind === "bribe") return a.accept ? "b:ja" : "b:nein";
+      if (a.kind === "expose") return `e:${slug(a.who)}:${a.sect.replace(/^sect:/, "")}`;
+      if (a.kind === "appease") return `g:${a.sect.replace(/^sect:/, "")}`;
       return a.until === "evening" ? "w:abend" : "w:schlaf";
     })
     .join(",");
@@ -544,6 +647,10 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
     if (z !== null) out.push({ kind: "pay", who: `villager:${z[1]}`, with: z[2]!.replace("-", ":") });
     const v = /^v:([sf][0-9]{1,3}):([a-z0-9-]{1,64})$/.exec(part);
     if (v !== null) out.push({ kind: "sell", trace: v[1]!, to: `villager:${v[2]}` });
+    const e = /^e:([a-z0-9-]{1,64}):([a-z0-9_-]{1,64})$/.exec(part);
+    if (e !== null) out.push({ kind: "expose", who: `villager:${e[1]}`, sect: `sect:${e[2]}` });
+    const g = /^g:([a-z0-9_-]{1,64})$/.exec(part);
+    if (g !== null) out.push({ kind: "appease", sect: `sect:${g[1]}` });
     if (part === "b:ja") out.push({ kind: "bribe", accept: true });
     if (part === "b:nein") out.push({ kind: "bribe", accept: false });
     if (part === "w:abend") out.push({ kind: "wait", until: "evening" });
