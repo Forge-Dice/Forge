@@ -1,0 +1,173 @@
+{
+  "tier": "core",
+  "name": "Temperance Sherratt",
+  "sex": "f",
+  "age": 39,
+  "trade": "Kranzbinderin",
+  "home": "Stallwohnung am Friedhofstor",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "anzahlung",
+      "text": "Zieht weiße Rosen auf der Grabstelle, die ihr Mann erst den Quicks und dann den Rawdons verkauft hat. Schickte beiden Familien einen Lageplan, einmal von der Pforte und einmal von der Mauer aus gezeichnet. Auf beiden Entwürfen aus Butter sitzt dasselbe Wappen der Sterbekasse. Am Stein steht noch der Schwanz vom Q unter der neuen Inschrift.",
+      "severity": 5,
+      "knownBy": [
+        "villager:uriah-sherratt",
+        "villager:gilbert-haxby",
+        "villager:winnie-sherratt"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "dank",
+      "text": "Hörte beim Begräbnis des Holzhändlers die drei Schläge aus der Kiste. Ihr Schwiegervater hatte ihr den Erlass längst gezeigt. Sie wollte Seth am Ärmel halten und fasste daneben. Vor Dunnage sagte sie, sie habe mit dem Kranz gegen den Deckel gestoßen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:seth-sherratt",
+        "villager:william-sherratt"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "rauchopfer",
+      "text": "Gibt dem Pfeifenmacher für den ersten Zug die Blüten von den frischen Gräbern. Behält von jeder Lieferung eine Probe. Ein Mann, der schon fort sein wollte, rauchte noch eine Woche später ihre Nelken. Fürs Schweigen ließ sie sich von ihm das ganze Dach der Stallwohnung flicken.",
+      "severity": 3,
+      "knownBy": [
+        "villager:lionel-harbottle",
+        "villager:isabel-jopling"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Von der Pforte aus sieht man den andern Stock nicht. Die beiden sehen sich so ähnlich, ich muss selber immer an den Blättern reiben.",
+    "protects": "anzahlung"
+  },
+  "quirks": [
+    {
+      "text": "Hat für die erste Beerdigung auf der doppelten Stelle einen Steckling im Topf bereit. Dem anderen Haus will sie ihn als Anzahlung auf die Auferstehung schicken. Die Schleife wendet sie morgens und abends.",
+      "behaviour": "Sagt man ihr, der Bäcker liege im Sterben, dreht sie den Namen der Schmiedsfamilie nach außen. Auf der Rückseite stehen schon die Quicks. Legt man Gilberts Butterproben dazu, zeigt sie auf dem Plan, wo beide Steine hinmüssten."
+    },
+    {
+      "text": "Probiert jede Kranzschleife am eigenen Hals wie einen Sonntagskragen an und lässt sich die letzten Worte vom Kunden ins Ohr sagen. Bei „unvergessen“ kommen ihr die Tränen.",
+      "behaviour": "Wartet man, bis sie sich die Augen abgetupft hat, holt sie die erste Schleife für denselben Toten. Auf der des Gläubigers steht in Williams Schrift „Schuldenfrei“."
+    }
+  ],
+  "voice": {
+    "syntax": "Nimmt einen Wunsch entgegen, wiederholt das zärtlichste Wort daraus und sucht dann nach einem kleinen Trost.",
+    "favouriteWord": "Ein bisschen davon.",
+    "tic": "Zupft beim Schlucken einen Dorn vom Stiel und legt ihn sorgsam beiseite.",
+    "addressesInvestigatorAs": "lieber Freund",
+    "sampleLines": [
+      "Für immer, hast du gesagt? Immer. Das geht noch auf die Schleife, wenn ich ein bisschen vom Namen wegnehm.",
+      "Die weißen halten bis Sonntag, lieber Freund. Komm, ich bind dir zwei extra für daheim.",
+      "Gib mir die Hand. Jetzt haben wir uns beide an derselben Stelle gestochen."
+    ]
+  },
+  "voiceRules": {
+    "address": "lieber Freund",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ach, wart."
+    ],
+    "suffixes": [
+      "Ich leg dir was dazu."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Setzt den Topf zwischen die zwei Pläne und legt einen Finger auf jede Zeichnung. Erzählt, was Uriah kassiert hat, und fragt, ob man dem zweiten Haus bis zur Blüte Zeit lassen könnte.",
+  "patience": 9,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:mary-newbold",
+      "cause": "Mary lieferte ihr die getrockneten Birnen für den Leichenschmaus des Holzhändlers und sagte mitten beim Essen, er habe sich vor der Tür über das lange Warten beklagt. Seth konnte eine Woche nichts schlucken."
+    },
+    {
+      "with": "villager:gilbert-haxby",
+      "cause": "Er hat ihr für das übrig gebliebene Q die volle Arbeit berechnet. Jetzt will er es auch noch ein drittes Mal bezahlt haben, um den kleinen Schwanz zu entfernen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:winnie-sherratt",
+      "why": "Winnie gießt den ganzen Rosenstock, wenn der Mutter die Hände zittern. Fragt Gall nach dem Blau, sagt Temperance, das komme bei weißen Rosen im zweiten Jahr."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:william-sherratt",
+      "kind": "family",
+      "strength": 4,
+      "note": "Unter dem Stuhl des Schwiegervaters hat sie den Erlass glattgestrichen. Es war schon ein Loch im Papier, wo er immer mit dem Daumen prüft, ob es noch da ist."
+    },
+    {
+      "to": "villager:uriah-sherratt",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Mann hat ihr einen Rosengarten versprochen, als sie noch beide zu Fuß zum Friedhof gingen. Mit dem zweiten Kaufpreis hat er ihr den ersten Stock bezahlt."
+    },
+    {
+      "to": "villager:seth-sherratt",
+      "kind": "family",
+      "strength": 2,
+      "note": "Dem Schwager steckt sie vor jedem Gang die Nelken an. Die Stiele bindet sie so kurz, dass sie beim Gehen nicht gegen das Holz schlagen."
+    },
+    {
+      "to": "villager:winnie-sherratt",
+      "kind": "family",
+      "strength": 5,
+      "note": "Mit der Tochter teilt sie nach der Arbeit das letzte bisschen Rosensalbe. Wenn Winnie schon schläft, streicht sie ihr die Finger einzeln ein."
+    },
+    {
+      "to": "villager:lionel-harbottle",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Er holt die Blüten nach dem Abendläuten. An Nelken und Rosmarin kann sie seine Pfeifen noch auf die Woche genau auseinanderhalten."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "weiss",
+      "kind": "place",
+      "name": "das Rosenbeet an der Friedhofsmauer",
+      "text": "Für den ersten Stock hat sie den harten Boden mit dem Suppenlöffel aufgemacht. Winnie saß dabei und legte jeden Regenwurm in den Schatten.",
+      "strength": 5
+    },
+    {
+      "id": "futter",
+      "kind": "object",
+      "name": "der Schal mit dem grünen Futter",
+      "text": "Aus den übrig gebliebenen Schleifen ihrer ersten Aufträge genäht. Wickelt sie ihn eng, hat sie die besten Wünsche aus drei Häusern warm an den Ohren.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Tiegel Rosensalbe für vier Hände",
+    "favourAsk": "Reib mir unten an der Grabplatte den Rest vom ersten Buchstaben mit Kohle auf Papier ab. Nimm Winnie mit, sie kennt die Stelle."
+  }
+}

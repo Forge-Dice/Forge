@@ -1,0 +1,180 @@
+{
+  "tier": "core",
+  "name": "Miriam Nettleby",
+  "sex": "f",
+  "age": 79,
+  "trade": "Schäferwitwe",
+  "home": "Ofenstube im Kreidehof",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "taub",
+      "text": "Hört jedes Wort, wenn die Familie abends über ihren Kopf hinweg das Erbe verteilt. Hat den Pachtbrief für die beste Weide schon an Nora abgetreten. Phineas hat genau die Weide dem Müller als Sicherheit versprochen. Sie lässt ihn noch jeden Abend die Größe nachrechnen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:pearl-nettleby",
+        "villager:nora-nettleby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "linkes-horn",
+      "text": "Trug das linke Horn von Tollers roter Kuh schon eine Woche vor dem angeblichen Diebstahl als Hörrohr. Um den Griff hatte der Schlachter die lederne Ohrmarke der Kuh gewickelt. Für ihr Schweigen verlangte sie den Erlass der Fleischrechnung vom Kreidehof. Den Viehhändler ließen sie mit dem Brandmal heimgehen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:reginald-melling",
+        "villager:patience-melling"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "letztes-wort",
+      "text": "Bat Edith nach der letzten Wäsche ihres Mannes, noch einmal seine Hand halten zu dürfen. „Der Junge soll nichts erben“, sagte er in dieser Nacht zu ihr. Auf dem Heimweg sprach Miriam den Satz für Edith noch einmal nach. Als Phineas die Tür öffnete, verschluckte Miriam das Wort „nichts“.",
+      "severity": 3,
+      "knownBy": [
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Seit dem Winter mit dem vielen Schnee hör ich bloß noch im linken Knie was. Und da musst du schon ordentlich dran klopfen.",
+    "protects": "taub"
+  },
+  "quirks": [
+    {
+      "text": "Hält beim Verteilen des Erbes das Hörrohr ans Knie. Hier lag zu Lebzeiten der Kopf ihres Mannes. Von Zeit zu Zeit widerspricht er noch.",
+      "behaviour": "Legt man einen warmen Ziegel aufs Knie, bleibt das Knacken aus. Beim Wörtchen „Weide“ antwortet sie trotzdem, noch ehe der Sprecher den Mund ans Rohr bringt."
+    },
+    {
+      "text": "Lässt ihre künftigen Erben die guten Sachen im Haus probeweise forttragen. Jeden Morgen ruft sie die Stücke zum Frühstück, und wer eins hat, muss damit wiederkommen.",
+      "behaviour": "Bleibt die Ofenbank aus, will sie die Urkunde aus dem ausgehöhlten Bein zurück. Der Überbringer kann sehen, wessen Name auf dem Pachtbrief wirklich steht."
+    }
+  ],
+  "voice": {
+    "syntax": "Versteht die wichtigste Silbe absichtlich falsch und fragt beim Unwichtigen mit großer Genauigkeit nach.",
+    "favouriteWord": "Wie bitte?",
+    "tic": "Dreht das Rohr langsam vom Ohr weg, sobald es um Geld geht.",
+    "addressesInvestigatorAs": "mein Täubchen",
+    "sampleLines": [
+      "Eine Kuh? Wie bitte? Ach, ein Schuh. Na, den linken hab ich seit Donnerstag.",
+      "Du musst schon zu meinem Mann runterreden, mein Täubchen. Ich bin bloß das Knie.",
+      "Die Kommode ist an Nora gegangen. Hoffentlich denkt sie dran, dass die Schubladen bei mir frühstücken."
+    ]
+  },
+  "voiceRules": {
+    "address": "mein Täubchen",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Wie bitte?"
+    ],
+    "suffixes": [
+      "Etwas lauter, wenn’s geht."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "threat",
+      "violence"
+    ],
+    "replace": [
+      {
+        "from": "Ohr",
+        "to": "Knie"
+      }
+    ]
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Nimmt das Rohr vom Knie, erklärt die ganze Aussage zur Ansicht ihres Mannes und schickt den Ermittler an sein Grab. Den Griff mit dem Ohrzeichen hat sie dabei fest in der Faust.",
+  "patience": 10,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:olive-mowbray",
+      "cause": "Ausgerechnet bei der Grenzbesichtigung rief Olive ihre Gänse zur neuen Tränke. Sie folgten dem Mädchen, der Feldmesser folgte den Gänsen, und jetzt gehört die Hälfte von Miriams alter Tränke dem Dornhof."
+    },
+    {
+      "with": "villager:reginald-melling",
+      "cause": "Seit der letzten Mahnung stehen auf der Fleischrechnung auch zwölf Rinderköpfe. Er nennt es Gerichtskosten. Sie hat ihm den Brief mit einem Ohr voll Schmalz zurückgeschickt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nora-nettleby",
+      "why": "Als Nora abends mit beiden Füßen an den Spinnrädern saß, hat sie der Schwiegermutter trotzdem das Garn für die warmen Strümpfe zurechtgelegt. Für so eine Frau hört Miriam ganze Besichtigungen lang nichts."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:phineas-nettleby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Sohn wies ihr am Abend nach der Beerdigung den Platz an der kalten Ofenseite zu. Sie hat die Bank seitdem jeden Morgen um eine Handbreit weiter zum Feuer geschoben. Jetzt steht sein Stuhl draußen."
+    },
+    {
+      "to": "villager:nora-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Schwiegertochter weiß, welches Bein der Ofenbank lose ist. Die beiden haben den neuen Pachtbrief gemeinsam hineingeschoben."
+    },
+    {
+      "to": "villager:oliver-nettleby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ehe der Enkel mit der Wolle ins Kloster geht, streift sie ihre grauen Haare von seinem Kragen. An ihr soll der Bund einmal die Zähne verlieren."
+    },
+    {
+      "to": "villager:margaret-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihre Enkelin hat ihr das Lamm mit den beiden Köpfen gezeigt. Miriam hat ihr empfohlen, beim Eintritt für beide zu kassieren."
+    },
+    {
+      "to": "villager:pearl-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Bei Pearl hört sie ein Flüstern aus dem Stall. Die Enkelin setzt sich zu ihr und singt so leise, dass beide ihr Geheimnis behalten."
+    },
+    {
+      "to": "villager:edith-scrope",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Edith gab ihr die Hand des Toten und ging dann selber mit der Suppe nach draußen. Miriam schickt ihr immer die erste Schur für ein warmes Unterbett."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "rohr",
+      "kind": "object",
+      "name": "das Hörrohr vom linken Horn",
+      "text": "Die lederne Ohrmarke am Griff scheuert sich langsam durch. Die Nummer der Roten hat sie von innen nachgestickt. In die weite Öffnung passt auf den Punkt genau der Knauf vom Stock ihres Mannes.",
+      "strength": 5
+    },
+    {
+      "id": "ofenbank",
+      "kind": "place",
+      "name": "die Nische hinter der Ofenbank",
+      "text": "Dort schlief das erste Lamm, das ihr Mann mit in die Stube holte. Wenn es im Frühjahr blökt, rückt sie noch heute ein Stück zur Seite.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein gestrickter Kniewärmer mit einem Loch für die Kniescheibe",
+    "favourAsk": "Leg eine Hand auf die Ofenbank und lies Phineas den neuen Pachtzins vor. Sag mir, ob er beim Hören aufsteht."
+  }
+}

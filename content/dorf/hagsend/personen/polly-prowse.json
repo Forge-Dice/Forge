@@ -1,0 +1,178 @@
+{
+  "tier": "core",
+  "name": "Polly Prowse",
+  "sex": "f",
+  "age": 30,
+  "trade": "Mehlfahrerin",
+  "home": "Stube über der Remise der Wassermühle",
+  "faction": "faction:bahnleute",
+  "sect": "sect:fahrgaeste",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "nachtschicht",
+      "text": "Wirbt bei verschuldeten Knechten für eine gut bezahlte Nachtschicht. Fährt die Bewerber bei Neumond zum zweiten Bahnsteig. Um 0:14 soll einer einsteigen. Rush darf sich einen aussuchen, wenn er dafür Miles von der Reihe der Wartenden streicht. Bislang ist ihr jeder Bewerber davongelaufen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ezekiel-rush",
+        "villager:newton-ormiston"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "heimlohn",
+      "text": "Versorgt die Frauen der beiden angeblich gestorbenen Knechte mit Mehl aus der Mühle. Lässt sie dafür den Empfang eines ganzen Wochenlohns bestätigen. Mit den Kreuzen darunter kann sie aus zwei Witwen zwei Betrügerinnen machen, falls die Männer wieder vor ihrer Tür stehen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:sally-sproat",
+        "villager:miles-prowse"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "entlastung",
+      "text": "Hat im Schutt am Damm den Stein mit zwei Nummern aufgeladen, den Hester übersah. Droht Harold, das Stück dem Müller auf den Tisch zu legen. Für jede Woche, die der Stein unter der Plane bleibt, muss der Bruchmeister eine Ladung Mehl für seine Männer bestellen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:martin-prowse"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Alle runter an der Güterhalle, die Säcke warten schon. Zum Bahnsteig müsst ich ja vorher links abbiegen.",
+    "protects": "nachtschicht"
+  },
+  "quirks": [
+    {
+      "text": "Verlangt auf dem Kutschbock von jedem Bewerber eine Probe im Abschiednehmen. Wenn er bloß die Hand hebt, fährt sie noch mal an seinem Haus vorbei.",
+      "behaviour": "Wer zur Probe mitfährt und winkt, sieht beim zweiten Vorbeikommen, an welchem Fenster die Angehörigen auf Polly warten. Bei einem ordentlichen Abschied hält sie erst am Bahnsteig."
+    },
+    {
+      "text": "Fährt jeden neuen Weg erst mit einem vollen Sack auf dem Bock ab. Kippt er um, malt sie ihm einen traurigen Mund ins Mehl. Um solche Kurven fährt sie mit Gästen immer einen großen Bogen.",
+      "behaviour": "Beim Weg zum Bahnhof sitzt der Sack fest am Geländer. Löst man ihn, kippt er beim Abbiegen zum Bahnsteig, lange vor der Einfahrt zur Güterhalle."
+    }
+  ],
+  "voice": {
+    "syntax": "Macht ein verlockendes Angebot und gibt dem anderen gerade Zeit, die erste Hälfte zu verstehen.",
+    "favouriteWord": "Steig auf.",
+    "tic": "Zupft an der Mütze des Mitfahrers, bis er in die Richtung guckt, die sie meint.",
+    "addressesInvestigatorAs": "Sonntagsfahrer",
+    "sampleLines": [
+      "Eine Nacht Arbeit und du bist alle Schulden los. Auf dem Bock ist’s sogar trocken.",
+      "Du winkst ja, als gingst du bloß um die Ecke. Noch mal. Diesmal mit der Mütze.",
+      "Komm, Sonntagsfahrer. Ich setz dich ab, wo du willst. Musst es halt vorher sagen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Sonntagsfahrer",
+    "nameStyle": "firstname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Steig auf."
+    ],
+    "suffixes": [
+      "Es ist noch Platz."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Bittet den Ermittler, ihr beim Aufsteigen die Mütze und den schweren Futtereimer zu halten. Sobald er beide Hände voll hat, fährt sie ohne ihn los. Im Mützenfutter steckt der erste Lohn für die nächste Schicht.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:newton-ormiston",
+      "cause": "Er hat zwei ihrer besten Männer durch den Schweinepferch entwischen lassen. Rush will nun Miles selber kommen lassen, wenn der Nächste auch noch abspringt."
+    },
+    {
+      "with": "villager:harold-haxby",
+      "cause": "Haxby nennt ihren Bruder einen Pfuscher. Beim Abholen der letzten Fuhre hat er ihr den Lohn für Martins Mörtel vom Fuhrgeld abgezogen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:miles-prowse",
+      "why": "Der Bruder hat sein Kreuz unter eine Einladung von Rush gesetzt. Er glaubte, er quittiere Mehl für die Bahnküche. Sie hatte ihm das Blatt vorgelesen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:owen-prowse",
+      "kind": "family",
+      "strength": 3,
+      "note": "Kann an der Hand des Vaters schon von der Brücke aus sehen, wie hoch das Wasser steht. Einmal hat sie ihm beim Warten die eigene hingehalten."
+    },
+    {
+      "to": "villager:rebecca-prowse",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter hat ihr für den Sitz ein Polster aus dünnen Zweigen geflochten. Polly fährt damit durch jedes Schlagloch, um ihr zu beweisen, wie gut es ist."
+    },
+    {
+      "to": "villager:miles-prowse",
+      "kind": "family",
+      "strength": 5,
+      "note": "Er legt ihr die Säcke immer so auf, dass sie die knotige Seite zum Anfassen kriegt. Beim Unterschreiben hat er sich einmal zu viel auf seine Schwester verlassen."
+    },
+    {
+      "to": "villager:martin-prowse",
+      "kind": "family",
+      "strength": 4,
+      "note": "Zeigt dem kleinen Bruder nach jeder Fahrt den Stein unter der Plane. Solange er mitfährt, kann Harold den Schaden kaum dem Maurer anlasten."
+    },
+    {
+      "to": "villager:ezekiel-rush",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Rush hat ihr für den ersten Fahrgast die Einladung mit dem Kreuz ihres Bruders versprochen. Bei Neumond bringt er sie in der Brusttasche zur Auswahl mit."
+    },
+    {
+      "to": "villager:sally-sproat",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Sally streckte ihr zwei Schilling für die erste Schicht vor. Bis Polly sie zurückzahlt, darf Sally bei jeder Fuhre den oberen Sack öffnen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "aufstellung",
+      "kind": "place",
+      "name": "die Rampe der Güterhalle",
+      "text": "Hier hat Miles sie beim ersten Abladen so lange auf dem Rücken herumgetragen, bis sie sich nicht mehr fürs Umkippen des Wagens schämte.",
+      "strength": 5
+    },
+    {
+      "id": "zaum",
+      "kind": "object",
+      "name": "das Zaumzeug mit den gelben Quasten",
+      "text": "Eine Quaste für jedes Kind aus dem Schleusenhaus. Die kleinste hat der Vater mit dem Band seiner eigenen Mütze nachgebunden.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Paar lederne Halbhandschuhe mit weiten Daumenlöchern",
+    "favourAsk": "Hol aus der Bahnküche den Zettel mit den Mehllieferungen und zeig mir, wer unten neben dem Kreuz von Miles steht."
+  }
+}

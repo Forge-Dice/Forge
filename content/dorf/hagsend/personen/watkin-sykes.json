@@ -1,0 +1,171 @@
+{
+  "tier": "core",
+  "name": "Watkin Sykes",
+  "sex": "m",
+  "age": 43,
+  "trade": "Gemeindediener",
+  "home": "Verschlag unter der Außentreppe der Wachstube",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "fensterbrett",
+      "text": "Ließ Jonahs Gnadengesuch auf dem Fensterbrett der Wache liegen, bis der Regen die Unterschriften weggewaschen hatte. Dunnage hatte ihm für ein leeres Blatt das Wohnrecht unter der Außentreppe angeboten. Als Ralph das Blatt hereinbrachte, legte Watkin es zum Trocknen zwischen die Seiten der Akte, die später auf Befehl aus „London“ verschlossen wurde.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ralph-quick",
+        "villager:reuben-dunnage",
+        "villager:cecily-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fischwagen",
+      "text": "Trug beim Abgang des Gefangenentransports den angeblichen Fischdieb ins Buch ein. Aus dem Bericht über die Ankunft schnitt er die Zeile über dessen Flucht heraus. Watkin hat den Mann bei der alten Backstube erkannt und fordert seither jeden Sonntag von Martha einen Braten im Teig.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ralph-quick",
+        "villager:martha-quick"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "vogelflug",
+      "text": "Hat bei der letzten Besichtigung im Armenhaus als einziger die Mütter in der Stube angetroffen. Ließ sie als Hauspersonal antreten und verlangt seitdem von jeder, dass sie ihm an ihrem Waschtag die Bettwäsche macht.",
+      "severity": 3,
+      "knownBy": [
+        "villager:sarah-sturges"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Bäcker hat mir ein leeres Blatt gebracht. Ich hab’s getrocknet, mehr kann man bei so einer Eingabe nicht tun.",
+    "protects": "fensterbrett"
+  },
+  "quirks": [
+    {
+      "text": "Näht jedem Aushang ein kleines Dach aus Wachstuch. Beim ersten Regentropfen bittet er die Unterzeichner, sich persönlich darunterzustellen.",
+      "behaviour": "Unter das erste Dach hat er mit Bleistift die Namen der Leute geschrieben, die Jonahs Gesuch unterschrieben. Hält man ihm das Wachstuch hin, stellt er jeden an seinen alten Platz am Fenster. Bei Ralph bleibt er mitten im Namen stecken."
+    },
+    {
+      "text": "Trägt bei öffentlichen Verlesungen zwei Mützen übereinander. Die untere gehört dem Mann unter der Treppe, die obere der Gemeinde. Beschwerden nimmt er nur mit der oberen an.",
+      "behaviour": "Verlangt man nach dem Hausbewohner, hebt er die Amtsmütze ab. Im Futter steckt der Streifen mit der herausgeschnittenen Zeile vom Gefangenentransport."
+    }
+  ],
+  "voice": {
+    "syntax": "Formuliert Anweisungen ohne Täter. Kommt ein Name vor, buchstabiert er ihn auf Verlangen noch einmal falsch.",
+    "favouriteWord": "Fristgerecht.",
+    "tic": "Fasst sich beim Wort „persönlich“ mit zwei Fingern an den Mützenrand.",
+    "addressesInvestigatorAs": "Antragsteller",
+    "sampleLines": [
+      "Der Regen ist fristgerecht eingetroffen. Bei Ihnen müsste man den Poststempel prüfen.",
+      "Persönlich heißt, dass Sie selber nass werden. Ihren Schirm kann hier jeder hertragen.",
+      "Wo kein Name steht, wird niemand abgewiesen. Das ist der Vorzug an der Sache."
+    ]
+  },
+  "voiceRules": {
+    "address": "Antragsteller",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Zur Kenntnis."
+    ],
+    "suffixes": [
+      "Fristgerecht."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "flirt"
+    ],
+    "replace": [
+      {
+        "from": "Frage",
+        "to": "Anfrage"
+      }
+    ]
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Setzt die Amtsmütze ab und erklärt als Hausbewohner, er habe dem Gemeindediener beim Retten des Gesuchs zugesehen. Setzt sie für die Bestätigung der Aussage wieder auf.",
+  "patience": 5,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:ralph-quick",
+      "cause": "Quick hat ihm ein kleines Dach aus Brotrinde über die Haustür genagelt. Wer nach dem Grund fragt, kriegt beim Bäcker die ganze Geschichte vom nassen Gesuch zu hören."
+    },
+    {
+      "with": "villager:sarah-sturges",
+      "cause": "Sarah schickte seine Laken mit dem Vermerk „Für unsere Waisen“ zurück. Seitdem bittet der Armenrat ihn bei jeder Besichtigung, für das Gruppenbild mit ins Bett zu steigen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:cecily-blackett",
+      "why": "Auf Cecilys Befehl aus „London“ ließ Dunnage die Akte versiegeln. Seitdem kommt niemand mehr an die Rückseite des Gesuchs mit der Erlaubnis für den Verschlag. Watkin würde schwören, er habe das Zittern des Herrn Direktors am Klappern der Taste erkannt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Dunnage schrieb ihm die Erlaubnis für den Verschlag auf die Rückseite des Gesuchs. Den Schlüssel zur Treppe gab er ihm erst, als das Papier wieder trocken war."
+    },
+    {
+      "to": "villager:martha-quick",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Für die letzte verschwiegene Sichtung des Mannes steht ihm noch eine Sonntagspastete zu. Diesmal hat er sich einen glatten Deckel ausbedungen."
+    },
+    {
+      "to": "villager:theodore-twigg",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der Schreiber gibt ihm die neuen Aushänge unbeschnitten. Mit den breiten Papierrändern hat Watkin seine Stube so weit tapeziert, dass er noch eine Wahl braucht."
+    },
+    {
+      "to": "villager:victor-stannard",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Hat Victor die Akte aus der Wache gebracht. Der Buchbinder schuldet ihm einen wasserfesten Einband fürs Verzeichnis der Unterzeichner. Die Namen stehen schon drin."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "treppe",
+      "kind": "place",
+      "name": "der Verschlag unter der Außentreppe",
+      "text": "Beim Aufwachen ist sein Kopf genau unter der Stufe, auf der die Bittsteller noch einmal Luft holen. Das Geräusch hört er inzwischen lieber als die Vögel.",
+      "strength": 5
+    },
+    {
+      "id": "dach",
+      "kind": "object",
+      "name": "das erste Wachstuchdach",
+      "text": "Aus der Haube seiner Mutter geschnitten. Es deckt gerade die Breite zweier Namen, wenn keiner von beiden einen Titel hat.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "eine Rolle dichtes gelbes Wachstuch für den nächsten Winter",
+    "favourAsk": "Zähl beim nächsten Schauer die Leute unterm Aushang und bring mir die Mütze von dem, der als Erster wegläuft."
+  }
+}

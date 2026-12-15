@@ -1,0 +1,164 @@
+{
+  "tier": "core",
+  "name": "Unity Toller",
+  "sex": "f",
+  "age": 32,
+  "trade": "Vorleserin im Armenhaus",
+  "home": "Armenhaus neben dem Schulhof, Bett am Ofenschirm",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "neuntes-heft",
+      "text": "Schmuggelt beim Vorlesen im Armenhaus die Prozessakten ihres Vaters in den Fortsetzungsroman. Der Viehhändler wurde auf Mellings Eid hin als Dieb gebrandmarkt. Um vom Buchbinder die Aussage über das abgesägte Horn der roten Kuh zurückzukaufen, hat Unity den zweiten Ofen im Armenhaus verkauft. Er war bloß für den Winter gemietet.",
+      "severity": 5,
+      "knownBy": [
+        "villager:victor-stannard",
+        "villager:sarah-sturges"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zeugen",
+      "text": "Setzt die Zuhörerinnen beim Vorlesen in derselben Ordnung hin, in der sie damals am Viehmarkt standen. Mit jedem Kapitel rückt eine näher an den Stall. Eine Frau, die unter ihrem richtigen Namen längst als tot gilt, hat ihr gesagt, dass der Schlachter die Kuh selbst hineingeführt hat. Unity hat beim Gericht schon ihre Vorladung beantragt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:sarah-sturges",
+        "villager:tabitha-tredwell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schlusssatz",
+      "text": "Hat die Stimmen für das Ende mit dem Galgen als Unterschriften für die Wiederaufnahme des Verfahrens eingereicht. Watkin gab ihr die Liste zurück. In der letzten Zeile hatte der Wachtmeister beim Zuhören selber ein Kreuz gemacht.",
+      "severity": 3,
+      "knownBy": [
+        "villager:watkin-sykes"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das ist ein Roman aus London. Wenn dein Wachtmeister da sechsmal hängt, schreib dem Verfasser. Ich les bloß vor.",
+    "protects": "neuntes-heft"
+  },
+  "quirks": [
+    {
+      "text": "Lässt nach jedem Kapitel mit Löffelschlägen über den Ausgang abstimmen. Der Wachtmeister ist letzten Winter sechsmal gehängt worden. Beim siebenten Mal fehlte ein Löffel für die Mehrheit.",
+      "behaviour": "Schlägt man beim Satz von den beiden Hörnern zweimal an den Topf, unterbricht die Frau an der Tür. Sie kann die Stelle zeigen, an der der Schlachter die Kuh damals am Strick hielt."
+    },
+    {
+      "text": "Legt einen roten Wollfaden unter die Zeile und lässt einen Zuhörer das freie Ende halten. Beim Wort „unschuldig“ wickelt sie sich eine Runde um den Finger.",
+      "behaviour": "Zieht man am Faden, wenn sie das Heft zuklappt, öffnet es sich an der ersten eingenähten Seite. Oben fehlt die Ecke mit der Blattnummer. Unter der Überschrift „Zur Person“ steht Vaters ganzer Name."
+    }
+  ],
+  "voice": {
+    "syntax": "Liest auch fremde Fragen laut zurück. Macht vor dem entscheidenden Wort eine Pause, in die niemand hineinreden darf.",
+    "favouriteWord": "Ruhe hinten.",
+    "tic": "Klopft mit dem geschlossenen Buch gegen die offene Hand, wenn zwei zugleich reden.",
+    "addressesInvestigatorAs": "Zuhörer",
+    "sampleLines": [
+      "„Hat er die Kuh gestohlen?“ Wer von euch hat ihn mit ihr weggehen sehen? Hände hoch. Gestern waren’s noch vier.",
+      "Ruhe hinten. Heute kommt das mit der Kuh, und wer mir dazwischenredet, liest morgen den ganzen Mist selber.",
+      "Sechsmal, ja. Einmal wollt ich ihn laufen lassen. Da haben die hinten extra Löffel geholt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Zuhörer",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ruhe hinten."
+    ],
+    "suffixes": [
+      "Wer ist dafür?"
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Wirft das neunte Heft auf den Tisch und liest die Aussage Wort für Wort, bis selbst die Menschen im Hof den Namen des Schlachters kennen. An der Stelle für die Zeugin hält sie die Hand vor den Mund.",
+  "patience": 4,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:reginald-melling",
+      "cause": "Vater kann am Markt keine Kuh mehr am Strick nehmen, ohne dass ein Händler ihm die Hand vom Seil schiebt. Melling verkauft am selben Platz schon wieder Fleisch."
+    },
+    {
+      "with": "villager:victor-stannard",
+      "cause": "Stannard hat ihr eine Aussage aus Vaters Akte verkauft, die er selber herausgenommen hatte. Für das Stück mit der Blattnummer verlangt er jetzt noch den Ofenschirm."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:sarah-sturges",
+      "why": "Sarah hält die Stube warm, seit der zweite Ofen weg ist. Sie weiß, wer damals am Markt stand. Unity will lieber den Zeugenantrag zurückholen, als den Rat an Sarahs Herd lassen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:sarah-sturges",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Am Ofen haben sie eine Abmachung. Sobald Unity bei Vaters Namen stockt, klappert Sarah mit dem Schürhaken, bis sie sich gefangen hat."
+    },
+    {
+      "to": "villager:victor-stannard",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Er hat ihr die fehlenden Seiten zwischen zwei Folgen gebunden. Für einen Winter hat sie sein Wort, dass er Dunnage den neuen Einband nicht zeigt."
+    },
+    {
+      "to": "villager:miriam-nettleby",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Die Schäferwitwe hat ihr beim Vorlesen ganz leise das linke Horn verbessert, als Unity zur Probe vom rechten sprach. Ihr zuliebe tut sie noch so, als sei die Alte taub."
+    },
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Prudence hat den roten Faden durch den Rücken des Heftes gezogen und ihr beim Nähen von dem Schriftstück für Onkel Jonah erzählt. Vor Gericht wollen sie sich nebeneinandersetzen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stimme",
+      "kind": "object",
+      "name": "der Löffel ihres Vaters",
+      "text": "Wenn Vater ihr die Marktordnung vorlas, sah sie in der Löffelmulde sein Gesicht auf dem Kopf stehen. Er wunderte sich immer, was sie an der Viehsteuer so lustig fand. Heute hat er bei jeder Abstimmung die erste Stimme.",
+      "strength": 5
+    },
+    {
+      "id": "fenster",
+      "kind": "place",
+      "name": "der Fenstersitz im Armenhaus",
+      "text": "Der einzige Platz, von dem aus man die Stalltür auf der anderen Seite des Marktes sieht. Hier hat ihr Vater die Hand auf die Bibel gelegt und für sie ganz allein noch einmal ausgesagt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Knäuel dünne rote Wolle ohne einen einzigen Knoten",
+    "favourAsk": "Bitte Miriam, dir das Ohrzeichen am Griff ihres Hörrohrs zu zeigen, und zeichne mir die Zahl genau so ab, wie sie dasteht."
+  }
+}

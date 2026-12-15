@@ -1,0 +1,174 @@
+{
+  "tier": "core",
+  "name": "Simon Upton",
+  "sex": "m",
+  "age": 37,
+  "trade": "Glöckner",
+  "home": "Küsterhaus, Bett auf dem Treppenabsatz",
+  "faction": "faction:bahnleute",
+  "sect": "sect:fahrgaeste",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "stunde",
+      "text": "War der einzige Trauzeuge, als Vantry den Nachtwächter mit seiner entwichenen Gefangenen traute. Ließ die volle Stunde erst schlagen, als Stephen wieder vor der Wachstube stand. Im Wachbuch hat Simon eigenhändig bestätigt, er habe Stephen beim Schlag der Uhr dort gesehen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:stephen-vickers",
+        "villager:violet-vickers",
+        "villager:hosea-vantry"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fruehmesse",
+      "text": "Versteckt die beiden Knechte, die Newton vom Bahnhof fortgebracht hat, auf dem Treppenabsatz. Sonntags bindet er ihnen die Hosenbeine zu, damit von oben kein Stroh auf die Leute rieselt. Unten hat er für beide schon die Totenglocke geläutet.",
+      "severity": 4,
+      "knownBy": [
+        "villager:newton-ormiston",
+        "villager:sylvia-upton"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "wiederkehr",
+      "text": "Hat bei Neumond um 0:14 auf Bahnsteig zwei vor der offenen Tür des Nachtzugs gestanden. Ein Mann drinnen fragte, ob Kezia noch für ihn läuten lasse. Simon ließ seine gelochte Karte fallen und versprach es. Kezia bezahlt dafür aus ihrer Witwenrente.",
+      "severity": 4,
+      "knownBy": [
+        "villager:kezia-gawber"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Punkt zwölf hab ich gezogen, und da stand Stephen vor der Wache. Seine Laterne konnte ich von hier oben sehen.",
+    "protects": "stunde"
+  },
+  "quirks": [
+    {
+      "text": "Legt sich beim ersten Glockenschlag auf den Turmboden und horcht, ob unten jemand Einspruch gegen die Ehe erhebt. Die Nase hat er sich am Spalt schon blank gescheuert.",
+      "behaviour": "Sagt man unten leise „Ich erhebe Einspruch“, ruft er „Bitte, lasst doch die Violet“ durch die Ritze und bittet um Aufschub, bis Stephen die Runde beendet hat."
+    },
+    {
+      "text": "Lässt bei jeder Totenglocke den Platz am Seil frei, an dem der Verstorbene seines Erachtens mitziehen möchte. Für einen kleinen Mann steigt Simon auf einen Schemel und lässt ihm das untere Ende.",
+      "behaviour": "Bittet man um ein zweites Läuten für die beiden Knechte, streckt er den Arm hinter sich und reicht das Seil wirklich weiter. Wartet man unten, sieht man, wie der Strang sich zweimal hinter die Treppenwange spannt."
+    }
+  ],
+  "voice": {
+    "syntax": "Fängt bei der Entschuldigung an. Lässt eine Pause, in der der andere noch etwas verhindern könnte.",
+    "favouriteWord": "Einen Moment.",
+    "tic": "Hält nach einer Frage beide hohlen Hände hinter die Ohren.",
+    "addressesInvestigatorAs": "lieber Gast",
+    "sampleLines": [
+      "Entschuldige. Wenn du noch einen Moment hast, ich möcht die zwei da unten erst um die Ecke lassen.",
+      "So lang ist eine Stunde gar nicht. Von hier bis zur Wache, einmal Ja sagen, wieder zurück.",
+      "Sag’s ruhig leise, lieber Gast. Ich geh schon runter mit dem Ohr."
+    ]
+  },
+  "voiceRules": {
+    "address": "lieber Gast",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Einen Moment."
+    ],
+    "suffixes": [
+      "Du hast doch noch Zeit?"
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Setzt sich auf den Absatz und lässt die Stunde auf der Taschenuhr des Ermittlers noch einmal vergehen, bis zu der Minute, in der er wirklich zog. Für jede fehlende Minute bittet er leise um Verzeihung.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:peregrine-rawdon",
+      "cause": "Rawdon hat ihm versprochen, die Bahnsteigglocke ein einziges Mal für die Zugtoten anzuschlagen. Mitten im Gebet der Frauen rief er stattdessen den Anschluss nach London aus. Simon kriegte keine von ihnen mehr auf die Knie."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:violet-vickers",
+      "why": "Bei der Trauung nahm sie seine zitternde Hand und führte sie beim Unterschreiben. Hinterher sagte sie, jetzt seien sie wenigstens zu dritt, wenn einer Angst kriegt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:theophilus-upton",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vater sieht abends nach, ob Simon zugedeckt ist. Bei zwei Paar fremden Füßen auf dem Absatz hat er einfach eine zweite Decke geholt."
+    },
+    {
+      "to": "villager:sylvia-upton",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Schwester spielt ihm die Töne vor, an denen er eine fremde Glocke erkennt. Ihr hat er die unter Rawdons Dielen vorgemacht."
+    },
+    {
+      "to": "villager:sophy-upton",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Nichte stellt ihm für die stille Zeit im Lied ein Glas Wasser hin. Er weiß am Füllstand, wie viele Pausen sie eingekauft hat."
+    },
+    {
+      "to": "villager:stephen-vickers",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Beim Warten hielt er das Glockenseil so fest, dass noch zwei Tage lang Hanffasern in seiner Hand steckten. Stephen hob vor der Wache die Laterne, als er endlich wieder dort war."
+    },
+    {
+      "to": "villager:newton-ormiston",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Die Stiefel kommen morgens mit dem Schweinehirten hinunter, abends zieht Simon sie am Seil herauf. Für das Paar mit den kaputten Sohlen holt er Heu."
+    },
+    {
+      "to": "villager:kezia-gawber",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Für drei Abende am Seil schuldet Kezia ihm noch je einen Penny. Er ist der Einzige, den ihre offene Tür vom Kassieren abhält."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stufe",
+      "kind": "place",
+      "name": "die breite Stufe unterm Schallloch",
+      "text": "Für die Braut war es ein Stuhl, für ihn die ganze Hochzeitsgesellschaft. Noch immer klebt am Holz ein weißer Krümel vom Kuchen für drei.",
+      "strength": 5
+    },
+    {
+      "id": "schemel",
+      "kind": "object",
+      "name": "der Glöcknerschemel",
+      "text": "Vater hat jedes Jahr ein Stück von den Beinen abgesägt, bis Simon selber an das Seil kam. Aus den Abschnitten hat Simon vier Kegelspiele für den Küster gemacht.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Paar weiche Fäustlinge mit eingestrickten roten Kreuzen",
+    "favourAsk": "Geh von der Kirchentür bis zur Wache, so schnell du kannst, und sag mir, ob du vorm letzten Schlag dort bist."
+  }
+}
