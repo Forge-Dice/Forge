@@ -1,0 +1,163 @@
+{
+  "tier": "core",
+  "name": "Lydia Jopling",
+  "sex": "f",
+  "age": 26,
+  "trade": "Schönheitspflegerin",
+  "home": "Laubenkammer hinter der Badestube",
+  "faction": "faction:muehle",
+  "sect": "sect:haarbund",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "erbmal",
+      "text": "Malte sich das braune Mal hinter das Ohr, an dem die Erben des alten Gutsverwalters zu erkennen sind. Beim Notar hat sie schon um den Vater geweint. Für den Abdruck des Familienwappens lieh ihr Jasper seinen Ring aus dem Aal. Dem Aalfänger versprach sie das ganze Ufer.",
+      "severity": 5,
+      "knownBy": [
+        "villager:jasper-snaith",
+        "villager:ellen-forster"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "haube",
+      "text": "Erfuhr in der Badestube, zu wem die Frauen fliehen. Tauscht die Namen im Kloster gegen abgeschnittenes Haar der Männer, die ihnen folgen. Einmal klebte das Haar von einem Unbeteiligten in ihrer Haube. Seine Frau kam am nächsten Tag, um sich zu bedanken.",
+      "severity": 4,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:gertrude-lunt"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Mach Wasser drauf. Das Mal hat schon der Herr Papa getragen, da war noch keiner von euch auf der Welt.",
+    "protects": "erbmal"
+  },
+  "quirks": [
+    {
+      "text": "Stülpt beim Baden einen Hörtrichter über das bemalte Ohr. Damit bleibt es trocken und sie hört hinter dem Vorhang sogar das Falten eines Briefes.",
+      "behaviour": "Ein Tropfen Wasser am Rand gibt einen braunen Ring auf dem Leinen. Schlägt jemand neben dem Trichter zwei Löffel aneinander, wirft sie ihn samt Haube von sich."
+    },
+    {
+      "text": "Bietet Kundinnen eine Stunde bei einem besseren Spiegel an. Dazu legt sie ein gemaltes Gesicht auf die Rückseite des blinden Glases.",
+      "behaviour": "Wer seitlich ins Glas schaut, sieht das Mal hinter dem falschen Ohr. Auf dem Rahmen steht der Mädchenname der echten Erbin."
+    }
+  ],
+  "voice": {
+    "syntax": "Lobt am Gegenüber ein winziges Detail und verhandelt dann über den Rest.",
+    "favouriteWord": "Naturgegeben.",
+    "tic": "Fächert mit der flachen Hand Luft ans linke Ohr, bis sie sich an die richtige Seite erinnert.",
+    "addressesInvestigatorAs": "Herzblatt",
+    "sampleLines": [
+      "Die Augen hast du vom Vater. Den Rest kriegen wir billiger hin.",
+      "Darf ich? Ein winziger Fleck. Mit dem richtigen Fleck kannst du den ganzen Hof erben."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herzblatt",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Nur ein Tupfer."
+    ],
+    "suffixes": [
+      "Naturgegeben."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Wischt das andere Ohr gründlich ab und präsentiert die saubere Seite als Beweis. Verlangt vom Notar das Mal durch einen Vorhang besichtigen zu lassen.",
+  "patience": 7,
+  "capableOf": [
+    "curse",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:josiah-jopling",
+      "cause": "Ausgerechnet Vater ließ beim Tischgebet den Herrn für die Ähnlichkeit ihrer Nasen danken. Der Schreiber saß noch zu Tisch."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:jasper-snaith",
+      "why": "Er hat ihr den Ring überlassen, als ihr am Notartisch die Hände zitterten. Für seine Hütte hat sie auf dem Plan schon einen Garten ausgemalt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:jasper-snaith",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Sie darf das Wappen aus dem Aal abdrücken. Dafür soll nach der Erbschaft das Ufer des überschwemmten Stichs dem Fischer gehören."
+    },
+    {
+      "to": "villager:ellen-forster",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Ellen hat ihr gezeigt, wie man den Fleck vom alten Familienbild auf die eigene Haut überträgt. Über die falsche Seite schweigt sie."
+    },
+    {
+      "to": "villager:josiah-jopling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat vor Josiahs Tür das braune Mal so gut abgeschrubbt, dass ein weißer Fleck blieb. Sie möchte ihm den Garten am Gut geben."
+    },
+    {
+      "to": "villager:hannah-jopling",
+      "kind": "family",
+      "strength": 3,
+      "note": "Vor der Mutter wagt sie die Trauer um den angeblichen Vater nie länger als drei Atemzüge."
+    },
+    {
+      "to": "villager:lawrence-jopling",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hat ihrem Bruder das Mal fürs Erbe angeboten. Er fragte nur, ob die Farbe in Essig hält."
+    },
+    {
+      "to": "villager:isabel-jopling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Kauft der Schwester die Blütenköpfe für die Badestube ab, wenn der Kranz schon seine zweite Fahrt hinter sich hat."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "trichter",
+      "kind": "object",
+      "name": "der Hörtrichter aus Perlmutt",
+      "text": "Ein Geschenk ihrer schwerhörigen Großtante. Die geplatzte Stelle am Rand ist genau so groß wie das Erbmal.",
+      "strength": 5
+    },
+    {
+      "id": "pfau",
+      "kind": "animal",
+      "name": "Pfau Kanzler",
+      "text": "Geht jeder vornehmen Kundin unter lautem Geschrei voraus. Das hat sie sich für ihren ersten Tag auf dem Landgut abgeschaut.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Tiegel wasserfeste braune Pomade",
+    "favourAsk": "Lass dir beim Notar den Stammbaum zeigen und frag, mit welcher Seite die Erbin zum Fenster stand."
+  }
+}

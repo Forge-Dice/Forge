@@ -1,0 +1,166 @@
+{
+  "tier": "core",
+  "name": "Gilbert Haxby",
+  "sex": "m",
+  "age": 28,
+  "trade": "Steinmetz",
+  "home": "Werkstatt am Ende des Gütergleises",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "zweiunddreissig",
+      "text": "Stellte dem Kirchspiel für das Denkmal der 31 Zugtoten einen zweiunddreißigsten Namen in Rechnung. Er hat ihn beim Nachsetzen des Sockels tatsächlich letzten Herbst eingemeißelt. Auf der Unterseite der Sockelplatte steht Gilbert Haxby, dazu der Tag, an dem die Rechnung beglichen wurde.",
+      "severity": 4,
+      "knownBy": [
+        "villager:beatrice-ackroyd",
+        "villager:david-forster"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "freier-platz",
+      "text": "Schliff auf Uriahs Wunsch von einem bestellten Grabstein die Jahreszahl herunter und verkaufte dieselbe Inschrift zweimal. Am zweiten Verkaufstag standen die Rosen noch in frischem Staub. Einen Buchstaben des ersten Familiennamens ließ er absichtlich stehen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:cuthbert-marl"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die zweiunddreißig Namen stehen alle in Stein. Ich hab den letzten persönlich bis an seinen Platz begleitet.",
+    "protects": "zweiunddreissig"
+  },
+  "quirks": [
+    {
+      "text": "Läuft den Bahnwitwen mit gezogenem Hut nach, bis ihm jede zum eigenen Tod kondoliert hat. Beatrice bat ihn um den Gefallen, nächstes Mal liegen zu bleiben.",
+      "behaviour": "Im Hutband steckt für jede Kondolenz ein weißes Kieselchen. Das letzte gehört der Frau, die mit ihm den Sockel angehoben hat. Für sie nimmt er den Hut nie ab."
+    },
+    {
+      "text": "Fertigt vor dem Meißeln von jedem Nachnamen eine Probe aus weicher Butter. Beim Frühstück darf ein Hinterbliebener die misslungene Schrift aufs Brot streichen.",
+      "behaviour": "Findet man im Kühlstein zwei Namen mit demselben Wappen, kann die Kranzbinderin zeigen, für welches Grab er beide Entwürfe gemacht hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Nimmt Beileid vorweg und dankt schon beim ersten Räuspern. Unterbricht sich für eine Preisangabe.",
+    "favouriteWord": "Viel zu früh.",
+    "tic": "Zieht den Hut so tief, bis man hineinschauen muss.",
+    "addressesInvestigatorAs": "Hinterbliebener",
+    "sampleLines": [
+      "Viel zu früh. Acht Pence der Buchstabe, wenn Sie das auch in Stein möchten.",
+      "Danke für Ihre Anteilnahme. Ich hätt mich gern länger gekannt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Hinterbliebener",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Sehr freundlich."
+    ],
+    "suffixes": [
+      "Viel zu früh."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Verweist auf einen zweiten Gilbert Haxby, lässt sich vom Ermittler die Kosten für eine Suche vorstrecken und legt einen Kranz vor die eigene Werkstatt.",
+  "patience": 7,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:septimus-pettifer",
+      "cause": "Der Leichenbitter verteilte die Einladungen zu Gilberts Begräbnis ohne ihn und behielt auch noch den vollen Erlös."
+    },
+    {
+      "with": "villager:jane-kilvert",
+      "cause": "Jane will ihn erst zu den Toten malen, wenn die Kasse die Rechnung für den zweiunddreißigsten Namen zurückhat."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:beatrice-ackroyd",
+      "why": "Beatrice hat ihm den Brief mit der Rechnung für den Sockel zurückgegeben. Sie hatte zweiunddreißig Namen beim ersten Lesen richtig gezählt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:david-forster",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Für Davids Aufnahme vom Denkmal hat er die Unterseite weiß gekalkt. Auf dem Bild steht später bloß noch die echte Zahl."
+    },
+    {
+      "to": "villager:harold-haxby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der Vater hat am Anfang den Kalk in seinen ersten Buchstaben stehen lassen, damit ihn jeder im Vorbeifahren sieht."
+    },
+    {
+      "to": "villager:judith-haxby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Bringt Mutter aus der Werkstatt die feinen weißen Scherben zurück. Sie schreibt damit die Gerichte ans Brett."
+    },
+    {
+      "to": "villager:luke-haxby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Muss Luke jede Woche versprechen, den Fisch niemals zu einer Inschrift zu schleifen."
+    },
+    {
+      "to": "villager:hester-haxby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Schreibt die Antworten der Schwester auf eine Schieferplatte, wenn ihm das Fingeralphabet zu schnell geht."
+    },
+    {
+      "to": "villager:lucy-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat Lucy ein kleines Denkmal fürs Korkschiff versprochen und schon vorsorglich zwei Namen angeboten."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "sockel",
+      "kind": "place",
+      "name": "der Schattenplatz am Denkmal",
+      "text": "Wenn er sich im Sommer darunterlegt, steht sein Name genau über seinen Augen. Macht das einmal im Jahr und bringt eine zweite Limonade mit.",
+      "strength": 5
+    },
+    {
+      "id": "eisen",
+      "kind": "object",
+      "name": "das schmale Schrifteisen",
+      "text": "Harold hat es ihm zum ersten Auftrag geschenkt. Der erste Buchstabe damit war der Anfang von Vater. Der letzte war das Y im eigenen Namen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Glas Zitronenlimonade in der grünen Flasche",
+    "favourAsk": "Lass die Kassenwartin die Namen vom Denkmal mit einem Stück Kreide auf der Rechnung abhaken."
+  }
+}

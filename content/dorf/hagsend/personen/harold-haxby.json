@@ -1,0 +1,172 @@
+{
+  "tier": "core",
+  "name": "Harold Haxby",
+  "sex": "m",
+  "age": 54,
+  "trade": "Bruchmeister",
+  "home": "Meisterhaus am Kran des Steinbruchs",
+  "faction": "faction:muehle",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "patenstein",
+      "text": "Schickt zum Ausbessern des Damms nur Steine, die beim ersten Frost springen. Auf die guten Blöcke lässt er Ausschuss malen und liefert sie zum Preis des Fuhrlohns an die Hütten der Schlammgemeinde. Im Gutachten zu jedem Riss steht, dass der Maurer am Mörtel gespart habe.",
+      "severity": 5,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:hester-haxby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "lohnfaust",
+      "text": "Behält den Männern im Bruch angeblich das Schmerzensgeld vor. Er kennt Josephines wirkliche Abrechnung. Gegen eine Stimme im Armenrat lässt er sie bei den Frauen auf dem Küchenbrett auszahlen. Eine Frau, die für die Bahn gestimmt hat, wartet noch.",
+      "severity": 4,
+      "knownBy": [
+        "villager:josephine-kershaw",
+        "villager:judith-haxby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Bei mir geht jeder Block gesund vom Hof. Der Junge am Damm spart so lange am Kalk, bis ihm der ganze Kram um die Ohren fliegt.",
+    "protects": "patenstein"
+  },
+  "quirks": [
+    {
+      "text": "Tauft jeden neuen Riss mit einem Tropfen Gin. Der längste heißt nach seinem Paten Hamish. Feiert den Jahrestag schon vor dem ersten Frost.",
+      "behaviour": "Seine Taufzettel nennen den Liefertag und den Namen des Bruchs. Auf einem steht der Riss schon fest, obwohl der Stein erst morgen vermauert wird."
+    },
+    {
+      "text": "Stellt jeden Montag vor der Schicht eine Frühstücksdose zu viel auf. Wenn einer fragt, bricht er ein Stück vom Brot und legt es dem Stein hin, der heute einen Mann fressen könnte.",
+      "behaviour": "Das Stück Kruste zeigt eine gefährliche Stelle vor der Freigabe. Bringt man es zur Zahlstube, bestreitet Harold, den Überhang überhaupt gesehen zu haben."
+    }
+  ],
+  "voice": {
+    "syntax": "Lässt den Verantwortlichen am Satzende allein stehen. Bei Fehlern gibt es für ihn nur Nachnamen.",
+    "favouriteWord": "Frostsicher.",
+    "tic": "Hält beide Hände an einen Stein, als wollte er ihm Fieber fühlen.",
+    "addressesInvestigatorAs": "Herr vom Bau",
+    "sampleLines": [
+      "Wer gibt die Arbeit frei? Haxby. Wer hat den Dreck angerührt? Prowse.",
+      "Der lange da heißt Hamish. Der hier fängt erst an, dem können wir noch deinen Namen geben."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr vom Bau",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Abgenommen."
+    ],
+    "suffixes": [
+      "Frostsicher."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Kramt den Taufzettel aus der Weste und nennt ihn eine Empfangsbestätigung für den Gin. Den Maurer lässt er zum Nachweis aus dem Bett holen.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "arson"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:kenelm-gorell",
+      "cause": "Kenelm hat den alten Rain vor dem Damm noch mit den Kerben für jeden guten Stein im Plan. Er will ihn beim Müller ausrollen."
+    },
+    {
+      "with": "villager:josephine-kershaw",
+      "cause": "Josephine schob ihm die zusammengesetzte Faust bei der letzten Sitzung über den Schoß. Der Gemeinderat sah das fehlende Stück vom Handschuh ihres Vaters und bestellte Harold zur Nachzahlung."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:hester-haxby",
+      "why": "Hester klopfte einen ganzen Winter für ihn unter der Dammkrone die schadhaften Stellen frei und hat nie nach dem Lohn gefragt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Thomasin bestellt den Frostschaden. Harold bringt ihr vorher die guten Steine für die offenen Herdstellen der Hütten."
+    },
+    {
+      "to": "villager:judith-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat seiner Frau die Küche so nah an die Zahlstelle gesetzt, dass sie jeden Abend hört, welcher Mann ohne Geld heimginge."
+    },
+    {
+      "to": "villager:luke-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Gibt seinem Sohn nur noch Schichten auf der Seite, von der aus Luke den Wachtmeister kommen sehen kann."
+    },
+    {
+      "to": "villager:gilbert-haxby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ließ den Sohn jede Zahl in den Stein proben. Eine Zwei macht er seit der Sache mit dem Denkmal selbst."
+    },
+    {
+      "to": "villager:hester-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Tochter setzt den ganzen Arm ein, wenn er ein Wort nicht verstehen will. Er hat die weißen Handabdrücke gern am Rock."
+    },
+    {
+      "to": "villager:lucy-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für seine Jüngste schiebt er den leeren Kranhaken abends über den Tümpel und spielt Hafenarbeit."
+    },
+    {
+      "to": "villager:josephine-kershaw",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Gibt Josephine den Schlüssel für die Auszahlung an den Küchenbrettern. Bei jeder fehlenden Unterschrift will er die Stimme im Armenrat nachzählen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kran",
+      "kind": "place",
+      "name": "der hölzerne Kran über dem Bruch",
+      "text": "Sein erster Arbeitstag fing an der Kurbel an. Judith hat ihm einmal den ganzen Sonntag lang die Seile gehalten, damit er die Namen der Kinder ins Holz schneiden konnte.",
+      "strength": 5
+    },
+    {
+      "id": "tasse",
+      "kind": "object",
+      "name": "der Taufbecher aus Zinn",
+      "text": "Drin stehen die Namen seiner Patenkinder, von einem Haarriss bis zum Spalt für zwei Fäuste. Zu Hause darf keiner daraus trinken.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine kleine Flasche trockener Gin mit einem Korken",
+    "favourAsk": "Nimm vom Damm die Mörtelprobe unter dem längsten Riss und lass Martin dir die Farbe nennen."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "tier": "core",
+  "name": "Ivor Grimshaw",
+  "sex": "m",
+  "age": 54,
+  "trade": "Vogelfänger",
+  "home": "Lockhütte im Schilf unter dem Bahndamm",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "montagsfang",
+      "text": "Hat der Gemeinde die sonntags befreiten Lockenten jede Woche als neuen Fang in Rechnung gestellt. Gwendolen schneidet ihnen die Bändchen durch. Seit er in sie verliebt ist, legt er ihr die Schere hin und fängt am Montag die gleichen Tiere wieder.",
+      "severity": 3,
+      "knownBy": [
+        "villager:gwendolen-hodd",
+        "villager:henrietta-grimshaw"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "lockruf",
+      "text": "Imitierte für seine Mutter den Ruf eines Reihers in Not. Der alte Verwalter stakte dem Laut nach und fand am Ufer die abgesteckten Hütten nicht, die er räumen lassen wollte. Ivor bekam dessen Karte ins Boot und gab sie Gideon weiter.",
+      "severity": 4,
+      "knownBy": [
+        "villager:georgina-grimshaw",
+        "villager:jasper-snaith"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Wenn ich eine Ente zweimal fange, merkt die sich das doch. Keine käme am Montag wieder zu mir.",
+    "protects": "montagsfang"
+  },
+  "quirks": [
+    {
+      "text": "Beherrscht die Rufe von elf Vogelarten. Vor Gwendolen bringt er nur das heisere Husten des Reihers heraus.",
+      "behaviour": "Erklingt der falsche Reiher mitten im Gespräch, ist die Perlenfischerin in Sichtweite. Ivor vergisst über ihr das Versteck der Lockkörbe und führt einen geradewegs hin."
+    },
+    {
+      "text": "Legt Entschuldigungen in hohle Schilfrohre und steckt sie zwischen die Schlafplätze am Bach. Mit jedem Atemzug beim Vorlesen flattert das Papier.",
+      "behaviour": "Auf den ältesten Streifen ist noch das Wasserzeichen der Gutsverwaltung. Er hat die Karte in lauter kleine Bitten um Verzeihung zerschnitten."
+    }
+  ],
+  "voice": {
+    "syntax": "Erklärt mit Vogelrufen, was ein ganzer Satz ihn kosten würde. Bei Namen rutscht er ins Flüstern.",
+    "favouriteWord": "Ganz leis.",
+    "tic": "Hustet vor jedem Versuch, Gwendolen auszusprechen.",
+    "addressesInvestigatorAs": "stiller Freund",
+    "sampleLines": [
+      "Ich kann sie rufen. Also die Enten. Bei der andern musst du mir helfen.",
+      "Der hier ist ein Kiebitz. In seiner Sprache hab ich eine Frau und einen ordentlichen Beruf."
+    ]
+  },
+  "voiceRules": {
+    "address": "stiller Freund",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Prrt."
+    ],
+    "suffixes": [
+      "Ganz leis."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Ruft alle elf Arten der Reihe nach. Beim letzten Vogel weint er so heftig, dass er nur noch mit der Schere auf den Weg zur Weidenhütte zeigt.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:joseph-lunt",
+      "cause": "Joseph hat das Boot, in dem Ivor die Karte vom Verwalter fand, im Dach versteckt und ihn dafür von der Wache suchen lassen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:gwendolen-hodd",
+      "why": "Eine Handvoll zerschnittener Leinen würde reichen, Gwendolen die Fangerlaubnis zu nehmen. Ivor sammelt sie auf."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:gwendolen-hodd",
+      "kind": "love",
+      "strength": 5,
+      "note": "Seit sie im Schilf seinen Hochzeitsruf mit einer echten Ente verwechselt hat, hofft er auf eine zweite Gelegenheit. Er hat sie noch nie gefragt."
+    },
+    {
+      "to": "villager:gideon-gawber",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Gab ihm die Karte zum Ablesen der Hütten. Gideon schnitt die Namen ab, ehe er den Rest dem Vogelmann zurückgab."
+    },
+    {
+      "to": "villager:georgina-grimshaw",
+      "kind": "family",
+      "strength": 4,
+      "note": "Für seine Mutter kann er die Rufe aus dem Schilf noch im Schlaf übersetzen. Die beim Kartenspiel verschweigt er."
+    },
+    {
+      "to": "villager:henrietta-grimshaw",
+      "kind": "family",
+      "strength": 5,
+      "note": "Legt der Tochter die frischesten Eier so hin, dass sie glaubt, sie hätte sie ganz allein entdeckt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "halm",
+      "kind": "object",
+      "name": "die Pfeife für den zwölften Vogel",
+      "text": "Auf dem leeren Schaft aus Knochen steht XII. Die Entenpfeife kann er ersetzen, diesen Rohling niemals. Er stammt aus dem Fundkorb der Perlenfischerin.",
+      "strength": 5
+    },
+    {
+      "id": "insel",
+      "kind": "place",
+      "name": "die Sandbank vorm Schilf",
+      "text": "Von hier hat er sie zuerst gesehen. Kommt Wasser, trägt er jeden Morgen eine Schaufel Sand hin, bis er wieder draufstehen kann.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Strähnchen grüner Zwirn für die Fußbänder",
+    "favourAsk": "Leg die kleine Schere ans Bachufer und sag mir hinterher, ob Gwendolen sie mitgenommen hat."
+  }
+}

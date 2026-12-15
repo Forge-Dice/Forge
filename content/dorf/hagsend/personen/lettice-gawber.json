@@ -15,6 +15,7 @@
       "severity": 5,
       "knownBy": [
         "villager:hamish-crowle",
+        "villager:kenelm-gorell",
         "villager:henry-gawber"
       ],
       "exposed": false
@@ -24,7 +25,8 @@
       "text": "Hat Reynard den Umweg zum Steg als einzige trockene Strecke verkauft und dem Gewichtsbund im selben Monat den kurzen Weg gezeigt. Der Mann, der ihm am letzten Abend folgte, brauchte dafür bloß die Hälfte der Zeit.",
       "severity": 4,
       "knownBy": [
-        "villager:reynard-bettany"
+        "villager:reynard-bettany",
+        "villager:theodora-yeo"
       ],
       "exposed": false
     }
@@ -84,6 +86,10 @@
     {
       "with": "villager:gideon-gawber",
       "cause": "Der Vater ließ bei der letzten Versammlung alle Führer barfuß auf den nassen Boden treten und fragte der Reihe nach, wer den Müller kennt."
+    },
+    {
+      "with": "villager:kenelm-gorell",
+      "cause": "Kenelm hat die Spur in sein Feldbuch übertragen. Jetzt könnte der Müller beweisen, dass sie den Weg kannte."
     }
   ],
   "protects": [
@@ -98,6 +104,12 @@
       "kind": "complicity",
       "strength": 5,
       "note": "Bei der ersten Wägung im Bund war ihr Weg zum Damm nur ein Strich im Mehl. Sie hat ihn mit der flachen Hand weggewischt."
+    },
+    {
+      "to": "villager:kenelm-gorell",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Kenelm kann ihre Spur noch immer an einem schiefen Absatz im Feldbuch erklären."
     },
     {
       "to": "villager:gideon-gawber",

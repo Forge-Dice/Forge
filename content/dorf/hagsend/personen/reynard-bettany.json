@@ -15,6 +15,7 @@
       "severity": 5,
       "knownBy": [
         "villager:hamish-crowle",
+        "villager:theodora-yeo",
         "villager:clement-ackroyd"
       ],
       "exposed": false
@@ -23,7 +24,9 @@
       "id": "lohnfach",
       "text": "Versteckte den ganzen Lohn für den Steg unter dem Geflecht des Sessels, weil er sich für das Geld in der Fabrik einkaufen wollte. Gertrude fand beim Neuflechten noch den Zettel mit den Wochenlöhnen.",
       "severity": 3,
-      "knownBy": [],
+      "knownBy": [
+        "villager:gertrude-lunt"
+      ],
       "exposed": false
     },
     {
@@ -108,6 +111,12 @@
       "kind": "complicity",
       "strength": 4,
       "note": "Vom Müller bekam er den ersten Wochenlohn an der Hintertür. Den zweiten musste er sich am anderen Ende des Stegs abholen."
+    },
+    {
+      "to": "villager:theodora-yeo",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Für die Schuhe musste er Theodora die Breite seiner letzten Bohle auf ein Stück vom Lohnbrief zeichnen. Dort hängt es noch."
     }
   ],
   "heartpieces": [

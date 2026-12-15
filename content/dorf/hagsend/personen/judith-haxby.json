@@ -1,0 +1,167 @@
+{
+  "tier": "core",
+  "name": "Judith Haxby",
+  "sex": "f",
+  "age": 52,
+  "trade": "Köchin im Steinbruch",
+  "home": "Meisterhaus am Kran des Steinbruchs",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:haarbund",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "barttuch",
+      "text": "Nach dem Essen legt sie den Männern heiße Tücher auf den Bart. Das Haar geht ins Kloster. Mit den letzten drei Zöpfen hat man Männer vom Bruch gegen ihren Willen auf den Markt zum Streik geschickt. Bei einem war bloß der Bart seines Tischnachbarn im Tuch.",
+      "severity": 5,
+      "knownBy": [
+        "villager:cyril-enderby",
+        "villager:jonathan-laverick"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "kochloeffel",
+      "text": "Luke kam nach dem Tod des Fuhrunternehmers mit einem halben Fisch an die Hintertür. Sie legte den Stein in die Schüssel mit dem Salz und kochte für den Toten einen zweiten Teller. Vor Dunnage hat sie auf zwei leere Teller als Beweis für zwei lebende Gäste gezeigt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:luke-haxby",
+        "villager:hester-haxby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Nach dem Essen kriegt jeder sein eigenes Tuch, und das Haar geht mit dem Spülwasser in den Graben.",
+    "protects": "barttuch"
+  },
+  "quirks": [
+    {
+      "text": "Haben zwei dasselbe Tuch benutzt, bittet sie beide vor die Klostermauer und probiert an einem Haar einen kleinen Fluch. Meistens kriegt einer Schluckauf.",
+      "behaviour": "Der erste Hickser verrät, welcher Mann wirklich zum Tuch gehört. Hängt ein Haar der Köchin daran, stößt sie selbst mitten im Geständnis auf."
+    },
+    {
+      "text": "Stellt die Teller schon morgens nach den Gesichtern der Esser auf. Für Schnauzbärte malt sie den Schnurrbart mit Sirup an den Rand. Eine kahle Stelle heißt, da fehlt ein Zahn.",
+      "behaviour": "Auf dem angeblich benutzten Teller des Fuhrunternehmers war der Sirup nach dem Essen noch unversehrt. Die Spülerin kann seine Zahnlücke auf dem Rand nachzeichnen."
+    }
+  ],
+  "voice": {
+    "syntax": "Fragt sehr zart nach Hunger und Schmerz. Befehle gibt sie nur in der Mehrzahl.",
+    "favouriteWord": "Noch ein bisschen?",
+    "tic": "Gibt das letzte Wort mit einem leisen Hickser von sich.",
+    "addressesInvestigatorAs": "mein Lieber",
+    "sampleLines": [
+      "Noch ein bisschen? Mit leerem Magen hält dir ja kein Fluch bis Feierabend.",
+      "Wir bleiben beide hier stehen, bis einer von uns was merkt. Es tut bloß dem Zwerchfell leid."
+    ]
+  },
+  "voiceRules": {
+    "address": "mein Lieber",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Mund abwischen."
+    ],
+    "suffixes": [
+      "Noch ein bisschen?"
+    ],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Sucht im Topf nach einem Haar, das ihr eigenes sein könnte. Schluchzt bei jedem Schluckauf lauter und zeigt zuletzt auf den Salztopf.",
+  "patience": 9,
+  "capableOf": [
+    "curse"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:cyril-enderby",
+      "cause": "Bei den letzten drei Aufträgen des Barbiers stand ihr Name vor dem seiner Kunden. Ein ganzer Bruch verlangt nun das eigene Haar zurück."
+    },
+    {
+      "with": "villager:katherine-keeble",
+      "cause": "Katherine hat ihren Gästen eingeredet, selbst die heiße Suppe der Köchin könnte einen Bienenstock zum Verstummen bringen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:luke-haxby",
+      "why": "Luke hat ihr den Fisch mit beiden Händen hingehalten. Dass ihm eine Hälfte fehlte, war das Einzige, worüber er noch weinen konnte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:cyril-enderby",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Cyril stellt ihr die Quittungen für die Haarlieferungen aus. An einem falschen Namen auf dem Papier hat sie seinen Schwindel mit der Stute gemerkt."
+    },
+    {
+      "to": "villager:harold-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sie klopft Harold vor dem Schlafengehen die Steinchen aus dem Kragen. An der Farbe erkennt sie, welche Lieferung heute abging."
+    },
+    {
+      "to": "villager:luke-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat ihrem Sohn für die stummen Tage einen Löffel aus Horn gegeben. Den hört er wenigstens zwischen den Zähnen."
+    },
+    {
+      "to": "villager:gilbert-haxby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Lässt den Sohn die Weihnachtsbrote mit Namen schmücken und hat dafür jedes Jahr denselben ganzen Stein voll Mehlstaub in der Küche."
+    },
+    {
+      "to": "villager:hester-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Für die Tochter hält sie beim Eintopf die Hände frei und füttert sie wie früher am heißen Herd, wenn Luke etwas erzählt."
+    },
+    {
+      "to": "villager:lucy-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihre Kleine darf die erste Kelle jeder Suppe kosten. Am Sonntag nennen sie die Suppenterrine die hohe See."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "topf",
+      "kind": "object",
+      "name": "der Salznapf aus rotem Ton",
+      "text": "Mutter hat mit dem Daumen eine Ecke zum Ausstreuen hineingedrückt. Judith streicht mit dem eigenen darüber, wenn Luke ihr gegenübersitzt.",
+      "strength": 5
+    },
+    {
+      "id": "hahn",
+      "kind": "animal",
+      "name": "Hahn Mittag",
+      "text": "Verpasst keine Mahlzeit. Die Männer im Bruch legen ihre Löffel weg, sobald er vor der hinteren Tür den Hals lang macht.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück Damast für zwölf einzelne Barttücher",
+    "favourAsk": "Zähl vor dem Klostertor die Männer mit den feuchten Bärten. Sag mir, wer beim ersten Schlucken hüpft."
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "tier": "core",
+  "name": "Lucy Haxby",
+  "sex": "f",
+  "age": 14,
+  "trade": "Wasserträgerin",
+  "home": "Meisterhaus am Kran des Steinbruchs",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "schnatterbrust",
+      "text": "Schob die Zunge von Ivors Entenpfeife ins Hörrohr. Seitdem klingen die kräftigsten Steinbrecher beim Abhören wie im letzten Atemzug. Hat den Pfarrer zum Mithören eingeladen und eine Sammlung für eine Seereise durchgesetzt. Als Erster soll ihr Vater fahren, damit er einmal ausschläft.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ivor-grimshaw",
+        "villager:hosea-vantry"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "quellgeld",
+      "text": "Ließ die Männer statt ihrer Unterschrift einen nassen Finger aufs Wasserbuch drücken. Auf der trockenen Rückseite stehen bereits die Namen derer, die den Abzug für Quellwasser gar nicht bezahlen müssen. Josephine hat einen ganzen Monat nach Lucys Liste gerechnet.",
+      "severity": 3,
+      "knownBy": [
+        "villager:jonathan-laverick",
+        "villager:josephine-kershaw"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hol bloß Wasser. Ob einer so schnauft, dass es der Herr Pfarrer hört, kann ich doch nicht bestimmen.",
+    "protects": "schnatterbrust"
+  },
+  "quirks": [
+    {
+      "text": "Hört sonntags die Brust der Steinbrecher ab und nimmt den Pfarrer ans zweite Ende. Der Kräftigste soll zum Beweis beim Ausatmen ein Vaterunser schaffen.",
+      "behaviour": "Wechselt man das Rohr, ist die ganze Schicht zur selben Zeit gesund. Beim nächsten Quaken stellt sich Ivor vor der Küchentür auf und ruft seine Enten."
+    },
+    {
+      "text": "Füllt abends jedem im Haus ein Glas bis zu der Höhe, auf der angeblich die See steht. Der Vater bekommt bei Ebbe ein leeres Glas.",
+      "behaviour": "Die Folge der Wasserlinien hat sie von einem Fahrplan für Ausflugsdampfer abgeschrieben. Unter dem letzten Glas liegt die schon bestellte Fahrkarte."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht bei jedem Atemzug nur eine Bitte aus. Zählt jedes Quaken laut mit.",
+    "favouriteWord": "Tief ein.",
+    "tic": "Hält beim Horchen unwillkürlich die eigene Nase zu.",
+    "addressesInvestigatorAs": "Gast an Bord",
+    "sampleLines": [
+      "Noch mal schnaufen, bitte. Der Pfarrer hatte das falsche Ohr dran.",
+      "Wenn’s so schlimm bleibt, darfst du in die erste Kajüte. Da wird einem angeblich feiner übel."
+    ]
+  },
+  "voiceRules": {
+    "address": "Gast an Bord",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Tief ein."
+    ],
+    "suffixes": [
+      "Gut so."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt mit rotem Gesicht die Zunge aus dem Rohr. Schiebt dem Ermittler die Fahrkarte zu und fragt, ob wenigstens der Vater noch ans Meer darf.",
+  "patience": 8,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:agatha-clegg",
+      "cause": "Agatha erklärte die Reisenden nach einem Blick aufs Hörrohr für gesund und hat dem Vater den Platz auf der Liste gestrichen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:harold-haxby",
+      "why": "Ihr Vater saß die letzten zwei Sommer jede Nacht am Kran. Nur die Reise würde er sich als ärztliche Anordnung gefallen lassen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ivor-grimshaw",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Ivor zeigte ihr, wie der Ton auch mit ganz wenig Puste gelingt. Er wollte Luke zum Lachen bringen."
+    },
+    {
+      "to": "villager:harold-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Kennt den Vater fast nur von unten. Möchte ihm auf einem Schiff einmal von gegenüber ins Gesicht schauen."
+    },
+    {
+      "to": "villager:judith-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Mutter hat ihr beim Auswaschen des Rohrs die Zunge hineingeschoben, als sie versehentlich herausfiel."
+    },
+    {
+      "to": "villager:luke-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihren Bruder lässt sie die Ente erst mit dem Finger am Rohr spüren. Sonst weiß er nie, wann der Witz kommt."
+    },
+    {
+      "to": "villager:gilbert-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Bruder darf ihr Hafenmeister sein. Die Kasse für die Überfahrt rührt er auf ihren Wunsch nicht an."
+    },
+    {
+      "to": "villager:hester-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hester ist die einzige Passagierin, die eine ganze Seereise mit den Händen erzählen kann."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "rohr",
+      "kind": "object",
+      "name": "das gegabelte Hörrohr",
+      "text": "Die Gabel war einmal der Ast, auf dem sie überm Bruch mit Hester gesessen hat. Jeder hat sein Ende auf die passende Ohrhöhe gekürzt.",
+      "strength": 5
+    },
+    {
+      "id": "lache",
+      "kind": "place",
+      "name": "das Meer unter dem Kran",
+      "text": "Ein Tümpel mit schwarzem Rand und einem winzigen Korkschiff. Harold hat für die Überfahrt echte Karten ausgestellt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Ansichtskärtchen mit einem Dampfer bei hoher See",
+    "favourAsk": "Finde beim Pfarrer heraus, ob der Kranführer auf der Liste für die Seeluft ganz oben steht."
+  }
+}

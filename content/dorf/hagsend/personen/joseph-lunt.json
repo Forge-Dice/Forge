@@ -1,0 +1,146 @@
+{
+  "tier": "core",
+  "name": "Joseph Lunt",
+  "sex": "m",
+  "age": 41,
+  "trade": "Reetdecker",
+  "home": "Schwarzes Doppelhaus am Binsensteg",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "kartenloch",
+      "text": "Ließ beim Decken der Schänke ein Loch genau über dem Tisch des Müllers. Flüstert Georgina die Karten durch das Ofenrohr zu. Die beiden spielen um den Zugang zu den Hütten. Was der Pfad für ihn selber wert ist, hat Joseph seiner Mitspielerin verschwiegen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:georgina-grimshaw",
+        "villager:gertrude-lunt",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "alte-fahrt",
+      "text": "Trug den Kahn, mit dem die Wache den alten Verwalter suchen wollte, aufs Dach der Bootshütte. Die Sucher fanden ihn erst nach der Beisetzung, unter zwei Lagen Reet. Das Kirchspiel hat Joseph sogar das dichte Dach bezahlt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ivor-grimshaw",
+        "villager:thomasin-bettany"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab bei Gall Hausverbot. Zeig mir mal einen, der mich seit Ostern mit einem Fuß in der Stube gesehen hat.",
+    "protects": "kartenloch"
+  },
+  "quirks": [
+    {
+      "text": "Trinkt das Bier seit dem Hausverbot oben aus der Regenrinne. Der erste Schwall geht wegen des Drecks immer unten auf die Fensterbank.",
+      "behaviour": "Frischer Schaum unter einem einzigen Fenster zeigt, wo er saß. Hält man dort ein Ohr ans Rohr, hört man die nächste Karte noch vor Georgina."
+    },
+    {
+      "text": "Pachtete vom Küster alle Storchennester im Kirchspiel und lässt bei jeder Ankunft eines Paares die Miete vom Hauswirt einfordern.",
+      "behaviour": "Auf seiner Nestkarte sind alle Dächer eingezeichnet, die er von oben betreten kann. Der Weg zum alten Zollschuppen ist kürzer, als die Wache glaubt."
+    }
+  ],
+  "voice": {
+    "syntax": "Ruft aus der Höhe in zwei Silben. Am Boden brummt er seine Auskunft in den Kragen.",
+    "favouriteWord": "Von oben!",
+    "tic": "Macht die Hände zum Rohr und spricht dem Gegenüber damit fast in den Hut.",
+    "addressesInvestigatorAs": "Dachgucker",
+    "sampleLines": [
+      "Kreuz, zehn. Hab den Zeiger auf der Kirchturmuhr gemeint, verdammt.",
+      "Sie kann mich hier oben nicht rauswerfen. Dafür muss ich erst drin sein."
+    ]
+  },
+  "voiceRules": {
+    "address": "Dachgucker",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Kopf weg!"
+    ],
+    "suffixes": [
+      "Von oben!"
+    ],
+    "affixChance": 0.22,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "sitting",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Stampft so fest auf das Reet, dass Staub ins Bier des Müllers fällt. Flucht ins heiße Ofenrohr, bis Gall auf den Hof kommt.",
+  "patience": 3,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:ivor-grimshaw",
+      "cause": "Ivor hat ihm vor dem Küster die Liste leerer Storchennester heruntergepfiffen. Die Rückzahlung kostete ihn zwei Winter Bier."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:georgina-grimshaw",
+      "why": "Sie zahlte das erste Glas aus eigener Tasche, als der Müller die Sperre am Teich verkündete. Seither geht ihm die Kehle beim Flüstern nicht mehr zu."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:georgina-grimshaw",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Am Ofenrohr heißt viermal Husten vier Asse. Auf dem Dach hat er noch nie herausgefunden, warum der Müller gerade dann aufhört."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Gall lässt ihm sein Bier durch die Rinne bringen, aber den Stuhl, auf dem er früher saß, hat sie der Ente verkauft."
+    },
+    {
+      "to": "villager:gertrude-lunt",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Frau ließ ihn beide Dächer neu machen. Die undichte Stelle überm Bett hat sie zuerst mit ihrem guten Rock gestopft."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kasten",
+      "kind": "place",
+      "name": "die Dachkehle über der Schenke",
+      "text": "Er sitzt im Trockenen, während der Regen ihm das Bier streckt. Vom Schankraum kann man seine Füße an kalten Abenden baumeln sehen.",
+      "strength": 5
+    },
+    {
+      "id": "storch",
+      "kind": "animal",
+      "name": "Storch Schulze",
+      "text": "Nistet jedes Jahr auf dem falschen Haus. Joseph trägt ihm den Pachtbrief bis vor den Schnabel.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "eine Blechtasse mit Henkel zum Einhängen in die Rinne",
+    "favourAsk": "Geh in die Schänke und dreh den Stuhl des Müllers eine Vierteldrehung zum Ofen hin."
+  }
+}

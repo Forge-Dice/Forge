@@ -1,0 +1,158 @@
+{
+  "tier": "core",
+  "name": "Leonard Kilvert",
+  "sex": "m",
+  "age": 57,
+  "trade": "Hüter der Klosterruine",
+  "home": "Ehemalige Pförtnerloge des Klosters",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "chorherren",
+      "text": "Vermietet die Mönchszellen an gesuchte Männer. Wird das Kopfgeld höher als die Zimmermiete, zeigt er der Wache vom Flur aus eine leere Zelle. Vom Hof aus zeigt er dem Boten dann das richtige Fenster. Die andern Gäste glauben noch, der Mann sei freiwillig abgereist.",
+      "severity": 5,
+      "knownBy": [
+        "villager:louisa-kilvert",
+        "villager:jane-kilvert"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "maulwurf",
+      "text": "Verkauft Grabplatten vom ehemaligen Kreuzgang an die Ausbesserer des Damms. Als Martin unter einer noch ein ganzes Bein fand, strich Leonard den Abt aus dem Verzeichnis der hier Bestatteten und schickte der Mühle die Rechnung für zwei Fuhren.",
+      "severity": 4,
+      "knownBy": [
+        "villager:cuthbert-marl"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Wer hier schläft, ist auf der Durchreise zum Herrn. Wenn du unbedingt einen Namen brauchst, nimm den vom Türschild. Bruder Demut.",
+    "protects": "chorherren"
+  },
+  "quirks": [
+    {
+      "text": "Schickt beim ersten Klopfen Dunnages die Gäste ins Chorgestühl. Solange die Wache sucht, müssen sie für die Obrigkeit singen.",
+      "behaviour": "Geht man während des Gesangs die Zellen ab, bemerkt man am noch warmen Talglicht, wer erst seit kurzem hier ist. Bricht der Gesang ab, steht einer am Ausgang Wache."
+    },
+    {
+      "text": "Bietet jedem zahlenden Gast eine Stunde Schweigen an. Dazu dreht er das Stundenglas und schiebt den Schlüssel unter den Fuß des Glases.",
+      "behaviour": "Ein zweiter Schlüssel im Sand verrät die doppelt vermietete Zelle. Dreht man das Glas vorzeitig um, holt er den großen Hund von der Pforte."
+    }
+  ],
+  "voice": {
+    "syntax": "Gibt eilige Bescheide wie an einer Pforte. Verkündet Preise im Ton eines Psalmverses.",
+    "favouriteWord": "Belegt.",
+    "tic": "Hält den Schlüsselbund zum Reden ganz unten, damit kein einziger Gast mitzählen kann.",
+    "addressesInvestigatorAs": "Bruder im Amt",
+    "sampleLines": [
+      "Erste Zelle belegt. Zweite Zelle belegt. Für eine Beichte haben wir den Gang und vier Minuten.",
+      "Wer die hohe Stimme sucht, schreibt erst mal seinen eigenen Namen in das Buch."
+    ]
+  },
+  "voiceRules": {
+    "address": "Bruder im Amt",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Gelobt sei die Ruhe."
+    ],
+    "suffixes": [
+      "Belegt."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Verteilt vier Paar fremde Hausschuhe auf die leeren Zellen und behauptet, die Männer seien gerade zum Kirchgang ausgeflogen. Der Gesang aus dem Chor kommt ihm ungelegen.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:louisa-kilvert",
+      "cause": "Sie verlangte vor den versammelten Gästen den Fahrpreis zum Bahnhof und wog ihm schon einmal den Mantel ab."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:hubert-kilvert",
+      "why": "Hubert darf im leeren Schulzimmer die Briefe an den Pfarrer schreiben. Solange Unterricht gemeldet ist, bleibt ihnen das Pförtnerhaus."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Marl kennt die Stellen unter den Gräbern, an denen noch trockener Stein liegt. Den Anteil fordert er nach Wagenlasten ein."
+    },
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Der Wachtmeister hat einmal alle Gäste einzeln vorsingen lassen und einen an der rauen Stimme wiedererkannt."
+    },
+    {
+      "to": "villager:louisa-kilvert",
+      "kind": "family",
+      "strength": 2,
+      "note": "Seine Frau hat ihm für jeden Riegel ein Namensschild versprochen. Seit Wochen wartet er darauf, dass sie die Messingbuchstaben einzeln zurückbringt."
+    },
+    {
+      "to": "villager:jane-kilvert",
+      "kind": "family",
+      "strength": 4,
+      "note": "Bei der Belegung der Zellen hat er auf die Schrift der Tochter vertraut. Ihre echten Namen findet er im Saum der Hosen an der Wand."
+    },
+    {
+      "to": "villager:hubert-kilvert",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat dem Jungen den Schlüssel zum alten Schulzimmer überlassen. Die Lehrerbriefe legt er morgens unter die Tür."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "glas",
+      "kind": "object",
+      "name": "das Stundenglas mit dem grünen Sand",
+      "text": "Stand auf dem Tisch des letzten Abtes. Zum Hochzeitstag hat Louisa zwei goldene Späne dazugetan. Bei jedem Wenden sucht er sie.",
+      "strength": 5
+    },
+    {
+      "id": "hund",
+      "kind": "animal",
+      "name": "Hofhund Brüderchen",
+      "text": "Sitzt vor der Pforte und winselt jeden an, der länger als eine Woche weg war. Für diese Kundschaft gibt Leonard Rabatt.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Dose Lederfett für die Scharnierriemen",
+    "favourAsk": "Zähl in der Wachstube die Steckbriefe am Brett und sag mir, welcher Herr einen Bart dazubekommen hat."
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "tier": "core",
+  "name": "Hester Haxby",
+  "sex": "f",
+  "age": 24,
+  "trade": "Steinklopferin",
+  "home": "Kalkweiße Hütte am Weg zum Steinbruch",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "gegenrede",
+      "text": "Übersetzt für den fast tauben Luke. Gab ihm mit der rechten Hand die Antworten über den Tod des Fuhrunternehmers vor und erklärte sein Zeichen für „ich“ dem Wachtmeister als „der andere“. Der andere saß sechs Wochen ein. Auf dem Heimweg versuchte Luke, ihn um Verzeihung zu bitten.",
+      "severity": 5,
+      "knownBy": [
+        "villager:luke-haxby",
+        "villager:reuben-dunnage"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schuttplatz",
+      "text": "Hebt die gesprungenen Stücke aus dem Damm für den Vater auf. Liegt ein Stück mit der Nummer des Bruchs oben, meißelt sie die Zahl heraus und legt den Rest dem Maurer vor die Tür. Ein Stein mit zwei Nummern ist ihr durchgegangen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:harold-haxby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Luke versteht mich am besten, wenn er mir ins Gesicht sieht. Was ich mit den Händen mache, ist ihm doch gleich.",
+    "protects": "gegenrede"
+  },
+  "quirks": [
+    {
+      "text": "Gibt Luke mit der einen Hand die richtigen Antworten und beschimpft mit der anderen Dunnage. Einmal hat Luke mitten im Unschuldseid losgeprustet.",
+      "behaviour": "Lässt man sie beim Übersetzen eine Tasse mit beiden Händen halten, antwortet der Bruder zum ersten Mal anders. Sie trinkt keinen Schluck davon."
+    },
+    {
+      "text": "Übt mit Kalkfingern auf dem schwarzen Rock des Vaters das Alphabet. Wenn sie sich verschreibt, klopft sie ihm kräftig den Rücken ab.",
+      "behaviour": "Am Ende eines Verhörs stehen auf dem Rücken des Bruchmeisters die Anfangsbuchstaben des Mannes, auf den sie sich als Zeugen geeinigt haben."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht kurze Hauptsätze. Wiederholt das Wort, das ihr der andere falsch nachmacht, mit allen Zähnen.",
+    "favouriteWord": "Verstanden?",
+    "tic": "Der freie Mittelfinger regt sich immer eine Antwort früher als der Mund.",
+    "addressesInvestigatorAs": "Großohr",
+    "sampleLines": [
+      "Er sagt nein. Soll ich dir das Nein hintendrauf schreiben, damit du’s beim Weggehen noch weißt?",
+      "Du, nicht er. Dich hab ich einen Esel genannt. Verstanden?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Großohr",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Guck hin."
+    ],
+    "suffixes": [
+      "Verstanden?"
+    ],
+    "affixChance": 0.32,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Zeigt Dunnage die Beleidigung so langsam, dass der Ermittler sie nachmachen kann. Vergisst dabei für einen Moment, Luke die nächste Antwort zu geben.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:reuben-dunnage",
+      "cause": "Dunnage setzte Luke bei der Aussage mit dem Rücken zur Schwester und verlangte, er solle die Antwort jetzt noch einmal wiederholen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:luke-haxby",
+      "why": "Sie hat gesehen, wie ihr Bruder in der ersten Woche nach dem Tod des Mannes die leeren Stühle mit ans Fenster geschoben hat."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "feud",
+      "strength": 5,
+      "note": "Dunnage zwang sie, die Hände während einer ganzen Vernehmung flach auf dem Tisch zu halten. Sie will nie wieder so dasitzen."
+    },
+    {
+      "to": "villager:harold-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Vater hat ihr als Erster mit den Händen erklärt, wie ein Stein gegen den Frost arbeitet. Heute kann sie es ihm vormachen."
+    },
+    {
+      "to": "villager:judith-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Mutter braucht von ihr nur einen Fingerzeig für das Schlaflied, das Luke auf der Tischplatte mitfühlen kann."
+    },
+    {
+      "to": "villager:luke-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Kann mit Luke durch den ganzen Steinbruch reden, solange sie eine helle Wand hinter sich hat."
+    },
+    {
+      "to": "villager:gilbert-haxby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Bringt dem Bruder den Abrieb seiner feinen Steine wieder, weil er ihr die Tafel geschenkt hat."
+    },
+    {
+      "to": "villager:lucy-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hört mit dem kleinen Rohr das Geräusch ab, das Luke angeblich nicht mehr hören kann. Verlangt von der Schwester immer einen zweiten Versuch."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "tafel",
+      "kind": "object",
+      "name": "die schwarze Schiefertafel",
+      "text": "Luke hat ihr als erstes Wort den eigenen Namen eingeritzt. Sie schreibt um die Buchstaben herum und lässt ihm die ganze Mitte frei.",
+      "strength": 5
+    },
+    {
+      "id": "huette",
+      "kind": "place",
+      "name": "der weiße Türpfosten zur Hütte",
+      "text": "Ein Streifen Kienruß am Kalk dient Luke als Tafel für die kurzen Besuche. Die letzten zwei Fingerzeichen wischt sie nie ab.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bündel weicher Leinenstreifen für die Finger",
+    "favourAsk": "Stell dich bei der nächsten Befragung hinter Dunnage und mach mir sein Gesicht nach, wenn Luke antwortet."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "tier": "core",
+  "name": "Theodora Yeo",
+  "sex": "f",
+  "age": 28,
+  "trade": "Korbmacherin",
+  "home": "Weidenhütte am ersten Bohlenweg",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "watvoegel",
+      "text": "Flocht den Männern der Mühle Binsenschuhe, die am Ende von Reynards Steg Spuren eines riesigen Wasservogels hinterließen. Berechnete Crowle für jeden Vogel zwei Paar. Unter dem einen Paar stand die Größe von Reynard, der nie bei ihr bestellt hat.",
+      "severity": 5,
+      "knownBy": [
+        "villager:reynard-bettany",
+        "villager:lettice-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schuhverleih",
+      "text": "Stibitzte Levi Kibble den rechten Schuh als Vorlage für einen Auftrag. Las beim Flechten den Zettel darin. Einem einzigen Mann am Moorweg hat sie daraufhin ein Paar Schuhe geschenkt. Godfrey soll schneller laufen können als der Bote.",
+      "severity": 4,
+      "knownBy": [
+        "villager:gertrude-lunt"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Für Vögel arbeite ich nur in der Brutzeit. Wenn einer im Torf so große Füße hat, muss er damit zur Hebamme.",
+    "protects": "watvoegel"
+  },
+  "quirks": [
+    {
+      "text": "Wickelt jedem Fremden eine Weidenrute um den Knöchel. An der alten Biegung weiß sie, wessen Schuhe sie dem Besucher weiterverkaufen kann.",
+      "behaviour": "Die Rute vom Schleusenhaus passt nicht um Reynards Knöchel. Vergleicht man beide, lässt sie das Paar mit der falschen Größe aus dem Dachfach fallen."
+    },
+    {
+      "text": "Stellt sich zur Abnahme der Schuhe selber in einen Bottich Schlick. Jeden Fußabdruck legt sie zwei Tage zum Trocknen auf den Sims und versteigert ihn als Vorzeichen.",
+      "behaviour": "Im Innern einer getrockneten Vogelfährte erkennt man die fehlende Spitze am Schuh des ersten Trägers. Zerdrückt man den Abdruck, gibt es keinen Beleg mehr für den Auftrag."
+    }
+  ],
+  "voice": {
+    "syntax": "Fragt beim Messen nach dem Weg und bietet zwischendurch fremde Größen an.",
+    "favouriteWord": "Gib mal her.",
+    "tic": "Lässt die Weide genau dann zurückschnellen, wenn der Fremde seinen Namen nennt.",
+    "addressesInvestigatorAs": "Zugvogel",
+    "sampleLines": [
+      "Gib mal her. Der rechte Fuß ist schon bei mir gewesen. Bist du mit dem Schleusenwärter verwandt?",
+      "Für die Größe fällt mir bloß ein Reiher ein. Dem läuft die Kundschaft neuerdings hinterher."
+    ]
+  },
+  "voiceRules": {
+    "address": "Zugvogel",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Fuß vor."
+    ],
+    "suffixes": [
+      "Steht dir gut."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Lässt den Ermittler mit beiden Knöcheln im selben Weidenring stehen und stakt auf den eigenen Vogelfüßen quer durch den flachen Bach.",
+  "patience": 6,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:gertrude-lunt",
+      "cause": "Gertrude hat die Rute mit Reynards falschem Maß als Henkel verarbeitet und die Rechnung dafür ausgerechnet der Mühle geschickt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:godfrey-ingleby",
+      "why": "Hat seinen Namen im rechten Schuh gelesen. Solange Levi auf einem Bein hüpft, verschafft sie dem Mann mit dem Kamm einen Vorsprung."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:reynard-bettany",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Reynard schob ihr das Maß der Bohle unter der Tür durch. Von den falschen Fährten am Ende wusste er, von seinem angeblichen eigenen Paar nichts."
+    },
+    {
+      "to": "villager:dinah-chislett",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Für den Esel der Treiberin gab es von ihr die ersten breiten Schneeschuhe am Torfstich. Dinah zeigte ihr den Kaufbrief für den Weg."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "formen",
+      "kind": "object",
+      "name": "die drei hölzernen Vogelfüße",
+      "text": "Den dritten schnitzte sie ihrem Vater als Leisten für die Gehhilfe. Beim ersten gemeinsamen Gang über den Schlick hielt das halbe Dorf Ausschau nach einem dreifüßigen Vogel.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "weide",
+      "kind": "place",
+      "name": "die Kopfweide vor dem Steg",
+      "text": "Ihr frühester Korb hängt so hoch, wie sie mit sieben kam. Inzwischen bringt sie die Bestellungen unter dem Henkel an.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Stück Bienenwachs zum Glätten der langen Ruten",
+    "favourAsk": "Leg einen Vogelfuß aus meinem Dachfach in die Fährte am Damm und sag mir, welcher Zeh zu kurz ist."
+  }
+}

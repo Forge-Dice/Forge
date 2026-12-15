@@ -1,0 +1,144 @@
+{
+  "tier": "core",
+  "name": "Gwendolen Hodd",
+  "sex": "f",
+  "age": 39,
+  "trade": "Perlenfischerin",
+  "home": "Weidenhütte am Bach oberhalb der Mühle",
+  "faction": "faction:moorleute",
+  "sect": "sect:witwenwache",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "dunkelprobe",
+      "text": "Verschluckte die kostbarste Perle vom Mühlbach vor den Augen des Steuereinnehmers. Zwei Tage später beglich sie damit die Rechnung. Beim Weiterverkauf tauschte sie das Stück gegen eine Glaskugel ein. Die echte Perle sitzt jetzt im Verschluss von Mercys Badetasche.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ivor-grimshaw",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "sieb",
+      "text": "Hält am Bach Wache, wenn die Frauen von der Badestube herüberkommen. Liegt das Sandsieb verkehrt herum in der Strömung, bleibt die Überfahrt aus. Einmal hat sie einen suchenden Mann bis in die Hütte geführt und fand auf dem Tisch schon dessen Lieblingssuppe vor.",
+      "severity": 5,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:grace-ibbot"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Mann hat die Perle gekriegt. Fürs Saubermachen hab ich ihm sogar den ganzen Dienstag Zeit gelassen.",
+    "protects": "dunkelprobe"
+  },
+  "quirks": [
+    {
+      "text": "Behauptet, eine echte Perle leuchte nach der Reise im Dunkeln. Käufer müssen mit ihr in den Küchenschrank. Die Tür fällt von selbst ins Schloss.",
+      "behaviour": "Im Schrank reibt sie die Perle an einem Strich Leuchtfarbe. Mit einem Tuch über dem Strich bleibt es finster. Ohne Helfer kommt der Prüfer erst zur Abendmahlzeit wieder heraus."
+    },
+    {
+      "text": "Verabschiedet jede geöffnete Muschel mit einem Händedruck. Der Gast muss die andere Hälfte halten, bis sie sich für eine Beerdigung entschieden hat.",
+      "behaviour": "Legt sie die Schale in den Korb für die Toten, steht der Fundort innen eingeritzt. Im Abfall liegt nur Ware, die sie von anderswo zukauft."
+    }
+  ],
+  "voice": {
+    "syntax": "Nennt Qualität und Mangel im gleichen ruhigen Ton. Wiederholt die Bitte, das Licht zu löschen, wesentlich leiser.",
+    "favouriteWord": "Licht weg.",
+    "tic": "Drückt mit der Zunge die Wange vor, als läge noch eine Perle dahinter.",
+    "addressesInvestigatorAs": "Liebhaber feiner Ware",
+    "sampleLines": [
+      "Erste Güte. Einmal getragen. Wo genau, geht nur den Herrn vom Amt was an.",
+      "Fühl den kleinen Grat. Für eine glatte hätt ich drei Tage gebraucht."
+    ]
+  },
+  "voiceRules": {
+    "address": "Liebhaber feiner Ware",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Licht weg."
+    ],
+    "suffixes": [
+      "Befund genügt."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Fordert den Ermittler auf, das Glasstück vor ihren Augen wiederzufinden, und schüttet die Schublade mit den Knöpfen auf den Schrankboden.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "poison"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:georgina-grimshaw",
+      "cause": "Georgina hat dem Steuereinnehmer den Fundkorb gezeigt, ehe die Muschel ganz offen war."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:grace-ibbot",
+      "why": "Grace hat die Sucher am Markt oft genug aufgehalten. Wenn jemand zu früh am Bach steht, lenkt Gwendolen ihn mit einer Handvoll Perlen ins flache Wasser."
+    },
+    {
+      "who": "villager:mercy-heskett",
+      "why": "Mercy hat die Rechnungen der Frauen in der Badetasche behalten, als der Einnehmer die Hütte leeren wollte. Sie soll selber entscheiden, wann sie das Stück zu Geld macht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ivor-grimshaw",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Ivor legt sonntags die Schere hin. Sie hat ihm die Griffe mit Schilf umwickelt, damit er sich die Hand nicht wieder aufreibt. Wofür er hustet, weiß sie nicht."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Den Verschluss der Tasche kann nur Mercy öffnen. Wer die Perle wiederfindet, findet auch die Quittungen für die Überfahrten."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schrank",
+      "kind": "object",
+      "name": "der enge Küchenschrank",
+      "text": "Hatte Platz für das ganze Hochzeitsgeschirr ihrer Mutter. Heute müssen zwei Menschen darin stehen, bis einer von ihnen an Wunder glaubt.",
+      "strength": 5
+    },
+    {
+      "id": "waesche",
+      "kind": "place",
+      "name": "die Sandrinne über der Mühle",
+      "text": "An guten Tagen reicht eine Handbreit Sand für das Wochenessen. Unter dem ersten Stein liegt die halbe Muschel, mit der sie anfing.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein kleines Fläschchen Nelkenessenz fürs Taschentuch des Einnehmers",
+    "favourAsk": "Hol die Quittung vom Einnehmer und frag ihn, in wessen Gegenwart er die Perle geprüft hat."
+  }
+}

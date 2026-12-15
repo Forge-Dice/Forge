@@ -1,0 +1,163 @@
+{
+  "tier": "core",
+  "name": "Grace Ibbot",
+  "sex": "f",
+  "age": 38,
+  "trade": "Fischhändlerin",
+  "home": "Pfahlstube am Hechtloch",
+  "faction": "faction:moorleute",
+  "sect": "sect:witwenwache",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "flossenrecht",
+      "text": "Beschuldigt auf Mercys Zeichen den Mann einer Flüchtenden vor allen Leuten des Fischdiebstahls. Einmal trug Dunnage den erfundenen Diebstahl wirklich ein. Grace ließ die Anzeige stehen, bis die Frau in Sicherheit war. Der Mann saß da schon im Gefangenentransport.",
+      "severity": 5,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:gwendolen-hodd",
+        "villager:reuben-dunnage"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fangtag",
+      "text": "Verkauft den Fang der Nacht, in der ein Fischer ertrunken ist, als letzten Willen des Mannes zu doppeltem Preis. Auf den Zettel für die Witwe schreibt sie bloß den Erlös aus den Köpfen. Der Rest steckt in den Badmarken für die Fluchtkasse.",
+      "severity": 3,
+      "knownBy": [
+        "villager:lemuel-ibbot",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Bei mir geht keiner in den Arrest, der seine Finger auf der richtigen Seite vom Fisch hat.",
+    "protects": "flossenrecht"
+  },
+  "quirks": [
+    {
+      "text": "Streitet mit Dunnage darüber, ob der gestohlene Hecht zum Eid die rechte Flosse heben muss. Geht notfalls mit der Schüssel bis in den Vorraum der Kirche.",
+      "behaviour": "Solange der Streit dauert, hat Mercy freie Bahn. Wer die rechte Flosse hochhält, hört zum ersten Mal den Namen der Frau, die eigentlich gesucht wird."
+    },
+    {
+      "text": "Stellt am Markt die Fischköpfe mit offenen Mäulern im Kreis auf und hält Gemeinderat. Ein Blankaal ist der Vorsitzende, für den Pfarrer nimmt sie einen Bückling.",
+      "behaviour": "Am leeren Platz im Kreis erkennt ein Stammkunde, welcher Ratsherr heute die Wache beschäftigen hilft. Grace trägt ihm den Kopf zur Belohnung in Papier nach Hause."
+    }
+  ],
+  "voice": {
+    "syntax": "Nennt alle Anwesenden beim vollständigen Namen und fragt das Beweisstück, wie es heißt.",
+    "favouriteWord": "Einspruch!",
+    "tic": "Hält sich beim Zuhören den Hering wie eine Feder ans Kinn.",
+    "addressesInvestigatorAs": "Herr vom Gericht",
+    "sampleLines": [
+      "Den Fisch erkennt er also nicht. Herr Hecht, würdest du den Mann wiedererkennen?",
+      "Einspruch! Mit der linken Flosse hat mir der Zeuge schon gestern die Hucke vollgelogen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr vom Gericht",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hört, hört!"
+    ],
+    "suffixes": [
+      "Zu Protokoll."
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Verlangt eine zweite Gegenüberstellung. In der Schüssel schwimmt jetzt ein kleiner Barsch, der bereits unter Eid stehen soll.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:reuben-dunnage",
+      "cause": "Er hat einen Mann auf ihren Zuruf hin für ein Jahr fortgeschickt und ihr den Fahrpreis für den Gefangenentransport in Rechnung gestellt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:gwendolen-hodd",
+      "why": "Hat Gwendolen einmal selbst mit nassem Rock unter dem Tisch versteckt. Auf ihrem Sieb war noch der Abdruck einer Hand."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Wenn Mercy ihr am Markt ein trockenes Tuch für den Fisch gibt, ist das nächste Theater bestellt. Ein nasses bedeutet, die Frau ist schon fort."
+    },
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Er hat aus ihrem Marktgeschrei eine richtige Vorstrafe gemacht. Die Frau bat um einen Vormittag, der Mann bekam ein Jahr."
+    },
+    {
+      "to": "villager:lemuel-ibbot",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Großvater sagte ihr schon als jungem Mädchen, ein Fisch könne gut eine ganze Stube Leute ernähren, wenn man ihn bloß lange genug zeige."
+    },
+    {
+      "to": "villager:isaac-ibbot",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Bruder zeigt ihr, wie der Fährmann die Münzen verschwinden lässt. Grace hat die Reusen für die erste Flucht bezahlt."
+    },
+    {
+      "to": "villager:john-ibbot",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hat John das Bierkühlen vermittelt. Von der doppelten Rechnung zog sie sich einen Monat vom Lohn ab."
+    },
+    {
+      "to": "villager:kitty-ibbot",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihre Tochter setzt hinter jede Zahl eine Note. Grace gibt die offenen Rechnungen mit Musik zurück, solange sie es kann."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "waagschale",
+      "kind": "object",
+      "name": "die Schale mit dem Spruchband",
+      "text": "Am Rand steht „Zum gerechten Gewicht“. Die Buchstaben sind alle vom Daumen abgerieben, bis auf das W.",
+      "strength": 5
+    },
+    {
+      "id": "platz",
+      "kind": "place",
+      "name": "die Ecke vor dem Marktbrunnen",
+      "text": "Dreimal mit der Ferse gestampft und jedes Wort schlägt als Echo von der Wache zurück. Hier hat sie gelernt, laut für zwei zu streiten.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Ballen sauberes Wickelpapier mit blauem Aufdruck",
+    "favourAsk": "Frag beim Gemeindediener, was aus dem Fischdiebstahl mit dem Gefangenentransport geworden ist."
+  }
+}

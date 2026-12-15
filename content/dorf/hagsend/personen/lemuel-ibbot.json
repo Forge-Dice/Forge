@@ -1,0 +1,155 @@
+{
+  "tier": "core",
+  "name": "Lemuel Ibbot",
+  "sex": "m",
+  "age": 84,
+  "trade": "Fischer im Ruhestand",
+  "home": "Pfahlstube am Hechtloch",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "schmortopf",
+      "text": "Aß den großen Hecht mit der silbernen Bauchflosse vor sieben Fastenzeiten mit Gall und einer halben Schüssel Senf. Jedes Jahr zahlt das Kirchspiel ihm gutes Geld dafür, dass er den letzten seiner Art ungestört im Hechtloch überwintern lässt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:winifred-gall",
+        "villager:grace-ibbot"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "grundrecht",
+      "text": "Ließ die Stelle, an der der Hecht angeblich laicht, von Kenelm als Schonbezirk abstecken. Darunter liegt der Zugang zu einem versunkenen Obstgarten. Bei Niedrigwasser streicht er den Leuten für jeden Korb Äpfel einen Fisch von ihrer Pachtschuld.",
+      "severity": 3,
+      "knownBy": [
+        "villager:kenelm-gorell",
+        "villager:isaac-ibbot"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Übern Winter lass ich den Großen ziehen. Wer älter ist als ich, muss sich seinen Schlafplatz selber suchen dürfen.",
+    "protects": "schmortopf"
+  },
+  "quirks": [
+    {
+      "text": "Leiht sich für jeden Fastentag Galls größte Platte und trägt die Gräten zum Laichen ins Flache. Die silberne Flosse hält er mit einem Hering aus Holz aufrecht.",
+      "behaviour": "Hält man die Platte gegen die Sonne, sieht man, wie der Umriss der gebratenen Haut in die Glasur gezogen ist. Vor dem Rückweg scheuert er sie mit Sand."
+    },
+    {
+      "text": "Holt bei Flut sein Ruderboot in die Stube und setzt die ganze Familie zum Essen hinein. Auf dem Wasser könnte ihnen das Besteck wegschwimmen.",
+      "behaviour": "Unter der freigewordenen Anlegestelle kommt der erste Apfelbaum zum Vorschein. Der Kahn verdeckt sonst den Pfad der nächtlichen Pflücker."
+    }
+  ],
+  "voice": {
+    "syntax": "Fängt beim heutigen Fang an und gerät mit jedem Nebensatz ein Jahr tiefer in die Vergangenheit.",
+    "favouriteWord": "Bei Flut.",
+    "tic": "Saugt vor einem Datum an einem hohlen Backenzahn.",
+    "addressesInvestigatorAs": "Leichtmatrose",
+    "sampleLines": [
+      "Bei Flut war er so lang wie du, damals, als du noch gar nicht auf der Welt warst.",
+      "Schieb die Teller nach hinten. Vorne sitzen heut die, die noch wachsen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Leichtmatrose",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ruder ein!"
+    ],
+    "suffixes": [
+      "Bei Flut."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Schöpft eine Kelle winziger Fische aufs Tischtuch und verlangt für jeden ein eigenes Wintergeld. Will über den Vater erst reden, wenn die Jungen satt sind.",
+  "patience": 8,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:winifred-gall",
+      "cause": "Gall bot die Gräten am Fastentag öffentlich zum Ausschlachten an und bestand auf dem Kopf für die Suppe."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:isaac-ibbot",
+      "why": "Isaac baut den Gräten kleine Kinderstuben aus Binsen. Die anderen lachen noch, er flechtet schon."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:winifred-gall",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Gall hat damals den Senf geholt. Dafür darf sie die erste Platte mit den Jungen ganz allein verkaufen, wenn es je welche gibt."
+    },
+    {
+      "to": "villager:grace-ibbot",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine älteste Enkelin hat ihm den Hecht aus der Pfanne auf den Teller gehoben und ihm noch die Bäckchen überlassen."
+    },
+    {
+      "to": "villager:isaac-ibbot",
+      "kind": "family",
+      "strength": 5,
+      "note": "Sein Enkel Isaac war der Erste, der die Gräten für ein genauso gutes Elternpaar hielt wie jeden anderen Fisch."
+    },
+    {
+      "to": "villager:john-ibbot",
+      "kind": "family",
+      "strength": 3,
+      "note": "Gab dem Enkel für den Eiskeller die Stelle, an der der Obstgarten am tiefsten liegt."
+    },
+    {
+      "to": "villager:kitty-ibbot",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Urenkelin singt für den Fisch auf dem Weg ins Flache. Lemuel spielt mit der Gräte dazu."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "graeten",
+      "kind": "object",
+      "name": "die Gräten vom Silberhecht",
+      "text": "Mit blauem Garn aufgefädelt. Seit Jahren gehört eine Lücke hinter dem Kopf zum Fisch, da hat sich Lemuel beim ersten Bissen verschluckt.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "apfel",
+      "kind": "place",
+      "name": "der Obstgarten unter Wasser",
+      "text": "Im Herbst treiben die Äpfel einen Augenblick auf, bevor die Strömung sie holt. Das hat ihn das Fischen gelehrt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein kleiner Topf grober Senf mit ganzem Korn",
+    "favourAsk": "Leih mir bei Gall die Platte mit dem Sprung und dreh die Seite mit der Flosse zur Wand."
+  }
+}

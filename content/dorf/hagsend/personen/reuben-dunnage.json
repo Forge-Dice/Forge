@@ -64,6 +64,14 @@
     {
       "with": "villager:ezekiel-rush",
       "cause": "Ezekiel will seine Aussage zu Jonah Crowle immer noch machen."
+    },
+    {
+      "with": "villager:hester-haxby",
+      "cause": "Sie hat ihm vor dem Gemeinderat eine Folge von Fingerzeichen für die Amtseinführung beigebracht. Luke lachte schon beim dritten."
+    },
+    {
+      "with": "villager:grace-ibbot",
+      "cause": "Grace hat dem Gefangenen eine Erklärung seines einzigen Zeugen zugestellt. Das Schreiben trug den Abdruck eines Fischschwanzes."
     }
   ],
   "protects": [
@@ -97,6 +105,12 @@
       "kind": "owed",
       "strength": 2,
       "note": "Für den Badeunfall hat Mercy ihm freie Hemdwäsche zugesagt. Gibt die Hemden mit den beschmutzten Stellen nach innen ab."
+    },
+    {
+      "to": "villager:lionel-harbottle",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Legt die bestellten Bissspuren gern zwischen die übrigen Fundstücke. Für den Fall eines Einwands hat er sich von Lionel einen zweiten Satz machen lassen."
     }
   ],
   "heartpieces": [

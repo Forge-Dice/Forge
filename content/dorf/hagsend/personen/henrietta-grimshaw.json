@@ -1,0 +1,138 @@
+{
+  "tier": "core",
+  "name": "Henrietta Grimshaw",
+  "sex": "f",
+  "age": 8,
+  "trade": "Eiersucherin",
+  "home": "Gelbes Haus auf dem alten Bahndamm",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "brut",
+      "text": "Legt die Eier von Großmutters bester Ente in Pettifers Zylinder. Für die Kasse fehlen schon neun. Hat die leeren Schalen von Galls Küche in die Nester gelegt und behauptet, die Kleinen seien alle vor dem Zählen ausgezogen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:ivor-grimshaw",
+        "villager:septimus-pettifer"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "pfandecke",
+      "text": "Vertauscht beim Kartenspiel die Plätze der Zuschauer, damit sie unter dem Tisch an den Einsatz kommt. Vom Pfand für den Weg zum Teich hat sie schon eine winzige Ecke. Großmutter und der Müller suchen seitdem das Stück mit dem Datum.",
+      "severity": 3,
+      "knownBy": [
+        "villager:alfie-chislett",
+        "villager:georgina-grimshaw"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Im Hut kann doch gar kein Ei sein. Dann hätte der alte Herr längst einen gelben Kopf.",
+    "protects": "brut"
+  },
+  "quirks": [
+    {
+      "text": "Nimmt dem Leichenbitter bei jeder Beerdigung das Versprechen ab, ganz leise zu gehen und vor niemandem den Hut zu ziehen.",
+      "behaviour": "Bei einem Gruß hält sie beide Hände hoch. Wartet man auf ihren Einsatz, kann man feststellen, an welchem Tag das frische Ei dazugekommen ist."
+    },
+    {
+      "text": "Schreibt die Namen der künftigen Enten auf die kleinen weißen Felder der Spielkarten. Die langen kommen quer über die Könige.",
+      "behaviour": "Fragt man nach einem langen Namen, zieht sie den König samt Pfandstück aus der Tasche. Beim Vorlesen kichert sie über die Unterschrift des Müllers."
+    }
+  ],
+  "voice": {
+    "syntax": "Erteilt leise Verbote und macht gleich die Ausnahme für das kleinste Tier.",
+    "favouriteWord": "Scht!",
+    "tic": "Formt mit Daumen und Finger vor dem Mund einen kleinen Schnabel.",
+    "addressesInvestigatorAs": "großer Mensch",
+    "sampleLines": [
+      "Scht! Du darfst dich verbeugen. Bloß obenrum bleibt alles zu.",
+      "Die kriegt zwei Namen. Sie ist ja auch ein Doppelei."
+    ]
+  },
+  "voiceRules": {
+    "address": "großer Mensch",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Nicht wackeln!"
+    ],
+    "suffixes": [
+      "Scht!"
+    ],
+    "affixChance": 0.32,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Klemmt dem Leichenbitter die Hände an die Hosennaht und läuft mit seinem Zylinder zum Teich. Das Papier bleibt im Futter stecken.",
+  "patience": 6,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:felix-dymond",
+      "cause": "Felix hat ihr das letzte Schälchen zum Schlüpfen mit schwarzem Rand zugestellt. Keins der Kinder wollte bei der Taufe dabeisein."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ivor-grimshaw",
+      "why": "Vater muss die Enten montags nur vom Frühstück abholen. Sie hält den Korb fest, bis die letzte drin ist."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:alfie-chislett",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Alfie zeigt ihr jeden Sonntag, wie die Frösche aus dem Ei kommen. Für die Enten haben sie einen trockeneren Startplatz vereinbart."
+    },
+    {
+      "to": "villager:georgina-grimshaw",
+      "kind": "family",
+      "strength": 5,
+      "note": "Großmutter hat ihr versprochen, dass sie den ersten eigenen Entenzug einmal über den trockenen Pfad führen darf."
+    },
+    {
+      "to": "villager:ivor-grimshaw",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Vater kann die Vögel schon vor dem Ausschlüpfen am Piepsen erkennen. Das muss am Zylinder jetzt auch gelingen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "nest",
+      "kind": "place",
+      "name": "die Nestkuhle im Kopfweidenstumpf",
+      "text": "Ausgepolstert mit dem Futter eines alten Hutes. Die Küken sollen sich nach dem Umzug gleich zu Hause fühlen.",
+      "strength": 5
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Büschel weiche Hutwatte",
+    "favourAsk": "Frag Pettifer, ob es oben schon piepst, und lass ihn einmal ganz sachte nicken."
+  }
+}

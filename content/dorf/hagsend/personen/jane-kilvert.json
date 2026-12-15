@@ -1,0 +1,157 @@
+{
+  "tier": "core",
+  "name": "Jane Kilvert",
+  "sex": "f",
+  "age": 32,
+  "trade": "Schildermalerin",
+  "home": "Werkstatt im ehemaligen Speisesaal des Klosters",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "juengster-tag",
+      "text": "Legt für das Kirchspiel ein uraltes Weltgericht im ehemaligen Speisesaal frei. Hat es vorigen Winter selbst gemalt. Das Geld für die erste Freilegung ging an den Wirt für die Abende, an denen sie die Gesichter der Verdammten abzeichnete.",
+      "severity": 5,
+      "knownBy": [
+        "villager:katherine-keeble",
+        "villager:leonard-kilvert",
+        "villager:ellen-forster"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ablass",
+      "text": "Bittet die Abgebildeten, für die Klostermauer zu stiften. Auf den gefälschten Pilgersiegeln sitzt Katherines Biene. Drei Männer von der Fahndungsliste haben statt mit Geld mit ihrem wahren Namen bezahlt. Die stehen jetzt im Buch des Vaters.",
+      "severity": 4,
+      "knownBy": [
+        "villager:katherine-keeble",
+        "villager:louisa-kilvert"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich trag hier ab. Wenn euch die Gesichter bekannt vorkommen, dann heiraten in Hagsend seit dreihundert Jahren dieselben Familien.",
+    "protects": "juengster-tag"
+  },
+  "quirks": [
+    {
+      "text": "Wer sich unter den verdammten Ratsherren erkennt und höflich grüßt, hat am folgenden Morgen wenigstens eine Hose an. Für Hosenträger verlangt sie den Hut in der Hand.",
+      "behaviour": "Noch glänzendes Blau zeigt, welcher Ratsherr gestern bei ihr war. Im Saum steht das Datum, das er auf seiner Aussage abgestritten hat."
+    },
+    {
+      "text": "Gibt ihrem gemalten Engel bei jedem Besuch des Pfarrers ein neues Blasinstrument. Das alte nimmt sie als Schablone für die Wirtshausschilder.",
+      "behaviour": "Am gesprungenen Horn aus der Schenke kann man den Riss in der angeblich alten Wandmalerei wiederfinden. Unter dem Lack liegt noch der Putz vom Winter."
+    }
+  ],
+  "voice": {
+    "syntax": "Lässt den anderen erst um Besserung bitten. Beantwortet Grüße mit halben Preisangaben.",
+    "favouriteWord": "Ewige Farbe.",
+    "tic": "Misst den Abstand zwischen Kinn und Kragen mit zwei Fingern. So tief reicht nach ihrer Erfahrung das schlechte Gewissen.",
+    "addressesInvestigatorAs": "teure Seele",
+    "sampleLines": [
+      "Guten Morgen wär schon ein Anfang. Dann könntest du dich morgen wieder von der Leiter runtertrauen.",
+      "Du hast da oben einen sehr schönen Platz. Warm, trocken, dicht am Feuer."
+    ]
+  },
+  "voiceRules": {
+    "address": "teure Seele",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ein Gruß zuerst."
+    ],
+    "suffixes": [
+      "Ewige Farbe."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Verkündet die Entdeckung einer zweiten Malschicht und streicht dem Ermittler das frische Abbild der eigenen Nase auf ein Brett. Nennt es einen Vorfahren.",
+  "patience": 7,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:gilbert-haxby",
+      "cause": "Der Steinmetz hat ihr jüngstes Weltgericht mit „Alles Gute zum ersten Geburtstag“ beschriftet und seinen Namen darunter gesetzt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:katherine-keeble",
+      "why": "Katherine bringt ihr das Wachs für die Siegel und kam im ganzen Winter jeden Abend zum Aufräumen. Im Bild sitzt sie mit ihren Bienen im Freien."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:katherine-keeble",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Den Erlös aus den Pilgersiegeln teilen sie am ersten sonnigen Tag. Ein Stein ist gekauft, die zweite Fuhre wurde nie bestellt."
+    },
+    {
+      "to": "villager:ellen-forster",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Von Ellen bekam sie die nötigen Gesichter im Profil. Für die Kundin mit dem Erbmal hat sie eine Krone in Reserve."
+    },
+    {
+      "to": "villager:leonard-kilvert",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Vater bestellt ihr die Modelle für die Verdammten, sobald wieder ein zahlender Gast untertaucht."
+    },
+    {
+      "to": "villager:louisa-kilvert",
+      "kind": "family",
+      "strength": 5,
+      "note": "Mutter steht als einzige Heilige in einem richtigen Kleid an der Haltestelle im Bild. Die Arme muss sie dafür nie senken."
+    },
+    {
+      "to": "villager:hubert-kilvert",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für den kleinen Bruder hat sie hinter dem Ofen eine Landkarte von einem Land gezeichnet, in dem alle nachmittags Unterricht haben."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "gericht",
+      "kind": "place",
+      "name": "die Wand im Speisesaal",
+      "text": "Hinter dem Ofen ist ein schmaler Streifen geblieben, auf den noch kein Gericht passt. Sie setzt jeden Morgen eine Biene dazu.",
+      "strength": 5
+    },
+    {
+      "id": "pinsel",
+      "kind": "object",
+      "name": "der Pinsel mit dem Messingring",
+      "text": "Mutter hat ihr ein halbes O um die Borsten geschlagen. So hält der alte Pinsel sogar noch die feinen Härchen an der Backe eines Ratsherrn.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Stück kräftiges Blau für die Sonntagsbeinkleider",
+    "favourAsk": "Geh vor der nächsten Ratssitzung an der Wand entlang und merke dir, wie viele Herren schon Hosenträger haben."
+  }
+}

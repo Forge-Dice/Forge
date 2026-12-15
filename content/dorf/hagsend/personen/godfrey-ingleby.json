@@ -1,0 +1,137 @@
+{
+  "tier": "core",
+  "name": "Godfrey Ingleby",
+  "sex": "m",
+  "age": 27,
+  "trade": "Torfstecher",
+  "home": "Hütte auf dem versunkenen Bohlenweg",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "brautlicht",
+      "text": "Vermietet den einsamen Männern vom Torffeld die Laterne, die ihnen im Moor die künftige Braut zeigen soll. Geht selber voran und führt alle zu Thomasins Hütte. Der Mann im Sessel war schon vor der ersten Führung da. Das Geld für den zweiten Versuch verlangt Godfrey gleich beim Aufbruch.",
+      "severity": 4,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:ivor-grimshaw"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "pechsaum",
+      "text": "Bestreicht die Säume der Heimkehrer mit Leuchtfarbe vom Laternenboden. In der Dunkelheit sieht man genau, wer den verbotenen Weg benutzt. Kate hatte dort eine Bohle freigelegt und sah, wie zwei von ihnen zur Mühle abbogen. Die Namen hat er ihr verschwiegen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:kate-harbottle",
+        "villager:charlotte-dacre"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Licht biegt ganz allein ab. Ich geh hinterher und schau, dass mir auf dem Weg kein Bräutigam abhandenkommt.",
+    "protects": "brautlicht"
+  },
+  "quirks": [
+    {
+      "text": "Spielt auf dem Kamm den Hochzeitsmarsch, sobald die Tür aufgeht. Vor dem Refrain laufen fast alle beim Anblick des Mannes im Sessel davon.",
+      "behaviour": "Jemand, der die zweite Hälfte summen kann, war bei einer Führung und blieb im Haus. Godfrey möchte von so einem gern wissen, was es dort zu essen gab."
+    },
+    {
+      "text": "Stellt am folgenden Sonntag die verlorenen Hüte der Freier auf einen Zaun und lässt ihnen von der Kanzel aus den Segen geben.",
+      "behaviour": "Zeigt man auf eine Lücke, beschreibt er den Mann, der seinen Hut schon abgeholt hat. Für den letzten bezahlt er den Pfarrer stets doppelt."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet lange gut zu und rückt mit dem schlimmsten Stück ganz leise heraus.",
+    "favouriteWord": "Ich trag’s.",
+    "tic": "Fährt mit dem Daumen die Zähne des Kamms entlang, wenn er etwas auslassen möchte.",
+    "addressesInvestigatorAs": "Junggeselle",
+    "sampleLines": [
+      "Stütz dich auf mich. Die letzten Schritte geht man am besten, ohne hinzuschauen.",
+      "Da sitzt schon wer. Ach, den hab ich vergessen zu erwähnen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Junggeselle",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ich trag’s."
+    ],
+    "suffixes": [
+      "Nur Mut."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Spielt das Lied zu Ende und zeigt verlegen den engen Kreis, in dem er die Männer vor derselben Hütte herumlaufen ließ.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:levi-kibble",
+      "cause": "Der Bote verlangt seit Wochen bei jeder Bestellung, dass er den eigenen Namen laut in Richtung Moor bestätigt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:charlotte-dacre",
+      "why": "Charlotte kennt den Weg für die Männer, die hinterher so weinen, dass sie die Laterne gar nicht mehr sehen können."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ivor-grimshaw",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Ivor zeigte ihm den Hochzeitsruf im Schilf. Dafür hat er den Vogelmann still aus der Reihe der Freier herausgeführt."
+    },
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Sie hat ihm das Licht mit einem Eimer Wasser ausgepustet und den letzten Freier beim Namen erkannt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "brautlicht",
+      "kind": "object",
+      "name": "die Laterne mit den grünen Butzenscheiben",
+      "text": "Mutter führte damit den Vater nach Hause, wenn er den Weg vergaß. Das mit der Braut hat Godfrey erst nach der Beerdigung beider erfunden.",
+      "strength": 5
+    },
+    {
+      "id": "weg",
+      "kind": "place",
+      "name": "die Schleife zwischen den Birken",
+      "text": "Auf der Innenseite jeder Birke steht eine Kerbe für einen Antrag, den er selber nie gemacht hat.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Hornkamm mit dicht stehenden Zähnen",
+    "favourAsk": "Hol den braunen Filzhut von Thomasins Zaun und frag, wer das Lied bis zum Schluss gehört hat."
+  }
+}

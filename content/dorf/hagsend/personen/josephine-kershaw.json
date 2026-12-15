@@ -1,0 +1,149 @@
+{
+  "tier": "core",
+  "name": "Josephine Kershaw",
+  "sex": "f",
+  "age": 27,
+  "trade": "Lohnschreiberin im Steinbruch",
+  "home": "Verschlag hinter der Zahlstube am Steinbruch",
+  "faction": "faction:muehle",
+  "sect": "sect:waage",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "handlohn",
+      "text": "Zahlt die Entschädigung für jeden verlorenen Finger an die Frau des Steinbrechers. Sagt dem Mann, der Bruchmeister stecke das Geld ein. Seit Harold die Posten abzeichnet, muss sie die Frauen vor der Wahl im Armenrat nach der richtigen Stimme fragen. Eine Auszahlung hält sie immer noch im Ärmel zurück.",
+      "severity": 5,
+      "knownBy": [
+        "villager:harold-haxby",
+        "villager:judith-haxby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "doppelname",
+      "text": "Auf Jonathans Zeile in der Lohnrolle steht noch der Name eines Toten. Dessen Mutter quittiert für ihren Sohn. Josephine ließ sich von beiden für dieselbe Unterschrift bezahlen, von der Alten mit einem Bild des Stechers vor seinem letzten Haarschnitt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:jonathan-laverick",
+        "villager:lawrence-jopling"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schluckgeld",
+      "text": "Führte einen Monat lang Lucys Liste über den Lohnabzug fürs Trinkwasser. Das gesparte Geld ließ sie sich für die Genesungsreise des Bruchmeisters gutschreiben. Aus der einen Woche am Meer könnten inzwischen drei werden.",
+      "severity": 3,
+      "knownBy": [
+        "villager:lucy-haxby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich rechne bis zum letzten Finger ab. Was der Meister hinter seiner Tür mit dem Geld macht, wirst du von mir nicht erfahren.",
+    "protects": "handlohn"
+  },
+  "quirks": [
+    {
+      "text": "Hat aus den fehlenden Fingern alter Arbeitshandschuhe eine Faust zusammengenäht. Droht Harold bei jeder Lohnbesprechung unter dem Tisch damit.",
+      "behaviour": "Die fünf Stulpenfarben weisen auf fünf offene Forderungen. Beim Händedruck stellt man fest, in welchem Finger der ausstehende Lohn steckt."
+    },
+    {
+      "text": "Schreibt die Zahltagsliste im Kreis auf den Tisch und dreht die Platte, bis vor jedem sein Name steht. Für Harold bleibt der Platz vor einer Weinlache.",
+      "behaviour": "Dreht man den Tisch um ein Feld zu weit, liest der nächste Arbeiter die Summe seiner Entschädigung. Ein zweiter Kreis unter der Kante nennt die tatsächliche Empfängerin."
+    }
+  ],
+  "voice": {
+    "syntax": "Stellt Lohn in Aussicht und gibt die Abzüge als privateste Neuigkeit dazu.",
+    "favouriteWord": "Aufrunden?",
+    "tic": "Klatscht mit einem Handschuh auf das volle Lohnfach, während sie aus dem leeren vorliest.",
+    "addressesInvestigatorAs": "Glückspilz",
+    "sampleLines": [
+      "Du hast ein Glück, dein Geld ist schon bei der Familie. Warst du lange weg?",
+      "Aufrunden? Für einen halben Finger hat mein Meister noch nie was hergegeben."
+    ]
+  },
+  "voiceRules": {
+    "address": "Glückspilz",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Unter vier Augen."
+    ],
+    "suffixes": [
+      "Aufrunden?"
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Fährt mit der zusammengenähten Faust in den eigenen Ärmel und lässt sie mit verstellter Stimme bezeugen, Harold nehme von jeder Zahlung eine Handvoll.",
+  "patience": 6,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:harold-haxby",
+      "cause": "Harold will das Geld der einen Gegenstimme einbehalten. Sie kennt die Frau und den halbfertigen Herd, den die Entschädigung hätte bezahlen sollen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:jonathan-laverick",
+      "why": "Seine Unterschrift macht aus einem halben Lohn zwei zahlende Kunden. Die alte Frau kommt außerdem jedes Mal mit einem ganzen Korb Essen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:harold-haxby",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Harold lässt die Frauen bei ihr abholen. Die einzige, die falsch abgestimmt hat, ließe er am liebsten aus der Rolle streichen. Josephine hält den Posten offen."
+    },
+    {
+      "to": "villager:lawrence-jopling",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Lawrence brachte das Zeichen des toten Stechers für Jonathan. Sie drückt es zweimal aufs Papier, seit die obere Ecke fehlt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "faust",
+      "kind": "object",
+      "name": "die Faust aus fünf Handschuhen",
+      "text": "Der Daumen gehörte zum letzten Paar ihres Vaters. Einen eigenen Anspruch auf Geld konnte sie für ihn nie durchsetzen, weil er ledig im Buch stand.",
+      "strength": 5
+    },
+    {
+      "id": "kanarien",
+      "kind": "animal",
+      "name": "Kanarienvogel Zahltag",
+      "text": "Pfeift das Lied vor dem Laufschritt zur Kasse. Sie braucht keinen Boten mehr, solange er nicht in der Mauser ist.",
+      "strength": 3,
+      "genus": "m"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Paar dünne Glacéhandschuhe mit langen Stulpen",
+    "favourAsk": "Hol vom Armenrat die Namen der letzten Gegenstimmen und lies mir nur die aus dem Bruch vor."
+  }
+}

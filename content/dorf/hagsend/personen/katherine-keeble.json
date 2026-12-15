@@ -1,0 +1,138 @@
+{
+  "tier": "core",
+  "name": "Katherine Keeble",
+  "sex": "f",
+  "age": 44,
+  "trade": "Imkerin",
+  "home": "Bienenhaus an der Klostermauer",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "fehlflug",
+      "text": "Verhängte nach dem Tod ihres Mannes die Körbe so lange mit schwarzem Tuch, dass das halbe Volk einging. Bezichtigt Judith Haxby eines Fluchs, weil die Köchin am Abend vorher ein Honigglas im Bruch vergessen hatte. Zum Ausgleich hat sie schon eine Wagenladung Steine von Harold angenommen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:judith-haxby",
+        "villager:josiah-jopling"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "wachsbank",
+      "text": "Gießt aus dem Wachs der eingegangenen Völker kleine Siegel für Pilger ins Kloster. Das Geld für den Wiederaufbau teilte sie mit der Malerin. An der Mauer haben die beiden bloß einen einzigen Stein eingesetzt, für die Jahreszahl.",
+      "severity": 3,
+      "knownBy": [
+        "villager:jane-kilvert"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Tücher waren nur für den Abend drauf. Morgens saß schon der Fluch zwischen den Waben.",
+    "protects": "fehlflug"
+  },
+  "quirks": [
+    {
+      "text": "Trägt jede schlechte Nachricht mit einer Tasse Zuckerwasser an den Stock und wartet, bis das Summen wieder einsetzt. Hat sie zwei schlechte, geht sie zweimal.",
+      "behaviour": "Beim Warten erzählt sie den Bienen, von wem der Bericht stammt. Legt man das schwarze Tuch daneben, nimmt sie die erste Nachricht über die Haxbys vor dem ganzen Stock zurück."
+    },
+    {
+      "text": "Bestellt sonntags die Königin zum Gottesdienst ins leere Haus. Stellt die Haube ihres Mannes auf die Knie und liest alle Abschnitte über Honig vor.",
+      "behaviour": "Während der Lesung ist der Stand neben der Klostermauer frei zugänglich. Unter den Waben klebt ein Streifen mit den Teilen der angeblich alten Pilgersiegel."
+    }
+  ],
+  "voice": {
+    "syntax": "Wiederholt eine Nachricht für die weit hinten Sitzenden mit leiserer Stimme.",
+    "favouriteWord": "Schon gut.",
+    "tic": "Summt den Ton ihrer kleinsten Königin, bis der andere die Stimme senkt.",
+    "addressesInvestigatorAs": "liebe Seele",
+    "sampleLines": [
+      "Leiser, liebe Seele. Die da hinten weiß noch gar nicht, dass er fort ist.",
+      "Ein Löffel für die Nachricht, einer fürs Aushalten. Und für mich bleibt der Henkel."
+    ]
+  },
+  "voiceRules": {
+    "address": "liebe Seele",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Sachte sprechen."
+    ],
+    "suffixes": [
+      "Schon gut."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Klopft an alle Körbe und sagt vor jedem noch einmal, dass sie die Tücher nicht wegnehmen konnte. Führt den Ermittler schluchzend zu dem einzigen neuen Stein im Mauerwerk.",
+  "patience": 10,
+  "capableOf": [
+    "curse"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:judith-haxby",
+      "cause": "Judith hat dem Pfarrer ein Stück vom Trauerflor mit zwei toten Königinnen gezeigt. Jetzt will er die Steine vom Bruch zurück."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:jane-kilvert",
+      "why": "Jane hat mitten unter die Verdammten ihren Mann gemalt, aber alle Bienen auf seine Seite gesetzt. Katherine hat zum ersten Mal wieder gelacht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:judith-haxby",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Glaubt inzwischen selbst beinahe an den Fluch. Seit Judith ihr beim Essen die Hand berührt hat, schaut sie jeden Morgen nach, ob noch alle Finger dran sind."
+    },
+    {
+      "to": "villager:jane-kilvert",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Für die ersten Pilgersiegel hat sie das Wachs geliefert. Im Kloster zeigt Jane den Käufern den einzigen neuen Stein und nennt das die erste Reihe."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "volk",
+      "kind": "animal",
+      "name": "die letzten dunklen Bienen",
+      "text": "Der letzte Schwarm aus dem Korb ihres Mannes. Er konnte die Königin unter hundert anderen finden. Katherine braucht dafür sein Vergrößerungsglas.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "mauer",
+      "kind": "place",
+      "name": "der Sonnenfleck an der Klostermauer",
+      "text": "Hierin steht im Mai die Tasse ihres Mannes. Erst wenn die Sonne weiterwandert, stellt sie sie zurück auf den Tisch.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine flache Tasse mit gelben Kleeblüten",
+    "favourAsk": "Lies den Bienen an der Mauer den Namen meines Mannes vor und erzähl mir, an welcher Silbe sie wieder anfangen."
+  }
+}
