@@ -1,0 +1,158 @@
+{
+  "tier": "core",
+  "name": "Milly Needham",
+  "sex": "f",
+  "age": 21,
+  "trade": "Dienstmagd",
+  "home": "Dachverschlag über der Küche der Wassermühle",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "nachzahlung",
+      "text": "Hat sich bei Hamish verdingt, um herauszukriegen, wer vor neun Jahren die letzte Lohntüte ihrer ermordeten Schwester abgeholt hat. Sie hat unter deren Namen eine Nachzahlung aus der Mühlenkasse genommen. Am Tor hängt jetzt ihr Anschlag, der damalige Empfänger möge den Rest persönlich abholen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:prudence-crowle",
+        "villager:zillah-twigg"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "tafel",
+      "text": "Hat bei der Suche nach der alten Quittung den Boden von Crowles Schreibpult aufgebrochen. Fand bloß die Tafel mit den Lohnabzügen für zerbrochenes Geschirr. Für jeden Teller, den Hamish selber zerschlagen hatte, strich sie einen anderen Namen ab. Die fehlenden Schillinge gingen dem Schreiber vom Lohn.",
+      "severity": 4,
+      "knownBy": [
+        "villager:morris-pilbeam",
+        "villager:dora-ackroyd"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zwei-plaetze",
+      "text": "Hängt an Zahltagen den Klingelzug von Crowles Hintertür an den zweiten Küchenstuhl um. Sobald sich einer draufsetzt, klingelt es unter Cecilys Bett. Edwin soll den ersten, der sich zur Nachzahlung niederlässt, im Hof abfangen. Bezahlt hat sie ihn mit den Besuchszeiten des Pfarrers.",
+      "severity": 3,
+      "knownBy": [
+        "villager:edwin-blackett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich bin wegen der warmen Küche hier. Was meine Schwester gekriegt hat, ist damals alles an die Familie gegangen.",
+    "protects": "nachzahlung"
+  },
+  "quirks": [
+    {
+      "text": "Scheuert vor jedem Zahltag den Küchentisch blank und stellt Hamish zwei Stühle hin. Wartet seit ihrer Ankunft auf die Frage, für wen der zweite ist.",
+      "behaviour": "Setzt man sich auf den freien Stuhl, steht kurz darauf Edwin im Hof. Während er dort wartet, kann der wirkliche Abholer unbemerkt an die Hintertür. Fragt man im Stehen nach dem Platz, holt Milly die Lohntüte aus der Schürze."
+    },
+    {
+      "text": "Wäscht jedem, der in der Küche essen will, eigenhändig die Finger. Für jede Hand gibt’s frisches Wasser. Den Bodensatz hebt sie in weißen Eierbechern auf.",
+      "behaviour": "Stellt man die Becher neben die Teller, sieht man, wer die versiegelten Lohntüten geöffnet hat. In seinem Becher liegen rote Splitter vom Siegellack."
+    }
+  ],
+  "voice": {
+    "syntax": "Macht aus einer Bitte einen Befehl. Lässt für die Antwort genau so viel Zeit wie für einen Wisch über den Tisch.",
+    "favouriteWord": "Wessen?",
+    "tic": "Schiebt mit der Hüfte einen Stuhl zurück, sobald sich wer setzen will.",
+    "addressesInvestigatorAs": "Herr Aufpasser",
+    "sampleLines": [
+      "Wessen Geld? Ich hab gefragt, wessen Geld. Dass du’s gern hättest, seh ich.",
+      "Leg die Hände auf den Tisch. Meinen Dreck hab ich runter. Jetzt zeig mir deinen.",
+      "Er könnte einmal fragen, für wen ich den hinstell. Er steht lieber die ganze Woche beim Essen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Aufpasser",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hände auf den Tisch."
+    ],
+    "suffixes": [],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Kippt dem Ermittler das Scheuerwasser in den Schoß und schiebt ihn samt Stuhl unter den Tisch. Während Edwin vom Amt herüberläuft, reißt sie am Tor den Anschlag ab.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:hamish-crowle",
+      "cause": "Er stellte sie ein, ohne nach ihrem Namen zu fragen. Als er die erste Lohntüte zuschob, sagte er, eine Needham habe er schon ganz ausbezahlt."
+    },
+    {
+      "with": "villager:morris-pilbeam",
+      "cause": "Er hält ihr den Schlüssel zum Pult vor die Nase und will ihr das Fach mit der alten Quittung erst zeigen, wenn sie ihm die Abzüge ersetzt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:prudence-crowle",
+      "why": "Prudence hat ihr von der Aussage erzählt, mit der Rush Jonah hätte retten können. Sie ist die erste Crowle, die Milly gefragt hat, wie ihre Schwester hieß."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Beide üben am Küchentisch, was sie Dunnage fragen werden. Der zweite Stuhl bleibt auch dann frei. Prudence sitzt auf der Mehltruhe."
+    },
+    {
+      "to": "villager:edwin-blackett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Er hat ihr den Klingelzug gelassen. Sie soll selber dreimal läuten, wenn der Pfarrer hinten kommt, damit er den Lehnstuhl nicht umsonst schleppt."
+    },
+    {
+      "to": "villager:zillah-twigg",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Zillah hat ihr dreimal nur die Anrede einer Entschuldigung geschickt. Milly hebt die drei Zettel für den Tag auf, an dem die alte Frau sagt, wer die Schwester zur Mühle schickte."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "seife",
+      "kind": "object",
+      "name": "das letzte Stück gelbe Seife",
+      "text": "Die Schwester hat mit dem Daumen eine tiefe Kuhle hineingewaschen. Millys Daumen füllt sie seit diesem Winter aus. Sie bewahrt das Stück im Trockenen auf.",
+      "strength": 5
+    },
+    {
+      "id": "sprosse",
+      "kind": "place",
+      "name": "die oberste Stufe zur Mühlenküche",
+      "text": "Hier saßen beide am Zahltag, die Beine im Hof. Die Schwester zählte den Lohn und Milly passte auf, dass kein Penny durch die Ritze fiel.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine Scheuerbürste mit einer Schlaufe für den Handrücken",
+    "favourAsk": "Geh zu Zillah und frag, wer meiner Schwester die Stelle besorgt hat. Lass sie diesmal den ganzen Satz sagen."
+  }
+}

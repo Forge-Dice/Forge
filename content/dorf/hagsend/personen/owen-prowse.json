@@ -1,0 +1,176 @@
+{
+  "tier": "core",
+  "name": "Owen Prowse",
+  "sex": "m",
+  "age": 62,
+  "trade": "Schleusenwärter",
+  "home": "Schleusenhaus am Mühlendamm",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "stich",
+      "text": "Ließ den alten Torfstich volllaufen, obwohl ihm der damalige Nachtwächter mit beiden Armen vom Grund aus zuwinkte. Der Mann hatte am Pegel die Wasserhöhe nachgetragen, die Owen auf Crowles Geheiß verschwieg. Er ertrank. Reynard hatte Owen die Messstelle der Stecher verraten und gerade noch seine Bretter holen dürfen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:reynard-bettany",
+        "villager:rebecca-prowse"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "vogelfuss",
+      "text": "Trug auf dem Weg zum Stich die geflochtenen Vogelfüße der Mühle. Ließ hinterher das Paar mit der abgebrochenen Spitze auf Reynards Namen setzen. Die Rechnung ist aus der Zahlstube verschwunden. Von Theodoras getrocknetem Abdruck weiß Owen nichts.",
+      "severity": 4,
+      "knownBy": [
+        "villager:theodora-yeo",
+        "villager:lettice-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fassgeld",
+      "text": "Fand vor zwölf Jahren Musgroves Vater im Fass für die Schleuse. Gab ihm trockene Sachen, nahm ihm die Barschaft ab und ließ ihn am anderen Ufer laufen. Dem Sohn hat er jahrelang Geld für die Suche im Teich abgenommen. Das leere Fass band er unter den alten Schwimmsteg.",
+      "severity": 4,
+      "knownBy": [
+        "villager:dora-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab gewartet, bis der Wächter oben war. Von der Böschung aus hat er mir mit beiden Armen das Zeichen gegeben.",
+    "protects": "stich"
+  },
+  "quirks": [
+    {
+      "text": "Hält vor dem Aufziehen des Schützes die flache Hand ins Wasser und wartet, ob der andere sie nimmt. Im Winter hält er dafür ein Loch im Eis offen.",
+      "behaviour": "Solange die Hand unten ist, lässt er den rechten Ärmel aufgerollt. Im Umschlag steckt der schmale Schlüssel zum Pegelkasten mit den alten Wasserständen."
+    },
+    {
+      "text": "Verlangt von jedem, der ihm eine Nachricht über den Graben zuruft, sämtliche Wörter in Armbewegungen. Für „alles frei“ hebt er beide Arme. Für „Hilfe“ auch.",
+      "behaviour": "Lässt man ihn beide Zeichen langsam vormachen, dreht er beim zweiten die Handflächen zu sich. Fragt man nach den Händen des Wächters, macht er dasselbe."
+    }
+  ],
+  "voice": {
+    "syntax": "Meldet Stand, Richtung und Dauer. Korrigiert falsche Ortsangaben auch dann noch, wenn sie ihn entlasten.",
+    "favouriteWord": "Von unten.",
+    "tic": "Streift den rechten Ärmel bis über den Ellbogen und lässt ihn nach der Antwort wieder fallen.",
+    "addressesInvestigatorAs": "Herr Aufseher",
+    "sampleLines": [
+      "Vier Fuß am Dienstag. Fünf am Mittwoch. Am Donnerstag war zum Ablesen keiner mehr da.",
+      "Gewinkt hat er. Wer da um Hilfe ruft, der winkt doch auch.",
+      "Von der Böschung hätten Sie meinen Hut gesehen. Zum Gesicht reicht’s erst weiter unten."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Aufseher",
+    "nameStyle": "surname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Stand von heute."
+    ],
+    "suffixes": [],
+    "affixChance": 0.21,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Packt den Ermittler am Mantel und drückt ihn bis zur Hutkrempe hinter die Bohlenwand. „Jetzt winken Sie mal.“ Er lässt erst los, als jemand von der Böschung zurückruft.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": true,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:percival-musgrove",
+      "cause": "Percival hat das Fass aus dem Teich jetzt in seinem Hof. Owen fürchtet den Tag, an dem er mit der gezeichneten Daube die Entlohnung für zwölf Jahre Suche zurückverlangt."
+    },
+    {
+      "with": "villager:matilda-parslow",
+      "cause": "Als ihre Mühle nachts lief, bezahlte er dem Müller das Wasser aus eigenem Lohn. Matilda hat zum Dank den Abzug für ihn nachgerechnet."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:rebecca-prowse",
+      "why": "Rebecca hat als Einzige mitangesehen, wie er auf die Hände unten im Stich antwortete. Sie nahm ihm am Abend die nasse Jacke ab und sagte beim Verhör, es habe geregnet."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:rebecca-prowse",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Frau bindet Reisig zu einem Floß. Er holt ihr jedes Mal einen Arm voll mehr, als sie verlangt. Für ihn ist immer noch kein Platz."
+    },
+    {
+      "to": "villager:miles-prowse",
+      "kind": "family",
+      "strength": 4,
+      "note": "Dem Ältesten hat er früh beigebracht, die Höhe am eigenen Bein abzulesen. Damals hielt er das für die einzige Zahl, die der Junge jemals brauchen würde."
+    },
+    {
+      "to": "villager:polly-prowse",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seiner Tochter macht er zur späten Fahrt den Übergang frei. Zurück kommt sie immer mit leerem Wagen. Er fragt bloß nach der Uhrzeit."
+    },
+    {
+      "to": "villager:martin-prowse",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Jüngste hat die Stelle unter dem Pegel neu verfugt. Owen steht beim ersten Frost persönlich davor, damit keiner außer ihm den alten Wasserstrich sieht."
+    },
+    {
+      "to": "villager:reynard-bettany",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Der Bohlenleger bekam seine Bretter zurück. Das war der Preis dafür, dass er die Stelle nannte und den Mann unten im Stich nicht warnte."
+    },
+    {
+      "to": "villager:matthew-mowbray",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Hält für den Altbauern das Wasser über den alten Gräbern. Die sieben Holzkreuze hat er auf dem Wagen selber nachgezählt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "zeiger",
+      "kind": "object",
+      "name": "die hölzerne Hand am Pegel",
+      "text": "Miles hat die Finger im Alter von acht Jahren nach der eigenen Hand ausgesägt. Am kleinen Finger lässt sich die höchste Flut ablesen.",
+      "strength": 5
+    },
+    {
+      "id": "eisloch",
+      "kind": "place",
+      "name": "die Bucht unter dem Schleusenhaus",
+      "text": "Er hat hier alle drei Kinder schwimmen gelehrt. Wenn er die Hand weit genug ausstreckt, erreicht er die Stelle, an der er zuerst losgelassen hat.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "coin"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Paar lange Ärmelstulpen aus geöltem Leder",
+    "favourAsk": "Geh auf die Böschung am alten Stich und wink mir, sobald du von der anderen Seite die hölzerne Hand siehst."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "tier": "core",
+  "name": "Percival Musgrove",
+  "sex": "m",
+  "age": 33,
+  "trade": "Fassbinder",
+  "home": "Küferwerkstatt neben dem Brauhaus",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "rueckfass",
+      "text": "Versteckte seinen Vater vor zwölf Jahren als blinden Passagier in einem Fass auf dem letzten Frachtwagen aus Hagsend. Vor der Wache schwor er, der Alte sei zu Fuß fort. Jetzt kam das Fass leer aus dem Mühlteich. Percival hat die Daube mit dem Brandzeichen der Schleuse herausgenommen und unterm Bett versteckt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:owen-prowse",
+        "villager:dora-ackroyd"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "kurzes-mass",
+      "text": "Setzt in die Bierfässer für den Gemeinderat einen zweiten Boden. Den Krug Bier, der jetzt übrig bleibt, kriegt Wallace für die alten Lieferzettel. Unter dem Datum von Vaters Abreise steht „Beim Wärter abzugeben“. Der Rat hat für das fehlende Bier schon einen Knecht entlassen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:wallace-sproat",
+        "villager:orpah-rudge"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das leere da? Ein gewöhnliches Bierfass. Mein Vater hat auf dem Weg aus Hagsend bloß seinen Hut mitgenommen.",
+    "protects": "rueckfass"
+  },
+  "quirks": [
+    {
+      "text": "Zieht im Hof Reif um Reif von Vaters Fass ab und probiert an jedem erwachsenen Besucher, wo ein Mann mit angelegten Armen durchpasst. Er bittet alle, beim Durchsteigen die Luft anzuhalten.",
+      "behaviour": "Bleibt die Schulter stecken, holt er zum Vergleich die einzige lose Daube unter dem Bett hervor. Auf der Innenseite hat der Vater mit dem Zimmermannsstift einen Gruß hinterlassen. „Den Hof kriegst du, Junge.“"
+    },
+    {
+      "text": "Steckt am Abend in die leeren Fässer ein Hörrohr und bestellt durch das Spundloch bei jedem einen anderen Gruß an den Vater.",
+      "behaviour": "Bittet man ihn, einen Gruß mitzugeben, sagt er, an welchen Mann man sich für eine Antwort halten muss. Es ist derselbe, dem er für die Suche im Teich schon zwölf Jahre Geld gibt."
+    }
+  ],
+  "voice": {
+    "syntax": "Nimmt den Leuten die Anstrengung ab, noch während er um Hilfe bittet. Fragt am Ende nach, ob etwas drückt.",
+    "favouriteWord": "Geht’s noch?",
+    "tic": "Zieht die eigenen Schultern ein, wenn er einen breiten Mann anredet.",
+    "addressesInvestigatorAs": "guter Gast",
+    "sampleLines": [
+      "Halt die Luft an. Ich mach’s mit, dann merk ich, wann du wieder musst.",
+      "Wenn du ihn triffst, sag ihm, ich hab jetzt eine Werkstatt. Die Adresse kennt er. Ist ja seine.",
+      "Das da am Holz war seine Schulter. Links saß die ein bisschen höher, vom Tragen."
+    ]
+  },
+  "voiceRules": {
+    "address": "guter Gast",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Nicht erschrecken."
+    ],
+    "suffixes": [
+      "Geht’s noch?"
+    ],
+    "affixChance": 0.22,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "violence",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Steigt in den engsten Reif und bleibt mit den Schultern stecken. Als der Ermittler ihm heraushilft, fängt er an zu weinen. Dem Vater habe damals auch jemand heraushelfen müssen.",
+  "patience": 8,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:owen-prowse",
+      "cause": "Owen hat ihm für die Bergung des Fasses zwölf Jahre Liegegeld vorgerechnet. Den Tag, an dem es bei ihm angekommen sein soll, streicht er auf jeder Rechnung aus."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:dora-ackroyd",
+      "why": "Dora erkannte am Boden sofort die schiefen Buchstaben, die er als Lehrling einbrannte. Sie ließ das Fass zu ihm rollen, noch ehe der Wärter das Ufer erreichte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:dora-ackroyd",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Sie hat den Reif am Kopfende mit ihm vom Fass gezogen. Als der Boden nachgab, ließ sie Percival zuerst hineinschauen. So konnte er sich in Ruhe das Gesicht abwischen."
+    },
+    {
+      "to": "villager:wallace-sproat",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Wallace spart ihm im Keller die alten Zettel auf. Für jedes gefundene Blatt wird der Zwischenraum im nächsten Fass einen Finger breiter."
+    },
+    {
+      "to": "villager:orpah-rudge",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Schuldet der Brauerin sechs volle Fässer zum Ersatz für die verkürzten. Bis zur Lieferung hängt sein bester Hobel bei ihr im Brauhaus."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "reif",
+      "kind": "object",
+      "name": "der kleinste Fassreif",
+      "text": "Den hat der Vater ihm am letzten Abend um die Schultern gelegt. „Bis du da reinpasst, bin ich wieder da.“ Er passt schon seit sieben Jahren.",
+      "strength": 5
+    },
+    {
+      "id": "stiege",
+      "kind": "place",
+      "name": "die Treppe vom Küferhof zum Wasser",
+      "text": "Jede Stufe hat am Rand eine Mulde. Da haben die beiden auf dem Heimweg das schwere Ende abgesetzt und den nächsten Sonntag verabredet.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein weiches ledernes Schulterpolster mit zwei Riemen",
+    "favourAsk": "Leg bei der Schleuse dünnes Papier auf das eingebrannte Zeichen im Tor und reib es mit Kohle ab."
+  }
+}

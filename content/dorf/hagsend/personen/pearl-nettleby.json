@@ -1,0 +1,165 @@
+{
+  "tier": "core",
+  "name": "Pearl Nettleby",
+  "sex": "f",
+  "age": 12,
+  "trade": "Hütehilfe",
+  "home": "Kleine Kammer am Kreidehof",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "schwarzroecke",
+      "text": "Hat ihrem jungen Hütehund an den Sonntagsröcken auf der Leine beigebracht, die schwarzen zusammenzutreiben. Dann ließ sie ihn auf die Trauergesellschaft vom Friedhof los. Im Pferch fehlte am Ende ein Herr. Pearl hat den Riegel selber aufgemacht, weil er ihr versprach, seinen Namen groß ins Schulheft zu schreiben. Er unterschrieb mit Quentin Poynder.",
+      "severity": 4,
+      "knownBy": [
+        "villager:isabel-jopling",
+        "villager:phineas-nettleby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "tausch",
+      "text": "Schickt die Hündin vom Kreidehof zum Säckesortieren in die Mühle. Hat dem Müller erklärt, der Hund müsse Mäuse fangen. Den Lohn holt sie für den jungen Rüden ab, den der Vater seit dem Begräbnis weggeben will. Jetzt gilt ausgerechnet der als das Tier mit der festen Stelle.",
+      "severity": 3,
+      "knownBy": [
+        "villager:miles-prowse",
+        "villager:peter-mowbray"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die sind von selber alle durchs Gatter. Der Letzte hat noch gefragt, ob der Leichenschmaus hier ist.",
+    "protects": "schwarzroecke"
+  },
+  "quirks": [
+    {
+      "text": "Stellt zur Entschuldigung jedem Trauergast ein Schälchen Wasser vor die Tür. Wer ihr verziehen hat, soll es leer wieder hinstellen.",
+      "behaviour": "Lässt man den Hund die Schalen einsammeln, trägt er eine bis zum Torbogen des Dornhofs. Pearl schüttelt den Kopf. Der Herr aus dem Pferch hat ihr eine andere Haustür gezeigt."
+    },
+    {
+      "text": "Gibt dem jungen Hund beim Unterricht für jedes falsch getriebene Schaf ein Körnchen Zucker und sich selbst keins. Sie hat ihm schließlich den falschen Pfiff beigebracht.",
+      "behaviour": "Beim Pfiff für Schwarz läuft der Hund sofort zu dem Gast, den er damals durchs Tor begleiten durfte. Vor der ganzen Trauergesellschaft lässt sie ihn erst suchen, wenn man ihr die Zuckerdose abnimmt."
+    }
+  ],
+  "voice": {
+    "syntax": "Nimmt den Hund mit ins Gespräch. Korrigiert sich, sobald sie ihm etwas in die Schuhe schiebt.",
+    "favouriteWord": "Brav.",
+    "tic": "Hebt zwei Finger zum Pfiff, bis ihr einfällt, dass sie mit einem Menschen redet.",
+    "addressesInvestigatorAs": "Mitläufer",
+    "sampleLines": [
+      "Fein, alle drin. Ach du liebe Zeit. Kannst du die Dame da über den Zaun heben? Die muss an die Orgel.",
+      "Er hat den alten Herrn erkannt. Nein, ich war’s. Er hat bloß das Hosenbein erkannt.",
+      "Wenn du noch böse bist, lass das Wasser stehen. Aber schieb’s in den Schatten, ja?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Mitläufer",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Schön beisammen bleiben."
+    ],
+    "suffixes": [
+      "Brav."
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Nimmt den Hund an die Leine und den eigenen Kragen mit in die Hand. „Beide schuldig.“ Dann zeigt sie den Namen im Heft und den Weg, auf dem der Herr davongelaufen ist.",
+  "patience": 8,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:peter-mowbray",
+      "cause": "Peter hat auf der Wache ihre Leine für die von dem Mann mit den grünen Handschuhen ausgegeben. Mutter musste alle frisch gewaschenen Strümpfe einzeln abnehmen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:miles-prowse",
+      "why": "Miles wartet vor der Mühle, bis die Hündin ihren Lohn selber auf den Hof getragen hat. Er hat als Einziger gefragt, wie viel der kleine Hund zum Bleiben verdienen muss."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:miriam-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Oma stellt ihr manchmal ein volles Schälchen vor die eigene Tür. Dann soll Pearl erzählen, was sie selber falsch gemacht hat."
+    },
+    {
+      "to": "villager:phineas-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Vater hat ihr den Pfiff für die hinterste Reihe beigebracht. Für die Heimkehr des Hundes probiert sie es jeden Tag mit weniger Zucker."
+    },
+    {
+      "to": "villager:nora-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Mutter bringt ihr die Wolle für die kleinen Schafe aus Garn. Die schwarzen muss Pearl seit dem Begräbnis getrennt halten."
+    },
+    {
+      "to": "villager:oliver-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hebt für den großen Bruder die weißen Fäden aus der Wolle. Er hat ihr die Lupe geliehen, um den winzigen Namen auf der Hundemarke lesen zu können."
+    },
+    {
+      "to": "villager:margaret-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihre Schwester lässt sie hinter dem Markttisch sitzen und für die beiden Köpfe die Augen aufmachen. Bei Crowle winkt sie vorher."
+    },
+    {
+      "to": "villager:miles-prowse",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Sie bringt ihm die Hündin jeden Morgen zum Mahlboden. Mit der Marke vom Hals des jungen Hundes holen sie abends gemeinsam das Futtergeld ab."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "knick",
+      "kind": "animal",
+      "name": "Hütehund Knick",
+      "text": "Das linke Ohr steht nur, wenn der Rest vom Hund schläft. Pearl hat ihn aus einem Korb voll spitzer Ohren genau daran erkannt.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "heft",
+      "kind": "object",
+      "name": "das Heft mit dem Löschblatt",
+      "text": "Alle, die ihm schon etwas beigebracht haben, stehen mit ihrem Namen drin. Auf der letzten Seite ist ein Platz für die Pfote frei, wenn er ausgelernt hat.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein flaches blaues Wasserschälchen, das auch mit einem Ohr am Rand nicht kippt",
+    "favourAsk": "Geh mit Knick bis zum Friedhofstor und bring mir die Schale von der Tür, vor der er nicht weiterwill."
+  }
+}

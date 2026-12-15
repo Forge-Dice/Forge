@@ -1,0 +1,180 @@
+{
+  "tier": "core",
+  "name": "Miles Prowse",
+  "sex": "m",
+  "age": 35,
+  "trade": "Müllerknecht",
+  "home": "Burschenkammer neben dem Mahlboden",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "lesehund",
+      "text": "Kann von den Namen an Crowles Säcken kein Wort lesen. Bittet jeden Abnehmer um einen getragenen Strumpf. Die Hündin vom Kreidehof riecht daran und legt sich vor den Sack, den der Mann am Morgen selber abgestellt hat. Die Mühle bezahlt Miles einen Zuschlag für die Schreibarbeit.",
+      "severity": 4,
+      "knownBy": [
+        "villager:clara-dymond",
+        "villager:pearl-nettleby",
+        "villager:martin-prowse"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachtgang",
+      "text": "Bringt Matilda nach Feierabend das Korn der Torfstecher und trägt das Mehl noch in derselben Nacht zu den Hütten. Einmal fehlte beim Austragen der Strumpf. Er stellte den Sack zur falschen Tür und ließ zu, dass sein Vater für die gestohlene Nacht Wasserzins zahlen musste.",
+      "severity": 4,
+      "knownBy": [
+        "villager:matilda-parslow",
+        "villager:daniel-eldred"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "antritt",
+      "text": "Geht für den Müller eintreiben, was Clara im Postsack liegen lässt. Sie spricht ihm die Forderungen vor. Bei der ersten Witwe vergaß er mitten im Fluchen die ganze Summe. Die Frau sagte selber eine, die nur halb so hoch war. Die andere Hälfte hat er aus seinem Lohn draufgelegt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:clara-dymond",
+        "villager:ambrose-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich les die Namen von hier oben. Du brauchst den Sack gar nicht umzudrehen, ich kenn doch Crowles Schrift.",
+    "protects": "lesehund"
+  },
+  "quirks": [
+    {
+      "text": "Nimmt die Hündin früh zum Appell der Mehlsäcke mit. Sitzt sie vor einem Sack, sagt er den Namen. Bei Damen nimmt er die Mütze ab, die Hündin gibt Pfote.",
+      "behaviour": "Legt man einen frischen Strumpf zwischen zwei getragene, bleibt ein Name aus. Die Hündin steht auf und läuft an Martins Bett, wo die fehlenden Gegenstücke liegen."
+    },
+    {
+      "text": "Lernt die Flüche für den Schuldendienst mit einem Finger auf jeder Tischkante. Die freundlichen Wörter übt er an der weichen Unterseite.",
+      "behaviour": "Gibt man ihm an der Tür die Hand, kommt er beim Üben durcheinander und sagt die ganze Bestellung mit Claras freundlichem Vorsatz auf. Dabei erfährt man, welche Mahnung sie mit Absicht zurückhielt."
+    }
+  ],
+  "voice": {
+    "syntax": "Fängt mit der eingeübten Grobheit an und entschuldigt sich noch im selben Atemzug.",
+    "favouriteWord": "Verzeih.",
+    "tic": "Fährt in der Luft eine Zeile von rechts nach links ab, so wie er sie Clara gegenüber sieht.",
+    "addressesInvestigatorAs": "gute Seele",
+    "sampleLines": [
+      "Du verfluchter … Verzeih. Darf ich noch mal klopfen? Da gehört erst der Betrag hin.",
+      "Der Sack ist deiner, gute Seele. Siehst du, wie sie sich freut? So schreibt keiner deinen Namen.",
+      "Kannst du die Hand kurz so halten? Da hat Clara mir gestern das M draufgemacht."
+    ]
+  },
+  "voiceRules": {
+    "address": "gute Seele",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Verzeih."
+    ],
+    "suffixes": [],
+    "affixChance": 0.34,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "violence",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Hält den Zettel verkehrt herum hin und bittet den Ermittler, die erste Zeile vorzulesen. Bei der zweiten bekennt er, dass er auch die erste nicht hätte lesen können. Schickt die Hündin vor, den richtigen Kunden zu holen.",
+  "patience": 8,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:martin-prowse",
+      "cause": "Martin nimmt ihm die Strümpfe aus der Kammer. Als beim nächtlichen Gang ein Sack fehlging, brachte der Bruder ihm ausgerechnet einen frisch gewaschenen zurück. Miles durfte das Mehl ein zweites Mal bezahlen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:clara-dymond",
+      "why": "Sie hat ihm als Erste einen Brief geschrieben und sich daneben gesetzt, um ihn ihm selber vorzulesen. Bei der Wache würde er sagen, er habe die Mahnungen schon auf dem Mühlhof liegen lassen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:owen-prowse",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sein Vater stellte sich neben ihn ins Wasser und zeigte ihm die Zahlen an den Knien. Den Pegel kann Miles noch im Schlaf aufsagen."
+    },
+    {
+      "to": "villager:rebecca-prowse",
+      "kind": "family",
+      "strength": 5,
+      "note": "Bei Mutter darf er den ganzen Satz langsam sagen. Sie bindet erst das nächste Bündel, wenn er fertig ist."
+    },
+    {
+      "to": "villager:polly-prowse",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seine Schwester kennt alle Abnehmer. Bei den Knechten, die nachts mit ihr fahren, sagt sie jedes Mal, den Strumpf könne er behalten."
+    },
+    {
+      "to": "villager:martin-prowse",
+      "kind": "family",
+      "strength": 4,
+      "note": "Teilte mit dem Bruder den letzten Winter lang ein Paar gute Stiefel. Am Abend lag auf beiden Seiten des Bettes einer."
+    },
+    {
+      "to": "villager:clara-dymond",
+      "kind": "love",
+      "strength": 5,
+      "note": "Clara Dymond ist seine Liebste. Sie üben zusammen die Buchstaben unter den Briefmarken. Das Wort, das er ihr zuerst ohne Hilfe schreiben will, buchstabiert er abends der Hündin vor."
+    },
+    {
+      "to": "villager:pearl-nettleby",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Pearl schickt ihm die Hündin und legt die Marke des jungen Rüden in sein Lohnfach. Damit der Kleine seine Stelle behält, lässt Miles jede Woche eine Maus vom Müller quittieren."
+    },
+    {
+      "to": "villager:matilda-parslow",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Verhilft der Schwester des Meisters zu den unbezahlten Nachtgängen. Seine Schürze mit dem Mehl aus den Hütten nimmt sie mit hinüber ins Radhaus."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "dame",
+      "kind": "animal",
+      "name": "Hündin Dame",
+      "text": "Vom Kreidehof geliehen. Jeden Abend geht sie bis zur Hälfte mit Pearl heim, rennt noch einmal zu ihm zurück und lässt sich die gute Nacht ins andere Ohr sagen.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "karte",
+      "kind": "object",
+      "name": "der erste Brief von Clara",
+      "text": "Drei Wörter auf einem großen Bogen und ein Tropfen Fett von seinem Abendbrot. An dem Fleck erkennt er, wo er beim Küssen anfangen muss.",
+      "strength": 5
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Schiefertafel mit einem Schwamm an der Schnur",
+    "favourAsk": "Frag auf dem Kreidehof nach Dame und bring sie zum Mahlboden. Sie muss den Sack mit der roten Naht noch lesen."
+  }
+}

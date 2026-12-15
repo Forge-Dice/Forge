@@ -1,0 +1,159 @@
+{
+  "tier": "core",
+  "name": "Philip Quick",
+  "sex": "m",
+  "age": 43,
+  "trade": "Ofenheizer",
+  "home": "Kammer neben der Mehltruhe im Backhaus",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "wurzeln",
+      "text": "Verspielte bei Gall den Bart an Oliver Nettleby. Für einen letzten Stich setzte er die Wurzeln dazu. Auf Olivers erstes Flüstern am Backfenster trug er die Wettkasse unter die kalte Asche und reichte ihm den Schlüssel. Er sah genau, wie viele Münzen der Schafscherer herausnahm.",
+      "severity": 5,
+      "knownBy": [
+        "villager:oliver-nettleby",
+        "villager:georgina-grimshaw"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ohne-stimme",
+      "text": "In der Nacht, in der Judith ein Stück vom Bartzopf im Kloster verbrannte, ging Philip bei geschlossenen Augen aus dem Backhaus und stellte sich auf dem Markt zu den Streikenden aus dem Bruch. Am Morgen trug er die Streikfahne noch immer. Beim Verhör nannte er für den Anführer ausgerechnet den Namen, der auf dem Stiel stand. Der Mann hatte bloß das Holz geliefert.",
+      "severity": 4,
+      "knownBy": [
+        "villager:martha-quick",
+        "villager:judith-haxby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab mir den Bart selber abgenommen. Setz den Kopf in den Ofenzug, dann weißt du, wie schnell das geht.",
+    "protects": "wurzeln"
+  },
+  "quirks": [
+    {
+      "text": "Legt sich beim ersten Kitzeln am Kinn flach auf den Backtisch und wartet auf Befehle. Vor dem Hinlegen ruft er noch, dass einer die Bleche zählen soll.",
+      "behaviour": "Spricht man durch das Fenster, gehorcht er, ohne die Augen aufzumachen. Spricht man vom Herd aus, schimpft er, man solle den Mund halten, bis der richtige Herr fertig ist."
+    },
+    {
+      "text": "Stellt den abgeschnittenen Krusten an jedem Abend einen Napf Milch hin. Wenn der Bart allein heimfindet, soll er erst essen und dann wieder anwachsen.",
+      "behaviour": "Im Rahm bleiben die kurzen schwarzen Fäden vom Ärmel dessen hängen, der über das Fenster nach dem Geld greift. Philip hält jeden für ein heimgekehrtes Haar und legt ihn zwischen zwei Spielkarten."
+    }
+  ],
+  "voice": {
+    "syntax": "Meldet das eigene Tun, als stehe einer hinter ihm und wolle es nachprüfen. Unterbricht sich für kurze Rückfragen ans Kinn.",
+    "favouriteWord": "Jawohl.",
+    "tic": "Reibt sich mit beiden Handrücken zugleich von der Wange zum Mund.",
+    "addressesInvestigatorAs": "Zuschauer",
+    "sampleLines": [
+      "Jawohl. Liegen tu ich schon. Was soll ich denn jetzt noch alles im Liegen machen?",
+      "Sei so gut, Zuschauer, setz dich ans Fenster. Der wird sich zweimal überlegen, ob er vor dir mit meinem Kinn spricht.",
+      "Heut früh wollte ich pfeifen. Bis zur Mühle hab ich gewartet, dann hab ich’s ohne Erlaubnis getan."
+    ]
+  },
+  "voiceRules": {
+    "address": "Zuschauer",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ja? Jawohl."
+    ],
+    "suffixes": [
+      "War das alles?"
+    ],
+    "affixChance": 0.37,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Hört mitten im Satz auf zu reden, schiebt den Backtisch unters Fenster und steigt auf der anderen Seite hinaus. Vor der Tür drückt er beide Hände ans Kinn und rennt gegen den Wind, damit er keine Anweisung mehr hört.",
+  "patience": 5,
+  "capableOf": [
+    "theft",
+    "arson"
+  ],
+  "hasKilled": false,
+  "supernatural": "afflicted",
+  "feuds": [
+    {
+      "with": "villager:oliver-nettleby",
+      "cause": "Oliver hat für den Bart und die Wurzeln einzeln kassiert. Jetzt führt er Philip im Wirtshaus vor und streicht für jeden Befehl eine neue Runde ein."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:martha-quick",
+      "why": "Martha hat ihn in der Streiknacht im Hemd vom Markt geholt und ihm auf dem ganzen Rückweg die eigene warme Hand unters Kinn gehalten."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ralph-quick",
+      "kind": "family",
+      "strength": 5,
+      "note": "Vater zieht ihm abends den Stuhl an den Ofen. Seit der ersten Nacht am Markt schlafen sie auf zwei Stühlen mit zusammengebundenen Schuhen."
+    },
+    {
+      "to": "villager:naomi-quick",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seiner älteren Schwester fehlt seit dem Besuch am Fenster ein Wochenlohn aus der Kasse. Er hört sie abends durch die Wand immer wieder von vorn zählen."
+    },
+    {
+      "to": "villager:martha-quick",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine jüngere Schwester macht die Deckel der Pasteten. In den letzten Wochen hat er dreimal das Gesicht des Schafscherers im Teig platt gedrückt."
+    },
+    {
+      "to": "villager:oliver-nettleby",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Hat für Oliver den Schlüssel zur Kasse auf dem Blech nachgeschoben. Beide verschweigen, dass sie sich hinterher über den Anteil am Gewinn gestritten haben."
+    },
+    {
+      "to": "villager:judith-haxby",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Die Köchin hat ihm im Kloster ein Haar vom Bart ans Kinn gehalten. Sein Fuß stand schon auf der Straße, da bat sie ihn erst, sich zu erheben."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "napf",
+      "kind": "object",
+      "name": "der blaue Bartbecher",
+      "text": "Der Steg über der Milch hält ihm noch immer die Oberlippe trocken. Einer der Henkel ist für die Hand, der andere war für den Kamm.",
+      "strength": 5
+    },
+    {
+      "id": "ecke",
+      "kind": "place",
+      "name": "die windstille Ecke hinter der Mehltruhe",
+      "text": "Dort kommt kein Hauch an sein Kinn. Er verbringt die halbe Mittagspause damit, sich lauter Kleinigkeiten vorzunehmen und dann etwas anderes zu tun.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein breites, innen mit Samt gefüttertes Kinnband",
+    "favourAsk": "Setz dich bei Gall an den Kartentisch und frag die Frau mit der Ente, wem der letzte Stich gehört hat."
+  }
+}

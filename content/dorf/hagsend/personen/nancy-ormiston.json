@@ -1,0 +1,161 @@
+{
+  "tier": "core",
+  "name": "Nancy Ormiston",
+  "sex": "f",
+  "age": 14,
+  "trade": "Käselehrling",
+  "home": "Dachstube im Kesselhof",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "siegelknopf",
+      "text": "Hat beim Abholen der leeren Käsebretter den Siegelknopf der Armenkasse mitgenommen. Jeden Laib für die Waisen stempelt sie damit ab. Sarah hat ihr gesagt, dass in den Stuben die Mütter wohnen. Also drückt Nancy den Knopf auch unten in den Käse. Für jede Seite rechnet sie eine Mahlzeit ab.",
+      "severity": 4,
+      "knownBy": [
+        "villager:sarah-sturges",
+        "villager:mark-ormiston"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zahnlos",
+      "text": "Fand in der Wache ein angebissenes Stück von ihrem Käse, das einen alten Mann ins Gefängnis gebracht hat. Der Mann bekam seit Monaten bloß Quark von ihr, weil er keinen Zahn mehr hatte. Nancy hat das Stück gegen die Rinde vom Frühstück vertauscht. Das echte mit den Zähnen steht bei ihr unter der Käseglocke.",
+      "severity": 4,
+      "knownBy": [
+        "villager:lionel-harbottle",
+        "villager:kitty-ibbot"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Herr von der Kasse stempelt die selber. Frag ihn doch mal, ob er noch weiß, wie viele das gestern waren.",
+    "protects": "siegelknopf"
+  },
+  "quirks": [
+    {
+      "text": "Verkauft Mabel einen gestempelten Käse, marschiert Nancy mit einer Schar hungriger Kinder zum Käufer. Sie klopft erst mit dem Löffel an die Tür, dann an dessen Teller und verlangt, dass er aufdeckt.",
+      "behaviour": "Gibt der Käufer an, der Laib sei längst weiterverkauft, holt sie die Kinder von den Stühlen und nimmt ihn bis zur nächsten Haustür mit. Am Ende des Gangs kennt man jeden Zwischenhändler."
+    },
+    {
+      "text": "Gibt jedem Loch im Käse den Namen eines Ratsmitglieds. Wird eins zu groß, muss das betreffende Mitglied bei der nächsten Sitzung vor allen Leuten daran riechen.",
+      "behaviour": "Fragt man nach dem fehlenden Stück eines Laibs, setzt sie die Rinden wie den Rat um den Tisch. Zwischen den beiden Herren vom Markt passt genau die Probe aus der Wache."
+    }
+  ],
+  "voice": {
+    "syntax": "Macht eine Ansage an die ganze Stube. Wählt dann einen einzelnen Faulpelz aus und verpasst ihm Arbeit.",
+    "favouriteWord": "Aufdecken!",
+    "tic": "Schlägt den Löffel auf die flache Hand, bis sich die richtigen Leute melden.",
+    "addressesInvestigatorAs": "Mitesser",
+    "sampleLines": [
+      "Noch drei Teller. Du mit der sauberen Weste, hol die dreckigen. Ich wart hier.",
+      "Wenn du bloß ein Stück willst, wieso hast du dann beide Backen voll?",
+      "Guck her, der Gemeinderat. Außen rot gewachst und drinnen passt eine Faust rein."
+    ]
+  },
+  "voiceRules": {
+    "address": "Mitesser",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Platz am Tisch!"
+    ],
+    "suffixes": [
+      "Aufdecken!"
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Klopft so lange mit dem Löffel auf den Tisch, bis die Schüssel hüpft. Dann zählt sie dem Ermittler den Anteil jedes Kindes vor und drückt das Kassensiegel in seine Butter.",
+  "patience": 4,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:mabel-ormiston",
+      "cause": "Mutter verkaufte den Wochenlaib ausgerechnet an den Müller. Als Nancy mit den Löffeln kam, hatte der die Hälfte schon an die Schnitter als Lohn ausgegeben."
+    },
+    {
+      "with": "villager:rachel-ormiston",
+      "cause": "Die Tante hat ihr für den Weg zum Käufer den falschen Hof genannt. Die ganze Schar saß mit Tellern vor einem leeren Schweinestall."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:sarah-sturges",
+      "why": "Sarah hat den Müttern beim Einzug den großen Tisch versprochen. Bei einer Nachschau soll der Rat so viele Kinder beim Essen finden, dass keiner zum Zählen kommt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:mabel-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter hat ihr beigebracht, den Daumen in den Bruch zu setzen. Beim ersten richtigen Laib standen die beiden Daumen noch nebeneinander."
+    },
+    {
+      "to": "villager:rachel-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Zeichnet der Tante bei der Abfahrt die Zahl der Laibe auf die Wagenräder. Wie viele übrig sind, zählt sie lieber selbst."
+    },
+    {
+      "to": "villager:newton-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die feinen Tischsitten seines Schweins hat Newton bei ihr abgeschaut. Dass der Herr im Stall aus dem Eimer frisst, nimmt sie dem Bruder übel."
+    },
+    {
+      "to": "villager:mark-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat im Milcheimer unter Marks Bett ein schwarzes Haar mit weißer Spitze gefunden. Bis der Gerichtsvollzieher weg ist, gibt sie sich mit der Geschichte vom Ferkel zufrieden."
+    },
+    {
+      "to": "villager:kitty-ibbot",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Kitty lenkte den Wachtmeister mit einem gesungenen Schuldschein ab. Nancy hat ihr den Platz rechts neben dem Käufer versprochen, da fängt das Austeilen an."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "loeffel",
+      "kind": "object",
+      "name": "der große Hornlöffel",
+      "text": "Als sie am Tisch noch aufstehen musste, um sich selbst zu bedienen, hat Mark ihr den langen Griff angesetzt. Jetzt kommt sie bis in die letzte Ecke der Schüssel.",
+      "strength": 5
+    },
+    {
+      "id": "stiege",
+      "kind": "place",
+      "name": "die Freitreppe am Armenhaus",
+      "text": "Ganz oben lässt der Wind die Teller in Ruhe. Hier teilen sich die Kinder zum Schluss die Stückchen, die auf dem Papier kleben geblieben sind.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stapel Blechteller mit umgebördeltem Rand",
+    "favourAsk": "Lass dir in der Wache das Beweisstück vom Käsediebstahl zeigen und frag, wo der Abdruck von den Zähnen geblieben ist."
+  }
+}
