@@ -1,0 +1,183 @@
+{
+  "tier": "core",
+  "name": "Roland Mowbray",
+  "sex": "m",
+  "age": 24,
+  "trade": "Pflüger",
+  "home": "Knechtestube am Dornhof",
+  "faction": "faction:moorleute",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "brache",
+      "text": "Erschlug den Feldhüter, der ihn nachts beim Umpflügen der Gemeindeweide erwischte, und verscharrte ihn in der letzten Furche. Ruth half ihm bei Tagesanbruch, die Erde festzutreten. Die grünen Handschuhe steckte er in seinen Strohsack. Jetzt winkt ihm Peters Vogelscheuche damit zu.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ruth-mowbray"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "weidebrief",
+      "text": "Hat sich von Matthew die frisch umgebrochene Weide als Lohn versprechen lassen. Der Brief liegt bei den Pachtbriefen in der Truhe. Der Schlammgemeinde schwor er barfuß, dort dürften nach dem Fall des Damms alle Hüttenleute ihr Vieh weiden lassen. Dem ersten hat er gestern schon das Gatter vor der Nase zugeworfen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:phoebe-radlett",
+        "villager:kenelm-gorell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "brandwache",
+      "text": "Sah Noah am Stall Feuer legen und brachte die beiden angebundenen Pferde auf die Koppel. Als Nathaniel ihn fragte, wer sich als Erster zu den Tieren getraut habe, nannte er Noah. Dafür sollte ihm der Schmiedegeselle das Eisen vom Pflug ersetzen, an dem noch der Riemen vom Stiefel des Feldhüters hing.",
+      "severity": 4,
+      "knownBy": [
+        "villager:noah-rawdon"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Hüter ist mir bis zum Gatter nachgelaufen. An der Weide hat er haltgemacht, weil er sonst die guten grünen Handschuhe dreckig gekriegt hätt.",
+    "protects": "brache"
+  },
+  "quirks": [
+    {
+      "text": "Lässt jedes Jahr einen Streifen brach und verhandelt auf Knien mit dem Mann darunter um die Breite. Beim Aufstehen wischt er dem Feldhüter die Erde glatt, damit der an der nächsten Furche merkt, wo Schluss ist.",
+      "behaviour": "Steckt man die Brache einen Fuß schmaler ab, legt er sich bäuchlings in die Furche und breitet beide Arme aus. Selbst bei Nacht findet er die genaue Lage des Toten."
+    },
+    {
+      "text": "Zieht vor einem Streit mit dem Absatz eine Furche zwischen sich und den anderen. Wer zuerst hinübertritt, hat nach seiner Rechnung eingewilligt.",
+      "behaviour": "Bleibt der Ermittler auf seiner Seite, legt Roland ein Angebot nach dem anderen drauf. Tritt er hinüber, behauptet Roland beim nächsten Zeugen, auch der Ermittler habe ihm die Weide zugesprochen."
+    }
+  ],
+  "voice": {
+    "syntax": "Harte kurze Sätze. Wiederholt die letzte Forderung lauter und in kleinerem Maß.",
+    "favouriteWord": "Bis hier.",
+    "tic": "Schiebt den Absatz durch den Dreck, bei Tisch durch die Streu unter der Bank.",
+    "addressesInvestigatorAs": "Grenzgänger",
+    "sampleLines": [
+      "Bis hier. Den Rest kann er behalten. Er liegt ja schon drauf.",
+      "Fünf Fuß brauch ich zum Wenden. Vier, sag ich! Herrgott, lass mir doch die vier.",
+      "Du kannst dich gern zum Reden hinknien. Steh ich so lang daneben."
+    ]
+  },
+  "voiceRules": {
+    "address": "Grenzgänger",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Bleib drüben."
+    ],
+    "suffixes": [
+      "Bis hier."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Tritt die Grenzpflöcke um und schreit über die ganze Weide. Als einer der Knechte den Pflug holen will, wirft Roland sich auf den brach liegenden Streifen und brüllt, der Mann hätte sein Wort.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": true,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:osmond-ridout",
+      "cause": "Osmond ließ seine Krähe mit einem Finger vom grünen Handschuh im Schnabel zur Wache fliegen. Roland stand schon selbst vor Dunnages Tür, da kam sie mit demselben Fetzen wieder heraus."
+    },
+    {
+      "with": "villager:noah-rawdon",
+      "cause": "Der Schmiedegeselle bekam seinen Orden und prahlte beim Fest, er kenne einen, der zum Pflügen erst die Wache ablösen müsse. Das alte Pflugeisen hat er immer noch."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ruth-mowbray",
+      "why": "Ruth ist seit jenem Morgen die Einzige, die ihm die Stiefel putzt. Sie fing damit an, als Dunnage zum ersten Mal über den Hof kam."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:matthew-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sein Großvater zeigte ihm den alten Rain und unterschrieb die Abmachung über die Weide auf Rolands Rücken. Den Brief zum Nachlesen hat er ihm nie gegeben."
+    },
+    {
+      "to": "villager:nathaniel-mowbray",
+      "kind": "family",
+      "strength": 2,
+      "note": "Sein Vater lobt den Retter der Pferde in einer Tour. Roland wartet auf die erste Frage nach den beiden Tieren, die im Freien standen."
+    },
+    {
+      "to": "villager:marian-mowbray",
+      "kind": "family",
+      "strength": 3,
+      "note": "Mutter lässt alle das Brot küssen, ehe sie es wegschließt. Am Abend nach dem Verschwinden des Hüters hat sie Roland zum ersten Mal den Schlüssel dagelassen."
+    },
+    {
+      "to": "villager:ruth-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine große Schwester durfte in den guten Schuhen nicht heimkommen. Er hat den Lehm vom weißen Leder mit dem eigenen Hemd abgerieben."
+    },
+    {
+      "to": "villager:olive-mowbray",
+      "kind": "family",
+      "strength": 3,
+      "note": "Stellt der Schwester ein Gatter schief, damit ihre Gänse um die Brache herum auf den Pfarracker kommen."
+    },
+    {
+      "to": "villager:peter-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Dem kleinen Bruder hat er den Strohmann selbst aufgerichtet. Sobald Peter winkt, winkt Roland zurück, auch wenn ihm beim Anblick der Hände schlecht wird."
+    },
+    {
+      "to": "villager:phoebe-radlett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Hat Phoebe die Truhe gezeigt, auf die sich bei der Besetzung eine Frau setzen soll. Sie hat ihm das Papier über die Weide versprochen, bevor jemand die Unterschrift sieht."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "hochacker",
+      "kind": "place",
+      "name": "die erste Furche über dem Dornhof",
+      "text": "Der einzige Teil, den Matthew ihn mit zwölf allein hat pflügen lassen. Da, wo die Reihe krumm wird, kam Großvater mit dem Frühstück.",
+      "strength": 5
+    },
+    {
+      "id": "spatz",
+      "kind": "animal",
+      "name": "Feldsperling Kutscher",
+      "text": "Der alte Kerl fährt seit drei Frühjahren auf der Kruppe des Pflugpferds mit. Bleibt er sitzen, wenn der Zügel fällt, gibt es für alle drei noch eine Pause.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "favour",
+      "gift"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Paar dicht schließende Gamaschen aus geöltem Leder",
+    "favourAsk": "Frag Peter, was er für ein Paar rote Fäustlinge hergeben würde, und bring mir die alten. Den Vogel schick weg."
+  }
+}

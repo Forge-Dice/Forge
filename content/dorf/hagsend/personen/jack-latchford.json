@@ -1,0 +1,148 @@
+{
+  "tier": "core",
+  "name": "Jack Latchford",
+  "sex": "m",
+  "age": 17,
+  "trade": "Frettchenführer",
+  "home": "Stall hinter der Hütte am Moorweg",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "letzte-runde",
+      "text": "Hat für das große Rennen in der Taverne sein flinkstes Frettchen abgerichtet, beim Ruf „Letzte Runde“ tot umzufallen. Jack setzt auf den lahmsten Läufer und bestellt die letzte Runde, sobald sein Liebling das Ziel fast erreicht hat. Inzwischen hat er die halbe Einrichtung der Schankstube gewonnen. Gall erlaubt ihm, sie sonntags zu besuchen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:sam-vickers",
+        "villager:wallace-sproat"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "uebungslauf",
+      "text": "Holte aus Mutters Schublade die Hausschlüssel der Frauen, die fort sind. Er vermietet die leeren Küchen zum Üben für die Rennen. In einem Haus saß beim Aufschließen noch die vermeintlich abgereiste Mieterin. Jack brachte Mercy den Schlüssel zu dieser Küche. Seiner Mutter sagte er, er hätte ihn verloren.",
+      "severity": 4,
+      "knownBy": [
+        "villager:jemima-latchford",
+        "villager:mercy-heskett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Kleine ist vom vielen Rennen so müde. Wenn ihm einer zum Schluss noch was ins Ohr brüllt, schläft er halt im Stehen ein.",
+    "protects": "letzte-runde"
+  },
+  "quirks": [
+    {
+      "text": "Hält für den umgefallenen Favoriten nach jedem Rennen eine Grabrede im Flüsterton. Die Trauergäste müssen die Mützen ziehen, bis er an die Stelle mit der Auferstehung kommt.",
+      "behaviour": "Ruft einer vorzeitig „Auf die Plätze“, springt der Tote auf. Der Mann, der Jacks Einsatz zur Kasse trägt, kommt dann als Erster gerannt und will die Wette zurücknehmen."
+    },
+    {
+      "text": "Lässt die Tiere vor dem Start an einem Schlüsselbund ziehen. Das nächste Übungsrennen findet in der Küche statt, zu der der Sieger den Schlüssel in den Bau schleppt.",
+      "behaviour": "Gibt man ihm einen Schlüssel zum Vergleichen, nennt er die Länge der Küche in Frettchensprüngen. Bei der Küche der Mieterin nimmt er den ganzen Bund weg und bricht das Rennen ab."
+    }
+  ],
+  "voice": {
+    "syntax": "Lockt mit einer Wette. Verändert die Bedingung, während die Hand des anderen schon zum Einschlagen unterwegs ist.",
+    "favouriteWord": "Wetten?",
+    "tic": "Schnalzt mit der Zunge für den Start und versteckt beide Hände hinter dem Rücken, wenn er verloren hat.",
+    "addressesInvestigatorAs": "Sportsfreund",
+    "sampleLines": [
+      "Wetten, das weiße Frettchen gewinnt? Einen Penny auf die Vorderbeine. Für hinten gilt der Einsatz doppelt.",
+      "Mütze runter, Sportsfreund. So ein guter Kerl. Verdient sich sein Brot und fällt gleich daneben um.",
+      "Am Sonntag lad ich dich an meinen Tisch ein. Stehen musst du selber. Den Stuhl hat Gall noch nicht rausgerückt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Sportsfreund",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Wetten?"
+    ],
+    "suffixes": [
+      "Gilt schon."
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "old",
+      "child",
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Ruft „Auf die Plätze“, wartet, bis alle nach dem vermeintlich toten Tier greifen, und läuft mit den Schlüsseln nach Hause. An der ersten verschlossenen Tür hat er vor Schreck schon den richtigen in der Hand.",
+  "patience": 5,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:sam-vickers",
+      "cause": "Sam hat die Gemeindekatze auf die Ziellinie gelegt. An dem Abend blieb sogar das langsamste Frettchen im Startkasten. Jack musste Gall den Ofenschirm zurückgeben."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:jemima-latchford",
+      "why": "Er weiß, wozu Mutter die fremden Pelze anzieht. Kommt ein Mann an die Hütte und verlangt seinen Schlüssel, erklärt Jack ihm eine Stunde lang die Ziehung für den nächsten Lauf."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:giles-latchford",
+      "kind": "family",
+      "strength": 5,
+      "note": "Früher passte er mit den Schultern durch das dritte Hundeloch, das ihm Vater größer gesägt hatte. Bei der ersten Prämie saßen sie hier und teilten mit Pfeffer eine ganze Pastete."
+    },
+    {
+      "to": "villager:jemima-latchford",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Mutter hat ihm das Innenfutter der alten Pelzmütze durch eine Tasche ersetzt. Auf dem Heimweg vom Rennen kriecht immer derselbe müde Verlierer hinein."
+    },
+    {
+      "to": "villager:wallace-sproat",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Nur der Kellermeister weiß, wann er die Bestellung bis in die Küche rufen soll. Dafür hat Jack ihm das alte Flaschenbord aus dem Gewinn abgetreten."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "amen",
+      "kind": "animal",
+      "name": "Frettchen Amen",
+      "text": "Ganz weiß bis auf einen braunen Fleck am Hinterteil. Seine erste Grabrede hat Jack wirklich weinend gehalten. Beim letzten Wort kam der Kopf unter seiner Hand hervor.",
+      "strength": 5,
+      "genus": "n"
+    },
+    {
+      "id": "kurve",
+      "kind": "place",
+      "name": "die Kurve am Schankofen",
+      "text": "Wo Gall ihren Absatz ins Holz gesetzt hat, schneidet Amen die Kurve. Jack kniet an jedem Renntag mit einem Lappen dort, bis die Bahn wieder glänzt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine weiche Pelzmütze mit Platz für einen langen Schläfer",
+    "favourAsk": "Frag Gall nach dem Ofenschirm und miss ab, ob er quer durch Mutters Tür passt. Vom Rennen sagst du nichts."
+  }
+}

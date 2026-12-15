@@ -1,0 +1,163 @@
+{
+  "tier": "core",
+  "name": "Wallace Sproat",
+  "sex": "m",
+  "age": 50,
+  "trade": "Kellermeister",
+  "home": "Gewölbe unter der Taverne „Zum Ersoffenen Hund“",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "ratsreserve",
+      "text": "Zapft dem Gemeinderat seit einem Jahr Orpahs verdorbenes Bier. Den Herren hat er weisgemacht, die Säure komme vom langen Liegen im Fass. Der jüngste Ratsherr hat schon für zwölf Jahrgänge im Voraus bezahlt. Wallace traut sich nicht, ihm zu sagen, dass die alle am selben Dienstag kamen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:orpah-rudge",
+        "villager:sally-sproat"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "milchgeld",
+      "text": "Versteckt unten im Gewölbe das Kalb, das der Gerichtsvollzieher vom Kesselhof holen wollte. Mark sitzt oben und muht, wenn es unruhig wird. Wallace gab dem Vollzieher ein Stück von der Stalltafel und schwor, das Tier sei geschlachtet. Für den angeblichen Leichenschmaus des Kalbs bekam er sechs Schilling aus der Gemeindekasse.",
+      "severity": 4,
+      "knownBy": [
+        "villager:mark-ormiston",
+        "villager:selina-sproat"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Säure kommt mit den Jahren. Hab selber noch volles Haar gehabt, als das erste Fass da runterkam.",
+    "protects": "ratsreserve"
+  },
+  "quirks": [
+    {
+      "text": "Klopft mit dem Holzhammer dreimal am Fass an, bevor er den Hahn aufdreht. Die Herren müssen das Geburtsjahr erraten. Wer richtig liegt, darf die Jahreszahl eigenhändig auf den Fassboden malen.",
+      "behaviour": "Fragt man zwei Ratsherren getrennt nach ihrem Gewinn, führen beide zum selben Fass. Mit einem nassen Lappen kommen unter der Jahreszahl die anderen zum Vorschein."
+    },
+    {
+      "text": "Spielt abends auf den leeren Flaschen ein Schlaflied fürs Kalb. Hat ein Gast noch nicht ausgetrunken, wartet er oben am Tisch auf den fehlenden Ton.",
+      "behaviour": "Bittet man unten um das Lied vom Vorabend, schickt er einen genau zu dem Gast, bei dem er gestern auf den hohen Ton warten musste. Hört er mittendrin auf, antwortet es hinter der Fassreihe."
+    }
+  ],
+  "voice": {
+    "syntax": "Lässt dem Gast einen Versuch. Hilft dann leise nach, bis auch eine ganz verkehrte Antwort durchgeht.",
+    "favouriteWord": "Fast.",
+    "tic": "Rundet mit der Hand über dem Glas eine Haube aus Schaum, die längst zusammengefallen ist.",
+    "addressesInvestigatorAs": "Herr Rat",
+    "sampleLines": [
+      "Fast, Herr Rat. Zieh noch die zwei Jahre ab, die du im Ausland warst.",
+      "Schmeckst du den Apfel? Ich auch. Früher hätt man Essig dazu gesagt.",
+      "Lass den letzten Schluck stehen. Ich trag ihn dir weg, da merkt keiner, dass du’s nicht runterkriegst."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Rat",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ein Versuch ist frei."
+    ],
+    "suffixes": [
+      "Lass dir Zeit."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "violence",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt seinen nassen Lappen und wischt einen Jahrgang nach dem anderen vom Fass. Beim letzten streicht er sich verlegen über die Glatze und nennt den Dienstag. Hinter ihm muht es. Er gibt auch noch die sechs Schilling zu.",
+  "patience": 10,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:orpah-rudge",
+      "cause": "Bat Orpah zur Wahl des neuen Vorsitzenden um ein einziges frisches Fass. Sie schickte ihm ein Glas Honig mit dem Rat, den Herren den Rand vom Krug damit zu bestreichen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:mark-ormiston",
+      "why": "Mark hat sich eine ganze Sitzung lang heiser gemuht. Wenn der Vollzieher wiederkommt, will Wallace den Laut so gut können, dass er ihn beim Zapfen selber hinkriegt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:selina-sproat",
+      "kind": "family",
+      "strength": 5,
+      "note": "Er holt Selinas kleines Boot am Rechen aus dem Graben und wäscht das Besteck ab. Den Teller lässt er ungespült, damit sie sieht, dass einer gegessen hat."
+    },
+    {
+      "to": "villager:wilmot-sproat",
+      "kind": "family",
+      "strength": 4,
+      "note": "Als Wilmot auf dem Dachboden zu üben anfing, hat Wallace im Keller den tiefen Ton dazu geblasen. Die Nachbarn suchten eine Woche nach dem zweiten Geiger."
+    },
+    {
+      "to": "villager:sally-sproat",
+      "kind": "family",
+      "strength": 3,
+      "note": "Sally hat ihm das unterste Brett in ihrem Schrank zum Vorkosten angeboten. Als er die Gäste auf beiden Seiten reden hörte, hat er ihr ein Kissen für die langen Nächte gebracht."
+    },
+    {
+      "to": "villager:orpah-rudge",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Ritzt ihr in jeden Spund den ältesten erratenen Jahrgang. Seit er einmal bis zu Großvaters Geburt zurückmusste, kostet ihn der Spaß einen Schilling mehr pro Fass."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Schuldet Gall zwölf Schilling aus dem Vorschuss des Ratsherrn. Hat das Geld für Milch und Stroh ausgegeben und zahlt jeden Sonnabend einen Penny ab."
+    },
+    {
+      "to": "villager:jack-latchford",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Ruft Jacks Bestellung immer laut genug für das weiße Frettchen bis in die Küche durch. Dafür durfte er das Flaschenbord behalten, als Gall die halbe Gaststube verlor."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "hammer",
+      "kind": "object",
+      "name": "der kleine Holzhammer",
+      "text": "In die Schlagfläche hat Wilmot als Junge ein W geschnitten, für beide zusammen. Wallace klopft damit abends auch oben an der Dachluke an.",
+      "strength": 5
+    },
+    {
+      "id": "kapelle",
+      "kind": "place",
+      "name": "die Nische mit dem Flaschenbord",
+      "text": "Jede Flasche hat den Umriss ihres Bauches an der Wand. Die schmale grüne in der Mitte kam vom Tisch seiner Mutter. Ohne die kriegt er das Lied nicht zu Ende.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine leere Flasche aus dickem grünem Glas, die beim Anblasen tief brummt",
+    "favourAsk": "Setz dich über die Kellerluke und zähl mit, wie oft es unten ruft, ohne dass Mark oben antwortet."
+  }
+}

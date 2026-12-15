@@ -1,0 +1,166 @@
+{
+  "tier": "core",
+  "name": "Uriah Sherratt",
+  "sex": "m",
+  "age": 42,
+  "trade": "Leichenkutscher",
+  "home": "Stallwohnung am Friedhofstor",
+  "faction": "faction:muehle",
+  "sect": "sect:waage",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "marktgang",
+      "text": "Fährt die Särge armer Leute absichtlich am offenen Markt vorbei. Francis ruft die Gläubiger herbei, Uriah hebt den Deckel. Was er bei dieser letzten Pfändung für den Gewichtsbund einzieht, verkauft er manchmal auf der Rückfahrt an die Witwe. Beim Müller gibt er dann einen leeren Beutel ab.",
+      "severity": 4,
+      "knownBy": [
+        "villager:francis-chislett",
+        "villager:susan-wetherell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "rosengrab",
+      "text": "Hat die Grabstelle unter Temperances weißen Rosen an zwei Familien verkauft. Gilbert schliff die Jahreszahl vom bestellten Stein. Vom ersten Familiennamen steht noch ein Buchstabe unter der Rose. Uriah kassiert von beiden Häusern jede Woche für das Gießen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:temperance-sherratt",
+        "villager:gilbert-haxby",
+        "villager:cuthbert-marl"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Den Markt verdanken wir Duggleby. Hätt er den Wagen schmal genug gemacht, wär ich mit den Herrschaften direkt durch die Pforte und keiner hätt uns angehalten.",
+    "protects": "marktgang"
+  },
+  "quirks": [
+    {
+      "text": "Für jede gepfändete Kleinigkeit muss das Pferd einen Schritt zurücktreten. Bei einem Rock mit Silberknöpfen kamen sie erst im Dunkeln ans Grab. Die Knöpfe waren einzeln verrechnet.",
+      "behaviour": "Beim Nachspielen der Fahrt geht der Wallach auf jeden ausgerufenen Gegenstand einen Schritt zurück. Reicht der Weg nicht bis zu der tiefen Radspur am Brunnen, zählt Uriah fluchend nach und nennt dabei auch die Stücke, die er für sich behielt."
+    },
+    {
+      "text": "Bittet die Hinterbliebenen vor der Abfahrt um ein letztes freundliches Wort über den Toten. Er sammelt die Antworten unter dem Klappsitz am Kutschbock. Die linke Seite gehört den Erben, die rechte den Gläubigern.",
+      "behaviour": "Unter dem hochgeklappten Sitz liest man, wer sich als Erbe und wer sich als Gläubiger an den Wagen drängte. Beim alten Gutsverwalter steht in Williams Schrift nur „Schöner trockener Torf“."
+    }
+  ],
+  "voice": {
+    "syntax": "Kutschergruß und ein verbindliches Angebot. Das Unverschämte ruft er erst beim Anfahren zurück.",
+    "favouriteWord": "Steig zu.",
+    "tic": "Wendet zum Reden nur den Oberkörper und hält für jeden Einwand einen Finger in die Höhe.",
+    "addressesInvestigatorAs": "Trauergast",
+    "sampleLines": [
+      "Steig zu, Trauergast. Wenn du unbeweglich sitzen kannst, geht’s billiger.",
+      "Den Ring können wir lassen. Liegt noch was im Mund, worauf einer Anspruch hat?",
+      "Einen Schritt zurück, mein Schöner. Die Dame will auch die Schnalle."
+    ]
+  },
+  "voiceRules": {
+    "address": "Trauergast",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Noch ist Platz."
+    ],
+    "suffixes": [
+      "Steig zu."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Setzt erst den Ermittler, dann den Totengräber auf den Bock und erklärt beiden Familien, die zweite Zahlung betreffe einen Platz auf der Fahrt. Macht sich mit dem Pferd schon einmal auf den Rückweg.",
+  "patience": 6,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:warren-woolgar",
+      "cause": "Warrens Wagen hinterließ eine braune Spur bis zu den Rosen. Beide Familien kamen am selben Morgen mit der Gießkanne an. Um sie auseinanderzuhalten, hat Uriah die eine Familie eine Stunde lang hinter der Leichenhalle herumgeführt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:temperance-sherratt",
+      "why": "Seine Frau hat aus der ersten Anzahlung die weißen Rosenstöcke gekauft und aus der zweiten die Pacht für den Stall bezahlt. Er will allein unterschrieben haben."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:william-sherratt",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vater hat ihm beim Aufladen des Verwalters „Nicht kippen“ ins Ohr gesagt. In der ersten Kurve hörte Uriah den Torf trotzdem von einem Ende ans andere rutschen."
+    },
+    {
+      "to": "villager:temperance-sherratt",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seiner Frau bringt er nach jedem Gang einen abgebrochenen Rosenstiel zurück. Den ersten hat sie ihm zum Hochzeitstag wieder in voller Blüte ans Revers gesteckt."
+    },
+    {
+      "to": "villager:seth-sherratt",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der jüngere Bruder besteht auf einer Probe im leeren Sarg. Uriah macht mit, seit auf der Fahrt mit Vaters Gläubiger der Ruf zum Anhalten so undeutlich war."
+    },
+    {
+      "to": "villager:winnie-sherratt",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Tochter darf morgens vom Kutschbock aus die Rosen zählen. Die erste blaue hat er ihr mit einer Fahrt durch den Markt bezahlt. Für die Heimfahrt durfte sie sich noch einmal neben ihn setzen."
+    },
+    {
+      "to": "villager:gilbert-haxby",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Bezahlt den Steinmetz für die zweite Inschrift mit dem Gießgeld der ersten Familie. Über den übrig gebliebenen Buchstaben haben sie den Preis noch nicht ausgehandelt."
+    },
+    {
+      "to": "villager:francis-chislett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Francis sagt ihm vor der Abfahrt, welcher Gläubiger beim Marktstand wartet. Bevor der die Hand auf die Wertsachen legt, muss er für beide das Weggeld bei Duggleby auslegen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "baron",
+      "kind": "animal",
+      "name": "Wallach Baron",
+      "text": "Hebt bei jedem gesenkten Hut selbst den Vorderfuß. Wenn er abends vor dem Stall so stehen bleibt, zieht Uriah die Mütze und bedankt sich für die Gesellschaft.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "bock",
+      "kind": "object",
+      "name": "der gepolsterte Kutschbock",
+      "text": "Am ersten Arbeitstag reichten Uriahs Beine vom Sitz aus noch nicht bis ans Brett. William hat ihm ein kleines zweites angeschraubt. Heute stellt Winnie dort ihre Füße ab.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Fläschchen schwarze Lackpolitur für Barons Sonntagsgeschirr",
+    "favourAsk": "Zähl bei der nächsten Armenfahrt die Schritte rückwärts und sag mir, welcher Gläubiger beim letzten noch am Wagen steht."
+  }
+}

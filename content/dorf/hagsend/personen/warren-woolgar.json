@@ -1,0 +1,161 @@
+{
+  "tier": "core",
+  "name": "Warren Woolgar",
+  "sex": "m",
+  "age": 30,
+  "trade": "Gerber",
+  "home": "Lohgrube unterhalb des Mühlenwehrs",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "fremde-erde",
+      "text": "Seit die Kühe am Unterlauf eingingen, lässt er seine verdorbene Lohe auf dem Friedhof verkippen. Bezahlt Marl für jede leere Grube. Beim letzten Mal war eine schon verkauft. Die Angehörigen möchten jetzt wissen, warum es unter den weißen Rosen so nach Gerberei riecht.",
+      "severity": 5,
+      "knownBy": [
+        "villager:cuthbert-marl",
+        "villager:uriah-sherratt"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "trauerschuhe",
+      "text": "Kaufte Mabel die Häute der eingegangenen Kühe für einen Penny das Stück ab und ließ seine Mutter daraus Sonntagsschuhe machen. Den Bauern gab er sie als Entschädigung, der Gemeinde berechnete er bestes Kalbsleder. Auf seinem Stiefelschaft hat ein Bauer das Brandzeichen seiner ältesten Kuh gefunden.",
+      "severity": 4,
+      "knownBy": [
+        "villager:victoria-woolgar",
+        "villager:mabel-ormiston"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "musterkoffer",
+      "text": "Schaffte für Mutter den Musterkoffer des verschwundenen Schuhhändlers fort. Aus jedem Stück, das der Mann mit seinem Namen gestempelt hatte, schnitt er ein kleines Viereck heraus. Suzanna hat aus den Vierecken einen Handschuh zusammengenäht. Auf jedem Knöchel steht derselbe Name.",
+      "severity": 4,
+      "knownBy": [
+        "villager:suzanna-woolgar"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Zum Friedhof schick ich bloß trockene Rinde für die Wege. Wenn die braun abfärbt, hat’s geregnet.",
+    "protects": "fremde-erde"
+  },
+  "quirks": [
+    {
+      "text": "Reicht vor jedem Schluck Wasser das Glas einem ausgestopften Kalb hin. Die Schnauze ist schon ganz braun. Will es nicht trinken, geht er durstig an die Arbeit.",
+      "behaviour": "Kommt das Wasser aus der Friedhofspumpe, bricht er die Probe ab. Er holt einen Becher vom Unterlauf und stellt beide auf ein weißes Tuch. Erst jetzt sieht man, wie viel dunkler das Wasser vom Friedhof ist."
+    },
+    {
+      "text": "Lässt die Kunden mit geschlossenen Augen die Haut ihres Viehs aus den fertigen Stücken heraussuchen. Wer richtig liegt, bekommt die Stelle vom Hals geschenkt, an der er es gekrault hat.",
+      "behaviour": "Legt man ihm den Schaft mit dem Brandzeichen vor, holt er das Gegenstück unter der Bank hervor. An diesem Schuh hängt noch die Rechnung fürs Kalbsleder."
+    }
+  ],
+  "voice": {
+    "syntax": "Bittet um eine Handreichung und erzählt leise weiter, sobald einer mit anfasst. Für die Tiere hat er lauter Kosenamen.",
+    "favouriteWord": "Nur riechen.",
+    "tic": "Befeuchtet die Unterlippe am Glasrand, ohne den Kopf zu heben.",
+    "addressesInvestigatorAs": "Helferlein",
+    "sampleLines": [
+      "Halt ihm mal das Kinn, Helferlein. Früher hat der einen Eimer weggesoffen, eh ich den Henkel loswar.",
+      "Nur riechen. Lass den Schluck wieder raus, ich hol dir einen aus dem Haus.",
+      "Den Fleck kenn ich. Der hat sich immer zwischen die Augen kraulen lassen, der Fleck."
+    ]
+  },
+  "voiceRules": {
+    "address": "Helferlein",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Kannst du kurz halten?"
+    ],
+    "suffixes": [
+      "Nur riechen."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "laugh",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Holt den zweiten Schuh unter der Bank hervor und versucht, ihn dem Kalb über den Huf zu streifen. Als er nicht passt, schluchzt er in den Schaft und nennt die Besitzer der übrigen Paare.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:solomon-wetherell",
+      "cause": "Der Krämer verkaufte den Familien nach dem Viehsterben Wasser in versiegelten Flaschen. Warren hat ihn die Flaschen am eigenen Abfluss füllen sehen. Auf dem Etikett stand „Oberhalb der Mühle“."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:victoria-woolgar",
+      "why": "Die Mutter hat das erste Paar Schuhe vom Unterlauf verschenkt. Dass er alle folgenden beim Kirchspiel abrechnete, soll ihr keiner vorwerfen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:wilfred-woolgar",
+      "kind": "family",
+      "strength": 3,
+      "note": "Vater rasiert ihm den Kinnrand blank, auch wenn am nächsten Morgen der Armenrat kommt. Warren hat gesehen, wie selten er das bei den anderen tut."
+    },
+    {
+      "to": "villager:victoria-woolgar",
+      "kind": "family",
+      "strength": 5,
+      "note": "Legt Mutter die weichsten Stücke für die Innensohlen zurück. Seit der Händler fort ist, holt er seine leere Karre immer schon vor dem Öffnen des Ladens."
+    },
+    {
+      "to": "villager:suzanna-woolgar",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Schwester näht ihm die Risse am Maul des Kalbs mit den kleinsten Stichen zu. Er schickt ihr das Leder aus dem Musterkoffer für die linken Handschuhe."
+    },
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Schuldet Marl für die letzte Fuhre zwei Schürzen aus dickem Leder. Marl will die erste, sobald die Familie mit der Gießkanne wiederkommt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "butter",
+      "kind": "object",
+      "name": "das ausgestopfte Kalb",
+      "text": "Er nannte es Butter, weil es ihm beim Buttern den Schaum von den Fingern leckte. Das Fell ist echt, das rosige Maul hat Suzanna aus einem alten Handschuh geflickt.",
+      "strength": 5
+    },
+    {
+      "id": "traenke",
+      "kind": "place",
+      "name": "die Viehtränke am Unterlauf",
+      "text": "In der Mitte ist der obere Balken gerade so tief ausgesägt, dass auch das kleinste Kalb ans Wasser kam. Er schrubbt den Trog jeden Abend. Niemand treibt mehr Vieh dorthin.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein sauberes Stück rosa Glacéleder, weich genug für das Maul des Kalbs",
+    "favourAsk": "Frag bei Mabel nach dem Bauern, der die Kuh am Stiefelschaft erkannt hat. Hol ihn mit dem Schuh zur Gerberei, ehe er zum Rat geht."
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "tier": "core",
+  "name": "Zillah Twigg",
+  "sex": "f",
+  "age": 72,
+  "trade": "Ehemalige Gouvernante",
+  "home": "Schulhaus, Stube unter dem Kartenboden",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "empfehlung",
+      "text": "Träumte vor neun Jahren, eine junge Frau stehe bis zum Mund im Mehl und könne unter keinen Umständen mehr hungern. Am Morgen schickte sie Millys große Schwester mit einem Empfehlungsschreiben zu Crowle in die Mühle. Nach dem Tod der Magd behauptete sie vor Gericht, Vantry habe ihr die Stelle besorgt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:sybil-twigg",
+        "villager:susannah-tredwell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "letzter-lohn",
+      "text": "Fand im Lohnbuch den Abdruck der herausgerissenen Quittung für den letzten Lohn der Magd. Sie rieb das Blatt mit einem weichen Bleistift ab. Fünf Buchstaben wurden lesbar. Vier schickte sie Milly. Wer damals die Lohntüte abgeholt hat, bekommt vor jedem Zahltag denselben Brief. „Einen Wochenlohn für Milly, sonst bekommt sie den fünften auch.“",
+      "severity": 4,
+      "knownBy": [
+        "villager:prudence-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schulwiese",
+      "text": "Gab den Ratsherren den Text zum Nachsprechen, als ihre Schwester ihnen den Verkauf der Schulwiese als Treueschwur vorlas. Zillah übte mit ihnen im Chor das Ja. Der Erlös sollte für ein Schulzimmer am Moor reichen. Bezahlt hat er die Stube unter dem Kartenboden.",
+      "severity": 3,
+      "knownBy": [
+        "villager:sybil-twigg",
+        "villager:theodore-twigg"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Stelle war vom Herrn Pfarrer. Ich hab dem Mädchen bloß den Weg erklärt. Nach der Brücke links, nach dem Aufwachen rechts.",
+    "protects": "empfehlung"
+  },
+  "quirks": [
+    {
+      "text": "Diktiert der Schwester noch im Schlaf die Entschuldigung an die tote Magd. Beim ersten Kratzen der Feder fängt sie wieder mit der Anrede an. Ein ganzer Stoß Papier beginnt mit „Meine liebe, liebe“ und hört da auf.",
+      "behaviour": "Schreibt man mit dem Finger auf die Bettdecke, bleibt es still genug für den nächsten Satz. Sie diktiert die Empfehlung an Crowle bis hinunter zu ihrer eigenen Unterschrift."
+    },
+    {
+      "text": "Verlangt am Morgen von der Landkarte über ihrem Bett Rechenschaft über jeden Weg, den sie im Traum gemacht hat. Fehlt einer, näht sie ihn mit rotem Wollgarn hinein.",
+      "behaviour": "Auf der Rückseite enden zwei Fäden an der Mühle. Zieht man am kürzeren, fällt aus der Falte hinter dem Kartenstab ein Papierfetzchen mit dem fünften Buchstaben."
+    }
+  ],
+  "voice": {
+    "syntax": "Diktiert in höflichen, langsam abgesetzten Wortgruppen. Gerät das Ende in Sicht, kommt sie wieder zur Anrede.",
+    "favouriteWord": "Neue Zeile.",
+    "tic": "Hebt zwei Finger für die Gänsefüßchen und vergisst sie beim Diktieren oben.",
+    "addressesInvestigatorAs": "mein Schreibkind",
+    "sampleLines": [
+      "Meine liebe, liebe. Ach, das steht da schon? Dann lassen wir eine Zeile frei.",
+      "Was man im Schlaf verspricht, muss man am Morgen einhalten. Das ist das Üble am Ausschlafen.",
+      "Nach der Brücke links. Nein, mein Schreibkind, die Brücke lassen Sie weg. Die war in der Nacht gar nicht da."
+    ]
+  },
+  "voiceRules": {
+    "address": "mein Schreibkind",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Feder weg."
+    ],
+    "suffixes": [
+      "Neue Zeile."
+    ],
+    "affixChance": 0.32,
+    "forbiddenTags": [
+      "child",
+      "flirt",
+      "crude",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Hält der Schwester die Hand fest, damit die Feder nicht wieder kratzt. Bringt zum ersten Mal den Namen der Magd hinter die Anrede. Dann weint sie so, dass Sybil das Blatt wenden muss, ehe sie weiterschreiben kann.",
+  "patience": 8,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:susannah-tredwell",
+      "cause": "Die Hebamme hat den Traum gehört und vor der ganzen Schule gefragt, ob man mit vollem Mund noch um Hilfe rufen könne. Seither legt Zillah beim Frühstück den Löffel weg, sobald es an der Tür klopft."
+    },
+    {
+      "with": "villager:hosea-vantry",
+      "cause": "Vantry hat ihre Entschuldigung ungelesen zurückgeschickt. Den roten Strich an der Anrede hält sie für die Note, die der Herr ihrer Reue gibt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:milly-needham",
+      "why": "Eine Schwester hat sie schon an die Mühle verloren. Falls Milly beim Durchstöbern der Lohnbücher erwischt wird, soll sie den Brief vorzeigen, in dem Zillah ihr die Suche bei Strafe aufgetragen hat."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:sybil-twigg",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die jüngere Schwester hat die Federkiele in der Mitte mit Wolle umwickelt, bis nachts nur noch die Spitze zu hören war. Wenn Zillah erwacht, ist das Tintenfass schon zu."
+    },
+    {
+      "to": "villager:theodore-twigg",
+      "kind": "family",
+      "strength": 4,
+      "note": "Zum ersten eigenen Schreibtisch hat sie Theodore ein Kissen für den Ellenbogen genäht. Er nimmt es zu seinen Sitzungen im Bottich mit und bringt es abends tropfend wieder."
+    },
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Prudence hielt die Quittung an den Tisch gedrückt, als Zillah die Buchstaben abzog. Bei Schritten auf der Sackrutsche hat sie den Bleistift in ihr Haar gesteckt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "bogen",
+      "kind": "object",
+      "name": "der Bogen mit den vielen Anreden",
+      "text": "Sybil begann ganz oben links und ließ mit jeder neuen Anrede ein wenig mehr Platz. In die weiße Mitte passt noch genau die Hand, mit der Zillah geschrieben hat.",
+      "strength": 5
+    },
+    {
+      "id": "schaukel",
+      "kind": "place",
+      "name": "die letzte Schaukel auf der Schulwiese",
+      "text": "Die Wiese ist verkauft. Solange sie jeden Tag um dieselbe Zeit hier sitzt, soll der neue Besitzer glauben, er hätte eine Aufsicht mitgekauft.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein weicher Bleistift, der auch auf billigem Papier nicht quietscht",
+    "favourAsk": "Setz dich nachts neben Sybil und merk dir den ersten Satz nach der Anrede. Schreib ihn erst auf, wenn du wieder vor der Tür bist."
+  }
+}

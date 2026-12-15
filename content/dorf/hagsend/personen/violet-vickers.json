@@ -1,0 +1,176 @@
+{
+  "tier": "core",
+  "name": "Violet Vickers",
+  "sex": "f",
+  "age": 29,
+  "trade": "Lumpensammlerin",
+  "home": "Waschküche beim Gasbehälter",
+  "faction": "faction:moorleute",
+  "sect": "sect:haarbund",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "waeschesack",
+      "text": "Ließ sich mit der Arrestwäsche hinaustragen und zeigte den Mann, der ihr den Sack zunähte, durch einen Brief an Dunnage als Fluchthelfer an. Er sitzt noch immer ein. Stephen hatte den Sack eigenhändig vom Hof getragen. Bei der Vernehmung brachte der Helfer es nur bis zu „Der da, mit der Laterne“.",
+      "severity": 5,
+      "knownBy": [
+        "villager:stephen-vickers",
+        "villager:vashti-underdown"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "minuten",
+      "text": "Hat Stephen nach ihrer Flucht heimlich geheiratet. Simon Upton war der einzige Trauzeuge und hielt den Stundenschlag auf, bis Stephen wieder auf seinem Posten stand. Zum Familienbild kamen sie als Geschwister. Fanny sah hinter dem Vorhang die gekreuzten Finger mit den gleichen Ringen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:stephen-vickers",
+        "villager:simon-upton",
+        "villager:fanny-forster"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "scheitel",
+      "text": "Zupft die Haare aus dem Schweißband alter Amtsmützen. Im Kloster hat sie aus dem Haar eines Wachmanns einen Zopf für einen Fluch geflochten. Seither zieht er vor jedem, den er verhaften soll, die Mütze. An einem Markttag grüßte er sie dreimal. Da wusste sie, dass ihr Steckbrief wieder aushing.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ellen-forster"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Den Sack hat der Mann allein zugemacht und allein getragen. Ich lag mit dem Ohr auf seinem Buckel. So einen Husten hat hier kein Zweiter.",
+    "protects": "waeschesack"
+  },
+  "quirks": [
+    {
+      "text": "Geht mittwochs mit der frischen Wäsche an das Zellenfenster und spielt dem Mann, der ihr den Sack zunähte, auf zwei Löffeln den Hochzeitsmarsch, bis er wieder verspricht, Stephen aus dem Spiel zu lassen.",
+      "behaviour": "Hält man ihr bei der letzten Zeile einen Löffel fest, hört man durch die Lücke, wie der Gefangene den Namen des Nachtwächters ausspricht. Holt man Dunnage, ist sie schon im Waschhof verschwunden."
+    },
+    {
+      "text": "Sortiert die Lumpen im Gehen. An jedem Gartenzaun bleibt ein Ärmel, ein Kragen oder eine Rocktasche hängen. Auf dem Rückweg sammelt sie die Teile zu einer vollständigen Garnitur ein.",
+      "behaviour": "Geht man die Reihe der Zäune ab, endet sie an der Hintertür der Waschküche. Von dort sieht man, wie aus der Lumpensammlerin die fremde Wäscherin wird, die mittwochs in den Wachhof darf."
+    }
+  ],
+  "voice": {
+    "syntax": "Lockt mit einem halben Satz zum Mitmachen. Den Rest sagt sie einem dicht am Ohr.",
+    "favouriteWord": "Nimm den zweiten.",
+    "tic": "Tippt mit dem Stiel eines Löffels die fehlenden Silben auf die Zähne.",
+    "addressesInvestigatorAs": "Musikant",
+    "sampleLines": [
+      "Nimm den zweiten, Musikant. Bloß nicht so fest, der muss noch klappern.",
+      "Hörst du, wie schön der Mann da drin die Treue verspricht? Und ich hab den andern geheiratet.",
+      "Gib mir mal deinen Hut. Ich will wissen, was von dir übrig ist, wenn du ihn ziehst."
+    ]
+  },
+  "voiceRules": {
+    "address": "Musikant",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Mach mal mit."
+    ],
+    "suffixes": [
+      "Noch eine Strophe?"
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "old",
+      "child",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Wirft dem Ermittler einen Armvoll nasser Röcke über den Kopf, stößt ihn vom Gitter weg und schlägt mit den Löffeln an die Stäbe, bis drinnen die ganze Reihe zu singen anfängt.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "curse"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:rebecca-prowse",
+      "cause": "Rebecca stand in der Traunacht mit ihrem Floß am Ufer. Ausgerechnet ihr ist aufgefallen, dass der Turm erst schlug, als Stephen schon wieder über den Markt lief. Für den nächsten Mittwoch hat sie dem Gefangenen einen Besuch versprochen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:stephen-vickers",
+      "why": "Stephen hat nach der Flucht sein Bett an sie abgetreten und die erste Woche im Waschkorb geschlafen. Lieber säße sie selber wegen Mordes ein, als den Mann in der Zelle gegen Stephen aussagen zu lassen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:titus-vickers",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Schwiegervater zündet die Laterne vor der Waschküche als letzte an. Für die Minuten Dunkelheit schneidet sie ihm die besten Putzlappen aus."
+    },
+    {
+      "to": "villager:ursula-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Schwiegermutter hat den einzigen rußfreien Fleck in der Waschküche für Violets weißen Kragen reserviert. Den zieht sie mittwochs an."
+    },
+    {
+      "to": "villager:stephen-vickers",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr heimlicher Ehemann wohnt mit ihr in der Waschküche beim Gasbehälter. Vor der Tür ruft er ihr statt der Stunde die Minuten bis zu Dunnages nächstem Gang zu."
+    },
+    {
+      "to": "villager:stephen-vickers",
+      "kind": "love",
+      "strength": 5,
+      "note": "Wenn er ihr drei Minuten zuruft, läuft sie ans Fenster. Eine zum Warten, eine zum Küssen, eine für den Weg zurück. Selbst an seinem freien Tag zieht er dafür die Stiefel an."
+    },
+    {
+      "to": "villager:sam-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihrem Schwager verschließt sie die aufgerissenen Lohntüten neu. Für seine heimliche Angestellte hat sie einen Korb voller feiner Samtreste unter der Bank stehen."
+    },
+    {
+      "to": "villager:simon-upton",
+      "kind": "owes",
+      "strength": 5,
+      "note": "Schuldet Simon für den aufgehaltenen Glockenschlag eine stumme Nacht. Sie soll seinen Dienst übernehmen, wenn er bei Neumond zum Bahnsteig muss."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "loeffel",
+      "kind": "object",
+      "name": "die beiden Zinnlöffel",
+      "text": "Zur Hochzeit schenkte Stephen ihr sein Gedeck aus der Wache. Ihren Löffel hatte sie im Arrest eingesteckt. Beide tragen die Sieben, ihre Zellennummer und seine Dienstnummer.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "sims",
+      "kind": "place",
+      "name": "der niedrige Sims der Waschküche",
+      "text": "Stephen stützt draußen das Kinn darauf, sie von innen. Im Winter müssen beide erst eine Stelle in der Mitte der Scheibe freihauchen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Paar abgelegte Uniformärmel mit blanken Knöpfen und unversehrtem Futter",
+    "favourAsk": "Stell dich am Mittwoch hinter die Zellentür und merk dir, was der Mann beim letzten Takt verspricht. Die Melodie kennst du jetzt."
+  }
+}

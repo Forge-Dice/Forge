@@ -1,0 +1,175 @@
+{
+  "tier": "core",
+  "name": "Rebecca Prowse",
+  "sex": "f",
+  "age": 60,
+  "trade": "Reisigbinderin",
+  "home": "Schleusenhaus am Mühlendamm",
+  "faction": "faction:moorleute",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "schluesselnacht",
+      "text": "Hat der Schlammgemeinde Owens Schlüssel für die Nacht versprochen, in der der Damm fallen soll. Tobias ließ schon eine Kopie gießen und verlor sie im Marktbrunnen. Jetzt muss sie ihrem Mann den echten abnehmen. Sie hat Thomasin ihr Wort gegeben, dass Owen das Schleusenhaus auch dann nicht verlässt, wenn er aufwacht.",
+      "severity": 5,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:tobias-wetherell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "winkend",
+      "text": "Stand am Fenster, als Owen den alten Stich volllaufen ließ. Der Nachtwächter unten winkte mit beiden Armen. Rebecca winkte zurück. Auf der Wache schwor sie, der Mann hätte schon oben auf dem Heimweg gestanden. Die Witwe dankt ihr noch immer für den letzten Gruß.",
+      "severity": 5,
+      "knownBy": [
+        "villager:owen-prowse",
+        "villager:gideon-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "gleitgeld",
+      "text": "Hat den Frauen vom Moor auf ihrem Floß Plätze gegen Brennholz versprochen. Die Bündel verheizte sie selbst. Zwei der Frauen werden bei der Abfahrt zu Fuß gehen müssen. Jasper nimmt sie nur mit, wenn sie ihm noch einmal zahlen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:jasper-snaith"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Owen nimmt den Schlüssel mit ins Bett. Wenn ich den nachts mal nötig hab, muss ich den ganzen Mann mitnehmen.",
+    "protects": "schluesselnacht"
+  },
+  "quirks": [
+    {
+      "text": "Übt sonntags den Auszug auf dem Reisigfloß. Für jeden Mitfahrer nimmt sie einen Sack Kartoffeln. Für Owen ist auch nach dem dritten Umbau kein Platz.",
+      "behaviour": "Schiebt man den Sack mit dem O nach vorn, schmeißt sie ihn ins Wasser und ruft die Namen der Leute, die stattdessen mitfahren. Zwei bezahlte Plätze kommen bei keiner Probe vor."
+    },
+    {
+      "text": "Verlangt von Besuchern am Graben, dass sie mit beiden Armen winken, bevor sie die Tür aufmacht. Winkt einer mit einer Hand, kommt sie ans Fenster und macht es ihm so lange vor, bis es stimmt.",
+      "behaviour": "Winkt man vom Heimweg des Wächters, bleibt die Tür zu. Der Damm verdeckt den ganzen Weg. Erst unten im alten Stich bekommt man vom Fenster aus Antwort."
+    }
+  ],
+  "voice": {
+    "syntax": "Kommandiert ohne Anlauf. Bei Widerspruch bleibt nur noch das Tätigkeitswort übrig.",
+    "favouriteWord": "Rauf.",
+    "tic": "Bindet mit ausgestrecktem Bein einen Ast ans Bündel und zieht bei einem Nein die Schlinge stramm.",
+    "addressesInvestigatorAs": "Ufersteher",
+    "sampleLines": [
+      "Rauf mit dem Sack. Den da mein ich. Der mit dem Hut kann selber laufen.",
+      "Beide Arme, Ufersteher. Hast du noch was in der Hand, das dir lieber ist als dein Leben?",
+      "Dreimal hab ich’s breiter gemacht. Er ist immer noch mein Mann."
+    ]
+  },
+  "voiceRules": {
+    "address": "Ufersteher",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Füße hoch."
+    ],
+    "suffixes": [],
+    "affixChance": 0.21,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Wirft das nasse Reisigbündel gegen die Knie des Ermittlers und stößt das Floß ab. Wer sich festhält, wird bis zur abgesperrten Landestelle mitgeschleift.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:priscilla-oldacre",
+      "cause": "Die Imkerin hat Owen den Landeplatz der Frauen verkauft. Den Zaun hat sie stehen lassen und das Tor mitgenommen. Jetzt führt jeder Tritt vom Wasser geradewegs in Owens Blickfeld."
+    },
+    {
+      "with": "villager:owen-prowse",
+      "cause": "Am Tag nach dem Tod des Wächters hat Owen ihr eine Trauerkarte diktiert und sie der Witwe selber bringen lassen. Seitdem prüft sie jeden Sonntag, wie weit er vom Fenster aus zu hören ist."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:martin-prowse",
+      "why": "Die Steine aus dem Bruch springen Martin beim ersten Frost unter den Händen. Den ersten Riss im Damm hat sie beim Müller auf sich genommen. Sie hätte den Reisigkarren zu schwer beladen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:owen-prowse",
+      "kind": "family",
+      "strength": 2,
+      "note": "Ihr Mann schläft mit der Faust um den Schlüssel. Früher schob sie bei kalten Nächten die eigenen Finger mit hinein. Heute zählt sie, wie oft er die Hand im Schlaf aufmacht."
+    },
+    {
+      "to": "villager:miles-prowse",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihrem ältesten Sohn hat sie für den Fluchtweg die Abzweigungen aus verschiedenen Zweigen zusammengebunden. Er kann die Rinde lesen, auch wenn er mit den Aufschriften nichts anfängt."
+    },
+    {
+      "to": "villager:polly-prowse",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihre Tochter wollte ihr neulich den besten Knecht für eine Nachtschicht am Bahnhof abwerben. Rebecca schob Polly den schwersten Sack auf die Karre und sagte, der könne genauso gut Abschied nehmen."
+    },
+    {
+      "to": "villager:martin-prowse",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Jüngster holt aus dem Mauerwerk noch im Regen Steinstaub für sie. Er kennt die Stelle, an der ihr Floß hängt, und fragt nie, wessen Sack er trocknen soll."
+    },
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Bei der Messe am Moorrand reicht sie Thomasin den Schlüssel zur Probe von Hand zu Hand. Der Übungsschlüssel ist aus Haselholz und schon ganz glatt."
+    },
+    {
+      "to": "villager:tobias-wetherell",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Stand beim Guss des Nachschlüssels daneben. Sie verlangt den verlorenen zurück, ehe Owen beim nächsten Sonntagsspaziergang über den Markt geht."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "faehre",
+      "kind": "object",
+      "name": "das Floß aus Reisig",
+      "text": "Unter der ersten Lage stecken die trockenen Zweige vom Baum vor dem alten Haus der Familie. Die Kinder wissen, welcher der drei Äste ihr eigener war.",
+      "strength": 5
+    },
+    {
+      "id": "tritt",
+      "kind": "place",
+      "name": "die letzte Stufe vorm Schleusenhaus",
+      "text": "Hier saßen die drei mit ihren nackten Füßen im Wasser und warteten auf den Vater. Den untersten Stein hat Martin vor dem Abrutschen bewahrt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bund frischer Weidenruten, die sich bis zum dicken Ende biegen lassen",
+    "favourAsk": "Geh vom Marktbrunnen ans andere Ufer. Wink erst mit einer Hand, dann mit beiden, und merk dir, wann Owen ans Fenster kommt."
+  }
+}
