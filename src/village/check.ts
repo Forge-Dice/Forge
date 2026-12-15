@@ -1,4 +1,4 @@
-import type { VillageState, Villager } from "./register.ts";
+import { genusOf, type VillageState, type Villager } from "./register.ts";
 
 // Automatic part of the village rules check ("Dorfregeln", Figurenbau and Verbotsliste).
 // Errors break a rule; warnings mark what the village still lacks on its way to ~200 people
@@ -142,6 +142,9 @@ export function checkVillage(village: VillageState): VillageReport {
     if (v.age < 18 && v.bonds.some((b) => b.kind === "love")) add("error", "MINOR_LOVE", v, "Unter 18: keine Liebesbindung.");
     if (handwritten && v.heartpieces.length === 0) add("warning", "NO_HEARTPIECE", v, "Hat kein Herzstück (Tier, Ding oder Ort), an dem sie hängt.");
     if (v.heartpieces.length > 3) add("warning", "MANY_HEARTPIECES", v, `${v.heartpieces.length} Herzstücke, vorgesehen sind 1 bis 3.`);
+    for (const h of v.heartpieces) {
+      if (genusOf(h) === null) add("warning", "HEARTPIECE_GENUS", v, `Herzstück „${h.name}“ hat keinen Artikel: genus ("f", "m", "n" oder "pl") angeben.`);
+    }
     const hpIds = new Set(v.heartpieces.map((h) => h.id));
     if (hpIds.size !== v.heartpieces.length) add("error", "DUPLICATE_HEARTPIECE", v, "Zwei Herzstücke haben dieselbe ID.");
     if (v.sect !== null && !sects.has(v.sect)) add("error", "UNKNOWN_SECT", v, `Sekte ${v.sect} gibt es nicht.`);

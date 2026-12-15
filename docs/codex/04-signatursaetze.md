@@ -20,7 +20,7 @@ Pflicht-Anlässe:
 | `whereabouts` | 3 bis 4 | mindestens einmal `truth`, einmal `lie` |
 | `own_secret` | 2 bis 3 | `refuse`, `evade` oder `deflect`. Nie die Standardlüge wörtlich, die setzt das Spiel selbst ein. |
 | `pressured` | 2 | genau ihre `pressureResponse` |
-| `secret_exposed` | 2 | Hier darf das Geheimnis offen ausgesprochen werden. |
+| `secret_exposed` | 1 pro Geheimnis | Hier darf das Geheimnis offen ausgesprochen werden. Mit `"secret": "<id>"`, damit der Satz nur beim richtigen Geheimnis kommt. Dazu 1 Satz ohne `secret`, der zu jedem passt. |
 | `heartpiece_lost` | 1 pro Herzstück | mit `victimKind` passend zum Herzstück. Den Namen des Herzstücks nur wörtlich nennen, wenn sie genau ein Herzstück dieser Art hat, sonst `{Opfer}`. |
 | `out_of_patience` | 1 bis 2 | |
 | `about_person` | 1 bis 2 | mit `{Person}`, nie mit einem festen Namen |

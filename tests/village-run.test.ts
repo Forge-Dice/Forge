@@ -186,3 +186,32 @@ describe("run", () => {
     expect(small.body).toContain("Fall 1");
   });
 });
+
+describe("block filters for grammar and secrets", () => {
+  const v = hagsend();
+  const edith = person(v, "edith-scrope");
+  const bankOf = (...bs: Block[]) => makeBank(bs);
+  it("picks pronoun blocks only for the matching victim form", async () => {
+    const { pickBlock } = await import("../src/village/voice/voice.ts");
+    const bank = bankOf(block({ id: "f.001", occasion: "about_victim", text: "Sie war zäh.", victimForm: ["f"] }), block({ id: "m.001", occasion: "about_victim", text: "Er war zäh.", victimForm: ["m"] }));
+    const q = { occasion: "about_victim" as const, feeling: "grief" as const, stance: "truth", victimKind: "human" as const };
+    expect(pickBlock(bank, { ...q, victimForm: "m" }, edith, {}, new Set(), () => 0.1)?.id).toBe("m.001");
+    expect(pickBlock(bank, { ...q, victimForm: "f" }, edith, {}, new Set(), () => 0.1)?.id).toBe("f.001");
+    expect(pickBlock(bank, { ...q, victimForm: null }, edith, {}, new Set(), () => 0.1)).toBeNull();
+  });
+  it("keeps secret lines to their secret and checks that the secret exists", async () => {
+    const { pickBlock } = await import("../src/village/voice/voice.ts");
+    const line = block({ id: "figur.edith-scrope.900", occasion: "secret_exposed", text: "Ja. Unterm Apfelbaum.", villager: "villager:edith-scrope", secret: "apfelbaum" });
+    const q = { occasion: "secret_exposed" as const, feeling: "fear" as const, stance: "*", victimKind: "human" as const, victimForm: null };
+    expect(pickBlock(bankOf(line), { ...q, secret: "apfelbaum" }, edith, {}, new Set(), () => 0.1)?.id).toBe(line.id);
+    expect(pickBlock(bankOf(line), { ...q, secret: "totengespraeche" }, edith, {}, new Set(), () => 0.1)).toBeNull();
+    const secretsOf = new Map([["villager:edith-scrope", new Set(["apfelbaum"])]]);
+    const bad = block({ ...line, id: "figur.edith-scrope.901", text: "Anders.", secret: "gibtsnicht" });
+    expect(checkBank(bankOf(line, bad), { secretsOf }).findings.map((f) => f.code)).toEqual(["UNKNOWN_SECRET"]);
+  });
+  it("knows the grammatical form of every heartpiece in Hagsend", async () => {
+    const { genusOf } = await import("../src/village/register.ts");
+    for (const p of v.villagers) for (const h of p.heartpieces) expect(genusOf(h)).not.toBeNull();
+    expect(genusOf(person(v, "reuben-dunnage").heartpieces[0]!)).toBe("pl");
+  });
+});

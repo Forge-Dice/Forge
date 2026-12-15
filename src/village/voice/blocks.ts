@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PRESSURE_RESPONSES, TEMPERAMENTS } from "../register.ts";
+import { GENERA, PRESSURE_RESPONSES, TEMPERAMENTS } from "../register.ts";
 
 // Textbausteine (text blocks): the shared bank of sentence patterns every villager speaks from.
 // One block = one JSON object per line in content/stimmen/**/*.jsonl. The bank is written in
@@ -107,7 +107,11 @@ export const BlockSchema = z.strictObject({
   temperament: z.array(z.enum(TEMPERAMENTS)).min(1).optional(),
   /** Only when the victim is of this kind; missing = all. */
   victimKind: z.array(z.enum(VICTIM_KINDS)).min(1).optional(),
+  /** Only when the victim is grammatically this (for pronouns): "f", "m", "n", "pl" (two victims, "die neun Stricke"). */
+  victimForm: z.array(z.enum(GENERA)).min(1).optional(),
   tags: z.array(z.enum(Object.keys(TAGS) as [Tag, ...Tag[]])).default([]),
+  /** Signature lines only: this line belongs to one of the speaker's secrets (secret_exposed, own_secret, pressured). */
+  secret: z.string().regex(/^[a-z0-9][a-z0-9_-]{0,63}$/).optional(),
   /** Signature line (Signatursatz): only this villager says it, and prefers it over the shared bank. */
   villager: z.string().regex(/^villager:[a-z0-9][a-z0-9_-]{0,63}$/).optional(),
   /** Relative weight when several blocks fit; default 1. */
