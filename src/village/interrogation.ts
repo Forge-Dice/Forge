@@ -112,7 +112,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion): LogEntry {
   const effects: string[] = [];
   if (s.closed.has(who)) return { action, who, text: "(schweigt)", effects: [`${v.name} redet nicht mehr mit dir.`] };
   const a = answerOf(s, who, occasion);
-  if (a === undefined) return { action, who, text: "(dazu sagt sie nichts)", effects };
+  if (a === undefined) return { action, who, text: "(dazu kommt nichts)", effects };
   const key = `${who}|${occasion}`;
   const repeat = s.asked.has(key);
   s.asked.add(key);
@@ -125,7 +125,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion): LogEntry {
     }
     if (occasion === "about_person" && about.person !== undefined && a.stance === "truth") {
       const target = person(s, about.person);
-      const secret = target.secrets.find((x) => !x.exposed && !s.exposed.has(`${target.id}#${x.id}`) && x.knownBy.includes(who));
+      const secret = target.secrets.find((x) => !x.exposed && !s.exposed.has(`${target.id}#${x.id}`) && (x.knownBy as readonly string[]).includes(who));
       if (secret !== undefined) {
         addLeverage(s, { against: target.id, from: who, kind: "secret", text: `${v.name} deutet an, was ${target.name} verbirgt: ${secret.text}`, true: true, secretId: secret.id }, effects);
       }
@@ -159,7 +159,7 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   const lev = s.leverage.find((l) => l.id === leverageId);
   if (r === undefined || lev === undefined || lev.against !== who) return { action, who, text: "(ohne Druckmittel gibt es nichts, womit du drücken kannst)", effects: ["Druck geht nur mit einem Druckmittel gegen genau diese Person."] };
   if (s.closed.has(who)) return { action, who, text: "(schweigt)", effects: [`${v.name} redet nicht mehr mit dir.`] };
-  if (s.usedLeverage.has(lev.id)) return { action, who, text: "(das hast du ihr schon vorgehalten)", effects };
+  if (s.usedLeverage.has(lev.id)) return { action, who, text: "(das hast du schon vorgehalten)", effects };
   s.usedLeverage.add(lev.id);
   const victim = victimOf(s.village, s.cast);
   const facts = { Zeuge: nameAs(v, person(s, lev.from).name) };
@@ -221,4 +221,26 @@ export function replay(village: VillageState, cast: Cast, bank: Bank, actions: r
   const s = startInterrogation(village, cast, bank);
   for (const a of actions) act(s, a);
   return s;
+}
+
+/**
+ * Actions as a compact string for a link: `a:<slug>:<occasion>` and `p:<slug>:<leverage>` (the villager id without `villager:`), joined
+ * by commas. Unknown or malformed parts are dropped.
+ */
+export function encodeActions(actions: readonly Action[]): string {
+  const slug = (id: string) => id.replace(/^villager:/, "");
+  return actions.map((a) => (a.kind === "ask" ? `a:${slug(a.who)}:${a.occasion}` : `p:${slug(a.who)}:${a.leverage}`)).join(",");
+}
+
+export function decodeActions(raw: string, max = 200): Action[] {
+  const out: Action[] = [];
+  for (const part of raw.split(",").slice(0, max)) {
+    const m = /^([ap]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})$/.exec(part);
+    if (m === null) continue;
+    const [, kind, slug, rest] = m as unknown as [string, string, string, string];
+    const who = `villager:${slug}`;
+    if (kind === "a" && (QUESTIONS as readonly string[]).includes(rest)) out.push({ kind: "ask", who, occasion: rest as Occasion });
+    else if (kind === "p" && /^[0-9]+$/.test(rest)) out.push({ kind: "press", who, leverage: Number(rest) });
+  }
+  return out;
 }

@@ -1,0 +1,72 @@
+import { prng } from "./register.ts";
+
+// Uhr (clock): a case has no fixed length and no fixed number of actions. Every action costs
+// minutes on one clock; the day has four phases that decide what is possible (concept „Zeit und
+// Tagesablauf“). Minute 0 is midnight before the first day of the case; the report arrives at 07:00.
+
+export const PHASES = ["morning", "day", "evening", "night"] as const;
+export type Phase = (typeof PHASES)[number];
+export const PHASE_DE: Readonly<Record<Phase, string>> = { morning: "Morgen", day: "Tag", evening: "Abend", night: "Nacht" };
+
+export const DAY = 24 * 60;
+export const START = 7 * 60;
+/** Minute of `day` (1-based) at `hour`. */
+export const at = (day: number, hour: number, minute = 0) => (day - 1) * DAY + hour * 60 + minute;
+
+export function phaseOf(t: number): Phase {
+  const h = Math.floor((t % DAY) / 60);
+  if (h >= 6 && h < 12) return "morning";
+  if (h >= 12 && h < 18) return "day";
+  if (h >= 18 && h < 22) return "evening";
+  return "night";
+}
+
+export const dayOf = (t: number) => Math.floor(t / DAY) + 1;
+
+export function clockText(t: number): string {
+  const h = Math.floor((t % DAY) / 60);
+  const m = t % 60;
+  return `Tag ${dayOf(t)}, ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} (${PHASE_DE[phaseOf(t)]})`;
+}
+
+/** The next time the clock shows `hour` after t (strictly later). */
+export function nextHour(t: number, hour: number): number {
+  const base = Math.floor(t / DAY) * DAY + hour * 60;
+  return base > t ? base : base + DAY;
+}
+
+/** What an action costs, in minutes. */
+export const MINUTES = { ask: 30, press: 45, read: 60, deadNight: 120 } as const;
+
+/** Awake longer than this without sleep: exhausted, every third material trace is overlooked. */
+export const AWAKE_LIMIT = 18 * 60;
+
+// Mondkalender: the five cases of a run spread over about a month, so one of them falls near new
+// moon (Nachtzug 0:14, Neumondmesse). The player sees the calendar and can plan for it.
+
+export const LUNATION = 29.53;
+export type MoonDay = { readonly offset: number; readonly phase: "new" | "waxing" | "full" | "waning"; readonly symbol: string };
+
+/** Day of the run (0-based) on which each case starts, and the moon age on day 0. */
+export function runCalendar(seed: number, cases: number): { readonly startDays: readonly number[]; readonly moonAge: number } {
+  const rng = prng(seed ^ 0x300f);
+  const startDays: number[] = [];
+  let d = 0;
+  for (let i = 0; i < cases; i++) {
+    startDays.push(d);
+    d += 3 + Math.floor(rng() * 6); // ein paar Tage bis gut eine Woche
+  }
+  return { startDays, moonAge: rng() * LUNATION };
+}
+
+export function moonOn(moonAge: number, runDay: number): MoonDay {
+  const age = (((moonAge + runDay) % LUNATION) + LUNATION) % LUNATION;
+  const phase = age < 1 || age > LUNATION - 1 ? "new" : age < LUNATION / 2 - 1 ? "waxing" : age < LUNATION / 2 + 1 ? "full" : "waning";
+  const symbol = phase === "new" ? "●" : phase === "full" ? "○" : phase === "waxing" ? "☽" : "☾";
+  return { offset: runDay, phase, symbol };
+}
+
+/** Whether the night between case day `day` and the next is a new-moon night. */
+export function newMoonNight(moonAge: number, runStartDay: number, day: number): boolean {
+  return moonOn(moonAge, runStartDay + day - 1).phase === "new";
+}
