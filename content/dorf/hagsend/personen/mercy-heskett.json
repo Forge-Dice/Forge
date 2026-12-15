@@ -1,0 +1,130 @@
+{
+  "tier": "core",
+  "name": "Mercy Heskett",
+  "sex": "f",
+  "age": 46,
+  "trade": "Badefrau",
+  "home": "Trockenboden der Badestube am alten Mühlgraben",
+  "faction": "faction:moorleute",
+  "sect": "sect:witwenwache",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "fuhrmann",
+      "text": "Hat den Fuhrmann, der seine Frau jeden Zahltag verprügelte, in der Badestube ertränkt. Zur Totenwache für den noch Lebenden gab es Zwiebelsuppe. Der Fuhrmann hat seinen Teller selbst in die Küche getragen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "marken",
+      "text": "Kauft Frauen, die von zu Hause fortmüssen, heimlich die Badmarken ab, die der Ehemann im Voraus bezahlt hat. Jede Kerbe ist ein Bad. Der Wachtmeister hält die Kerben für Schulden.",
+      "severity": 3,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Fuhrmann hat noch nach dem heißen Tuch gerufen, als ich Feierabend machte.",
+    "protects": "fuhrmann"
+  },
+  "quirks": [
+    {
+      "text": "Wringt beim Zuhören ein nasses Laken aus. Für jeden Namen macht sie einen Knoten. Am Ende muss der Erzähler die Knoten in derselben Reihenfolge wieder lösen.",
+      "behaviour": "Vertauscht der Ermittler zwei Namen, holt sie beide Leute zur Gegenüberstellung. So kann ein heimlicher Mitwisser von der Befragung erfahren."
+    },
+    {
+      "text": "Hängt die Handtücher der Eheleute zum Trocknen Paar an Paar. Nur wenn jemand fortmuss, hängt sie eins ganz oben in den Wind.",
+      "behaviour": "Ein einzelnes Tuch über dem Dachfirst zeigt, dass heute jemand Geld abholen kommt. Wer dort sichtbar wartet, vereitelt die Flucht."
+    }
+  ],
+  "voice": {
+    "syntax": "Ein Handgriff als Befehl, dann ein ganzer Satz in einem Ausatmen.",
+    "favouriteWord": "Gründlich.",
+    "tic": "Prüft beim Sprechen mit dem Ellbogen die Luft, als wäre sie Badewasser.",
+    "addressesInvestigatorAs": "Dreckspatz",
+    "sampleLines": [
+      "Ärmel hoch, Dreckspatz. Ich will sehen, wie weit die Unschuld reicht.",
+      "Rücken her. Die Stellen, wo man selber nicht hinkommt, erzählen die ganze Ehe."
+    ]
+  },
+  "voiceRules": {
+    "address": "Dreckspatz",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ärmel hoch."
+    ],
+    "suffixes": [
+      "Gründlich."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Reißt die Trennvorhänge auf und ruft die Frage so laut in die volle Badestube, dass jeder weiß, wem der Ermittler auf den Fersen ist.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": true,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:jasper-snaith",
+      "cause": "Er hat gegen gutes Geld einen Ehemann genau zu der Hütte übergesetzt, in der sie dessen Frau versteckt hielt. Die Frau musste noch in derselben Nacht weiter."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:thomasin-bettany",
+      "why": "In ihrem Torfschuppen können Frauen schlafen, bis das Fahrgeld reicht. Thomasin fragt nie nach dem Namen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:edith-scrope",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Edith brachte die Zwiebelsuppe und nahm nachher die nasse Wäsche mit. Beide tragen vom selben Zweig ein Lorbeerblatt bei sich."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Gall legt bei jeder vollen Schankstube für die Fluchtkasse etwas zur Seite. Die Hälfte der letzten Sammlung hat sie Mercy noch nicht ausgehändigt."
+    },
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Er hat den Tod im Bad als Unfall eingetragen und lässt seither seine Hemden hier umsonst waschen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "wanne",
+      "kind": "object",
+      "name": "die kupferne Sitzwanne",
+      "text": "Von ihrem ersten Lohn gekauft. Wo die Emaille der anderen Wannen springt, sieht Mercy in dieser noch immer ihr ganzes Gesicht.",
+      "strength": 4
+    },
+    {
+      "id": "trockenboden",
+      "kind": "place",
+      "name": "der Trockenboden der Badestube",
+      "text": "Zwischen je zwei Reihen Laken steht ein gemachtes Bett. Auf den Kissen sind die Namen der Frauen eingestickt, die es fortgeschafft haben.",
+      "strength": 5
+    }
+  ]
+}

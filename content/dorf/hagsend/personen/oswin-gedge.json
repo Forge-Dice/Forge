@@ -1,0 +1,124 @@
+{
+  "tier": "core",
+  "name": "Oswin Gedge",
+  "sex": "m",
+  "age": 39,
+  "trade": "Verwalter der Fundsachen",
+  "home": "Gepäckraum im stillgelegten Bahnhof, hinter dem Gitter für sperriges Gut",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "versteigerung",
+      "text": "Versteigert den Hinterbliebenen des Nachtzugs immer wieder denselben verschlossenen Koffer. Den Inhalt stiehlt er ihnen vorher beim Sonntagsbesuch aus dem Haus. Der leere Koffer bleibt laut Quittung Eigentum der Bahn.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ezekiel-rush",
+        "villager:jasper-snaith"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "rueckgabe",
+      "text": "Hat Dunnage für eine Uniform voller beschlagnahmter Briefe bezahlt. Liest den Bahnwitwen daraus vor, was ihre Männer ihnen angeblich aus dem Moor schreiben. Er lässt die Toten um Geld für die Rückfahrt bitten.",
+      "severity": 4,
+      "knownBy": [
+        "villager:reuben-dunnage"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Schlösser sind vom Unglück her zu. Den Schlüssel hat das Moor.",
+    "protects": "versteigerung"
+  },
+  "quirks": [
+    {
+      "text": "Ruft im Schlaf die verlorenen Dinge aus. Antwortet jemand mit „Hier“, nennt er im Schlaf den Namen des letzten Besitzers und fordert die Gebühr.",
+      "behaviour": "Wer im Gepäckraum wartet und rechtzeitig antwortet, kann einen Gegenstand zuordnen. Beim dritten „Hier“ wacht er auf und sperrt den Besucher ein."
+    },
+    {
+      "text": "Glaubt, dass Schirme bei Regen zu ihren Besitzern wollen. Er lässt sie aufgespannt über den Bahnsteig rollen und rennt hinterher.",
+      "behaviour": "Beim ersten Regen lässt er das Gitter offen. Stellt sich der Ermittler einem Schirm in den Weg, trägt er ihn als dessen Besitzer ins Fundbuch ein."
+    }
+  ],
+  "voice": {
+    "syntax": "Ruft erst den Fund aus, dann die Merkmale. Antwortet selbst ganz leise für den Verlierer.",
+    "favouriteWord": "Nicht abgeholt.",
+    "tic": "Schiebt beim Antworten die Zunge zwischen die Zähne, damit die zweite Stimme dünner klingt.",
+    "addressesInvestigatorAs": "Herr von der Abholung",
+    "sampleLines": [
+      "Ein Gewissen, wenig gebraucht. Wer vermisst eins? Leise, Herr von der Abholung. Es meldet sich was.",
+      "Ein Paar Ohren, noch warm. Nicht abgeholt. Darf ich deine mal sehen?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr von der Abholung",
+    "nameStyle": "full",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Zum letzten Aufruf."
+    ],
+    "suffixes": [
+      "Meldet sich wer?"
+    ],
+    "affixChance": 0.38,
+    "forbiddenTags": [
+      "child",
+      "old"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Zieht den Schalter zu und kriecht durch die Gepäckklappe nach draußen. Sein Rock bleibt hängen. Im Futter rascheln die Quittungen.",
+  "patience": 5,
+  "capableOf": [
+    "theft",
+    "blackmail",
+    "murder"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:prudence-crowle",
+      "cause": "Fand in der frisch geflickten Brusttasche statt eines Briefs einen kleinen Zettel. „Porto bezahlt.“ Für den Brief hatte er schon von drei Witwen Geld genommen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ezekiel-rush",
+      "why": "Rush hat ihm nach der Stilllegung die Schlüssel gelassen. Wenn der Alte geht, ist Oswin selbst nur noch ein Stück liegen gebliebenes Gepäck."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Auf den Umschlägen der Briefe steht noch die Nummer der Beschlagnahme. Der Wachtmeister kassiert für jeden vorgelesenen Brief mit."
+    },
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Hat ihr das Geld für eine angebliche Rückfahrkarte ihres Vaters abgenommen. Beim Anblick ihres gedeckten Tisches brachte er es nicht übers Herz, es auszugeben."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Sie stellt ihm ein leeres Glas hin und wartet, bis beide Stimmen bestellt haben."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "klappe",
+      "kind": "place",
+      "name": "der Schalter im Gepäckraum",
+      "text": "Die Holzkante ist vom Warten blank. Hier hat seine Mutter ihn einmal öffentlich als verloren gemeldet und gleich wieder abgeholt.",
+      "strength": 5
+    }
+  ]
+}

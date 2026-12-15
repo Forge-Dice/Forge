@@ -1,0 +1,134 @@
+{
+  "tier": "core",
+  "name": "Jasper Snaith",
+  "sex": "m",
+  "age": 34,
+  "trade": "Aalfänger",
+  "home": "Ausgedienter Lastkahn am überschwemmten Torfstich",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "ueberfahrt",
+      "text": "Nimmt Geld für heimliche Überfahrten und verkauft auf dem Rückweg die Landestelle an den Meistbietenden. Einmal hat er einem Mann noch den Weg zur Hütte seiner davongelaufenen Frau gezeigt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:thomasin-bettany"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "aalgeld",
+      "text": "Hat in einem Aal vom Mühlendamm den Siegelring des alten Gutsverwalters gefunden. Drückt das Wappen unter Quittungen für Pacht, die er und zwei andere Hüttenleute Hamish Crowle noch schulden.",
+      "severity": 4,
+      "knownBy": [
+        "villager:cuthbert-marl"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich rudere. Ich seh bloß, wo wir herkommen. Wer hinten aussteigt, kann von mir aus der Bischof sein.",
+    "protects": "ueberfahrt"
+  },
+  "quirks": [
+    {
+      "text": "Beichtet seinen Aalen, ehe er sie auf den Markt bringt. Den schlimmsten Satz sagt er dem dicksten. Den lässt er danach frei.",
+      "behaviour": "Wer es schafft, ihn beim Sortieren der Reusen zum Reden zu bringen, hört die kleinen Sünden gleich mit. Sobald der dickste Aal schwimmt, schweigt Jasper."
+    },
+    {
+      "text": "Schnitzt von jedem Fahrgast den Umriss des rechten Stiefels innen in die Bordwand. Bei Stammgästen schnitzt er immer tiefer.",
+      "behaviour": "Wer einen Stiefel an die Kerbe hält, kann nachprüfen, wen Jasper übergesetzt hat. Zwei Kerben gehen schon durch die Wand. Sitzen alle auf derselben Seite, läuft der Kahn voll."
+    }
+  ],
+  "voice": {
+    "syntax": "Fängt beim Gegenüber an, rudert mitten im Satz zurück und nimmt die Schuld auf sich.",
+    "favouriteWord": "Meine Schuld.",
+    "tic": "Schöpft mit der hohlen Hand Wasser aus dem Ärmel, auch im Trockenen.",
+    "addressesInvestigatorAs": "Landratte",
+    "sampleLines": [
+      "Du sitzt schief. Ach was, die Bank ist’s. Hab sie selbst gemacht.",
+      "Tritt ruhig rein, Landratte. Wenn’s bis an die Knie geht, war’s mein Kahn. Meine Schuld."
+    ]
+  },
+  "voiceRules": {
+    "address": "Landratte",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Halt dich fest."
+    ],
+    "suffixes": [
+      "Meine Schuld."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Nennt die Landestellen in der Reihenfolge, in der er sie verkauft hat. Schöpft dabei so eifrig Wasser, dass er erst am Ende merkt, dass er es in den Kahn schöpft.",
+  "patience": 8,
+  "capableOf": [
+    "theft",
+    "murder"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:oswin-gedge",
+      "cause": "Hat den Koffer seiner im Zug ertrunkenen Braut ersteigert. Darin lag noch feucht das Taschentuch, das Jasper selbst am Sonntag zum Trocknen aufgehängt hatte."
+    },
+    {
+      "with": "villager:mercy-heskett",
+      "cause": "Sie näht jedem seiner frisch gewaschenen Hemden einen Flicken mit dem Wort „Verräter“ auf den Rücken. Er hat es erst auf dem Markt erfahren."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:thomasin-bettany",
+      "why": "Sie hat ihm nach dem Unglück ein ganzes Jahr die Aale abgekauft, obwohl sie von dem Geruch würgen muss."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Marl erkannte das Wappen des Gutsverwalters. Für die Hälfte der ersparten Pacht will er den Ring nie gesehen haben."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "owes",
+      "strength": 5,
+      "note": "Drei Winter Pacht für Grund, der seit dem Dammbau zwei Fuß unter Wasser liegt."
+    },
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Vantry hat Jasper mitten in der Predigt hinausbegleitet, als der keine Luft mehr bekam. Draußen haben sie beide geheult."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "samstag",
+      "kind": "animal",
+      "name": "Aal Samstag",
+      "text": "Hat einen weißen Fleck wie einen Hemdknopf. Seit zwölf Jahren lässt Jasper jeden Samstag denselben Aal frei. Jeden Sonntag liegt er wieder in der Reuse.",
+      "strength": 5
+    },
+    {
+      "id": "dolle",
+      "kind": "object",
+      "name": "die Dolle aus Horn",
+      "text": "Seine Braut schnitzte sie ihm zum Verlöbnis. Er ölt sie nie. Sie quietscht genau so, wie sie gelacht hat.",
+      "strength": 4
+    }
+  ]
+}

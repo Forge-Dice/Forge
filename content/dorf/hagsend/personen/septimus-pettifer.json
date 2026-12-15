@@ -1,0 +1,128 @@
+{
+  "tier": "core",
+  "name": "Septimus Pettifer",
+  "sex": "m",
+  "age": 82,
+  "trade": "Leichenbitter",
+  "home": "Stube im Torhaus des Friedhofs, gleich über der Glocke",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "probezug",
+      "text": "Verschickt im Auftrag von Erben Einladungen zum Begräbnis noch lebender Leute. Wer zum Leichenschmaus zusagt, kommt auf eine Liste. Eine Abschrift verkauft er dem vermeintlich Toten, bevor der sein Testament macht.",
+      "severity": 4,
+      "knownBy": [
+        "villager:winifred-gall",
+        "villager:nell-bunce"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "trauring",
+      "text": "Hat seiner Frau vor der Beerdigung einen Messingring anstecken lassen. Mit dem echten hat er den Sarg bezahlt. Seit Marl ihm den falschen zurückverkaufen wollte, fordert er vor Zeugen einen goldenen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich lade erst, wenn die Leiche kalt ist. Einmal hab ich mir die Hand verbrannt.",
+    "protects": "probezug"
+  },
+  "quirks": [
+    {
+      "text": "Übt jeden Sonntag sein eigenes Begräbnis. Er geht hinter dem leeren Handkarren her und wechselt bei jedem Halt den Hut, bis alle Trauergäste dran waren.",
+      "behaviour": "Nimmt der Ermittler einen Hut vom Karren, macht Pettifer die Stimme des Gastes nach, samt dessen letzter Absage oder Ausrede."
+    },
+    {
+      "text": "Schreibt jede Zusage auf die Innenseite seines steifen Kragens. Bei schlechtem Wetter läuft ihm die halbe Trauergesellschaft in den Nacken.",
+      "behaviour": "Bittet man ihn rechtzeitig, den Kragen abzunehmen, kann man die Gästeliste lesen. Nach einem Regenguss bleiben nur die großen Anfangsbuchstaben."
+    }
+  ],
+  "voice": {
+    "syntax": "Höfliche Einladung in einem Atemzug. Am Schluss eine kurze Berichtigung.",
+    "favouriteWord": "in aller Stille",
+    "tic": "Rückt für jede erwähnte Person auf einer unsichtbaren Bank ein Stück zur Seite.",
+    "addressesInvestigatorAs": "werter Gast",
+    "sampleLines": [
+      "Sie werden gebeten, in aller Stille zu erscheinen. Gern auch früher. Es zieht am Grab.",
+      "Für Sie ist vorn noch frei, werter Gast. Verzeihung. Ganz vorn liegt man."
+    ]
+  },
+  "voiceRules": {
+    "address": "werter Gast",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Wenn ich bitten darf."
+    ],
+    "suffixes": [
+      "In aller Stille."
+    ],
+    "affixChance": 0.32,
+    "forbiddenTags": [
+      "child",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Zieht den Kragen aus, liest die Namen vor und diktiert das Geständnis gleich zweimal. Die zweite Ausfertigung soll zu den Einladungen für sein Begräbnis.",
+  "patience": 9,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:cuthbert-marl",
+      "cause": "Marl verlangte für den Ring seiner Frau einen Schilling extra, weil er ihn schon geputzt hatte. Vom Seifenpreis fängt Pettifer noch heute an zu zittern."
+    },
+    {
+      "with": "villager:nell-bunce",
+      "cause": "Sie hat bei seiner eigenen Probe die Orgel verstummen lassen. Seitdem weiß das ganze Kirchspiel, dass er seine Grabrede selbst flüstert und wo er darin zu weinen anfängt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:edith-scrope",
+      "why": "Sie steckte seiner Frau den Messingring an und drehte den Grünspan nach innen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:winifred-gall",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Sie nimmt die Bestellungen für den falschen Leichenschmaus an. Er bekommt die Namen, sie behält das Handgeld."
+    },
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Hat den Pfarrer bei Sturm sechs Beerdigungen lang am Rock festgehalten. Für jede steht ihm ein Vers in der eigenen Grabrede zu."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "hut",
+      "kind": "object",
+      "name": "der schwarze Zylinder",
+      "text": "Innen ist die Haube seiner Frau eingenäht. Wenn er den Hut zieht, verbeugen sich beide.",
+      "strength": 5
+    },
+    {
+      "id": "kehrplatz",
+      "kind": "place",
+      "name": "die Kehre vor dem Friedhofstor",
+      "text": "Hier wendete der Karren mit seiner Frau. Er lädt dort noch immer zum Tanz und dreht sich einmal allein.",
+      "strength": 4
+    }
+  ]
+}
