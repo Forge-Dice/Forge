@@ -71,6 +71,8 @@ export type CaseListExtras = { readonly recent?: readonly RecentCase[]; readonly
 
 const DIE = `<svg class="die" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="6" width="36" height="36" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/><circle cx="32" cy="16" r="3.2" fill="currentColor"/><circle cx="24" cy="24" r="3.2" fill="currentColor"/><circle cx="16" cy="32" r="3.2" fill="currentColor"/><circle cx="32" cy="32" r="3.2" fill="currentColor"/></svg>`;
 
+const SIGIL = `<svg class="sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="60" cy="66" r="46"/><circle cx="60" cy="66" r="40" stroke-dasharray="1 5.2"/><path d="M38 102c4-30 40-30 44 0" opacity=".5"/><path class="eye" d="M36 66c8-10 16-14 24-14s16 4 24 14c-8 10-16 14-24 14s-16-4-24-14z"/><circle class="eye" cx="60" cy="66" r="6" fill="currentColor"/><path d="M90 30a14 14 0 1 0 8 25a11 11 0 1 1-8-25z" fill="currentColor" stroke="none" opacity=".85"/><rect x="56" y="34" width="8" height="12" rx="1"/><path d="M60 34v-3"/><path class="flame" d="M60 14c5 6 6 10 3 14-1 2-5 2-6 0-3-4-2-8 3-14z" fill="#ffd27a" stroke="#ffb347" stroke-width="1"/><path d="M14 66h6M100 66h6M60 112v6" /></svg>`;
+
 export function renderCaseList(cases: readonly CaseCard[], editorLink = false, extras: CaseListExtras = {}, lang: Lang = DEFAULT_LANG): string {
   const m = MESSAGES[lang].web;
   const recent = extras.recent ?? [];
@@ -86,10 +88,10 @@ export function renderCaseList(cases: readonly CaseCard[], editorLink = false, e
   return layout(
     m.casesTitle,
     `<a class="skip" href="#faelle">${m.skipCases}</a>
-<header class="masthead"><p class="kicker">${m.office}</p><h1>${m.appTitle}</h1><p class="lead">${escape(m.lead)}</p><p class="lead">${m.newHere(`<a href="/fall/lernfall">${escape(m.learnTitle)}</a>`)}</p><p><a class="button ghost" href="/hilfe">${m.howTo} <span aria-hidden="true">→</span></a>${editorLink ? ` <a class="button ghost" href="/editor">${m.editor}</a>` : ""} <a class="button ghost" href="/dorf">Dorf Hagsend</a> ${langSwitch(MESSAGES[lang], "/")}</p></header>
+<header class="masthead">${SIGIL}<p class="kicker">${m.office}</p><h1>${m.appTitle}</h1><p class="place">${lang === "en" ? "Hagsend, on the edge of the moor" : "Hagsend, am Rand des Moors"}</p><p class="lead">${escape(m.lead)}</p><p class="lead">${m.newHere(`<a href="/fall/lernfall">${escape(m.learnTitle)}</a>`)}</p><p><a class="button ghost" href="/hilfe">${m.howTo} <span aria-hidden="true">→</span></a>${editorLink ? ` <a class="button ghost" href="/editor">${m.editor}</a>` : ""} <a class="button ghost" href="/dorf">Dorf Hagsend</a> ${langSwitch(MESSAGES[lang], "/")}</p></header>
 <main id="faelle" class="shelf"><h2 class="visually-hidden">${m.openFiles}</h2><ul class="cases">${cards}</ul>
 <div class="tools">
-<section class="random-case dice-box" aria-labelledby="zufall"><div class="tool-head">${DIE}<div><p class="kicker">${m.randomKicker}</p><h2 id="zufall">${m.randomTitle}</h2></div></div><p>${escape(m.randomText)}</p><form method="post" action="/zufall" class="seed-form"><label for="seed">Seed</label><input id="seed" name="seed" inputmode="numeric" pattern="[0-9]{0,9}" maxlength="9" placeholder="${escape(m.seedPlaceholder)}" autocomplete="off"><label for="stufe">${m.levelLabel}</label><select id="stufe" name="stufe"><option value="">${m.anyLevel}</option>${[1, 2, 3, 4, 5].map((d) => `<option value="${d}">${d} ${MESSAGES[lang].difficulty[d]}</option>`).join("")}</select><button type="submit" class="primary">${m.openRandom}</button></form><p class="hint">${escape(m.levelHint)}</p>${
+<section class="random-case dice-box" aria-labelledby="zufall"><div class="tool-head">${DIE}<div><p class="kicker">${m.randomKicker}</p><h2 id="zufall">${m.randomTitle}</h2></div></div><p>${escape(m.randomText)}</p><form method="post" action="/zufall" class="seed-form"><label for="seed">Seed</label><input id="seed" name="seed" inputmode="numeric" pattern="[0-9]{0,9}" maxlength="9" placeholder="${escape(m.seedPlaceholder)}" autocomplete="off"><button type="button" class="roll" data-roll>${lang === "en" ? "Roll" : "Würfeln"}</button><label for="stufe">${m.levelLabel}</label><select id="stufe" name="stufe"><option value="">${m.anyLevel}</option>${[1, 2, 3, 4, 5].map((d) => `<option value="${d}">${d} ${MESSAGES[lang].difficulty[d]}</option>`).join("")}</select><button type="submit" class="primary">${m.openRandom}</button></form><p class="hint">${escape(m.levelHint)}</p>${
       recent.length === 0
         ? ""
         : `<h3>${m.recentTitle}</h3><ul class="recent">${recent.map((r) => `<li><a href="/fall/${escape(r.slug)}">${escape(r.title)}</a>${r.progress === null ? "" : ` <span class="badge${r.progress === m.solvedBadge ? " solved" : ""}">${escape(r.progress)}</span>`}</li>`).join("")}</ul>`
@@ -176,8 +178,9 @@ function questionList(game: Game, slug: string, fresh: ReadonlySet<string>): str
         .map((w) => w[0] ?? "")
         .join("")
         .slice(0, 2);
+      const hue = [...npc].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
       const meta = `${m.questionCount(g.forms.length)}${g.done > 0 ? ` · ${m.asked(g.done)}` : ""}`;
-      return `<details class="witness" open><summary><span class="avatar" aria-hidden="true">${escape(initials)}</span><span class="npc-name">${escape(npc)}</span><span class="npc-meta">${meta}</span>${
+      return `<details class="witness" open><summary><span class="avatar" aria-hidden="true" style="--hue:${hue}">${escape(initials)}</span><span class="npc-name">${escape(npc)}</span><span class="npc-meta">${meta}</span>${
         g.fresh > 0 ? `<span class="tag">${m.fresh(g.fresh)}</span>` : ""
       }</summary><div class="actions questions">${g.forms.join("")}</div></details>`;
     })
@@ -377,6 +380,22 @@ input.addEventListener("change", async (e) => {
   visit(to.startsWith("/") ? to : "/");
 });
 label.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+// Dice: "Würfeln" tumbles a seed into the field; opening a random case rolls the die.
+const box = document.querySelector(".dice-box"), seed = document.getElementById("seed"), roll = document.querySelector("[data-roll]");
+const shake = () => { box.classList.remove("rolling"); void box.offsetWidth; box.classList.add("rolling"); };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (roll) roll.addEventListener("click", () => {
+  shake();
+  const final = String(1 + Math.floor(Math.random() * 999999));
+  if (calm) { seed.value = final; return; }
+  let n = 0;
+  seed.classList.add("tumbling");
+  const t = setInterval(() => {
+    seed.value = String(1 + Math.floor(Math.random() * 999999));
+    if (++n >= 12) { clearInterval(t); seed.value = final; seed.classList.remove("tumbling"); }
+  }, 50);
+});
+if (box) box.querySelector("form").addEventListener("submit", shake);
 const sheet = document.getElementById("notice");
 const close = () => { if (sheet) sheet.hidden = true; };
 if (sheet) { sheet.querySelector("[data-close]").addEventListener("click", close); sheet.focus(); }
@@ -567,18 +586,25 @@ document.addEventListener("keydown", (e) => {
 
 const STYLE = `
 :root {
-  --desk: #1c1814; --desk-2: #2a231c; --paper: #f5eedf; --paper-2: #ebe1cc; --ink: #2a2119; --ink-soft: #5c4e3f;
-  --line: #d6c8ad; --brass: #c99a4b; --blood: #8f2d1f; --ok: #2f6b3a; --warn: #a3401f; --marker: #ffe58a; --focus: #ffbf47;
+  --desk: #0c1210; --desk-2: #16201b; --paper: #efe4ca; --paper-2: #e5d6b4; --ink: #211913; --ink-soft: #5a4b3b;
+  --line: #cbb893; --brass: #cfa64e; --blood: #7c1c1c; --ok: #3e6a48; --warn: #a3461e; --marker: #f2d98a; --focus: #ffcf5a;
+  --moss: #6f8c6a; --fog: #b9c7c1; --wax: #8a1f1c; --wax-dark: #4d0d0c; --candle: #ffd27a;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Charter, "Bitstream Charter", Georgia, serif;
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --type: "Courier Prime", "Courier New", ui-monospace, "Cascadia Mono", Menlo, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --radius: 4px; --shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 10px 24px -12px rgba(0,0,0,.65), 0 2px 4px rgba(0,0,0,.25);
+  --radius: 3px; --shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 0 0 1px rgba(60,40,20,.25), 0 14px 30px -14px rgba(0,0,0,.85), 0 2px 5px rgba(0,0,0,.35);
 }
-@media (prefers-color-scheme: light) { :root { --desk: #3a3026; --desk-2: #4a3d30; } }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { margin: 0; min-height: 100vh; color: var(--ink); font: 17px/1.6 var(--serif); background: radial-gradient(ellipse at 20% -10%, #3b3026 0%, transparent 55%), radial-gradient(ellipse at 110% 30%, #2d241c 0%, transparent 50%), repeating-linear-gradient(92deg, transparent 0 22px, rgba(255,255,255,.012) 22px 23px), var(--desk); background-attachment: fixed; }
+body { margin: 0; min-height: 100vh; color: var(--ink); font: 17px/1.6 var(--serif); background: radial-gradient(circle at 86% 7%, rgba(244,236,210,.75) 0 2.1vmax, rgba(244,236,210,.16) 2.3vmax, rgba(200,215,205,.05) 9vmax, transparent 26vmax), radial-gradient(ellipse at 50% 120%, #1d2a22 0%, transparent 60%), linear-gradient(#0a0f0e, #0f1714 55%, #141d18), #0c1210; background-attachment: fixed; }
+/* Moor at night: drifting fog and the silhouette of Hagsend on the horizon, behind everything. */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath fill='%23070b0a' d='M0 160V112c60-10 120-18 190-14s110 10 160 2 70-16 120-14c30 1 40 6 60 6V60l6-8 6 8v32h14V74l14-22 14 22v24h20c40-4 80-14 140-12s90 12 150 10 100-18 160-16 70 10 120 12h40V160z'/%3E%3Cpath fill='%23070b0a' d='M880 100l4-30-10-14 12 10 4-16 3 20 12-12-10 20 3 22zM1050 104l3-22-8-10 9 7 3-12 2 14 9-8-8 15 2 16z'/%3E%3C/svg%3E") bottom / 100% 150px no-repeat; opacity: .95; }
+body::after { background: radial-gradient(ellipse 60% 18% at 20% 88%, rgba(185,199,193,.10), transparent 70%), radial-gradient(ellipse 50% 14% at 75% 92%, rgba(185,199,193,.09), transparent 70%), radial-gradient(ellipse 70% 22% at 50% 100%, rgba(185,199,193,.08), transparent 70%); background-size: 140% 100%; }
+@media (prefers-reduced-motion: no-preference) { body::after { animation: fog 60s ease-in-out infinite alternate; } }
+@keyframes fog { from { background-position: 0 0; } to { background-position: 100% 0; } }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 5px var(--ink); }
 [tabindex="-1"]:focus { outline: none; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -833,6 +859,144 @@ button:disabled { opacity: .45; cursor: default; transform: none; box-shadow: no
 .manual-foot { text-align: center; }
 a.primary-link { background: var(--paper); font-weight: 600; }
 
+/* ===== Hagsend: Victorian-occult moor village ===== */
+::selection { background: rgba(207,166,78,.45); }
+.kicker { color: var(--brass); }
+.topbar { background: linear-gradient(rgba(10,14,13,.96), rgba(14,20,18,.94)); border-bottom: 1px solid rgba(207,166,78,.35); box-shadow: 0 1px 0 rgba(0,0,0,.8), 0 10px 24px -12px #000; }
+.topbar h1 { font-family: var(--display); font-variant: small-caps; letter-spacing: .03em; }
+.home { color: #c9bfa6; }
+.badge { background: rgba(207,166,78,.12); border-color: rgba(207,166,78,.4); color: #efe2c2; }
+.tabs a { background: rgba(22,32,27,.85); border: 1px solid rgba(207,166,78,.22); color: #e2d6b8; border-radius: 3px 3px 0 0; border-bottom-color: rgba(207,166,78,.5); }
+.tabs a:hover { background: #1f2c25; color: #fff; border-color: var(--brass); box-shadow: 0 -4px 14px -6px rgba(255,210,122,.45); }
+.help-link, .lang-link { border-color: rgba(207,166,78,.35); color: #e2d6b8; }
+.ghost, a.ghost { color: #e2d6b8; border-color: rgba(207,166,78,.35); }
+
+/* Parchment: aged paper with darker edges */
+.card, .folder, .closing, .notice, dialog { background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(120,85,40,.16) 100%), linear-gradient(170deg, #f3e9d1, var(--paper) 40%, #e8d9b8); }
+.card > h2, .folder summary h2, .closing h2 { font: 700 15px var(--display); font-variant: small-caps; text-transform: lowercase; letter-spacing: .18em; font-size: 20px; color: var(--blood); }
+.card > h2::before { content: "✦"; margin-right: 10px; color: var(--brass); font-size: 14px; vertical-align: 2px; }
+.card > h2::after { width: 120px; border-bottom: 0; height: 1px; background: linear-gradient(90deg, var(--blood), rgba(124,28,28,0)); margin-top: 8px; }
+h3 { color: #6b5638; }
+
+/* The case file folder becomes a bound dossier with a ribbon */
+.folder { background: linear-gradient(160deg, #d9c18c, #c9ac70); }
+.folder::before { background: #d9c18c; }
+.folder::after { content: ""; position: absolute; right: 26px; top: -6px; width: 14px; height: 54px; background: linear-gradient(var(--wax), var(--wax-dark)); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+.folder summary::after { margin-right: 26px; }
+.folder-body { background: linear-gradient(170deg, #f6edd7, var(--paper)); }
+
+/* Buttons: brass-rimmed, like labels in an old cabinet */
+button, .button { border-color: #b59f74; background: linear-gradient(#fbf4e3, #f0e4c8); box-shadow: 0 1px 0 #c2ad83, inset 0 1px 0 rgba(255,255,255,.7); }
+button:hover, .button:hover { background: #fffaf0; border-color: var(--brass); box-shadow: 0 3px 0 #b59f74, 0 0 0 3px rgba(207,166,78,.22); }
+button.primary { background: linear-gradient(#2c221a, #1b140f); color: #f6ead0; border-color: #000; box-shadow: 0 1px 0 #000, inset 0 1px 0 rgba(255,255,255,.12); }
+button.primary:hover { background: #3a2c20; color: #fff; }
+button.danger { background: linear-gradient(var(--wax), var(--wax-dark)); border-color: var(--wax-dark); }
+.ghost, a.ghost, .ghost:hover, a.ghost:hover { background: transparent; }
+button.done { background: rgba(255,255,255,.25); }
+
+/* Witnesses: wax-seal portraits, every person in their own colour */
+.avatar { width: 40px; height: 40px; font: 700 14px var(--display); color: #fbefd5; background: radial-gradient(circle at 35% 30%, hsl(var(--hue, 0) 45% 42%), hsl(var(--hue, 0) 55% 18%)); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--brass), 0 3px 6px rgba(0,0,0,.35); text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.npc-name { font-family: var(--display); font-size: 19px; }
+.witness { border-top-color: rgba(120,90,50,.35); }
+.questions button { background: rgba(255,251,240,.75); }
+
+/* Journal: ink on ruled paper, new entries appear as if written just now */
+.journal li { background: repeating-linear-gradient(transparent 0 25px, rgba(120,140,170,.14) 25px 26px), #fbf5e6; border-left-width: 3px; }
+.journal li.new { background: repeating-linear-gradient(transparent 0 25px, rgba(120,140,170,.14) 25px 26px), #fff3c4; }
+.entry-no { font-family: var(--display); font-style: italic; font-size: 18px; color: var(--brass); }
+@media (prefers-reduced-motion: no-preference) {
+  .journal li.new .entry { animation: ink .8s ease-out both; }
+  @keyframes ink { from { filter: blur(3px); opacity: 0; letter-spacing: .04em; } }
+}
+
+/* Accusation: suspects as portrait cards */
+.accuse { border-top: 0; box-shadow: var(--shadow), inset 0 4px 0 var(--wax); }
+.suspects { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+button.suspect { flex-direction: column; gap: 8px; padding: 16px 10px 14px; min-height: 150px; font: 600 17px var(--display); color: var(--ink); border: 1px solid #a9916a; background: linear-gradient(#f9f1dd, #eadbb8); box-shadow: 0 0 0 4px #f3e8cc inset, 0 0 0 5px rgba(124,28,28,.35) inset, 0 4px 10px -4px rgba(0,0,0,.45); }
+button.suspect::before { content: ""; width: 64px; height: 72px; flex: none; background: linear-gradient(#3b2d22, #1d1510); border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Ccircle cx='32' cy='24' r='14'/%3E%3Cpath d='M4 72c2-18 12-28 28-28s26 10 28 28z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Ccircle cx='32' cy='24' r='14'/%3E%3Cpath d='M4 72c2-18 12-28 28-28s26 10 28 28z'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .85; transition: transform .2s; }
+button.suspect:hover { background: linear-gradient(#fff8e6, #f0e2c0); color: var(--blood); border-color: var(--wax); transform: translateY(-4px) rotate(-1deg); box-shadow: 0 0 0 4px #f3e8cc inset, 0 0 0 5px var(--wax) inset, 0 14px 22px -10px rgba(0,0,0,.6); }
+button.suspect:hover::before { background: linear-gradient(var(--wax), var(--wax-dark)); transform: scale(1.06); }
+
+/* Hint: the oracle's eye */
+.card.hint > h2::before { content: "◉"; color: var(--moss); }
+.card.hint { background: radial-gradient(circle at 85% 15%, rgba(111,140,106,.22), transparent 45%), linear-gradient(170deg, #f3e9d1, var(--paper) 40%, #e8d9b8); }
+
+/* Result sheet: a note slipped under the door, sealed in wax */
+.notice { border-top: 0; box-shadow: 0 24px 60px -12px rgba(0,0,0,.9), 0 0 0 1px rgba(207,166,78,.4), 0 0 40px -10px rgba(255,210,122,.25); }
+.notice::before { content: ""; position: absolute; left: -10px; top: -10px; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b8322c, var(--wax) 50%, var(--wax-dark)); box-shadow: 0 2px 5px rgba(0,0,0,.5); }
+.notice.ok::before { background: radial-gradient(circle at 35% 30%, #6b9a73, var(--ok) 50%, #1f3b26); }
+.notice.info::before { background: radial-gradient(circle at 35% 30%, #f0cf7c, var(--brass) 50%, #6d5220); }
+.notice h2 { font-family: var(--display); font-size: 19px; padding-left: 14px; }
+
+/* Closing: the case is sealed */
+.closing { border-top: 0; box-shadow: var(--shadow), inset 0 5px 0 var(--ok); }
+.stamp { color: rgba(124,28,28,.85); border-color: rgba(124,28,28,.85); font-family: var(--display); }
+.stats div { background: rgba(255,251,240,.7); }
+.stats dd { font-family: var(--display); color: var(--blood); }
+.closing .big { font-family: var(--display); }
+
+/* Dialogs */
+dialog { border-top: 0; box-shadow: 0 0 0 1px rgba(207,166,78,.5), 0 30px 80px rgba(0,0,0,.75), 0 0 60px -10px rgba(255,210,122,.2); }
+dialog::backdrop { background: radial-gradient(circle, rgba(10,14,13,.6), rgba(5,7,6,.9)); backdrop-filter: blur(2px); }
+#confirm h2::before { content: ""; display: block; width: 46px; height: 46px; margin: 0 auto 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b8322c, var(--wax) 50%, var(--wax-dark)); box-shadow: 0 3px 8px rgba(0,0,0,.5); }
+#confirm h2, #confirm p { text-align: center; }
+.intro { border-top: 0; }
+.intro-steps .icon, .overview .icon { color: var(--wax); }
+
+/* Case selection: masthead with sigil and candle */
+.masthead { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 6px 26px; align-items: center; }
+.masthead > * { grid-column: 2; }
+.masthead .sigil { grid-column: 1; grid-row: 1 / span 3; width: 120px; height: 120px; color: var(--brass); filter: drop-shadow(0 0 18px rgba(255,210,122,.25)); }
+.masthead h1 { font-family: var(--display); font-variant: small-caps; letter-spacing: .04em; margin: 0; color: #f3e6c6; text-shadow: 0 2px 0 #000, 0 0 30px rgba(255,210,122,.18); }
+.masthead .place { margin: 0 0 10px; font: italic 18px var(--display); color: #b8c4bd; letter-spacing: .04em; }
+.masthead .lead { color: #d8ccb0; }
+.masthead .lead a { color: var(--candle); }
+@media (prefers-reduced-motion: no-preference) {
+  .sigil .flame { transform-origin: 60px 32px; animation: flicker 2.6s ease-in-out infinite; }
+  .sigil .eye { transform-origin: 60px 66px; animation: blink 9s ease-in-out infinite; }
+}
+@keyframes flicker { 0%, 100% { transform: scale(1, 1) rotate(0); opacity: 1; } 20% { transform: scale(.92, 1.08) rotate(-3deg); } 45% { transform: scale(1.05, .94) rotate(2deg); opacity: .85; } 70% { transform: scale(.97, 1.04) rotate(-1deg); } }
+@keyframes blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.08); } }
+
+.case-card { background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(110,75,35,.22) 100%), linear-gradient(165deg, #efdfba, #dcc591); border-radius: 2px; }
+.case-card::before { display: none; }
+.case-card::after { content: ""; position: absolute; right: 18px; top: -10px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(0,0,0,.18) 9.5px 10.5px, transparent 11px), radial-gradient(circle at 35% 30%, #b8322c, var(--wax) 50%, var(--wax-dark)); box-shadow: 0 3px 6px rgba(0,0,0,.45); }
+.case-card.is-solved::after { background: radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(0,0,0,.18) 9.5px 10.5px, transparent 11px), radial-gradient(circle at 35% 30%, #6b9a73, var(--ok) 50%, #1f3b26); }
+.case-card:hover { transform: translateY(-4px) rotate(-.5deg); box-shadow: 0 20px 34px -12px rgba(0,0,0,.9), 0 0 40px -12px rgba(255,210,122,.35); }
+.case-card h2 { font-family: var(--display); }
+.case-card .stamp.small { right: auto; left: 50%; top: 40%; transform: translate(-50%, -50%) rotate(-14deg); font-size: 22px; opacity: .8; }
+.open-file { color: var(--blood); }
+
+.random-case { background: radial-gradient(circle at 12% 20%, rgba(207,166,78,.12), transparent 40%), rgba(16,24,20,.9); border: 1px solid rgba(207,166,78,.45); box-shadow: inset 0 0 0 5px rgba(16,24,20,.9), inset 0 0 0 6px rgba(207,166,78,.25), 0 18px 40px -18px #000; }
+.load-any { background: rgba(12,18,16,.72); border-color: rgba(207,166,78,.22); }
+.random-case h2 { font-family: var(--display); font-variant: small-caps; letter-spacing: .03em; }
+.seed-form input { background: #f3e8cd; }
+.seed-form button.primary { background: linear-gradient(#e0b862, #b88c35); color: #1a120b; border-color: #8a6a28; }
+.seed-form .roll { background: transparent; color: var(--brass); border-color: rgba(207,166,78,.5); box-shadow: none; font-weight: 700; }
+.seed-form .roll:hover { color: #1a120b; background: var(--brass); }
+.die { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.dice-box.rolling .die { animation: roll .7s cubic-bezier(.2,.8,.3,1.2) both; }
+@keyframes roll { 0% { transform: rotate(-8deg) scale(1); } 40% { transform: rotate(320deg) scale(1.25) translateY(-8px); } 100% { transform: rotate(712deg) scale(1); } }
+.seed-form input.tumbling { color: var(--blood); }
+
+/* Village register (/dorf and the pages built on it) */
+.village > h2 { color: var(--paper); font: 700 22px var(--display); font-variant: small-caps; letter-spacing: .12em; margin: 18px 0 0; text-align: center; }
+.village > h2::before, .village > h2::after { content: " ✦ "; color: var(--brass); font-size: 14px; vertical-align: 3px; }
+.village .grid { gap: 22px; }
+.village .person, .card.person { padding-top: 26px; border-top: 0; box-shadow: var(--shadow), inset 0 4px 0 rgba(124,28,28,.55); }
+.village .person h3, .card.person h3 { margin-top: 0; font: 700 21px var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.village .meta, .card .meta { font: 12px var(--type); letter-spacing: .08em; text-transform: uppercase; color: var(--blood); opacity: 1; }
+.village blockquote { font-family: var(--display); border-left: 2px solid var(--brass); color: #3c2f22; }
+.village dl.facts, dl.facts { font-size: 15px; }
+.village dl.facts dt, dl.facts dt { font: 700 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #6b5638; padding-top: 3px; }
+.village dl.facts dd + dt, dl.facts dd + dt { border-top: 1px dotted rgba(120,90,50,.3); }
+.village dl.facts dd + dt + dd, dl.facts dd + dt + dd { border-top: 1px dotted rgba(120,90,50,.3); }
+.village .cast { list-style: none; padding: 0; }
+.village .cast li { padding: 8px 12px; background: rgba(255,251,240,.6); border-left: 3px solid var(--line); border-radius: 2px; }
+.village .cast li:first-child { border-left-color: var(--wax); }
+.village .findings { padding-left: 18px; }
+.village .findings li.error { color: var(--wax); }
+
 @media (max-width: 1000px) {
   .desk { grid-template-columns: 1fr; }
   .desk { grid-template-rows: none; }
@@ -864,7 +1028,7 @@ a.primary-link { background: var(--paper); font-weight: 600; }
   .intro-steps { padding: 8px 18px 4px; min-height: 300px; } .intro-steps h3 { font-size: 22px; } .intro-steps p { font-size: 17px; }
   .manual { padding: 16px 12px 36px; } .overview li { grid-template-columns: 40px 1fr; } .overview .step-no { display: none; }
   .tools { grid-template-columns: 1fr; }
-  .masthead { padding: 40px 16px 16px; } .shelf { padding: 8px 16px 40px; }
+  .masthead { padding: 40px 16px 16px; grid-template-columns: 1fr; } .masthead > * { grid-column: 1; } .masthead .sigil { grid-row: auto; width: 76px; height: 76px; } .shelf { padding: 8px 16px 40px; }
 }
 @media (max-width: 420px) {
   .topbar { gap: 8px; } .topbar .kicker { display: none; }
