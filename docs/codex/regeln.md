@@ -19,7 +19,7 @@ Lies `content/dorf/hagsend/dorf.json` (4 Lager, 5 Geheimsekten, 6 übernatürlic
 ## Harte Grenzen
 
 - Keine sexuelle Gewalt, in keiner Form, auch nicht angedeutet oder als Vergangenheit.
-- Nichts Sexuelles mit oder über Personen unter 18.
+- Nichts Sexuelles mit oder über Personen unter 18. Das gilt auch für Andeutungen, Doppeldeutigkeiten und das Umfeld: Kein Kind bedient „Herren“, wartet auf ausgezogene Männer oder hilft bei etwas, das nach Bordell klingt. Wenn ein Satz über ein Kind bei einem Erwachsenen anzüglich wäre, schreib ihn um.
 - Anzüglichkeit, Flirten und Necken unter Erwachsenen sind erwünscht, auch gegenüber dem Ermittler (Tag `flirt`).
 - Kinder können Opfer oder Motiv sein. Gewalt gegen Kinder wird nie beschrieben.
 - Keine echten Personen, Marken oder Orte aus der wirklichen Welt außer allgemeinen Dingen wie „London“.
