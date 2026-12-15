@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "pfeffer",
-      "text": "Kassierte von der Bahn für den Heuwagen samt Wallach, die in der Unglücksnacht im Moor versunken sein sollen. Den Wagen hat er wirklich verloren. Pfeffer stand am Morgen vor der Stalltür und fraß sich durch das Stroh im Kranz für die Toten.",
+      "text": "Ließ sich von der Bahn für den Heuwagen und den Wallach entschädigen. Beide seien in der Unglücksnacht im Moor versunken. Den Wagen hat er wirklich verloren. Pfeffer stand am Morgen vor der Stalltür und fraß sich durch das Stroh im Kranz für die Toten.",
       "severity": 5,
       "knownBy": [
         "villager:olive-mowbray",
@@ -40,8 +40,8 @@
       "behaviour": "Bleibt man mit einem Apfel bei den Witwen stehen, reibt Pfeffer sich nach dem Fressen die Stirn am nächsten schwarzen Ärmel. Der weiße Stern kommt mitten in der Feier zum Vorschein."
     },
     {
-      "text": "Lässt ein Pferd über jeden Käufer befinden. Der Mann muss sich mit dem Rücken zur Box stellen und abwarten, ob ihm die Mütze abgenommen wird.",
-      "behaviour": "Fasst Nathaniel ans eigene Ohr, schnappt Pfeffer zu. Verhindert man das Zeichen, bietet Nathaniel zum ersten Mal den Preis an, den er selber bezahlt hat."
+      "text": "Lässt Pfeffer über jeden Käufer befinden. Der Mann muss sich mit dem Rücken zur Box stellen. Nimmt ihm der Wallach die Mütze ab, sagt Nathaniel, das Tier habe Zutrauen gefasst. Das kostet ein Pfund extra.",
+      "behaviour": "Fasst Nathaniel ans eigene Ohr, schnappt Pfeffer zu. Gibt der Ermittler das Zeichen zuerst, holt Pfeffer die Mütze bei jedem Kunden. Die Betrogenen stellen sich vorm Stall zur Rückzahlung an."
     }
   ],
   "voice": {
@@ -145,7 +145,7 @@
   ],
   "heartpieces": [
     {
-      "id": "pfeffer",
+      "id": "wallach",
       "kind": "animal",
       "name": "Wallach Pfeffer",
       "text": "Stand nach der Unglücksnacht mit einem abgerissenen Strang vor der Tür. Seither legt Nathaniel sich bei jedem Gewitter zu ihm ins Stroh. Er behauptet, der Gaul habe Angst.",
@@ -170,6 +170,6 @@
       "coin"
     ],
     "favourite": "ein weicher Rosshaarstriegel mit einer breiten Lederschlaufe",
-    "favourAsk": "Frag bei der Witwenkasse nach, ob der Prüfer den Gaul von vorn oder bloß den Wagen von hinten gezeichnet hat."
+    "favourAsk": "Lass dir bei der Witwenkasse die alte Zeichnung vom Heuwagen zeigen und schau nach, ob man die Stirn vom Gaul sieht."
   }
 }

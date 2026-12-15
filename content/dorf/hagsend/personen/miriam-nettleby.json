@@ -21,7 +21,7 @@
     },
     {
       "id": "linkes-horn",
-      "text": "Trug das linke Horn von Tollers roter Kuh schon eine Woche vor dem angeblichen Diebstahl als Hörrohr. Der Schlachter hatte den Griff aus dem alten Ohrschild gemacht. Für ihr Schweigen verlangte sie den Erlass der Fleischrechnung vom Kreidehof. Den Viehhändler ließen sie mit dem Brandmal heimgehen.",
+      "text": "Trug das linke Horn von Tollers roter Kuh schon eine Woche vor dem angeblichen Diebstahl als Hörrohr. Um den Griff hatte der Schlachter die lederne Ohrmarke der Kuh gewickelt. Für ihr Schweigen verlangte sie den Erlass der Fleischrechnung vom Kreidehof. Den Viehhändler ließen sie mit dem Brandmal heimgehen.",
       "severity": 5,
       "knownBy": [
         "villager:reginald-melling",
@@ -31,7 +31,7 @@
     },
     {
       "id": "letztes-wort",
-      "text": "Bat Edith nach der letzten Wäsche ihres Mannes, noch einmal seine Hand halten zu dürfen. In der Nacht sagte er zu Miriam einen einzigen Satz über den Erbteil des Sohnes. Sie hat Phineas den Satz ausrichten lassen und dabei das Wort „nichts“ verschluckt.",
+      "text": "Bat Edith nach der letzten Wäsche ihres Mannes, noch einmal seine Hand halten zu dürfen. „Der Junge soll nichts erben“, sagte er in dieser Nacht zu ihr. Auf dem Heimweg sprach Miriam den Satz für Edith noch einmal nach. Als Phineas die Tür öffnete, verschluckte Miriam das Wort „nichts“.",
       "severity": 3,
       "knownBy": [
         "villager:edith-scrope"
@@ -80,7 +80,12 @@
       "threat",
       "violence"
     ],
-    "replace": []
+    "replace": [
+      {
+        "from": "Ohr",
+        "to": "Knie"
+      }
+    ]
   },
   "pressureResponse": "lie_again",
   "pressureText": "Nimmt das Rohr vom Knie, erklärt die ganze Aussage zur Ansicht ihres Mannes und schickt den Ermittler an sein Grab. Den Griff mit dem Ohrzeichen hat sie dabei fest in der Faust.",
@@ -111,7 +116,7 @@
       "to": "villager:phineas-nettleby",
       "kind": "family",
       "strength": 3,
-      "note": "Ihr Sohn wies ihr am Abend nach der Beerdigung den Platz an der kalten Ofenseite zu. Sie zieht ihn jeden Morgen eine Handbreit näher zu sich heran."
+      "note": "Ihr Sohn wies ihr am Abend nach der Beerdigung den Platz an der kalten Ofenseite zu. Sie hat die Bank seitdem jeden Morgen um eine Handbreit weiter zum Feuer geschoben. Jetzt steht sein Stuhl draußen."
     },
     {
       "to": "villager:nora-nettleby",
@@ -123,7 +128,7 @@
       "to": "villager:oliver-nettleby",
       "kind": "family",
       "strength": 3,
-      "note": "Dem Enkel schneidet sie mit der alten Schere die eigenen grauen Haare vom Kragen, ehe er ins Kloster geht."
+      "note": "Ehe der Enkel mit der Wolle ins Kloster geht, streift sie ihre grauen Haare von seinem Kragen. An ihr soll der Bund einmal die Zähne verlieren."
     },
     {
       "to": "villager:margaret-nettleby",
@@ -149,7 +154,7 @@
       "id": "rohr",
       "kind": "object",
       "name": "das Hörrohr vom linken Horn",
-      "text": "Am Griff hängt noch der kleine Lederlappen mit der Nummer der Roten. In die weite Öffnung passt auf den Punkt genau der Knauf vom Stock ihres Mannes.",
+      "text": "Die lederne Ohrmarke am Griff scheuert sich langsam durch. Die Nummer der Roten hat sie von innen nachgestickt. In die weite Öffnung passt auf den Punkt genau der Knauf vom Stock ihres Mannes.",
       "strength": 5
     },
     {

@@ -11,12 +11,12 @@
   "secrets": [
     {
       "id": "ausgeflogen",
-      "text": "Täuscht dem Armenrat seit Jahren ein Waisenhaus vor. In den leer gemeldeten Stuben wohnen die Mütter, die sonst ihre Kinder hätten abgeben müssen. Sarah ließ eine von ihnen bei der eigenen Trauerfeier in der letzten Bank sitzen. Seither fragt die Frau jeden Sonntag, ob sie beim nächsten Mal weiter vorn sitzen darf.",
+      "text": "Täuscht dem Armenrat seit Jahren ein Waisenhaus vor. In den angeblichen Schlafsälen der Waisen wohnen die Mütter, die sonst ihre Kinder hätten abgeben müssen. Sarah ließ eine von ihnen bei der eigenen Trauerfeier in der letzten Bank sitzen. Seither fragt die Frau jeden Sonntag, ob sie beim nächsten Mal weiter vorn sitzen darf.",
       "severity": 5,
       "knownBy": [
         "villager:unity-toller",
         "villager:watkin-sykes",
-        "villager:susannah-tredwell"
+        "villager:mercy-heskett"
       ],
       "exposed": false
     },
@@ -32,7 +32,7 @@
     },
     {
       "id": "fleischgeld",
-      "text": "Nimmt von der Schankköchin das Geld für den Braten des Gemeinderats und bezahlt davon die Heimfahrt der Frauen, die wieder zu ihren Leuten können. Als der Rat nach der ersten Reisenden fragte, legte Sarah die Fahrkarte als Rechnung für einen Kindersarg vor.",
+      "text": "Nimmt von der Schankköchin das Geld für den Braten des Gemeinderats und bezahlt davon die Heimfahrt der Frauen, die wieder zu ihren Leuten können. Die erste Fahrkarte ließ sie sich für einen angeblichen Ausflug sämtlicher Waisen noch einmal erstatten.",
       "severity": 3,
       "knownBy": [
         "villager:selina-sproat",
@@ -52,7 +52,7 @@
     },
     {
       "text": "Wickelt den Suppenknochen nach jeder Mahlzeit in ein warmes Tuch und lässt ihn zum Ausruhen auf einem Kopfpolster liegen. Sonntags kommt er noch einmal in den Topf.",
-      "behaviour": "Nimmt man das Tuch gegen das Licht, sieht man, wie der immer gleiche Knochensplitter zwölf Löcher nebeneinander durchgedrückt hat. Den Flickendienst versah jedes Mal eine andere Frau. Sarah kennt die Reihenfolge."
+      "behaviour": "Alle zwölf Flicken im Tuch haben die gleiche schmale Kerbe. Drückt man sie auf die scharfe Ecke des Knochens, zählt Sarah die Sonntage auf und nennt die Frau, die jedes Mal geflickt hat."
     }
   ],
   "voice": {
@@ -87,7 +87,7 @@
     "replace": []
   },
   "pressureResponse": "confess",
-  "pressureText": "Faltet die Hände, nennt ihren eigenen Namen und erklärt den Schwindel mit den Betten in aller Ruhe. Bei der Frage nach den Müttern zeigt sie dem Ermittler, wie man ein Spannbettlaken für eine Spanne Bett faltet.",
+  "pressureText": "Faltet die Hände, nennt ihren eigenen Namen und erklärt den Schwindel mit den Betten in aller Ruhe. Bei der Frage nach den Müttern zeigt sie dem Ermittler, wie man aus einem einzigen Laken Bettzeug für den ganzen Dachboden faltet.",
   "patience": 11,
   "capableOf": [
     "theft"
@@ -97,7 +97,7 @@
   "feuds": [
     {
       "with": "villager:watkin-sykes",
-      "cause": "Watkin schickte den Frauen noch während der Besichtigung seine Laken zum Waschen herauf. Eine von ihnen musste sich dem Rat als die neue Wäscherin vorstellen, obwohl er sie gerade hatte beerdigen lassen."
+      "cause": "Watkin schickte den Frauen noch während der Besichtigung seine Laken zum Waschen herauf. Eine von ihnen musste sich dem Rat als die neue Wäscherin vorstellen, obwohl sie erst eine Woche vorher unter den Toten verlesen worden war."
     },
     {
       "with": "villager:reginald-melling",
@@ -111,7 +111,7 @@
     },
     {
       "who": "villager:tabitha-tredwell",
-      "why": "Die Botin hat für eine Mutter nach der anderen den Weg bis an Sarahs Tür auf sich genommen. Wer ihr hier nachfragt, kriegt zuerst die Stiefel ausgezogen und muss zum Essen bleiben."
+      "why": "Die Botin hat für eine Mutter nach der anderen den Weg bis an Sarahs Tür auf sich genommen. Wer sich hier nach ihr erkundigt, kriegt zuerst die Stiefel ausgezogen und muss zum Essen bleiben."
     }
   ],
   "bonds": [
@@ -131,7 +131,7 @@
       "to": "villager:selina-sproat",
       "kind": "complicity",
       "strength": 4,
-      "note": "Selina legt das Geld unter den Restetopf. Bevor die Ratsherren zum Essen gehen, schickt Sarah ihnen eine Frau mit der Nachricht, wie gut es heute geschmeckt hat."
+      "note": "Selina legt das Geld unter den Restetopf. Bevor der Rat getafelt hat, muss eine Frau aus dem Armenhaus schon den Dank für die Reste ausrichten. Einmal hat sich eine beim Braten versprochen."
     },
     {
       "to": "villager:vincent-wetherell",
@@ -144,6 +144,18 @@
       "kind": "loyalty",
       "strength": 4,
       "note": "Die Hebamme kommt auch bei vollem Haus und bringt für jede Heimfahrt einen warmen Rock. Ein Paar Schuhe hat Sarah noch keinem Bett zuordnen können."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Mercy schickt die Frauen mit einer Badmarke für die ganze Familie. Sarah nimmt sie an der Tür in Empfang und lässt die nassen Handtücher noch bis zur Abfahrt übers Geländer hängen."
+    },
+    {
+      "to": "villager:tabitha-tredwell",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Als die Orgel aussetzte, hat sie Vantry den Namen der zweiten Mutter sagen hören. Tabitha brachte ihr die Antwort der ersten in der geschlossenen Faust zurück. Sarah musste ihr zum Lesen die Finger einzeln aufmachen."
     }
   ],
   "heartpieces": [

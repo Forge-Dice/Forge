@@ -31,10 +31,10 @@
     },
     {
       "id": "nachspiel",
-      "text": "Spielte vorm Eiskeller, damit die Gäste das Klopfen seines Onkels nicht hörten. Zwischen zwei Stücken flüsterte er dem Mann durchs Schlüsselloch, wer seine Frau zur Badestube gebracht hatte. Dafür schob ihm der Onkel seinen halben Lohn unter der Tür durch.",
+      "text": "Spielte vorm Eiskeller, damit die Gäste das Klopfen seines Onkels nicht hörten. Zwischen zwei Stücken flüsterte er dem Mann durchs Schlüsselloch, dass seine Frau bei Mercy untergekommen war. Dafür schob ihm der Onkel seinen halben Lohn unter der Tür durch.",
       "severity": 4,
       "knownBy": [
-        "villager:selina-sproat",
+        "villager:sally-sproat",
         "villager:wallace-sproat"
       ],
       "exposed": false
@@ -81,7 +81,12 @@
       "old",
       "threat"
     ],
-    "replace": []
+    "replace": [
+      {
+        "from": "Geld",
+        "to": "Tanzgeld"
+      }
+    ]
   },
   "pressureResponse": "lie_again",
   "pressureText": "Lässt einen Tropfen aus dem Bierglas über den Geigenboden laufen und erklärt die ganze Sache mit dem Durst des Bräutigams. Verbeugt sich bei der Mutter, bevor er von ihr wegsieht.",
@@ -121,7 +126,7 @@
       "to": "villager:sally-sproat",
       "kind": "family",
       "strength": 3,
-      "note": "Die Schwester sagt ihm die ersten zwei Sätze der Streitenden vor. Sind sie sich beim dritten noch einig, nimmt er einen schnelleren Tanz."
+      "note": "Die Schwester sagt ihm die ersten zwei Sätze eines Streits vor. Er kennt inzwischen vier Ehepaare, bei denen er mit einem schnellen Tanz den dritten Satz verhindern kann."
     },
     {
       "to": "villager:delia-butters",
@@ -133,7 +138,7 @@
       "to": "villager:winifred-gall",
       "kind": "owes",
       "strength": 3,
-      "note": "Für den Ring der Witwe hat Gall der Frau zwei Wochen Kost und Logis gewährt. Wilmot schuldet ihr dafür vier Abende Musik ohne Hut auf dem Tisch."
+      "note": "Gall hat der Witwe den Ring aus dem Pfandhaus zurückgeholt. Wilmot schuldet ihr dafür vier Abende Musik ohne Hut auf dem Tisch."
     }
   ],
   "heartpieces": [

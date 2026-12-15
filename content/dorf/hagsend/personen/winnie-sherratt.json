@@ -40,8 +40,8 @@
       "behaviour": "Im Papier der blauen Blüte sitzen innen drei Spritzer. Faltet man es auseinander, steht auf der Rückseite die halbe Rechenaufgabe mit demselben Klecks wie in Winnies Heft."
     },
     {
-      "text": "Gibt für jeden gegossenen Stock auf dem Friedhof dem Toten einen kleinen Schluck Regenwasser in einem Puppentässchen. Die leeren Tassen holt sie rückwärts wieder ein.",
-      "behaviour": "Folgt man ihr, stehen vor einem einzigen Stein zwei volle Tassen. Wartet man dort bis zum Morgen, holt Winnie für die Rosen den Inhalt der beiden Zinnbecher ab."
+      "text": "Stellt jedem Toten, dessen Blumen sie gießt, ein Puppentässchen Regenwasser hin. Wenn sie abends abräumt, gibt sie jedem, der ausgetrunken hat, noch einen Fingerbreit nach.",
+      "behaviour": "Nur beim Wirtssohn stehen zwei volle Tassen, obwohl dort gar nichts wächst. Wartet man bis zum Morgen, sieht man, wie Winnie für jeden Zinnbecher, den sie in die Gießkanne leert, ein volles Tässchen hinstellt."
     }
   ],
   "voice": {
@@ -99,7 +99,7 @@
       "to": "villager:william-sherratt",
       "kind": "family",
       "strength": 4,
-      "note": "Opa hat ihr ein Stück blau angemaltes Holz mit einem Astloch geschenkt. Durch das Loch sehen die Rosen schon fast richtig aus."
+      "note": "Opa hat ihr aus einem Astloch zwei Ringe gesägt. Einen hat sie ihm blau angemalt. Den andern hält sie beim Gießen vors Auge, damit sie nur eine Blüte auf einmal sieht."
     },
     {
       "to": "villager:uriah-sherratt",
@@ -123,7 +123,7 @@
       "to": "villager:winifred-gall",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Gall hat ihr nach der ersten Rose eine Schale Kirschen hingestellt. Zum ersten Mal beim Abholen der leeren Schale hat Winnie die Wirtin singen hören."
+      "note": "Gall hat ihr nach der ersten Rose eine Schale Kirschen hingestellt. Als sie die leere Schale abholte, hat Winnie die Wirtin zum ersten Mal singen hören."
     }
   ],
   "heartpieces": [
@@ -135,7 +135,7 @@
       "strength": 5
     },
     {
-      "id": "leinwand",
+      "id": "bandmass",
       "kind": "animal",
       "name": "Schnecke Bandmaß",
       "text": "Von allen Schnecken schafft sie den Weg um den dicksten Rosenstiel am schnellsten. Auf dem Häuschen sitzt ein winziger blauer Punkt, damit die Siegerin nicht aus Versehen ein zweites Mal antreten muss.",
@@ -153,6 +153,6 @@
       "gossip"
     ],
     "favourite": "ein Bogen himmelblaues Löschpapier",
-    "favourAsk": "Leg vor Galls Tür ein weißes Blatt unter die Rose und bring es mir nach dem nächsten Regen zurück."
+    "favourAsk": "Leg bei Gall auf der Theke ein weißes Blatt unter die Rose und bring es mir, wenn sie das nächste Mal die Blumen besprengt."
   }
 }

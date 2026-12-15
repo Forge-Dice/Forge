@@ -80,7 +80,12 @@
       "old",
       "flirt"
     ],
-    "replace": []
+    "replace": [
+      {
+        "from": "Kopf",
+        "to": "Schädel"
+      }
+    ]
   },
   "pressureResponse": "attack",
   "pressureText": "Stemmt die Schlachtbank gegen den Ausgang, packt den Ermittler am Rock und drückt ihm das Gesicht dicht vor die Geschworenen. Er soll jetzt sagen, ob einer davon nach Meineid riecht.",
@@ -119,7 +124,7 @@
       "to": "villager:nicholas-melling",
       "kind": "family",
       "strength": 4,
-      "note": "Seinem Sohn lässt er für die beiden versprochenen Männer jeden Morgen das Herz zurück. Für den Tag, an dem einer gewinnt, hat er ein zweites bestellt."
+      "note": "Legt seinem Sohn für den Nebenbuhler jeden Morgen ein Kalbsherz beiseite. Je dünner Nicholas die Scheiben schneidet, desto größer wählt er das nächste Herz aus."
     },
     {
       "to": "villager:john-ibbot",
@@ -131,7 +136,7 @@
       "to": "villager:sarah-sturges",
       "kind": "complicity",
       "strength": 4,
-      "note": "Sarah musste für zwölf Sonntage quittieren, sonst hätte der Rat ihr die ganze Kost gestrichen. Er weiß, wo sie den einen Knochen aufhebt."
+      "note": "Für zwölf Quittungen strich er die Schulden der Frauen im Armenhaus. Sarah weiß, wie viel Fleisch bei ihm blieb. Er weiß, wie viele von den Frauen eigentlich tot sein müssten."
     }
   ],
   "heartpieces": [
@@ -139,7 +144,7 @@
       "id": "klingel",
       "kind": "object",
       "name": "die Kuhglocke mit dem Sprung",
-      "text": "Die Rote bekam sie als Kalb, als sein Vater noch den Wagen lenkte. Bei jedem Freispruch will er läuten. Bis jetzt hat er nur geprüft, ob der Riemen hält.",
+      "text": "Die Glocke hing an jedem ersten Kalb, das sein Vater im Frühjahr zum Markt fuhr. Zuletzt hing sie an Tollers Roter. Beim ersten Freispruch will er läuten. Bis jetzt hat er nur geprüft, ob der Riemen hält.",
       "strength": 5
     },
     {
@@ -150,7 +155,7 @@
       "strength": 4
     }
   ],
-  "wealth": "modest",
+  "wealth": "rich",
   "price": {
     "takes": [
       "coin",

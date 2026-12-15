@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "hoher-besuch",
-      "text": "Will statt eines Menschen ein Schwein in den Nachtzug setzen. Hat das kleinste Ferkel in seine Stube geholt und erzieht es zum Herrn. Bei den Fahrgästen bürgt er mit seinem eigenen Platz dafür, dass Herr Crowle bei Neumond erscheint. Der Müller weiß von der Einladung noch nichts.",
+      "text": "Will dem Nachtzug ein Schwein als Fahrgast unterschieben. Hat das kleinste Ferkel in seine Stube geholt und erzieht es zum Herrn. Den Fahrgästen hat er versprochen, selber einzusteigen, falls der Schaffner Herrn Crowle stehen lässt. Die Karte hat er schon auf den Namen des Müllers ausstellen lassen.",
       "severity": 4,
       "knownBy": [
         "villager:nancy-ormiston",
@@ -40,8 +40,8 @@
       "behaviour": "Zeigt man ein Billet über der Stuhllehne, steht das Ferkel auf dem Sitz. Im Wachs auf Newtons Zusage findet sich derselbe gespaltene Abdruck wie in der Butter auf dem Tisch."
     },
     {
-      "text": "Stellt sich mit der ganzen Herde vor die Räucherkammer und zählt beim Eintreiben nur bis zur Zahl der Plätze im Abteil. Wer übrig bleibt, muss mit ihm zu Fuß nach Hause gehen.",
-      "behaviour": "Lässt man ihn vorweggehen, zieht der Rest der Herde durch ein Loch im Zaun bis zur Hintertür vom Kirchturm. Ruft jemand „Crowle“, kehren alle um."
+      "text": "Ruft den Schweinestall zur ersten Klasse aus. Ist die Zahl der Plätze im Abteil erreicht, führt er die überzähligen Schweine zur billigen Unterkunft. Die beiden Knechte müssen dort schon mit der Kleie warten.",
+      "behaviour": "Lässt man ihn vorweggehen, zieht er mit der Herde auf dem Fluchtweg der Knechte bis zur Turmtür. Ruft jemand „Crowle“, kehren alle um."
     }
   ],
   "voice": {
@@ -105,7 +105,7 @@
       "to": "villager:rachel-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Tante Rachel nimmt ihm die Fluchtkleider zum Waschen ab. Ihr hat er versprochen, dass bei ihm kein Freier durch den Auslauf verschwindet."
+      "note": "Tante Rachel wäscht ihm die Hosen der Knechte aus. Ihr hat er versprochen, dass bei ihm kein Freier durch den Auslauf verschwindet."
     },
     {
       "to": "villager:mark-ormiston",

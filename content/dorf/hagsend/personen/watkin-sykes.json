@@ -22,7 +22,7 @@
     },
     {
       "id": "fischwagen",
-      "text": "Trug den angeblichen Fischdieb beim Abgang des Gefangenentransports im Buch ein, beim Eintreffen strich er die Zeile auf der Meldung heraus. Der Mann war unterwegs verschwunden. Watkin hat ihn bei der alten Backstube erkannt und fordert seither jeden Sonntag von Martha einen Braten im Teig.",
+      "text": "Trug beim Abgang des Gefangenentransports den angeblichen Fischdieb ins Buch ein. Aus dem Bericht über die Ankunft schnitt er die Zeile über dessen Flucht heraus. Watkin hat den Mann bei der alten Backstube erkannt und fordert seither jeden Sonntag von Martha einen Braten im Teig.",
       "severity": 4,
       "knownBy": [
         "villager:ralph-quick",
@@ -47,11 +47,11 @@
   "quirks": [
     {
       "text": "Näht jedem Aushang ein kleines Dach aus Wachstuch. Beim ersten Regentropfen bittet er die Unterzeichner, sich persönlich darunterzustellen.",
-      "behaviour": "Unter dem Dach einer alten Bekanntmachung stehen mit Bleistift die Namen der Leute, die ihm damals beim Unterschreiben im Weg waren. Schickt man sie bei Regen hin, stellt er jeden an seinen alten Platz am Fenster."
+      "behaviour": "Unter das erste Dach hat er mit Bleistift die Namen der Leute geschrieben, die Jonahs Gesuch unterschrieben. Hält man ihm das Wachstuch hin, stellt er jeden an seinen alten Platz am Fenster. Bei Ralph bleibt er mitten im Namen stecken."
     },
     {
       "text": "Trägt bei öffentlichen Verlesungen zwei Mützen übereinander. Die untere gehört dem Mann unter der Treppe, die obere der Gemeinde. Beschwerden nimmt er nur mit der oberen an.",
-      "behaviour": "Verlangt man nach dem Hausbewohner, hebt er die Amtsmütze ab. Im Futter steckt der Streifen mit der gestrichenen Zeile vom Gefangenentransport."
+      "behaviour": "Verlangt man nach dem Hausbewohner, hebt er die Amtsmütze ab. Im Futter steckt der Streifen mit der herausgeschnittenen Zeile vom Gefangenentransport."
     }
   ],
   "voice": {
@@ -82,7 +82,12 @@
       "crude",
       "flirt"
     ],
-    "replace": []
+    "replace": [
+      {
+        "from": "Frage",
+        "to": "Anfrage"
+      }
+    ]
   },
   "pressureResponse": "lie_again",
   "pressureText": "Setzt die Amtsmütze ab und erklärt als Hausbewohner, er habe dem Gemeindediener beim Retten des Gesuchs zugesehen. Setzt sie für die Bestätigung der Aussage wieder auf.",
@@ -106,7 +111,7 @@
   "protects": [
     {
       "who": "villager:cecily-blackett",
-      "why": "Das Amt in London hat die Akte verschließen lassen, bevor einer den Mietpreis auf der Rückseite lesen konnte. Watkin will nicht wissen, warum es im Telegrafenamt beim Diktieren Tee gab."
+      "why": "Auf Cecilys Befehl aus „London“ ließ Dunnage die Akte versiegeln. Seitdem kommt niemand mehr an die Rückseite des Gesuchs mit der Erlaubnis für den Verschlag. Watkin würde schwören, er habe das Zittern des Herrn Direktors am Klappern der Taste erkannt."
     }
   ],
   "bonds": [
@@ -127,6 +132,12 @@
       "kind": "loyalty",
       "strength": 3,
       "note": "Der Schreiber gibt ihm die neuen Aushänge unbeschnitten. Mit den breiten Papierrändern hat Watkin seine Stube so weit tapeziert, dass er noch eine Wahl braucht."
+    },
+    {
+      "to": "villager:victor-stannard",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Hat Victor die Akte aus der Wache gebracht. Der Buchbinder schuldet ihm einen wasserfesten Einband fürs Verzeichnis der Unterzeichner. Die Namen stehen schon drin."
     }
   ],
   "heartpieces": [

@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "traumpost",
-      "text": "Hat in der einen Wiege heimlich eine Locke aus dem Kämmchen des anderen Zwillings unters Kopfkissen geschoben. Die beiden sollen sich wenigstens im Traum finden. Für die Mutter, die nach dem zweiten Kind fragte, hat sie den Weg mit den zwei Fenstern auf die Rückseite eines Botenzettels gezeichnet.",
+      "text": "Hat heimlich eine Locke des einen Zwillings in die Wiege des anderen gelegt, damit die beiden sich wenigstens im Traum finden. Der Mutter, die nach dem zweiten Kind fragte, hat sie den Weg zwischen den Fenstern auf die Rückseite eines Botenzettels gezeichnet.",
       "severity": 4,
       "knownBy": [
         "villager:susannah-tredwell",
@@ -21,7 +21,7 @@
     },
     {
       "id": "kleingeld",
-      "text": "Brachte dem Pfarrer im Auftrag der Hebamme Geld fürs Schweigen. Behielt vor der Kirchentür einen Penny für die Pause ein, die Nell mitten im letzten Vers machen sollte. Sarah Sturges saß bereit, um zu hören, was Vantry außer dem Geld haben wollte. Sarah hörte den Namen einer zweiten Mutter.",
+      "text": "Brachte dem Pfarrer im Auftrag der Hebamme Geld fürs Schweigen. Nahm einen Penny aus dem Beutel und kaufte eine Murmel für Nell. Als die Orgel mitten im letzten Vers aussetzte, saß Sarah Sturges so dicht hinter Vantry, dass sie ihn den Namen der zweiten Mutter flüstern hörte. Das war die letzte Pause, bevor Sophy den Rest aufkaufte.",
       "severity": 4,
       "knownBy": [
         "villager:sarah-sturges",
@@ -92,14 +92,14 @@
   "protects": [
     {
       "who": "villager:susannah-tredwell",
-      "why": "Mutter setzt sich auch nach einem ganzen Tag zu der Frau mit den leeren Armen und bleibt, bis sie sich hingelegt hat. Beim Pfarrer will Tabitha selber für das Geld geradestehen."
+      "why": "Auch nach einem ganzen Tag auf den Beinen bleibt Mutter bei der Frau, die nach ihrem zweiten Kind fragt, und wartet, bis sie schläft. Beim Pfarrer will Tabitha selber für das Geld geradestehen."
     }
   ],
   "bonds": [
     {
       "to": "villager:verity-tredwell",
       "kind": "family",
-      "strength": 3,
+      "strength": 4,
       "note": "Großmutter legt ihr die sauberen Strümpfe in der Reihenfolge der Botengänge hin. Tabitha zieht die letzten zuerst an."
     },
     {
@@ -130,7 +130,7 @@
       "to": "villager:nell-bunce",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Nell hat den Penny gegen eine Murmel gewechselt und erst dann auf das Zeichen gewartet. Wenn die beiden schweigen müssen, gehen sie im selben Takt."
+      "note": "Nell hat vor dem Vers die Murmel im Ärmel auf und ab rollen lassen. Erst als Tabitha die Faust hob, ging der Orgel die Luft aus."
     }
   ],
   "heartpieces": [

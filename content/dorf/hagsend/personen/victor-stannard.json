@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "vorsatz",
-      "text": "Hat aus den abgegebenen Schundromanen die Deckel der neuen Gesangbücher gemacht. In Vantrys Exemplar blieb ein ganzes Kapitel unter dem Vorsatz hängen. Für die Rückgabe des Kapitels verlangt der Pfarrer die Namen aller, die ihm die Romane zum Vernichten gebracht haben. Victor hat schon zwei fremde Namen genannt.",
+      "text": "Hat die neuen Gesangbücher aus den abgelieferten Schundromanen gebunden. In Vantrys Exemplar blieb aus Versehen ein ganzes Kapitel unter dem Vorsatz hängen. Der Pfarrer will den Namen der Frau, die ihm den Roman zum Vernichten gebracht hat. Victor lässt schon die zweite Unbeteiligte zum Pfarrhaus laufen.",
       "severity": 4,
       "knownBy": [
         "villager:hosea-vantry",
@@ -82,7 +82,12 @@
       "laugh",
       "crude"
     ],
-    "replace": []
+    "replace": [
+      {
+        "from": "Papier",
+        "to": "Büttenpapier"
+      }
+    ]
   },
   "pressureResponse": "lie_again",
   "pressureText": "Löst vor den Augen des Ermittlers den Vorsatz aus einem zweiten Gesangbuch. Zeigt auf das blanke Papier und schiebt Vantrys Exemplar mit dem Ellbogen unter die Presse.",
@@ -140,10 +145,10 @@
       "strength": 5
     },
     {
-      "id": "presse",
-      "kind": "object",
-      "name": "die kleine Handpresse",
-      "text": "Die erste Arbeit darin war ein Heft mit einem einzigen Lied für seine Mutter. Das Heft musste er ihr festklemmen, weil sie schon keine Hand mehr ruhig halten konnte.",
+      "id": "fensterplatz",
+      "kind": "place",
+      "name": "der Fensterplatz in der Leimküche",
+      "text": "Hier klemmte er seiner Mutter das Gesangbuch zwischen zwei Brettchen, als ihr die Hände zu zittern anfingen. Am unteren Brett sieht man noch, bei welchem Lied sie immer mit dem Löffel den Takt schlug.",
       "strength": 4
     }
   ],

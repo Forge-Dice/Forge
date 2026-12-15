@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "bruder",
-      "text": "Erkannte an der Bestellung seiner Sauerampfersuppe, dass die Witwenwache ihren Bruder zum Essen lud. Verriet ihm, weshalb seine Frau bei Mercy saß, und jagte ihn noch in der Küchenschürze zur Hintertür hinaus. Den anderen Frauen sagte sie, er sei mit dem Boot gekentert.",
+      "text": "Erkannte an der Bestellung seiner Sauerampfersuppe, dass die Witwenwache ihren Bruder zum Essen lud. Verriet ihm, was die Einladung bedeutete, und jagte ihn noch in der Küchenschürze zur Hintertür hinaus. Den Frauen sagte sie, er sei mit dem Boot gekentert. Nur Mercy hat sie den Verrat gebeichtet. Sally saß im Schrank nebenan.",
       "severity": 5,
       "knownBy": [
         "villager:sally-sproat",
@@ -21,7 +21,7 @@
     },
     {
       "id": "heimkehr",
-      "text": "Ihren Bruder hat sie vor drei Wochen an der Mühlbrücke wiedergetroffen. Er wollte den Schlüssel zum Haus seiner Frau zurück. Selina gab ihm den zum leeren Eiskeller der Taverne, sperrte hinter ihm zu und ließ ihn erst heraus, als seine Frau fort war. Die sucht er jetzt bei der Badestube.",
+      "text": "Ihren Bruder hat sie vor drei Wochen an der Mühlbrücke wiedergetroffen. Er wollte den Schlüssel zum Haus seiner Frau zurück. Selina sagte, die Frau verstecke sich im alten Eiskeller der Taverne, und gab ihm den Schlüssel. Sobald er drin war, schob sie den Riegel vor. Als sie ihn herausließ, war die Frau schon fort. Die sucht er jetzt bei der Badestube.",
       "severity": 4,
       "knownBy": [
         "villager:winifred-gall",
@@ -45,8 +45,8 @@
   },
   "quirks": [
     {
-      "text": "Lässt sonntags ein kleines Boot mit Besteck und der Lieblingssuppe ihres Bruders den Mühlgraben hinunterschwimmen. Der Löffel muss mit der Mulde nach unten liegen.",
-      "behaviour": "Wartet man am Rechen, treibt das Boot leer zurück ins Kehrwasser. Liegt der Löffel mit der Mulde nach oben, bekommt an der Badestube noch vor dem Abend einer Wache zugeteilt."
+      "text": "Lässt sonntags ein kleines Boot mit Besteck und der Lieblingssuppe ihres Bruders den Mühlgraben hinunterschwimmen. Der Löffel liegt mit der Mulde nach unten. Ihr Bruder hat ihn nach dem Essen immer umgedreht.",
+      "behaviour": "Wartet man am Rechen, treibt das Boot leer zurück ins Kehrwasser. Zeigt die Mulde jetzt nach oben, ist der Bruder noch in der Nähe. Selina schickt Wilmot zum Aufpassen vor die Badestube."
     },
     {
       "text": "Verlangt von jedem, der am Herd abschmeckt, dass er beim Schlucken einen Eid auf das Essen ablegt. Zögert einer, kippt sie ihm den ganzen Topf zum Nachwürzen hin.",
@@ -94,7 +94,7 @@
   "feuds": [
     {
       "with": "villager:sally-sproat",
-      "cause": "Sally hat vor dem Müller in der Stimme der geflohenen Frau gefragt, ob der Schlüssel noch passt. Wer bei der Wägung zugehört hat, weiß jetzt, dass Selinas Bruder wieder hier ist."
+      "cause": "Sally hat vor dem Müller in der Stimme der geflohenen Frau gefragt, ob der Schlüssel noch passt. Hamish stand am nächsten Abend mit ihrem Brief vor der Tür und wollte die Adresse für die Antwort."
     }
   ],
   "protects": [
@@ -151,7 +151,7 @@
       "id": "hintertritt",
       "kind": "place",
       "name": "die Stufe hinter der Schankküche",
-      "text": "Nach Dienstschluss bekam hier jeder, der seinen Teller selber mitbrachte, einen Schlag ab. Selina wärmt den Stein im Winter mit zwei Ziegeln vom Herd.",
+      "text": "Nach Dienstschluss bekam hier jeder, der seinen Teller selber mitbrachte, eine Kelle Suppe. Selina wärmt den Stein im Winter mit zwei Ziegeln vom Herd.",
       "strength": 4
     }
   ],

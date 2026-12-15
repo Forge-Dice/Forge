@@ -45,7 +45,7 @@
   "quirks": [
     {
       "text": "Schneidet jedem, den sie aus ihrem Testament streicht, das Gesicht aus dem Familienbild. Klebt es auf ein Einmachglas mit dem, was derjenige am liebsten mochte. Silas sitzt auf den grünen Walnüssen.",
-      "behaviour": "Schiebt man den Abzug im Rahmen ein Stück zur Seite, erscheint in der Lücke das alte Bild eines Mannes. Hält man das Glas daneben, sieht man die gleiche umgeknickte Ohrspitze bei beiden."
+      "behaviour": "Schiebt man den heilen Abzug im Rahmen beiseite, kommt der zerschnittene zum Vorschein. Aus der Lücke schaut ein älterer Mann. Hält man das Glas daneben, sieht man bei beiden dieselbe umgeknickte Ohrspitze."
     },
     {
       "text": "Fragt jeden Kranken, an welcher Seite der Tod schon einmal gesessen hat. Dort rückt sie ihren Stuhl hin, damit er sich bei der Rückkehr hinten anstellen muss.",
@@ -83,7 +83,7 @@
     "replace": []
   },
   "pressureResponse": "confess",
-  "pressureText": "Holt das Glas mit den Nüssen und sagt den Namen des Mannes einmal ganz aus. Schiebt das Glas zum Familienbild und bittet, dem Doktor den Unterschied zwischen einem Fremden und seinem Vater zu erklären.",
+  "pressureText": "Holt das Glas mit den Nüssen und sagt den Namen des Mannes einmal ganz aus. Als Silas im Flur zu hören ist, stellt sie das Glas zum Bild. „Sag du’s ihm. Ich hab ihm als Bub erzählt, sein Vater wär schon lang tot.“",
   "patience": 6,
   "capableOf": [
     "blackmail"
@@ -93,7 +93,7 @@
   "feuds": [
     {
       "with": "villager:mary-newbold",
-      "cause": "Mary hat ihr zum Einwecken einen Korb Birnen geschickt. Auf jeder lag ein Haar aus Silas’ Kamm. Beim Zurückbringen sah Verity an der Klostermauer schon den ersten Rauch."
+      "cause": "Mary schnürte um jeden Birnenstiel ein Haar ihres Sohnes. Verity hat ihr die ganze Arztrechnung erstattet. In der Klosterasche fand sie am nächsten Morgen noch eine halbe Strähne mit einem Stückchen Zaumleder dran."
     },
     {
       "with": "villager:victor-stannard",
@@ -111,7 +111,7 @@
       "to": "villager:silas-tredwell",
       "kind": "family",
       "strength": 5,
-      "note": "Der Sohn nimmt bei ihr noch immer am Fußende Platz. Seit der Nacht mit dem fremden Mann lässt sie ihn dort nicht mehr nach seinem Vater fragen."
+      "note": "Sonntags setzt sich der Sohn ans Fußende ihres Betts und liest ihr die Todesanzeigen vor. Bei jedem Mann in Vaters Alter hat Verity ein Stückchen Arbeit für ihn in der Küche."
     },
     {
       "to": "villager:susannah-tredwell",

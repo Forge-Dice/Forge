@@ -21,7 +21,7 @@
     },
     {
       "id": "letzter-kredit",
-      "text": "Sein alter Holzgläubiger hatte ihm die Schuld für die Werkstatt schon zu Lebzeiten erlassen. William ließ Seth weiter jeden Sonnabend mit dem Zins hinlaufen und steckte das Geld nach der Rückgabe selber ein. Der Mann, den Seth lebendig begrub, hatte dem Jungen die Sache an jenem Abend erklären wollen.",
+      "text": "Der Holzhändler hatte ihm die Schuld für die Werkstatt erlassen. Seth musste weiter jeden Sonnabend seinen Lohn durch den Briefschlitz am Holzlager schieben. William holte die Umschläge hinten wieder ab. Beim letzten Mal sagte der Alte, nächsten Sonnabend würde er vorne auf Seth warten.",
       "severity": 5,
       "knownBy": [
         "villager:temperance-sherratt"
@@ -36,7 +36,7 @@
   "quirks": [
     {
       "text": "Hat aus dem Boden des Verwaltersargs ein Brett herausgenommen und ein neues eingesetzt. Stellt jeden Kunden auf das alte. An der Durchbiegung misst er ab, wie viel Torf bei dem wohl nötig wäre.",
-      "behaviour": "Hinterm Brett hängt der Span mit der angezeichneten Sargbreite. Legt man ihn an eine Sode vom Stichhaus, passen gerade zwei nebeneinander. Vom Kopfende bis zu den Füßen schiebt William den Span beim Nachmessen genau sechsmal vor."
+      "behaviour": "Unter dem Brett klemmt der Span, mit dem er den Kasten ausgemessen hat. Quer über eine Sode vom Stichhaus gelegt, steht der Span genau um eine zweite über. Dreht man ihn um, sieht man, wie William die Länge abgetragen hat. Sechs Kerben im Abstand von je einer Sode."
     },
     {
       "text": "Lässt sich von jedem, der bei ihm auf Raten kauft, einen Stuhl bringen. Am Zahltag isst er sein Brot auf dem Stuhl des größten Schuldners.",
@@ -127,6 +127,12 @@
       "kind": "complicity",
       "strength": 5,
       "note": "Zwei Soden in der Breite und sechs in der Länge, das war die Abmachung mit Gideon. Über das Gewicht vorm Zumachen schweigt William auch vor ihm."
+    },
+    {
+      "to": "villager:mary-newbold",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Als die Erben wissen wollten, wer den Verwalter gewaschen hatte, ging er mit vier Dielen zum Dörrhaus. Mary verschaffte ihm Ediths Unterschrift. Die übrigen Bretter liegen noch auf dem Hof."
     }
   ],
   "heartpieces": [

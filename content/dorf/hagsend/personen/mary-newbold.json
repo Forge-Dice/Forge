@@ -15,13 +15,14 @@
       "severity": 5,
       "knownBy": [
         "villager:cuthbert-marl",
-        "villager:judith-haxby"
+        "villager:judith-haxby",
+        "villager:william-sherratt"
       ],
       "exposed": false
     },
     {
       "id": "nachlese",
-      "text": "Schickte der alten Krankenwärterin auf jeder Birne ein Haar von Silas. Verlangte das Geld für sein halbes Jahr Hausbesuche zurück. Als Verity mit den Früchten zum Kloster lief, ließ Mary vor ihren Augen einen Zopf aus Pferdehaar verbrennen. Das Haar des Arztes hat sie noch.",
+      "text": "Schickte Verity ein Körbchen Birnen. Um jeden Stiel war ein Haar von Silas gewickelt. Verlangte das Geld für ein halbes Jahr Hausbesuche zurück. Als Verity bezahlte, verbrannte Mary vor ihren Augen einen Zopf aus Pferdehaar. Das Haar des Arztes hat sie noch.",
       "severity": 4,
       "knownBy": [
         "villager:verity-tredwell",
@@ -52,7 +53,7 @@
     "sampleLines": [
       "Eine Birne, Abholer? Mit Schale wiegt sie mehr. Ohne Gehäuse passt mehr in die Tasche.",
       "Der Kater zahlt pünktlich. Die andern warten, bis ich ihnen was nach Hause schick.",
-      "Von Edith nehm ich keinen Apfel. Mir langt’s, wenn ich ihren Mann einmal im Jahr auf dem Friedhof vermissen muss."
+      "Äpfel von Scrope? Nimm die Birnen. Bei denen weiß ich, was drunterliegt."
     ]
   },
   "voiceRules": {
@@ -118,6 +119,12 @@
       "kind": "owed",
       "strength": 3,
       "note": "Cyril schuldet ihr die Hälfte des Kaufpreises zurück. Im Bündel für Silas lagen so viele graue Pferdehaare, dass sie einen eigenen Zopf daraus flechten konnte."
+    },
+    {
+      "to": "villager:william-sherratt",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Auf den vier Dielen vom Tischler trug sie die Bleche über den nassen Lehmboden. Seit er die übrigen schuldig bleibt, muss jeder, der zu ihr will, auf demselben schmalen Weg an ihr vorbei."
     }
   ],
   "heartpieces": [
