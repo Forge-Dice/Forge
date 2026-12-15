@@ -1,6 +1,7 @@
 import { castCase, type Cast, type Crime } from "./casting.ts";
 import { prng, type VillageState } from "./register.ts";
 import { react, type Reaction } from "./reaction.ts";
+import { generateEvidence } from "./evidence.ts";
 import type { Bank } from "./voice/blocks.ts";
 
 // Run: one seed carves five cases out of the same village. The people and their personalities
@@ -11,6 +12,8 @@ import type { Bank } from "./voice/blocks.ts";
 export type RunCase = {
   readonly index: number;
   readonly cast: Cast;
+  /** The village as it was when this case happened (before its crime). */
+  readonly before: VillageState;
   readonly reactions: readonly Reaction[];
   /** Problems of this case's cast (for example too few liars). */
   readonly problems: readonly string[];
@@ -50,12 +53,18 @@ export function generateRun(start: VillageState, seed: number, opts: RunOptions)
   for (let i = 0; i < total; i++) {
     const crimes: Crime[] = heartCases >= maxHeart ? ["murder", "theft", "curse", "disappearance"] : ["murder", "theft", "curse", "disappearance", "heartpiece"];
     let best: Cast | null = null;
+    let bestScore = Infinity;
     for (let a = 0; a < ATTEMPTS; a++) {
       const caseSeed = Math.floor(rng() * 1_000_000_000);
       const r = castCase(village, caseSeed, { excludeCulprits: culprits, excludeHeartpieces: heartpieces, crimes, caseId: `run-${seed}-${i + 1}` });
       if (!r.ok) continue;
-      if (best === null || r.cast.problems.length < best.problems.length) best = r.cast;
-      if (best.problems.length === 0) break;
+      // A cast counts its own problems plus those of its evidence (culprit cannot be narrowed down…).
+      const score = r.cast.problems.length + generateEvidence(village, r.cast).problems.length;
+      if (best === null || score < bestScore) {
+        best = r.cast;
+        bestScore = score;
+      }
+      if (bestScore === 0) break;
     }
     if (best === null) {
       problems.push(`Fall ${i + 1}: Das Dorf gibt keinen weiteren Fall her (zu wenige lebende Täter oder Opfer).`);
@@ -63,7 +72,7 @@ export function generateRun(start: VillageState, seed: number, opts: RunOptions)
     }
     const cast = best;
     const reactions = cast.participants.map((p) => react({ village, cast, bank: opts.bank, used, losses, investigatorSurname: opts.investigatorSurname }, p.id));
-    cases.push({ index: i + 1, cast, reactions, problems: cast.problems });
+    cases.push({ index: i + 1, cast, before: village, reactions, problems: cast.problems });
     if (cast.crime === "heartpiece") heartCases++;
     village = afterCrime(village, cast);
     for (const p of cast.participants) if (p.role === "culprit") culprits.add(p.id);
