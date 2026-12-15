@@ -5,7 +5,8 @@ import { generateRun, type RunCase } from "../src/village/run.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
 import { generateEvidence } from "../src/village/evidence.ts";
 import { at, moonOn, phaseOf, runCalendar } from "../src/village/clock.ts";
-import { allTraces, decodeInvestigation, encodeInvestigation, placeOpen, replayInvestigation, startInvestigation, step, type Action } from "../src/village/investigation.ts";
+import { judge } from "../src/village/checks.ts";
+import { allTraces, carryOut, FRESH_CARRY, decodeInvestigation, encodeInvestigation, placeOpen, replayInvestigation, startInvestigation, step, type Action } from "../src/village/investigation.ts";
 import { createWebHandler } from "../src/play/web.ts";
 
 const bank = defaultBank();
@@ -249,6 +250,96 @@ describe("sects", () => {
   it("encodes exposing and appeasing", () => {
     const actions: Action[] = [{ kind: "expose", who: "villager:edith-scrope", sect: "sect:witwenwache" }, { kind: "appease", sect: "sect:waage" }];
     expect(decodeInvestigation(encodeInvestigation(actions))).toEqual(actions);
+  });
+});
+
+describe("checks without dice", () => {
+  it("weighs the situation against the difficulty, the same every time", () => {
+    const v = small.villagers.find((x) => x.temperament === "soft")!;
+    const base = { kind: "intimidate" as const, person: v, feeling: "indifference", patienceLeft: 4, leverage: 0, tracesNaming: 0, secretExposed: false, paid: false, evening: false, night: false, exhausted: false, wounded: false, tries: 0, grudge: false };
+    expect(judge(base)).toEqual(judge(base));
+    expect(judge(base).success).toBe(false);
+    expect(judge({ ...base, leverage: 1, feeling: "fear" }).success).toBe(true);
+    expect(judge({ ...base, leverage: 1, feeling: "fear", tries: 3 }).success).toBe(false);
+    expect(judge({ ...base, grudge: true }).difficulty).toBe(judge(base).difficulty + 2);
+  });
+
+  it("shows the breakdown and makes a failed intimidation a grudge", () => {
+    const c = cases[0]!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    const who = [...s.known].find((id) => s.verhoer.reactions.has(id))!;
+    const e = step(s, { kind: "check", who, check: "intimidate" });
+    expect(e.check?.difficulty).toBeGreaterThan(0);
+    if (e.check?.success === false) {
+      expect(s.grudges.has(who)).toBe(true);
+      expect(carryOut(s).grudges).toContain(who);
+    }
+    expect(decodeInvestigation(encodeInvestigation([{ kind: "check", who, check: "insight" }]))).toEqual([{ kind: "check", who, check: "insight" }]);
+  });
+});
+
+describe("consequences across cases", () => {
+  const run = generateRun(small, 5, { bank }).cases;
+  const wrongVerdict = () => {
+    for (const c of run) {
+      for (const p of c.cast.participants.filter((x) => x.role === "involved")) {
+        const s = startInvestigation(c.before, c.cast, bank);
+        s.known.add(p.id);
+        step(s, { kind: "accuse", who: p.id, church: false });
+        if (s.ended?.verdict?.convicted === true) return { c, s };
+      }
+    }
+    return null;
+  };
+
+  it("never surfaces a wrong verdict in its own case, but one or two cases later", () => {
+    const w = wrongVerdict();
+    expect(w).not.toBeNull();
+    const { c, s } = w!;
+    expect(s.carried).toHaveLength(0);
+    const out = carryOut(s);
+    expect(out.refunds).toHaveLength(1);
+    expect([1, 2]).toContain(out.refunds[0]!.wait);
+    const next = run[c.index] ?? run[0]!;
+    const b = startInvestigation(next.before, next.cast, bank, { carry: out });
+    const letter = (x: { carried: string[] }) => x.carried.some((t) => t.includes("Kreisrichter"));
+    if (out.refunds[0]!.wait === 1) {
+      expect(letter(b)).toBe(true);
+      expect(b.purse).toBeLessThan(out.purse);
+    } else {
+      expect(letter(b)).toBe(false);
+      const later = carryOut(b);
+      expect(later.refunds[0]!.wait).toBe(1);
+      expect(letter(startInvestigation(next.before, next.cast, bank, { carry: later }))).toBe(true);
+    }
+  });
+
+  it("carries money and sect favour, and keeps the dead dead", () => {
+    const c = run[0]!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    step(s, { kind: "buy", gift: "gin" });
+    s.favour.set("sect:waage", -3);
+    const victim = c.cast.participants.find((p) => p.role === "involved")!.id;
+    s.dead.add(victim);
+    step(s, { kind: "drop" });
+    const out = carryOut(s);
+    expect(out.purse).toBe(17);
+    expect(out.standing).toBe(-1);
+    const later = run.find((x) => x.cast.participants.some((p) => p.id === victim) && x !== c);
+    const t = startInvestigation((later ?? c).before, (later ?? c).cast, bank, { carry: out });
+    expect(t.purse).toBe(17);
+    expect(t.favour.get("sect:waage")).toBe(-3);
+    if (later !== undefined) expect(t.dead.has(victim)).toBe(true);
+    expect(FRESH_CARRY.purse).toBe(20);
+  });
+
+  it("plays the cases of a run one after another in the tester", async () => {
+    const handler = createWebHandler();
+    const one = await handler("GET", "/dorf/ermittlung?seed=5&fall=1&l1=x:aufgeben", async () => null);
+    expect(one.body).toContain("Weiter zu Fall 2");
+    const two = await handler("GET", "/dorf/ermittlung?seed=5&fall=2&l1=x:aufgeben", async () => null);
+    expect(two.body).toContain("Aus früheren Fällen");
+    expect(two.body).toContain("Ruf");
   });
 });
 

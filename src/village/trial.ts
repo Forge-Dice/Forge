@@ -36,6 +36,8 @@ export type Verdict = {
   readonly story: readonly string[];
   /** Consequences for later (Ruf, Rache, Rückforderung). */
   readonly consequences: readonly string[];
+  /** People who will take revenge for the convicted. */
+  readonly avengers: readonly string[];
 };
 
 export const courtOf = (v: Villager): Court => COURT_OF[v.faction] ?? "kirche";
@@ -151,9 +153,11 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
     consequences.push("Ein Unschuldiger ist verurteilt. Fliegt es in einem späteren Fall auf, fordert der Kreisrichter das Honorar zurück, plus die Hälfte als Strafe, und die Familie wird zur Gefahr.");
     if (crime === "murder" || crime === "curse" || crime === "disappearance") consequences.push("Eine Nacht bleibt, in der neue Beweise das Urteil noch kippen könnten.");
   }
+  let avengerIds: string[] = [];
   // Fehde: wer am Verurteilten hing, vergisst es nicht. Beim Herzstück rächt sich der Besitzer oft selbst.
   if (convicted) {
     const avengers = s.village.villagers.filter((x) => x.status === "alive" && x.id !== accusedId && !s.dead.has(x.id) && (x.bonds.some((b) => b.to === accusedId && (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3) || x.protects.some((p) => p.who === accusedId)));
+    avengerIds = avengers.map((x) => x.id);
     if (avengers.length > 0) consequences.push(`Rache: ${avengers.map((x) => x.name).join(", ")} ${avengers.length === 1 ? "wird" : "werden"} dir das heimzahlen, ${right ? "auch wenn das Urteil stimmt" : "und diesmal zu Recht"}. Daraus kann ein späterer Fall werden.`);
     if (s.cast.target !== null) {
       const owner = byId.get(s.cast.target.owner)!;
@@ -163,5 +167,5 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
   if (convicted) consequences.push("Der Kreisrichter schickt das Honorar für ein Urteil, auch für ein falsches.");
   if (!convicted && right) consequences.push("Der Täter ist frei und weiß jetzt, dass du ihn kennst.");
   if (!convicted && !right) consequences.push(`${accused.name} vergisst diese Anklage nicht.`);
-  return { accused: accusedId, court, movedToChurch, exhibits, weight, level, convicted, right, sentence, story, consequences };
+  return { accused: accusedId, court, movedToChurch, exhibits, weight, level, convicted, right, sentence, story, consequences, avengers: avengerIds };
 }

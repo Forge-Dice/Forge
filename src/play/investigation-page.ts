@@ -7,6 +7,7 @@ import { escape, layout } from "./web-page.ts";
 import { COURT_DE, courtOf } from "../village/trial.ts";
 import { GIFTS, infoPrice } from "../village/purse.ts";
 import { BAND_DE, bandOf } from "../village/sects.ts";
+import { CHECK_DE, CHECK_WHAT, CHECKS } from "../village/checks.ts";
 
 // Ermittlung page of the case tester: a whole case with clock, places, traces and the notebook.
 // Like /dorf/verhoer it keeps no state: every link carries the action list, the server replays it.
@@ -41,13 +42,22 @@ export type InvestigationPageOptions = {
   readonly cases: number;
   readonly padded: boolean;
   readonly actions: readonly Action[];
+  /** Action lists of the earlier cases of the run, in order (case 1 first). */
+  readonly earlier: readonly (readonly Action[])[];
   readonly title: string;
 };
 
 function href(o: InvestigationPageOptions, actions: readonly Action[], caseIndex = o.caseIndex): string {
   const q = new URLSearchParams({ seed: String(o.seed), fall: String(caseIndex) });
   if (o.padded) q.set("fuellen", "1");
-  if (actions.length > 0) q.set("log", encodeInvestigation(actions));
+  // Frühere Fälle reisen mit, damit ihre Folgen im nächsten ankommen.
+  const lists: (readonly Action[] | undefined)[] = [...o.earlier];
+  lists[o.caseIndex - 1] = caseIndex === o.caseIndex ? actions : o.actions;
+  for (let i = 0; i < caseIndex; i++) {
+    const a = lists[i];
+    if (i === caseIndex - 1 && caseIndex !== o.caseIndex) break;
+    if (a !== undefined && a.length > 0) q.set(`l${i + 1}`, encodeInvestigation(a));
+  }
   return `/dorf/ermittlung?${q.toString()}`;
 }
 
@@ -64,6 +74,7 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
   const more = (a: Action) => (s.ended === null ? href(o, [...o.actions, a]) : "#");
   const btn = (a: Action, label: string, ghost = false) => `<a class="button${ghost ? " ghost" : ""}" href="${more(a)}">${escape(label)}</a>`;
 
+  const nextCaseLink = () => (s.ended !== null && o.caseIndex < o.cases && s.ended.kind !== "murdered" ? `<p><a class="button" href="${href(o, o.actions, o.caseIndex + 1)}">Weiter zu Fall ${o.caseIndex + 1}, mit allen Folgen</a></p>` : "");
   const verdictBlock = () => {
     const v = s.ended?.verdict;
     if (v === undefined) return "";
@@ -79,12 +90,13 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
   const head = `<section class="card"><p class="clock"><b>${escape(clockText(s.t))}</b>${exhausted(s) ? " · <b>übermüdet</b>" : ""}${s.wounded ? " · <b>verletzt</b> (Suchen dauert länger)" : ""}</p>
 <p>Mondkalender, Tag 1 bis 7: <span class="moon">${moon}</span> <span class="muted">(● Neumond: Nachtzug um 0:14)</span></p>
 <p class="lead-ink">${escape(s.evidence.report.text)}</p>
-${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}` : ""}
-<p>Börse: <b>${s.purse} Schilling</b>${[...s.bag].filter(([, n]) => n > 0).length > 0 ? ` · In der Tasche: ${escape([...s.bag].filter(([, n]) => n > 0).map(([g, n]) => `${n}× ${GIFTS.find((x) => x.id === g)?.name ?? g}`).join(", "))}` : ""}</p>
+${s.carried.length > 0 ? `<p><b>Aus früheren Fällen:</b></p><ul>${s.carried.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}
+${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${nextCaseLink()}` : ""}
+<p>Börse: <b>${s.purse} Schilling</b>${s.debt > 0 ? ` · Schulden beim Kreisrichter: ${s.debt}` : ""}${[...s.bag].filter(([, n]) => n > 0).length > 0 ? ` · In der Tasche: ${escape([...s.bag].filter(([, n]) => n > 0).map(([g, n]) => `${n}× ${GIFTS.find((x) => x.id === g)?.name ?? g}`).join(", "))}` : ""}</p>
 ${s.bribe !== null && s.ended === null ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="acts">${btn({ kind: "bribe", accept: true }, "Annehmen (der Fall ist dann vorbei)", false)}${btn({ kind: "bribe", accept: false }, "Verbrennen")}</div>` : ""}
 ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><div class="acts">${GIFTS.map((g) => btn({ kind: "buy", gift: g.id }, `${g.name} (${g.price})`)).join("")}</div>` : ""}
 <div class="acts">${phaseOf(s.t) !== "evening" ? btn({ kind: "wait", until: "evening" }, "Warten bis Abend") : ""}${btn({ kind: "wait", until: "sleep" }, "Schlafen bis 6 Uhr")}${btn({ kind: "drop" }, "Niemanden anklagen")}</div>
-<p class="muted">Jede Handlung kostet Zeit: Frage 30 Min., Druck 45, Suchen 45 bis 120, Deuten lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person.</p></section>`;
+<p class="muted">Jede Handlung kostet Zeit: Frage 30 Min., Druck 45, Suchen 45 bis 120, Deuten lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person. Proben (Durchschauen, Einschüchtern, Überreden) würfeln nicht: Sie gelingen, wenn die Lage genug hergibt.</p></section>`;
 
   // Orte.
   const places = s.evidence.places
@@ -94,12 +106,13 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     })
     .join("");
 
+  const checkActs = (id: string) => `<div class="acts">${CHECKS.map((k) => `<a class="button" title="${escape(CHECK_WHAT[k])}" href="${more({ kind: "check", who: id, check: k })}">${escape(CHECK_DE[k])}</a>`).join("")}</div>`;
   const sectName = (id: string) => s.village.sects.find((x) => x.id === id)?.name ?? id;
   const sectActs = (id: string) => {
     if (s.exposedMembers.has(id)) return `<p class="meta">entlarvt: ${escape(sectName(byId.get(id)!.sect ?? ""))}</p>`;
     const sign = s.signs.get(id);
     const signLine = sign !== undefined ? `<p class="meta">Zeichen: ${escape(s.village.sects.find((x) => x.id === sign)?.sign ?? "")}</p>` : "";
-    if (s.ended !== null || s.dead.has(id)) return signLine;
+    if (s.ended !== null || s.dead.has(id) || !s.evidence.suspects.includes(id)) return signLine;
     return `${signLine}<details><summary class="muted">Öffentlich entlarven als …</summary><div class="acts">${s.village.sects.map((x) => btn({ kind: "expose", who: id, sect: x.id }, x.name)).join("")}</div></details>`;
   };
   const payLabel = (w: string) => (w === "coin" ? "Schilling" : w === "favour" ? "Gefallen" : w.startsWith("gossip:") ? `Gerede #${w.slice(7)}` : (GIFTS.find((g) => g.id === w)?.name ?? w));
@@ -135,7 +148,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
       return `<section class="card person${closed ? " closed" : ""}"><h3>${escape(v.name)}</h3>
 <p class="meta">${escape(v.trade)} · ${v.sex === "f" ? "Frau" : "Mann"}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)}</p>
 <p class="meta">${escape(status)}</p>
-${closed ? "" : `<div class="acts">${asks}${presses}</div>${payActs(id)}`}${sectActs(id)}${accuseActs(id)}</section>`;
+${closed ? "" : `<div class="acts">${asks}${presses}</div>${checkActs(id)}${payActs(id)}`}${sectActs(id)}${accuseActs(id)}</section>`;
     })
     .join("");
 
@@ -166,11 +179,11 @@ ${closed ? "" : `<div class="acts">${asks}${presses}</div>${payActs(id)}`}${sect
       : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEV_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
 
   const what = (a: Action) =>
-    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} deutet ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.until === "evening" ? "Warten" : "Schlafen";
+    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} deutet ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.until === "evening" ? "Warten" : "Schlafen";
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`
-      : `<ol class="log">${s.log.map((e) => `<li><span class="who">${time(e.t)} · ${escape(what(e.action))}</span>${escape(e.text)}${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`).join("")}</ol>`;
+      : `<ol class="log">${s.log.map((e) => `<li><span class="who">${time(e.t)} · ${escape(what(e.action))}</span>${escape(e.text)}${e.check !== undefined ? `<p class="fx">Schwierigkeit ${e.check.difficulty} (${escape(e.check.difficultyWhy.map((f) => `${f.label} ${f.value}`).join(", "))}) · Anhaltspunkte ${e.check.total}${e.check.factors.length > 0 ? ` (${escape(e.check.factors.map((f) => `${f.label} ${f.value > 0 ? "+" : ""}${f.value}`).join(", "))})` : " (keine)"}</p>` : ""}${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`).join("")}</ol>`;
 
   // Spielleitung.
   const culprits = s.cast.participants.filter((p) => p.role === "culprit").map((p) => name(p.id));
