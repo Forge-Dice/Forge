@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "siegelknopf",
-      "text": "Hat beim Abholen der leeren Käsebretter den Siegelknopf der Armenkasse mitgenommen. Jeden Laib für die Waisen stempelt sie damit ab. Sarah hat ihr gesagt, dass in den Stuben die Mütter wohnen. Also drückt Nancy den Knopf auch unten in den Käse. Für jede Seite rechnet sie eine Mahlzeit ab.",
+      "text": "Hat beim Abholen der leeren Käsebretter den Siegelknopf der Armenkasse mitgenommen. Jeden Laib für die Waisen stempelt sie damit ab. Seit Sarah ihr die Mütter in den angeblich leeren Stuben gezeigt hat, stempelt Nancy auch die Unterseite. So rechnet sie denselben Laib zweimal ab und vom zweiten Geld kriegen die Mütter Brot.",
       "severity": 4,
       "knownBy": [
         "villager:sarah-sturges",
@@ -121,7 +121,7 @@
       "to": "villager:mark-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Hat im Milcheimer unter Marks Bett ein schwarzes Haar mit weißer Spitze gefunden. Bis der Gerichtsvollzieher weg ist, gibt sie sich mit der Geschichte vom Ferkel zufrieden."
+      "note": "Hat Marks Eimer umgedreht und dem Bruder die Spur der rauen Kälberzunge in der dicken Milch gezeigt. Bis der Gerichtsvollzieher weg ist, gibt sie sich mit der Geschichte vom Ferkel zufrieden."
     },
     {
       "to": "villager:kitty-ibbot",
@@ -150,6 +150,7 @@
   "price": {
     "takes": [
       "gift",
+      "gossip",
       "favour"
     ],
     "insultedBy": [

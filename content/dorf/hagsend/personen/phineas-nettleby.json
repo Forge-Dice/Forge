@@ -72,7 +72,12 @@
       "flirt",
       "sitting"
     ],
-    "replace": []
+    "replace": [
+      {
+        "from": "Kopf",
+        "to": "Schädel"
+      }
+    ]
   },
   "pressureResponse": "rage",
   "pressureText": "Kippt dem Ermittler das Taufwasser vor die Füße. Brüllt über den Zaun, welche Pächter sich ihre Stimme jetzt noch einmal überlegen sollen, und stellt die Herde vor dem ersten Tor auf.",
@@ -119,7 +124,7 @@
       "to": "villager:margaret-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Mit seiner Ältesten bleibt er auch in einer stillen Nacht bis morgens in der Lämmerbucht. Dort dürfen sie sich über Crowle streiten."
+      "note": "Mit der älteren Tochter bleibt er auch in einer stillen Nacht bis morgens in der Lämmerbucht. Dort dürfen sie sich über Crowle streiten."
     },
     {
       "to": "villager:pearl-nettleby",

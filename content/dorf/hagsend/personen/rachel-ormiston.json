@@ -15,6 +15,8 @@
       "severity": 4,
       "knownBy": [
         "villager:mabel-ormiston",
+        "villager:nicholas-melling",
+        "villager:morris-pilbeam",
         "villager:wilmot-sproat"
       ],
       "exposed": false
@@ -37,11 +39,11 @@
   "quirks": [
     {
       "text": "Schöpft den Verlobten abwechselnd den Rahm ins Kännchen. Wer morgens den dicken weißen Rand am Deckel hat, darf abends durch die Hintertür kommen.",
-      "behaviour": "Vertauscht man die Deckel, bekommt der zweite Mann ebenfalls eine Einladung. Rachel muss einen in der Milchkammer warten lassen, und durch die dünne Tür hört er jedes Wort."
+      "behaviour": "Streicht man den Rest vom Rahmlöffel unter den zweiten Deckel, sind beide Männer eingeladen. Rachel muss einen in der Milchkammer warten lassen, und durch die dünne Tür hört er jedes Wort."
     },
     {
       "text": "Schüttelt beim Fahren mit einer Hand ein Glas Rahm zu Butter und verkauft die Butter beim letzten Halt. Den ersten Kunden lässt sie das flüssige Frühstück seiner Nachbarn grüßen.",
-      "behaviour": "Für die Fahrt zur Fleischerei ist die Butter am Tor fertig. Auf dem kurzen Weg zur Mühle bleibt sie flüssig. Am Klumpen im Glas erkennt man, dass sie vor der Mühle noch am Markt war."
+      "behaviour": "Fährt sie erst zur Fleischerei, hat sie bis zur Mühle einen gelben Klumpen im Glas. Nimmt sie den kurzen Weg gleich zum Schreiber, schwappt der Rahm noch. Der Pförtner weiß, an welchem Morgen sie sich den Umweg gespart hat."
     }
   ],
   "voice": {
@@ -91,7 +93,7 @@
   "protects": [
     {
       "who": "villager:nicholas-melling",
-      "why": "Er weiß längst von Morris. Jeden Morgen, an dem er trotzdem für die beiden den Karren aus der Rinne hebt, nimmt sie sich vor, es abends in Ordnung zu bringen."
+      "why": "Er weiß längst von Morris. Trotzdem hebt er ihr jeden Morgen das schwere Rad aus der Rinne. Wenn er den Schreiber einmal vor dem ganzen Markt zur Rede stellt, will sie schwören, Morris habe angefangen."
     }
   ],
   "bonds": [

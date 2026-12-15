@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "fruehstueck",
-      "text": "Baute das neue Mühlrad, mit dem ihr Bruder die Meisterprüfung bestand. Vom Frühstückskorb aus hat sie ihm vor den Augen der Prüfer noch das Wasser abgestellt. Michael sollte ihr mit dem Meisterbrief eine eigene Werkstatt pachten. Ihre Anzahlung steckt jetzt in zwölf Dosen Zahnpulver.",
+      "text": "Baute das neue Mühlrad, mit dem ihr Bruder die Meisterprüfung bestand. Als er es nicht mehr anhalten konnte, kam sie mit dem Frühstück. Die Herren sahen aufs Brot, während sie ihm unterm Korb den Hebel umlegte. Michael sollte ihr mit dem Meisterbrief eine eigene Werkstatt pachten. Ihre Anzahlung steckt jetzt in zwölf Dosen Zahnpulver.",
       "severity": 5,
       "knownBy": [
         "villager:michael-parslow",
@@ -32,7 +32,7 @@
     }
   ],
   "standingLie": {
-    "claim": "Ich hab am Prüfungstag das Frühstück gebracht. Wer von den Herren hätte mir denn mit einem Topf heißem Tee die Leiter gehalten, wenn ich oben noch ein Rad bauen wollte?",
+    "claim": "Ich hab am Prüfungstag das Frühstück gebracht. Hätt ich auch noch das Rad bauen sollen, mit einer Kanne in jeder Hand?",
     "protects": "fruehstueck"
   },
   "quirks": [
@@ -42,7 +42,7 @@
     },
     {
       "text": "Verlangt einmal im Monat eine Schweigeminute für den Knecht, der sein Gehör am Mahlgang verlor. Alle müssen den Mund halten. Die Maschine lässt sie weiterlaufen.",
-      "behaviour": "Nur in dieser Minute kann man das leise zweite Ticken unter dem Zählwerk hören. Fragt man sie danach, legt sie mit den Fingern die Zahl der unberechneten Mahlgänge auf den Tisch."
+      "behaviour": "Die Männer senken den Kopf. Wer ihrem Blick folgt, sieht unter dem Kasten einen zweiten Zähler, den sie bei der Gelegenheit abliest. Die Zahl passt zu den Säcken aus den Hütten."
     }
   ],
   "voice": {
@@ -99,13 +99,13 @@
       "to": "villager:michael-parslow",
       "kind": "family",
       "strength": 4,
-      "note": "Ihrem Bruder mussten sie als Kinder die Werkbank mit einer Kiste erhöhen. Wenn er heute vom Rad redet, schiebt sie ihm die Kiste mit dem Fuß hin."
+      "note": "Der Bruder stand früher auf einer Kiste, um über die Werkbank zu sehen. Wenn er heute vom Rad redet, schiebt sie ihm die Kiste mit dem Fuß hin."
     },
     {
       "to": "villager:miles-prowse",
       "kind": "complicity",
       "strength": 5,
-      "note": "Sie macht auf, er bringt die Säcke vom Torffeld. Für den Nachtgang tauschen sie die Schürzen, damit keiner mit frischem Mehl an der Brust nach Hause muss."
+      "note": "Sie macht auf, er bringt die Säcke vom Torffeld. Wenn er die Säcke wieder hinunterträgt, gibt sie ihm ihre saubere Schürze. Seine klopft sie erst aus, wenn die Frühschicht da ist."
     },
     {
       "to": "villager:michael-parslow",
@@ -147,11 +147,12 @@
   "wealth": "poor",
   "price": {
     "takes": [
+      "coin",
       "favour",
       "gift"
     ],
     "insultedBy": [
-      "coin"
+      "gossip"
     ],
     "favourite": "ein schmales Stemmeisen mit einem Griff für eine kleine Hand",
     "favourAsk": "Nimm Michaels Hut von der Garderobe und zeichne die Pfeile innen genau so ab, wie sie dastehen."

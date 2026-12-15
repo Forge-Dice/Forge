@@ -21,7 +21,7 @@
     },
     {
       "id": "ohne-stimme",
-      "text": "In der Nacht, in der Judith ein Stück vom Bartzopf im Kloster verbrannte, ging Philip bei geschlossenen Augen aus dem Backhaus und stellte sich auf dem Markt zu den Streikenden aus dem Bruch. Am Morgen trug er die Streikfahne noch immer. Beim Verhör nannte er für den Anführer ausgerechnet den Namen, der auf dem Stiel stand. Der Mann hatte bloß das Holz geliefert.",
+      "text": "Judith verbrannte im Kloster ein Stück von seinem Bart mit den drei Zöpfen der Männer aus dem Bruch. Als Vierter marschierte Philip mit geschlossenen Augen zum Streik auf den Markt. Am Morgen trug er die Streikfahne noch immer. Beim Verhör nannte er für den Anführer ausgerechnet den Namen, der auf dem Stiel stand. Der Mann hatte bloß das Holz geliefert.",
       "severity": 4,
       "knownBy": [
         "villager:martha-quick",
@@ -31,7 +31,7 @@
     }
   ],
   "standingLie": {
-    "claim": "Ich hab mir den Bart selber abgenommen. Setz den Kopf in den Ofenzug, dann weißt du, wie schnell das geht.",
+    "claim": "Der Bart ist mir beim Schüren abgebrannt. Frag mal die Kundschaft, wie lang es hier nach Haaren gestunken hat.",
     "protects": "wurzeln"
   },
   "quirks": [
@@ -40,8 +40,8 @@
       "behaviour": "Spricht man durch das Fenster, gehorcht er, ohne die Augen aufzumachen. Spricht man vom Herd aus, schimpft er, man solle den Mund halten, bis der richtige Herr fertig ist."
     },
     {
-      "text": "Stellt den abgeschnittenen Krusten an jedem Abend einen Napf Milch hin. Wenn der Bart allein heimfindet, soll er erst essen und dann wieder anwachsen.",
-      "behaviour": "Im Rahm bleiben die kurzen schwarzen Fäden vom Ärmel dessen hängen, der über das Fenster nach dem Geld greift. Philip hält jeden für ein heimgekehrtes Haar und legt ihn zwischen zwei Spielkarten."
+      "text": "Stellt seinem Bart jeden Abend einen Napf Milch aufs Fensterbrett. Falls er allein heimfindet, soll er erst trinken und dann wieder anwachsen.",
+      "behaviour": "Am Rand kleben schwarze Wollfäden von dem Ärmel, der beim Griff nach der Kasse über den Napf gestrichen ist. Philip hat sie zwischen zwei Spielkarten gepresst. Unter Olivers Lupe erkennt man ein Haar mit weißer Spitze."
     }
   ],
   "voice": {
@@ -51,7 +51,7 @@
     "addressesInvestigatorAs": "Zuschauer",
     "sampleLines": [
       "Jawohl. Liegen tu ich schon. Was soll ich denn jetzt noch alles im Liegen machen?",
-      "Sei so gut, Zuschauer, setz dich ans Fenster. Der wird sich zweimal überlegen, ob er vor dir mit meinem Kinn spricht.",
+      "Sei so gut, Zuschauer, stell dich ans Fenster. Der wird sich zweimal überlegen, ob er vor dir mit meinem Kinn spricht.",
       "Heut früh wollte ich pfeifen. Bis zur Mühle hab ich gewartet, dann hab ich’s ohne Erlaubnis getan."
     ]
   },
@@ -76,7 +76,7 @@
     "replace": []
   },
   "pressureResponse": "flee",
-  "pressureText": "Hört mitten im Satz auf zu reden, schiebt den Backtisch unters Fenster und steigt auf der anderen Seite hinaus. Vor der Tür drückt er beide Hände ans Kinn und rennt gegen den Wind, damit er keine Anweisung mehr hört.",
+  "pressureText": "Hört mitten im Satz auf zu reden, schiebt den Backtisch unters Fenster und steigt auf der anderen Seite hinaus. Drückt draußen beide Hände ans Kinn und rennt, bis er außer dem eigenen Keuchen nichts mehr hört.",
   "patience": 5,
   "capableOf": [
     "theft",
@@ -93,7 +93,7 @@
   "protects": [
     {
       "who": "villager:martha-quick",
-      "why": "Martha hat ihn in der Streiknacht im Hemd vom Markt geholt und ihm auf dem ganzen Rückweg die eigene warme Hand unters Kinn gehalten."
+      "why": "Martha hat ihn morgens im Hemd vom Markt geholt und ihm auf dem ganzen Rückweg die eigene warme Hand unters Kinn gehalten."
     }
   ],
   "bonds": [
@@ -101,7 +101,7 @@
       "to": "villager:ralph-quick",
       "kind": "family",
       "strength": 5,
-      "note": "Vater zieht ihm abends den Stuhl an den Ofen. Seit der ersten Nacht am Markt schlafen sie auf zwei Stühlen mit zusammengebundenen Schuhen."
+      "note": "Seit der Streiknacht schläft Vater auf der anderen Seite der Mehltruhe. Vor dem Schlafengehen verknotet er ihre Schnürsenkel miteinander."
     },
     {
       "to": "villager:naomi-quick",
@@ -125,7 +125,7 @@
       "to": "villager:judith-haxby",
       "kind": "feud",
       "strength": 4,
-      "note": "Die Köchin hat ihm im Kloster ein Haar vom Bart ans Kinn gehalten. Sein Fuß stand schon auf der Straße, da bat sie ihn erst, sich zu erheben."
+      "note": "Die Köchin hat ihm im Kloster ein Haar vom Bart ans Kinn gehalten. Als sie „Aufstehen“ sagte, stand er schon. Zum Hinsetzen hat sie ihm nie die Erlaubnis gegeben."
     }
   ],
   "heartpieces": [

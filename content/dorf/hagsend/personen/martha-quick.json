@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "mittag",
-      "text": "Verköstigt auf Galls Rechnung den Mann, der seit dem letzten Gefangenentransport in der alten Backstube haust. Es ist der angebliche Fischdieb vom Markt. Gall hat ihn aus dem Wagen geholt, ehe er dem Richter sagen konnte, auf wessen Wort Dunnage ihn für ein Jahr fortschickte. Der Mann will seine Frau finden. Martha lässt ihn nach dem Essen von außen einschließen.",
+      "text": "Verköstigt auf Galls Rechnung den Mann, der seit dem letzten Gefangenentransport in der alten Backstube haust. Es ist der angebliche Fischdieb vom Markt. Gall hat ihn aus dem Wagen gelassen, damit der Richter nie erfährt, wie Dunnage ihm ein Jahr aufgebrummt hat. Er will seine Frau suchen. Martha erzählt ihm jeden Mittag, die Wache stehe noch im Hof.",
       "severity": 5,
       "knownBy": [
         "villager:winifred-gall",
@@ -30,8 +30,8 @@
       "exposed": false
     },
     {
-      "id": "talergeld",
-      "text": "Bezahlt den Fisch für die Pastete des Gefangenen aus dem Geld, das Grace für Mercys Fluchtkasse bei Gall lässt. Grace hat die Ausgaben auf dem Küchenzettel erkannt. Wem sie das Essen zahlt, hat Martha ihr nicht gesagt.",
+      "id": "badmarken",
+      "text": "Lässt sich von Gall den Fisch für die Pasteten in Badmarken aus Mercys Fluchtkasse bezahlen. Grace hat die Kerben auf ihren eigenen Marken wiedererkannt. Wem sie das Essen zahlt, hat Martha ihr verschwiegen.",
       "severity": 3,
       "knownBy": [
         "villager:grace-ibbot"
@@ -49,8 +49,8 @@
       "behaviour": "Lässt man sich das Blech vor dem Backen zeigen, erkennt man den erwarteten Gast. Streicht man ihm die Augen zu, hält der Gefangene die Luft für rein und kommt selbst mit dem leeren Teller zur Tür."
     },
     {
-      "text": "Bittet jeden, der einen Rest auf dem Teller lässt, ihm eine gute Heimreise zu wünschen. Dann trägt sie den Rest in der umgekehrten Reihenfolge an den Zutaten vorbei, bis sie am leeren Mehlkasten steht.",
-      "behaviour": "Folgt man ihr mit dem Teller vom zweiten Mittagessen, bleibt sie beim Marktstand von Grace stehen. Am Preis des Fisches lässt sich erkennen, in welcher Kasse das Geld fehlt."
+      "text": "Gibt jedem Gast, der eine Gräte findet, sein Geld zurück. Sie setzt die Gräten auf einem schwarzen Brett wieder zum Fisch zusammen. Für einen ganzen Hecht will sie beim nächsten Einkauf einen umsonst haben.",
+      "behaviour": "Gibt man ihr die Gräte vom Teller aus der alten Backstube, bietet sie statt Geld eine Badmarke an. Die Einkerbung am Kopfende erkennt die Fischfrau auch im Dunkeln."
     }
   ],
   "voice": {
@@ -83,7 +83,7 @@
     "replace": []
   },
   "pressureResponse": "confess",
-  "pressureText": "Nimmt die Pastete aus dem Ofen, bricht den Deckel am Scheitel auseinander und erzählt, für wen sie seit der Abfahrt des Wagens zweimal kocht. Den Schlüssel holt sie erst, wenn der Ermittler verspricht, den Mann nicht nach seiner Frau zu fragen.",
+  "pressureText": "Nimmt die Pastete aus dem Ofen, bricht den Deckel am Scheitel auseinander und erzählt, für wen sie seit der Abfahrt des Wagens zweimal kocht. Sie öffnet die Durchreiche erst, wenn der Ermittler verspricht, dem Mann die Anschrift seiner Frau nicht zu verraten.",
   "patience": 9,
   "capableOf": [
     "theft",
@@ -108,7 +108,7 @@
       "to": "villager:ralph-quick",
       "kind": "family",
       "strength": 5,
-      "note": "Ihrem Vater nimmt sie die Feile aus dem Frühstücksbrötchen, sobald er am Fenster eingenickt ist. Weckt ihn das Knirschen, legt sie sie ihm in die Hand."
+      "note": "Ihrem Vater nimmt sie die Feile aus dem Frühstücksbrötchen, sobald er am Fenster eingenickt ist. Weckt ihn das Knirschen, legt sie ihm die Feile in die Hand."
     },
     {
       "to": "villager:naomi-quick",
@@ -126,13 +126,13 @@
       "to": "villager:winifred-gall",
       "kind": "complicity",
       "strength": 5,
-      "note": "Gall bezahlt Kruste, Fleisch und Feuerung für die alte Backstube. Was sie vom Fischgeld noch für sich behält, muss sie Martha jeden Freitag vorrechnen."
+      "note": "Gall bezahlt Kruste und Feuerung in bar. Wie viele von Mercys Badmarken noch für Fisch draufgehen, rechnen sie am Freitag hinter der Schanktheke aus."
     },
     {
       "to": "villager:grace-ibbot",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Grace hat ihr den Fisch weitergegeben, als der Kasten schon leer war. Sie will nur wissen, ob die Frau aus Hagsend fortbleiben kann. Martha sagt ihr jeden Morgen ja."
+      "note": "Grace legt ihr jeden Morgen das beste Stück vom Hecht beiseite. Dabei fragt sie leise, ob die Frau, für die das ganze Theater war, noch in Sicherheit ist. Martha sagt jedes Mal ja."
     }
   ],
   "heartpieces": [
@@ -154,13 +154,13 @@
   "wealth": "poor",
   "price": {
     "takes": [
-      "gift",
+      "gossip",
       "favour"
     ],
     "insultedBy": [
       "coin"
     ],
     "favourite": "ein Bogen fettfestes Papier mit blauen Veilchen am Rand",
-    "favourAsk": "Geh zu Galls Jungen ans Grab und schau nach, wer den leeren Teller neben das Glas gestellt hat."
+    "favourAsk": "Stell den leeren Teller ans Grab von Galls Jungen, gleich neben den Zinnbecher. Wenn sie ihn abholt, zähl die Badmarken, die sie drunterlegt."
   }
 }

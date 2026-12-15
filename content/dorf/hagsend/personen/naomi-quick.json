@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "einsatz",
-      "text": "Nimmt hinter dem Mehltrog Wetten auf die nächste Verhaftung an. Seit Watkin ihr die Aufträge der Wache gleichzeitig mit den Semmeln abholt, kennt sie die Namen vor dem letzten Einsatz. Einmal hat sie einem Mann die Kaution aus der Wettkasse vorgestreckt, damit er am nächsten Morgen noch einmal mitspielen konnte.",
+      "text": "Nimmt hinter dem Mehltrog Wetten auf die nächste Verhaftung an. Beim Abholen der Semmeln legt Watkin ihr die frischen Haftbefehle auf die Theke. Damit kennt sie die Namen vor dem letzten Einsatz. Einmal hat sie einem Mann die Kaution aus der Wettkasse vorgestreckt, damit er am nächsten Morgen noch einmal mitspielen konnte.",
       "severity": 5,
       "knownBy": [
         "villager:philip-quick",
@@ -31,7 +31,7 @@
     },
     {
       "id": "vorrat",
-      "text": "Brachte dem Vater die Bestellung für Jonahs Hinrichtung zwei Tage vor dem Urteil aus der Wache mit. Vom bezahlten Brot behielt sie einen Korb zurück und verkaufte ihn noch auf dem Weg zum Galgen ein zweites Mal. Als der Fotograf kam, schob sie Ralph den Sack mit der Quittung in die Hände.",
+      "text": "Brachte dem Vater zwei Tage vor dem Urteil Dunnages Bestellung für Jonahs Hinrichtung samt dem Geld aus der Wache mit. Vom bezahlten Brot behielt sie einen Korb zurück und verkaufte ihn noch auf dem Weg zum Galgen ein zweites Mal. Als der Fotograf kam, schob sie Ralph den Sack mit der Quittung in die Hände.",
       "severity": 4,
       "knownBy": [
         "villager:martha-quick",
@@ -51,7 +51,7 @@
     },
     {
       "text": "Verlangt bei der Auszahlung vom Gewinner ein Pfund seiner guten Hand auf der Brotwaage. Er soll wissen, wie schwer er am Glück zu tragen hat.",
-      "behaviour": "Solange die Hand auf der Schale liegt, holt Naomi das Wettbuch und lässt den Gewinner mit der anderen quittieren. Die krummen Unterschriften erklären, warum ein angeblicher Linkshänder für den Gemeindediener kassiert hat."
+      "behaviour": "Solange die Hand auf der Schale liegt, holt Naomi das Wettbuch und lässt den Gewinner mit der anderen quittieren. Bittet man Watkin, das Brot für die Wache mit links zu quittieren, erkennt man das krumme W vor jedem zweiten Gewinn."
     }
   ],
   "voice": {
@@ -81,7 +81,12 @@
       "flirt",
       "laugh"
     ],
-    "replace": []
+    "replace": [
+      {
+        "from": "Geld",
+        "to": "Wettgeld"
+      }
+    ]
   },
   "pressureResponse": "lie_again",
   "pressureText": "Ruft Watkin an die Theke und zeigt die krummen Einträge im Wettbuch als Bestellungen für den Armenrat vor. Lässt den Gemeindediener mit links bestätigen, wie viele Rosinen jedem zustehen.",
@@ -96,7 +101,7 @@
   "feuds": [
     {
       "with": "villager:martha-quick",
-      "cause": "Martha gab einer der Ährenleserinnen den Teigkopf ihres Mannes mit nach Hause. Beide waren fort, als die Wache kam. Die Auszahlung fraß den Gewinn vom ganzen Winter."
+      "cause": "Martha gab einer der Ährenleserinnen den Teigkopf ihres Mannes mit nach Hause. Beide waren fort, als die Wache kam. Auf den Ersatzmann hatte der halbe Markt gesetzt. Die Auszahlung fraß den Gewinn vom ganzen Winter."
     },
     {
       "with": "villager:philip-quick",
@@ -120,7 +125,7 @@
       "to": "villager:philip-quick",
       "kind": "family",
       "strength": 3,
-      "note": "Der Bruder konnte als Kind jeden Münzwert am Klang unterscheiden. Für die Münzen, die ihm heute fehlen, ist angeblich sein Kinn zuständig."
+      "note": "Der Bruder konnte als Kind jeden Münzwert am Klang unterscheiden. Für die Münzen, die ihr heute fehlen, ist angeblich sein Kinn zuständig."
     },
     {
       "to": "villager:martha-quick",
@@ -138,7 +143,7 @@
       "to": "villager:watkin-sykes",
       "kind": "complicity",
       "strength": 5,
-      "note": "Der Gemeindediener nennt die Bestellungen der Wache, solange der Teig noch weich ist. Seinen Anteil holt er eigenhändig ab und unterschreibt mit links."
+      "note": "Der Gemeindediener zeigt ihr die Haftbefehle, solange der Teig noch weich ist. Seinen Anteil holt er eigenhändig ab und unterschreibt mit links."
     }
   ],
   "heartpieces": [

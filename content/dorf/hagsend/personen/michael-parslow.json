@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "weiss",
-      "text": "Verkauft dem Krämer den Staub vom Schärfen der Mühlsteine als Zahnpulver. Auf dem Zettel um die Dose verspricht er einen weißen Zahn in vier Wochen. Der Krämer hat ihn beim Wort genommen. Seinen eigenen letzten weißen Zahn verwahrt er im Schubfach neben der Kasse.",
+      "text": "Verkauft dem Krämer den Staub vom Schärfen der Mühlsteine als Zahnpulver. Auf dem Zettel um die Dose verspricht er einen weißen Zahn in vier Wochen. Der Krämer hat seinen nach drei Wochen in der Hand gehabt. Er hebt ihn im Schubfach neben der Kasse auf.",
       "severity": 4,
       "knownBy": [
         "villager:solomon-wetherell",
@@ -48,7 +48,7 @@
   "quirks": [
     {
       "text": "Lässt die Stammkunden bei jedem Kauf in einen weichen Apfel beißen. In die breiter gewordenen Lücken passt er probehalber Zähne aus Marls Sortiment.",
-      "behaviour": "Bietet man ihm zwei Äpfel desselben Kunden vom selben Tag, vertut er sich mit der Reihenfolge. Um die Probe zu retten, sagt er, wann die erste Dose über den Ladentisch ging."
+      "behaviour": "Hinterlässt man im Apfel eine Lücke, schlägt er im Verkaufsbuch nach, seit wann man sich die Zähne putzt. In der Spalte daneben steht schon der Name des Toten, der für Ersatz sorgen soll."
     },
     {
       "text": "Hat ein kleines Publikum aus Mehlsäcken vor dem Mühlrad sitzen. Vor denen hält er sonntags seinen Vortrag über das Holz. Einem ist oben der Mund mit schwarzem Zwirn zugenäht.",
@@ -58,7 +58,7 @@
   "voice": {
     "syntax": "Schlägt ein Geschäft vor, an dem angeblich nur der andere verdient. Einwände begrüßt er wie alte Bekannte.",
     "favouriteWord": "Ausgezeichnet.",
-    "tic": "Holt beim Feilschen den Apfel hinter dem Rücken hervor und blankt ihn am Revers.",
+    "tic": "Holt beim Feilschen den Apfel hinter dem Rücken hervor und poliert ihn am Revers.",
     "addressesInvestigatorAs": "Herr Doktor",
     "sampleLines": [
       "Wird schon locker? Ausgezeichnet, dann sparen wir uns das zweite Döschen.",
@@ -128,7 +128,7 @@
       "to": "villager:matilda-parslow",
       "kind": "owes",
       "strength": 5,
-      "note": "Schuldet Matilda die Anzahlung für ihre Werkstatt. Wenn der Krämer die zwölf Dosen endlich ganz bezahlt, fehlt ihm bloß noch die Hälfte."
+      "note": "Schuldet Matilda die Anzahlung für ihre Werkstatt. Acht Schilling hat er für bedruckte Dosen ausgegeben. Wenn der Krämer endlich zahlt, fehlt ihm bloß noch die Hälfte."
     }
   ],
   "heartpieces": [

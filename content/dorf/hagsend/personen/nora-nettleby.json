@@ -96,7 +96,7 @@
   "feuds": [
     {
       "with": "villager:mabel-ormiston",
-      "cause": "Mabel wusste, dass der Mann am Tor auf ein Gesicht am Fenster wartete. Trotzdem bestand sie darauf, dass beide Frauen die Milch vor ihren Augen austrinken. Nun will sie auch noch Geld fürs Schweigen."
+      "cause": "Mabel wusste, dass der Mann am Tor auf ein Gesicht am Fenster wartete. Trotzdem rief sie laut über den Hof, die zwei sollten gefälligst rauskommen und ihre Milch vor ihr austrinken. Nun will sie auch noch Geld fürs Schweigen."
     }
   ],
   "protects": [
@@ -162,11 +162,12 @@
   "wealth": "poor",
   "price": {
     "takes": [
-      "gift",
-      "favour"
+      "coin",
+      "favour",
+      "gift"
     ],
     "insultedBy": [
-      "coin"
+      "gossip"
     ],
     "favourite": "ein Strang blaue Seide für die Ränder der Sonntagstücher",
     "favourAsk": "Geh am Kreidehof zum Tor und schau nach, ob der Mann mit dem Paketaufkleber noch immer dort wartet."

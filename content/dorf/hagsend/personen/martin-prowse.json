@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "abt",
-      "text": "Hat die Grabplatte eines Abtes aus dem Kreuzgang in den Damm gemauert. Das erstaunlich gut erhaltene Bein darunter nahm er mit. Leonard strich den Abt aus dem Verzeichnis. Martin wollte ihm die Platte noch einmal abkaufen, diesmal mit der Jahreszahl, die Hubert aufgeschrieben hat.",
+      "text": "Hat die Grabplatte eines Abtes aus dem Kreuzgang in den Damm gemauert. Das erstaunlich gut erhaltene Bein darunter nahm er mit. Leonard strich den Abt aus dem Verzeichnis und berechnete der Mühle zwei Fuhren. Martin gab für die zweite Platte ein anderes Todesjahr an. Jetzt stehen in Huberts Schulheft beide Jahre beim selben Abt.",
       "severity": 5,
       "knownBy": [
         "villager:leonard-kilvert",
@@ -38,11 +38,11 @@
   "quirks": [
     {
       "text": "Zieht dem Abt, sobald der Pegel steigt, einen trockenen Strumpf an. Meistens einen von denen, die Miles sucht. Für den großen Zeh schneidet er ein Loch, damit er die Farbe prüfen kann.",
-      "behaviour": "Lässt man die Hündin vom Kreidehof an dem zweiten Strumpf schnuppern, führt sie einen bis ans Fußende von Martins Bett. Unter der Decke sind zwei rechte Füße."
+      "behaviour": "Lässt man die Hündin vom Kreidehof am Gegenstück schnuppern, führt sie einen ans Fußende von Martins Bett. Solange er drinliegt, schauen unten zwei rechte Füße heraus."
     },
     {
       "text": "Legt nach Feierabend das Ohr an die Dammwand und reicht jedem Stein, der hohl klingt, einen Löffel warmen Kalk. Für den Abt nimmt er einen aus Silber.",
-      "behaviour": "Fragt man nach dem Silberlöffel, schiebt er ihn genau unter die Grabplatte. An seinem schwarzen Griff bleibt ein Rest weißer Kreide von der zweiten Nummer hängen."
+      "behaviour": "Folgt man dem Silberlöffel, findet man die Grabplatte. Wischt man den Kalk vom Stiel, stehen da untereinander beide Liefernummern des gesprungenen Steins."
     }
   ],
   "voice": {
@@ -96,7 +96,7 @@
   "protects": [
     {
       "who": "villager:hubert-kilvert",
-      "why": "Der Junge ist der Einzige, der den Namen des Abtes noch buchstabieren kann. Martin will ihm die eine richtige Abschrift erhalten, auch wenn sie ihn den Kopf kostet."
+      "why": "Der Junge hat die ganze Inschrift für ihn abgeschrieben und am Schluss noch „Gute Besserung“ dazugesetzt. Die falsche Jahreszahl will Martin vor dem Pfarrer auf sich nehmen."
     }
   ],
   "bonds": [
@@ -134,7 +134,7 @@
       "to": "villager:hester-haxby",
       "kind": "complicity",
       "strength": 4,
-      "note": "Für die Rückgabe des Steins mit den zwei Nummern zählte sie ihm einen Wochenlohn auf den Handrücken. Er hat sich die Zahlen vorher am Löffelstiel abgeschrieben."
+      "note": "Für die Rückgabe des Steins mit den zwei Nummern zählte sie ihm einen Wochenlohn auf den Handrücken. Er hat vorher beide Nummern in den Stiel des silbernen Löffels geritzt."
     }
   ],
   "heartpieces": [

@@ -48,11 +48,11 @@
   "quirks": [
     {
       "text": "Nimmt die Hündin früh zum Appell der Mehlsäcke mit. Sitzt sie vor einem Sack, sagt er den Namen. Bei Damen nimmt er die Mütze ab, die Hündin gibt Pfote.",
-      "behaviour": "Legt man einen frischen Strumpf zwischen zwei getragene, bleibt ein Name aus. Die Hündin steht auf und läuft an Martins Bett, wo die fehlenden Gegenstücke liegen."
+      "behaviour": "Hängt man an zwei Säcke gleichlautende Zettel, liest Miles zwei verschiedene Namen vor. Beide stimmen."
     },
     {
-      "text": "Lernt die Flüche für den Schuldendienst mit einem Finger auf jeder Tischkante. Die freundlichen Wörter übt er an der weichen Unterseite.",
-      "behaviour": "Gibt man ihm an der Tür die Hand, kommt er beim Üben durcheinander und sagt die ganze Bestellung mit Claras freundlichem Vorsatz auf. Dabei erfährt man, welche Mahnung sie mit Absicht zurückhielt."
+      "text": "Lässt sich von Clara für jedes Schimpfwort einen Faden um einen Finger der rechten Hand binden. Beim Eintreiben macht er eine Faust und lässt die Wörter einzeln raus. Am kleinen Finger hängt das einzige Bitte.",
+      "behaviour": "Hält man seine Rechte zur Begrüßung fest, fängt er eine Zeile zu früh an, mit Claras Anweisung. „Und wenn sie die Mahnung sehen will, die ist noch bei mir im Postsack.“"
     }
   ],
   "voice": {
@@ -145,7 +145,7 @@
       "to": "villager:matilda-parslow",
       "kind": "complicity",
       "strength": 5,
-      "note": "Verhilft der Schwester des Meisters zu den unbezahlten Nachtgängen. Seine Schürze mit dem Mehl aus den Hütten nimmt sie mit hinüber ins Radhaus."
+      "note": "Verhilft der Schwester des Meisters zu den unbezahlten Nachtgängen. Seine mehlige Schürze nimmt sie mit hinüber ins Radhaus. Er trägt ihre, bis er an der Wache vorbei ist."
     }
   ],
   "heartpieces": [
@@ -169,6 +169,7 @@
   "price": {
     "takes": [
       "gift",
+      "coin",
       "favour"
     ],
     "insultedBy": [

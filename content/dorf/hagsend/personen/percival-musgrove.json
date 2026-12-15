@@ -45,7 +45,7 @@
     }
   ],
   "voice": {
-    "syntax": "Nimmt den Leuten die Anstrengung ab, noch während er um Hilfe bittet. Fragt am Ende nach, ob etwas drückt.",
+    "syntax": "Bietet bei jeder Bitte an, die Hälfte der Arbeit selbst zu tun. Fragt am Ende nach, ob etwas drückt.",
     "favouriteWord": "Geht’s noch?",
     "tic": "Zieht die eigenen Schultern ein, wenn er einen breiten Mann anredet.",
     "addressesInvestigatorAs": "guter Gast",
@@ -120,7 +120,7 @@
       "id": "reif",
       "kind": "object",
       "name": "der kleinste Fassreif",
-      "text": "Den hat der Vater ihm am letzten Abend um die Schultern gelegt. „Bis du da reinpasst, bin ich wieder da.“ Er passt schon seit sieben Jahren.",
+      "text": "Am letzten Abend hat Vater zwei Schilling gewettet, dass er bei der Heimkehr noch durchpasst. Percival hat den Einsatz schon dreimal ausgeben müssen und immer wieder zurückgelegt.",
       "strength": 5
     },
     {
@@ -134,6 +134,7 @@
   "wealth": "poor",
   "price": {
     "takes": [
+      "coin",
       "gift",
       "favour"
     ],
