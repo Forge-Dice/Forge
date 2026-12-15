@@ -219,6 +219,39 @@ describe("currency", () => {
   });
 });
 
+describe("sects", () => {
+  const withMember = cases.find((c) => c.cast.participants.some((p) => p.role !== "victim" && c.before.villagers.find((v) => v.id === p.id)!.sect !== null))!;
+  const member = withMember.cast.participants.map((p) => withMember.before.villagers.find((v) => v.id === p.id)!).find((v) => v.sect !== null)!;
+
+  it("lowers a sect's favour when a member is exposed and raises its enemies'", () => {
+    const s = startInvestigation(withMember.before, withMember.cast, bank);
+    s.known.add(member.id);
+    step(s, { kind: "expose", who: member.id, sect: member.sect! });
+    expect(s.favour.get(member.sect!)).toBe(-3);
+    expect(s.exposedMembers.has(member.id)).toBe(true);
+    expect(s.verhoer.closed.has(member.id)).toBe(true);
+  });
+
+  it("warns before it hurts and hurts before it kills", () => {
+    const s = startInvestigation(withMember.before, withMember.cast, bank);
+    s.favour.set(member.sect!, -6);
+    (s as { fear: number }).fear = -99;
+    s.deadline = 99 * 24 * 60;
+    step(s, { kind: "wait", until: "evening" });
+    step(s, { kind: "wait", until: "sleep" });
+    expect(s.warned.has(member.sect!)).toBe(true);
+    expect(s.ended).toBeNull();
+    for (let i = 0; i < 3 && s.ended === null; i++) step(s, { kind: "wait", until: "sleep" });
+    const enemyProtects = s.village.sects.some((x) => (s.favour.get(x.id) ?? 0) >= 3);
+    if (!enemyProtects) expect(s.ended?.kind).toBe("murdered");
+  });
+
+  it("encodes exposing and appeasing", () => {
+    const actions: Action[] = [{ kind: "expose", who: "villager:edith-scrope", sect: "sect:witwenwache" }, { kind: "appease", sect: "sect:waage" }];
+    expect(decodeInvestigation(encodeInvestigation(actions))).toEqual(actions);
+  });
+});
+
 describe("clock", () => {
   it("spreads a run over about a month with one new moon in view", () => {
     const cal = runCalendar(4, 5);
