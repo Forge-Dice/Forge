@@ -1,0 +1,161 @@
+{
+  "tier": "core",
+  "name": "Vashti Underdown",
+  "sex": "f",
+  "age": 35,
+  "trade": "Wäscherin",
+  "home": "Bretterstube am alten Mühlgraben hinter der Badestube",
+  "faction": "faction:moorleute",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "pfarrleinen",
+      "text": "Nähte aus Vantrys besten Laken die Altardecke für die Moormesse. Auf Josiahs tragbaren Weidenzaun passt sie bis auf den letzten Zoll. Als der Küster die Wäsche zählte, reichte sie dem Pfarrer das Buch und bat ihn, der Gemeinde sonntags von der Kanzel aus den Schwund zu erklären. Bis jetzt hat er ihr dreimal den Waschlohn erhöht.",
+      "severity": 5,
+      "knownBy": [
+        "villager:josiah-jopling",
+        "villager:hosea-vantry"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "sacknaht",
+      "text": "Hat nach Violets Flucht den leeren Sack wieder ins Wäschehaus gehängt und die offene Naht für Dunnages Besichtigung zugenäht. Der Mann, der jetzt einsitzt, näht mit der linken Hand. Vashti hat für die Wache eine ganze Nacht lang links nähen geübt. Vom Nachtwächter nahm sie dafür den silbernen Knopf vom Kragen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:violet-vickers",
+        "villager:stephen-vickers"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fremdwaesche",
+      "text": "Verleiht die Bettwäsche des Pfarrhauses über Nacht an Frauen, die in Mercys Badestube ein Bett brauchen. Stellt Vantry jedes Mal die Reinigung für einen weiteren geistlichen Besucher in Rechnung. Am vergangenen Sonntag hatte er laut Wäschezettel sechs Bischöfe zu Gast.",
+      "severity": 3,
+      "knownBy": [
+        "villager:mercy-heskett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Gezählt wird an beiden Enden der Leine. Wenn beim Herrn Pfarrer weniger ankommt, dann lässt du dir von ihm sagen, wo er beim Falten aufgehört hat.",
+    "protects": "pfarrleinen"
+  },
+  "quirks": [
+    {
+      "text": "Spannt die Wäscheleine quer durch Vantrys Stube und lässt ihn beim Falten helfen. Will sie etwas wissen, geht sie mit dem Laken einen Schritt auf ihn zu. Beim letzten Umschlag stehen sie Nase an Nase.",
+      "behaviour": "Hält man das Laken am zweiten Knick fest, kann man hinter dem Stoff zuhören. Vantry nennt schon die Namen für die nächste Messe, bevor er merkt, dass er noch eine Ecke in der Hand hat."
+    },
+    {
+      "text": "Wer ihr einen Fleck nicht erklären will, muss sich mit dem Kopf durch ein altes Hemd stecken und den Anwesenden den Besitzer vorspielen. Die Ärmel hat sie an den Taschen zugenäht.",
+      "behaviour": "Wer beide Arme heben will, hebt das halbe Hemd mit. Auf der Innenseite liest man dann, wessen Wäsche bei der letzten Abholung in einem fremden Sack lag."
+    }
+  ],
+  "voice": {
+    "syntax": "Lädt zum Mitmachen ein und schiebt die heikle Frage zwischen zwei Handgriffe. Beim letzten Wort lässt sie den Stoff los.",
+    "favouriteWord": "Schlag ein.",
+    "tic": "Bläst beim Lachen die flachen Seifenblasen vom Handrücken auf den Ärmel des anderen.",
+    "addressesInvestigatorAs": "Sonntagskind",
+    "sampleLines": [
+      "An den Zipfeln, Sonntagskind. Für die Mitte hab ich schon den Herrn Pfarrer.",
+      "Noch einmal falten. Und bei wem war das gute Hemd, eh es zu dir ins Bett kam?",
+      "Sechs Bischöfe und ein Handtuch. Was sind die Herren sparsam geworden."
+    ]
+  },
+  "voiceRules": {
+    "address": "Sonntagskind",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Nimm die Ecke."
+    ],
+    "suffixes": [
+      "Schlag ein."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Wickelt sich die Altardecke um die Schultern und behauptet, Vantry habe ihr das Tuch als Lohn gegeben. Hält ihm vor dem Küster die Ecke mit dem Pfarrsiegel zum Kuss hin.",
+  "patience": 7,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:violet-vickers",
+      "cause": "Violet hat dem Gefangenen durch die Stäbe erzählt, wer die Naht für die Wache nachgemacht hat. Nun verlangt er jeden Mittwoch, dass Vashti mit beiden Händen vor dem Fenster näht, während Violet den Takt schlägt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:josiah-jopling",
+      "why": "Der Gärtner hat die Breite seines Altars an Vantrys ausgestreckten Armen abgenommen. Sie sagt dem Küster, Josiah habe bloß die Ärmel fürs neue Messgewand abgesteckt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Bei der Moormesse halten beide dieselben Zipfel wie an den Waschtagen. Er deckt mit seiner Hand das gestickte Pfarrsiegel ab, sie mit ihrer die Nummer vom Bett."
+    },
+    {
+      "to": "villager:josiah-jopling",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Er hat ihr beim Ausbreiten des Tuchs die roten Fuchsien aus dem Weg gebogen. Die einzige Blüte, die er dabei abbrach, steckt in ihrem Waschbuch."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Mercy gibt ihr die Leinenpakete zurück, ehe der Küster zum Frühstück läutet. Für den Bischof, der zwei Nächte bleibt, hat sie einen besonders großen Beutel."
+    },
+    {
+      "to": "villager:stephen-vickers",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Stephen hat für die falsche Naht erst einen Kragenknopf abgegeben. Den zweiten schuldet er ihr bis zur nächsten Besichtigung des Arrests."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "zwicker",
+      "kind": "object",
+      "name": "die Klammer aus Apfelholz",
+      "text": "Ihre Mutter hat zwei lachende Gesichter in die Arme geschnitzt. Steckt die Klammer über der Leine, geben sich die beiden einen Kuss.",
+      "strength": 5
+    },
+    {
+      "id": "waeschesteg",
+      "kind": "place",
+      "name": "der niedrige Waschsteg am Mühlgraben",
+      "text": "Auf dem Rücken unter den Brettern kann man durch einen Spalt sehen, wie die Laken über dem Graben fliegen. Im Sommer isst sie hier mit Mercy zu Mittag.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein viereckiges Stück Lavendelseife mit einer Blüte in der Mitte",
+    "favourAsk": "Halte dem Pfarrer die andere Ecke hin und lass ihn vorm Küster die sechs geistlichen Gäste vom Sonntag aufzählen."
+  }
+}

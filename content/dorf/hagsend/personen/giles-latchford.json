@@ -1,0 +1,154 @@
+{
+  "tier": "core",
+  "name": "Giles Latchford",
+  "sex": "m",
+  "age": 45,
+  "trade": "Fallensteller",
+  "home": "Hütte mit den drei Hundelöchern am Moorweg",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "wolfslohn",
+      "text": "Hat der Gemeinde sieben Wölfe vorgelegt und siebenmal die Fangprämie kassiert. Unterm frisch gefärbten Fell steckt jedes Mal derselbe ausgestopfte Hund, der Bruder seiner Hündin. Für die achte Prämie hat der Gemeinderat schon das Geld für den Wintersteg gestrichen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:jemima-latchford",
+        "villager:jack-latchford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "riss",
+      "text": "Ließ sich vom Schäfer für ein Gutachten bezahlen, nach dem ein Wolf die fehlenden Schafe gerissen hatte. Giles hat die Tiere noch am selben Abend lebend über den Moorweg getrieben. Vom Erlös hat er nichts gesehen. Die Fährte endet am Hintertor der Fleischerei.",
+      "severity": 4,
+      "knownBy": [
+        "villager:phineas-nettleby",
+        "villager:margaret-nettleby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Aus einem Wurf, alle miteinander. Hast du noch keine Brüder gesehen, die denselben weißen Strich unterm Kinn haben?",
+    "protects": "wolfslohn"
+  },
+  "quirks": [
+    {
+      "text": "Hält der Hündin beim Auszahlen beide Augen zu, weil sie jedes Mal ihren Bruder erkennt. Fürs Geld muss der Gemeindediener ihm die Tasche aufknöpfen.",
+      "behaviour": "Lässt man ihn die Münzen vor aller Augen nachzählen, muss er die Hündin loslassen. Sie schiebt dem Wolf die Schnauze unters Kinn und sucht dort die Schlaufe vom alten Halsband."
+    },
+    {
+      "text": "Steckt zur Begrüßung den Kopf durchs mittlere Hundeloch und knurrt. Links antwortet Pfeffer. Rechts muss ihr Bruder an die Reihe. Dafür schiebt Giles den ausgestopften Kopf durch und knurrt mit tieferer Stimme.",
+      "behaviour": "Legt man einen Stock quer vors rechte Loch, bleibt der Kopf draußen hängen. Dann sieht man durch die Öffnung in der Mitte, wo Giles den grauen Pelz noch nicht ganz umgefärbt hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Knurrt einen Einwand in die Frage hinein. Hat für alles, was er nicht mehr hören will, ein kurzes Kommando.",
+    "favouriteWord": "Aus.",
+    "tic": "Hält jemandem beim Schweigen die hohle Hand hin, bis der etwas hineinlegt.",
+    "addressesInvestigatorAs": "Amtsnase",
+    "sampleLines": [
+      "Wiedererkannt? Aus. Du hast einmal kurz auf den Schwanz geguckt.",
+      "Du nennst das einen Hund, Amtsnase? Dann sag ihm „Sitz“. Na?",
+      "Der Herr zahlt nach Köpfen. Füße kriegt er achtundzwanzig Stück umsonst."
+    ]
+  },
+  "voiceRules": {
+    "address": "Amtsnase",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Zurück da."
+    ],
+    "suffixes": [
+      "Aus."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Packt den Ermittler am Rock und schiebt ihn rückwärts aus der Hütte. Sobald die Hündin dazwischengeht, lässt er los und ruft sie aus Versehen beim Namen ihres Bruders.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:margaret-nettleby",
+      "cause": "Margaret hat auf dem Markt seine sieben Wolfsbilder neben ihr Lamm gehängt. Wer den einen Hund auf allen Bildern findet, darf bei ihr umsonst die vier Augen aufgehen lassen. Am Zahltag will sie dem Gemeinderat die Bilder bringen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:jemima-latchford",
+      "why": "Jemima hat ihm den ersten Wolf gefärbt. Auf dem Weg zur Wache zieht er ihren grauen Arbeitsrock selber an und lässt die Ärmel herunter, obwohl sie ihm nur bis zum Ellbogen reichen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:jemima-latchford",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Frau hat die beiden Hunde mit ihm aus einem Korb großgezogen. Vieles teilt sie mit ihm. An die Schublade mit den fremden Hausschlüsseln darf er seit Jahren nicht mehr heran."
+    },
+    {
+      "to": "villager:jack-latchford",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für seinen Sohn vergrößerte er das dritte Hundeloch, als der ohne Schlüssel vom Stall zurückkam. Inzwischen passt der Junge bloß noch mit dem Kopf durch."
+    },
+    {
+      "to": "villager:phineas-nettleby",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Phineas schuldet ihm für den heimlichen Viehtrieb den Verkaufspreis eines Schafs. Das Gutachten hat er bezahlt, den Anteil am Verkauf behält er bis heute."
+    },
+    {
+      "to": "villager:theodora-yeo",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Die Korbmacherin stand mit dem ganzen Wurf vor der Tür, als sonst keiner die Tiere haben wollte. Er hält ihr den Pfad am Morgen frei."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "pfeffer",
+      "kind": "animal",
+      "name": "Hündin Pfeffer",
+      "text": "Der Bruder hieß Salz. Sie frisst erst, wenn der zweite Napf auch voll ist. Giles schiebt ihr beide hin und tut, als sähe er es nicht.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "schlupf",
+      "kind": "place",
+      "name": "der Platz hinter den drei Hundelöchern",
+      "text": "Im Herbst wärmt die tief stehende Sonne drei Kreise auf den Dielen. Im mittleren liegt sein Kopf, wenn er den Mittag verschläft.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein flaches Halsband aus weichem rotem Leder mit einer Schnalle aus Horn",
+    "favourAsk": "Hol vom Gemeindebrett die älteste Zeichnung vom Wolf und schau nach, ob der Zeichner die Schlaufe unter dem Kinn mitgemalt hat."
+  }
+}

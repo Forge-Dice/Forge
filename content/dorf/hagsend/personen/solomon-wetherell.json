@@ -1,0 +1,183 @@
+{
+  "tier": "core",
+  "name": "Solomon Wetherell",
+  "sex": "m",
+  "age": 53,
+  "trade": "Krämer",
+  "home": "Eckladen gegenüber dem Marktbrunnen",
+  "faction": "faction:muehle",
+  "sect": "sect:fahrgaeste",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "ladentochter",
+      "text": "Hat drei Bewerbern um die Hand seiner erwachsenen Tochter Una den Eckladen als Mitgift versprochen und von jedem schon die Hälfte für den Warenbestand genommen. Der Laden gehört seiner verschollenen Frau. Auf allen drei Verträgen steht ihr Name, und auf allen dreien hat Solomon im letzten Buchstaben den Schwung seiner eigenen Unterschrift drin.",
+      "severity": 5,
+      "knownBy": [
+        "villager:una-wetherell",
+        "villager:susan-wetherell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "frauenplatz",
+      "text": "Kaufte bei Rush eine Fahrkarte für seine Frau. In jener Neumondnacht verschwand sie. Solomon erklärte den Fahrgästen, er habe sie im Nachtzug sitzen sehen. Die unbenutzte Karte steckt noch in der Wachsbüste. Vincent hat ihm einen Brief von ihr gezeigt, der eine Woche nach der Abfahrt geschrieben wurde.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ezekiel-rush",
+        "villager:vincent-wetherell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "quellwasser",
+      "text": "Verkaufte nach dem Viehsterben am Unterlauf abgefülltes Wasser als Quellwasser von oberhalb der Mühle. Die Flaschen füllte er an Warrens Abfluss. Für die eigenen Leute lässt er jeden Morgen einen Eimer bis zum Haus der Perlenfischerin tragen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:warren-woolgar"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Laden ist einem einzigen Mann versprochen. Willst du den Vertrag sehen? Sag mir bloß, wer dich schickt, damit ich gleich die richtige Lade aufmach.",
+    "protects": "ladentochter"
+  },
+  "quirks": [
+    {
+      "text": "Dreht die Büste seiner Frau morgens zum zahlungskräftigsten der drei Freier. Ist einer im Rückstand, muss er beim Einkauf an ihrem Hinterkopf vorbei.",
+      "behaviour": "Drei Kreidestriche am Sockel zeigen, in welche Richtung er die Büste dreht. Richtet man die Nase auf den Mann mit dem Koffer, greift Solomon auch ohne Bestellung in die Lade mit dessen Vertrag."
+    },
+    {
+      "text": "Führt im Laden eine Probehochzeit für jeden neuen Schwiegersohn durch. Die Ladenglocke läutet zur Trauung, eine Sackkarre im Schleier steht für Una. Die Kasse vertritt den Pfarrer.",
+      "behaviour": "Gibt man sich bei der Probe als Brautvater aus, soll man für die Mitgift bürgen. Das Papier trägt am Rand bereits zwei weitere Unterschriften. Beide angeblichen Brautväter sind im Laden Stammkunden."
+    }
+  ],
+  "voice": {
+    "syntax": "Wiederholt den Wunsch des Kunden mit einer kleinen Verbesserung zu eigenen Gunsten. Wird bei der Anzahlung ausgesprochen familiär.",
+    "favouriteWord": "Angezahlt.",
+    "tic": "Legt schon beim Wort „vielleicht“ den Daumen auf die Zunge und zählt Scheine ab.",
+    "addressesInvestigatorAs": "Schwiegersohn",
+    "sampleLines": [
+      "Du willst bloß schauen? Meine Frau auch. Darum steht sie bei mir im Fenster.",
+      "Den ganzen Laden, Schwiegersohn. Den Besen schenk ich dir. Das, was drunterliegt, wird gewogen.",
+      "Dreimal ja? Eins hätte genügt. Wart, ich hol noch zwei Quittungen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schwiegersohn",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Wie bestellt."
+    ],
+    "suffixes": [
+      "Anzahlung genügt."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude"
+    ],
+    "replace": [
+      {
+        "from": "Geld",
+        "to": "Handgeld"
+      }
+    ]
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Springt auf den Ladentisch, quetscht sich mit der Kasse durchs offene Schaufenster und schließt von außen das Geschäft ab. Den Schlüssel zu den Vertragsladen hat er unter der Büste vergessen.",
+  "patience": 6,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:susan-wetherell",
+      "cause": "Susan hat einem Freier die Tür zum Hinterhaus aufgemacht, während die andern zwei noch am Tisch saßen. Sie hat ihm angedroht, den Brief seiner Frau dazuzulegen. Dann verliert Solomon den Laden und muss dreimal auszahlen."
+    },
+    {
+      "with": "villager:osmond-ridout",
+      "cause": "Er hat einen halben Winter für Auskunft über seine Frau bezahlt. Die letzte Spur führte zu einer Perücke auf dem Feld. Der Alte wollte noch Finderlohn."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:una-wetherell",
+      "why": "Una lässt die Freier das Hochzeitszeug bei ihm kaufen. Fragt einer nach der Reise, sagt er, seine Tochter müsse in London einen Hut an die Königin ausliefern."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:vincent-wetherell",
+      "kind": "family",
+      "strength": 2,
+      "note": "Vater zeigt ihm die Straße, auf der seine Frau fortging, jeden Abend an einer anderen Stelle im Seifendorf. Solomon hat schon die Schüssel mit dem Waschwasser weggenommen."
+    },
+    {
+      "to": "villager:tobias-wetherell",
+      "kind": "family",
+      "strength": 3,
+      "note": "Sein Sohn duldet die Auslage auf dem Marktweg bis an den Brunnen. Seit das Wasser dort gesperrt ist, bekommt er für jeden grünen Zungenbelag einen frischen Pfefferminztaler."
+    },
+    {
+      "to": "villager:susan-wetherell",
+      "kind": "family",
+      "strength": 2,
+      "note": "Die Schwiegertochter führt über die Eier genauer Buch als er über den Laden. Er hat ihr die dritte Seite mit den Anzahlungen zum Nachrechnen gegeben und bereut es."
+    },
+    {
+      "to": "villager:una-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seiner Tochter schenkt er für jeden verkauften Hut die Schachtel. Die besonders große für die Reise hat er ihr selbst ans Bett gebracht."
+    },
+    {
+      "to": "villager:wesley-wetherell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sein Enkel bekommt die Bonbons aus dem Glas, an das früher nur die Großmutter herankam. Seit der Junge Wechselgeld heimbringt, lässt er ihn einzeln abrechnen."
+    },
+    {
+      "to": "villager:vera-yarrow",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Schuldet Vera den zweiten Teil des Lohns für die Wachsbüste seiner Frau. Sie will dafür den großen Wandspiegel aus dem Laden, sobald ihr Mann das Glas abholen kommt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "wachsfrau",
+      "kind": "object",
+      "name": "die Büste der Krämerin",
+      "text": "Vera hat am rechten Ohr die Kerbe vergessen. Solomon drückte sie selber mit dem Nagel hinein. Bei seiner Frau blieb dort immer das Band der Haube hängen.",
+      "strength": 5
+    },
+    {
+      "id": "tuer",
+      "kind": "place",
+      "name": "die Schwelle vom Eckladen",
+      "text": "Auf der Schwelle des ersten winzigen Ladens hat er sie über die Lache vor der Tür getragen. Beim Umbau ließ sie den Stein mit der kleinen Kuhle für seinen Absatz in die neue Tür setzen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "eine Messingglocke mit dreierlei Anschlag für die Ladentür",
+    "favourAsk": "Schau von der Waage aus, welchem Herrn meine Frau heute das rechte Ohr zeigt, und frag ihn, ob der Koffer schon bezahlt ist."
+  }
+}

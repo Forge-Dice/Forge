@@ -1,0 +1,164 @@
+{
+  "tier": "core",
+  "name": "Rose Rawdon",
+  "sex": "f",
+  "age": 39,
+  "trade": "Nagelschmiedin",
+  "home": "Schmiede an der Mühlbrücke",
+  "faction": "faction:muehle",
+  "sect": "sect:waage",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "frauenlohn",
+      "text": "Verfasst die Flugblätter gegen Frauenarbeit, die am Zahltag in der Mühle herumgehen. Für jeden Auftrag nimmt sie den Männern den Wochenlohn einer Magd ab. Den letzten Aufruf hat sie mit der linken Hand geschrieben. Rechts hielt sie die Zange, weil die Nägel fürs neue Mühlrad eilig waren.",
+      "severity": 4,
+      "knownBy": [
+        "villager:minnie-rawdon",
+        "villager:matilda-parslow"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nagelgeld",
+      "text": "Lässt sich am Monatsersten im Gewichtsbund die Namen der Frauen bezahlen, deren Männer bei ihr anschreiben. Crowle zieht den Frauen die Schulden vom Lohn ab. Kommt der Mann mit Geld, lässt Rose ihn die ganze Rechnung noch einmal begleichen. Ein Knecht hat dafür sein Bett verkauft.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:francis-chislett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ist die Rechnung durchgestrichen, sind wir quitt. Wer von den beiden bezahlt hat, seh ich am Geld doch nicht.",
+    "protects": "nagelgeld"
+  },
+  "quirks": [
+    {
+      "text": "Bittet jeden Gegner der Frauenarbeit, ihr der guten Sache wegen die Esse anzublasen. Beim Diktieren hält sie die Hand ins Kreuz und lässt den Mann pumpen, bis er ihr sogar die Ausrufezeichen abnickt.",
+      "behaviour": "Gibt man den Anfang eines Flugblatts vor, ruft sie im Takt die Anweisungen für den Balg. Beim ersten Absatz fällt der Name des Mannes, der dafür bezahlt hat."
+    },
+    {
+      "text": "Schlägt für jede offene Rechnung einen Nagel von oben durch den Esstisch. Für jede Zahlung biegt sie die Spitze unten ein Stück um. Beim Sonntagsbraten soll die Familie mit den Knien nach den säumigen Kunden suchen.",
+      "behaviour": "Auf jedem Kopf sitzt ein aufgeklebter Name. Fährt man mit dem Finger unter der Platte entlang, spürt man, bei welchen Namen das Eisen zweimal umgebogen ist. Da haben Mann und Frau bezahlt."
+    }
+  ],
+  "voice": {
+    "syntax": "Knappes Urteil, dann die Rechnung dafür. Fragt nur, wenn der Preis schon feststeht.",
+    "favouriteWord": "Macht zusammen",
+    "tic": "Drückt zum Abschluss eines Geschäfts mit dem Daumennagel eine Kerbe in das Papier.",
+    "addressesInvestigatorAs": "Herr Nachbar",
+    "sampleLines": [
+      "Drei Dutzend für den Sarg. Macht zusammen neun Pence. Die hintere Reihe könnt ihr euch sparen, wenn ihr ihm traut.",
+      "Wer soll denn an die Esse, Herr Nachbar, wenn wir Frauen morgen daheimbleiben? Dein Verein?",
+      "Den letzten Satz streich ich dir umsonst. Spart mir die Tinte."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Nachbar",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Rechnen wir."
+    ],
+    "suffixes": [
+      "Dabei bleibt’s."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": [
+      {
+        "from": "Geld",
+        "to": "Bargeld"
+      }
+    ]
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Erklärt den zweiten Knick zur Quittung für den ersten. Schiebt dem Ermittler den Hammer zu und behauptet, er könne eigenhändig eine Rechnung tilgen. Den Namen über dem Nagel verdeckt sie mit dem Daumen.",
+  "patience": 5,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:phoebe-radlett",
+      "cause": "Phoebe rief am Zahltag in die Runde, dass die Männer zum Abschaffen der Frauenarbeit eine Frau beschäftigen. Drei verlangten ihr Geld zurück, einer auch den Lohn fürs Blasen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:peregrine-rawdon",
+      "why": "Den Männern von der Bahn legt sie ein Säckchen blanker Ziernägel als Rest der eingeschmolzenen Glocke vor. Beim Wiegen zählt sie laut mit, damit keiner hört, wie es unterm Amboss läutet."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:peregrine-rawdon",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Mann hört unter den Dielen die Bahnsteigglocke. Sie weiß, bei welchem Schlag er anfängt, die Anschlüsse auszurufen, und gibt ihm dann den Takt."
+    },
+    {
+      "to": "villager:noah-rawdon",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Sohn muss Kostgeld zahlen. Seit der Ehrung nimmt sie ihm die Medaille am Monatsende für einen Abend als Pfand ab."
+    },
+    {
+      "to": "villager:minnie-rawdon",
+      "kind": "family",
+      "strength": 5,
+      "note": "Stellte der Tochter das erste Tintenfass neben den Amboss. Für jede fehlerfreie Abschrift gibt es einen Penny. Rose prüft immer nur das oberste Blatt."
+    },
+    {
+      "to": "villager:francis-chislett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Francis bringt die Betten der Schuldner auf den Hof. Rose zieht ihm für jede verratene Anschrift einen Nagel aus dem Tisch."
+    },
+    {
+      "to": "villager:matilda-parslow",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Nur Matilda bekam ihre Nägel fürs Rad ohne Anzahlung. Als Michael mit dem Rad die Meisterprüfung bestand, hat Rose ihr die Rechnung mit einem dicken Strich durch den Betrag geschickt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "hundert",
+      "kind": "object",
+      "name": "der hundertste Nagel",
+      "text": "Der erste gerade unter neunundneunzig krummen. Ihr Vater bog ihn zu einem Ring, als er sie zur Gesellin machte. Sie hat ihm das bis zum Schluss vorgehalten.",
+      "strength": 5
+    },
+    {
+      "id": "tritt",
+      "kind": "place",
+      "name": "die gemauerte Stufe an der Esse",
+      "text": "Sie hat sie gemauert, damit Minnie ihr beim Arbeiten über die Schulter gucken konnte. Im feuchten Mörtel hat die Tochter damals mit dem ersten geraden Nagel ihren Namen geschrieben.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "eine Schachtel Stahlfedern für Linkshänder",
+    "favourAsk": "Frag Francis, wessen Bett er gestern verkauft hat. Lass dir vom Käufer sagen, was es gekostet hat. Ich brauch beide Namen."
+  }
+}

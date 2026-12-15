@@ -1,0 +1,151 @@
+{
+  "tier": "core",
+  "name": "Minnie Rawdon",
+  "sex": "f",
+  "age": 15,
+  "trade": "Abschreiberin",
+  "home": "Kammer über dem Kohlenlager der Brückenschmiede",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "widerspruch",
+      "text": "Versetzt in jeder zweiten Abschrift von Mutters Flugblatt ein einziges „nicht“. Auf einem Blatt steht „Nicht die Frau soll den Lohn kriegen, der Mann!“, auf dem anderen „Die Frau soll den Lohn kriegen, nicht der Mann!“ Sie drückt den beiden am liebsten je ein Blatt in die Hand, wenn sie zusammen zum Zahltag kommen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:phoebe-radlett",
+        "villager:eliza-eldred"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ruhemiete",
+      "text": "Hat den Markthändlern die Stellen auf dem Pflaster verkauft, an denen bei der nächsten Prügelei angeblich Ruhe herrscht. Als der Eierstand umkippte, schob sie den Plan mit den falschen Kreuzen dem Vogelscheucher unter. Seine Krähe trug ihn ausgerechnet zur Eierfrau.",
+      "severity": 3,
+      "knownBy": [
+        "villager:osmond-ridout",
+        "villager:noah-rawdon"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Frag Mutter, ob ich ihr beim Abschreiben je ein Wort unterschlagen hab. Du kannst meinetwegen nachzählen.",
+    "protects": "widerspruch"
+  },
+  "quirks": [
+    {
+      "text": "Gibt ihre Blätter paarweise aus, rennt ans Dachfenster und malt den Streit auf die Innenseite der Scheibe. Die Köpfe stehen da, wo sie sie vom Fenster aus sieht.",
+      "behaviour": "Legt man das Auge an Minnies Guckstelle, sieht man, über welchem Stand die Köpfe zusammenstoßen. Ein dritter sitzt unter dem Tisch des Marktaufsehers. Sie kann sogar die Mütze dazumalen."
+    },
+    {
+      "text": "Schneidet jedes „nicht“ aus den Zeitungen und hält beim Vorlesen eins davon mit einem Klecks Spucke auf dem Daumen bereit. Im Rechenbuch hat sie sogar eine Acht für ungültig erklärt.",
+      "behaviour": "Lässt man sie mit beiden Händen ein Blatt gegen das Licht halten, liest sie die Zeile so vor, wie sie dasteht. Am Daumen klebt noch der Rest der anderen Fassung."
+    }
+  ],
+  "voice": {
+    "syntax": "Liest erst brav vor. Dann betont sie ein anderes Wort und verlangt, dass man mitliest.",
+    "favouriteWord": "Wort für Wort.",
+    "tic": "Schaut bei einem Streit abwechselnd nach links und rechts, auch wenn nur einer mit ihr redet.",
+    "addressesInvestigatorAs": "Herr Leser",
+    "sampleLines": [
+      "Du schuldest mir den Penny nicht? Leg mal deinen Daumen aufs letzte Wort. Fein. Morgen reicht auch.",
+      "Ich kann die ganze Rede auswendig. Du darfst dir aussuchen, wer zum Schluss gewinnt.",
+      "Ein Ei hat sie aufgefangen, Herr Leser. Eins von sechzig. Ich stand doch oben."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Leser",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Obacht beim Lesen."
+    ],
+    "suffixes": [
+      "Wort für Wort."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "flirt",
+      "old",
+      "threat",
+      "violence",
+      "crude",
+      "drink"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Nimmt zwei Bogen vom Stapel. Liest den ersten vor, vertauscht die beiden unter dem Tisch und liest den ersten gleich noch mal. Wer einen Unterschied hört, soll ihn bitte unterstreichen.",
+  "patience": 7,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:noah-rawdon",
+      "cause": "Ihr Bruder setzte einen Ratsherrn auf ihren versprochenen Fensterplatz. Als sie unten stand, ließ er sie auch noch die Mützen der Herren halten. Den Satz über seinen Mut schreibt sie seither besonders gern ab."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:phoebe-radlett",
+      "why": "Phoebe hat sich vor die Bäuerin gestellt und das verrückte „nicht“ auf sich genommen. Fragt jemand nach den Schuhen im Wagenkasten, schwört Minnie, die hätte sie selbst für eine Armenhauslotterie gesammelt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:peregrine-rawdon",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vom Vater kennt sie alle Anschlusszüge. Wenn die Bahnsteigglocke unter den Dielen anschlägt, schreibt sie die Abfahrten in den Rand ihres Hefts."
+    },
+    {
+      "to": "villager:rose-rawdon",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für Mutter legt sie die fehlerfreie Abschrift ganz nach oben. Den ersten Penny hat sie ins Tintenfass fallen lassen, damit man das Geld bei der Arbeit hört."
+    },
+    {
+      "to": "villager:noah-rawdon",
+      "kind": "family",
+      "strength": 2,
+      "note": "Kann den Namen ihres Bruders schon mit allen Schnörkeln des Gemeindeschreibers. Auf der Rückseite seiner Urkunde hat sie gelernt, was ein Geiger kostet."
+    },
+    {
+      "to": "villager:eliza-eldred",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Eliza schenkte ihr den ersten Topf Druckerschwärze. Wenn der Pfarrer nach dem Flugblatt fragt, kann Minnie wahrheitsgemäß sagen, die Schwärze sei aus seinem eigenen Kamin."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "scheibe",
+      "kind": "place",
+      "name": "die Dachluke der Brückenschmiede",
+      "text": "Von hier sieht sie Markt und Hoftor zugleich. In der unteren Ecke sitzt noch die flache Nase, die Vater ihr beim ersten großen Streit ins beschlagene Glas gemalt hat. Er hat sie später mit dem Nagel nachgezogen.",
+      "strength": 5
+    },
+    {
+      "id": "tinte",
+      "kind": "object",
+      "name": "das Tintenfass mit dem Penny",
+      "text": "Mutter hat den Sprung im Hals des Fässchens mit Draht geflickt. Der Penny klimpert nur noch, wenn Minnie kräftig schüttelt. Sie zieht dazu die gute Schürze aus.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bogen hauchdünnes Papier, durch das man die Schrift der Seite darunter sieht",
+    "favourAsk": "Stell dich am Brunnen zwischen zwei Leser und lass dir von jedem den letzten Satz sagen. Merk dir bloß, wer den Lohn kriegt."
+  }
+}

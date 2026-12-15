@@ -1,0 +1,153 @@
+{
+  "tier": "core",
+  "name": "Rhoda Rudge",
+  "sex": "f",
+  "age": 23,
+  "trade": "Mälzerin",
+  "home": "Schlafnische über der Darre am Mühlgraben",
+  "faction": "faction:muehle",
+  "sect": "sect:fahrgaeste",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "schwesterfahrt",
+      "text": "Bot Gall das Braurezept der Rudges für eine undatierte Fahrkarte an. Erst als Rush wissen wollte, wem er im Wartesaal ein Abendbrot hinstellen solle, nannte sie ihre Schwester. Sie hat ihm Orpahs Napf gebracht. Auf die Frage, ob sie den Nachtzug denn selbst rufen wolle, ist sie heulend nach Hause gelaufen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:winifred-gall",
+        "villager:ezekiel-rush"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "eigenmalz",
+      "text": "Zweigt jede Nacht einen Teil der keimenden Gerste für ihre eigene Brauerei ab. Den ersten Sud ließ Wallace beim Gemeinderat probieren. Weil die Herren ihn zu jung fanden, kippte sie ihn in Orpahs ältestes Fass. Die Herren haben ihn am selben Abend noch einmal bezahlt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:wallace-sproat",
+        "villager:daniel-eldred"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zehrgeld",
+      "text": "Sammelt von den Fahrgästen im Bahnhof Geld für den Reiseproviant der 31 Toten. Bess sah beim Packen zu. Für jeden Toten kam eine Scheibe Brot in ein großes Stück Zeitung. Vom Rest der Sammlung ist die Pacht für Rhodas ersten Braukeller bezahlt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:bess-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Karte war für mich. Ich hab doch immer gesagt, dass ich zum Brauen aus dem Haus muss.",
+    "protects": "schwesterfahrt"
+  },
+  "quirks": [
+    {
+      "text": "Zieht nachts mit dem Finger eine Linie durch die keimende Gerste. Auf ihrer Seite wächst das eigene Malz. Wenn sie mit Orpah Streit hatte, hat die Schwester morgens kaum noch Platz für die Füße.",
+      "behaviour": "Fußspuren im Malz spart sie aus, wenn sie die Grenze neu zieht. Am nächsten Morgen stehen zwei Inseln in der Gerste. An der einen fehlt der halbe Absatz, genau wie am Stiefel des Abholers."
+    },
+    {
+      "text": "Legt sich vor Neumond mit dem Ohr auf den Malzboden und horcht, ob sie durchs Keimen hindurch schon den Zug hört. Zum Gang an den Bahnhof nimmt sie Orpahs schwere Schuhe. Sie übt, wie es ist, allein wieder heimzulaufen.",
+      "behaviour": "Die breiten Abdrücke auf dem Bahnsteig belasten die Schwester. Bittet man Rhoda, die Schuhe umzustülpen, kommt aus jedem eine Handvoll Gerste. Erst damit passen sie ihr."
+    }
+  ],
+  "voice": {
+    "syntax": "Fängt eine Bitte mit „bloß“ an und macht sie immer kleiner, bis man sie kaum noch hört.",
+    "favouriteWord": "Bloß ein bisschen.",
+    "tic": "Reibt ein Korn zwischen den Fingern, hält es ans Ohr und drückt es ganz vorsichtig wieder in die Reihe.",
+    "addressesInvestigatorAs": "Schlafmütze",
+    "sampleLines": [
+      "Bloß ein bisschen Platz, ja? So breit wie das Brett. Oder wie meine Hand.",
+      "Um 0:14 soll sie da sein. Ich weiß noch nicht mal, wie ich ihr sag, dass sie einen Mantel braucht.",
+      "Wenn’s ganz still ist, kannst du’s wachsen hören. Du musst bloß mit dem Atmen warten."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schlafmütze",
+    "nameStyle": "firstname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Bitte ganz leis."
+    ],
+    "suffixes": [],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "crude",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Schlüpft aus den großen Schuhen und schüttet weinend die Gerste auf den Tisch. Bei jedem Korn bittet sie den Ermittler, die Schwester vom Bahnhof fernzuhalten.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:wallace-sproat",
+      "cause": "Der Kellermeister ließ die Ratsherren über ihren ersten Sud lachen und verkaufte ihr am nächsten Morgen die ausgespuckte Kostprobe im Fläschchen. Als Lehrgeld, sagte er."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:orpah-rudge",
+      "why": "Hat im Streit schon oft gewünscht, Orpah wär fort. Als Rush zum ersten Mal nach ihr schickte, saß Rhoda bis zum Morgen vor der Tür ihrer Schwester und schickte jeden Boten weg."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:orpah-rudge",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die große Schwester hat sie auf dem Schemel stehen lassen, als die Männer die Darre besichtigten. Seitdem behauptet Rhoda, sie habe mit acht den ersten Sud abgenommen."
+    },
+    {
+      "to": "villager:ezekiel-rush",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Stand mit Rush bei Neumond am Bahnsteig. Im erleuchteten Abteil fuhr Orpahs blauer Napf mit dem Sprung am Rand vorüber. Im Wartesaal stand er noch genau da, wo Rhoda ihn hingestellt hatte."
+    },
+    {
+      "to": "villager:daniel-eldred",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Daniel hat ihr drüben am Kornspeicher eine trockene Ecke überlassen. Sobald bei ihm in der Stube das Wasser schwappt, steht sie schon mit dem Eimer draußen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "keim",
+      "kind": "place",
+      "name": "der warme Streifen über der Darre",
+      "text": "In diesem Stück Boden liegt ein Brett, unter das man die Füße schieben kann. In ihrem ersten Winter hat Orpah ihr hier die Zehen einzeln warm gerieben.",
+      "strength": 5
+    },
+    {
+      "id": "schild",
+      "kind": "object",
+      "name": "das kleine Emailschild",
+      "text": "„Rudge“ steht drauf und darunter kleiner „Brauerin“. Das Häkchen für ein zweites Schild hat sie noch nicht absägen lassen.",
+      "strength": 5
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Handvoll Sommergerste mit den langen Grannen, in ein trockenes Tuch geschlagen",
+    "favourAsk": "Hol den blauen Napf aus dem Wartesaal, ehe der Zug kommt. Halt ihn beim Vorbeifahren auf Höhe der Scheiben und vergleich die Sprünge."
+  }
+}

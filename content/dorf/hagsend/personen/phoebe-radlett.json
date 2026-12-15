@@ -1,0 +1,146 @@
+{
+  "tier": "core",
+  "name": "Phoebe Radlett",
+  "sex": "f",
+  "age": 38,
+  "trade": "Ährenleserin",
+  "home": "Wagenkasten am Stoppelfeld unterhalb des Dornhofs",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "schuhpfand",
+      "text": "Hat den Ährenleserinnen das Wort abgenommen, den Dornhof zu besetzen, sobald Marian die Schnitter um ihren Kornanteil bringt. Zum Handschlag gibt jede einen Schuh her. Phoebe hat schon ausgemacht, wer sich in die Küche setzt und wer auf die Truhe mit den Pachtbriefen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:minnie-rawdon",
+        "villager:roland-mowbray"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "saatbrot",
+      "text": "Hat drei Säcke von der gemeinsamen Nachlese in einer Kartoffelmiete vergraben. Die Frauen sollten während der Besetzung zu essen haben. Als sie im Winter um Brot baten, schwor Phoebe, der letzte Sack sei leer. Im Frühjahr wuchs der Weizen in drei sauberen Vierecken aus der Erde.",
+      "severity": 4,
+      "knownBy": [
+        "villager:daniel-eldred",
+        "villager:osmond-ridout"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab den letzten Sack vor euch allen ausgeschüttelt. Frag die Henne, die war mit dem Schnabel in jeder Ecke.",
+    "protects": "saatbrot"
+  },
+  "quirks": [
+    {
+      "text": "Beim ersten Verdacht auf Verrat zieht sie zwei ungleiche Schuhe zur Versammlung an. Links trägt sie den der Frau, die sie gewarnt hat, rechts den der Verdächtigen.",
+      "behaviour": "Nennt man die Eigentümerin des rechten Schuhs, stellt Phoebe sie zur Rede. Rät man links richtig, zieht sie die Beine unter den Rock und bricht die Versammlung ab."
+    },
+    {
+      "text": "Nimmt jeden, der bei ihr isst, für die Dauer der Mahlzeit in die Familie auf. Neben der Tür sitzt die Tante, auf dem Mehlsack der Vetter. Wer wiederkommt, behält seinen Platz.",
+      "behaviour": "Fragt man nach dem letzten Abend, bestreitet sie jeden Besuch. Bittet man sie, für die Tante mitzudecken, sagt sie, neben welchem Knecht die Tante gestern saß."
+    }
+  ],
+  "voice": {
+    "syntax": "Bietet mit ein paar leisen Worten Essen an. Das Unangenehme sagt sie in einem Zug, sobald der andere den Mund voll hat.",
+    "favouriteWord": "Nimm noch.",
+    "tic": "Streicht die Krümel bis auf einen zusammen. Den letzten schiebt sie über den Tisch.",
+    "addressesInvestigatorAs": "Vetter",
+    "sampleLines": [
+      "Nimm noch, Vetter. Deine Scheibe war an der einen Seite ganz Loch.",
+      "Kau erst mal. Ich will dir bloß sagen, dass du heut auf dem Platz von einem sitzt, der mich verraten hat.",
+      "Für zwei Tage reicht’s. Am dritten müssen wir bei der Bäuerin essen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Vetter",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hier, die weiche Seite."
+    ],
+    "suffixes": [
+      "Nimm noch."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Zieht beide Schuhe aus und setzt sich auf die Deichsel. Unter Tränen zählt sie die Haushalte auf, denen sie im Winter die Tür zugemacht hat. Beim dritten reicht sie dem Ermittler ihre eigene Brotration.",
+  "patience": 8,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:rose-rawdon",
+      "cause": "Seit Roses Flugblatt vor dem Hoftor hängt, werden die Frauen schon vom Stoppelfeld gejagt. Am ersten Abend trug Phoebe eine halbe Ähre heim, die ihr am Rock hing."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:minnie-rawdon",
+      "why": "Minnie hat den Frauen die Zeile über den Lohn so oft vorgelesen, bis auch die hinterste wusste, was ihr zustand. Phoebe behauptet, die Änderung sei von ihr."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:daniel-eldred",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Schuldet Daniel drei Säcke Saatweizen. Er hat ihr aus seinem Vorrat ersetzt, was im Frühjahr in der Miete aufging. Zur nächsten Ernte soll er es für die Hütten zurückbekommen."
+    },
+    {
+      "to": "villager:roland-mowbray",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Roland hat ihr die Truhe gezeigt. Sie hat ihm versprochen, dass beim Ausräumen der Brief über die Gemeindeweide zuerst in seine Hand kommt."
+    },
+    {
+      "to": "villager:dora-ackroyd",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Dora hat sie in der Lohnschlange vor den freien Platz gelassen. Seitdem bringt Phoebe das Brot für die Wartezeit mit. Ein Kanten bleibt bis zuletzt auf der Lücke liegen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "deichsel",
+      "kind": "place",
+      "name": "der Sitz auf der Deichsel",
+      "text": "Ihr Vater setzte sie hierhin, wenn der Wagen für die Heimfahrt voll war. Als sie den Kasten ohne Räder kaufte, hat sie um die Deichsel länger gefeilscht als um das Dach.",
+      "strength": 5
+    },
+    {
+      "id": "hinkel",
+      "kind": "animal",
+      "name": "Henne Hinkel",
+      "text": "Hatte als Küken in der hohlen Hand von Phoebes Mutter Platz. Seit Hinkel den Sprung aufs Bord nicht mehr schafft, hebt Phoebe sie abends hinauf.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein runder Laib mit einer dünnen Kruste, die sich mit zwei Fingern abziehen lässt",
+    "favourAsk": "Geh in die Dornhofküche und zähl die Näpfe für morgen. Schau unter die Bank, da stehen die für die Schnitter."
+  }
+}

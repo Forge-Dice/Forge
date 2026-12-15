@@ -1,0 +1,169 @@
+{
+  "tier": "core",
+  "name": "Margaret Nettleby",
+  "sex": "f",
+  "age": 20,
+  "trade": "Lämmerhirtin",
+  "home": "Verschlag am Lämmerstall des Kreidehofs",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "wunderlamm",
+      "text": "Nähte aus zwei tot geborenen Lämmern eins mit zwei Köpfen und zeigt es auf dem Markt als Warnung vor Crowles Damm. Zwei Schäfer haben die Missgeburt vor dem Gemeinderat bezeugt. Sie durften von oben in die Kiste sehen. Die Naht ist unten.",
+      "severity": 4,
+      "knownBy": [
+        "villager:pearl-nettleby",
+        "villager:oliver-nettleby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "mutterschafe",
+      "text": "Sah, wie Giles die angeblich gerissenen Schafe ihres Vaters forttrieb. Schob deren Lämmer den Mutterschafen einer alten Pächterin unter. Als die Kleinen groß genug waren, trieb Margaret alle Lämmer zum Kreidehof, auch die der Alten. Die verlor bei der nächsten Zählung ihr Weiderecht.",
+      "severity": 5,
+      "knownBy": [
+        "villager:giles-latchford",
+        "villager:phineas-nettleby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ein Schaf hat’s geworfen. Frag die Männer, die haben eigens nachgezählt, wie viele Schwänze hinten dran sind.",
+    "protects": "wunderlamm"
+  },
+  "quirks": [
+    {
+      "text": "Für einen Penny schlägt das Lamm alle vier Augen auf. Beim Namen Crowle tut es das umsonst. Dann tritt Margaret besonders kräftig auf die Leiste unterm Marktstand.",
+      "behaviour": "Spricht man nur von der Tochter des Müllers, fährt ihr Fuß schon herunter. Hebt man die Leiste an, bleiben drei Augen zu. Das vierte steht seit Pearls letzter Probe schief."
+    },
+    {
+      "text": "Macht bei jedem Streit um einen Wurf das Blöken der Mutter nach und hält die Hände wie zwei Ohren an den Kopf. Die Antwort muss aus dem richtigen Pferch kommen.",
+      "behaviour": "Bittet man sie um die Stimme der alten Grauen vom Moorweg, kommen auch die beiden gescheckten Lämmer aus dem Pferch. Die Pächterin hat sie seit der letzten Zählung gesucht."
+    }
+  ],
+  "voice": {
+    "syntax": "Laut genug für die letzte Reihe. Stellt eine Frage, wartet einen Schlag und gibt die Antwort für die ganze Reihe selbst.",
+    "favouriteWord": "Noch mal zählen!",
+    "tic": "Hält bei einer Zahl so viele Finger hoch, dass einer aus dem Publikum sie verbessern muss.",
+    "addressesInvestigatorAs": "Schreihals",
+    "sampleLines": [
+      "Wie viele Augen hat’s? Zwei? Wisch dir deine ab, dann zählen wir noch mal.",
+      "Den Penny kannst du behalten, Schreihals. Sag bloß, wer uns das Wasser auf die Weide gestellt hat.",
+      "Komm hinten rum. Hier vorn bin ich bis zum Mittag böse auf dich."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schreihals",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Alle näher ran!"
+    ],
+    "suffixes": [
+      "Auch hinten gehört?"
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "sitting",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Hebt das Lamm über den Kopf und fordert die beiden Schäfer auf, ihre Kreuze vor allen Leuten zu wiederholen. Dabei strafft sich die Schnur zur Fußleiste und reißt die Naht am Hals auf.",
+  "patience": 4,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:giles-latchford",
+      "cause": "Giles hat den Leuten am Markt den Preis für eine saubere Naht am Hals zugerufen. Dann erklärte er, am Kreidehof kämen selbst die Wölfe mit dem Nähkorb zur Welt."
+    },
+    {
+      "with": "villager:hamish-crowle",
+      "cause": "Als das Wasser stieg, holte er mit seinem Wagen zuerst die Zaunpfähle aus der Weide. Margaret trug die Lämmer einzeln bis vor seine Haustür. Er ließ sie draußen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:pearl-nettleby",
+      "why": "Die Kleine hält den Vorhang vor das Tier, sobald sich die Naht löst. Wer sich beim Aufseher beschwert, soll Margaret bei der Vorstellung ganz allein gesehen haben."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:miriam-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Oma hat ihr für den Markt den Stuhl mit der hohen Lehne abgetreten. Wenn Margaret vom Damm anfängt, stellt die Alte das Hörrohr mit dem Trichter zur Tür."
+    },
+    {
+      "to": "villager:phineas-nettleby",
+      "kind": "family",
+      "strength": 2,
+      "note": "Vater zählt seine Herde zweimal, ehe er ins Haus geht. Den zweiten Rundgang macht Margaret jetzt mit, damit kein Lamm auf die falsche Stimme hört."
+    },
+    {
+      "to": "villager:nora-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter hält das graue Garn bereit, wenn am Abend eine Naht drückt. Wem der Kragen gehört, wollte sie bisher bloß einmal wissen."
+    },
+    {
+      "to": "villager:oliver-nettleby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Bruder hat die Wolle an beiden Hälsen gleich kurz geschoren. Danach suchte er einen halben Tag allein nach einem bestimmten schwarzen Haar."
+    },
+    {
+      "to": "villager:pearl-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die kleine Schwester hat den linken Kopf getauft, sie den rechten. Um den Bauch haben sie gewürfelt."
+    },
+    {
+      "to": "villager:theodora-yeo",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Theodora gab ihr den breiten Marktkorb zum Tragen des Lamms. Margaret überlässt ihr dafür das lange Ufergras am Kreidehof."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "doppel",
+      "kind": "object",
+      "name": "das Lamm mit den zwei Köpfen",
+      "text": "Der linke Kopf heißt Ja, der rechte Aber. Im Bauch klappert der erste Penny, den Pearl bei der Vorstellung verdient hat. Margaret würde eher die ganze Kasse hergeben.",
+      "strength": 5
+    },
+    {
+      "id": "steig",
+      "kind": "place",
+      "name": "der schmale Aufstieg zur Schurtenne",
+      "text": "Bei Hochwasser lagen hier die Tiere nebeneinander, mit den Nasen auf der nächsthöheren Stufe. Die unterste ist von ihren Zungen ganz glatt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "vier gleich große schwarze Glasknöpfe mit Ösen auf der Rückseite",
+    "favourAsk": "Stell dich am Markttag hinter den Fallensteller und ruf beim dritten Wolfsbild laut, dass du den Hund schon kennst."
+  }
+}

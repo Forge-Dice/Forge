@@ -1,0 +1,175 @@
+{
+  "tier": "core",
+  "name": "Susan Wetherell",
+  "sex": "f",
+  "age": 30,
+  "trade": "Eierhändlerin",
+  "home": "Hinterhaus des Eckladens am Marktbrunnen",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "frischgelegt",
+      "text": "Verkauft die Eier vom Kesselhof als frisch gelegt, obwohl es nachts schon im Korb piepst. Eine Kundin brachte ihr am Morgen sieben Küken aus dem letzten Dutzend zurück. Susan bat sie, mit den Schalen wiederzukommen. Sonst könne sie doch den Hof nicht feststellen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:mabel-ormiston",
+        "villager:tobias-wetherell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "geburtsgeld",
+      "text": "Hat beim Armenrat die Geburtsurkunden für die Küken vorgelegt. Auf den Scheinen steht jeweils ein Vorname, der Tag und der Stempel des Marktaufsehers. Für die ersten sechs bekam sie das Wochengeld für Wöchnerinnen. Sie hat es den Frauen gebracht, deren Männer den Lohn in die Schänke tragen. Jetzt soll sie mit allen sechsen vor dem Rat erscheinen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:theodore-twigg",
+        "villager:tobias-wetherell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "kaeufertisch",
+      "text": "Lud zwei von Unas Freiern zum Eierfrühstück und ließ den dritten durch die Hintertür ein. Während die Herren ihre Kaufbriefe verglichen, steckte sie Una die Anzahlung des Mannes mit dem Koffer zu. Im Milchtopf blieb das Geld liegen, bis alle drei aus dem Haus waren.",
+      "severity": 4,
+      "knownBy": [
+        "villager:una-wetherell",
+        "villager:solomon-wetherell"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Schau, jedem von den sechsen hab ich am ersten Tag ein Häubchen aufgesetzt. Soll ich dir etwa alle zum Herzeigen aus dem Warmen holen?",
+    "protects": "geburtsgeld"
+  },
+  "quirks": [
+    {
+      "text": "Schlüpft ihr in der Schürze ein Küken, trägt sie es zum Marktaufseher und verlangt von ihrem Mann eine eigene Geburtsurkunde. Beim Stempeln muss er die Tischglocke mit der Hand dämpfen.",
+      "behaviour": "An den winzigen Abdrücken neben dem Stempel unterscheidet man die sechs falschen Anträge von den echten. Fragt man nach den Namen, holt Susan der Reihe nach die passenden Häubchen hervor."
+    },
+    {
+      "text": "Schiebt bei jedem Geschäft ein Ei in den Muff des Käufers und verlangt beim Abschied, er solle nachfühlen, ob es ihm noch gut geht. Wer keinen Muff hat, muss die Hände falten.",
+      "behaviour": "Hebt man die Hände ans Ohr, nimmt sie einem das Ei gleich wieder weg und tauscht es gegen eins aus dem Korb unterm Tisch. Nur aus diesem zweiten Korb hört man den ganzen Vormittag keinen Laut."
+    }
+  ],
+  "voice": {
+    "syntax": "Beruhigt den anderen und führt an seiner Hand vor, wie vorsichtig er sein muss. Spricht die kleinsten Wörter mit der größten Sorgfalt aus.",
+    "favouriteWord": "Ganz lassen.",
+    "tic": "Hält beim Zuhören den Kopf schief, als täte sich etwas in der Schale.",
+    "addressesInvestigatorAs": "mein Herz",
+    "sampleLines": [
+      "Gib mir die Hand, mein Herz. Hohl machen. So hab ich Tobias auch gekriegt.",
+      "Leise mit der Glocke. Sie weiß doch noch gar nicht, dass sie heute Geburtstag hat.",
+      "Du kriegst dein Geld zurück. Lass mir nur das kleine Gelbe noch bis morgen."
+    ]
+  },
+  "voiceRules": {
+    "address": "mein Herz",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Mach die Hand hohl."
+    ],
+    "suffixes": [
+      "Schön vorsichtig."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "violence",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt die sechs Häubchen aus der Schürze. Sagt, wo vom Wochengeld Kohlen gekauft wurden und wo Brot. Den letzten Namen flüstert sie in die Hand des Ermittlers und klappt ihm die Finger darüber zu.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:uriah-sherratt",
+      "cause": "Uriah nahm einer Toten bei der letzten Pfändung auf dem Markt das Wolltuch vom Kopf. Susan hatte es ihr für die Aufbahrung geschenkt. Als der Wagen zurücksetzte, bot er ihr das Tuch zum Rückkauf an."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:una-wetherell",
+      "why": "Wenn die Freier den Koffer suchen, sollen sie bloß den leeren Milchtopf finden. Susan will lieber die ganze Anzahlung abstottern, als zu sagen, mit welcher Kutsche Una fortwill."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:vincent-wetherell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Großvater ihres Mannes schneidet aus den Enden der Seifenhäuser Häuschen für die Küken. Eins hat eine Tür zum Fortgehen auf der Rückseite."
+    },
+    {
+      "to": "villager:solomon-wetherell",
+      "kind": "family",
+      "strength": 2,
+      "note": "Ihr Schwiegervater hat sie die Anzahlung des dritten Freiers nachrechnen lassen. Sie hat sich die Zahl auf eine Eierschale geschrieben und ihm die Seite wiedergegeben."
+    },
+    {
+      "to": "villager:tobias-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Mann unterschreibt jeden Schein. Den ersten hat er in die Tasche gesteckt und am Abend gefragt, ob der kleine Kerl mit der krummen Zehe schon steht."
+    },
+    {
+      "to": "villager:una-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Schwägerin zeigt ihr beim Nähen der kleinen Hauben, wie man das Geld für eine ganze Reise in der Krempe unterbringt."
+    },
+    {
+      "to": "villager:wesley-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihrem Sohn kocht sie zum Frühstück nur noch Grütze. Er kennt inzwischen die Namen sämtlicher Eier auf dem Herd."
+    },
+    {
+      "to": "villager:mabel-ormiston",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Mabel nimmt die Küken mit den abgelaufenen Wochenzetteln auf den Kesselhof zurück. Das nächste Gelege bekommt Susan für einen Korb voll Hafer."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "herr",
+      "kind": "animal",
+      "name": "Hahn Herr Tobias",
+      "text": "Im Schein steht nur Tobias. Das „Herr“ kam dazu, weil auf ihren Ruf immer der Falsche zur Tür hereinspaziert kam.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "nest",
+      "kind": "object",
+      "name": "der Muff mit dem gelben Futter",
+      "text": "Den trug Susan an dem Wintertag, als Tobias ihr zum ersten Mal den Stand aufbaute. In den löchrigen Pelz hat ihr Una eine warme zweite Tasche gesetzt. Hier ist Herr Tobias geschlüpft.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück gelben Flanell, aus dem sich sechs kleine Hauben schneiden lassen",
+    "favourAsk": "Frag beim Armenrat nach, ob sie den kleinen Tobias schon gestrichen haben. Wenn sie nach dem Vater fragen, sagst du bloß, er steht jeden Morgen um vier auf."
+  }
+}
