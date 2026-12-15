@@ -1,0 +1,182 @@
+{
+  "tier": "core",
+  "name": "Abel Ackroyd",
+  "sex": "m",
+  "age": 73,
+  "trade": "Schrankenwärter",
+  "home": "Wärterhaus am Übergang zur Mühle",
+  "faction": "faction:bahnleute",
+  "sect": "sect:fahrgaeste",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "freie-strecke",
+      "text": "Hielt Silas Tredwell in der Unglücksnacht eine Stunde an der Schranke fest, weil Rush die Strecke nicht freigab. Im Gegenbuch steht die freie Strecke in Abels Hand. Er trug sie morgens nach und zog die Zeit um eine Stunde vor.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ezekiel-rush"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "riechsalz",
+      "text": "Roch Rushs Schnaps schon bei Dienstantritt und schickte den Mann heim, der ihn hätte vertreten können. Für den freien Abend hatte dessen Frau Abel zwei Karten für die Kegelbahn zugesteckt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:beatrice-ackroyd",
+        "villager:cecily-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "erste-fuhre",
+      "text": "Lässt die Fahrgäste ihre Bündel im Arztwagen verstecken. Zur Morgenvisite liegen sieben Sonntagsanzüge im Flur von Leuten, die angeblich in Arbeitszeug verreist sind.",
+      "severity": 3,
+      "knownBy": [
+        "villager:clement-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Doktor ist durch, kaum dass er geklingelt hat. Die Uhrzeit hat er mir noch selber zugerufen.",
+    "protects": "freie-strecke"
+  },
+  "quirks": [
+    {
+      "text": "Lässt morgens als Ersten nur den Doktor über den Damm. Hat der keinen Kranken, weckt Abel ihn und zeigt ihm seine Zunge.",
+      "behaviour": "Wer vor dem ersten Wagen auf der Mühlenseite war, hat dort übernachtet oder einen anderen Übergang benutzt. Abel verbürgt sich für die Reihenfolge."
+    },
+    {
+      "text": "Stellt beim Kegeln die neun Kegel so hin, wie die Wartenden damals standen. Vor dem Wurf muss einer den Arzt beiseitenehmen.",
+      "behaviour": "Schiebt man den Doktor an die falsche Stelle, stellt Abel die ganze Schlange nach und verrät, wer neben ihm das Gespräch mit Rush gehört hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Benennt die Fahrtrichtung. Dann kommt die Entscheidung in zwei Wörtern.",
+    "favouriteWord": "Abwarten.",
+    "tic": "Schnappt bei jedem Nein die Uhr zu.",
+    "addressesInvestigatorAs": "Durchreisender",
+    "sampleLines": [
+      "Zur Mühle? Abwarten. Der Doktor schläft noch.",
+      "Der da will zurück. Das hätt er sich auf der Hinfahrt überlegen können."
+    ]
+  },
+  "voiceRules": {
+    "address": "Durchreisender",
+    "nameStyle": "surname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Hinter den Strich."
+    ],
+    "suffixes": [
+      "Bleibt unten."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Holt eine zweite Uhr aus dem Schubfach. Behauptet, der Doktor habe Ortszeit gehabt, und verlangt einen Uhrmacher als Zeugen.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:basil-ainger",
+      "cause": "Basil hat sein verfrühtes Freizeichen für den Unglücksbericht abgeschrieben und ihm die Abschrift in Rechnung gestellt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ezekiel-rush",
+      "why": "Wenn Rush drankommt, muss er erklären, warum er einen Betrunkenen an der Weiche ließ."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ezekiel-rush",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Beide haben dieselbe Stunde zu viel Dienst im Buch. Nur einer von ihnen kann die Ablösung gewesen sein."
+    },
+    {
+      "to": "villager:beatrice-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Beatrice ist seine Frau. Bei jeder Ablösung grüßt er sie mit der Mütze, auch nachts im Bett."
+    },
+    {
+      "to": "villager:clement-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Sein Sohn soll die Schranke erben. Hat ihm den Griff schon auf Handbreite abgedrechselt."
+    },
+    {
+      "to": "villager:dora-ackroyd",
+      "kind": "family",
+      "strength": 2,
+      "note": "Seiner Schwiegertochter traut er kein Wort, seit sie ihm den Zollstock mit zwei kurzen Enden zurückgab."
+    },
+    {
+      "to": "villager:ada-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Spart die Samtreste vom Griff der Schranke für seine Enkelin auf."
+    },
+    {
+      "to": "villager:ernest-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Für den Enkel hat er eine zweite, gänsehohe Schranke gebaut."
+    },
+    {
+      "to": "villager:emmie-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Emmie darf die Kurbel drehen. Er hält die Hand darunter und nennt sich Hilfskraft."
+    },
+    {
+      "to": "villager:kezia-gawber",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Er hat die Wahrheit über die gängige Klinke verschluckt, sie die über den wartenden Arzt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kurbel",
+      "kind": "object",
+      "name": "die Porzellankurbel",
+      "text": "Beatrice hat den Sprung mit ihrem ersten Ehering gefasst. Bei jeder Umdrehung läuft ihm das Gold durch die Hand.",
+      "strength": 5
+    },
+    {
+      "id": "uebergang",
+      "kind": "place",
+      "name": "der weiße Strich vorm Schlagbaum",
+      "text": "Hier stand er, als Beatrice ihm den Antrag machte. Sie durfte noch am selben Abend ohne Halt durch.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Töpfchen Knochenfett für die Kurbel",
+    "favourAsk": "Hol beim Doktor den Besuchszettel der Unglücksnacht und lies mir die Abfahrtszeit vor."
+  }
+}

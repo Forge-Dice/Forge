@@ -1,0 +1,174 @@
+{
+  "tier": "core",
+  "name": "Kezia Gawber",
+  "sex": "f",
+  "age": 38,
+  "trade": "Schrankenwärterwitwe",
+  "home": "Bahnwärterhäuschen am Torfweg",
+  "faction": "faction:bahnleute",
+  "sect": "sect:fahrgaeste",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "nicht-oeffnen",
+      "text": "Hielt in der Unglücksnacht die Klinke fest, bis draußen einer aufhörte, um Einlass zu betteln. Es war ihr Mann. Sie hatte Angst vor dem, was noch hinter ihm im Nebel pfiff. Bei der Witwenkasse sagte sie, sie hätte bloß einen Fremden rufen hören.",
+      "severity": 5,
+      "knownBy": [
+        "villager:abel-ackroyd",
+        "villager:charles-cripps"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "pfand",
+      "text": "Hat für die Fahrgäste den Namen des Mannes von ihrem Schein auf eine neue Karte übertragen. Sie hofft, ihn bei der Kontrolle noch einmal durch die Scheibe zu sehen. Bei Neumond hört sie seine Bitte aus dem Gepäcknetz, auch wenn sie auf dem Bahnsteig bleibt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ezekiel-rush",
+        "villager:bess-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Tür war vom Regen aufgequollen. Ich hab gezogen, bis die Nägel krumm waren. Von draußen hat niemand geholfen.",
+    "protects": "nicht-oeffnen"
+  },
+  "quirks": [
+    {
+      "text": "Hängt bei Neumond jede Tür aus, auch die vom Ofen. Nur die Klinke vom Unglücksabend trägt sie bis zum Morgen bei sich.",
+      "behaviour": "Ist der Schrank offen, sieht man, wie der Riegel von Hand hinter der Klinke gehalten wurde. Bei einem Versuch schiebt sie unwillkürlich den Daumen in dieselbe Mulde."
+    },
+    {
+      "text": "Übt mit den Nachbarn das Anklopfen ihres Mannes. Ein schneller Doppelschlag und einer mit der flachen Hand. Stimmt es, bittet sie den Besucher an seinen Platz.",
+      "behaviour": "Dort hört man durch die dünne Wand das Rufen vom Übergang. Man kann prüfen, ob sie den Hilferuf für einen Streckenruf halten konnte."
+    }
+  ],
+  "voice": {
+    "syntax": "Bittet den Besucher mehrfach herein. Lässt vor dem dritten Satz eine Pause für Antwort.",
+    "favouriteWord": "Es ist offen.",
+    "tic": "Hält die Hand mit gespreizten Fingern wie um einen Türgriff.",
+    "addressesInvestigatorAs": "Ankömmling",
+    "sampleLines": [
+      "Komm rein, auch wenn ich gar nichts sage. Dann erst recht.",
+      "Ich kann ihn am Klopfen erkennen. Magst du’s versuchen? Nein, lieber morgen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Ankömmling",
+    "nameStyle": "firstname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Es ist offen."
+    ],
+    "suffixes": [
+      "Geh ruhig durch."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Hängt die Haustür aus und legt sich neben das Holz. Spricht die Bitte ihres Mannes so genau nach, dass man auch den Kosenamen hört.",
+  "patience": 6,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "afflicted",
+  "feuds": [
+    {
+      "with": "villager:charles-cripps",
+      "cause": "Charles behielt die Tasche eines Mannes, der eingestiegen ist. Kezia hörte den Fahrgast noch einmal ums Öffnen bitten."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ivy-gawber",
+      "why": "Solange Ivy im Stichhaus wohnt, hört sie das Klopfen nicht. Kezia bringt ihr die Schulbücher, bevor am Bahnhof das Licht angeht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:abel-ackroyd",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Abel hat beim Abholen der Klinke nach dem Unglück gesehen, dass das Schloss gängig war. Sie weiß, wie lange der Arzt gewartet hat."
+    },
+    {
+      "to": "villager:gideon-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Wenn sie sich nachts fürchtet, zählt sie die Nägel, die der Vater an der Schwelle eingeschlagen hat."
+    },
+    {
+      "to": "villager:harriet-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Gibt der Mutter das Geld aus der Witwenkasse. Fragt jedes Mal nach, ob davon im Stichhaus schon eine Tür repariert ist."
+    },
+    {
+      "to": "villager:lettice-gawber",
+      "kind": "family",
+      "strength": 3,
+      "note": "Lettice weiß den stillen Weg zum Stichhaus, auf dem ihr kein Bahnmann begegnet."
+    },
+    {
+      "to": "villager:henry-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat für den Bruder vor dem Müller ausgesagt, wie schlimm der Regen am Wärterhaus war."
+    },
+    {
+      "to": "villager:james-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Kezias Sohn kann im ganzen Dorf so laut wie sein Vater rufen. Am Wärterhaus bittet sie ihn jedes Mal zu flüstern."
+    },
+    {
+      "to": "villager:ivy-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Sieht die Tochter am liebsten auf der letzten Bank, von wo aus sie ihr im Vorbeigehen noch eine Hand hinhalten kann."
+    },
+    {
+      "to": "villager:simon-upton",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Aus Sicht von Simon Upton: Für drei Abende am Seil schuldet Kezia ihm noch je einen Penny. Er ist der Einzige, den ihre offene Tür vom Kassieren abhält."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "klinke",
+      "kind": "object",
+      "name": "die schmale Messingklinke",
+      "text": "Ihr Mann hat den Griff um eine Handbreit versetzt, weil ihr der Schlüsselbund früher ans Knie schlug. Sie hält ihn heute noch auf der alten Höhe.",
+      "strength": 5
+    },
+    {
+      "id": "kueche",
+      "kind": "place",
+      "name": "die Schwelle der Wärterküche",
+      "text": "Auf der Innenseite ist die Stelle hell geblieben, wo er abends die Schuhe auszog. Beim Wischen spart sie beide Füße aus.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Paar Schlaufen aus weichem Leder zum Einhängen der Ofentür",
+    "favourAsk": "Stell dich an die Schranke und klopf wie damals. Ruf erst beim dritten Mal, dass du es bist."
+  }
+}

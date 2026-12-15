@@ -1,0 +1,147 @@
+{
+  "tier": "core",
+  "name": "Quentin Poynder",
+  "sex": "m",
+  "age": 28,
+  "trade": "Landvermesser",
+  "home": "Zimmer über dem Torbogen zum Dornhof",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "aussendienst",
+      "text": "Seit er eines Morgens kahl aufwachte, schickt er zu jedem Ortstermin Gilbert Haxby, der ihm schon auf dem Schulbild zum Verwechseln ähnlich sah. Zwei Schilling am Tag, das Haarteil liefert der Barbier. Als die Trauergäste in den Pferch gerieten, hat der Steinmetz sogar im Heft eines Kindes mit Quentins Namen unterschrieben.",
+      "severity": 5,
+      "knownBy": [
+        "villager:gilbert-haxby",
+        "villager:pearl-nettleby",
+        "villager:wilfred-woolgar"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "breitseite",
+      "text": "Schickt den Steinmetz mit einer Messkette aufs Feld, die nach dem zehnten Glied einen Ring zu viel hat. Auf der Zeichnung für den Rat bringt er so die alte Tränke des Kreidehofs diesseits der neuen Grenze unter. Matthew hat ihm dafür das Zimmer überm Torbogen auf Lebenszeit überlassen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:gilbert-haxby",
+        "villager:matthew-mowbray"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich geh jeden Rain persönlich ab. Der Mann mit der Kette ist mein Gehilfe. Er geht hinter mir und sammelt die Pflöcke ein.",
+    "protects": "aussendienst"
+  },
+  "quirks": [
+    {
+      "text": "Lässt seinen Doppelgänger morgens durchs taufeuchte Gras gehen und misst die Schrittlänge nach. Weicht sie auch nur um einen Zoll ab, schickt er den Mann zurück ins Bett.",
+      "behaviour": "Am Morgen einer misslungenen Probe gibt es keinen Ortstermin. Liegt trotzdem ein beglaubigtes Maß vor, hat Quentin es oben am Schreibtisch erfunden."
+    },
+    {
+      "text": "Legt beim Zubettgehen ein nasses Blatt Seidenpapier über den Kopf, um jedes nachgewachsene Haar gleich beim Durchstoßen zu erwischen. Bewahrt die Blätter zwischen seinen Karten auf.",
+      "behaviour": "Auf dem ersten Blatt mit Löchern haftet die noch feuchte Tusche einer zweiten Grenzlinie. Legt man es auf die Zeichnung für den Rat, läuft die Linie mitten durch die Tränke."
+    }
+  ],
+  "voice": {
+    "syntax": "Verlangt, dass der Frager die ungenauen Wörter streicht. Gibt Entfernungen viel bereitwilliger an als Namen.",
+    "favouriteWord": "Ungefähr?",
+    "tic": "Misst mit dem gespreizten Daumen den Abstand zwischen sich und der Tür.",
+    "addressesInvestigatorAs": "Herr Beisitzer",
+    "sampleLines": [
+      "Wie weit ist bei Ihnen „gleich nebenan“? Bei uns reicht das für eine Weide und den halben Nachbarn.",
+      "Einen Zoll zu kurz. Wieder hinlegen, Haxby. Wir versuchen’s morgen mit dem anderen Fuß.",
+      "Der Herr hat Haare. Ich hatte Haare. An welcher Stelle haben Sie jetzt zwei Herren?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Beisitzer",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Einen Augenblick fürs Maß."
+    ],
+    "suffixes": [
+      "Auf den Zoll."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Rückt zwei Stühle nebeneinander und legt die Tageslöhne auf den einen. Nimmt selbst auf dem anderen Platz. Gesteht jeden fremden Gang, besteht aber darauf, dass der Ermittler beide Männer im Sitzen vergleicht.",
+  "patience": 6,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:oliver-nettleby",
+      "cause": "An dem Morgen ohne Haare lag am Bett noch die gelbe Kreide, mit der Oliver den Schafen nach der Schur einen Strich über den Rücken zieht. Quentin hatte den Strich im Nacken."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:gilbert-haxby",
+      "why": "Gilbert kann seine Unterschrift bis zum Klecks. Ihn vor Gericht aufrufen zu lassen hieße, dem Richter einen zweiten Landvermesser anzubieten. Der wäre billiger."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:gilbert-haxby",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Zum Abstecken der neuen Grabreihe trug Gilbert den geliehenen Scheitel. Den weißen Staub vom letzten Grabstein brachte er an der Jacke mit in den Pferch."
+    },
+    {
+      "to": "villager:matthew-mowbray",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Die Überlassung der Torstube ist bezahlt, sobald die Tränke zum Dornhof zählt. Bis dahin steht jeden Abend ein Eimer Wasser als Erinnerung vor der Tür."
+    },
+    {
+      "to": "villager:wilfred-woolgar",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Schuldet dem Barbier den zweiten, von innen gepolsterten Scheitel. Den ersten gab Oliver voller Erbitterung im Schafstall ab."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "wiese",
+      "kind": "place",
+      "name": "der schmale Rasen unter dem Torbogen",
+      "text": "Vom Tor bis an die Mauer ging Vater zwölf Schritte, Quentin als Junge vierundzwanzig. In den letzten Pflasterziegel haben beide vor dem Brennen ihren Absatz gedrückt.",
+      "strength": 5
+    },
+    {
+      "id": "kette",
+      "kind": "object",
+      "name": "die Messkette mit dem fremden Ring",
+      "text": "Jedes zehnte Glied hat sein Vater aus Messing einsetzen lassen. Den neuen Ring kann Quentin mit geschlossenen Augen fühlen und tut es bei jeder Gelegenheit.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gift"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Futteral aus weichem Leder für die Messkette",
+    "favourAsk": "Geh vom Friedhof bis zum Pferch und frag die Hütehilfe, mit welcher Hand der Herr in ihr Heft geschrieben hat."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "tier": "core",
+  "name": "Ursula Vickers",
+  "sex": "f",
+  "age": 54,
+  "trade": "Schornsteinfegerin",
+  "home": "Häuschen beim Gasbehälter hinter der Wachstube",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "silber",
+      "text": "Mauerte die Nische zu, in der Vantry den silbernen Abendmahlskelch vor den Gläubigern versteckt hatte. Er zahlte keinen Penny für die Arbeit. Jeden Monat nimmt sie dem Opferstock den Betrag ab, der dem Küster fürs Silber fehlt, und teilt mit ihm.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hosea-vantry",
+        "villager:dorcas-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schwarzarbeit",
+      "text": "Verkaufte Eliza den Ruß aus Vantrys Kamin für den Streikaufruf. Auf den alten Liedblättern wollte die Wache den Drucker am Ruß erkennen. Ursula schwor vor dem Rat, nur aus der Lokwerkstatt käme so ein feines Schwarz.",
+      "severity": 4,
+      "knownBy": [
+        "villager:eliza-eldred",
+        "villager:james-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "brandtag",
+      "text": "Entdeckte im Schutt der Hütte die Gürtelschnalle des Brandstifters. Sagte Titus, wer sie beim letzten Fegen getragen hatte. Nach dessen Sturz in den Bruch hat sie die Schnalle an den Sonntagsgürtel ihres Mannes genäht.",
+      "severity": 4,
+      "knownBy": [
+        "villager:titus-vickers"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Nische? Hab ich selber leer gefegt. Die ist offen wie ein Scheunentor, kannst ja raufklettern.",
+    "protects": "silber"
+  },
+  "quirks": [
+    {
+      "text": "Gibt jedem Schornstein vor dem Kehren einen Kuss. Am Pfarrhaus bleibt ihr Mund sauber. Sie küsst dort nur den weißen Stein, hinter dem der Kelch steht.",
+      "behaviour": "Bittet man sie nach dem Abstieg um ein Lächeln, fehlt der schwarze Rand. Oben bleibt ein heller Abdruck von ihrer Lippenpomade auf dem frischen Kalk."
+    },
+    {
+      "text": "Lässt die Hausleute vor der Arbeit unten im Herd einen Streit vom Vorabend wiederholen. Sie will hören, ob der Zug bis übers Dach geht.",
+      "behaviour": "Was einer auslässt, ruft sie von oben wortgetreu herunter. Stellt man sich in den Hof zwischen zwei Häusern, hört man, aus welchem zweiten Kamin sie am Abend mitgehört hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Ruft auch am Tisch wie vom First. Beantwortet Fragen, indem sie dem anderen einen Platz zuweist, von dem aus er es selber sieht.",
+    "favouriteWord": "Guck rein.",
+    "tic": "Wischt sich den Mund am Unterarm ab und prüft das Ergebnis beim Sprechen.",
+    "addressesInvestigatorAs": "Stubenhocker",
+    "sampleLines": [
+      "Stell dich unter den Schlot. Wenn ich dich von hier aus noch fluchen hör, hast du den Kopf weit genug drin.",
+      "Was soll ich mit deinem Glück, Stubenhocker? Zahl mir die Leiter, die ich dafür rauf muss.",
+      "Der Herr Pfarrer heizt mit Gottes Wort. Brennt gut, seit sie die Noten dazugedruckt haben."
+    ]
+  },
+  "voiceRules": {
+    "address": "Stubenhocker",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Zur Seite!"
+    ],
+    "suffixes": [
+      "Guck rein."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Stellt sich in die offene Feuerstelle und brüllt hinauf, der Pfarrer solle seinen verdammten Kelch selber holen. Die Antwort kommt von Dorcas unterm Dach.",
+  "patience": 4,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:theophilus-upton",
+      "cause": "Der Küster steckt seinen Anteil aus dem Opferstock ein und stellt ihr vor den Gläubigern die Taschen auf links. Den letzten halben Schilling hat er dabei gleich noch einmal kassiert."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:titus-vickers",
+      "why": "Er ist nach dem Brand dreimal in die Hütte zurück, um ihren Hund zu holen. Vom Bruch würde sie selbst dann schweigen, wenn man ihr die Schnalle vorlegte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:titus-vickers",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihrem Mann hat sie die alte Klinke aus der Asche gezogen. Beim Anbauen musste er sie halten, weil Ursula erst bei der dritten Schraube wieder etwas sah."
+    },
+    {
+      "to": "villager:stephen-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihren Ältesten lässt sie vor der eigenen Haustür die Stunde rufen, auch wenn sie ihn durchs Fenster schon zum Essen hereingebeten hat."
+    },
+    {
+      "to": "villager:violet-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Schwiegertochter hat ihr aus alten Unterröcken ein Tuch fürs Haar genäht. Im Rauchfang vom Arrest macht sie damit am Mittwoch das kleine Fenster blind."
+    },
+    {
+      "to": "villager:sam-vickers",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Jüngster kommt mit, wenn unten im Haus kein Mensch zum Streiten ist. Er kann den Pfarrer und den Küster gleichzeitig."
+    },
+    {
+      "to": "villager:eliza-eldred",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Für die erste Auflage hat Eliza ihr einen weißen Ofen in den Ruß gemalt, mit Ursula als Hausherrin. Der Pfarrer glaubt, das sei das Zeichen der Innung."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "leiter",
+      "kind": "object",
+      "name": "die Leiter mit der krummen Sprosse",
+      "text": "Titus machte ihr die Sprosse aus der Lehne ihres Küchenstuhls, als sie nach dem Brand die Arbeit wieder aufnahm. Am Mittag setzt sie sich noch immer auf ihren Stuhl.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "kraehe",
+      "kind": "animal",
+      "name": "Dohle Pastorin",
+      "text": "Fliegt ihr mit einem Stück Kalk im Schnabel voraus. Bei der Predigt sitzt sie auf dem Schallbrett und lässt den Kalk fallen, wenn Ursula nickt.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Dose Lippenpomade mit Honig und einer Schraubkappe",
+    "favourAsk": "Lass den Küster seine letzte Lohnabrechnung neben die Einnahmen aus dem Opferstock legen und merk dir, was ihm fürs Silber fehlt."
+  }
+}

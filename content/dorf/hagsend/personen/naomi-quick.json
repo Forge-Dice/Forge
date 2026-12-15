@@ -1,0 +1,178 @@
+{
+  "tier": "core",
+  "name": "Naomi Quick",
+  "sex": "f",
+  "age": 46,
+  "trade": "Bäckerin",
+  "home": "Backhaus in der Mühlgasse",
+  "faction": "faction:muehle",
+  "sect": "sect:waage",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "einsatz",
+      "text": "Nimmt hinter dem Mehltrog Wetten auf die nächste Verhaftung an. Beim Abholen der Semmeln legt Watkin ihr die frischen Haftbefehle auf die Theke. Damit kennt sie die Namen vor dem letzten Einsatz. Einmal hat sie einem Mann die Kaution aus der Wettkasse vorgestreckt, damit er am nächsten Morgen noch einmal mitspielen konnte.",
+      "severity": 5,
+      "knownBy": [
+        "villager:philip-quick",
+        "villager:watkin-sykes"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zehnte",
+      "text": "Wenn die Kasse eine Auszahlung nicht verträgt, nennt sie dem Müller beim Wiegen die Namen von Marians aufmüpfigen Ährenleserinnen. Eine davon saß wegen angeblich gestohlenen Korns eine Woche ein. Auf diese Festnahme hatte außer Naomi niemand gesetzt. Die Frau weiß noch, wer ihr das Korn als Lohn gab.",
+      "severity": 5,
+      "knownBy": [
+        "villager:marian-mowbray",
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "vorrat",
+      "text": "Brachte dem Vater zwei Tage vor dem Urteil Dunnages Bestellung für Jonahs Hinrichtung samt dem Geld aus der Wache mit. Vom bezahlten Brot behielt sie einen Korb zurück und verkaufte ihn noch auf dem Weg zum Galgen ein zweites Mal. Als der Fotograf kam, schob sie Ralph den Sack mit der Quittung in die Hände.",
+      "severity": 4,
+      "knownBy": [
+        "villager:martha-quick",
+        "villager:ralph-quick"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich back jeden Morgen einen andern Spitzbuben. Am Sonnabend darf sich der Herr Wachtmeister einen aussuchen. Gewettet wird hier bloß aufs Wetter.",
+    "protects": "einsatz"
+  },
+  "quirks": [
+    {
+      "text": "Stellt den Favoriten für die nächste Verhaftung morgens aus Teig ins Fenster, mit Rosinen für die Augen und hinter Gittern aus Zucker. Nach einem Freispruch kriegt er ein wenig Puder auf die Perücke.",
+      "behaviour": "Wer früh genug von der Straße zusieht, kann die beiden Gesichter vergleichen, zwischen denen sie wählt. Die Figur, die nach Watkins Besuch verschwindet, steht bis abends beim Altbrot."
+    },
+    {
+      "text": "Verlangt bei der Auszahlung vom Gewinner ein Pfund seiner guten Hand auf der Brotwaage. Er soll wissen, wie schwer er am Glück zu tragen hat.",
+      "behaviour": "Solange die Hand auf der Schale liegt, holt Naomi das Wettbuch und lässt den Gewinner mit der anderen quittieren. Bittet man Watkin, das Brot für die Wache mit links zu quittieren, erkennt man das krumme W vor jedem zweiten Gewinn."
+    }
+  ],
+  "voice": {
+    "syntax": "Sagt die Quote und lässt den Kunden die Frage dazu stellen. Spricht bei einem Verlust so leise wie bei einer Bestellung für Kranke.",
+    "favouriteWord": "Gilt.",
+    "tic": "Schiebt die Rosinen auf dem Brett mit der Nagelspitze zu Paaren.",
+    "addressesInvestigatorAs": "Spielfreund",
+    "sampleLines": [
+      "Drei zu eins. Auf dich? Lass mich erst sehen, ob ich die Nase hinkrieg.",
+      "Der Herr kommt gleich wieder frei. Seine Frau lässt ihm schon die Gitter einpacken.",
+      "Gilt. Wenn du jetzt noch mal überlegst, überlegst du auf eigene Kosten."
+    ]
+  },
+  "voiceRules": {
+    "address": "Spielfreund",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [],
+    "suffixes": [
+      "Gilt.",
+      "Letzter Einsatz."
+    ],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": [
+      {
+        "from": "Geld",
+        "to": "Wettgeld"
+      }
+    ]
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Ruft Watkin an die Theke und zeigt die krummen Einträge im Wettbuch als Bestellungen für den Armenrat vor. Lässt den Gemeindediener mit links bestätigen, wie viele Rosinen jedem zustehen.",
+  "patience": 6,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:martha-quick",
+      "cause": "Martha gab einer der Ährenleserinnen den Teigkopf ihres Mannes mit nach Hause. Beide waren fort, als die Wache kam. Auf den Ersatzmann hatte der halbe Markt gesetzt. Die Auszahlung fraß den Gewinn vom ganzen Winter."
+    },
+    {
+      "with": "villager:philip-quick",
+      "cause": "Der Bruder hat ihre Wettkasse unter die Asche gestellt und Oliver den Schlüssel auf einem Backblech nachgetragen. Jetzt lachen die Spieler, wenn sie einen Einsatz nachzählt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ralph-quick",
+      "why": "Der Vater nahm vor dem Wachtmeister die ganze Bestellung für Jonah auf sich. Wenn einer fragt, hat Ralph den Sack tatsächlich erst am Galgen in der Hand gehabt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ralph-quick",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Vater prüft jeden Morgen den Anschnitt. Seit der Hinrichtung fährt sie erst mit dem Löffelstiel durch sein Brötchen, ehe sie selber hineinbeißt."
+    },
+    {
+      "to": "villager:philip-quick",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der Bruder konnte als Kind jeden Münzwert am Klang unterscheiden. Für die Münzen, die ihr heute fehlen, ist angeblich sein Kinn zuständig."
+    },
+    {
+      "to": "villager:martha-quick",
+      "kind": "family",
+      "strength": 3,
+      "note": "Die jüngste Schwester hat ihr das Formen der Ohren beigebracht. Jetzt erkennt sie auf jeder zweiten Pastete einen Kunden aus dem Wettbuch."
+    },
+    {
+      "to": "villager:marian-mowbray",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Bei der Wägung nimmt sie die Namen der Frauen entgegen. Als Zeichen für den vereinbarten Anteil drückt sie eine winzige Waage in Marians Brot."
+    },
+    {
+      "to": "villager:watkin-sykes",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Der Gemeindediener zeigt ihr die Haftbefehle, solange der Teig noch weich ist. Seinen Anteil holt er eigenhändig ab und unterschreibt mit links."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "fenster",
+      "kind": "place",
+      "name": "das vergitterte Backfenster",
+      "text": "Hier verkaufte sie den ersten Teigmann durch die Stäbe, während der Vater vorn noch die Tür aufsperrte. Auf der Scheibe sieht man den runden Fleck von seiner Nase.",
+      "strength": 5
+    },
+    {
+      "id": "prinz",
+      "kind": "object",
+      "name": "der erste Zuckerkerker",
+      "text": "Philip hat ihr die Stäbe über einem Besenstiel gebogen. Seit Jahren bewahrt sie das leere Häuschen unter einer Glasglocke auf. Nur ein Gefangener aus Marzipan wäre je klein genug gewesen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Pfund kleine schwarze Rosinen ohne Kerne",
+    "favourAsk": "Geh zur Wachstube und frag Watkin, wie viele Frühstückssemmeln er morgen mehr braucht als heute."
+  }
+}

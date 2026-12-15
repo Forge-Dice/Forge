@@ -1,0 +1,160 @@
+{
+  "tier": "core",
+  "name": "Matilda Parslow",
+  "sex": "f",
+  "age": 32,
+  "trade": "Mühlenbauerin",
+  "home": "Werkstatt am Radhaus der Wassermühle",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "fruehstueck",
+      "text": "Baute das neue Mühlrad, mit dem ihr Bruder die Meisterprüfung bestand. Als er es nicht mehr anhalten konnte, kam sie mit dem Frühstück. Die Herren sahen aufs Brot, während sie ihm unterm Korb den Hebel umlegte. Michael sollte ihr mit dem Meisterbrief eine eigene Werkstatt pachten. Ihre Anzahlung steckt jetzt in zwölf Dosen Zahnpulver.",
+      "severity": 5,
+      "knownBy": [
+        "villager:michael-parslow",
+        "villager:miles-prowse",
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachtmahl",
+      "text": "Lässt nachts für die Torfstecher das Rad auf eigene Rechnung laufen. Der Müller bekommt kein Mahlgeld. Als bei der letzten Abrechnung ein Nachtgang zu viel auf dem Zählwerk stand, ließ sie Crowle dem Schleusenwärter den Lohn kürzen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:miles-prowse",
+        "villager:daniel-eldred"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab am Prüfungstag das Frühstück gebracht. Hätt ich auch noch das Rad bauen sollen, mit einer Kanne in jeder Hand?",
+    "protects": "fruehstueck"
+  },
+  "quirks": [
+    {
+      "text": "Hält Michael vor Gästen seinen Vortrag über das Holz, klopft sie ihm prüfend an die Stirn und empfiehlt, den Wurm auszuräuchern. Die Herren dürfen sich die hohle Stelle selbst anhören.",
+      "behaviour": "Bittet man sie um die Gegenprobe am Rad, nennt sie bei jedem Schlag die Holzart. Auf die letzte Schaufel klopft sie von innen. Dort steht ihr eigener Name unter dem des Bruders."
+    },
+    {
+      "text": "Verlangt einmal im Monat eine Schweigeminute für den Knecht, der sein Gehör am Mahlgang verlor. Alle müssen den Mund halten. Die Maschine lässt sie weiterlaufen.",
+      "behaviour": "Die Männer senken den Kopf. Wer ihrem Blick folgt, sieht unter dem Kasten einen zweiten Zähler, den sie bei der Gelegenheit abliest. Die Zahl passt zu den Säcken aus den Hütten."
+    }
+  ],
+  "voice": {
+    "syntax": "Sagt zuerst, was nicht passt. Verbessert die Arbeit während der Antwort und bricht ab, sobald sie sitzt.",
+    "favouriteWord": "Noch Spiel.",
+    "tic": "Setzt den Handballen an die Wand, um beim Reden die Schläge des Rads zu spüren.",
+    "addressesInvestigatorAs": "Handlanger",
+    "sampleLines": [
+      "Da wackelt was. Nimm die Hand weg. Aha, an dir liegt’s.",
+      "Mein Bruder kennt das Holz am Geruch. Solang ich ihm beim Riechen den Namen ins Ohr sag.",
+      "Schrei ruhig. Ich hör dich auch, wenn ich nicht antworte."
+    ]
+  },
+  "voiceRules": {
+    "address": "Handlanger",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Einen Schlag warten."
+    ],
+    "suffixes": [],
+    "affixChance": 0.32,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Hält das Rad an. In der plötzlichen Stille ruft sie aus dem Radhaus bis in die Schreibstube, wer jeden einzelnen Zapfen eingepasst hat und wo der Bruder bei der Arbeit saß.",
+  "patience": 4,
+  "capableOf": [
+    "theft",
+    "arson"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:michael-parslow",
+      "cause": "Michael hat ihr von der versprochenen Werkstatt nur das Schild gebracht. Darauf steht „Michael Parslow, Meister. Mit Hilfe der Familie.“ Sie hat es ihm zum Frühstück unter das Ei gelegt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:miles-prowse",
+      "why": "Miles trug ihr in der Prüfungswoche das Essen aufs Gerüst und blieb beim ersten Lauf unter dem Rad stehen, als wollte er es im Notfall auffangen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:michael-parslow",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Bruder stand früher auf einer Kiste, um über die Werkbank zu sehen. Wenn er heute vom Rad redet, schiebt sie ihm die Kiste mit dem Fuß hin."
+    },
+    {
+      "to": "villager:miles-prowse",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Sie macht auf, er bringt die Säcke vom Torffeld. Wenn er die Säcke wieder hinunterträgt, gibt sie ihm ihre saubere Schürze. Seine klopft sie erst aus, wenn die Frühschicht da ist."
+    },
+    {
+      "to": "villager:michael-parslow",
+      "kind": "owed",
+      "strength": 5,
+      "note": "Hat Michael die Anzahlung für die eigene Werkstatt anvertraut. Er schuldet ihr das Geld, seit er den Meisterbrief in der Hand hat."
+    },
+    {
+      "to": "villager:daniel-eldred",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Der Heizer macht ihr vor der Nachtschicht den Tee. Er ist der Einzige in der Mühle, der sie schon vor den Prüfern Meisterin nannte."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stuhl",
+      "kind": "place",
+      "name": "der schmale Steg im Radhaus",
+      "text": "Auf der mittleren Bohle kann sie bei laufendem Rad mit der linken Hand den Bach fühlen und rechts den trockenen Staub vom Mahlboden. Hier durfte sie beim Vater zum ersten Mal allein bleiben.",
+      "strength": 5
+    },
+    {
+      "id": "krumm",
+      "kind": "animal",
+      "name": "Katze Späne",
+      "text": "Sieht aus wie das Holz auf der Werkbank und hat die gleiche Angewohnheit, sich um Matildas Knöchel zu ringeln. Beim ersten fremden Schritt springt sie in den Frühstückskorb.",
+      "strength": 4,
+      "genus": "f"
+    },
+    {
+      "id": "modell",
+      "kind": "object",
+      "name": "das kleine Mühlrad aus Löffeln",
+      "text": "Hat sie für ihren Bruder gebaut, damit er die Drehrichtung endlich behält. Zum Tee liegen immer noch zwei Löffel zu wenig auf dem Tisch.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour",
+      "gift"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein schmales Stemmeisen mit einem Griff für eine kleine Hand",
+    "favourAsk": "Nimm Michaels Hut von der Garderobe und zeichne die Pfeile innen genau so ab, wie sie dastehen."
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "tier": "core",
+  "name": "Sarah Sturges",
+  "sex": "f",
+  "age": 84,
+  "trade": "Waisenpflegerin",
+  "home": "Armenhaus neben dem Schulhof, Stube am Ofen",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "ausgeflogen",
+      "text": "Täuscht dem Armenrat seit Jahren ein Waisenhaus vor. In den angeblichen Schlafsälen der Waisen wohnen die Mütter, die sonst ihre Kinder hätten abgeben müssen. Sarah ließ eine von ihnen bei der eigenen Trauerfeier in der letzten Bank sitzen. Seither fragt die Frau jeden Sonntag, ob sie beim nächsten Mal weiter vorn sitzen darf.",
+      "severity": 5,
+      "knownBy": [
+        "villager:unity-toller",
+        "villager:watkin-sykes",
+        "villager:mercy-heskett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "suppenbein",
+      "text": "Hat für zwölf Sonntage Rindfleisch aus der Fleischerei quittiert. Bekam von Tollers roter Kuh einen einzigen Knochen. Dafür nahm Melling die Namen der Frauen von der Liste der Schuldner, die jeden Sonnabend vorm Kirchspiel verlesen wird.",
+      "severity": 4,
+      "knownBy": [
+        "villager:reginald-melling",
+        "villager:unity-toller"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fleischgeld",
+      "text": "Nimmt von der Schankköchin das Geld für den Braten des Gemeinderats und bezahlt davon die Heimfahrt der Frauen, die wieder zu ihren Leuten können. Die erste Fahrkarte ließ sie sich für einen angeblichen Ausflug sämtlicher Waisen noch einmal erstatten.",
+      "severity": 3,
+      "knownBy": [
+        "villager:selina-sproat",
+        "villager:wallace-sproat"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Kleinen sind eben ausgeflogen. Wenn du noch einen Moment bleibst, kann ich dir wenigstens zeigen, wie brav sie ihre Betten gemacht haben.",
+    "protects": "ausgeflogen"
+  },
+  "quirks": [
+    {
+      "text": "Stellt zur Besichtigung lauter winzige Betten unters Dach. Faltet die Hände und betet für jedes Bett ein eigenes kurzes Tischgebet, bis die Herren Hunger bekommen.",
+      "behaviour": "Bleibt man über Mittag, wandern die winzigen Betten eins nach dem andern an die Fenster. Das sagt den Müttern im Hof, welche Treppe wieder frei ist."
+    },
+    {
+      "text": "Wickelt den Suppenknochen nach jeder Mahlzeit in ein warmes Tuch und lässt ihn zum Ausruhen auf einem Kopfpolster liegen. Sonntags kommt er noch einmal in den Topf.",
+      "behaviour": "Alle zwölf Flicken im Tuch haben die gleiche schmale Kerbe. Drückt man sie auf die scharfe Ecke des Knochens, zählt Sarah die Sonntage auf und nennt die Frau, die jedes Mal geflickt hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Lädt einen zum Bleiben ein. Schiebt das Unangenehme in die kleine Pause zwischen Hinsetzen und Aufstehen.",
+    "favouriteWord": "Bleib noch.",
+    "tic": "Tastet nach der Stuhllehne hinter dem Besucher, auch wenn sie selber sitzt.",
+    "addressesInvestigatorAs": "mein Junge",
+    "sampleLines": [
+      "Bleib noch. Da, setz dich hin. Auf dem Stuhl ist schon mein Mann gestorben, der hält dich auch noch aus.",
+      "Du brauchst doch deine Mutter mit vierzig auch noch ab und zu. Wieso soll’s denn mit vier plötzlich ohne gehen?",
+      "Ein bisschen Suppe ist noch da. Wenn du langsam isst, kriegt sie auch Geschmack."
+    ]
+  },
+  "voiceRules": {
+    "address": "mein Junge",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Bleib noch."
+    ],
+    "suffixes": [
+      "Du hast doch einen Augenblick."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "flirt",
+      "threat",
+      "violence",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Faltet die Hände, nennt ihren eigenen Namen und erklärt den Schwindel mit den Betten in aller Ruhe. Bei der Frage nach den Müttern zeigt sie dem Ermittler, wie man aus einem einzigen Laken Bettzeug für den ganzen Dachboden faltet.",
+  "patience": 11,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:watkin-sykes",
+      "cause": "Watkin schickte den Frauen noch während der Besichtigung seine Laken zum Waschen herauf. Eine von ihnen musste sich dem Rat als die neue Wäscherin vorstellen, obwohl sie erst eine Woche vorher unter den Toten verlesen worden war."
+    },
+    {
+      "with": "villager:reginald-melling",
+      "cause": "Seit der Mann ihr den Knochen brachte, schickt er wieder jede Woche die volle Rechnung. Sie hat ihm einen Teller vom zwölften Sonntag vor die Tür gestellt. Am Morgen hat er damit die Scheiben geputzt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:unity-toller",
+      "why": "Unity las im ersten Winter bei erloschenem Licht weiter, bis die Frauen keine Angst mehr hatten. Sarah würde vor Gericht beschwören, dass in dem Buch von Anfang an ein Wachtmeister vorkam."
+    },
+    {
+      "who": "villager:tabitha-tredwell",
+      "why": "Die Botin hat für eine Mutter nach der anderen den Weg bis an Sarahs Tür auf sich genommen. Wer sich hier nach ihr erkundigt, kriegt zuerst die Stiefel ausgezogen und muss zum Essen bleiben."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:unity-toller",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Teilt mit der Vorleserin den warmen Platz am Ofen. Wenn Unity eine Seite nicht zu Ende bringt, liest Sarah die letzten Wörter, auch wenn sie dabei raten muss."
+    },
+    {
+      "to": "villager:reginald-melling",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Die zwölf Quittungen stecken bei ihm unter der Fleischbank. Die Liste mit den gestrichenen Namen hütet sie unter dem Kissen des Knochens."
+    },
+    {
+      "to": "villager:selina-sproat",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Selina legt das Geld unter den Restetopf. Bevor der Rat getafelt hat, muss eine Frau aus dem Armenhaus schon den Dank für die Reste ausrichten. Einmal hat sich eine beim Braten versprochen."
+    },
+    {
+      "to": "villager:vincent-wetherell",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Für drei Dutzend Riegel Seife schuldet sie dem Hausierer ein Bett. Wenn Solomon ihn vor die Tür setzt, zieht Sarah hinter den Ofenschirm und lässt ihm das große."
+    },
+    {
+      "to": "villager:susannah-tredwell",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Die Hebamme kommt auch bei vollem Haus und bringt für jede Heimfahrt einen warmen Rock. Ein Paar Schuhe hat Sarah noch keinem Bett zuordnen können."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Mercy schickt die Frauen mit einer Badmarke für die ganze Familie. Sarah nimmt sie an der Tür in Empfang und lässt die nassen Handtücher noch bis zur Abfahrt übers Geländer hängen."
+    },
+    {
+      "to": "villager:tabitha-tredwell",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Als die Orgel aussetzte, hat sie Vantry den Namen der zweiten Mutter sagen hören. Tabitha brachte ihr die Antwort der ersten in der geschlossenen Faust zurück. Sarah musste ihr zum Lesen die Finger einzeln aufmachen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stube",
+      "kind": "place",
+      "name": "die warme Stube am Ofen",
+      "text": "Bei der ersten heimlichen Aufnahme schlief die Frau in Sarahs Bett und Sarah auf ihrem Koffer. Den Koffer hat sie jetzt als Fußbank davor stehen.",
+      "strength": 5
+    },
+    {
+      "id": "bettchen",
+      "kind": "object",
+      "name": "das erste Bettchen",
+      "text": "Aus der untersten Schublade ihres Nähtischs. Am Griff erkennt sie es, wenn die Herren vom Rat es wieder falsch herum an die Wand geschoben haben.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Ballen weicher Barchent für warme Unterröcke",
+    "favourAsk": "Setz dich im Armenhaus mit dem Rücken zur Hoftür und lies den Herren die Hausordnung vor, bis am Dachfenster das letzte Bett erscheint."
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "tier": "core",
+  "name": "Reynard Bettany",
+  "sex": "m",
+  "age": 33,
+  "trade": "Bohlenleger",
+  "home": "Hütte am Moorrand, Bett am Ofen",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "hundegang",
+      "text": "Legte vor seinem Verschwinden bei Nacht den heimlichen Steg zum Damm für die Männer des Müllers. Am Morgen ließ er sich von den Moorleuten für die Suche nach deren Übergang bezahlen. Auf der Lohntüte der Stecher rechnete er aus, wie viele von Crowles Leuten das Holz auf einmal trug.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:theodora-yeo",
+        "villager:clement-ackroyd"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "lohnfach",
+      "text": "Versteckte den ganzen Lohn für den Steg unter dem Geflecht des Sessels, weil er sich für das Geld in der Fabrik einkaufen wollte. Gertrude fand beim Neuflechten noch den Zettel mit den Wochenlöhnen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:gertrude-lunt"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "vortritt",
+      "text": "Verriet Owen, an welcher Stelle die Stecher nachts den Wasserstand prüften. Für den Hinweis durfte er vorm Fluten seine Bretter holen. Den Mann im Stich ließ er ohne Warnung zurück.",
+      "severity": 4,
+      "knownBy": [],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Bis zum Damm? Da kannst du bloß schwimmen. Auf meinem Holz kommt kein Müller trocken rüber.",
+    "protects": "hundegang"
+  },
+  "quirks": [
+    {
+      "text": "Zog heimwärts die letzte Bohle an einer Schnur wie ein Hündchen hinter sich her. Vor der Hütte liegt sie noch immer, das Ende vom Strick um den Pfosten gewickelt.",
+      "behaviour": "Zieht man sie zurück, passt ihr ausgekerbtes Ende nur an einen einzigen Pfahl. Hinter dem Schilf geht der Steg weiter."
+    },
+    {
+      "text": "Übte das Lügen vorm Ofen. Für jedes Stocken warf er einen Messingknopf durch die Feuerklappe und fing ganz von vorn an.",
+      "behaviour": "In der kalten Asche liegen Knöpfe mit dem Mühlrad. Bringt man Thomasin einen davon, rückt sie das Bett von der Wand und zeigt, wo er die Arbeitsjacke versteckt hielt."
+    }
+  ],
+  "voice": {
+    "syntax": "Antwortet mit Anweisungen zum Auftreten. Bei Widerspruch wird es einsilbig.",
+    "favouriteWord": "Hält schon.",
+    "tic": "Zieht die Faust am Hosenbein zurück, bis die Schnur straff ist.",
+    "addressesInvestigatorAs": "Trockenfuß",
+    "sampleLines": [
+      "Erst der Ballen. Na los, dein Gewicht hab ich beim Holz mitgerechnet.",
+      "Der Hund? Der heißt Kommher. Er hört bloß, wenn ich zieh."
+    ]
+  },
+  "voiceRules": {
+    "address": "Trockenfuß",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Tritt mittig."
+    ],
+    "suffixes": [
+      "Hält schon."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "In die Enge getrieben, nahm er die letzte Bohle hoch und ließ den Frager auf dem Pfahl stehen. Von dieser Flucht erzählte er noch lang vor seinem letzten Gang ins Moor.",
+  "patience": 4,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:basil-ainger",
+      "cause": "Ainger hat den alten Fußsteg für sicher erklärt, während Reynard noch im Wasser stand und die Trümmer einsammelte."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:thomasin-bettany",
+      "why": "Als der Müller nach dem Platz der Messe fragte, zeichnete er ihm die Stelle ein, an der er selber im Schlamm stecken geblieben war."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seine Frau Thomasin bekam für jeden Winter eine Kerbe in den Pfosten am Ofen. Neben der letzten steht der Bleistiftstrich für den nächsten."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Vom Müller bekam er den ersten Wochenlohn an der Hintertür. Den zweiten musste er sich am anderen Ende des Stegs abholen."
+    },
+    {
+      "to": "villager:theodora-yeo",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Für die Schuhe musste er Theodora die Breite seiner letzten Bohle auf ein Stück vom Lohnbrief zeichnen. Dort hängt es noch."
+    },
+    {
+      "to": "villager:owen-prowse",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Owen Prowse: Der Bohlenleger bekam seine Bretter zurück. Das war der Preis dafür, dass er die Stelle nannte und den Mann unten im Stich nicht warnte."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kommher",
+      "kind": "object",
+      "name": "die Bohle mit dem Strick",
+      "text": "Ein Astloch ist das Auge, zwei alte Sohleneisen sind die Ohren. Auf der Unterseite steht Thomasins erster Versuch, den Namen zu schreiben.",
+      "strength": 5
+    },
+    {
+      "id": "ofenbett",
+      "kind": "place",
+      "name": "das Bett am Ofen",
+      "text": "Für zwei zu eng. Er schob es trotzdem nie von der Wand weg, weil Thomasin sonst nachts an den kalten Putz kam.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Büschel geteertes Werg zum Stopfen der Stiefel",
+    "favourAsk": "Hol die Lohntüte unterm Sessel hervor und lies mir vor, was der Werkmeister für eine Stelle verlangt."
+  }
+}

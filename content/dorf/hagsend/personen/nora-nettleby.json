@@ -1,0 +1,175 @@
+{
+  "tier": "core",
+  "name": "Nora Nettleby",
+  "sex": "f",
+  "age": 51,
+  "trade": "Wollspinnerin",
+  "home": "Spinnstube am Kreidehof",
+  "faction": "faction:muehle",
+  "sect": "sect:witwenwache",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "kostgeld",
+      "text": "Bezieht vom Kirchspiel Kostgeld für zwei Spinnerinnen, die Mercy längst fortgebracht hat. Von dem Geld bezahlt sie ihnen die Miete am neuen Ort. Der Armenrat will beide beim nächsten Besuch sehen und hat Mabel beauftragt, die leeren Milchkannen gleich wieder mitzunehmen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:miriam-nettleby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "trauerwolle",
+      "text": "Hat einer der beiden Frauen auf deren Bitte einen Witwenschleier geschickt. In Hagsend lebt der Mann noch. Nora hat vor der Witwenwache geschworen, er wisse nichts vom neuen Zuhause seiner Frau. Als das Paket zurückkam, hat ihr der Mann am Tor den Adresszettel mit der neuen Straße unter die Nase gehalten.",
+      "severity": 4,
+      "knownBy": [
+        "villager:mabel-ormiston",
+        "villager:sarah-sturges"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "neuntes-kind",
+      "text": "Lässt sich von Sarah jede Woche Wolle für ein neuntes Waisenkind bezahlen. Davon strickt sie ein einziges Paar Strümpfe. Solange das Kind im Buch größer wird, setzt sie oben ein Stück an. Die Strümpfe reichen schon bis an die Decke.",
+      "severity": 3,
+      "knownBy": [
+        "villager:sarah-sturges"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die zwei waren grad noch da. Wenn eine raus muss, fällt’s der andern jedes Mal auch ein. Die haben Blasen wie Fingerhüte.",
+    "protects": "kostgeld"
+  },
+  "quirks": [
+    {
+      "text": "Tritt bei jeder Nachschau mit jedem Fuß ein anderes Spinnrad. Über den Lärm hinweg schimpft sie über die schwachen Blasen der beiden Spinnerinnen.",
+      "behaviour": "Lässt man vor ihr eine Spule unter den Schemel rollen, verstummen beim Aufheben beide Räder zugleich. Aus dem Nebenraum ruft Miriam dann die Entschuldigung für die zweite Frau."
+    },
+    {
+      "text": "Ribbelt beim Erzählen missglückte Strümpfe auf und wickelt dem Zuhörer die Wolle um die ausgestreckten Hände. Ein gutes Paar trennt sie erst auf, wenn einer besonders traurig ist.",
+      "behaviour": "Bei einem Namen, den sie schützen will, zieht sie so eng, dass man die Hände nicht mehr auseinanderkriegt. Hält man still, rückt sie ganz nah heran und flüstert, wo man gefahrlos weiterfragen darf."
+    }
+  ],
+  "voice": {
+    "syntax": "Fragt mitten in der Antwort nach, ob dem anderen etwas fehlt. Redet beim Weiterarbeiten in kleinen Schüben.",
+    "favouriteWord": "Drückt’s?",
+    "tic": "Nimmt den Faden in den Mund und sagt das letzte Stück mit geschlossenen Lippen noch einmal.",
+    "addressesInvestigatorAs": "lieber Schatz",
+    "sampleLines": [
+      "Halt die Hände so. Drückt’s? Wir hören auf, wenn’s drückt. Die Arbeit läuft ja nicht fort.",
+      "Wir drei machen die Nacht durch. Eine spinnt. Eine heult. Ich kann inzwischen beides.",
+      "Die Milch lass hier. Zwei Mäuler weniger, da wird doch das dritte auch mal satt."
+    ]
+  },
+  "voiceRules": {
+    "address": "lieber Schatz",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Drückt’s?"
+    ],
+    "suffixes": [
+      "Lass dir nur Zeit."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Tritt noch eine Weile weiter. Als das erste Rad abläuft, weint sie, bis auch das zweite steht. Bittet den Ermittler, die Miete wenigstens bis zum Umzug der Frau weiterzuleiten.",
+  "patience": 10,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:mabel-ormiston",
+      "cause": "Mabel wusste, dass der Mann am Tor auf ein Gesicht am Fenster wartete. Trotzdem rief sie laut über den Hof, die zwei sollten gefälligst rauskommen und ihre Milch vor ihr austrinken. Nun will sie auch noch Geld fürs Schweigen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:mercy-heskett",
+      "why": "Mercy ist den ganzen Weg neben dem Wagen hergelaufen, weil die Jüngere ihre Hand nicht loslassen wollte. Kein Ratsherr soll ihren Namen hören."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:miriam-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihre Schwiegermutter ruft bei der Nachschau so schön durch die Wand, dass sogar Nora einmal ein drittes Gedeck hingestellt hat. Über das gute Gehör spricht sie nur mit ihr allein."
+    },
+    {
+      "to": "villager:phineas-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hört ihren Mann vor dem Heimkommen pfeifen. Für die kalten Nächte hat sie der Rübe in seinem Bett eine richtige Schlafhaube gestrickt."
+    },
+    {
+      "to": "villager:oliver-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Sohn hat ihr nach der letzten Schur einen Ballen aus der Hand gerissen. Sie hatte schon genug Garn für eine Jacke daraus gesponnen und abgeliefert."
+    },
+    {
+      "to": "villager:margaret-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die große Tochter schickt ihr beim Lammen eine Handvoll Wolle zur Tür herein. Weiß heißt, sie kann schlafen gehen, braun heißt, sie wird gebraucht."
+    },
+    {
+      "to": "villager:pearl-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für Pearls Hund fallen beim Wickeln immer ein paar missratene Knäuel ab. Wenn ihr alle gelingen, macht sie ihm extra eins, das auseinanderfällt."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Das Kostgeld geht durch die Badestube. Mercy kennt beide Anschriften und soll die eine heute noch ändern lassen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stuhl",
+      "kind": "object",
+      "name": "der Schemel für drei",
+      "text": "So breit, dass früher zwei Frauen an ihren Seiten sitzen konnten. Unter dem Sitz ist der Abzählreim eingeschnitzt, mit dem sie entschieden, wer zuerst vom Hof durfte.",
+      "strength": 5
+    },
+    {
+      "id": "garten",
+      "kind": "place",
+      "name": "der schmale Bleichgarten",
+      "text": "An der Mauer haben die beiden Spinnerinnen vor der Abreise ihre Zwiebeln gepflanzt. Nora hebt ihnen die größten auf, bis sie sich nicht mehr zum Kochen eignen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour",
+      "gift"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Strang blaue Seide für die Ränder der Sonntagstücher",
+    "favourAsk": "Geh am Kreidehof zum Tor und schau nach, ob der Mann mit dem Paketaufkleber noch immer dort wartet."
+  }
+}

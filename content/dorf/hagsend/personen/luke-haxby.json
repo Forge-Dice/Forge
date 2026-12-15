@@ -1,0 +1,161 @@
+{
+  "tier": "core",
+  "name": "Luke Haxby",
+  "sex": "m",
+  "age": 31,
+  "trade": "Steinbrecher",
+  "home": "Bretterbude unter dem Überhang des Steinbruchs",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "zwei-haelften",
+      "text": "Erschlug den Fuhrunternehmer, der seinen versteinerten Fisch für leichteres Verladen mitten entzweigeschlagen hatte. An der Zahlstube gab Luke den Mann als abgereist an. Den halben Fisch brachte er der Mutter. Die andere Hälfte hatte er dem Toten zum Beweis unter den Kopf gelegt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:judith-haxby",
+        "villager:hester-haxby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "verhoer",
+      "text": "Hört tiefe Stimmen noch deutlich, wenn er die Stirn gegen den Tisch drückt. Hat so mitbekommen, wie Hester ihm bei Dunnage ein Alibi erfand. Seitdem trägt er ihr das falsche Schichtende jeden Abend zur Probe vor.",
+      "severity": 4,
+      "knownBy": [
+        "villager:gilbert-haxby",
+        "villager:hester-haxby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Mann hat seinen Wagen selber aus dem Bruch gefahren. Ich hab noch die Räder durch die Schuhe gespürt.",
+    "protects": "zwei-haelften"
+  },
+  "quirks": [
+    {
+      "text": "Will sich stellen, sobald der Wachtmeister beide Fischhälften als Zeugen lädt. Für jede rückt er einen Stuhl dicht an den Tisch.",
+      "behaviour": "Legt man beide Steine zusammen auf die Sitze, hebt er den Kopf und antwortet ohne die Schwester. Bei nur einer Hälfte verlangt er Vertagung."
+    },
+    {
+      "text": "Schläft mit der Wange auf dem Fels. Erkennt einen beladenen Wagen am Zittern und zeichnet mit dem Nagel die Achsen in den Kalk.",
+      "behaviour": "Seine Zeichnung zeigt, dass zur behaupteten Abfahrt nur ein Karren bergab gerollt ist. Die Räder des großen Wagens fehlen."
+    }
+  ],
+  "voice": {
+    "syntax": "Liest kurze Wörter von den Lippen ab. Wiederholt die unpassenden mit der Lautstärke der eigenen Arbeit.",
+    "favouriteWord": "Mit dem Gesicht zu mir.",
+    "tic": "Legt beide Handflächen flach hin und wartet, bis der Tisch still ist.",
+    "addressesInvestigatorAs": "Lautsprecher",
+    "sampleLines": [
+      "Was? Fisch. Du hast Fisch gesagt. Einmal für links, einmal für rechts.",
+      "Mit dem Gesicht zu mir. Wenn du dich umdrehst, kannst du gleich lügen, wie du willst."
+    ]
+  },
+  "voiceRules": {
+    "address": "Lautsprecher",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Schau her."
+    ],
+    "suffixes": [
+      "Noch mal langsam."
+    ],
+    "affixChance": 0.32,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt zwei Stühle, setzt sich dazwischen auf die Erde und zeigt den Schlag in die Luft. Diesmal wartet er nicht auf Hesters Hände.",
+  "patience": 5,
+  "capableOf": [
+    "murder"
+  ],
+  "hasKilled": true,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:frank-eldred",
+      "cause": "Frank hat Luke mit dem Löffel die eine Frage verdorben, auf die er vor Gericht eine eigene Antwort geben wollte."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:hester-haxby",
+      "why": "Hester hat ihm zum ersten Mal eine Frage übersetzt, als alle anderen sich schon über sein Nicken freuten. Für ihre Antwort will er selber einstehen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:frank-eldred",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Frank hat beim Verhör mit dem Löffel ans Tischbein geschlagen und Luke um den einzigen Satz gebracht, den er am Klang erkennen konnte."
+    },
+    {
+      "to": "villager:harold-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Vater lässt den Kran dreimal tief über dem Bruch schwingen, wenn er ihn zum Essen haben will."
+    },
+    {
+      "to": "villager:judith-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Mutter hat er die eine Hälfte vom Fisch anvertraut. Der Suppe traut er seither weniger als ihr."
+    },
+    {
+      "to": "villager:gilbert-haxby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Würde nur dem Bruder zutrauen, zwei Hälften eines Fischs so zu verheiraten, dass die Flosse wieder passt."
+    },
+    {
+      "to": "villager:hester-haxby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Folgt der rechten Hand der Schwester seit dem ersten Schultag. Der linken verdankt er die besten Witze."
+    },
+    {
+      "to": "villager:lucy-haxby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Kleine Schwester, große Überfahrt. Für ihr Korkschiff hat er aus einer Ader im Stein ein Ruder gebrochen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "fisch",
+      "kind": "object",
+      "name": "der Fisch im Stein",
+      "text": "Eine Flosse steht noch ab, als wollte er wenden. Luke hatte ihm versprochen, ihn ans Wasser zu bringen, wenn der Block sich löst.",
+      "strength": 5
+    },
+    {
+      "id": "lager",
+      "kind": "place",
+      "name": "die Mulde unter dem Überhang",
+      "text": "An dieser Stelle hört er die ganze Schicht, auch mit geschlossenen Augen. Für Besuch liegt neben der eigenen Mulde eine zweite.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück weicher Schiefer mit einem hellen Griffel",
+    "favourAsk": "Besorg für die Zahlstube zwei gleiche Stühle und stell sie so hin, dass beide zum Licht schauen."
+  }
+}

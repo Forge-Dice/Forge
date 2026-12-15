@@ -1,0 +1,149 @@
+{
+  "tier": "core",
+  "name": "Osmond Ridout",
+  "sex": "m",
+  "age": 78,
+  "trade": "Vogelscheucher",
+  "home": "Wachhütte am Weizenfeld des Dornhofs",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "kraehenbeichte",
+      "text": "Brachte seiner Krähe das erste Wort von Marians Fluch auf die Schnitter bei. „Verdorren!“ Damit schickte er sie zum Pfarrer. Das Tier hockt seitdem im offenen Fenster am Beichtstuhl. Wenn es abends ein neues Laster mitbringt, geht Osmond am nächsten Morgen mit genau dem Wort von Haus zu Haus, bis ihm einer Geld gibt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:nell-bunce",
+        "villager:marian-mowbray"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "wechselgeld",
+      "text": "Lässt sich von Solomon für jede Spur seiner verschollenen Frau einen Schilling zahlen. Bringt er den Schilling zu Vincent, wechselt der Alte ihn in kleine Münzen. Die steckt Osmond für Wesley in die Tüte mit den Bonbons an Peters Vogelscheuche. Jedes Mal rennt der Junge zum Krämer und meldet die nächste Spur.",
+      "severity": 3,
+      "knownBy": [
+        "villager:vincent-wetherell"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die kann bloß das eine Wort, und das hat sie von der Bäuerin. Was du sonst noch raushörst, würd ich an deiner Stelle dem Pfarrer sagen.",
+    "protects": "kraehenbeichte"
+  },
+  "quirks": [
+    {
+      "text": "Zieht vor der heimkehrenden Krähe die Mütze und beichtet. Nach jeder Sünde hält er ihr die Mütze hin. Solange sie nichts hineinfallen lässt, muss er genauer werden.",
+      "behaviour": "Nimmt man die glänzenden Knöpfe vom Fensterbrett, hat die Krähe nichts für den Ablass zur Hand. Dann kommen nach den Sünden auch die Namen der Geschädigten."
+    },
+    {
+      "text": "Leiht den Vogelscheuchen über Nacht sein gutes Auge. Er hängt das einzige Glas aus seiner Brille an die Brust derjenigen, die heute einen Besucher erwartet.",
+      "behaviour": "Hängt das Glas an Peters Scheuche, kann man vom Feldrain aus sehen, wer sich an der Tüte zu schaffen macht. Geht man zu dicht heran, ruft die Krähe nach der Bäuerin."
+    },
+    {
+      "text": "Hat der Krähe einen vollen Teller ans eine Ende der Fensterbank und einen leeren ans andere gestellt. Sie darf nur fressen, wenn sie ihm das neue Wort erst in den leeren Teller sagt.",
+      "behaviour": "Vertauscht man die Teller, geht der Vogel mit dem Wort ins Freie. So kann beim Anhören ausgerechnet der Mann dabeistehen, dessen Beichte verkauft werden soll."
+    }
+  ],
+  "voice": {
+    "syntax": "Fängt harmlos mit dem Wetter an. Schiebt das schlimmste Wort wie eine Frage hinterher und lässt den anderen die Geschichte erzählen.",
+    "favouriteWord": "Hab ich recht?",
+    "tic": "Zieht die Mütze schon halb vom Kopf, wenn ihm ein gutes Laster einfällt.",
+    "addressesInvestigatorAs": "Herr Beichtvater",
+    "sampleLines": [
+      "Schöner Tag für die Wäsche. Unterschlagung? Na, dann frag ich eins weiter.",
+      "Hab ich recht, Herr Beichtvater? Wenn ich’s ihr beicht und sie fliegt damit fort, bin ich’s doch los.",
+      "Heut kam sie mit Völlerei heim. Ich hab ihr das zweite Ei wieder weggenommen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Beichtvater",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Unter uns Sündern."
+    ],
+    "suffixes": [
+      "Hab ich recht?"
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "sitting",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Hängt die Mütze an den Gartenzaun und lässt sich die Einnahmen nach Lastern abfragen. Beim Betrug schüttelt er die letzten drei Kupferstücke aus der Mütze und gibt zu, wem das Wechselgeld gehört.",
+  "patience": 9,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:minnie-rawdon",
+      "cause": "Minnie steckte ihm den Plan vom Markt unter die Tür. Seit die Krähe ihn zu Susan trug, verlangt die Eierfrau von ihm Ersatz für neunundfünfzig Eier. Die Henne legt eins am Tag."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:vincent-wetherell",
+      "why": "Vincent hat ihm vor Jahren die erste Brille aus dem Hausierkasten geschenkt. Bis dahin ging der Alte bei Nebel die eigene Scheuche ablösen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:nell-bunce",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Nell hat dem Vogel beigebracht, erst nach dem letzten Orgelton ans Fenster zu kommen. Dafür sagt Osmond ihr, ob beim Beichten einmal ihr eigener Name fällt."
+    },
+    {
+      "to": "villager:vincent-wetherell",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Vincent will, dass Wesley nach der Schule noch einen Grund hat, zu Großmutters Perücke hinauszulaufen. Osmond bringt ihm dafür abends die Bonbons, die der Junge ihr dagelassen hat."
+    },
+    {
+      "to": "villager:solomon-wetherell",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Der Krämer hat der Krähe einen ganzen Schilling hingehalten und vor Osmonds Augen wieder eingesteckt. Für jede falsche Auskunft verlangt der Alte seither Vorkasse."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "dekanin",
+      "kind": "animal",
+      "name": "Krähe Dekanin",
+      "text": "Sieht mit dem rechten Auge schlecht, er mit dem linken. Auf der Schulter sitzt sie so, dass ihnen zusammen die ganze Breite des Weizenfelds bleibt.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "glas",
+      "kind": "object",
+      "name": "die Brille mit dem einen Glas",
+      "text": "Der leere Ring ist noch von Vincent. Früher zeigte er dem kleinen Vogel durch den Ring die Welt und hielt den Daumen vor alles, wovor er sich fürchten sollte.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "eine Handvoll blanker Perlmuttknöpfe mit je vier Löchern",
+    "favourAsk": "Setz dich vor der Beichte auf die Bank am Fenster und sag bei offener Klappe dreimal „Geiz“. Ich möcht wissen, wie lang sie braucht."
+  }
+}

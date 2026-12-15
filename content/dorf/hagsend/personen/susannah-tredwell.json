@@ -1,0 +1,174 @@
+{
+  "tier": "core",
+  "name": "Susannah Tredwell",
+  "sex": "f",
+  "age": 45,
+  "trade": "Hebamme",
+  "home": "Arzthaus am Markt, Zimmer mit dem Erker",
+  "faction": "faction:moorleute",
+  "sect": "sect:witwenwache",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "zwei-haeuser",
+      "text": "Hat mit Einwilligung der Mutter einen von zwei Zwillingen als Findelkind zu einem kinderlosen Paar gebracht. Vantry bekam für sein Schweigen über beide Häuser das Silber aus ihrer Aussteuer. Er ließ sich sogar die kleinen Löffel nachliefern. Im Kirchenbuch liegen zwischen den Geburtstagen drei Wochen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hosea-vantry",
+        "villager:tabitha-tredwell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "erster-besuch",
+      "text": "Geht für die Witwenwache zu Männern, die ihre Frauen schlagen, und gratuliert ihnen zu einem Sohn. Während der Mann die Nachbarn zusammentrommelt, um einen auszugeben, bringt Mercy die Frau fort. Einem hat Susannah auch noch das Geld für die erste Ausstattung abgenommen. Es reichte für zwei Überfahrten.",
+      "severity": 4,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:selina-sproat"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "gutachten",
+      "text": "Hat in der Praxis ihres Mannes die Bescheinigung für eine Hausgeburt umgeschrieben. Auf der neuen steht Silas als Arzt, obwohl er erst zum Frühstück kam. Die Gemeinde zahlt dreimal so viel, wenn der Doktor dabeistand. Seit der ersten Zahlung stellt Verity am Morgen den dritten Teller auch dann hin, wenn Silas zu Hause geschlafen hat.",
+      "severity": 3,
+      "knownBy": [
+        "villager:verity-tredwell"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Findelkind lag vor der Tür, als ich ankam. Für Zwillinge hätt ich wohl zwei Paar Schuhe ins selbe Fenster gestellt.",
+    "protects": "zwei-haeuser"
+  },
+  "quirks": [
+    {
+      "text": "Stellt für jede Entbindung ein Paar gestrickte Schühchen ins Fenster. Nur ein Paar steht auf zwei verschiedenen Fensterbrettern. Jeden Montag vertauscht sie die beiden, damit jedes Haus einmal den rechten hat.",
+      "behaviour": "Folgt man ihr montags, kommt man vom Erker zu beiden Familien. Legt man die Sohlen nebeneinander, geht die kleine blaue Stickerei auf dem einen Schuh am anderen genau weiter."
+    },
+    {
+      "text": "Bestellt jeden jungen Vater zum Unterricht an einem fest gewickelten Kohlkopf. Redet er beim Üben dauernd von sich, drückt sie ihm noch einen in die freie Hand.",
+      "behaviour": "Stellt man beide Wickelkinder in den Erker, klopft wenig später Mercy an die Hintertür. Zwei Kohlköpfe im Fenster sind für sie das Zeichen, dass im Haus eines frischgebackenen Vaters eine Frau auf sie wartet."
+    }
+  ],
+  "voice": {
+    "syntax": "Gibt eine kurze Anweisung, wartet auf den Handgriff und spricht unbeirrt über die lauteste Widerrede hinweg.",
+    "favouriteWord": "Weiteratmen.",
+    "tic": "Rollt die Ärmel des Nächststehenden hinauf, sobald ihr die eigenen Hände nicht mehr reichen.",
+    "addressesInvestigatorAs": "Beistand",
+    "sampleLines": [
+      "Da, nimm. Das Grüne ist der Kopf. Das andere Grüne auch, du hast Glück gehabt.",
+      "Weiteratmen, Beistand. Ein Mann ist mir hier schon umgekippt, der hatte wenigstens einen Grund.",
+      "Ich weiß, was im Buch steht. Das Buch hat die ganze Nacht trocken auf dem Schreibtisch gelegen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Beistand",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Mach dich nützlich."
+    ],
+    "suffixes": [
+      "Weiteratmen."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Schiebt den Ermittler aus dem Zimmer, stellt sich breit in den Türrahmen und brüllt ihm die Namen aller Männer nach, denen sie schon zu erfundenen Söhnen gratuliert hat. Den Namen der zweiten Familie behält sie für sich.",
+  "patience": 4,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:vashti-underdown",
+      "cause": "Hat die beiden einzelnen Schühchen in der Wäsche erkannt und sie zum Trocknen an derselben Klammer vor Vantrys Fenster aufgehängt. Am Abend wollte er auch noch das silberne Milchkännchen haben."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:tabitha-tredwell",
+      "why": "Tabitha hat dem einen Zwilling eine Locke des anderen gebracht. Falls der Haarbund danach fragt, will Susannah ihren eigenen Kamm vorzeigen und schwören, die Locke sei von ihr."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:verity-tredwell",
+      "kind": "family",
+      "strength": 3,
+      "note": "Die Schwiegermutter verlangt für den dritten Frühstücksteller jedes Mal ein frisches Ei. Susannah bringt es ihr und dreht das Geld unter der Schale mit dem Daumen um."
+    },
+    {
+      "to": "villager:silas-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Mann prüft bei jedem Hausbesuch den Puls beider Eheleute. Sie zählt an der Tür mit und setzt sich neben die Frau, sobald er den falschen Teil des Paars hinausschickt."
+    },
+    {
+      "to": "villager:walter-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Sohn konnte einmal eine ganze Nacht bei ihr im Erker Wache halten. Heute stellt sie vor seinem Dienst die Tischglocke in den Schrank."
+    },
+    {
+      "to": "villager:tabitha-tredwell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Steht abends im Erker, bis sie die Tochter rückwärts am Haus ankommen sieht. Dann klopft sie zweimal ans Glas, damit Tabitha die letzte Stufe nicht verfehlt."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Mercy legt für einen Gratulationsbesuch die Seife in blaues Papier. Ist die Frau übergesetzt, schickt sie die leere Hülle zum Arzthaus zurück."
+    },
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Vantry nahm die Löffel für die zweite Eintragung. Die Quittung über das angebliche Kirchensilber lässt sie den Pfarrer bei jedem neuen Besuch laut vorlesen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "paar",
+      "kind": "object",
+      "name": "die beiden einzelnen Schühchen",
+      "text": "Auf jedem sitzt ein halber blauer Vogel. Beim Tauschen legt sie die Schühchen auf der Fensterbank kurz aneinander. Montags hat er für einen Augenblick beide Flügel.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "sessel",
+      "kind": "place",
+      "name": "der Platz am Erkerfenster",
+      "text": "Hier hat sie die eigene Tochter in der Nacht zum ersten Mal laut lachen hören. Sie hat einen Keil unter den Sessel geschoben, damit das Knarren sie nie mehr übertönt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Strang blaue Wolle, die beim Waschen nicht eingeht",
+    "favourAsk": "Hol beim Pfarrer die Schatulle mit den kleinen Silberlöffeln und schau nach, auf wie vielen noch mein Mädchenname steht."
+  }
+}

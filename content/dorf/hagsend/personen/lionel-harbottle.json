@@ -1,0 +1,156 @@
+{
+  "tier": "core",
+  "name": "Lionel Harbottle",
+  "sex": "m",
+  "age": 34,
+  "trade": "Pfeifenmacher",
+  "home": "Hofkammer hinter dem Mehlspeicher",
+  "faction": "faction:muehle",
+  "sect": "sect:haarbund",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "biss",
+      "text": "Liefert Dunnage Tonabdrücke von den Zähnen seiner Kunden. Fehlt im Diebstahlsfall ein Zeuge, findet sich schon einmal ein Stück Käse mit dem passenden Biss. Die letzte Verurteilung hat Lionel mit dem Mundstück eines Mannes zustande gebracht, der nicht einmal mehr Zähne hat.",
+      "severity": 5,
+      "knownBy": [
+        "villager:reuben-dunnage"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "branntwein",
+      "text": "Der Haarbund bezahlt für jeden Zahn aus Marls Handel noch einmal den Fundpreis, sobald Lionel einen Besitzer zum Abdruck nennen kann. Dafür weicht er den Namen am Totenbrett mit Schnaps ab und klebt ihn auf seine Dose. Vor Allerheiligen fehlte eine ganze Familie.",
+      "severity": 4,
+      "knownBy": [
+        "villager:cuthbert-marl",
+        "villager:cyril-enderby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ein Mundstück wird vor dem Brennen glatt gestrichen. Soll doch keiner sein Leben lang in seine eigene Kerbe beißen.",
+    "protects": "biss"
+  },
+  "quirks": [
+    {
+      "text": "Grüßt Kunden auf der Straße mit deren eigenem schiefem Grinsen. Dazu wechselt er mitunter vorher das Gebiss.",
+      "behaviour": "Vor einer Vernehmung trägt er das Gebiss des Mannes, für den Dunnage einen Beweis bestellt hat. Hört man ihn lispeln, sind die beiden Schneidezähne zu groß."
+    },
+    {
+      "text": "Füllt die fertigen Pfeifen zum ersten Zug mit Blüten aus dem Kranz der zuletzt beerdigten Person. Er hält das für eine Art Bekanntmachung.",
+      "behaviour": "Am Geruch von Nelken oder Rosmarin kann die Kranzbinderin eine frisch verkaufte Pfeife der Begräbniswoche zuordnen. Das widerlegt ein älteres Verkaufsdatum."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht wie ein Händler bei der Warenprobe. Lässt Zischlaute lange durch die Lücken ziehen.",
+    "favouriteWord": "Gut im Biss.",
+    "tic": "Zählt die sichtbaren Zähne des Gegenübers mit winzigen Nickbewegungen.",
+    "addressesInvestigatorAs": "Kenner",
+    "sampleLines": [
+      "Links ist Platz für den Rauch, rechts für die Ausrede. Beißen Sie mal.",
+      "Das issst ein seltener Biss. Ich hätt ihn gern noch einmal, ohne Zeugen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Kenner",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Einmal zubeißen."
+    ],
+    "suffixes": [
+      "Gut im Biss."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Setzt ein schlecht sitzendes Gebiss ein und erklärt lispelnd, der Zahnlose habe gerade erst alle Zähne zurückbekommen. Beim letzten Wort fallen ihm zwei in die Hand.",
+  "patience": 5,
+  "capableOf": [
+    "curse",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:cyril-enderby",
+      "cause": "Cyril grinst ihn mit der Lücke eines Mannes an, den er für Dunnage schon mit einem vollständigen Gebiss geliefert hat."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:cuthbert-marl",
+      "why": "Ohne Marl hätte er keine Kundschaft unter den Toten. Vaters Taufkrug hält die beiden ein zweites Mal zusammen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Liefert die Namen mit den Bissen. Dunnage behält die Käserinde, Lionel den Ton dafür."
+    },
+    {
+      "to": "villager:cyril-enderby",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Bevor Cyril mit den falschen Zähnen spottete, schickte er jeden Kunden zuerst zu Lionel zum Anpassen. Der Pfeifenmacher zahlt ihm noch immer den vereinbarten Anteil."
+    },
+    {
+      "to": "villager:horace-harbottle",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hängt sich die erste Pfeife jedes Jahrgangs für Vater an die Tür. Benutzt hat der noch keine, es hängen alle da."
+    },
+    {
+      "to": "villager:kate-harbottle",
+      "kind": "family",
+      "strength": 3,
+      "note": "Kate hat dem Vater die Mutter vorgespielt. Er war es, der die schmalen Füße aus Ton abformte."
+    },
+    {
+      "to": "villager:temperance-sherratt",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Aus Sicht von Temperance Sherratt: Er holt die Blüten nach dem Abendläuten. An Nelken und Rosmarin kann sie seine Pfeifen noch auf die Woche genau auseinanderhalten."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schublade",
+      "kind": "object",
+      "name": "die Schublade mit den Sonntagsgebissen",
+      "text": "Ganz hinten steckt der Unterkieferabdruck seiner Mutter. Horace hat ihm den Mund aus Ton ein letztes Mal lächeln lassen.",
+      "strength": 5
+    },
+    {
+      "id": "gaukler",
+      "kind": "animal",
+      "name": "Star Gaukler",
+      "text": "Pfeift nur, wenn irgendwo ein Gebiss klappert. Lionel hält den Käfig dicht am Waschbecken.",
+      "strength": 3,
+      "genus": "m"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Plättchen mintgrünes Wachs zum Abformen",
+    "favourAsk": "Frag beim Krämer nach dem angebissenen Käsestück vom Montag und zieh die Rinde heil ab."
+  }
+}

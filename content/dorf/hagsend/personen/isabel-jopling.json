@@ -1,0 +1,156 @@
+{
+  "tier": "core",
+  "name": "Isabel Jopling",
+  "sex": "f",
+  "age": 17,
+  "trade": "Blumenbinderin",
+  "home": "Haus mit dem grünen Glasdach am Moorrand",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "kranzfall",
+      "text": "Legt dem Leichenkutscher die Kränze ab der Kurve bloß lose auf, damit sie vor dem Friedhof herunterfallen und die Leute bei ihr einen zweiten kaufen. Für den Kranz eines mittellosen Knechts nahm sie der Mutter den letzten silbernen Knopf ab.",
+      "severity": 4,
+      "knownBy": [
+        "villager:septimus-pettifer"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "falscher-dank",
+      "text": "Klebt von den gebrauchten Schleifen das Wort „Danke“ an die Körbe im Pfarrgarten. So glaubt die Gemeinde, der Pfarrer habe die Blumen für die Armen schon erhalten. Die weißen Sträuße liefert sie an den Wirtstisch für die reichen Gäste.",
+      "severity": 3,
+      "knownBy": [
+        "villager:josiah-jopling",
+        "villager:nell-bunce"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Wenn Uriah nicht immer wenden würde, als läg da hinten ein Sack Kartoffeln, kämen auch die Blumen heil an.",
+    "protects": "kranzfall"
+  },
+  "quirks": [
+    {
+      "text": "Küsst vor jedem geplanten Sturz die Blüten und wünscht ihnen einen weichen Fall. Nur Pettifer hat den Zusammenhang bemerkt.",
+      "behaviour": "Hält man nach dem Kuss den Wagen an, kann man den losen Bindfaden vom ordentlichen unterscheiden. Der nächste Kranz kommt heil an und der eigentliche Käufer beschwert sich."
+    },
+    {
+      "text": "Steckt jedem Trauergast eine einzelne Blüte an, die er auf dem Rückweg am Tor wieder abgeben muss. Sie will wissen, wer unterwegs über die Mauer klettert.",
+      "behaviour": "Für jede ausgegebene Blume hat sie eine zweite mit dem Namen am Stiel. Die Paare bindet sie am Abend zusammen. Ein einzelner Stängel verrät, wer vorzeitig gegangen ist."
+    }
+  ],
+  "voice": {
+    "syntax": "Sagt, was der andere gerade falsch anfasst. Hängt ein einziges gereiztes Bitte an.",
+    "favouriteWord": "Nicht am Band!",
+    "tic": "Drückt beim Zuhören beiden Daumen die Dornenstellen aus.",
+    "addressesInvestigatorAs": "Trampel",
+    "sampleLines": [
+      "Unten nehmen. Unten! Das Grün da oben hat schon mehr mitgemacht als du.",
+      "Sag ihm, er soll langsamer fahren. Der Kunde hat heute wirklich Zeit. Bitte."
+    ]
+  },
+  "voiceRules": {
+    "address": "Trampel",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Nicht am Band!"
+    ],
+    "suffixes": [
+      "Bitte."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Reißt die noch guten Blumen aus den Ringen, legt sie einzeln vor die Füße der Umstehenden und ruft bei jeder den ersten und den zweiten Preis aus.",
+  "patience": 3,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:septimus-pettifer",
+      "cause": "Er hat den Wortlaut ihrer Wünsche an den Kranz auf den nächsten Totenzettel gesetzt. Seither fragt jeder nach dem weichen Fall."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:josiah-jopling",
+      "why": "Vater hat beim Pfarrer für die verschwundenen Sträuße den letzten Frost verantwortlich gemacht und die Beete noch einmal bestellt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:septimus-pettifer",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Pettifer hat beim letzten Kuss dem Leichenwagen laut einen schönen Flug gewünscht. Jetzt schaut jeder auf ihre Hände."
+    },
+    {
+      "to": "villager:josiah-jopling",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat beim Vater gelernt, welche Knospen einen langen Weg vertragen. Auf den Karren legt sie die ganz robusten."
+    },
+    {
+      "to": "villager:hannah-jopling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sortiert der Mutter vorm Abendessen die Blüten vor. Sie erkennt den Todesstrauß noch am Duft."
+    },
+    {
+      "to": "villager:lydia-jopling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Lydias Kundinnen glauben, die Rosen seien frisch gepflückt. Über die erste Reise verliert Isabel in der Badestube kein Wort."
+    },
+    {
+      "to": "villager:lawrence-jopling",
+      "kind": "family",
+      "strength": 2,
+      "note": "Sie nennt jeden Egel nach einem Gläubiger ihres Bruders. Zwei Namen braucht sie schon doppelt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "knopf",
+      "kind": "object",
+      "name": "der letzte Silberknopf",
+      "text": "Hat das Loch mit einem Stängel zugesteckt. Sie will ihn der alten Frau zurückgeben, sobald sie eine Blume findet, die den Preis wert ist.",
+      "strength": 5
+    },
+    {
+      "id": "nest",
+      "kind": "place",
+      "name": "die geschützte Ecke an der Friedhofsmauer",
+      "text": "Hinter der Efeuwand sammeln sich die heruntergefallenen Kränze. Sie stellt sie über Nacht in Wasser und bindet am Morgen die besten heraus.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Strang biegsamer Draht mit grüner Hülle",
+    "favourAsk": "Such am Friedhof die Frau mit den sechs leeren Knopflöchern und sag ihr, der letzte wäre noch zu haben."
+  }
+}

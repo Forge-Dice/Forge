@@ -1,0 +1,174 @@
+{
+  "tier": "core",
+  "name": "Lawrence Jopling",
+  "sex": "m",
+  "age": 21,
+  "trade": "Sammler von Blutegeln",
+  "home": "Kahnwrack am flachen Ende des Hechtlochs",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "zinsertrag",
+      "text": "Verkauft dem Gewichtsbund die Versicherung, aus einem vollgesogenen Blutegel lasse sich das Blut eines einzelnen Schuldners für Flüche zurückgewinnen. Alle Gläser stammen aus demselben Zuber. Die Witwe, die ihn beim Umfüllen sah, hat er dem Bund als Schuldnerin gemeldet.",
+      "severity": 5,
+      "knownBy": [
+        "villager:judith-haxby",
+        "villager:josephine-kershaw"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ersatzmann",
+      "text": "Überließ einem Steinbrecher den Buchstabenstempel von einem toten Torfstecher für dessen Lohnzettel. Verlangt dafür bei jeder Auszahlung das Geld für eine Behandlung der alten Mutter. Die Frau ist gesund und hat ihn noch nie empfangen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:jonathan-laverick",
+        "villager:hannah-jopling"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Kein Glas für zwei Namen. Du kannst meinetwegen die Tierchen im Schlaf zählen, ich hol dir einen Hocker.",
+    "protects": "zinsertrag"
+  },
+  "quirks": [
+    {
+      "text": "Dreht die Gläser alle sechs Stunden um, damit die Zinsen sich oben absetzen. Wer das Wenden verpasst, muss den ganzen Tag noch einmal bezahlen.",
+      "behaviour": "Wenn die Gläser kopfstehen, löst sich ein Zettel mit zwei übereinandergeklebten Namen. Der untere gehört dem Mann, der schon seit dem letzten Winter begraben ist."
+    },
+    {
+      "text": "Begleicht seine Zeche mit einer Behandlung. Die Wirtin darf das Tier nach dem Gast benennen, der ihr den größten Ärger macht.",
+      "behaviour": "In der Schänke gerät er in Verlegenheit, wenn zwei Gäste auf denselben Namen hören. Er schlägt im Büchlein nach und nennt dabei die beiden Auftraggeber."
+    }
+  ],
+  "voice": {
+    "syntax": "Formuliert jedes Versprechen als Frage nach der Fälligkeit. Antwortet auf Dank mit einem Bruchteil.",
+    "favouriteWord": "Zins kommt dazu.",
+    "tic": "Zeigt beim Rechnen nur die rosanen Fingerkuppen her.",
+    "addressesInvestigatorAs": "Bürge",
+    "sampleLines": [
+      "Sechs Stunden voll, sechs Stunden leer. Für die Zinsen musst du dich entscheiden, die baden nicht mit.",
+      "Du hättest gern dein Blut zurück. Am Stück oder in Raten?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Bürge",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Auf dein Risiko."
+    ],
+    "suffixes": [
+      "Zins kommt dazu."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Kippt den offenen Zuber über die Dielen und versperrt den Weg zur Bank. Der Ermittler kann sich die Gläser oder die eigenen Knöchel vornehmen.",
+  "patience": 6,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "curse"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:hannah-jopling",
+      "cause": "Hannah hat seinen Kunden den Schuh erst wieder angezogen, als sie ihr den Preis fürs Blut im Glas verrieten."
+    },
+    {
+      "with": "villager:jonathan-laverick",
+      "cause": "Jonathan hat den Stempel in der Zahlstube festgeleimt. Jetzt zahlt ihm kein anderer Tagelöhner mehr für das Zeichen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:lydia-jopling",
+      "why": "Hat für Lydia ein Glas mit dem Namen des Verwalters vorbereitet. Er will neben der Schwester stehen, wenn das Erbe verteilt wird."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Der Müller liefert ihm die Namen der säumigen Pächter und erhält jedes Glas mit einem anderen Siegel. In den Zuber sieht er nie."
+    },
+    {
+      "to": "villager:josephine-kershaw",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Den Stempel des Verstorbenen drückt sie zweimal aufs Papier. Lawrence gibt ihr für den falschen Abdruck die Zinsen eines Monats."
+    },
+    {
+      "to": "villager:josiah-jopling",
+      "kind": "family",
+      "strength": 2,
+      "note": "Liefert dem Vater jeden Mai das alte Moos aus den Gläsern. Seine Rechnungen bindet er ihm unten an den Spaten."
+    },
+    {
+      "to": "villager:hannah-jopling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seiner Mutter bringt er die seltenen Tiere, die sich beim bloßen Anblick eines Kranken schon zusammenziehen."
+    },
+    {
+      "to": "villager:lydia-jopling",
+      "kind": "family",
+      "strength": 3,
+      "note": "Lässt Lydia jedes Glas mit einer anderen Farbe versiegeln. Für sich hat er ein braunes Zeichen wie hinter ihrem Ohr bestellt."
+    },
+    {
+      "to": "villager:isabel-jopling",
+      "kind": "family",
+      "strength": 2,
+      "note": "Hat seine Schwester mit ihren Kränzen nie in den Kahn gelassen, seit sie ihm eine Schleife an den Zuber band."
+    },
+    {
+      "to": "villager:jonathan-laverick",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Jonathan Laverick: Lawrence besorgte den Lohnstempel. Dass die alte Frau in der ganzen Zeit nie krank war, hat sie ihm beim letzten Haarschnitt erzählt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "konto",
+      "kind": "object",
+      "name": "die Schachtel mit den Namensschildern",
+      "text": "Der Reihe nach sollten alle Schuldner darin ruhen. Ganz oben steht auf dem einzigen unbeschrifteten Stück Glas der Abdruck seines Daumens.",
+      "strength": 5
+    },
+    {
+      "id": "wrack",
+      "kind": "place",
+      "name": "die Pritsche im Kahnwrack",
+      "text": "Bei jedem Wenden der Gläser muss er mit dem Gewicht auf die andere Seite wechseln. Die Kuhle hat sich seiner Hüfte angepasst.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "eine Silbermünze mit einem Loch zum Anhängen",
+    "favourAsk": "Halte in der Zahlstube den letzten Lohnzettel des neuen Steinbrechers gegen das Fenster und zeichne die Kerbe im Stempel ab."
+  }
+}

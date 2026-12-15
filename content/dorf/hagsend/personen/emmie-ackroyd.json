@@ -1,0 +1,169 @@
+{
+  "tier": "core",
+  "name": "Emmie Ackroyd",
+  "sex": "f",
+  "age": 9,
+  "trade": "Schülerin",
+  "home": "Streckenarbeiterhaus hinter der ersten Kurve",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "fischspan",
+      "text": "Hat Thomasin den Splitter mit dem Fisch unterm Bett der Großeltern hervorgeholt und damit den Vater verraten. Thomasin hat versprochen, ihm den Beweis erst zu zeigen, wenn die Großeltern einen anderen Fußboden haben. Nun zaudert Emmie bei jeder Holzlieferung.",
+      "severity": 4,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:ernest-ackroyd"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "regentag",
+      "text": "Versteckt an Regentagen sämtliche Löffel aus dem Wartesaal im Schultornister. Die Schuld hat sie dem Herrn aus London gegeben. Der hat inzwischen eine Rechnung über acht Gedecke.",
+      "severity": 2,
+      "knownBy": [
+        "villager:amelia-bickford"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Fisch ist mir im Graben zugeschwommen. Bei Oma hab ich bloß Staub unterm Bett gefunden.",
+    "protects": "fischspan"
+  },
+  "quirks": [
+    {
+      "text": "Legt dem Vater Besteckbrücken über jede Pfütze. Einen Löffel mit dem Wappen der Bahn legt sie stets ans Ziel.",
+      "behaviour": "Die letzte Brücke endet an einem Haus, das Clement auf seinem Weg bestreitet. Wer auf die Gabeln tritt, erfährt auch von Emmie nichts mehr."
+    },
+    {
+      "text": "Rollt jeden Holzsplitter in ein Blatt vom Rechenheft und gibt ihm das Alter des Baumes als Hausaufgabe.",
+      "behaviour": "Auf dem Blatt vom Fisch steht noch die Aufgabe vom Tag nach dem Stegdiebstahl. Mit dem Schulheft lässt sich der Fund datieren."
+    }
+  ],
+  "voice": {
+    "syntax": "Zählt erlaubte Schritte vor und macht hinter jedem Verbot eine kleine Pause.",
+    "favouriteWord": "Bis hierher.",
+    "tic": "Prüft am eigenen Knie, wie tief eine Pfütze für den anderen wäre.",
+    "addressesInvestigatorAs": "Langbein",
+    "sampleLines": [
+      "Du darfst bis hierher. Weiter kostet den großen Löffel.",
+      "Papa ist gar nicht schwer. Er muss bloß jeden Fuß für sich rüberbringen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Langbein",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ein Fuß nach dem andern."
+    ],
+    "suffixes": [
+      "Jetzt du."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Legt die Besteckbrücke auf dem Tisch nach und zeigt mit der Zuckergabel genau dahin, wo sie den Splitter zog.",
+  "patience": 8,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:alice-blackett",
+      "cause": "Alice hat die Brücke zum Schulhaus in ihren Prinzenturm eingebaut. Ihr Vater musste bis zum Knie durchs Wasser."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:clement-ackroyd",
+      "why": "Damit er trockenen Fußes heimfindet, würde sie sogar auf den Fisch schwören, der Steg sei weggeschwommen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Thomasin hat ihr den Fisch mit einem Stück Schnur zum Umhängen zurückgegeben. Sie darf ihn jederzeit wiederbringen."
+    },
+    {
+      "to": "villager:abel-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Sie hat sich beim Großvater als Hilfskraft für große Pfützen beworben."
+    },
+    {
+      "to": "villager:beatrice-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Bei Oma darf sie mit in die Kasse gucken. Nur die Hosenprobe verpasst sie immer."
+    },
+    {
+      "to": "villager:clement-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Vater kann im Schlaf bis zur Mühle gehen. Bis dahin reicht ihr Besteck noch lange nicht."
+    },
+    {
+      "to": "villager:dora-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Lernt von Mutter den Knicks und übt mit der leeren Zuckertonne."
+    },
+    {
+      "to": "villager:ada-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ada näht ihr Landkarten zum Ausrollen. Fürs Wasser muss sie selbst sorgen."
+    },
+    {
+      "to": "villager:ernest-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Bruder kann einen Schnabel verstehen. Sie vertraut ihm den Molch an."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "lache",
+      "kind": "place",
+      "name": "die Pfütze unter der Weide",
+      "text": "Zwei Rinnen führen hinein. In der Mitte steht eine Scherbe als Insel, auf die der Vater immer ganz vorsichtig tritt.",
+      "strength": 5
+    },
+    {
+      "id": "molch",
+      "kind": "animal",
+      "name": "Molch Pinsel",
+      "text": "Die Schwanzspitze krümmt sich wie ein Fragezeichen. Sie hält ihm täglich das Rechenheft hin.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein verbogener Salzlöffel mit langem Stiel",
+    "favourAsk": "Frag in der Schule nach meinem Rechenheft und schau nach, ob der Fisch noch zwischen den Seiten liegt."
+  }
+}

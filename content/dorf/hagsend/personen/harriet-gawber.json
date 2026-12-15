@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "Harriet Gawber",
+  "sex": "f",
+  "age": 72,
+  "trade": "Torfausgeberin",
+  "home": "Stichhaus am abgesoffenen Torffeld",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "lesefehler",
+      "text": "Seit vierzig Jahren liest sie jedem Pächter eine Zeile vor, nach der ihm ein Fuder Wintertorf zusteht. Die Zeile stammt von ihr. Weil die Finger beim Vorlesen immer dieselbe Stelle unterstrichen, sieht man dort schon durch das Papier hindurch.",
+      "severity": 4,
+      "knownBy": [
+        "villager:gideon-gawber",
+        "villager:kenelm-gorell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fingerhut",
+      "text": "Fand beim Flicken von Gideons Ärmel ein Stück vom Handschuh des Gutsverwalters samt der silbernen Knöpfchen. Die brachte sie zum Notar und gab sie als Sicherheit für das erste Fuder nach der Überschwemmung. Die Initialen hat sie nach innen gedreht.",
+      "severity": 5,
+      "knownBy": [
+        "villager:gideon-gawber",
+        "villager:lettice-gawber"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das mit dem Wintertorf steht zwischen Wegerecht und Pachtzins. Wenn du’s lesen möchtest, halt bloß den Finger untern Satz.",
+    "protects": "lesefehler"
+  },
+  "quirks": [
+    {
+      "text": "Legt die durchgeriebene Stelle des Vertrags beim Vorlesen jedem Begünstigten aufs Knie. Deren Hosenboden ist für einen Augenblick der ganze Landbesitz.",
+      "behaviour": "Mit dunklem Stoff unter dem Loch erkennt man den Schluss des vorigen Absatzes. Da steht schon die Unterschrift. Darunter konnte nichts mehr vereinbart werden."
+    },
+    {
+      "text": "Versteckt in jedem Fuder ein Stück warmen Ziegel, damit der Winter mit einer warmen Hand anfängt.",
+      "behaviour": "Noch abends weiß sie an der Bruchkante, welche Fuhre wohin ging. Hat die Mühle einen Wagen umgeleitet, bringt das Kind aus der Hütte den falschen Ziegel zurück."
+    }
+  ],
+  "voice": {
+    "syntax": "Macht aus Paragraphen kleine Geschenke. Wird beim Wörtchen „jeder“ jedes Mal laut.",
+    "favouriteWord": "Eins steht dir zu.",
+    "tic": "Führt den Zeigefinger auch über blanke Tischplatten Zeile um Zeile.",
+    "addressesInvestigatorAs": "gutes Herz",
+    "sampleLines": [
+      "Eins steht dir zu. Du hast doch eine Tür, und dahinter zieht’s doch auch bei dir.",
+      "Der Vertrag ist alt. Die Kälte auch. Rück ein Stück, dann können wir beide lesen."
+    ]
+  },
+  "voiceRules": {
+    "address": "gutes Herz",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hör gut zu."
+    ],
+    "suffixes": [
+      "Steht hier."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "crude",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Legt die Urkunde aufs eigene Knie, zieht den Finger weg und bittet für jede betroffene Hütte um einen Winter Aufschub.",
+  "patience": 11,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:hamish-crowle",
+      "cause": "Er hat in der letzten Fuhre das Brennholz für die Küche als halbes Fuder mitgezählt. Sie musste einem Haus die kalte Stube erklären."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ivy-gawber",
+      "why": "Ivy hat die fehlende Zeile für sie in Schönschrift auf einen Streifen Schulheft geschrieben und nie nach dem Original gefragt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:beatrice-ackroyd",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Beatrice hat ihr die ersten Streifen Seide zum Hinterlegen der alten Urkunde geschickt. Die beiden lesen sich am Monatsende die Zahlen vor."
+    },
+    {
+      "to": "villager:gideon-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Er hört beim Vorlesen immer noch zu, als hinge davon ab, ob das Fuder auch in ihre Stube kommt."
+    },
+    {
+      "to": "villager:lettice-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Tochter hat sie beigebracht, wie man im Schilf die kleinen trockenen Wurzeln findet. Den Weg zur Mühle hat sie dabei ausgespart."
+    },
+    {
+      "to": "villager:henry-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für den Sohn steht immer eine Schüssel neben der Tür. Geld legt er unter den Boden, die Mutter tut, als fände sie bloß den Topf."
+    },
+    {
+      "to": "villager:kezia-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hütet Kezias Kinder im Stichhaus. Der Tochter lässt sie immer noch eine Ecke am Ofen, an der niemand arbeitet."
+    },
+    {
+      "to": "villager:james-gawber",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hat dem Enkel das Schreiben auf dem unbedruckten Rand des Vertrags beigebracht. Heute bereut sie, dass sie mit „jeder“ anfing."
+    },
+    {
+      "to": "villager:ivy-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihre Enkelin legt bei den Winterfuhren die warmen Ziegel ein. Im Frühjahr zählen beide die übrig gebliebenen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "pergament",
+      "kind": "object",
+      "name": "der Pachtbrief mit dem Loch",
+      "text": "Auf der leeren Rückseite hat sie die Namen der Familien vermerkt, die in ihrem ersten Winter kein Feuer hatten. Vorn sind alle versorgt.",
+      "strength": 5
+    },
+    {
+      "id": "glucke",
+      "kind": "animal",
+      "name": "Glucke Tante",
+      "text": "Setzt sich jeden Winter in das erste Fuder und fährt bis zur letzten Hütte mit. Zur Rückkehr sagt Harriet erst Tante guten Abend, dann ihrem Mann.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück dunkler Wollstoff für die Knie",
+    "favourAsk": "Zähl in der Reihe am Torfweg die rauchenden Schornsteine und zeig mir die Tür, bei der es kalt bleibt."
+  }
+}

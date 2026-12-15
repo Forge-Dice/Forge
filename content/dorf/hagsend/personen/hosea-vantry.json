@@ -35,6 +35,10 @@
     {
       "text": "Führt eine Strichliste über jede Lüge, die er im Dorf hört, und liest sonntags die Zahlen vor, ohne Namen.",
       "behaviour": "Sagt seine Standardlüge nur draußen vor der Kirche, nie drinnen, weil er dort bluten würde. Seine Strichliste verrät, wer gelogen hat."
+    },
+    {
+      "text": "Nimmt beim Tischgebet den Deckel vom Salzfass und beichtet hinein, was er beim Predigen erfunden hat. Das Salz lässt er anschließend im Pfarrgarten vergraben.",
+      "behaviour": "Wer beim Abräumen hilft, kann den ausgedachten Vers vom echten Auftrag an die Gemeinde trennen. Fragt man zu früh, muss man draußen das Loch graben."
     }
   ],
   "voice": {
@@ -81,6 +85,54 @@
       "kind": "complicity",
       "strength": 3,
       "note": "Verkauft ihm Beichten."
+    },
+    {
+      "to": "villager:septimus-pettifer",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Pettifer hat ihn sechsmal am Grab vor dem Umwehen bewahrt. Muss für ihn sechs Verse aufsparen, die in keiner Bibel stehen."
+    },
+    {
+      "to": "villager:dorcas-blackett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Dorcas ist die einzige Zeugin, die ihn bei Regen die ganze Nacht auf dem Pfarrdach gesehen haben will."
+    },
+    {
+      "to": "villager:josiah-jopling",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Vantry betet unter seinem eigenen Gesicht aus Laub. Bei Mondwechsel trägt Josiah die eine Hälfte vom Altar und er die andere."
+    },
+    {
+      "to": "villager:constance-chislett",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Aus Sicht von Constance Chislett: Der Pfarrer duldet das Ross auf dem Kirchacker. Sie erklärt dafür, warum die Armenfahrt schon wieder ausfällt."
+    },
+    {
+      "to": "villager:selma-whitcombe",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Selma Whitcombe: Er stellt beim Predigen den linken Absatz auf die Stufe, wenn er sie braucht. Sie kriegt für den Dienst die Kammer unter der Treppe."
+    },
+    {
+      "to": "villager:vashti-underdown",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Vashti Underdown: Bei der Moormesse halten beide dieselben Zipfel wie an den Waschtagen. Er deckt mit seiner Hand das gestickte Pfarrsiegel ab, sie mit ihrer die Nummer vom Bett."
+    },
+    {
+      "to": "villager:nell-bunce",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Nell Bunce: Wenn er die letzte Strophe zweimal singen lässt, will er beim zweiten Mal hören, wer hinten Geschäfte macht."
+    },
+    {
+      "to": "villager:susannah-tredwell",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Susannah Tredwell: Vantry nahm die Löffel für die zweite Eintragung. Die Quittung über das angebliche Kirchensilber lässt sie den Pfarrer bei jedem neuen Besuch laut vorlesen."
     }
   ],
   "heartpieces": [
@@ -94,7 +146,31 @@
   ],
   "voiceRules": {
     "address": "mein Kind",
-    "nameStyle": "firstname"
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "In Demut."
+    ],
+    "suffixes": [],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude"
+    ],
+    "replace": []
   },
-  "sect": "sect:schlammgemeinde"
+  "sect": "sect:schlammgemeinde",
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Paar wollene Strümpfe ohne Naht an der Sohle",
+    "favourAsk": "Hol meine guten Schuhe aus Thomasins Torfschuppen, bevor der Küster das Silber putzen kommt."
+  }
 }

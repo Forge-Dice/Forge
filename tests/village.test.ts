@@ -31,7 +31,8 @@ describe("Hagsend register", () => {
   it("starts everyone suspicious of the investigator, hostile to enemies and loyal to the protected", () => {
     for (const v of hagsend().villagers) {
       expect(v.trust.investigator).toBeLessThan(0);
-      for (const f of v.feuds) expect(v.trust.villagers[f.with]).toBeLessThan(0);
+      // Hate and protect the same person (a father and his son) is allowed: then loyalty wins.
+      for (const f of v.feuds) if (!v.protects.some((p) => p.who === f.with)) expect(v.trust.villagers[f.with]).toBeLessThan(0);
       for (const p of v.protects) expect(v.trust.villagers[p.who]).toBeGreaterThan(0);
     }
   });
@@ -62,7 +63,7 @@ describe("village rules check", () => {
 
   it("never lets a child be capable of a crime", () => {
     const input = clone();
-    input.villagers[4]!.age = 11;
+    input.villagers.find((v) => v.capableOf.length > 0)!.age = 11;
     expect(codes(input)).toContain("CHILD_CAPABLE");
   });
 

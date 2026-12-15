@@ -1,0 +1,156 @@
+{
+  "tier": "core",
+  "name": "Michael Parslow",
+  "sex": "m",
+  "age": 35,
+  "trade": "Mühlsteinschärfer",
+  "home": "Kammer am Läuferstein der Wassermühle",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "weiss",
+      "text": "Verkauft dem Krämer den Staub vom Schärfen der Mühlsteine als Zahnpulver. Auf dem Zettel um die Dose verspricht er einen weißen Zahn in vier Wochen. Der Krämer hat seinen nach drei Wochen in der Hand gehabt. Er hebt ihn im Schubfach neben der Kasse auf.",
+      "severity": 4,
+      "knownBy": [
+        "villager:solomon-wetherell",
+        "villager:matilda-parslow"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "meisterstueck",
+      "text": "Hat bei der Meisterprüfung das Rad seiner Schwester vorgeführt. Als die Herren das Wasser laufen ließen, wusste er nicht einmal, wie das Rad wieder anzuhalten war. Matilda stieg aus ihrem Versteck und tat, als bringe sie das Frühstück. Der Müller zieht Michael seitdem den Lohn für einen Gesellen ab.",
+      "severity": 5,
+      "knownBy": [
+        "villager:matilda-parslow",
+        "villager:hamish-crowle",
+        "villager:miles-prowse"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "gebraucht",
+      "text": "Verlangt von Marl die Zähne paarweise mit der Angabe, wer zuletzt darauf gekaut hat. Verkauft der Familie erst das Stück fürs Andenken und gleich hinterher das Gegenstück zum Einsetzen. Ein Witwer kaut seit Ostern mit seiner Frau auf derselben Seite.",
+      "severity": 3,
+      "knownBy": [
+        "villager:cuthbert-marl",
+        "villager:lionel-harbottle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Staub kommt in die Löcher vorm Mühlentor. Für das feine Pulver da müsste ich ja mit Silber mahlen.",
+    "protects": "weiss"
+  },
+  "quirks": [
+    {
+      "text": "Lässt die Stammkunden bei jedem Kauf in einen weichen Apfel beißen. In die breiter gewordenen Lücken passt er probehalber Zähne aus Marls Sortiment.",
+      "behaviour": "Hinterlässt man im Apfel eine Lücke, schlägt er im Verkaufsbuch nach, seit wann man sich die Zähne putzt. In der Spalte daneben steht schon der Name des Toten, der für Ersatz sorgen soll."
+    },
+    {
+      "text": "Hat ein kleines Publikum aus Mehlsäcken vor dem Mühlrad sitzen. Vor denen hält er sonntags seinen Vortrag über das Holz. Einem ist oben der Mund mit schwarzem Zwirn zugenäht.",
+      "behaviour": "Setzt man sich auf den zugenähten Sack, hört man beim nächsten Hänger durch die Dielen, wer Michael die richtigen Wörter vorsagt. Für eine falsche Antwort gibt er der Schwester die Schuld."
+    }
+  ],
+  "voice": {
+    "syntax": "Schlägt ein Geschäft vor, an dem angeblich nur der andere verdient. Einwände begrüßt er wie alte Bekannte.",
+    "favouriteWord": "Ausgezeichnet.",
+    "tic": "Holt beim Feilschen den Apfel hinter dem Rücken hervor und poliert ihn am Revers.",
+    "addressesInvestigatorAs": "Herr Doktor",
+    "sampleLines": [
+      "Wird schon locker? Ausgezeichnet, dann sparen wir uns das zweite Döschen.",
+      "Eine Lücke so weit vorn, Herr Doktor, die kannst du vermieten. Ich hätt da einen stillen Herrn für rechts.",
+      "Die Buche erkennst du gleich am Klang. Matilda? Die da war doch Buche?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Doktor",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ausgezeichnet."
+    ],
+    "suffixes": [
+      "Kannst du behalten."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Wirft den Herren aus Mehlsäcken seine Schürze zu und zwängt sich durch die Klappe unter dem Radhaus. Aus der Tasche rollen ihm die Zähne in die Ritzen der Treppe.",
+  "patience": 6,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:matilda-parslow",
+      "cause": "Sie hat vor dem Meisterrat mit zwei Knöcheln an seine Stirn geklopft und ihm den Wurm bescheinigt. Der Obmann nahm das zu Protokoll, weil Michael gerade vom Gebälk sprach."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:cuthbert-marl",
+      "why": "Marl hat ihm bei der ersten Anprobe einen eigenen Backenzahn auf die Werkbank gelegt. Das war der einzige an dem Tag, für den man keinen Toten hätte ausgraben müssen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:matilda-parslow",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine jüngere Schwester baute das Rad. Wenn einer nach dem Rad fragt, setzt er den Hut auf. Darin klebt ihre Zeichnung, mit Pfeilen für die Richtung."
+    },
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Den Namen des letzten Besitzers gibt es erst, wenn Michael dem Totengräber den Erlös für den zweiten Zahn gebracht hat."
+    },
+    {
+      "to": "villager:solomon-wetherell",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Der Krämer hat die letzten zwölf Dosen verkauft und Michael vier Schilling für angebliche Reklamationen vorenthalten. Er schuldet ihm den ganzen Betrag."
+    },
+    {
+      "to": "villager:matilda-parslow",
+      "kind": "owes",
+      "strength": 5,
+      "note": "Schuldet Matilda die Anzahlung für ihre Werkstatt. Acht Schilling hat er für bedruckte Dosen ausgegeben. Wenn der Krämer endlich zahlt, fehlt ihm bloß noch die Hälfte."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "brief",
+      "kind": "object",
+      "name": "der gerahmte Meisterbrief",
+      "text": "Hängt so tief, dass er beim Zähneputzen sein Gesicht im Glas sieht. Matildas Name stand auf dem Packpapier. Das hat er unter dem Rahmen gelassen.",
+      "strength": 5
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Kistchen mürbe Winteräpfel ohne Druckstellen",
+    "favourAsk": "Lass den Krämer die leeren Dosen auf die Fensterbank stellen und zähl die Deckel mit dem roten Rand."
+  }
+}

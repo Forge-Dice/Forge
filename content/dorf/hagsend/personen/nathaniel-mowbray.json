@@ -1,0 +1,175 @@
+{
+  "tier": "core",
+  "name": "Nathaniel Mowbray",
+  "sex": "m",
+  "age": 52,
+  "trade": "Pferdezüchter",
+  "home": "Stube über dem Pferdestall am Dornhof",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "pfeffer",
+      "text": "Ließ sich von der Bahn für den Heuwagen und den Wallach entschädigen. Beide seien in der Unglücksnacht im Moor versunken. Den Wagen hat er wirklich verloren. Pfeffer stand am Morgen vor der Stalltür und fraß sich durch das Stroh im Kranz für die Toten.",
+      "severity": 5,
+      "knownBy": [
+        "villager:olive-mowbray",
+        "villager:peregrine-rawdon"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ehrenritt",
+      "text": "Hat vor dem Gemeinderat beschworen, Noah sei beim Stallbrand von der Straße herbeigeeilt. Nathaniel hatte ihn schon vor dem ersten Rauch aus der leeren Box kommen sehen. Im Hof zeigte Noah ihm das angesengte Halfter mit Pfeffers Namen. Sie einigten sich, dass der Junge eine Medaille verdient hatte.",
+      "severity": 4,
+      "knownBy": [
+        "villager:noah-rawdon",
+        "villager:peregrine-rawdon"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Pfeffer hatte einen weißen Stern, so groß wie ein Spiegelei. Siehst du an dem da auch bloß ein bisschen Ei?",
+    "protects": "pfeffer"
+  },
+  "quirks": [
+    {
+      "text": "Schwärzt Pfeffers Stern vor jeder Gedenkfeier mit Ofenruß und reitet auf ihm hin. Beim Verlesen der Verluste nimmt er für den Wallach die Mütze ab.",
+      "behaviour": "Bleibt man mit einem Apfel bei den Witwen stehen, reibt Pfeffer sich nach dem Fressen die Stirn am nächsten schwarzen Ärmel. Der weiße Stern kommt mitten in der Feier zum Vorschein."
+    },
+    {
+      "text": "Lässt Pfeffer über jeden Käufer befinden. Der Mann muss sich mit dem Rücken zur Box stellen. Nimmt ihm der Wallach die Mütze ab, sagt Nathaniel, das Tier habe Zutrauen gefasst. Das kostet ein Pfund extra.",
+      "behaviour": "Fasst Nathaniel ans eigene Ohr, schnappt Pfeffer zu. Gibt der Ermittler das Zeichen zuerst, holt Pfeffer die Mütze bei jedem Kunden. Die Betrogenen stellen sich vorm Stall zur Rückzahlung an."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet einem den Gaul schön und lässt sich das letzte Wort vom Käufer bestätigen.",
+    "favouriteWord": "Stimmt’s?",
+    "tic": "Legt zwei Finger an die Oberlippe und wiehert ganz kurz durch die Nase.",
+    "addressesInvestigatorAs": "Reitersmann",
+    "sampleLines": [
+      "Der geht dir bis zum Ende der Welt, Reitersmann. Für den Rückweg würd ich ein bisschen Hafer einstecken.",
+      "Nimm ihn ruhig beim Wort. Von uns beiden ist er der Ehrliche, stimmt’s?",
+      "Na, den Zahn da hinten hast du aber lang gesucht. Der fehlt schon seit Mai."
+    ]
+  },
+  "voiceRules": {
+    "address": "Reitersmann",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Sieh ihn dir an."
+    ],
+    "suffixes": [
+      "Stimmt’s?"
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Nennt den Wallach einen Sohn des verunglückten Tiers. Hört sich selber „Sohn“ sagen, steigt ab und sucht sehr lange nach einem Stein im Huf.",
+  "patience": 7,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:peregrine-rawdon",
+      "cause": "Rawdon hat beim letzten Gedenkritt vor den Witwen gefragt, wer diesmal die vier Eisen für den Verstorbenen bezahlt. Die Bahn hat jetzt einen Prüfer angekündigt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:noah-rawdon",
+      "why": "Wenn Noah wegen des Brands aussagt, kommt auch das Halfter auf den Tisch. Außerdem ist der Junge noch einmal in den Rauch gelaufen, als Nathaniel selber schon draußen blieb."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:matthew-mowbray",
+      "kind": "family",
+      "strength": 3,
+      "note": "Vater will, dass er beim Pflügen den neuen Grenzsteinen folgt. Den Pferden hat Nathaniel den alten Weg zur Tränke gelassen."
+    },
+    {
+      "to": "villager:marian-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Frau hat den Preis für die letzte Stute in Saatkorn umgerechnet. Er legt ihr abends trotzdem die leere Hand auf den Tisch, bis sie ihre drauflegt."
+    },
+    {
+      "to": "villager:ruth-mowbray",
+      "kind": "family",
+      "strength": 3,
+      "note": "Die Älteste holt sich die kurzen Halme fürs Binden der Kornpuppe bei ihm. Er hat ihr die Mähne für eine ganze Perücke angeboten."
+    },
+    {
+      "to": "villager:roland-mowbray",
+      "kind": "family",
+      "strength": 3,
+      "note": "Gibt dem Sohn den sanftesten Gaul. Seit der Feldhüter fehlt, scheut Roland früher als das Pferd."
+    },
+    {
+      "to": "villager:olive-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Als Olive noch nicht aufs Pferd kam, ging er für sie auf alle viere. Sie ist längst groß genug. Er macht es immer noch."
+    },
+    {
+      "to": "villager:peter-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Kleine darf die Fohlen benennen. Beim dritten namens Vater hat Nathaniel um einen zweiten Vornamen gebeten."
+    },
+    {
+      "to": "villager:eliza-eldred",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Eliza siebt ihm den Ruß ohne die spitzen Stücke. Die erste Tüte hat sie ihm aus einer alten Traueranzeige gedreht."
+    },
+    {
+      "to": "villager:constance-chislett",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Constance nahm nach dem Brand seine Stuten am Fuhrhof auf. Er schuldet ihr dafür sechs Fuhren Hafer frei Stall."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "wallach",
+      "kind": "animal",
+      "name": "Wallach Pfeffer",
+      "text": "Stand nach der Unglücksnacht mit einem abgerissenen Strang vor der Tür. Seither legt Nathaniel sich bei jedem Gewitter zu ihm ins Stroh. Er behauptet, der Gaul habe Angst.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "aufstieg",
+      "kind": "place",
+      "name": "der Aufsteigstein am Dornhof",
+      "text": "Eine Stufe für den Vater, eine für Olive. Als der Stall brannte, saß die ganze Familie darauf und zählte die Pferde immer wieder durch.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein weicher Rosshaarstriegel mit einer breiten Lederschlaufe",
+    "favourAsk": "Lass dir bei der Witwenkasse die alte Zeichnung vom Heuwagen zeigen und schau nach, ob man die Stirn vom Gaul sieht."
+  }
+}

@@ -84,6 +84,10 @@
     {
       "with": "villager:prudence-crowle",
       "cause": "Fand in der frisch geflickten Brusttasche statt eines Briefs einen kleinen Zettel. „Porto bezahlt.“ Für den Brief hatte er schon von drei Witwen Geld genommen."
+    },
+    {
+      "with": "villager:douglas-blencowe",
+      "cause": "Blencowe ließ ihn vor zwölf Witwen erklären, was am Gepäck einer Toten schwerer geworden sein soll."
     }
   ],
   "protects": [
@@ -110,6 +114,36 @@
       "kind": "loyalty",
       "strength": 2,
       "note": "Sie stellt ihm ein leeres Glas hin und wartet, bis beide Stimmen bestellt haben."
+    },
+    {
+      "to": "villager:amelia-bickford",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Amelia schickt die Kunden mit zwei verschiedenen Schuhen. Die Suchgebühr teilt er mit ihr an der Klappe."
+    },
+    {
+      "to": "villager:bert-bickford",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Gab die Bahn die Betten auf, bekam er das Gepäck. Deshalb hat er Bert den Stempel fürs Fleckfieber gebracht."
+    },
+    {
+      "to": "villager:euphemia-duckett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Euphemia Duckett: Versteckt seine Suchquittungen im Stapel der Nachtgeschirre. Er nimmt dafür jedes Stück mit abgebrochenem Henkel als Verlust auf."
+    },
+    {
+      "to": "villager:douglas-blencowe",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Aus Sicht von Douglas Blencowe: Hielt den Kofferhandel still, solange Gedge ihm die richtigen Trauerbriefe zum Gegenlesen gab."
+    },
+    {
+      "to": "villager:lavinia-jukes",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Aus Sicht von Lavinia Jukes: Gedge lieferte den Mantel des Prüfers und möchte den Zettel mit der Unterschrift für sein nächstes Rückfahrgeschäft."
     }
   ],
   "heartpieces": [
@@ -120,5 +154,18 @@
       "text": "Die Holzkante ist vom Warten blank. Hier hat seine Mutter ihn einmal öffentlich als verloren gemeldet und gleich wieder abgeholt.",
       "strength": 5
     }
-  ]
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Kofferschloss, zu dem zwei verschiedene Schlüssel passen",
+    "favourAsk": "Lass Blencowe vor der Versteigerung den Koffer wiegen und sag mir die Zahl, ehe er sie ausruft."
+  }
 }

@@ -89,6 +89,10 @@
     {
       "with": "villager:septimus-pettifer",
       "cause": "Er hat gegen Eintritt ihre Schachtelgräber vorgeführt. Seitdem muss sie jeden Sonntag erklären, warum auf einem Kreuz „Unser Herr, bis Ostern“ steht."
+    },
+    {
+      "with": "villager:kitty-ibbot",
+      "cause": "Kitty hatte ihr vom doppelten Frühstück einen ganzen Wecken versprochen. Stattdessen kam eine aus Brot gelegte Note auf Papier."
     }
   ],
   "protects": [
@@ -115,6 +119,42 @@
       "kind": "loyalty",
       "strength": 2,
       "note": "Gall gibt ihr die Glaskugeln aus den leeren Brauseflaschen und bekommt dafür ihren Lieblingston."
+    },
+    {
+      "to": "villager:ivy-gawber",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Seit vor ihrem Fenster die gelben Sonnen aufgehen, rückt sie sonntags für Ivy und eine Zweite zur Seite."
+    },
+    {
+      "to": "villager:josiah-jopling",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Hat Josiah gebeten, nur die Schachteln zu gießen, auf denen ein Datum steht. Bei den anderen könnte noch etwas kommen."
+    },
+    {
+      "to": "villager:kitty-ibbot",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Kitty Ibbot: Nell trat für zwei Stimmen und hielt beim letzten Schuldschein die Luft an. Der verpatzte Einsatz entzweite sie, der Anspruch auf zwei Brote bleibt."
+    },
+    {
+      "to": "villager:sophy-upton",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Sophy Upton: Die blauen Murmeln gelten für sonntags. Für die grüne darf Sophy am letzten Sonntag vor Ostern die Strophe selbst aussuchen."
+    },
+    {
+      "to": "villager:osmond-ridout",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Aus Sicht von Osmond Ridout: Nell hat dem Vogel beigebracht, erst nach dem letzten Orgelton ans Fenster zu kommen. Dafür sagt Osmond ihr, ob beim Beichten einmal ihr eigener Name fällt."
+    },
+    {
+      "to": "villager:olive-mowbray",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Olive Mowbray: Wenn Nell am Schleppen der Flügel hört, dass die Schar nicht mehr umkehren mag, setzt der Balg aus. Olive beteiligt sie an den Eiern."
     }
   ],
   "heartpieces": [
@@ -126,5 +166,17 @@
       "strength": 5,
       "genus": "f"
     }
-  ]
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine Glasmurmel mit einer weißen Wendeltreppe drin",
+    "favourAsk": "Geh ans Pfarrgartentor und lies mir vor, was die Leute unter mein Kreuz für Mutter geschrieben haben."
+  }
 }

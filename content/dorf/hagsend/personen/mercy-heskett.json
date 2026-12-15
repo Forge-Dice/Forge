@@ -109,6 +109,78 @@
       "kind": "owes",
       "strength": 2,
       "note": "Er hat den Tod im Bad als Unfall eingetragen und lässt seither seine Hemden hier umsonst waschen."
+    },
+    {
+      "to": "villager:esther-bickford",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Mit einem heißen Laken trübt sie das kleine Fenster am Wartesaal ein, wenn Esther einen Sucher erwarten muss."
+    },
+    {
+      "to": "villager:gwendolen-hodd",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Die Perle an der Tasche hat Gwendolen eingesetzt. Nur die beiden wissen, welche Überfahrt mit ihr zu bezahlen war."
+    },
+    {
+      "to": "villager:gertrude-lunt",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Hat das lose Ende der geflochtenen Strebe schon beim ersten Korb erkannt. Sie verschnürt ihre Briefe jetzt mit einer zweiten Schnur."
+    },
+    {
+      "to": "villager:grace-ibbot",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Gibt Grace ein trockenes Tuch, wenn sie die Wache für einen Vormittag auf dem Markt braucht. Seit dem Gefangenentransport lässt sie abends nachfragen, ob der Mann wieder zu Hause ist."
+    },
+    {
+      "to": "villager:sarah-sturges",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Sarah Sturges: Mercy schickt die Frauen mit einer Badmarke für die ganze Familie. Sarah nimmt sie an der Tür in Empfang und lässt die nassen Handtücher noch bis zur Abfahrt übers Geländer hängen."
+    },
+    {
+      "to": "villager:dora-ackroyd",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Dora Ackroyd: Den hohlen Federkiel haben sie auf zwei Schürzen verteilt. Ein Stück steckt in jeder Saumnaht."
+    },
+    {
+      "to": "villager:nora-nettleby",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Nora Nettleby: Das Kostgeld geht durch die Badestube. Mercy kennt beide Anschriften und soll die eine heute noch ändern lassen."
+    },
+    {
+      "to": "villager:vashti-underdown",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Vashti Underdown: Mercy gibt ihr die Leinenpakete zurück, ehe der Küster zum Frühstück läutet. Für den Bischof, der zwei Nächte bleibt, hat sie einen besonders großen Beutel."
+    },
+    {
+      "to": "villager:mabel-ormiston",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Mabel Ormiston: Mercy holte seinen Teller unter der Bank hervor und gab ihn dem Wachtmeister. Der Mann habe sogar noch ein zweites Mal gegessen, als seine Frau schon längst im Bett lag."
+    },
+    {
+      "to": "villager:patience-melling",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Patience Melling: Den Zahltag haben sie zusammen ausgesucht. Mercy nahm die Badmarke in Empfang. Patience hat das nie getragene Hemd noch im Schrank."
+    },
+    {
+      "to": "villager:susannah-tredwell",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Susannah Tredwell: Mercy legt für einen Gratulationsbesuch die Seife in blaues Papier. Ist die Frau übergesetzt, schickt sie die leere Hülle zum Arzthaus zurück."
+    },
+    {
+      "to": "villager:jemima-latchford",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Jemima Latchford: Mercy bringt den Pelz samt Hausschlüssel. Für den Rückweg hängt Jemima den leeren Bügel neben das einzelne Handtuch hoch in den Wind."
     }
   ],
   "heartpieces": [
@@ -126,5 +198,17 @@
       "text": "Zwischen je zwei Reihen Laken steht ein gemachtes Bett. Auf den Kissen sind die Namen der Frauen eingestickt, die es fortgeschafft haben.",
       "strength": 5
     }
-  ]
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein ganzer Ballen ungebleichter Handtuchleinwand",
+    "favourAsk": "Hol von Gall die zweite Hälfte der Sammlung und zähl sie auf dem Küchentisch nach."
+  }
 }

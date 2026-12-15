@@ -1,0 +1,164 @@
+{
+  "tier": "core",
+  "name": "Tabitha Tredwell",
+  "sex": "f",
+  "age": 16,
+  "trade": "Botin der Hebamme",
+  "home": "Arzthaus am Markt, Zimmer mit dem Erker",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "traumpost",
+      "text": "Hat heimlich eine Locke des einen Zwillings in die Wiege des anderen gelegt, damit die beiden sich wenigstens im Traum finden. Der Mutter, die nach dem zweiten Kind fragte, hat sie den Weg zwischen den Fenstern auf die Rückseite eines Botenzettels gezeichnet.",
+      "severity": 4,
+      "knownBy": [
+        "villager:susannah-tredwell",
+        "villager:walter-tredwell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "kleingeld",
+      "text": "Brachte dem Pfarrer im Auftrag der Hebamme Geld fürs Schweigen. Nahm einen Penny aus dem Beutel und kaufte eine Murmel für Nell. Als die Orgel mitten im letzten Vers aussetzte, saß Sarah Sturges so dicht hinter Vantry, dass sie ihn den Namen der zweiten Mutter flüstern hörte. Das war die letzte Pause, bevor Sophy den Rest aufkaufte.",
+      "severity": 4,
+      "knownBy": [
+        "villager:sarah-sturges",
+        "villager:nell-bunce"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich liefere die Wäsche an der Tür ab. Wenn ich eine Wiege von innen kenn, dann die auf dem Bild im Wartezimmer.",
+    "protects": "traumpost"
+  },
+  "quirks": [
+    {
+      "text": "Läuft jeden Abend den Weg zwischen den beiden Häusern rückwärts ab, um ihre Spuren vom Morgen wieder abzuholen. An der Ecke zum Friedhof zieht sie dafür die Schuhe aus.",
+      "behaviour": "Schuhspitzen und nackte Zehen zeigen zum selben Haus. In die Abdrücke der Morgenschuhe hat sie abends Blütenblätter von der Friedhofsecke getreten. Die Spur endet am zweiten Fenster mit dem einzelnen gestrickten Schuh."
+    },
+    {
+      "text": "Lässt bei jeder Botensendung die Empfängerin den letzten Satz in ihre Handfläche schreiben, mit dem Finger, ganz ohne Tinte. Hält die Faust auf dem Rückweg geschlossen.",
+      "behaviour": "Bittet man sie am richtigen Fenster um die Antwort, fährt sie die Buchstaben auf dem eigenen Rock nach. Beim Zettel der Hebamme schreibt sie zweimal denselben Anfangsbuchstaben und dann zwei verschiedene Hausnummern."
+    }
+  ],
+  "voice": {
+    "syntax": "Schneidet lange Fragen nach dem ersten Verb ab und sagt, was sie zu tun bereit ist.",
+    "favouriteWord": "Weg da.",
+    "tic": "Zählt mit der geschlossenen Faust die Türpfosten im Vorübergehen ab.",
+    "addressesInvestigatorAs": "Wegsteher",
+    "sampleLines": [
+      "Weg da. Wenn du noch was wissen willst, musst du schon ein Stück mitlaufen.",
+      "Wieso verkehrt rum? Ich komm ja an, oder? Versuch du das mal, ohne dich umzudrehen.",
+      "Die Antwort kriegt die Frau, die gefragt hat. Du darfst die Tasche tragen, wenn dir unbedingt was fehlt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Wegsteher",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Mach Platz."
+    ],
+    "suffixes": [
+      "Ich muss weiter."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "drink",
+      "crude",
+      "old",
+      "child"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Stampft in die eigenen Spuren, bis vom ganzen Weg ein einziger Matsch ist. Sagt laut, dass sie die Locke hineingelegt hat, und stellt sich mit dem Rücken vor die Tür.",
+  "patience": 3,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:winnie-sherratt",
+      "cause": "Winnie legte von den blauen Rosenblättern eine Spur vor jedes Fenster mit einem einzelnen Schuh. Jetzt sucht die halbe Schule nach einem dritten Haus."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:susannah-tredwell",
+      "why": "Auch nach einem ganzen Tag auf den Beinen bleibt Mutter bei der Frau, die nach ihrem zweiten Kind fragt, und wartet, bis sie schläft. Beim Pfarrer will Tabitha selber für das Geld geradestehen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:verity-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Großmutter legt ihr die sauberen Strümpfe in der Reihenfolge der Botengänge hin. Tabitha zieht die letzten zuerst an."
+    },
+    {
+      "to": "villager:silas-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vater hat ihr das Bild von der Wiege im Wartezimmer so tief gehängt, dass sie es auch von der Bank aus anschauen konnte. Dort legt sie ihm jetzt die Bestellungen hin."
+    },
+    {
+      "to": "villager:susannah-tredwell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Bei der Mutter im Erker darf sie das Licht ausmachen, wenn der letzte Gang getan ist. Bei zwei Adressen lässt sie das kleine Licht brennen."
+    },
+    {
+      "to": "villager:walter-tredwell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Bruder wartet, bis sie rückwärts an der Tür vorbeikommt, und hält ihr die Tasche auf. Er hat die kleine Locke im Kämmchen zuerst entdeckt."
+    },
+    {
+      "to": "villager:sarah-sturges",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Die alte Frau saß beim Orgelspiel dicht hinterm Pfarrer und stellte nach dem letzten Ton eine Frage. Tabitha soll die Antwort nur der Mutter der Zwillinge bringen."
+    },
+    {
+      "to": "villager:nell-bunce",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Nell hat vor dem Vers die Murmel im Ärmel auf und ab rollen lassen. Erst als Tabitha die Faust hob, ging der Orgel die Luft aus."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "posthand",
+      "kind": "object",
+      "name": "der linke Fausthandschuh",
+      "text": "Walter hat ihr aus einer alten Jacke ein Futter mit zwei Taschen eingenäht. In jeder liegt ein winziges Bild von einem anderen Fenster.",
+      "strength": 5
+    },
+    {
+      "id": "absprung",
+      "kind": "place",
+      "name": "die flache Stufe am Erker",
+      "text": "Auf ihr kann sie kurz stehen bleiben und beide Häuser sehen, wenn im Herbst die Blätter fort sind. Der Kreidestrich ist für die richtige Stelle der Absätze.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Paar dicht gestrickte Strümpfe mit doppelt dicken Fersen",
+    "favourAsk": "Stell dich bei der Abendglocke an den Marktbrunnen und zähl die Fenster, in denen bloß ein Schuh steht. Zeig auf keins."
+  }
+}

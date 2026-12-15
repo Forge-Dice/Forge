@@ -1,0 +1,173 @@
+{
+  "tier": "core",
+  "name": "Beatrice Ackroyd",
+  "sex": "f",
+  "age": 71,
+  "trade": "Kassenwartin der Bahnwitwen",
+  "home": "Wärterhaus am Übergang zur Mühle",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "brautstand",
+      "text": "Führt einen Witwer als seine eigene Frau in der Bahnkasse. Zwölf Jahre lang hat sie in seinen Hosen auf der Lok Kohlen geschippt. Auf dem Rentenbrief klebt ein Stück vom Hosenboden als Dienstnachweis.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ada-ackroyd",
+        "villager:douglas-blencowe"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "naharbeit",
+      "text": "Hat das Geld für sieben Kränze an die Frauen verteilt, die in der Nacht die Leichen suchen halfen. Am Denkmal hängen die Hutschleifen der Damen vom Vorstand.",
+      "severity": 3,
+      "knownBy": [
+        "villager:prudence-crowle",
+        "villager:esther-bickford"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Geld geht ausnahmslos an Frauen. Jeden Monat seh ich sie in ihren Brautkleidern vor mir.",
+    "protects": "brautstand"
+  },
+  "quirks": [
+    {
+      "text": "Zahlt nur im Brautkleid aus. Das vom Witwer lässt sie jedes Jahr um zwei Fingerbreit aus.",
+      "behaviour": "Wer beim Abstecken die Schleppe hält, hört die Kassennamen und die richtigen. Ein Kleid kommt zweimal dran."
+    },
+    {
+      "text": "Verlangt bei einer Gegenstimme den Stuhl der betreffenden Dame. Vor der nächsten Sitzung sägt sie ein Stück von den Beinen ab.",
+      "behaviour": "Die kürzesten Stühle führen zu den Gegnerinnen der Kasse. Setzt sich ein Fremder auf den Schemel, hält sie ihn für den Rechnungsprüfer und schließt das Buch weg."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht wie in einer Sitzung. Über Einwände stimmt sie selbst ab.",
+    "favouriteWord": "Zur Sache.",
+    "tic": "Klopft mit dem Fingerhut ab, auch mitten im Wort des anderen.",
+    "addressesInvestigatorAs": "Herr Vorsitzender",
+    "sampleLines": [
+      "Zur Sache. Wer von euch hat die Kohlen denn geschippt?",
+      "Enthaltungen? Sehr schön. Den Rock ziehen wir dir über den Kopf, da klemmt der Verschluss."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Vorsitzender",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ich eröffne."
+    ],
+    "suffixes": [
+      "Angenommen."
+    ],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "child",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Kippt dem Ermittler den Beutel mit dem Kleingeld vor die Füße. Lässt die Frauen laut mitzählen, bis niemand mehr die Frage versteht.",
+  "patience": 4,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:ada-ackroyd",
+      "cause": "Unter Adas Sitzpolster sah sie die eigene Unterschrift. Mit ihrem Geld sitzt der Vorstand jetzt weich."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:esther-bickford",
+      "why": "Esther hat den Witwer zur ersten Auszahlung im Wartesaal umkleiden lassen und selber die Knöpfe zugemacht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Prudence setzt seit Jahren den nötigen Streifen Satin ein und gibt die Reste als Manschetten zurück."
+    },
+    {
+      "to": "villager:abel-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Achtet darauf, dass Abel die Uhr zum Essen ablegt. Einmal hat er ihr fürs Schlucken eine Minute zugestanden."
+    },
+    {
+      "to": "villager:clement-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Sohn kommt nachts noch immer ans Bett. Sie schiebt ihm den Teppich unter die Füße."
+    },
+    {
+      "to": "villager:dora-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Dora hat ihr bei der letzten Auszahlung zwei vorlaute Aufseher aus der Stube gerollt."
+    },
+    {
+      "to": "villager:ada-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Enkelin hat ihr nach dem letzten Nein aus London die Brille versteckt. Das war ihr recht."
+    },
+    {
+      "to": "villager:ernest-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Erkennt am Bauch des Enkels, wann ihm die Gänse wieder das Frühstück abgenommen haben."
+    },
+    {
+      "to": "villager:emmie-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Lässt die Enkelin die leeren Umschläge nach Farbe ordnen, damit sie sich groß vorkommt."
+    },
+    {
+      "to": "villager:douglas-blencowe",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Hat den Kassenzettel mit dem Kaufpreis des Silbers in seinen Teekessel geklebt. Bis er zahlt, bringt sie das Wasser selbst mit."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kasse",
+      "kind": "object",
+      "name": "die Teedose mit den zwei Schlössern",
+      "text": "Im Deckel steht das Nein der Bahn zur ersten Witwenrente. Darunter hat jede Empfängerin einmal mit dem Daumen unterschrieben.",
+      "strength": 5
+    },
+    {
+      "id": "nessel",
+      "kind": "animal",
+      "name": "Henne Nessel",
+      "text": "Brütet auf dem Polster des Kassenschlüssels. Beatrice hat sie als Beisitzerin durchgesetzt.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Elle elfenbeinfarbener Atlas",
+    "favourAsk": "Treibe den niedrigen Stuhl aus der Güterhalle auf und stell ihn vor der Sitzung an meinen Platz."
+  }
+}

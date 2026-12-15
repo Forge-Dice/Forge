@@ -113,6 +113,18 @@
       "kind": "loyalty",
       "strength": 2,
       "note": "Vantry hat Jasper mitten in der Predigt hinausbegleitet, als der keine Luft mehr bekam. Draußen haben sie beide geheult."
+    },
+    {
+      "to": "villager:isaac-ibbot",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Isaac stellt morgens den Korb mit dem Frühstück ans Boot, wenn Jasper über der ersten Beichte die eigene Mahlzeit vergisst."
+    },
+    {
+      "to": "villager:lydia-jopling",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Für den Abdruck des Wappens hat Lydia ihm das ganze Ufer in Aussicht gestellt. Jetzt zählt er abends die Pfähle für den eigenen Steg."
     }
   ],
   "heartpieces": [
@@ -131,5 +143,17 @@
       "text": "Seine Braut schnitzte sie ihm zum Verlöbnis. Er ölt sie nie. Sie quietscht genau so, wie sie gelacht hat.",
       "strength": 4
     }
-  ]
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Pechklumpen im Stück Segeltuch für die lecke Bordwand",
+    "favourAsk": "Zeig mir, wo Gedge das Taschentuch meiner Braut trocknet, bevor er mir den Koffer wieder anbietet."
+  }
 }

@@ -1,0 +1,164 @@
+{
+  "tier": "core",
+  "name": "Louisa Kilvert",
+  "sex": "f",
+  "age": 56,
+  "trade": "Sammlerin von Altmetall",
+  "home": "Ehemalige Pförtnerloge des Klosters",
+  "faction": "faction:bahnleute",
+  "sect": "sect:fahrgaeste",
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "halt-auf-verlangen",
+      "text": "Will Leonard dem Nachtzug mitgeben und hat am Kloster aus gestohlenen Messingbuchstaben eine Haltestelle errichtet. Er glaubt an eine neue Pfortengebühr und hat den Zettel für die erste Fahrt bereits unterschrieben. Louisa ließ sich die Fahrkarte als Messingschrott quittieren.",
+      "severity": 5,
+      "knownBy": [
+        "villager:charles-cripps",
+        "villager:john-ibbot",
+        "villager:jane-kilvert"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schmelzpost",
+      "text": "Schmolz die Namen vom alten Dienstbrett der Bahn ein. Zwei angeblich nie in Hagsend angekommene Männer stehen unter anderen Namen in Leonards Schlafbuch. Die alte Belegung schrieb Louisa für die Wache ab. Die beiden Zeilen ließ sie leer.",
+      "severity": 4,
+      "knownBy": [
+        "villager:lavinia-jukes",
+        "villager:ezekiel-rush"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ein Haltepunkt braucht eine Fahrplanzeit. Bei mir stehen bloß ein paar hübsche Buchstaben herum, und nicht mal die sind vollzählig.",
+    "protects": "halt-auf-verlangen"
+  },
+  "quirks": [
+    {
+      "text": "In KLOSTER fehlt das T. Bei Neumond stellt sie sich dafür mit ausgebreiteten Armen zwischen S und E, bis der letzte Pfiff vorüber ist.",
+      "behaviour": "Während sie ihr Zeichen hält, kann man den Fahrschein aus dem offenen Korb nehmen. Ruft man „Kloser“, bricht sie ab und verbessert den Rufer."
+    },
+    {
+      "text": "Schlägt zur Begrüßung jedes Gastes eine Messingscheibe an und lässt ihn den eigenen Namen singen. Bei einem falschen Namen, sagt sie, klingt der zweite Ton höher.",
+      "behaviour": "Beim zweiten Ton zischt sie dem Gast den Hausnamen ins Ohr, den er hier führen soll. Wer den Ton mit einer Münze nachmacht, erfährt auch die Zellennummer."
+    }
+  ],
+  "voice": {
+    "syntax": "Buchstabiert Orte, als hätte sie jeden Laut einzeln bezahlt. Holt vor dem T weit aus.",
+    "favouriteWord": "Halt auf Verlangen.",
+    "tic": "Hält beim Sprechen die Ellbogen in die Luft und lauscht auf die Rückfahrt.",
+    "addressesInvestigatorAs": "Schaffner",
+    "sampleLines": [
+      "K, L, O, S. Jetzt musst du mir mal den Korb halten.",
+      "Ein Herr bis zum Ende. Die Sachen bleiben hier. Für einen Mantel lohnt sich die weite Fahrt doch nicht."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schaffner",
+    "nameStyle": "full",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Achtung am Tor."
+    ],
+    "suffixes": [
+      "Halt auf Verlangen."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Lässt den Korb fallen und rennt an ihren Platz. Bleibt mit ausgebreiteten Armen stumm, während die übrigen Buchstaben einer nach dem andern umkippen.",
+  "patience": 6,
+  "capableOf": [
+    "theft",
+    "curse"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:leonard-kilvert",
+      "cause": "Leonard hat das Ehebett auf sieben Nächte an zwei Männer vom Steckbrief vermietet und ihr dafür den Stuhl an der Pforte gelassen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:jane-kilvert",
+      "why": "Ihre Tochter hat einen Bogen mit Platz für sieben Buchstaben gemalt. Nur der Platz für Leonard ist darauf schon besetzt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:john-ibbot",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Kauft bei John für den Fall, dass Leonard den Zug verpasst, einen steifen Platzhalter. Messingstaub an der Schürze bezahlt keinen Vorschuss."
+    },
+    {
+      "to": "villager:charles-cripps",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der Schildermaler hat ihr das fehlende T in Lebensgröße auf dem Rücken vorgezeichnet. Sie zieht den Mantel an der Haltestelle aus."
+    },
+    {
+      "to": "villager:leonard-kilvert",
+      "kind": "family",
+      "strength": 2,
+      "note": "Leonard vermietet das ganze Kloster, einschließlich ihres Schlafzimmers. Sie hat ihm für die Reise sein eigenes Kopfkissen aufgehoben."
+    },
+    {
+      "to": "villager:jane-kilvert",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für die Tochter hat sie eine Schachtel blanker Buchstaben gesammelt, aus denen sich ein ganzer neuer Name legen lässt."
+    },
+    {
+      "to": "villager:hubert-kilvert",
+      "kind": "family",
+      "strength": 4,
+      "note": "Aus den kleinen Lettern lässt sie den Sohn die Sätze legen. Ohne das T bleibt die letzte Zeile jeder Inschrift unvollständig."
+    },
+    {
+      "to": "villager:peregrine-rawdon",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Aus Sicht von Peregrine Rawdon: Louisa besorgte die letzten Griffe für die Tafel. Er schuldet ihr das große Messing-T vom Schild „WARTESAAL“, sobald er an die Leiter kommt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schild",
+      "kind": "object",
+      "name": "die sechs Messingbuchstaben",
+      "text": "Aus hohlen Lettern, die beim Vorbeigehen leise scheppern. Im offenen O hat sie den Ehering angehängt. Es läutet als Einziges.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "halt",
+      "kind": "place",
+      "name": "der Bahnsteig aus Grabplatten",
+      "text": "Die drei besten Steine weisen zum Pförtnerstuhl. Von dort aus kann Leonard seinen eigenen Einstieg sehen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein blankes T aus einem alten Ladenschild",
+    "favourAsk": "Stell dich am Klostertor zwischen das S und das E und lass den Schildermaler deine Spannweite messen."
+  }
+}

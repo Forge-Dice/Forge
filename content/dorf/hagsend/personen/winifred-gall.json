@@ -20,7 +20,9 @@
       "id": "brief",
       "text": "Hat Jonah Crowles letzten Brief nie zugestellt.",
       "severity": 3,
-      "knownBy": [],
+      "knownBy": [
+        "villager:prudence-crowle"
+      ],
       "exposed": false
     }
   ],
@@ -32,6 +34,10 @@
     {
       "text": "Niemand hat sie in zwanzig Jahren sitzen sehen. Auch nicht bei der Beerdigung ihres Sohnes.",
       "behaviour": "Bleibt in jedem Gespräch stehen; wer sie zum Sitzen bringt, bringt sie aus dem Takt."
+    },
+    {
+      "text": "Stellt am Zapfhahn für jeden Stammgast einen kleinen Henkelbecher auf den Kopf, sobald er lallt. Hat er etwas Verkäufliches gesagt, schiebt sie ihn über die Kante in die Mehlschublade.",
+      "behaviour": "Im Mehl bleibt der Henkelabdruck mit der Hausmarke stehen. Ein umgedrehter Becher oben auf dem Brett entlastet den Gast als Quelle des Gerüchts."
     }
   ],
   "voice": {
@@ -57,6 +63,10 @@
     {
       "with": "villager:hosea-vantry",
       "cause": "Der Pfarrer ist ihr Konkurrent im Geheimnishandel."
+    },
+    {
+      "with": "villager:lemuel-ibbot",
+      "cause": "Lemuel hat die silberne Flosse samt Senfklecks zum Heiligenbild gemacht und ihr die gute Platte mit einem Loch für die Aufhängung zurückgebracht."
     }
   ],
   "protects": [
@@ -78,6 +88,66 @@
       "kind": "complicity",
       "strength": 4,
       "note": "Nimmt für Pettifers falsche Leichenschmäuse Handgeld. Wer es zurückverlangt, kriegt einen Gutschein für den echten."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Hängt mit drei Monaten Schankgerede beim Müller zurück. Zählt zwei Gebete im Rausch als eine Beichte."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Behält die halbe Sammlung für Mercys Flüchtige zurück, bis die Frauen auch ihre Zeche bezahlt haben."
+    },
+    {
+      "to": "villager:ernest-ackroyd",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Ihre Londoner Zimmerrechnung hat einen Fleck vom Schnabel. Sie nennt ihn die Unterschrift des Gastes."
+    },
+    {
+      "to": "villager:martha-quick",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Martha Quick: Gall bezahlt Kruste und Feuerung in bar. Wie viele von Mercys Badmarken noch für Fisch draufgehen, rechnen sie am Freitag hinter der Schanktheke aus."
+    },
+    {
+      "to": "villager:mark-ormiston",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Aus Sicht von Mark Ormiston: Schuldet Gall für das Quartier im Bierkeller drei Fuhren trockene Einstreu und das Ausmisten bis zur nächsten Pfändung."
+    },
+    {
+      "to": "villager:wallace-sproat",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Aus Sicht von Wallace Sproat: Schuldet Gall zwölf Schilling aus dem Vorschuss des Ratsherrn. Hat das Geld für Milch und Stroh ausgegeben und zahlt jeden Sonnabend einen Penny ab."
+    },
+    {
+      "to": "villager:seth-sherratt",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Aus Sicht von Seth Sherratt: Seth schuldet der Wirtin sechs Teller Gerstensuppe für die Träger vom Vorabend. Mit dem Namen des Steinbrechers würde sie die Zeche streichen."
+    },
+    {
+      "to": "villager:wilmot-sproat",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Aus Sicht von Wilmot Sproat: Gall hat der Witwe den Ring aus dem Pfandhaus zurückgeholt. Wilmot schuldet ihr dafür vier Abende Musik ohne Hut auf dem Tisch."
+    },
+    {
+      "to": "villager:selina-sproat",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Selina Sproat: Gall hat ihr den alten Kellerschlüssel über den Tresen geschoben und für die Nacht das Klopfen als Arbeit am Bierfass ausgegeben."
+    },
+    {
+      "to": "villager:lemuel-ibbot",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Lemuel Ibbot: Gall hat damals den Senf geholt. Dafür darf sie die erste Platte mit den Jungen ganz allein verkaufen, wenn es je welche gibt."
     }
   ],
   "heartpieces": [
@@ -93,8 +163,30 @@
     "address": "Kundschaft",
     "nameStyle": "surname",
     "forbiddenTags": [
-      "sitting"
-    ]
+      "sitting",
+      "child",
+      "old"
+    ],
+    "timeStyle": "plain",
+    "prefixes": [],
+    "suffixes": [
+      "Geht aufs Haus."
+    ],
+    "affixChance": 0.25,
+    "replace": []
   },
-  "sect": "sect:waage"
+  "sect": "sect:waage",
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "eine Flasche vom ersten Brand Wacholdergin, unverschnitten",
+    "favourAsk": "Bring den kleinen Zinnbecher vom Grab meines Jungen zurück und sag mir, was drin war."
+  }
 }

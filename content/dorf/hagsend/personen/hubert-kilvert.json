@@ -1,0 +1,150 @@
+{
+  "tier": "core",
+  "name": "Hubert Kilvert",
+  "sex": "m",
+  "age": 12,
+  "trade": "Selbsternannter Klosterschüler",
+  "home": "Ehemalige Pförtnerloge des Klosters",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "lehrbrief",
+      "text": "Schreibt dem Pfarrer vom guten Unterricht in den Mönchszellen. Lernt die Buchstaben an den Grabplatten selbst. Für die gefälschten Antworten eines Lehrers hat er sich einmal die Unterschrift vom Gemeindebuch des Abtes durchgerieben. Der Pfarrer hat dem Mann Schulgeld geschickt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:leonard-kilvert"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "tafelrunde",
+      "text": "Schrieb die alten Namen der Abtgräber ab. Nun stehen zwei davon an den Türen der gesuchten Männer. Als er die Antwort des vermeintlichen Lehrers bekam, waren ausgerechnet diese Namen durchgestrichen. Die Seite hat er vorm Vater versteckt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:gilbert-haxby",
+        "villager:jane-kilvert"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Herren haben so eine leise Art zu unterrichten. Wenn du an der Tür stehst, glaubst du, es wär gar keine Schule.",
+    "protects": "lehrbrief"
+  },
+  "quirks": [
+    {
+      "text": "Beginnt jeden Aufsatz mit dem Namen und dem Geburtsjahr. Kaum geht die Geschichte richtig los, stirbt die Hauptperson und alle Angehörigen bitten um ein stilles Gebet.",
+      "behaviour": "Die Todesdaten stammen von echten Grabplatten. Bei einem Abt hat er in der nächsten Fassung ein anderes Jahr. Dazwischen wurde die Platte vom Maurer abgeholt."
+    },
+    {
+      "text": "Meldet sich im leeren Unterricht, bis der Schatten seiner Hand an der Wand über dem Kopf steht. Dann liest er den schwierigsten Satz laut.",
+      "behaviour": "In seiner Lesestunde hört man die falschen Namen der Mieter durch die Zellentür. Wer ihn unterbricht, muss beim zweiten Mal selbst die langen Wörter vorlesen."
+    }
+  ],
+  "voice": {
+    "syntax": "Bittet um Erlaubnis für den ersten Satz. Fügt eine eilig gelernte Schlussformel an.",
+    "favouriteWord": "Bitte, ich weiß was.",
+    "tic": "Lässt den Finger auf der Stelle liegen, an der er gerade hängen geblieben ist.",
+    "addressesInvestigatorAs": "Herr Lehrer",
+    "sampleLines": [
+      "Der Mann fing gut an. Schon nach drei Zeilen war er Bürgermeister. Dann leider verstorben.",
+      "Darf ich noch eine Seite? Auf der hier sterben alle vorm Abendbrot."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Lehrer",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Bitte, ich weiß was."
+    ],
+    "suffixes": [
+      "Hochachtungsvoll."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Legt das Heft auf die Grabplatte und fährt Wort für Wort nach. Bei dem gestrichenen Namen stottert er, liest ihn aber beim zweiten Versuch zu Ende.",
+  "patience": 8,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:kitty-ibbot",
+      "cause": "Kitty schneidet ihm die Fische mit den Buchstaben aus dem Gesangbuch. Den Satz über das Brot kriegt er nicht mehr zusammen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:jane-kilvert",
+      "why": "Jane hat ihm ein A gemalt, das höher war als der Pfarrer. Das erste eigene steht ganz klein unten drin."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:gilbert-haxby",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der Steinmetz hat ihm einen missglückten Namen zum Üben überlassen. Die beiden falschen Buchstaben kann er am besten."
+    },
+    {
+      "to": "villager:leonard-kilvert",
+      "kind": "family",
+      "strength": 5,
+      "note": "Vater ist der Einzige, der die Abschrift eines Mieternamens auf den ersten Blick erkennt. Darum versteckt Hubert die Seite unter der Bank."
+    },
+    {
+      "to": "villager:louisa-kilvert",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter sagt, er soll mit ihr Fahrkarten lesen. Er möchte lieber bei den Lebenden anfangen."
+    },
+    {
+      "to": "villager:jane-kilvert",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seiner Schwester schreibt er die guten Namen in die Hand. Die anderen muss sie selbst an der Wand nachlesen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "heft",
+      "kind": "object",
+      "name": "das Heft mit dem dicken Rücken",
+      "text": "Für jedes ausradierte Leben hat er ein Löschblatt dazwischengelegt. Ganz hinten ist noch eine Seite für einen, der leben bleibt.",
+      "strength": 5
+    },
+    {
+      "id": "schule",
+      "kind": "place",
+      "name": "die Zelle mit der Kreidetür",
+      "text": "Er zeichnet jeden Morgen sechs neue Mitschüler drauf. Bis auf den kleinen in der letzten Reihe kann er alle schon mit Namen schreiben.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Heft mit Linien und einer Seite ohne Rand",
+    "favourAsk": "Schreib mir eine Geschichte auf, in der der Mann nach dem Geburtsjahr noch was zu tun kriegt."
+  }
+}

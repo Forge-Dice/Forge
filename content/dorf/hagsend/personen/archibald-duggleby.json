@@ -1,0 +1,136 @@
+{
+  "tier": "core",
+  "name": "Archibald Duggleby",
+  "sex": "m",
+  "age": 58,
+  "trade": "Wagenbauer",
+  "home": "Radkammer am Müllerweg",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "umrundung",
+      "text": "Baute den Leichenwagen auf eigene Kosten um vier Zoll breiter als die Friedhofspforte. Jeder Zug muss gegen Weggeld über seinen Grund. Für den Rückweg nimmt er die Hälfte, weil jetzt weniger Leute mitkommen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:septimus-pettifer"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "achskauf",
+      "text": "Aus den Rädern der Armenkarren holt er die guten Buchsen heraus und verkauft sie Francis als frisch gegossen. Der letzte Karren blieb vor der Wache stehen. Archibald reichte die Rechnung für den Abtransport beim Kirchspiel ein.",
+      "severity": 3,
+      "knownBy": [
+        "villager:francis-chislett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Maß vom Sarg genommen, wie sich das gehört. Wenn das Tor seitdem kleiner geworden ist, frag den Maurer.",
+    "protects": "umrundung"
+  },
+  "quirks": [
+    {
+      "text": "Geht seit Pettifers Gerede von einer Abkürzung mit der Messlatte hinter jedem Sarg her und hält sie beim Segen quer vor die kleinste Lücke.",
+      "behaviour": "Ein zu enges Tor prüft er nur einmal. Vor dem brauchbaren Durchgang stellt er sich auf, bis auch der letzte Gast außer Sicht ist."
+    },
+    {
+      "text": "Stellt am Zahltag die Räder aller säumigen Kunden an die eigene Bettkante. So hört er sie schon im Traum fortfahren.",
+      "behaviour": "Die eingeschlagenen Hofzeichen innen am Rad nennen auch den Besitzer eines Wagens, den man einzeln im Moor gefunden hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Lässt Maßeinheit und Betrag allein stehen. Antworten fallen so kurz aus wie ein Lieferschein.",
+    "favouriteWord": "Lichte Weite.",
+    "tic": "Spreizt den Daumen an der Latte für den Aufpreis ab.",
+    "addressesInvestigatorAs": "Auftraggeber",
+    "sampleLines": [
+      "Vier Zoll. Das reicht zum Sterben, zum Durchfahren wird’s eng.",
+      "Zwei Pence hin. Wenn du mit zurückkommst, reden wir über den Rest."
+    ]
+  },
+  "voiceRules": {
+    "address": "Auftraggeber",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Gemessen."
+    ],
+    "suffixes": [
+      "Auf eigene Rechnung."
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Rammt die Latte quer zwischen die Torpfosten. Verlangt das Weggeld für jeden, den der Ermittler zum Nachmessen herholt.",
+  "patience": 5,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:dinah-chislett",
+      "cause": "Sie benutzt die Abkürzung, nach der Pettifer sucht. Jeder Kunde kann den Eselspuren folgen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:francis-chislett",
+      "why": "Francis hat beim Kauf der alten Buchsen sogar das Kirchensiegel mit abgerieben. Ein Wort gegen ihn, und beide verlieren die Werkstattaufträge."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:francis-chislett",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Francis kauft ihm die alten Buchsen ab. Für die schmale Radspur am Pfandhaus schleift er ihm sogar die Zeichen weg."
+    },
+    {
+      "to": "villager:septimus-pettifer",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Pettifer hat mit zwei Schubkarren vorgeführt, wie schmal ein ordentlicher Trauerzug sein könnte. Die Herren vom Kirchspiel hörten zu."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "lattenmass",
+      "kind": "object",
+      "name": "die Messlatte mit der Daumenkerbe",
+      "text": "War die Türleiste in der Werkstatt des Vaters. Die oberste Marke hat er erst nach dessen Beerdigung erreicht.",
+      "strength": 5
+    },
+    {
+      "id": "spur",
+      "kind": "place",
+      "name": "der Weg hinter der Radkammer",
+      "text": "Hier hat er das erste Rad gerollt. Mittlerweile fährt jeder in Hagsend wenigstens einmal drüber.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Fläschchen Schellack für die alte Latte",
+    "favourAsk": "Geh hinter Pettifer zum Friedhof und zähl die Zaunfelder bis zu der Stelle, an der er stehen bleibt."
+  }
+}

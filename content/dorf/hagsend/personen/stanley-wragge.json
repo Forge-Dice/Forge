@@ -1,0 +1,162 @@
+{
+  "tier": "core",
+  "name": "Stanley Wragge",
+  "sex": "m",
+  "age": 61,
+  "trade": "Apotheker",
+  "home": "Gelbes Haus an der Marktwaage, über der Offizin",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "briefdienst",
+      "text": "Gab dem Doktor jahrelang die Briefe, in denen die Leute den Apotheker um Rat baten, weil sie sich vor dem Doktor fürchteten. Silas strich dafür Raten vom Kaufpreis der Apotheke. Stanley hat die Namen von der Schuldtafel gewischt, die Briefe aber vorher abgeschrieben.",
+      "severity": 5,
+      "knownBy": [
+        "villager:silas-tredwell",
+        "villager:walter-tredwell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachschrift",
+      "text": "Behielt die Bestellung des Sterbenden mit der Bitte um das Kissen im Original. Gab der Witwe im Arrest einen leeren Bogen und erklärte, ihr Mann habe ihr nichts hinterlassen. Verity hatte ihm am Abend vorher geholfen, das beschriebene Blatt in der Manschette zu verstecken.",
+      "severity": 5,
+      "knownBy": [
+        "villager:verity-tredwell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachfolger",
+      "text": "Ließ sich von Sybil bescheinigen, dass in der Offizin ein Gehilfe lesen und schreiben könne. Kassiert dessen Lohn aus der Gemeindekasse. Beim ersten Zahltag hat er den Daumenabdruck der Rechten daruntergesetzt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:sybil-twigg"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab die Rechte vor zwei Zeugen entlassen. Was die vorher beim Doktor getrieben hat, erfahr ich selber erst nach und nach.",
+    "protects": "briefdienst"
+  },
+  "quirks": [
+    {
+      "text": "Ist überzeugt, dass seine rechte Hand bei Silas in Diensten steht. Hat ihr vor Sybil und Walter gekündigt. Nachts schreibt er ihr mit links ein Dienstzeugnis. Jeden Abend kommt darin ein anderer Patient zu Wort.",
+      "behaviour": "Bittet man um eine Empfehlung, liest er aus dem obersten Entwurf. Die Beschwerde in der Mitte stammt wörtlich aus einem der verschwundenen Briefe."
+    },
+    {
+      "text": "Betreibt an der Durchreiche eine zweite Apotheke für die entlassene Hand. Schiebt den rechten Arm von hinten durch den Vorhang und stellt sich links daneben als Kunde an.",
+      "behaviour": "Bestellt man hinter Stanley den letzten Brief zur Einsicht, reicht die Hand den Originalzettel heraus. Redet man ihn dabei mit Namen an, fällt der Laden zu."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht die Hand mit „Sie“ an. Zum Besucher wechselt er mitten in der Zurechtweisung ins vertrauliche Du.",
+    "favouriteWord": "Fristlos.",
+    "tic": "Öffnet den Mund erst, wenn der rechte Zeigefinger sich zum Wort gemeldet hat.",
+    "addressesInvestigatorAs": "Herr Zeuge",
+    "sampleLines": [
+      "Hören Sie auf, mir aus der Tasche zu langen. Hast du’s gesehen, Herr Zeuge? Sogar vor Leuten.",
+      "Sie waren mir immer eine große Hilfe. Schreib das hin. Jetzt macht sie schon wieder mein Kreuz drunter.",
+      "Fristlos. Die fünf können sich ihren Lohn beim Doktor holen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Zeuge",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Sie warten draußen!"
+    ],
+    "suffixes": [
+      "Hast du’s gesehen?"
+    ],
+    "affixChance": 0.32,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Ruft der Rechten zu, sie solle den Zeugen loslassen. Packt mit links die Faust fester um dessen Rock und zerrt ihn zur Durchreiche, bis der Stoff reißt.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "poison"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:silas-tredwell",
+      "cause": "Der Doktor hat ihm die Einweisung ins Lazarett angekündigt, falls der Brief vom Kissen auftaucht. Auf dem Schein steht ausdrücklich, dass beide Hände mitkommen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:verity-tredwell",
+      "why": "Als seine Hände beim Falten des Briefs nicht mehr mittaten, nahm Verity ihm das Blatt ab. Sie hat ihm die Manschette zugeknöpft und er ihr versprochen, dass der Name des Toten unter ihnen bleibt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:silas-tredwell",
+      "kind": "owes",
+      "strength": 5,
+      "note": "Schuldet dem Doktor noch zwölf Pfund für die Apotheke. Seit der Entlassung der Rechten nimmt Silas für die letzte Rate nur noch das Original der Bitte um das Kissen."
+    },
+    {
+      "to": "villager:sybil-twigg",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Die Schulmeisterin nahm die Schreibprobe ab. Im Zeugnis ließ sie die Stelle für den Familiennamen des Gehilfen frei."
+    },
+    {
+      "to": "villager:walter-tredwell",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Gab ihm bei der Kündigung als Einziger die linke Hand. Seither legt Stanley jeden Brief mit Walters Namen gleich wieder zu."
+    },
+    {
+      "to": "villager:agatha-clegg",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Agatha nahm seine Sorge ernst und bezog in der Baracke ein Bett für die rechte Hand. Seither glauben beide, der Doktor werde sich mit dem Einweisen noch Zeit lassen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "muff",
+      "kind": "object",
+      "name": "der Muff aus grauem Kaninchenfell",
+      "text": "Seine Frau hatte ihn weit genug für drei Hände bestellt. Wenn er abends die Linke hineinlegt, ist für ihre beiden noch Platz.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "nachtloch",
+      "kind": "place",
+      "name": "das Nachtfenster der Apotheke",
+      "text": "Unten hat er ein Brett zum Draufstützen angebracht. Hier konnte ihm seine Frau im Sitzen die Bestellungen zurufen, als sie die Stiege kaum noch schaffte.",
+      "strength": 4,
+      "genus": "n"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein linker Glacéhandschuh mit sechs Perlmuttknöpfen",
+    "favourAsk": "Bitte Sybil um die Schreibprobe meines Gehilfen und lass dir vom Gemeindeschreiber den Namen dazusetzen."
+  }
+}

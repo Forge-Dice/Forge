@@ -1,0 +1,152 @@
+{
+  "tier": "core",
+  "name": "Horace Harbottle",
+  "sex": "m",
+  "age": 73,
+  "trade": "Töpfer",
+  "home": "Hütte mit dem schiefen Brennofen an der Lehmgrube",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "krug",
+      "text": "Legte seiner Frau den geweihten Taufkrug ins Grab. Für die Sakristei nahm er einen alten Milchkrug. Als der Küster den Sprung an der Schnaupe bemerkte, hat Horace ihm einen ganzen Satz Schüsseln für die Armen gestiftet, unter der Bedingung, dass keine davon in der Kirche bleibt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:cuthbert-marl"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "grabton",
+      "text": "Mischt in die Tonränder der Grabvasen eine Handvoll Erde von der nächsten frischen Beisetzung. Die Witwen schwören auf die Blumen. Eine Vase mit der Erde vom falschen Mann stand am Jahrestag ausgerechnet vor der Kanzel.",
+      "severity": 3,
+      "knownBy": [
+        "villager:kate-harbottle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Den Milchkrug hat meine Frau mitgenommen. Sie trank ihren Tee immer weiß. Was sollt sie mit Weihwasser?",
+    "protects": "krug"
+  },
+  "quirks": [
+    {
+      "text": "Nach jeder Taufe rennt er zum Grab und horcht. Seine Frau wollte sich melden, falls eine nicht gilt. Beim leisesten Knacken schickt er den Vater noch einmal zum Pfarrer.",
+      "behaviour": "An der Reihe der Wiederholungstaufen lässt sich die Woche des Austauschs bestimmen. Beim Reiben an der Grabplatte verrät er, was er eigentlich zurückhaben möchte."
+    },
+    {
+      "text": "Verkauft Tassen mit Fehlern und gibt die abgesprungene Scherbe als Pfand mit. Wer zum Frühjahr beides vorweist, kriegt für einen Penny eine neue Tasse.",
+      "behaviour": "Eine der Scherben aus dem Haus der Milchfrau passt an die Schnaupe des Taufkrugs. Drückt man sie an den Sprung, verstummt selbst der Küster."
+    }
+  ],
+  "voice": {
+    "syntax": "Prüft eine Behauptung in einem Wort und treibt den Rest mit kurzen Fragen ein.",
+    "favouriteWord": "Klingt hohl.",
+    "tic": "Klopft vor der Antwort mit dem Fingernagel gegen den eigenen Schneidezahn.",
+    "addressesInvestigatorAs": "guter Mann",
+    "sampleLines": [
+      "Klingt hohl. Wo hast die Geschichte denn her? Aus einem Nachttopf?",
+      "Der Pfarrer soll einmal ordentlich gießen. Es ist genug drin für den ganzen Stammbaum."
+    ]
+  },
+  "voiceRules": {
+    "address": "guter Mann",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Halt mal ans Ohr."
+    ],
+    "suffixes": [
+      "Hörst du’s?"
+    ],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "child",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Holt den Krug und trommelt mit beiden Fingerknöcheln so lange auf die Schnaupe, bis der alte Sprung wieder offen liegt.",
+  "patience": 5,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:florence-cripps",
+      "cause": "Florence brach ihm nach der Taufe auf den Kirchenstufen ein Brot vor die Füße. Die schwere Platte schlug ein Stück aus der Kanne."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:kate-harbottle",
+      "why": "Seine Tochter hat ihm am Morgen nach der Beisetzung den Ofen angeheizt. Wenn jemand wegen der Grube kommt, hat er sie selber zugeschüttet."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Marl ließ ihn die Hand noch einmal in den Sarg schieben. Er bekam dafür die erste Vase mit der Erde von der Frau des Leichenbitters."
+    },
+    {
+      "to": "villager:kate-harbottle",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Tochter sucht ihm den Lehm vom tiefsten Punkt der Grube. Er erkennt den Abdruck ihrer Finger schon in der Schubkarre."
+    },
+    {
+      "to": "villager:lionel-harbottle",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sohn und Vater teilen sich die Brennhitze. Für jedes Pfeifchen, das es zerreißt, macht er ihm eine neue Form."
+    },
+    {
+      "to": "villager:rachel-ormiston",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Aus Sicht von Rachel Ormiston: Der Töpfer schuldet ihr für vier Sonntage Schweigegeld in Höhe von vier Krügen Milch. Die Scherbe hat sie in ihrem Geldbeutel."
+    },
+    {
+      "to": "villager:theophilus-upton",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Aus Sicht von Theophilus Upton: Der alte Töpfer lieferte die Schweigeschüsseln vors Tor. Beide haben beim Auspacken den Sprung an der Schnaupe des Krugs noch einmal verglichen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "scheibe",
+      "kind": "object",
+      "name": "die Töpferscheibe aus dem Hochzeitshaus",
+      "text": "Beim letzten Umzug wog sie mehr als der übrige Besitz. Seine Frau saß so gern auf dem Tritt, dass das Holz dort zwei Kuhlen hat.",
+      "strength": 5
+    },
+    {
+      "id": "grab",
+      "kind": "place",
+      "name": "der schmale Kiesweg zu ihrem Grab",
+      "text": "Jede Taufe hat hier eine eigene Scherbe am Rand. Die vom allerersten Gang ist schon rund.",
+      "strength": 5
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Säckchen sauberer weißer Sand für die Glasur",
+    "favourAsk": "Leg dein Ohr nach der nächsten Taufe an den Grabstein meiner Frau und merk dir, wie oft es knackt."
+  }
+}

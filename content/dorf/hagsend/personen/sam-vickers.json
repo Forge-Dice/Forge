@@ -1,0 +1,160 @@
+{
+  "tier": "core",
+  "name": "Sam Vickers",
+  "sex": "m",
+  "age": 17,
+  "trade": "Rattenfänger",
+  "home": "Häuschen beim Gasbehälter hinter der Wachstube",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "doppelter-lohn",
+      "text": "Hat die Gemeindekatze bei der Mühle in Lohn. Vor Dunnage behauptet er, die Ratten hinter der Wache hätten sie geholt. Die Gemeinde bezahlt Sam jetzt für die Stelle der Katze. Crowle zahlt der Katze für Sams Arbeit. Einen Tag in der Woche haben beide frei.",
+      "severity": 3,
+      "knownBy": [
+        "villager:violet-vickers",
+        "villager:bert-bickford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachtgang",
+      "text": "Ruft vor der Wachstube für Stephen die volle Stunde aus, wenn der es nicht rechtzeitig von der Waschküche zurückschafft. Beim letzten Mal schlug die Wanduhr schon eins, als Sam zum zweiten Mal Mitternacht ausrief. Stephen ließ ihn die Seite aus dem Wachbuch holen, auf der sein Rundgang fehlte.",
+      "severity": 4,
+      "knownBy": [
+        "villager:stephen-vickers",
+        "villager:amelia-bickford"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das rote Halsband hab ich dir gebracht. Wenn die Ratten die Schelle übrig gelassen hätten, hättest du die auch noch gekriegt.",
+    "protects": "doppelter-lohn"
+  },
+  "quirks": [
+    {
+      "text": "Legt der Gemeindekatze am Zahltag beide Lohntüten vor und überlässt ihr die, auf der sie einschläft. Für ihren Lohn kauft er Käse, für seinen das Brot dazu. Den Käse hätte er gern mal dünner als das Brot.",
+      "behaviour": "Eine Schachtel in der Mühle ist voll Umschlägen mit dem Siegel der Gemeinde und hellen Katzenhaaren. Holt man einen heraus, verteidigt Sam zuerst laut ihren Anspruch auf Urlaub."
+    },
+    {
+      "text": "Hält mit der Katze jeden Abend Wachablösung an der Bretterwand. Er meldet, bei welcher Tür es gekratzt hat, sie legt die Pfote an das zugehörige Loch. Bis beide Meldungen stimmen, geht er nicht heim.",
+      "behaviour": "Kratzt man von der Waschküche aus, deckt er ein Loch mit seiner Mütze zu. Nimmt man sie fort, sieht man, was er dort für Stephen versteckt hat. Der eingerissene Rand der Seite passt an den Rest im Wachbuch."
+    }
+  ],
+  "voice": {
+    "syntax": "Stoßweise Meldungen. Wiederholt eine Frage empört als Befehl und legt gegen alles Einspruch ein, was die Katze betrifft.",
+    "favouriteWord": "Dienst ist Dienst.",
+    "tic": "Reibt den Handballen am Ärmel, ehe er der Katze Meldung macht.",
+    "addressesInvestigatorAs": "Herr Aufseher",
+    "sampleLines": [
+      "Ihr den Sonntag abziehen? Streich dir selber den Sonntag! Die war drei Nächte länger draußen als du.",
+      "Vier Mäuse im Deckel der Gemeindekasse, Herr Aufseher. Und dann heißt es wieder, die Katze wär ihr Geld nicht wert.",
+      "Dienst ist Dienst. Wenn sie schläft, pass ich auf."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Aufseher",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hiergeblieben!"
+    ],
+    "suffixes": [
+      "Dienst ist Dienst."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "old",
+      "child",
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Wirft die eigene Tüte auf die Stufen der Wache und verlangt schreiend, die Katze im Amt zu bestätigen. Zählt dabei auf, für welche Stellen in der Mühle ihr schon Zulage gebührt.",
+  "patience": 4,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:jack-latchford",
+      "cause": "Jack hat ihn gebeten, die Katze zur Siegerehrung auf die Ziellinie zu setzen. Sam war zu früh dran. Als sich kein Frettchen aus dem Kasten traute, brüllte Jack den Dienstnamen der Katze durch die Schankstube. Einer von der Wache kam schon mit einem Korb."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:stephen-vickers",
+      "why": "Stephen hat damals das Halsband zum Fundstück erklärt. Seither läuft Sam die halbe Runde mit und springt beim Rufen ein, wenn der Bruder fehlt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:titus-vickers",
+      "kind": "family",
+      "strength": 3,
+      "note": "Wenn Vater zum Anzünden aufsteigt, hält Sam die Leiter. Vom falschen Licht am Bruch hat er ihn genau einmal erzählen hören."
+    },
+    {
+      "to": "villager:ursula-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter kehrt im Mühlenhof den Schornstein zuletzt. Bis sie den Ruß aus dem Herd hat, holt Sam den Futternapf vor der Wache in Sicherheit."
+    },
+    {
+      "to": "villager:stephen-vickers",
+      "kind": "family",
+      "strength": 5,
+      "note": "Vom großen Bruder kann er den langen Ruf zur vollen Stunde. Für die eigenen Versuche hat Stephen ihm eine kleine Laterne mit einem Henkel zum Umlegen mitgebracht."
+    },
+    {
+      "to": "villager:violet-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Schwägerin macht ihm die Lohntüten aus den alten Amtsumschlägen wieder zu. Nachts darf die Katze bei ihr im Sortierkorb liegen."
+    },
+    {
+      "to": "villager:bert-bickford",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Bert hat ihm gezeigt, welche von den zahmen Ratten beim ersten Ton aus dem Sack kommen. Wenn die Mundharmonika anhebt, ruft Sam die Katze ab."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "wacht",
+      "kind": "animal",
+      "name": "Katze Wachtmeister",
+      "text": "Den Namen hat sie von der Wache. Im Hof kamen früher immer beide angelaufen, wenn einer nach dem Wachtmeister rief. Nur sie hat gelernt, auf eine zweite Aufforderung zu warten.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "glocke",
+      "kind": "object",
+      "name": "die Schelle vom roten Halsband",
+      "text": "Den Klöppel hat er mit einem Wollfaden stillgelegt. Als die Katze zum ersten Mal in seine Tasche kletterte, schlief Sam die ganze Nacht mit der Faust um die Schelle. Sonst hätte Vater sie gehört.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück festen Käse mit einer Rinde, auf der man den Zahltag einritzen kann",
+    "favourAsk": "Frag beim Gemeindediener, seit wann einem Angestellten die Sonntage zustehen. Sag erst hinterher, dass es um die Katze geht."
+  }
+}

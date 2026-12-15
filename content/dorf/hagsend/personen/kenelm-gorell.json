@@ -1,0 +1,145 @@
+{
+  "tier": "core",
+  "name": "Kenelm Gorell",
+  "sex": "m",
+  "age": 50,
+  "trade": "Feldmesser",
+  "home": "Zelt auf der trockenen Kuppe hinter der Lehmgrube",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "gegenzeichnung",
+      "text": "Seit der Scheidung gehört seiner Frau die linke Hälfte seiner Unterschrift. Unter dem genehmigten Damm steht allein die rechte. Kenelm kassierte für den halben Namen das volle Honorar und versprach Thomasin für die Verhandlung einen Abdruck der fehlenden Hälfte.",
+      "severity": 5,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:lettice-gawber",
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "leinwand",
+      "text": "Auf der Innenseite seines Zelts hat er den alten Grenzverlauf der Lehmgrube aufgetragen. Nach der Pfahlwanderung der Gawbers verkaufte er dem Kirchspiel die Außenseite als amtliche Vermessung. Bei Regen scheint die Umrandung doppelt durch.",
+      "severity": 4,
+      "knownBy": [
+        "villager:gideon-gawber",
+        "villager:kate-harbottle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Meine Frau hat alles gegengezeichnet, was die Mühle angeht. Wir waren damals für den Zweck noch verheiratet.",
+    "protects": "gegenzeichnung"
+  },
+  "quirks": [
+    {
+      "text": "Teilt jeden Gegenstand, den er bei der Scheidung besaß. Seine Frau bekam zwei Tischbeine und die Kaffeekanne, er zwei Beine und den Deckel. Besucher müssen das freie Ende heben.",
+      "behaviour": "Unter der schiefen Platte klebt die Rechnung für den Damm. Lässt der Besucher los, kippt Tinte übers Datum."
+    },
+    {
+      "text": "Verlangt bei einer Aussage, dass man mit einem Fuß diesseits, mit dem andern jenseits der nächsten Grenze steht. Nimmt vor Gericht selbst eine Schnur mit.",
+      "behaviour": "Steht man ganz auf Thomasins Seite, spricht er über das fehlende Stück. Auf Mühlengrund zitiert er bloß die Genehmigung."
+    }
+  ],
+  "voice": {
+    "syntax": "Erster Satz für die eine Partei. Zweiter Satz mit genau so vielen Worten für die andere.",
+    "favouriteWord": "Anteilig.",
+    "tic": "Zeichnet beim Sprechen mit dem Fingernagel einen senkrechten Strich über die Nase.",
+    "addressesInvestigatorAs": "Nachbar",
+    "sampleLines": [
+      "Mir gehört das schöne Wetter. Ihr gehört der ganze Regen.",
+      "Setzen Sie sich, lieber Nachbar. Halten Sie dabei den Tisch."
+    ]
+  },
+  "voiceRules": {
+    "address": "Nachbar",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Zur Hälfte."
+    ],
+    "suffixes": [
+      "Anteilig."
+    ],
+    "affixChance": 0.19,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": [
+      {
+        "from": "Geld",
+        "to": "Bargeld"
+      }
+    ]
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt das Löschpapier seiner Frau und presst die linke Namenshälfte mit nassem Daumen neben den Vertrag. Das Datum der Scheidung sagt er erst, als beide Hälften lesbar sind.",
+  "patience": 7,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:lettice-gawber",
+      "cause": "Sie hat ihm auf dem einzigen noch ungeteilten Blatt den Absatz ihres Stiefels hinterlassen und behauptet vor Thomasin, er sei seiner."
+    },
+    {
+      "with": "villager:kate-harbottle",
+      "cause": "Sie hat beide Hälften seiner Grenzzeichnung mit demselben Klumpen Lehm zusammengeklebt. Jetzt ist der einzige Zeuge vom alten Rain unter einem Daumenabdruck."
+    },
+    {
+      "with": "villager:harold-haxby",
+      "cause": "Harold ließ ausgerechnet auf seiner Grenzmarke einen riesigen Block abladen und verlangte fürs Abräumen eine zweite Vermessung."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:harriet-gawber",
+      "why": "Harriet ist die Einzige, die in jedem Vertrag noch eine warme Stube für ihn findet."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "owes",
+      "strength": 5,
+      "note": "Schuldet ihr vor Gericht die erste Hälfte seines Namens. Für die zweite hat ihn die Mühle schon bezahlt."
+    },
+    {
+      "to": "villager:gideon-gawber",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Erlaubte den Stechern einen Morgen Land auf Bewährung. Den Abstand der versetzten Pfähle behält er in seinem Zelt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "lot",
+      "kind": "object",
+      "name": "das halbe Lot aus Messing",
+      "text": "Die andere Hälfte trägt seine Frau in der Tasche. Zusammen gaben sie ein tadelloses Lot ab, heute zieht er jeden Strich ein wenig schief.",
+      "strength": 5
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein neues Senkblei ohne eingravierten Namen",
+    "favourAsk": "Breite den Dammplan in der Lehmgrube aus und zeichne die Schatten der alten Pfähle am Nachmittag ein."
+  }
+}

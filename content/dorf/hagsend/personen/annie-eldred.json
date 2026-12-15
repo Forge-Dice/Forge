@@ -1,0 +1,149 @@
+{
+  "tier": "core",
+  "name": "Annie Eldred",
+  "sex": "f",
+  "age": 78,
+  "trade": "Bahnwäscherin im Ruhestand",
+  "home": "Waschhaus hinter dem Lokschuppen",
+  "faction": "faction:bahnleute",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "waschmontag",
+      "text": "Erstritt bei Crowle das alte Waschrecht der Bahn. Montags muss der Mühlgraben dafür leerlaufen. Während die Leute den Ochsen zusehen, gräbt die Schlammgemeinde im Grund nach der alten Wasserrinne unter dem Damm. Das Recht gilt nur, solange noch eine Lok in Dienst ist. In ihrem Antrag steht der Nachtzug.",
+      "severity": 5,
+      "knownBy": [
+        "villager:thomasin-bettany"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nahtgeld",
+      "text": "Hat den Witwen der Bahn die letzten Hemden ihrer Männer als Andenken versprochen und aus den Namenstreifen eine Fahne für den Streik genäht. In den Paketen lagen Kragen aus dem Wäschekorb des Pfarrers.",
+      "severity": 3,
+      "knownBy": [
+        "villager:eliza-eldred",
+        "villager:beatrice-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Für die Bahn wird montags gewaschen. Lies mir vor, wo in dem Recht eine Zahl von Hemden steht.",
+    "protects": "waschmontag"
+  },
+  "quirks": [
+    {
+      "text": "Lässt zwei Ochsen ein einziges Unterhemd auswringen. Bis es trocken ist, darf niemand vom Ufer weg, auch der Müller muss eine Ecke halten.",
+      "behaviour": "Beim dritten Umspannen bleibt der Weg unter der Brücke unbeobachtet. Wer den Graben von dort einsehen kann, erkennt die Schaufeln an den farbigen Stielen."
+    },
+    {
+      "text": "Steift Vantry den Kragen mit einem Streifen aus seinem letzten Aushang. Will er den Kopf drehen, knistert noch die Predigt.",
+      "behaviour": "Im Dampf der Waschküche löst sich der Zettel. Darauf stehen die Feiertage, an denen die Mühle den Graben trotz Waschrecht voller Wasser ließ."
+    }
+  ],
+  "voice": {
+    "syntax": "Ruft Arbeitsbefehle quer über den Graben. Lässt den Gerufenen das letzte Wort wiederholen.",
+    "favouriteWord": "Mit beiden Händen!",
+    "tic": "Windet das lose Ende der Schürze um den Ellbogen.",
+    "addressesInvestigatorAs": "Weißhand",
+    "sampleLines": [
+      "Einen Ochsen hab ich zu wenig. Ah, da kommst du ja.",
+      "Mit beiden Händen! Und wenn der Herr Pfarrer rot wird, wirfst du ihn zur Buntwäsche."
+    ]
+  },
+  "voiceRules": {
+    "address": "Weißhand",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Angefasst!"
+    ],
+    "suffixes": [
+      "Noch eine Drehung."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "sitting",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Ruft die Wäscherinnen zum Ufer und lässt sie mit nassen Hemden den Takt schlagen, bis die Schaufeln unten verschwunden sind.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "arson"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:edwin-blackett",
+      "cause": "Edwin hat die Loknummer im Antrag für das Waschrecht nachgeschlagen und vor dem Müller gelacht."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:thomasin-bettany",
+      "why": "Thomasin stand beim Streit ums Waschrecht mit nackten Füßen im Eis und las ihr die winzige Schrift im Vertrag vor."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Bei der letzten Wäsche hat Thomasin ihr im Graben die Handvoll alten Muschelkalk gezeigt, den sie suchten."
+    },
+    {
+      "to": "villager:frank-eldred",
+      "kind": "family",
+      "strength": 3,
+      "note": "Rieb ihrem ältesten Sohn die ersten Brandblasen mit kalter Kernseife ab. Inzwischen bringt er seine Wäsche, wenn sie nicht da ist."
+    },
+    {
+      "to": "villager:eliza-eldred",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihre Tochter kann ihr aus einem Rußfleck noch die Arbeit von drei Tagen ausrechnen. Beide verhandeln mit der Bahn grundsätzlich zu zweit."
+    },
+    {
+      "to": "villager:daniel-eldred",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr jüngster Sohn darf den Zuber behalten. Annie holt sich mit dem Eimer das Badewasser zum Wischen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "hemd",
+      "kind": "object",
+      "name": "das Hemd mit der Messingnummer",
+      "text": "Ihr Mann gab es ihr beim ersten Kennenlernen zum Waschen. Er kam wegen des Hemds zwölf Mal wieder, beim dreizehnten Mal blieb er.",
+      "strength": 5
+    },
+    {
+      "id": "bucht",
+      "kind": "place",
+      "name": "die Wäschebucht am Mühlgraben",
+      "text": "Im Lehm sind noch die zwei Stufen von der Bahn. Oben wurden die Hemden gezählt, unten die Wunden darunter.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bund blaue Wäscheklammern aus Eschenholz",
+    "favourAsk": "Such mir unterm Brückenbogen die weiße Muschelschicht und bring eine Handvoll davon im Tuch."
+  }
+}

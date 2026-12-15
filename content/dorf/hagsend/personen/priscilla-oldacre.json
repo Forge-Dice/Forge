@@ -1,0 +1,150 @@
+{
+  "tier": "core",
+  "name": "Priscilla Oldacre",
+  "sex": "f",
+  "age": 42,
+  "trade": "Imkerin",
+  "home": "Bienenhaus auf der Heide hinter dem Kreidehof",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "kurzpredigt",
+      "text": "Hat ein Bienenvolk in der hohlen Kanzel angesiedelt, damit Vantry sich bei den Predigten gegen die Moorleute kürzer fasst. Der Küster will für die Ausräucherung schon das Gerüst stellen lassen. Priscilla hat das Geld dafür selbst eingesammelt und den Gerüstbauern gesagt, die Kirche sei gesperrt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:josiah-jopling",
+        "villager:nell-bunce"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "auszug",
+      "text": "Verriet Owen, an welcher Stelle die Frauen aus den Hütten nach dem Fall des Damms mit dem Floß anlegen wollen. Er hatte ihr versprochen, die Bienenstöcke vor dem Hochwasser mit seinem Karren abzuholen. Als er die Landestelle mit einem Zaun versah, trug sie nachts das Tor fort. In ihrem Bienenhaus steht es noch.",
+      "severity": 5,
+      "knownBy": [
+        "villager:owen-prowse"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Einen Schwarm musst du ziehen lassen, wohin er will. Ich kann doch schlecht dem Pfarrer seine Kanzel verbieten, wenn sie den Bienen gefällt.",
+    "protects": "kurzpredigt"
+  },
+  "quirks": [
+    {
+      "text": "Setzt sich sonntags ganz nach vorn und summt beim ersten bösen Wort über die Moorleute den Angriff vor. Meist packt Vantry beim zweiten Ton die Predigt ein. Die Bienen sind da noch mit dem Frühstück beschäftigt.",
+      "behaviour": "Sitzt man neben ihr und trifft den Ton eine Zeile früher, blättert Vantry hastig um. Dabei fällt das lose Blatt mit den Namen der Leute heraus, denen er heute die Hölle heiß machen wollte."
+    },
+    {
+      "text": "Macht für jedes Volk, das im Sommer auszieht, eine winzige Aussteuer zurecht. Zum Kissen aus Distelwolle kommen eine Decke und ein gemalter Grundriss der neuen Wohnung.",
+      "behaviour": "In der offenen Schachtel neben den Hochzeitskerzen liegt ein Grundriss mit einer engen Wendeltreppe. Hält man ihn zur Kanzel, stimmt sogar das Loch neben der letzten Stufe."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet einem Menschen genauso gut zu wie einem Schwarm. Je wütender sie wird, desto leiser und freundlicher fragt sie nach.",
+    "favouriteWord": "Sachte.",
+    "tic": "Legt beide Zeigefinger an die Mundwinkel, um das Summen drinnen zu behalten.",
+    "addressesInvestigatorAs": "Bienchen",
+    "sampleLines": [
+      "Komm näher, Bienchen. Was hast du denn auf dem Herzen, dass du so mit den Händen fuchteln musst?",
+      "Der Herr Pfarrer hat uns in der Hölle braten sehen. Im August. Da sind wir mit dem Honig noch lang nicht fertig.",
+      "Er ist bei der dritten Sünde schon beim Segen. Ein guter Sonntag für die Knie."
+    ]
+  },
+  "voiceRules": {
+    "address": "Bienchen",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ein bisschen näher."
+    ],
+    "suffixes": [
+      "Ganz ruhig summen."
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "crude",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Setzt sich mitten auf die Kanzeltreppe und rechnet dem Küster vor versammelter Gemeinde vor, was der neue Korb gekostet hat. Vom Geld fürs Gerüst sind noch vier Pence übrig. Die hat sie ihm für den Klingelbeutel mitgebracht.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:zillah-twigg",
+      "cause": "Zillah hat mit den Kindern das Summen als Zeichen für eine Lüge eingeübt. Als man nach der Landestelle fragte, brummte es im ganzen Schulhaus. Owen saß mit dem Zaunschlüssel neben ihr."
+    },
+    {
+      "with": "villager:hosea-vantry",
+      "cause": "Vantry hat die Namen von drei Familien vom Moor als abschreckendes Beispiel verlesen. Bei Priscillas Mutter musste er absetzen, um sie selbst nach der Aussprache zu fragen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nell-bunce",
+      "why": "Nell ließ die Orgel weiterlaufen, bis der letzte Korb oben war. Wer nach dem Geräusch auf der Treppe fragt, bekommt von Priscilla die Stelle vorgeführt, an der ihr Knie knackt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:josiah-jopling",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Der Gärtner hat die Holzklappe an der Kanzel mit ihr zusammen wieder eingehängt. Sonntags sitzt er so, dass der Küster ihm die ganze Zeit auf die breite Schulter schaut."
+    },
+    {
+      "to": "villager:katherine-keeble",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Hat nach dem großen Sterben eine junge Königin an die Klostermauer getragen. Katherine zeigte ihr als Erstes das Vergrößerungsglas ihres Mannes. Sie sahen abwechselnd nach, ob die Neue frisst."
+    },
+    {
+      "to": "villager:owen-prowse",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Owen schuldet ihr für den Verrat der Landestelle die rechtzeitige Abholung aller Körbe auf der Heide. Sie will zuerst das Volk ihrer Mutter auf dem Karren haben."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "chor",
+      "kind": "animal",
+      "name": "die hellen Bienen der Kanzel",
+      "text": "Das Volk stammt aus dem letzten Korb ihrer Mutter. So tief in der Kirche saßen beide Frauen noch nie beieinander. Sonntags zieht Priscilla Mutters Haube an.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "garten",
+      "kind": "place",
+      "name": "der windstille Winkel hinter dem Kreidehof",
+      "text": "Die Heide reicht hier bis an die Tür, und die ersten Zweige blühen jedes Jahr unter der Bank. Beim Sitzen zieht sie die Beine ganz an, damit nichts zu kurz kommt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine Schachtel voll trockener Distelwolle, noch ohne Samen",
+    "favourAsk": "Setz dich am Sonntag unter die Kanzel. Wenn ich summe, fang das lose Blatt auf und bring mir die Namen, die draufstehen."
+  }
+}

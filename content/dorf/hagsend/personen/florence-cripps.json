@@ -1,0 +1,141 @@
+{
+  "tier": "core",
+  "name": "Florence Cripps",
+  "sex": "f",
+  "age": 44,
+  "trade": "Fahrkartendruckerin außer Dienst",
+  "home": "Giebelstube am Kirchweg",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "kruste",
+      "text": "Gab Rush die Druckplatte mit dem Nachbardorf als Endstation. Hofft, der Nachtzug nehme die Leute mit falscher Karte nicht an. Auf der richtigen Platte sieht man noch, was sie Mutter für die Reise berechnen sollte.",
+      "severity": 5,
+      "knownBy": [
+        "villager:charles-cripps"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "sperrsatz",
+      "text": "Hat den Ablehnungsbescheid für die Bahnwitwen so gesetzt, dass zwischen „keinen“ und „Anspruch“ genug Platz für den Stempel der Kasse blieb. Auf dem Stempel stand „weiteren“. Für die angeblich erste Rate hat sie selbst unterschrieben.",
+      "severity": 3,
+      "knownBy": [
+        "villager:ada-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Platte für Hagsend ist eingeschmolzen. Für ein ganzes Blech Lettern reicht so ein kleines Endstück kaum.",
+    "protects": "kruste"
+  },
+  "quirks": [
+    {
+      "text": "Bäckt die echte Druckplatte sonntags in einen Laib. Sitzt in der ersten Kirchenbank mit dem Brot auf den Knien, bis sie sich zur Beichte traut. Bisher ist jedes Brot hart geworden.",
+      "behaviour": "Bricht man nach dem Segen die Kruste ab, kann man die Endstation im Teig lesen. Fragt der Pfarrer nach einer Scheibe, verlässt sie die Kirche."
+    },
+    {
+      "text": "Stellt ganze Sätze aus Lettern an der Fensterbank auf und lässt die Spatzen die Wörter auseinanderpicken. Den Rest hält sie für druckreif.",
+      "behaviour": "Die Rückseiten der Lettern haben kleine Erkennungszeichen in den Kitt gedrückt. Der Buchbinder liest darin auch den Betrag, der auf der letzten Quittung fehlt."
+    }
+  ],
+  "voice": {
+    "syntax": "Verliest zuerst den Wortlaut, ändert genau ein Wort und beharrt auf der zweiten Fassung.",
+    "favouriteWord": "Streichen.",
+    "tic": "Rückt beim Reden mit dem Daumen die unsichtbaren Lettern aneinander.",
+    "addressesInvestigatorAs": "Korrekturleser",
+    "sampleLines": [
+      "Die Fahrt endet hier. Streichen. Die Fahrt endet drüben.",
+      "Laut lesen? Im Vorraum gern. Da drin klebt mir hinterher die ganze Seite an der Nase."
+    ]
+  },
+  "voiceRules": {
+    "address": "Korrekturleser",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Im Wortlaut."
+    ],
+    "suffixes": [
+      "So bleibt’s."
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Löst das Tuch um den Laib, diktiert beide Endstationen und legt die Platte mit der Schrift nach unten in die offene Hand des Ermittlers.",
+  "patience": 7,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:bess-dymond",
+      "cause": "Bess ließ ihr den Brotkorb am Bahnhof wiegen und die Druckplatte als unerlaubtes Reisegut ausrufen."
+    },
+    {
+      "with": "villager:horace-harbottle",
+      "cause": "Horace griff das blanke Metall im Brot und fragte vor der ganzen Bank, ob die Bahn jetzt den Laib einzeln abstemple."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ada-ackroyd",
+      "why": "Sie kennt Adas Angst vor der Post aus London. Ein Teil der bösen Briefe ging schon durch ihre eigenen Hände."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:elijah-cripps",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Bruder bringt Klarglas fürs Lesen der feinen Druckzeilen und nimmt die roten Reste wieder mit."
+    },
+    {
+      "to": "villager:charles-cripps",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Bruder kann Mutters Namen aus dem Kopf malen. Die Endstation schreibt sie ihm immer noch falsch vor."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "presse",
+      "kind": "object",
+      "name": "die Handpresse aus der Lehrzeit",
+      "text": "Drückt am rechten Rand immer einen kleinen Halbmond mit ab. So erkennt sie noch nach Jahren jeden eigenen Fahrschein.",
+      "strength": 5
+    },
+    {
+      "id": "vogel",
+      "kind": "animal",
+      "name": "Spatz Cicero",
+      "text": "Lässt alle Bleilettern liegen und nimmt nur das Spatium aus Holz. Wenn sie ihn ruft, bringt er eins mit.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bogen saugfähiges Papier zum Abziehen der Schrift",
+    "favourAsk": "Brich beim Altbäcker das Brot vom letzten Sonntag auf und bring mir die untere Kruste im Ganzen."
+  }
+}

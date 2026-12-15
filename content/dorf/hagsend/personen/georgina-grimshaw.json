@@ -1,0 +1,151 @@
+{
+  "tier": "core",
+  "name": "Georgina Grimshaw",
+  "sex": "f",
+  "age": 77,
+  "trade": "Entenzüchterin",
+  "home": "Gelbes Haus auf dem alten Bahndamm",
+  "faction": "faction:bahnleute",
+  "sect": "sect:waage",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "teichweg",
+      "text": "Verspielte an Crowle den letzten trockenen Zugang zum Ententeich, samt dem Wegerecht der Hütten dahinter. Solange sie donnerstags am Tisch sitzt, verzichtet er aufs Sperrgeld. Auf dem Protokoll des Gewichtsbunds behauptet sie, der Graben sei für alle frei.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:joseph-lunt"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "falschesblatt",
+      "text": "Joseph nennt ihr durch das Ofenrohr die Karten des Müllers. Für eine Runde ließ sie Hamish gewinnen, damit der Mann auf dem Dach nicht auffliegt. In dieser Nacht verlor sie die schmale Furt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:joseph-lunt",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Von dem Weg kann ich keinen Zoll verspielen. Der steht noch auf den Namen meines seligen Mannes.",
+    "protects": "teichweg"
+  },
+  "quirks": [
+    {
+      "text": "Hat beim Spielen eine Ente auf dem Schoß. Bei vier Assen macht sie den Hals lang. Crowle legt dann gemütlich die Karten weg.",
+      "behaviour": "Bekommt der Vogel vier blanke Karten zu sehen, rührt sich nichts. Er reagiert auf die kleinen Löcher in genau dem Blatt, das bei Gall für den Donnerstag bereitliegt."
+    },
+    {
+      "text": "Wirft jeden Morgen eine Handvoll Dreier ins flache Wasser und lässt die Enten das Futtergeld bergen. Abends zahlt sie damit die Rechnung.",
+      "behaviour": "Ein Geldstück mit getrockneter Entengrütze unter dem Rand führt zu dem Gläubiger, den sie außerhalb des Bundes bezahlt hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Lässt Fragen offen wie ein Gebot. Hat für Gewissheiten ein einziges Wort.",
+    "favouriteWord": "Ich halte.",
+    "tic": "Schiebt die Zungenspitze an den Eckzahn, während der andere überlegt.",
+    "addressesInvestigatorAs": "Goldstück",
+    "sampleLines": [
+      "Noch eine Runde, Goldstück? Für dich geht’s bloß um Geld.",
+      "Vier Asse. Ach, halt den Schnabel. Er legt schon wieder hin."
+    ]
+  },
+  "voiceRules": {
+    "address": "Goldstück",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Dein Spiel."
+    ],
+    "suffixes": [
+      "Ich halte."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Nennt den Weg ein Pfand für drei Enteneier und verlangt von Joseph durch das Rohr das Blatt der letzten Runde. Diesmal hört die ganze Schankstube mit.",
+  "patience": 8,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:gwendolen-hodd",
+      "cause": "Sie hatte dem Einnehmer für die erste Wahl unter den Perlen den Pfad versprochen und bekam beim Weiterverkauf bloß eine Kugel aus Glas."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:joseph-lunt",
+      "why": "Der Mann hat bei Hagel über ihr im Reet gelegen, bis jeder seine Karten weglegte. Er könnte sie vor dem Bund ruinieren."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "owes",
+      "strength": 5,
+      "note": "Schuldet Hamish den freien Zugang zum Teich. Er darf einen Zoll einheben, sobald sie am Donnerstag den Stuhl räumt."
+    },
+    {
+      "to": "villager:ivor-grimshaw",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Sohn versorgt den Teich mit Enten, die sich schon auf dem Hinweg auskennen. Sie lässt ihn im Glauben, die Tricks vom Montag entgingen ihr."
+    },
+    {
+      "to": "villager:henrietta-grimshaw",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihre Enkelin bekommt für jedes gezählte Ei eine Muschel und für die fehlenden eine Frist bis Mittwoch."
+    },
+    {
+      "to": "villager:joseph-lunt",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Hat Joseph das Husten durch das Ofenrohr beigebracht. Dass er von oben den langen Hals der Ente nicht sieht, lässt sie ihn glauben."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "as",
+      "kind": "animal",
+      "name": "Ente Herzass",
+      "text": "Hat ein rotes Band am Fuß und einen Platz am besten Tisch der Schenke. Georgina hat ihr den Stuhl bezahlt, damit keiner mehr das Schoßgeld verlangt.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "pfad",
+      "kind": "place",
+      "name": "der letzte trockene Pfad zum Ententeich",
+      "text": "Breit genug für sie und die Ente nebeneinander. An der schmalen Stelle hat ihr Mann ihr jeden Tag den Arm gereicht.",
+      "strength": 5
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Satz Spielkarten mit glatten, ungestochenen Ecken",
+    "favourAsk": "Geh am Donnerstag über den Teichpfad und bring mir das Schild, auf dem der Müller schon den Wegzoll angeschrieben hat."
+  }
+}

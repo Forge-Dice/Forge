@@ -1,0 +1,162 @@
+{
+  "tier": "core",
+  "name": "Eliza Eldred",
+  "sex": "f",
+  "age": 51,
+  "trade": "Rußhändlerin",
+  "home": "Kaminstube über der alten Lokwerkstatt",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "streikdruck",
+      "text": "Druckte den Streikaufruf auf der Rückseite alter Kirchenlieder mit Ruß aus Vantrys Kamin. Der Pfarrer hatte das Papier zum Einheizen gegeben. Jetzt steht sein Name genau unter der Forderung, die Zahlstube zu besetzen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:james-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "gesellenfach",
+      "text": "Fand die Abschrift der vier falschen Reparaturen nach dem Tod des Gesellen in der Ascheschublade. Ließ sie fotografieren, ehe sie das Papier für ihren Bruder verbrannte. Der Abzug bezahlt ihr seit zwei Jahren die Miete.",
+      "severity": 5,
+      "knownBy": [
+        "villager:frank-eldred",
+        "villager:david-forster"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Herr Pfarrer liefert mir keinen Ruß. Den lässt er sich von der Fegerin als Andenken einpacken.",
+    "protects": "streikdruck"
+  },
+  "quirks": [
+    {
+      "text": "Begrüßt die Herren Streikbrecher mit einem Kuss auf jede Backe und wundert sich laut über den Dreck, mit dem sie zur Kirche kommen.",
+      "behaviour": "Die beiden Halbmonde auf dem Sonntagskragen stammen aus ihrem Ruß. Sie kennzeichnen die Männer, die durch den Hintereingang in die Werkstatt kamen."
+    },
+    {
+      "text": "Hinterlässt an jeder geleerten Feuerstelle mit einem blanken Finger einen kleinen weißen Ofen im Schwarz. In die Öffnung malt sie, wer die Rechnung beglichen hat.",
+      "behaviour": "Im Kamin des Pfarrers sitzt die Fegerin im Ofen. Zeigt man ihr das Bild, verrät sie den Tag des heimlichen Abtransports."
+    }
+  ],
+  "voice": {
+    "syntax": "Beginnt mit einem Kompliment, kostet das Ergebnis aus und lässt den Angesprochenen die Pointe erraten.",
+    "favouriteWord": "Na sauber.",
+    "tic": "Reibt sich mit geschwärztem Daumen die Oberlippe, ehe sie einem Mann schmeichelt.",
+    "addressesInvestigatorAs": "Täubchen",
+    "sampleLines": [
+      "So ein weißer Kragen. Gib her, ich will dich an beiden Enden gleich hübsch machen.",
+      "Mit dem Ruß kann ich drucken, Täubchen. Mit deiner Frömmigkeit heiz ich nicht mal den Kessel."
+    ]
+  },
+  "voiceRules": {
+    "address": "Täubchen",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Komm näher."
+    ],
+    "suffixes": [
+      "Na sauber."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Zeigt einen Bogen mit dem dicksten Fehler im Lied und behauptet, die Männer hätten bloß gegen die neue Fassung vom Morgensegen gestreikt.",
+  "patience": 6,
+  "capableOf": [
+    "blackmail",
+    "arson"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:frank-eldred",
+      "cause": "Frank aß den Nachtisch noch auf, als unter der Blechwand schon keiner mehr antwortete."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:james-gawber",
+      "why": "James ist der erste Redner, der sich für die Druckerschwärze bei ihr bedankt und ihr die Forderungen vor der Versammlung vorgelesen hat."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:david-forster",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Ihr Beleg für den Tod im Kessel hängt als Glasplatte hinter dem Bild einer leeren Werkstatt in Davids Atelier."
+    },
+    {
+      "to": "villager:annie-eldred",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat Mutter den Waschvertrag auf ein sauberes Laken gedruckt, damit sie ihn am Montag aufhängen kann."
+    },
+    {
+      "to": "villager:frank-eldred",
+      "kind": "family",
+      "strength": 2,
+      "note": "Ihren Bruder hat sie beim Mittagessen mit dem Meister gesehen. Vor dem Essen standen noch drei Teller auf dem Tisch."
+    },
+    {
+      "to": "villager:daniel-eldred",
+      "kind": "family",
+      "strength": 4,
+      "note": "Trug als Mädchen den kleinen Bruder zur Schicht mit. Heute teilt er ihr den besten Ruß aus der Darre ab."
+    },
+    {
+      "to": "villager:ursula-vickers",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Ursula Vickers: Für die erste Auflage hat Eliza ihr einen weißen Ofen in den Ruß gemalt, mit Ursula als Hausherrin. Der Pfarrer glaubt, das sei das Zeichen der Innung."
+    },
+    {
+      "to": "villager:james-gawber",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von James Gawber: Er schrieb die Forderungen, sie druckte sie. Am unteren Rand ließen sie Platz für den Widerspruch des Großvaters."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "presse",
+      "kind": "object",
+      "name": "der Rußballen mit dem Ledergriff",
+      "text": "Von der Hand des Gesellen genäht. Er wollte den Griff immer neu machen, weil er ihr eine Blase rieb. Sie lässt die Stelle offen.",
+      "strength": 4
+    },
+    {
+      "id": "schwalbe",
+      "kind": "animal",
+      "name": "Schwalbe Kreide",
+      "text": "Hat in der ausrangierten Abzugsröhre ihr Nest. Während der Brut verkauft Eliza nur, was sie von außen erreicht.",
+      "strength": 5,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein halber Bogen kräftiges Büttenpapier",
+    "favourAsk": "Geh sonntags an die Kirchentür und schau nach, wer seinen Kragen mit den beiden Flecken nach innen trägt."
+  }
+}

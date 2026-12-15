@@ -1,0 +1,164 @@
+{
+  "tier": "core",
+  "name": "Mark Ormiston",
+  "sex": "m",
+  "age": 17,
+  "trade": "Stallknecht",
+  "home": "Heuboden des Kesselhofs",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "unter-dem-hahn",
+      "text": "Hat das Kalb, das der Gerichtsvollzieher pfänden wollte, an Galls Küchentür als Lieferung für den Sonntag abgegeben. Es steht lebendig zwischen den Bierfässern. Als der Mann von der Wache nachfragte, brachte Mark ihm einen blank geleckten Teller. Ob der Herr die Soße noch kosten wolle.",
+      "severity": 4,
+      "knownBy": [
+        "villager:winifred-gall",
+        "villager:wallace-sproat"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zweimal-satt",
+      "text": "Zapft für das Kalb jeden Morgen die Milch ab, die für die Käseküche bestimmt ist. Damit der Schwund Newtons Schweinen angelastet wird, hat er ausgerechnet das Ferkel mit den guten Manieren beim Trinken aus Nancys Eimer vorgeführt. Mabel will es jetzt verkaufen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:newton-ormiston",
+        "villager:nancy-ormiston"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das bin ich unten bei Gall. Ich kann die ganze Herde, die Kuh mit dem Husten auch. Soll ich?",
+    "protects": "unter-dem-hahn"
+  },
+  "quirks": [
+    {
+      "text": "Sitzt jeden Abend über der Kellerluke und muht mit, damit der Verdacht auf ihn fällt. Die Stammgäste stimmen schon ein, wenn er zum Luftholen den Kopf hebt.",
+      "behaviour": "Bittet man ihn, mitten im Muhen die Luft anzuhalten, antwortet der Keller allein. Kommt jemand mit dem Pfandschein, macht die ganze Schankstube so lange mit, bis Wallace die Luke zugestellt hat."
+    },
+    {
+      "text": "Schläft auf dem Heuboden mit dem Ende eines langen Bindfadens um den großen Zeh. Das andere Ende ist lose am Schwanz der Mutterkuh festgebunden. Sie soll ihn wecken dürfen, wenn ihr das Junge fehlt.",
+      "behaviour": "Zupft man nachts einmal kurz daran, steigt er noch im Hemd herunter, nimmt den Milcheimer und zeigt einem im Halbschlaf den Weg zum Kellereingang."
+    }
+  ],
+  "voice": {
+    "syntax": "Eine lange Erklärung ohne Pause. Sagt dann ganz klein, was er gern hätte.",
+    "favouriteWord": "Bloß kurz.",
+    "tic": "Schiebt die Unterlippe vor und brummt die Tonhöhe für die nächste Antwort.",
+    "addressesInvestigatorAs": "Stallfreund",
+    "sampleLines": [
+      "Wenn die Große ruft und du hörst die Kleine von hier aus, sagst du der Großen, es geht ihr gut, ja?",
+      "Mach mal den Mund zu. So kann ich’s auch. Durch die Nase ist das Schwere.",
+      "Heut tät ich gern mal still dasitzen. Bloß kurz."
+    ]
+  },
+  "voiceRules": {
+    "address": "Stallfreund",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hör mal."
+    ],
+    "suffixes": [
+      "Bloß kurz."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "child",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Versucht noch einmal die Mutterkuh. Auf halbem Weg bricht ihm die Stimme. Er weint und fragt den Ermittler, wie viel ein Kalb fressen muss, bis aus ihm eine Kuh geworden ist. Auf dem Schein steht ausdrücklich Kalb.",
+  "patience": 8,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:nancy-ormiston",
+      "cause": "Nancy hat den Käufern vom Armenkäse erzählt, wo sie sich jeden Abend zum Sattessen treffen können. Seit die Kinder bei Gall unter die Tische kriechen, traut er sich nicht mehr von der Luke weg."
+    },
+    {
+      "with": "villager:francis-chislett",
+      "cause": "Chislett stand schon am Vorabend mit seinem Wagen vorm Stall. Er hatte in der Hand ein Halsband mit dem Namen eines fremden Hofs."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:newton-ormiston",
+      "why": "Newton übte mit ihm auf dem Heuboden das Muhen, bis Mark beide Stimmen konnte. Ehe sein Bruder das Ferkel hergeben muss, will Mark vor Mutter den ganzen Eimer Milch auf einmal austrinken."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:mabel-ormiston",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Mutter kennt jedes Tier schon am ersten Laut. Er vermeidet vor ihr den Ton, den das Kalb im Keller macht."
+    },
+    {
+      "to": "villager:rachel-ormiston",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seine Tante schiebt ihm den letzten Rest Milch zu. Beide Männer, die sie gern hat, kann er inzwischen muhend nachmachen."
+    },
+    {
+      "to": "villager:newton-ormiston",
+      "kind": "family",
+      "strength": 5,
+      "note": "Dem großen Bruder hat er versprochen, dass der Herr in der Räucherkammer seine Reise im eigenen Bett verschlafen darf. Dafür stellt er das Futter später hin."
+    },
+    {
+      "to": "villager:nancy-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die kleine Schwester hält ihm jeden Morgen die Stalltür auf, obwohl sie inzwischen weiß, wohin er die Milch schleppt."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Schuldet Gall für das Quartier im Bierkeller drei Fuhren trockene Einstreu und das Ausmisten bis zur nächsten Pfändung."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "klecks",
+      "kind": "animal",
+      "name": "Kalb Klecks",
+      "text": "Die Stirn ist schwarz bis auf einen weißen Tropfen. Den hat Mark jeden Morgen geküsst, bevor er ihn unter der Treppe nur noch ertasten konnte.",
+      "strength": 5,
+      "genus": "n"
+    },
+    {
+      "id": "mulde",
+      "kind": "object",
+      "name": "der Eimer mit der Beule",
+      "text": "Sein erster Eimer. Wo die Mutterkuh als Kalb den Kopf dagegenstieß, kann er jetzt das Kinn ablegen, wenn er ihr abends Gesellschaft leistet.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein kleiner Leckstein mit einem Loch zum Aufhängen",
+    "favourAsk": "Bring den Eimer von Galls Küchentür zum Kesselhof und stell ihn leer zurück, bevor Nancy die Milch abmisst."
+  }
+}

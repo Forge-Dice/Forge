@@ -1,0 +1,170 @@
+{
+  "tier": "core",
+  "name": "Theophilus Upton",
+  "sex": "m",
+  "age": 63,
+  "trade": "Küster",
+  "home": "Küsterhaus im Schatten des Kirchturms",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "kurzer-gang",
+      "text": "Hat unter der letzten Bank eine Falltür in den Gang zur alten Gruft sägen lassen. Für eine ordentliche Spende kommt man bis zum Kirchhof, ehe Vantry eine Frage stellen kann. Ein Ratsherr ist einmal unten geblieben, bis seine Frau den Zuschlag fürs Aufschließen brachte.",
+      "severity": 5,
+      "knownBy": [
+        "villager:william-sherratt",
+        "villager:selma-whitcombe"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "milchgeld",
+      "text": "Hat den alten Milchkrug am Taufbecken erkannt und die Schüsseln, die Horace für sein Schweigen stiftete, an die Armen verkauft. Wer das Geld nicht hatte, durfte ihm bis zur nächsten Taufe den Kirchhof fegen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:horace-harbottle",
+        "villager:rachel-ormiston"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Männer knien sich da hinten hin. Wenn der Pfarrer so lang braucht, bis er sie wieder aufstehen lässt, beschwer dich bei ihm.",
+    "protects": "kurzer-gang"
+  },
+  "quirks": [
+    {
+      "text": "Empfängt knauserige Spender sonntags mit einem weißen Tuch vorm Gesicht. Fragt schon an der Pforte, welches Nasenloch bei ihnen zuerst blutet.",
+      "behaviour": "Folgt man dem Mann mit dem Tuch, sieht man, wem er den Weg zur letzten Bank versperrt. Mancher holt mitten auf den Stufen die fehlenden Münzen aus dem Strumpf."
+    },
+    {
+      "text": "Lässt die Kniekissen nach Feierabend strammstehen und liest ihnen die Namen ihrer Besitzer vor. Die von säumigen Zahlern stellt er zur Buße auf den nackten Stein.",
+      "behaviour": "Hinter der letzten Reihe stößt ein Kissen immer an die hochstehende Kante. Legt man es flach, verlangt er das Losungswort der Männer aus der Gruft."
+    }
+  ],
+  "voice": {
+    "syntax": "Gibt grobe Anweisungen in der Reihenfolge des Gottesdiensts. Nur bei der Kollekte wird er ausgesprochen höflich.",
+    "favouriteWord": "Auf die Knie.",
+    "tic": "Zieht das Tuch vor der Nase straff wie ein Mann beim Bettenmachen.",
+    "addressesInvestigatorAs": "Kirchgänger",
+    "sampleLines": [
+      "Hut ab. Hinsetzen. Und wenn du hier wieder rauswillst, wär ich dir für eine kleine Gabe sehr verbunden.",
+      "Links oder rechts, Kirchgänger? Halt, ich nehm die gute Seite vom Tuch.",
+      "Beten geht überall. Du bezahlst mir den trockenen Hintern."
+    ]
+  },
+  "voiceRules": {
+    "address": "Kirchgänger",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ruhe da hinten!"
+    ],
+    "suffixes": [
+      "So gehört sich’s."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Schlägt die Bank hoch und brüllt in die Öffnung, wer unten sei, habe jetzt gefälligst für ihn auszusagen. Hört Schritte und setzt sich rasch auf den Deckel.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:sybil-twigg",
+      "cause": "Sie ließ ihn mit dem Finger die Stelle zeigen, an der er „Treueschwur“ gelesen haben wollte. Über „Kaufpreis“ hat er eine geschlagene Viertelstunde gesessen, während sie den anderen schon Tee einschenkte."
+    },
+    {
+      "with": "villager:ursula-vickers",
+      "cause": "Sie hat den Kelch im Pfarrkamin zugemauert. Ausgerechnet ihm zieht die Kirche jetzt jeden Monat für das fehlende Silber etwas vom Lohn ab."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:simon-upton",
+      "why": "Sein Sohn gab bei der letzten Suche vom Turm aus an, der vermisste Ratsherr sei auf dem Heimweg. Dabei hat es unter der Bank noch geklopft."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:sylvia-upton",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Tochter spielt an Mutters Todestag das Lied von der ersten gemeinsamen Ausfahrt. Dann setzt er sich mitten in der Arbeit hin."
+    },
+    {
+      "to": "villager:simon-upton",
+      "kind": "family",
+      "strength": 5,
+      "note": "Dem Sohn hört er an einem einzigen Schlag an, ob er Kummer hat. An solchen Abenden trägt er die Suppe den ganzen Turm hinauf."
+    },
+    {
+      "to": "villager:sophy-upton",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Enkelin darf für jeden erteilten Segen einen Strich am Türrahmen machen. Ihre eigene Größe misst sie vom letzten Segen an."
+    },
+    {
+      "to": "villager:william-sherratt",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Schuldet dem Sargtischler noch zwei freie Durchgänge für die Sägearbeit unter der Bank. Der nächste gilt auch für einen Begleiter."
+    },
+    {
+      "to": "villager:horace-harbottle",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der alte Töpfer lieferte die Schweigeschüsseln vors Tor. Beide haben beim Auspacken den Sprung an der Schnaupe des Krugs noch einmal verglichen."
+    },
+    {
+      "to": "villager:selma-whitcombe",
+      "kind": "feud",
+      "strength": 5,
+      "note": "Sie hat den Ratsherrn unten um Luft bitten hören. Wenn sie ihn zur Wache schleppt, verliert er das Haus. Er hat ihr schon den Platz in der Gruft gezeigt, den er ihr dafür freihält."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "tritt",
+      "kind": "place",
+      "name": "der ausgetretene Stein vor der Kirchentür",
+      "text": "Hier hat er mit seiner Frau beim ersten Aufgebot so lange gewartet, bis sie sich beide hineingetraut haben. Er fegt den Sand mit der Hand aus der Kuhle.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "feierabend",
+      "kind": "object",
+      "name": "der kleine Messingschlüssel",
+      "text": "Er schließt damit die Kiste mit dem Brautschleier seiner Frau ab. Wenn die Kirche zu ist, macht er die Kiste einmal auf und sagt ihr, wie der Tag war.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Elle dichtes weißes Leinen für ein Dutzend Nasentücher",
+    "favourAsk": "Lass den Töpfer die Scherbe aus dem Haus der Milchfrau an den Taufkrug halten und sorg dafür, dass Vantry dabei im Pfarrgarten bleibt."
+  }
+}

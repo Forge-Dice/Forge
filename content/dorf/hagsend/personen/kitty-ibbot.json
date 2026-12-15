@@ -1,0 +1,167 @@
+{
+  "tier": "core",
+  "name": "Kitty Ibbot",
+  "sex": "f",
+  "age": 11,
+  "trade": "Chorkind",
+  "home": "Pfahlstube am Hechtloch",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "speisung",
+      "text": "Schnitt aus dem Gesangbuch die Fische der Speisung der Fünftausend aus und klebte sie auf die Schuldscheine der Familie. Auf dem größten verdeckt jetzt ein Schwanz die zweite Null. Der Mann am Schalter hat den kleineren Betrag schon ins Kassenbuch übertragen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:nell-bunce",
+        "villager:hosea-vantry"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zweite-stimme",
+      "text": "Sang hinter der Trennwand in der Sakristei die zweite Stimme für ein Chorkind, das längst zum Torfwenden gegangen war. Ließ für beide das Brot ausgeben. Die andere Hälfte lag abends auf der Schwelle der Pfahlstube.",
+      "severity": 3,
+      "knownBy": [
+        "villager:grace-ibbot",
+        "villager:septimus-pettifer"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das war ein Wunder. Wenn fünf Brote für die ganze Wiese langen, kann so ein Fisch jawohl eine Null abbeißen.",
+    "protects": "speisung"
+  },
+  "quirks": [
+    {
+      "text": "Gewährt dem Heiland Frist bis Freitag. Dann legt sie dem Pfarrer die restlichen Forderungen auf das Pult und singt den tiefsten Ton, den sie schafft.",
+      "behaviour": "Im tiefen Ton hört Nell die Verabredung zur Übergabe. Wer vorher fragt, von wem der größte Schein ist, darf Kitty die Schwanzflosse anfeuchten."
+    },
+    {
+      "text": "Klebt die Krümel vom Chorfrühstück als Noten auf ein Blatt mit fünf Linien. Beim Singen lässt sie die bezahlten Töne aus.",
+      "behaviour": "Ein fehlender Ton führt zur beglichenen Forderung. Kippen die Krümel vom Buch, behauptet sie, der ganze Chor habe heute frei."
+    }
+  ],
+  "voice": {
+    "syntax": "Verkündet Fristen wie Gesangbuchnummern. Geht bei Widerspruch eine Tonlage höher.",
+    "favouriteWord": "Bis Freitag!",
+    "tic": "Dirigiert mit dem abgebissenen Bleistiftstummel.",
+    "addressesInvestigatorAs": "Nachsitzer",
+    "sampleLines": [
+      "Erste Strophe, zweite Zeile, dritte Mahnung. Du kannst doch zählen!",
+      "Bis Freitag. Ich sing ihm das noch zweimal vor, dann kann er sich beim Pfarrer rausreden."
+    ]
+  },
+  "voiceRules": {
+    "address": "Nachsitzer",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Alle zusammen!"
+    ],
+    "suffixes": [
+      "Bis Freitag!"
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Stellt sich auf die Bank und singt die Beträge mit den Namen der Gläubiger so laut zu Ende, dass Vantry selber die Seitentür aufmacht.",
+  "patience": 5,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:nell-bunce",
+      "cause": "Nell hat am Freitag die verabredete Pause zu früh eingelegt. Jetzt glaubt das halbe Kirchspiel, Kitty schulde fünf ganze Pfund."
+    },
+    {
+      "with": "villager:hubert-kilvert",
+      "cause": "Hubert gab ihr einen von der Grabplatte abgeschriebenen Namen als den eines zahlungswilligen Gönners. Sie stand mit dem ganzen Chor auf dem Friedhof."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:isaac-ibbot",
+      "why": "Der Onkel hat für ihren ersten Auftritt die leeren Stühle mit Körben besetzt und für jeden einzeln geklatscht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:nell-bunce",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Nell trat für zwei Stimmen und hielt beim letzten Schuldschein die Luft an. Der verpatzte Einsatz entzweite sie, der Anspruch auf zwei Brote bleibt."
+    },
+    {
+      "to": "villager:lemuel-ibbot",
+      "kind": "family",
+      "strength": 5,
+      "note": "Uropa ist als einziger Schuldner vom Vorsingen befreit. Seine Gräten kommen von selber am Freitag mit."
+    },
+    {
+      "to": "villager:grace-ibbot",
+      "kind": "family",
+      "strength": 5,
+      "note": "Mutter hat ihr für den Ernstfall einen Hecht zum Verhören versprochen. Kitty würde ihn zuerst fragen, wen er satt macht."
+    },
+    {
+      "to": "villager:isaac-ibbot",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Onkel sagte ihr, dass sich nicht jede leere Stelle mit einem neuen Tier füllen lässt. Sie probiert es mit Bildern."
+    },
+    {
+      "to": "villager:john-ibbot",
+      "kind": "family",
+      "strength": 4,
+      "note": "John bringt ihr durchsichtiges Eis für die Fenster der kleinen Kirche. Auf dem Dach ist der Schnee aus Salz."
+    },
+    {
+      "to": "villager:nancy-ormiston",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Nancy Ormiston: Kitty lenkte den Wachtmeister mit einem gesungenen Schuldschein ab. Nancy hat ihr den Platz rechts neben dem Käufer versprochen, da fängt das Austeilen an."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "flosse",
+      "kind": "object",
+      "name": "der letzte Papierfisch",
+      "text": "So klein, dass er nicht einmal über einen Penny reicht. Er soll unter die allerletzte Schuld geklebt werden.",
+      "strength": 5
+    },
+    {
+      "id": "bank",
+      "kind": "place",
+      "name": "der Sitz hinter der Sakristeiwand",
+      "text": "Zwei Kissen, obwohl sie da immer allein sitzt. Auf dem zweiten steht die Schale für die halbe Brotzeit.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein kleines Glas Kleister mit einem Holzspatel",
+    "favourAsk": "Hol beim Pfarrer den langen Schein mit der blauen Schwanzflosse ab und lies mir beide Zahlen vor."
+  }
+}

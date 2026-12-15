@@ -1,0 +1,170 @@
+{
+  "tier": "core",
+  "name": "Reginald Melling",
+  "sex": "m",
+  "age": 46,
+  "trade": "Schlachter",
+  "home": "Fleischerei am Mühlplatz",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "viehdieb",
+      "text": "Schlachtete die rote Kuh, die Unitys Vater ihm bloß bis zum Markt untergestellt hatte. Als der Viehhändler abrechnen wollte, behauptete Reginald, er habe die Kuh längst gekauft und bar bezahlt. Schwor vor Gericht, er habe Toller die Kuh mit beiden langen Hörnern aus seinem Stall treiben sehen. Auf den falschen Eid hin wurde Toller als Dieb gebrandmarkt. Das linke Horn hatte Miriam da schon eine Woche am Ohr.",
+      "severity": 5,
+      "knownBy": [
+        "villager:patience-melling",
+        "villager:miriam-nettleby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fleischgeld",
+      "text": "Hat die rote Kuh mit dem Kirchspiel abgerechnet, als wäre sie an zwölf Sonntagen im Armenhaus verspeist worden. An elf davon gab es Kohl. Sarah hat den einzigen Knochen, den sie bekommen hat, so oft ausgekocht, dass ihre Finger beim Anfassen durchschimmern.",
+      "severity": 4,
+      "knownBy": [
+        "villager:sarah-sturges",
+        "villager:nicholas-melling"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "rahm",
+      "text": "Spielt dem eigenen Gesellen beim Aufschneiden des Kalbsherzens vor, wie dessen Braut ihren anderen Verlobten empfängt. Rachel bezahlt ihn mit einem Krug Rahm dafür, dass in seiner Geschichte der Pachtschreiber immer vor verschlossener Tür steht.",
+      "severity": 3,
+      "knownBy": [
+        "villager:rachel-ormiston"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab sie mit beiden Hörnern an den Pfosten schlagen hören. Links, rechts. Und vorn am Strick ging Toller. Darauf hast du meinen Eid.",
+    "protects": "viehdieb"
+  },
+  "quirks": [
+    {
+      "text": "Stellt sich nachts vor ein Gericht aus zwölf Rinderköpfen. Sobald der erste Geschworene riecht, erklärt er ihn für befangen und vertagt die Verhandlung.",
+      "behaviour": "Trägt man den ersten Kopf gleich hinaus, verliest Reginald zum ersten Mal den Einwand der Verteidigung. Darin steht der Tag, an dem die Witwe das linke Horn abholte."
+    },
+    {
+      "text": "Stellt vor jedem Verkauf das Tier aus den Stücken auf der Bank wieder zusammen. Wo etwas fehlt, muss der Kunde die Hand hinlegen.",
+      "behaviour": "Die linke Seite am Kopf spart er auch bei einem ganzen Rind aus. Deckt man die Stelle zu, nennt er den Namen der Frau, die für das Horn schon bezahlt hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet zu den Geschworenen in der Mehrzahl, bis einer riecht. Zu dem wird er ganz persönlich.",
+    "favouriteWord": "Vertagt.",
+    "tic": "Schnuppert beim Wort „Eid“ erst am linken, dann am rechten Ärmel.",
+    "addressesInvestigatorAs": "Herr Beisitzer",
+    "sampleLines": [
+      "Die Herren haben gehört, was ich gesagt hab. Der da hinten kaut noch drauf rum.",
+      "Du schon wieder. Raus. Du warst doch gestern erst frisch.",
+      "Ein Pfund vom Hals, Herr Beisitzer? Wart bis morgen. Den brauch ich heut zur Abstimmung."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Beisitzer",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Die Herren mögen urteilen."
+    ],
+    "suffixes": [
+      "Vertagt."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": [
+      {
+        "from": "Kopf",
+        "to": "Schädel"
+      }
+    ]
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Stemmt die Schlachtbank gegen den Ausgang, packt den Ermittler am Rock und drückt ihm das Gesicht dicht vor die Geschworenen. Er soll jetzt sagen, ob einer davon nach Meineid riecht.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:unity-toller",
+      "cause": "Sie liest im Armenhaus aus der Aussage vor und lässt die Leute mit den Löffeln gegen den Topf schlagen, wenn ein Horn zu viel vorkommt. Die erste Reihe kriegt schon keinen Kredit mehr bei ihm."
+    },
+    {
+      "with": "villager:miriam-nettleby",
+      "cause": "Miriam besteht seit dem Prozess darauf, ihm das Hörrohr beim Fleischkauf an die Stirn zu halten. Er hört die Kuh jedes Mal darin blöken."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:patience-melling",
+      "why": "Mutter hat damals den Stall gefegt, bis nichts Rotes mehr drin lag. Er hat ihr beim Auswaschen des Besens versprochen, dass beim nächsten Mal sein eigener Name dran ist."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:patience-melling",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Mutter stellt ihm für die Sitzungen eine Schüssel kaltes Wasser hin. Eigentlich will sie, dass er der eigenen Nase nicht mehr traut."
+    },
+    {
+      "to": "villager:nicholas-melling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Legt seinem Sohn für den Nebenbuhler jeden Morgen ein Kalbsherz beiseite. Je dünner Nicholas die Scheiben schneidet, desto größer wählt er das nächste Herz aus."
+    },
+    {
+      "to": "villager:john-ibbot",
+      "kind": "owed",
+      "strength": 3,
+      "note": "John bekam einen Ochsen auf Borg. Dafür schuldet er Reginald noch vier Nächte Kühlung für die Geschworenen. Die erste verlangt Reginald seit Wochen."
+    },
+    {
+      "to": "villager:sarah-sturges",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Für zwölf Quittungen strich er die Schulden der Frauen im Armenhaus. Sarah weiß, wie viel Fleisch bei ihm blieb. Er weiß, wie viele von den Frauen eigentlich tot sein müssten."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "klingel",
+      "kind": "object",
+      "name": "die Kuhglocke mit dem Sprung",
+      "text": "Die Glocke hing an jedem ersten Kalb, das sein Vater im Frühjahr zum Markt fuhr. Zuletzt hing sie an Tollers Roter. Beim ersten Freispruch will er läuten. Bis jetzt hat er nur geprüft, ob der Riemen hält.",
+      "strength": 5
+    },
+    {
+      "id": "vorplatz",
+      "kind": "place",
+      "name": "das Pflaster vorm Schlachthaus",
+      "text": "Hier hat sein Vater den Wagen gewendet und ihn die Zügel halten lassen. Eine einzelne Radspur läuft in den weichen Stein bis vor Mutters Tür.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein schwerer Beutel gestoßenes Eis im Leinentuch",
+    "favourAsk": "Frag im Armenhaus nach, an welchem Sonntag die Rote im Topf war. Gib dich nicht mit der Antwort „jeden“ zufrieden."
+  }
+}

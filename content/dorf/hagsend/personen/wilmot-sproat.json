@@ -1,0 +1,173 @@
+{
+  "tier": "core",
+  "name": "Wilmot Sproat",
+  "sex": "m",
+  "age": 28,
+  "trade": "Geiger",
+  "home": "Dachboden der Taverne „Zum Ersoffenen Hund“",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "traenengeld",
+      "text": "Kassiert von der künftigen Schwiegermutter, wenn sie den Bräutigam noch loswerden will. Spielt bei der Verlobung den Walzer, zu dem der Mann früher mit einer anderen getanzt hat. Bei der letzten Feier saß die andere auf seine Bestellung neben der Braut.",
+      "severity": 4,
+      "knownBy": [
+        "villager:sally-sproat",
+        "villager:selina-sproat"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schwarzer-rand",
+      "text": "Kam mit einer Witwe zum Leichenschmaus, die ihren bunt beklebten Trauerbrief für eine Einladung zum Tanz gehalten hatte. Schickte die Rechnung an die Post. Dass die Witwe für einen letzten Tanz mit dem leeren Gehrock ihres Mannes schon den Ehering hergegeben hatte, steht auf keinem der Zettel.",
+      "severity": 3,
+      "knownBy": [
+        "villager:felix-dymond",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachspiel",
+      "text": "Spielte vorm Eiskeller, damit die Gäste das Klopfen seines Onkels nicht hörten. Zwischen zwei Stücken flüsterte er dem Mann durchs Schlüsselloch, dass seine Frau bei Mercy untergekommen war. Dafür schob ihm der Onkel seinen halben Lohn unter der Tür durch.",
+      "severity": 4,
+      "knownBy": [
+        "villager:sally-sproat",
+        "villager:wallace-sproat"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Braut sucht sich den Walzer aus, immer die Braut. Von den Müttern lass ich mir höchstens sagen, wann ich aufhörn soll.",
+    "protects": "traenengeld"
+  },
+  "quirks": [
+    {
+      "text": "Dreht bei der ersten Träne die Geige um und fängt sie auf dem gewölbten Boden auf. Ohne Beweis zahlt ihm keine Schwiegermutter mehr einen Penny.",
+      "behaviour": "Im Licht der Schanklampe sieht man auf dem Lack, ob ein Tropfen vom Kinn gefallen oder vom Rand herabgelaufen ist. Wischt man den Boden ab, muss Wilmot zum Kassieren noch einmal vor dieselben Leute."
+    },
+    {
+      "text": "Übt mit den leeren Gehröcken an der Garderobe die erste Drehung. Wo der Partner stehen soll, steckt er den Bogen durch den freien Ärmel.",
+      "behaviour": "Bittet man um den Tanz von gestern, hängen nach der Drehung zwei Röcke am selben Haken. Einer der Besitzer hat sein Kommen bisher bestritten."
+    }
+  ],
+  "voice": {
+    "syntax": "Lockt mit einer halben Frage. Die zweite Hälfte summt er dem anderen ins Ohr, bis der selber einsetzt.",
+    "favouriteWord": "Noch einmal herum?",
+    "tic": "Wiegt das Kinn über dem linken Schlüsselbein und zieht die Braue im Auftakt hoch.",
+    "addressesInvestigatorAs": "Tanzbein",
+    "sampleLines": [
+      "Noch einmal herum? Wir können auch hier stehen bleiben. Dann reden die Leute morgen bloß ein bisschen anders.",
+      "Die erste Runde zahlt die Braut. Bei der zweiten winkt da hinten schon die liebe Mama.",
+      "Du, Tanzbein, kannst du mir das Kleingeld aus der Weste fischen? Ich hab beide Hände voll. Lass dir ruhig Zeit."
+    ]
+  },
+  "voiceRules": {
+    "address": "Tanzbein",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Darf ich führen?"
+    ],
+    "suffixes": [
+      "Noch einmal herum?"
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat"
+    ],
+    "replace": [
+      {
+        "from": "Geld",
+        "to": "Tanzgeld"
+      }
+    ]
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Lässt einen Tropfen aus dem Bierglas über den Geigenboden laufen und erklärt die ganze Sache mit dem Durst des Bräutigams. Verbeugt sich bei der Mutter, bevor er von ihr wegsieht.",
+  "patience": 7,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:vincent-wetherell",
+      "cause": "Der alte Hausierer strich ihm Seife statt Kolophonium auf den Bogen. Vor drei Herren im besten Anzug blieb die Geige stumm. Alle drei verlangten ihr Geld für den Brautwalzer zurück."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:felix-dymond",
+      "why": "Als die Witwe mit dem Rock tanzte, hielt der Junge ihr das Kissen als Kopf hin. Wilmot hat am Ende für die beiden umsonst weitergespielt und der Post den ersten Tanz berechnet."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:wallace-sproat",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vater holt zum Stimmen einen Ton aus jedem Fass. Bei den schlechten spielt der Sohn vorsichtshalber schneller."
+    },
+    {
+      "to": "villager:selina-sproat",
+      "kind": "family",
+      "strength": 5,
+      "note": "Er hat Mutter bis heute nicht gesagt, warum der Onkel ausgerechnet bei Mercy sucht. Er spielt jetzt auch vor der Badestube, damit er ihn kommen sieht."
+    },
+    {
+      "to": "villager:sally-sproat",
+      "kind": "family",
+      "strength": 3,
+      "note": "Die Schwester sagt ihm die ersten zwei Sätze eines Streits vor. Er kennt inzwischen vier Ehepaare, bei denen er mit einem schnellen Tanz den dritten Satz verhindern kann."
+    },
+    {
+      "to": "villager:delia-butters",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Auf Delias Walze fehlt inzwischen die halbe Melodie. Er spielt ihr am Sonntag die fehlenden Takte durchs Dachfenster. Sie hat ihm als Erste einen Tanz beigebracht."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Gall hat der Witwe den Ring aus dem Pfandhaus zurückgeholt. Wilmot schuldet ihr dafür vier Abende Musik ohne Hut auf dem Tisch."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "geige",
+      "kind": "object",
+      "name": "die Geige mit der hellen Stelle",
+      "text": "Der Lack ist dort fort, wo Vater seine Hand auflegte, wenn der kleine Wilmot beim Üben nicht mehr weiterwusste. Für die Tränen hält er die andere Seite hin.",
+      "strength": 5
+    },
+    {
+      "id": "fiedelplatz",
+      "kind": "place",
+      "name": "der Absatz über der Schankstiege",
+      "text": "Als der Saal noch zu viel für ihn war, spielte er hier für ein einziges Paar. Die Eltern wischten den Boden noch tanzend.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Stück klares Kolophonium in einem Samtbeutel",
+    "favourAsk": "Lies mir auf der Rechnung im Postamt die Zeile vor, in der es vom Tanz zum Trauermarsch geht."
+  }
+}

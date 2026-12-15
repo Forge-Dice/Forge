@@ -21,7 +21,9 @@
       "id": "winifred",
       "text": "Liebt seit zwanzig Jahren die Wirtin Winifred Gall.",
       "severity": 2,
-      "knownBy": [],
+      "knownBy": [
+        "villager:edith-scrope"
+      ],
       "exposed": false
     }
   ],
@@ -33,6 +35,10 @@
     {
       "text": "Bewahrt den Strick jeder Hinrichtung nummeriert in der Wachstube auf. Es sind neun. Nagel Nummer zehn ist schon eingeschlagen.",
       "behaviour": "Droht mit Nagel zehn, sobald ihm jemand Arbeit macht. Die Stricke sind Beweisstücke für jeden alten Fall."
+    },
+    {
+      "text": "Lässt jeden Entlassenen die Tür zum Arrest von außen abschließen und gratuliert zur Ernennung zum Stellvertreter. Den Schlüssel zieht er erst am nächsten Morgen wieder ein.",
+      "behaviour": "Bei einer Flucht über Nacht führt die Liste der Stellvertreter zu dem Menschen, der einen Schlüssel mit heimgenommen hat."
     }
   ],
   "voice": {
@@ -58,6 +64,14 @@
     {
       "with": "villager:ezekiel-rush",
       "cause": "Ezekiel will seine Aussage zu Jonah Crowle immer noch machen."
+    },
+    {
+      "with": "villager:hester-haxby",
+      "cause": "Sie hat ihm vor dem Gemeinderat eine Folge von Fingerzeichen für die Amtseinführung beigebracht. Luke lachte schon beim dritten."
+    },
+    {
+      "with": "villager:grace-ibbot",
+      "cause": "Grace hat dem Gefangenen eine Erklärung seines einzigen Zeugen zugestellt. Das Schreiben trug den Abdruck eines Fischschwanzes."
     }
   ],
   "protects": [
@@ -79,6 +93,36 @@
       "kind": "complicity",
       "strength": 4,
       "note": "Hat sein Geld genommen und Jonah hängen lassen."
+    },
+    {
+      "to": "villager:nell-bunce",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Wartet noch auf Nells schriftliche Erklärung zur Stimme hinter der Kirchentür. Will die Antwort eigentlich gar nicht lesen."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "owed",
+      "strength": 2,
+      "note": "Für den Badeunfall hat Mercy ihm freie Hemdwäsche zugesagt. Gibt die Hemden mit den beschmutzten Stellen nach innen ab."
+    },
+    {
+      "to": "villager:lionel-harbottle",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Legt die bestellten Bissspuren gern zwischen die übrigen Fundstücke. Für den Fall eines Einwands hat er sich von Lionel einen zweiten Satz machen lassen."
+    },
+    {
+      "to": "villager:watkin-sykes",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Watkin Sykes: Dunnage schrieb ihm die Erlaubnis für den Verschlag auf die Rückseite des Gesuchs. Den Schlüssel zur Treppe gab er ihm erst, als das Papier wieder trocken war."
+    },
+    {
+      "to": "villager:oswin-gedge",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Oswin Gedge: Auf den Umschlägen der Briefe steht noch die Nummer der Beschlagnahme. Der Wachtmeister kassiert für jeden vorgelesenen Brief mit."
     }
   ],
   "heartpieces": [
@@ -99,8 +143,25 @@
     ],
     "affixChance": 0.6,
     "forbiddenTags": [
-      "flirt"
-    ]
+      "flirt",
+      "child",
+      "old"
+    ],
+    "timeStyle": "plain",
+    "prefixes": [],
+    "replace": []
   },
-  "sect": null
+  "sect": null,
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine Stange schwarzer Siegellack mit Goldstaub",
+    "favourAsk": "Frag Gall, für wie viele Leute sie am Jahrestag von Jonahs Hinrichtung eindeckt. Meinen Platz zählst du mit."
+  }
 }

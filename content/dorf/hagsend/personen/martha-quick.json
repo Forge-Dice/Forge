@@ -1,0 +1,172 @@
+{
+  "tier": "core",
+  "name": "Martha Quick",
+  "sex": "f",
+  "age": 31,
+  "trade": "Pastetenbäckerin",
+  "home": "Dachstube im Backhaus der Mühlgasse",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "mittag",
+      "text": "Verköstigt auf Galls Rechnung den Mann, der seit dem letzten Gefangenentransport in der alten Backstube haust. Es ist der angebliche Fischdieb vom Markt. Gall hat ihn aus dem Wagen gelassen, damit der Richter nie erfährt, wie Dunnage ihm ein Jahr aufgebrummt hat. Er will seine Frau suchen. Martha erzählt ihm jeden Mittag, die Wache stehe noch im Hof.",
+      "severity": 5,
+      "knownBy": [
+        "villager:winifred-gall",
+        "villager:philip-quick"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ausbruch",
+      "text": "Wickelte einer Ährenleserin den Teigkopf ihres Mannes in die Sonntagszeitung. Die beiden waren schon über die Brücke, als die Wache vor ihrer Tür stand. Für den entgangenen Gewinn zieht Naomi der Schwester jeden Sonnabend den Preis der gesamten Auslage ab.",
+      "severity": 4,
+      "knownBy": [
+        "villager:marian-mowbray",
+        "villager:naomi-quick"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "badmarken",
+      "text": "Lässt sich von Gall den Fisch für die Pasteten in Badmarken aus Mercys Fluchtkasse bezahlen. Grace hat die Kerben auf ihren eigenen Marken wiedererkannt. Wem sie das Essen zahlt, hat Martha ihr verschwiegen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:grace-ibbot"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die zweite Pastete ist für Galls Jungen. Sie bringt sie zum Grab, wenn keiner mehr da ist, und nimmt den Teller gleich wieder mit.",
+    "protects": "mittag"
+  },
+  "quirks": [
+    {
+      "text": "Formt den Deckel der Mittagspastete nach dem Gesicht des Gastes, vor dem der Mann in der alten Backstube sich heute hüten muss. Ist es Dunnage, bekommt der Schnurrbart zwei Luftlöcher.",
+      "behaviour": "Lässt man sich das Blech vor dem Backen zeigen, erkennt man den erwarteten Gast. Streicht man ihm die Augen zu, hält der Gefangene die Luft für rein und kommt selbst mit dem leeren Teller zur Tür."
+    },
+    {
+      "text": "Gibt jedem Gast, der eine Gräte findet, sein Geld zurück. Sie setzt die Gräten auf einem schwarzen Brett wieder zum Fisch zusammen. Für einen ganzen Hecht will sie beim nächsten Einkauf einen umsonst haben.",
+      "behaviour": "Gibt man ihr die Gräte vom Teller aus der alten Backstube, bietet sie statt Geld eine Badmarke an. Die Einkerbung am Kopfende erkennt die Fischfrau auch im Dunkeln."
+    }
+  ],
+  "voice": {
+    "syntax": "Fragt mitten in der Antwort, ob sie etwas einpacken soll. Wird beim letzten Satz so leise, dass der Gast über die Ladentheke rückt.",
+    "favouriteWord": "Für unterwegs?",
+    "tic": "Drückt beim Zuhören mit dem Daumennagel kleine Halbmonde in den Teigrand.",
+    "addressesInvestigatorAs": "lieber Gast",
+    "sampleLines": [
+      "Vorsicht mit dem Deckel. Ich hab mir mit dem linken Ohr solche Mühe gegeben.",
+      "Für unterwegs? Dann nehm ich den mit der kleinen Nase. Den krieg ich ganz ins Papier.",
+      "Er lässt mir immer den Mund übrig. Heut hab ich ihm einen gemacht, der ein bisschen lächelt. Hat auch nichts genützt."
+    ]
+  },
+  "voiceRules": {
+    "address": "lieber Gast",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [],
+    "suffixes": [
+      "Soll ich’s einwickeln?"
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Nimmt die Pastete aus dem Ofen, bricht den Deckel am Scheitel auseinander und erzählt, für wen sie seit der Abfahrt des Wagens zweimal kocht. Sie öffnet die Durchreiche erst, wenn der Ermittler verspricht, dem Mann die Anschrift seiner Frau nicht zu verraten.",
+  "patience": 9,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:naomi-quick",
+      "cause": "Die Schwester hat für morgen schon ein Probegesicht vom Fischdieb gebacken. Den Namen will sie zur ersten Wägung mitnehmen. Martha hat den Mund im Teig zweimal zugedrückt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:grace-ibbot",
+      "why": "Die Fischfrau wollte einer Frau einen Vormittag Vorsprung verschaffen. Wenn der Mann in der alten Backstube den Namen seiner Anklägerin sagt, soll er wenigstens ihre Tür nicht finden."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ralph-quick",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihrem Vater nimmt sie die Feile aus dem Frühstücksbrötchen, sobald er am Fenster eingenickt ist. Weckt ihn das Knirschen, legt sie ihm die Feile in die Hand."
+    },
+    {
+      "to": "villager:naomi-quick",
+      "kind": "family",
+      "strength": 3,
+      "note": "Von der älteren Schwester lernte sie, Teig nach Gewicht zu verkaufen. Als Naomi das erste Gesicht ins Fenster stellte, half Martha ihr noch bei den Ohren."
+    },
+    {
+      "to": "villager:philip-quick",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Bruder darf ihr abends genau einen Wunsch abschlagen. Sie bittet ihn immer um etwas, das er auf gar keinen Fall tun will."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Gall bezahlt Kruste und Feuerung in bar. Wie viele von Mercys Badmarken noch für Fisch draufgehen, rechnen sie am Freitag hinter der Schanktheke aus."
+    },
+    {
+      "to": "villager:grace-ibbot",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Grace legt ihr jeden Morgen das beste Stück vom Hecht beiseite. Dabei fragt sie leise, ob die Frau, für die das ganze Theater war, noch in Sicherheit ist. Martha sagt jedes Mal ja."
+    },
+    {
+      "to": "villager:watkin-sykes",
+      "kind": "owes",
+      "strength": 2,
+      "note": "Aus Sicht von Watkin Sykes: Für die letzte verschwiegene Sichtung des Mannes steht ihm noch eine Sonntagspastete zu. Diesmal hat er sich einen glatten Deckel ausbedungen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "klappe",
+      "kind": "place",
+      "name": "die niedrige Durchreiche der alten Backstube",
+      "text": "Vater ließ sie auf Marthas Höhe einbauen, damit sie ihre erste Pastete selber verkaufen konnte. Zum Durchreichen muss sie sich heute auf die Knie setzen.",
+      "strength": 5
+    },
+    {
+      "id": "form",
+      "kind": "object",
+      "name": "das kleine Ohr aus Zinn",
+      "text": "Nach dem Ohr ihrer Mutter gegossen. Jahrzehntelang bekamen alle Gesichter auf dem Backblech zwei linke Ohren, bis Philip es ihr vorm Spiegel zeigte.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bogen fettfestes Papier mit blauen Veilchen am Rand",
+    "favourAsk": "Stell den leeren Teller ans Grab von Galls Jungen, gleich neben den Zinnbecher. Wenn sie ihn abholt, zähl die Badmarken, die sie drunterlegt."
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "tier": "core",
+  "name": "Jemima Latchford",
+  "sex": "f",
+  "age": 42,
+  "trade": "Kürschnerin",
+  "home": "Hütte mit den drei Hundelöchern am Moorweg",
+  "faction": "faction:muehle",
+  "sect": "sect:witwenwache",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "oben-am-fenster",
+      "text": "Steht für Mercys Flüchtige im Pelz der Vermissten am Mühlenfenster. Solange der Ehemann im Hof um Verzeihung bittet, kann die Frau fort. Einem hat Jemima die Hand ans Glas gelegt, als er zu weinen anfing. Er erkannte den fehlenden Fingerhut und lief zur Kutsche.",
+      "severity": 5,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:prudence-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachschau",
+      "text": "Ist mit den zurückbehaltenen Hausschlüsseln in drei Stuben gegangen und hat den Frauen ihre Winterkleider nachgeschickt. In der vierten Wohnung nahm sie den Beutel mit dem Fuhrlohn mit. Seitdem steht ein unschuldiger Stallknecht bei seinem Herrn in der Kreide.",
+      "severity": 4,
+      "knownBy": [
+        "villager:patience-melling",
+        "villager:dinah-chislett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "winterfell",
+      "text": "Hat den ausgestopften Hund ihres Mannes zum fünften Mal umgefärbt. Damit die Herren von der Gemeinde endlich einen neuen Wolf zu sehen kriegen, hat sie ihm für den letzten Auftritt das rechte Ohr verkehrt herum angenäht.",
+      "severity": 3,
+      "knownBy": [
+        "villager:giles-latchford",
+        "villager:jack-latchford"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich häng die Mäntel zum Lüften ans Mühlenfenster. Wenn unten einer redet, wird doch nicht gleich eine drinstecken.",
+    "protects": "oben-am-fenster"
+  },
+  "quirks": [
+    {
+      "text": "Will dem ersten Mann mit einer guten Entschuldigung den Hausschlüssel zurückwerfen. Probiert jede Bitte abends vor der offenen Schublade an sich selber aus. Bisher liegen noch alle Schlüssel drin.",
+      "behaviour": "Wiederholt man einen Satz aus dem Hof, greift sie ohne Hinsehen zum richtigen Schlüssel und spricht die fehlenden Worte nach. An einem Schlüsselbart hängt noch der blaue Faden vom Beutel mit dem Fuhrlohn."
+    },
+    {
+      "text": "Bürstet auf der Innenseite jedes Pelzkragens eine kleine Stelle gegen den Strich. Da kann eine Frau unterwegs mit der Wange horchen, ob jemand an sie denkt.",
+      "behaviour": "Streicht man ihr über den rauen Fleck, beschreibt sie, wie die Trägerin das Kinn an die Schulter legt. Der Mann, der am Fenster seine Frau erkannt haben will, hat die falsche Schulter genannt."
+    }
+  ],
+  "voice": {
+    "syntax": "Wiederholt leise den Satz, mit dem einer angefangen hat, und wartet, ob ihm von allein ein besserer Schluss einfällt.",
+    "favouriteWord": "Noch mal, bitte.",
+    "tic": "Zieht beim Zuhören einen Pelzkragen bis an die Ohren und antwortet erst, wenn die Wange frei ist.",
+    "addressesInvestigatorAs": "lieber Gast",
+    "sampleLines": [
+      "„Ich hab’s nicht so gemeint.“ Das hatten wir am Dienstag. Wär dir bis heute noch was eingefallen?",
+      "Fühl mal, lieber Gast. Auf der Seite liegt sie gern. Der ganze Kragen ist schon glatt.",
+      "Die Schlüssel sind alle leicht. Du musst bloß mal versuchen, einen aus der Hand zu geben."
+    ]
+  },
+  "voiceRules": {
+    "address": "lieber Gast",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Noch mal, bitte."
+    ],
+    "suffixes": [
+      "Ich hör schon."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "threat",
+      "crude",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Nimmt den ersten Pelz vom Haken und spricht die Entschuldigung des Mannes bis zum letzten Wort nach. Als sie beim fehlenden Fingerhut ankommt, zeigt sie ihre Hand und gibt zu, wer am Fenster stand.",
+  "patience": 10,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:una-wetherell",
+      "cause": "Verkaufte einem Mann den Hut seiner Frau mit der Haltestelle im Futter. Jemima musste der Frau die Schuhe nachtragen. Im doppelten Boden war für die Absätze kein Platz mehr."
+    },
+    {
+      "with": "villager:jasper-snaith",
+      "cause": "Verkaufte einem der Männer die Landestelle, während Jemima noch am Fenster stand. Er kam am nächsten Tag mit seiner Frau zurück und bat vor der ganzen Mühle um den passenden Pelz."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:mercy-heskett",
+      "why": "Als Jemima ihr zum ersten Mal eine schlechte Entschuldigung vorsprach, schob Mercy einen zweiten Stuhl ans Feuer und hörte bis zum Morgen zu."
+    },
+    {
+      "who": "villager:prudence-crowle",
+      "why": "Sie hat mit einem ganzen Arm voll Mehlsäcke drei Männer im Treppenhaus aufgehalten, bis Jemima aus dem fremden Mantel war."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:giles-latchford",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Mann hält der Hündin beim Vorzeigen des Wolfs die Augen zu. Jemima bringt es jedes Mal fertig, auch dem ausgestopften Bruder die Augen zu schließen."
+    },
+    {
+      "to": "villager:jack-latchford",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Sohn lässt sie nach Feierabend sein schnellstes Frettchen auf dem Arm tragen. Bei ihr bleibt es wach, auch wenn sie „Letzte Runde“ sagt."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Mercy bringt den Pelz samt Hausschlüssel. Für den Rückweg hängt Jemima den leeren Bügel neben das einzelne Handtuch hoch in den Wind."
+    },
+    {
+      "to": "villager:dinah-chislett",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Dinah hat für die nachgeschickten Kleider zwei Körbe Torf vom Esel genommen und ist damit zweimal zu Fuß zurück."
+    },
+    {
+      "to": "villager:patience-melling",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Patience kennt den Stallknecht, dem der fehlende Beutel vom Lohn abgeht. Beide legen jeden Zahltag etwas für ihn zurück."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schub",
+      "kind": "object",
+      "name": "die Hausschlüssel in der Schublade",
+      "text": "An jedem hängt ein Rest vom Futter des Pelzes. Den vom ersten Mantel hat sie so oft zwischen zwei Fingern gerieben, dass man durch die Seide lesen kann.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "fensterbrett",
+      "kind": "place",
+      "name": "das breite Fensterbrett in der Mühle",
+      "text": "An der Unterkante hat Prudence eine Schlaufe befestigt. Wer im Hof die richtige Stimme trifft, merkt nie, wie fest die Frau oben sich daran festhält.",
+      "strength": 4,
+      "genus": "n"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine weiche Kleiderbürste mit einer Schlaufe für die Hand",
+    "favourAsk": "Gib dem Stallknecht am Fuhrhof den Beutel mit dem blauen Faden. Sag bloß, er wär hinter die Truhe gefallen."
+  }
+}

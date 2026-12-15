@@ -1,0 +1,137 @@
+{
+  "tier": "core",
+  "name": "Levi Kibble",
+  "sex": "m",
+  "age": 32,
+  "trade": "Moorbote",
+  "home": "Hütte mit den gelben Läden am letzten Steg",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "moorwort",
+      "text": "Rief beim Austragen der letzten Bestellung den Namen seiner toten Schwester im Moor. Seither sieht er hinter jedem Boten einen zweiten im Wasser stehen. Im linken Schuh trug er ihren Namen, im rechten den des Mannes, den er dafür anbieten will. Auf dem Zettel steht Godfrey Ingleby.",
+      "severity": 5,
+      "knownBy": [
+        "villager:charlotte-dacre",
+        "villager:ben-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "bestelltag",
+      "text": "Liest die an Thomasin gerichteten Botengänge vor der Auslieferung dem Gewichtsbund in der Mühle vor. Verlegt in jeder Abschrift die Uhrzeit um einen Tag. Am falschen Abend kam der Müller mit Zeugen und fand den Pfarrer auf einem ganz anderen Gang.",
+      "severity": 4,
+      "knownBy": [
+        "villager:theodora-yeo"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab nach dem Hund gepfiffen. Kein Name ist mir da draußen über die Lippen gekommen, auch meiner nicht.",
+    "protects": "moorwort"
+  },
+  "quirks": [
+    {
+      "text": "Hüpft seit dem Diebstahl des rechten Schuhs auf dem linken Bein von Tür zu Tür und bittet um Aufschub. Den nackten Fuß will er erst aufsetzen, wenn das Moor quittiert hat.",
+      "behaviour": "Im weichen Boden steht neben jedem einzelnen tiefen Abdruck manchmal ein zweiter flacher. Er führt zu dem Haus, vor dem der Dieb den Schuh abstreifte."
+    },
+    {
+      "text": "Überbringt schlechte Nachrichten durch die Klappe eines leeren Bienenkorbs. So kann er der Schwester beim Abhören im Garten einen Platz freihalten.",
+      "behaviour": "Durch das dünne Stroh hört man auch den Teil, den er in der Mühle vorgelesen hat. Tritt man näher, schleudert er den Korb über den Zaun."
+    }
+  ],
+  "voice": {
+    "syntax": "Schiebt die Verben vor sich her und handelt immer noch einen halben Tag heraus.",
+    "favouriteWord": "Bis morgen.",
+    "tic": "Hebt die offene Hand zum Bittschlag und zieht sie vor dem Einschlagen zurück.",
+    "addressesInvestigatorAs": "Fristgeber",
+    "sampleLines": [
+      "Heute ausrichten, morgen abholen, so war’s doch ausgemacht? Also morgen Abend.",
+      "Zähl bloß die Schuhe. Wenn du die Füße zählst, sind wir schon einer zu viel."
+    ]
+  },
+  "voiceRules": {
+    "address": "Fristgeber",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Einen Tag noch."
+    ],
+    "suffixes": [
+      "Bis morgen."
+    ],
+    "affixChance": 0.34,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Lässt den Korb stehen und hüpft auf den letzten Steg hinaus. Beim Umdrehen sagt er den Vornamen vom rechten Zettel und hält sich sofort den Mund zu.",
+  "patience": 5,
+  "capableOf": [
+    "curse"
+  ],
+  "hasKilled": false,
+  "supernatural": "afflicted",
+  "feuds": [
+    {
+      "with": "villager:godfrey-ingleby",
+      "cause": "Ingleby spielte seinen Hochzeitsmarsch, als Levi an der Hütte um Aufschub bat. Beim ersten Ton kam Thomasin auf die Treppe und lachte."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:charlotte-dacre",
+      "why": "Sie hat das Lied angestimmt, als die ganze Prozession seinen Ruf nach der Schwester hören konnte. Kein Mensch darf ihr daraus eine Schuld machen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ben-blackett",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Ben hat den linken Schuh mit Draht geflickt. Bisher ist der Zettel trocken geblieben."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Bei jedem Monatswechsel bekommt der Müller eine Abschrift der Wege und der falschen Tage. Für die Hälfte davon hat er schon Mehl gegeben."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "rechts",
+      "kind": "object",
+      "name": "der rechte Schnürschuh",
+      "text": "Kein Paar auf der Welt hat einen zweiten Nagel in der Sohle mit dem Gesicht der Schwester drauf. Sie hat ihm den Kopf mit der Feile zurechtgemacht.",
+      "strength": 5
+    },
+    {
+      "id": "korb",
+      "kind": "object",
+      "name": "der leere Bienenkorb",
+      "text": "Der letzte Schwarm zog mit dem Leichenzug vom Hof. Als Kind hatte er seine Schwester darin beim Verstecken immer gleich gefunden.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück trockener Kork als Einlage für den linken Schuh",
+    "favourAsk": "Sieh bei der Korbmacherin nach, ob an einem rechten Schuh ein kleiner Kopf statt des mittleren Nagels sitzt."
+  }
+}

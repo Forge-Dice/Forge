@@ -1,0 +1,156 @@
+{
+  "tier": "core",
+  "name": "Ben Blackett",
+  "sex": "m",
+  "age": 17,
+  "trade": "Drahtsammler",
+  "home": "Schilfverschlag am letzten Telegrafenmast",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "wettergeld",
+      "text": "Gibt abgeschnittene Stücke der toten Leitung als Blitzschutz an die Bahnsiedlung ab. Die längste Strecke Draht hat er heimlich bis ins Moor gezogen. Sein eigener Stempel steht noch auf jeder angeblichen Prüfkarte.",
+      "severity": 4,
+      "knownBy": [
+        "villager:edwin-blackett",
+        "villager:bert-bickford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "anschluss",
+      "text": "Hat am Drahtende einen alten Klingelzug befestigt und holt Thomasin damit zum ersten Läuten der nächtlichen Amtsglocke ans Ufer. Ausgerechnet bei einem Aufgebot der Wache blieb die Schnur in der Tinte hängen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:cecily-blackett",
+        "villager:thomasin-bettany"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Draht geht bis unten in die Erde. Wo soll der ganze Donner denn sonst hin?",
+    "protects": "wettergeld"
+  },
+  "quirks": [
+    {
+      "text": "Nimmt bei Gewitter einen Löffel zwischen die Zähne und beißt zu, sobald es nach Geld schmeckt. Dann zieht er mit dem Löffel als Preisschild durch die Gassen.",
+      "behaviour": "Die beiden Zahnreihen im weichen Zinn passen zu den Abdrücken auf seinen angeblich amtlichen Prüfkarten."
+    },
+    {
+      "text": "Zieht aus jedem Bündel einen Ring und legt ihn mit der Hausnummer um einen Schilfhalm. Fürs Armenhaus wächst schon eine ganze Stube.",
+      "behaviour": "Steckt man den Ring einer fehlenden Nummer an den falschen Halm, schimpft er und zeigt, wer statt des Hausbesitzers den Draht abgeholt hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Fällt einem mit der Länge ins Wort. Bei der Frage nach dem Wert stockt er.",
+    "favouriteWord": "Reicht hin.",
+    "tic": "Leckt sich über einen hohlen Zahn, wenn er eine Zahl aufrundet.",
+    "addressesInvestigatorAs": "Kupferzähler",
+    "sampleLines": [
+      "Sieben Fuß reichen hin. Willst du den Kirchturm auch noch anbinden?",
+      "Altes Eisen kannst du mir selber bringen. Für Kupfer steh ich auf."
+    ]
+  },
+  "voiceRules": {
+    "address": "Kupferzähler",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Her damit."
+    ],
+    "suffixes": [
+      "Reicht hin."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Lässt die Ringe im Schilf hängen und nimmt den Weg am langen Draht. Bei jedem Ruck läutet es drüben im Amt.",
+  "patience": 4,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:bert-bickford",
+      "cause": "Auf dem Stück Leitung, das Bert ihm als Lohn gab, waren lauter winzige Zahnspuren. Kein Mensch wollte es kaufen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:thomasin-bettany",
+      "why": "Seit Thomasin den Draht spannt, hört er schon vom Ufer, wann sein Onkel zur Kontrolle antritt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Ihr Ende vom Klingelzug ist um den Sessel gewickelt. Er darf den eigenen Namen nie benutzen, um sie zu holen."
+    },
+    {
+      "to": "villager:cecily-blackett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Erkennt den müden Anschlag der Mutter und macht dann die eigene Leitung still."
+    },
+    {
+      "to": "villager:edwin-blackett",
+      "kind": "family",
+      "strength": 2,
+      "note": "Dem Onkel nimmt er nur die krummen Stücke ab. Die geraden merkt der sich."
+    },
+    {
+      "to": "villager:dorcas-blackett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat auf dem Weg zum Pfarrhaus Tritte für die Schwester in den Mast geschnitzt."
+    },
+    {
+      "to": "villager:alice-blackett",
+      "kind": "family",
+      "strength": 5,
+      "note": "Lässt die kleine Schwester am nassen Fenster die Buchstaben nachfahren. Ihr erster war ein B."
+    },
+    {
+      "to": "villager:elsie-firbank",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Er nimmt nur die Hülsen von Nachrichten, die Thomasin zu Ende gelesen hat. Elsie legte ihm dafür die roten Ringe ins Nest."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "draht",
+      "kind": "place",
+      "name": "die blanke Strecke im Schilf",
+      "text": "Von hier hört er seine Mutter auf der Taste, wenn er den Kopf richtig hinlegt. Er tut so, als sei das für die Wetterkunde.",
+      "strength": 5
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Rolle Kupferlitze auf einer Holzspule",
+    "favourAsk": "Prüf am Armenhaus die Zahl unterm Sims und bring den losen Ring dazu mit."
+  }
+}

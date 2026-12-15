@@ -1,0 +1,167 @@
+{
+  "tier": "core",
+  "name": "Bess Dymond",
+  "sex": "f",
+  "age": 53,
+  "trade": "Paketmeisterin",
+  "home": "Alte Post am Ende der Marktgasse",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:fahrgaeste",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "frachtgut",
+      "text": "Ließ sich von Rush als Reisegepäck eines Fahrgasts für den Nachtzug eintragen. Will zu ihrem Mann, ohne einem Lebenden den Platz zu nehmen. Als Pfand für das Übergewicht gab sie die Urkunde für die alte Post her, samt dem Wohnrecht der Familie.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ezekiel-rush",
+        "villager:oswin-gedge"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "bruchglas",
+      "text": "Hat beim Zoll eine Kiste zerbrochener Einmachgläser als beschädigtes Porzellan aufgeben lassen. Die Entschädigung holte sie mit der alten Vollmacht ihres Mannes ab. Der Zoll hat den angeblichen Familienschatz schon zum zweiten Mal bezahlt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:douglas-blencowe",
+        "villager:ambrose-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Mit meiner Hutschachtel reist niemand. Ich prüfe nur, was beim Umsteigen alles kaputtgehen kann.",
+    "protects": "frachtgut"
+  },
+  "quirks": [
+    {
+      "text": "Schläft zur Probe in einer Schachtel für zwölf Zylinder. Morgens muss Gedge sie quittieren und an sich selbst aushändigen.",
+      "behaviour": "Wer rechtzeitig am Schalter steht, liest das verpfändete Haus auf der Rückseite. Nach dem Empfang zerreißt Bess die Quittung und polstert damit die Ecken aus."
+    },
+    {
+      "text": "Besteht darauf, dass man sie tagsüber mit einer Schnur um die Taille ausmisst. Jeden gewonnenen Zoll schreibt sie dem Reisegepäck ihres Mannes gut.",
+      "behaviour": "Legt man ihre Schnur an die Klappe vom Gepäckwagen, sieht man, wie viele Zoll bei der letzten Probe fehlten. Nur ein Wagen im Schuppen ist breit genug."
+    }
+  ],
+  "voice": {
+    "syntax": "Meldet Stückzahl und Zustand, bevor sie ein Eigenschaftswort für Menschen übrig hat.",
+    "favouriteWord": "Unbeschädigt.",
+    "tic": "Streicht an sich die vier Ecken einer Schachtel glatt.",
+    "addressesInvestigatorAs": "Empfänger",
+    "sampleLines": [
+      "Eine Witwe. Die Verpackung bleibt hier, die ist der Bahn zu teuer.",
+      "Abholen kannst du mich morgen um sechs. Bitte unterschreib vorher. Nachher ist’s immer so eilig."
+    ]
+  },
+  "voiceRules": {
+    "address": "Empfänger",
+    "nameStyle": "surname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Annahme frei."
+    ],
+    "suffixes": [
+      "Unbeschädigt."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Faltet sich in die Hutschachtel, zieht den Deckel zu und ruft nach dem Gepäckträger. Das Wohnrecht ragt an der Seite aus der Pappe.",
+  "patience": 6,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:florence-cripps",
+      "cause": "Florence hat ihr erklärt, auf dem neuen Fahrschein werde sie mitsamt dem Karton im Nachbardorf landen. Dort kennt sie jeder."
+    },
+    {
+      "with": "villager:elsie-firbank",
+      "cause": "Elsie hat ihr aus Versehen zwei angeblich beantwortete Briefe im selben Bogen rostigen Papiers zurückgegeben. Jetzt weiß Bess, wo ihr Mann die Briefe gelesen haben soll."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:oswin-gedge",
+      "why": "Gedge ist der Einzige, der bei der Annahme fragt, ob sie beim Aussteigen eine Hand braucht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ezekiel-rush",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Für Rush ist sie Gepäckstück Nummer zwölf. Er hat ihr die Zeile unter der ersten Klasse versprochen."
+    },
+    {
+      "to": "villager:edgar-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Onkel Edgar darf die unzustellbaren Pakete abwiegen. Seins ist seit vierzig Jahren das schwerste."
+    },
+    {
+      "to": "villager:ambrose-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Bruder hat ihr eine Schachtel in seiner Kutsche versprochen, wenn der Zubringer zur Bahn ausfällt."
+    },
+    {
+      "to": "villager:clara-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Bittet ihre Tochter, bei Abwesenheit das Hausrecht auszuüben. Über die Urkunde schweigt sie."
+    },
+    {
+      "to": "villager:felix-dymond",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hält ihrem Sohn die Stelle am Paketschalter frei. Auf seinem Lohnzettel steht schon die volle Größe eines Erwachsenen."
+    },
+    {
+      "to": "villager:john-ibbot",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von John Ibbot: Bess soll in den Laderaum. Er hat ihr versprochen, die Hutschachtel bei der ersten Kontrolle gleich neben den gut gekühlten Herrn zu stellen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "zylinder",
+      "kind": "object",
+      "name": "die Schachtel für zwölf Zylinder",
+      "text": "Ihr Mann hat vor der letzten Reise den ganzen Boden mit dem Filz seines ersten Hutes ausgelegt. Am Rand steht die Größe seines Kopfes.",
+      "strength": 5
+    },
+    {
+      "id": "paket",
+      "kind": "animal",
+      "name": "Maus Paket",
+      "text": "Fährt in der Seitentasche bis zum Zoll und findet von dort allein zurück. Als Einzige hat sie eine Rückfahrkarte.",
+      "strength": 3,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Ballen weiches Seidenpapier zum Ausschlagen der Schachtel",
+    "favourAsk": "Miss die lichte Breite der Gepäckklappe und zeichne sie mir mit Bleistift auf den Deckel."
+  }
+}

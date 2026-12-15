@@ -1,0 +1,163 @@
+{
+  "tier": "core",
+  "name": "Ernest Ackroyd",
+  "sex": "m",
+  "age": 15,
+  "trade": "Gänsehirt am Bahndamm",
+  "home": "Streckenarbeiterhaus hinter der ersten Kurve",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "london",
+      "text": "Hat bei der Zählung Galls Ganter als zahlenden Sommergast aus London angegeben. Seit der Vogel im Gästebuch steht, kriegt er ein Bett und entgeht dem Bratofen. Die Kost zahlt die Bahn als Entschädigung für eine ausgefallene Fahrt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:winifred-gall",
+        "villager:amelia-bickford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "gartenzaun",
+      "text": "Führt seine Schar durch ein Loch im Zaun an den Streikposten vorbei in die leeren Wagen. Eine Familie ist ausgezogen, weil das Geschnatter nachts klang wie der letzte Zug. Ernest fand morgens ihren Haustürschlüssel im Nest.",
+      "severity": 3,
+      "knownBy": [
+        "villager:emmie-ackroyd",
+        "villager:clement-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ein feiner Herr aus London schläft doch nicht bei den Gänsen. Der schreibt bloß da seine Briefe.",
+    "protects": "london"
+  },
+  "quirks": [
+    {
+      "text": "Klopft morgens mit Rasierwasser an die Stalltür und fragt den Herrn nach seinen Wünschen. Ein Fauchen heißt Frühstück auf dem Zimmer.",
+      "behaviour": "Wer den Duft vom Stall an einer Gästekarte erkennt, findet den Ort, wo Ernest den echten Schlüssel versteckt. Unangemeldete Besucher werden vom Ganter vertrieben."
+    },
+    {
+      "text": "Gibt jeder Gans einen Wochentag und lässt sie nur an ihrem Tag vorn gehen. Am Sonntag geht er selbst rückwärts voraus.",
+      "behaviour": "Nennt ein Zeuge die lahme Gans an der Spitze, schwört Ernest auf Mittwoch. Die rückwärts laufenden Kinderschritte im Lehm hingegen gehören zum Sonntag."
+    }
+  ],
+  "voice": {
+    "syntax": "Nimmt Bestellungen entgegen und wiederholt den letzten Wunsch in der dritten Person.",
+    "favouriteWord": "Sehr wohl.",
+    "tic": "Verbeugt sich bei jedem Schnattern mitten im Satz.",
+    "addressesInvestigatorAs": "Herr Reisender",
+    "sampleLines": [
+      "Der Herr wünscht kein Ei. Sehr wohl. Er sagt, er kennt die Mutter.",
+      "Ist der Herr lang hier? Bis Sonntag? Dann gehören Sie am Sonntag hinter mich."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Reisender",
+    "nameStyle": "full",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Sehr wohl."
+    ],
+    "suffixes": [
+      "Wird ausgerichtet."
+    ],
+    "affixChance": 0.37,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Ruft ein Gepäckstück für London aus, nimmt den Ganter unter den Arm und verschwindet im langen Gras. Sein Haar riecht noch bis zur Böschung.",
+  "patience": 5,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:douglas-blencowe",
+      "cause": "Douglas wog den Herrn aus London ohne Erlaubnis und gab das Ergebnis in Portionen an."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:amelia-bickford",
+      "why": "Sie hat dem Ganter die Schwimmhäute geputzt und ihm beim Hinausgehen die Tür aufgehalten."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:winifred-gall",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Gall hat die Rechnung für den Sommergast ausgestellt. Vom Geflügel redet sie nur noch, wenn er die Fenster offen gelassen hat."
+    },
+    {
+      "to": "villager:abel-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Opa darf als Einziger im Stall den Fahrplan ändern."
+    },
+    {
+      "to": "villager:beatrice-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Er hält Oma bei den Sitzungen ein warmes Ei für die Hände bereit."
+    },
+    {
+      "to": "villager:clement-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Vater hat ihm gezeigt, dass sogar eine Feder unter der Schiene noch einen Ruck gibt."
+    },
+    {
+      "to": "villager:dora-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Schickt Mutter den besten Aufpasser vor die Lohnschlange, wenn sie allein heimgehen muss."
+    },
+    {
+      "to": "villager:ada-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Bei der großen Schwester darf der Herr aus London im Abteil frühstücken."
+    },
+    {
+      "to": "villager:emmie-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat der Schwester den Herrn aus London vorgestellt, mit allen Vornamen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "gast",
+      "kind": "animal",
+      "name": "Ganter Lord",
+      "text": "Beißt in jedes blanke Besteck. Ernest deckt seinen Platz mit zwei kleinen Holzlöffeln.",
+      "strength": 5,
+      "genus": "m"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Rest Veilchenwasser in einer Flasche mit Quast",
+    "favourAsk": "Bürste den Lehnstuhl im Stall ab und trag das Federnest unter den Sitz."
+  }
+}

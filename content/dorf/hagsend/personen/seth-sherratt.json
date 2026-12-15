@@ -1,0 +1,175 @@
+{
+  "tier": "core",
+  "name": "Seth Sherratt",
+  "sex": "m",
+  "age": 26,
+  "trade": "Leichenträger",
+  "home": "Werkstattboden der Tischlerei gegenüber der Leichenhalle",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "hue",
+      "text": "Erkannte auf dem Weg zum Grab das Klopfen von Vaters altem Gläubiger. Zweimal lang und einmal kurz, wie jeden Sonnabend an der Werkstatttür. Rief den Männern zu, das sei das Zeichen zum Schnellermachen. Begrub den Holzhändler lebendig. Als die anderen schon in der Schänke waren, kam er noch einmal ans Grab und bedankte sich für die Geduld.",
+      "severity": 5,
+      "knownBy": [
+        "villager:william-sherratt",
+        "villager:temperance-sherratt"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "abloesung",
+      "text": "Trägt gegen Bezahlung einen leeren Sarg die letzten hundert Schritt, damit die Söhne des Toten ihn auf den Schultern schaffen. Den richtigen setzt er schon am Vorabend bei. Beim Vater eines Steinbrechers hatte die Familie noch die ganze Nacht am leeren Kasten gewacht.",
+      "severity": 4,
+      "knownBy": [
+        "villager:uriah-sherratt",
+        "villager:cuthbert-marl"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zwoelf",
+      "text": "Half Vater mit den Soden für den Gutsverwalter. Hat beim Hinaustragen die leichtere Seite erwischt und den Erben erklärt, so leicht werde einer, wenn ihm alles vergeben sei. Sie haben ihn für den Spruch beim nächsten Begräbnis gleich noch einmal bestellt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:gideon-gawber",
+        "villager:william-sherratt"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das war mein Absatz gegen die Kiste. Beim ersten Klopfer gehen wir los, beim zweiten nehmen wir die Beine in die Hand.",
+    "protects": "hue"
+  },
+  "quirks": [
+    {
+      "text": "Legt sich vor jedem Gang in die leere Kiste und übt mit den Männern den Unterschied zwischen „Halt“ und „Hü“. Lässt sich für beide Zeichen bis auf die Straße tragen.",
+      "behaviour": "Klopft man den kurzen dritten Schlag des Holzhändlers nach, brüllt Seth mitten aus der Kiste „Er will raus!“ und wirft den Deckel ab. Alle Träger hören es."
+    },
+    {
+      "text": "Besteht beim Leichenschmaus auf einem Teller Suppe für jede Schulter, die mitgetragen hat. Die freie Schulter bekommt Brot und sonst nichts.",
+      "behaviour": "Bei einem vorgezogenen Begräbnis bestellt er für dieselben Männer zweimal Suppe. Fragt man Gall nach der ersten Schüssel, rückt der Abend vor der Totenwache in den Blick."
+    }
+  ],
+  "voice": {
+    "syntax": "Ruft die Leute mit einem Kommando zusammen und fragt dann ganz leise, wer fehlt.",
+    "favouriteWord": "Gleichmäßig.",
+    "tic": "Klopft gegen die eigenen Rippen und wartet nach dem dritten Schlag auf Antwort.",
+    "addressesInvestigatorAs": "Hintermann",
+    "sampleLines": [
+      "Gleichmäßig, Hintermann. Der Herr liegt seit Montag. Der muss sich erst wieder ans Gehen gewöhnen.",
+      "Halt. Haste das gehört? Ich frag ja bloß, weil er sich beim ersten Mal so leise meldet.",
+      "Auf drei. Eins, zwei. Wer hat denn jetzt schon drei gesagt?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Hintermann",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Schulter drunter."
+    ],
+    "suffixes": [
+      "Gleichmäßig."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Legt sich vor allen auf die Straße und klopft von unten gegen die Sohlen der Träger. Als der erste stehen bleibt, fängt er an zu heulen und fragt, warum das damals keiner getan hat.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "theft"
+  ],
+  "hasKilled": true,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:temperance-sherratt",
+      "cause": "Hat sie beim Abholen der Kränze sagen hören, der Holzhändler habe keine Forderung mehr gegen die Familie gehabt. Als er sie danach fragte, presste sie ihm einen ganzen Bund Nelken in die Hand und ging heim."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:william-sherratt",
+      "why": "Hat den Vater beim ersten Besuch des Schuldeneintreibers auf dem nackten Boden sitzen sehen. Sie hatten ihm sogar den Schemel unterm Hintern weggenommen. So soll er nie mehr dasitzen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:william-sherratt",
+      "kind": "family",
+      "strength": 5,
+      "note": "Vater darf beim Üben jederzeit den Deckel anheben. Seth wartet jeden Morgen einen Augenblick, ob er es heute tut."
+    },
+    {
+      "to": "villager:uriah-sherratt",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sein großer Bruder fährt ihm die leeren Kisten hin und die vollen im Dunkeln voraus. Für die Heimfahrt darf Seth oben neben dem Kutscher sitzen."
+    },
+    {
+      "to": "villager:temperance-sherratt",
+      "kind": "family",
+      "strength": 2,
+      "note": "Seiner Schwägerin nimmt er seit dem Tag mit den Nelken nichts mehr aus der Hand. Sie bindet ihm die Blumen jetzt an die Jacke."
+    },
+    {
+      "to": "villager:winnie-sherratt",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Nichte hat ihm mit hellblauer Kreide Pfeile an die hintere Wand gemalt. Beim Probeliegen kann er so immer sehen, wo der Hof ist."
+    },
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Marl macht abends den Boden wieder glatt. Am Morgen vor dem vollen Grab bleibt Marl stumm. Seth summt von der andern Seite herüber, damit niemand das Wiegenlied vermisst."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Seth schuldet der Wirtin sechs Teller Gerstensuppe für die Träger vom Vorabend. Mit dem Namen des Steinbrechers würde sie die Zeche streichen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schulter",
+      "kind": "object",
+      "name": "das Schulterkissen mit den zwei Mulden",
+      "text": "Einmal lag er nach der Arbeit mit dem Vater zusammen darauf. Der eine wollte vom andern wissen, ob er schon schlief. Das ging bis morgens.",
+      "strength": 5
+    },
+    {
+      "id": "kraehe",
+      "kind": "animal",
+      "name": "Krähe Hü",
+      "text": "Hüpft auf dem Friedhof immer drei Schritte voraus und sieht sich um. Er wirft ihr die Kruste von der freien Schulter zu.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein flaches Daunenkissen, das unter den Sonntagsrock passt",
+    "favourAsk": "Geh vom Friedhofstor zur Tischlerei und klopf gegen die dritte Diele. Sag mir, wie weit du die Antwort noch hörst."
+  }
+}

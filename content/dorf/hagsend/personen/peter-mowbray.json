@@ -1,0 +1,187 @@
+{
+  "tier": "core",
+  "name": "Peter Mowbray",
+  "sex": "m",
+  "age": 9,
+  "trade": "Bauernkind",
+  "home": "Alkoven neben der Küche im Dornhof",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "gruene-haende",
+      "text": "Hat in Rolands Strohsack die grünen Handschuhe des vermissten Feldhüters gefunden und sie seiner Vogelscheuche angezogen. Der Feldhüter winkte ihm früher immer mit beiden Händen. Auf die Frage der Wache, woher er die Handschuhe hat, zeigte Peter auf die Wäscheleine am Kreidehof.",
+      "severity": 4,
+      "knownBy": [
+        "villager:olive-mowbray",
+        "villager:ruth-mowbray"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "kleingeld",
+      "text": "Wesley hat der Scheuche die Perücke seiner verschwundenen Oma geliehen. Peter spielt für ihn Kaufladen hinter der Scheuche und gibt für die Bonbons Wechselgeld zurück. Er holt es aus der Tasse, in der Mutter den Vorschuss für die Schnitter aufhebt. Wesley glaubt, die Oma spart auf die Heimfahrt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:wesley-wetherell",
+        "villager:pearl-nettleby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die grünen hingen schon da, als ich aufgestanden bin. Du kannst doch die Leine von meinem Bett aus sehen.",
+    "protects": "gruene-haende"
+  },
+  "quirks": [
+    {
+      "text": "Hat die Arme seiner Vogelscheuche so aufgehängt, dass sie Roland beim Pflügen zuwinkt. Am Zaun gleich vor dem Küchenfenster endet die Schnur vom rechten Ärmel.",
+      "behaviour": "Zieht man am Faden, hält Roland den Pflug an und schaut zu dem Streifen, den er nie umbricht. Zieht man zweimal, kommt er ins Haus und Peter sagt vor ihm kein Wort."
+    },
+    {
+      "text": "Macht jedem Erwachsenen eine Ladentür aus seinen beiden Händen. Man muss mit zwei Fingern hineingehen und zum Abschied einmal auf den Daumen drücken.",
+      "behaviour": "Geht man mit links hinein, spielt Peter den Feldhüter. Er zeigt, wie der immer mit dem krummen kleinen Finger im grünen Handschuh hängen blieb. Danach darf man das Futter fühlen."
+    }
+  ],
+  "voice": {
+    "syntax": "Macht Vorschläge für ein Spiel und erklärt ganz ernst, welche Rolle noch frei ist.",
+    "favouriteWord": "In echt?",
+    "tic": "Redet hinter der hohlen Hand ein wenig tiefer für die Erwachsenen.",
+    "addressesInvestigatorAs": "Herr Käufer",
+    "sampleLines": [
+      "Du kannst heut der Wind sein. Der muss bloß ziehen, wenn mein Bruder da hinten ist.",
+      "In echt kriegt man für zwei Bonbons einen Penny. Wenn Wesley Heimweh hat, kostet’s ihn bloß eins.",
+      "Der kleine Finger geht da nicht durch. Ich hab’s auch mit dem ganz kleinen von der andern Hand versucht."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Käufer",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Jetzt spielst du."
+    ],
+    "suffixes": [
+      "In echt?"
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "occult"
+    ],
+    "replace": [
+      {
+        "from": "Geld",
+        "to": "Wechselgeld"
+      }
+    ]
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Legt beide Hände flach auf sein Kopfkissen und erzählt, wie weit er den Arm in Rolands Strohsack gesteckt hat. Dann fragt er, ob er Pearl die Entschuldigung für die Sache mit der Wäscheleine bis morgen schuldig bleiben darf.",
+  "patience": 7,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:pearl-nettleby",
+      "cause": "Pearls Hund hat ihn hinter der Scheuche aufgestöbert. Als Wesley Peters Schuhe aus dem Stroh ragen sah, kam er drei Tage lang nicht mehr einkaufen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:roland-mowbray",
+      "why": "Nachts hört er Roland im Stall weinen. Wenn im Haus jemand davon anfängt, erzählt Peter, wie gut er schon ein Fohlen nachmachen kann."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:matthew-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Opa hält beim Einkaufen die Hand an die Mütze und grüßt die Scheuche zuerst. Für ihn ist der Laden auch sonntags auf."
+    },
+    {
+      "to": "villager:nathaniel-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vater hebt ihn aufs Pferd und lässt ihn im Vorbeireiten nachsehen, ob die Perücke noch ordentlich sitzt."
+    },
+    {
+      "to": "villager:marian-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Bei Mutter darf er vom Brot die kleine Ecke aussuchen. Die leere Tasse stellt er ihr immer mit dem Henkel nach vorn hin, wie sie es gern hat."
+    },
+    {
+      "to": "villager:ruth-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für die große Schwester hat er an der Kornpuppe einen Daumen zu viel gemacht. Ruth sagt, den braucht sie zum Umblättern."
+    },
+    {
+      "to": "villager:roland-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Sein Bruder hat ihm den ersten Drachen gebaut und den Himmel zum Spielen geschenkt. Peter gibt ihm den Teil über der Weide zurück, sobald er wieder lacht."
+    },
+    {
+      "to": "villager:olive-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Olive lässt ihn die weichen Federn aus dem Stroh holen. Als sie die grünen Finger sah, hat sie ganz schnell die Tür zugemacht."
+    },
+    {
+      "to": "villager:wesley-wetherell",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Nur Wesley darf im Laden anschreiben lassen. Wenn die Großmutter heimkommt, wollen sie ihr mit den Bonbons einen ganzen Schürzenbeutel vollmachen."
+    },
+    {
+      "to": "villager:emmie-ackroyd",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Emmie leiht ihm die allerkleinste Gabel für die Ladentür. Im Regen trägt er sie ihr sofort für die Brücken zurück."
+    },
+    {
+      "to": "villager:wesley-wetherell",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Wesley Wetherell: Hat Peter versprochen, die Haare bei Regen mit einem Topf abzudecken. Dafür darf er allein mit der Scheuche reden, solange die Tüte reicht."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "frau",
+      "kind": "object",
+      "name": "die winkende Vogelscheuche",
+      "text": "Bei Regen zieht Peter ihr seinen guten Mantel über die Schultern. Nur die Hände bleiben draußen, sonst sieht Roland den Gruß nicht.",
+      "strength": 5
+    },
+    {
+      "id": "laden",
+      "kind": "place",
+      "name": "die Mulde im Stroh hinter der Scheuche",
+      "text": "Zwei umgedrehte Blumentöpfe sind die Ladentheke. Im Abzugsloch steckt noch das erste Bonbon, das Wesley mitgebracht hat. Es lässt sich auch bei Regen nicht mehr rausdrücken.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Tüte saure Drops mit je einem Buchstaben drin",
+    "favourAsk": "Stell dich an den Pflug und wink zurück, bis Roland es auch macht. Einmal reicht."
+  }
+}

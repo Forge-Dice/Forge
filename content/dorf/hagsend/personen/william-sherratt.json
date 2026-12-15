@@ -1,0 +1,172 @@
+{
+  "tier": "core",
+  "name": "William Sherratt",
+  "sex": "m",
+  "age": 64,
+  "trade": "Sargtischler",
+  "home": "Tischlerei gegenüber der Leichenhalle",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "torfbett",
+      "text": "Packte zwölf nasse Soden in den Sarg des alten Gutsverwalters. Den Erben sagte er, am Gesicht sei nichts mehr zu erkennen. Sie ließen die Suche einstellen. Gideon hatte ihm den Torf persönlich bis an die Schwelle gebracht und wollte hinterher das Gewicht wissen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:gideon-gawber",
+        "villager:seth-sherratt"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "letzter-kredit",
+      "text": "Der Holzhändler hatte ihm die Schuld für die Werkstatt erlassen. Seth musste weiter jeden Sonnabend seinen Lohn durch den Briefschlitz am Holzlager schieben. William holte die Umschläge hinten wieder ab. Beim letzten Mal sagte der Alte, nächsten Sonnabend würde er vorne auf Seth warten.",
+      "severity": 5,
+      "knownBy": [
+        "villager:temperance-sherratt"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Dem Verwalter hab ich selber die Stiefel ausgezogen. Nachdem die Erben einen davon gerochen hatten, wollt ihn keiner mehr sehen.",
+    "protects": "torfbett"
+  },
+  "quirks": [
+    {
+      "text": "Hat aus dem Boden des Verwaltersargs ein Brett herausgenommen und ein neues eingesetzt. Stellt jeden Kunden auf das alte. An der Durchbiegung misst er ab, wie viel Torf bei dem wohl nötig wäre.",
+      "behaviour": "Unter dem Brett klemmt der Span, mit dem er den Kasten ausgemessen hat. Quer über eine Sode vom Stichhaus gelegt, steht der Span genau um eine zweite über. Dreht man ihn um, sieht man, wie William die Länge abgetragen hat. Sechs Kerben im Abstand von je einer Sode."
+    },
+    {
+      "text": "Lässt sich von jedem, der bei ihm auf Raten kauft, einen Stuhl bringen. Am Zahltag isst er sein Brot auf dem Stuhl des größten Schuldners.",
+      "behaviour": "Fordert man ihn auf, auf dem eigenen Platz zu essen, greift er hinter sich nach der Quittung für den Werkstatterlass. Sie ist unter das Geflecht seines Stuhls geschoben."
+    }
+  ],
+  "voice": {
+    "syntax": "Verlangt eine Zahl und eine Lastprobe. Redet nur weiter, solange der Kunde den Rücken gerade hält.",
+    "favouriteWord": "Gibt nach.",
+    "tic": "Peilt über den ausgestreckten Daumen den Fußboden an.",
+    "addressesInvestigatorAs": "Brettsteher",
+    "sampleLines": [
+      "Beide Füße drauf. Wer zahlt, wenn du stirbst? Richte dich auf, ich hab bloß nach dem Namen gefragt.",
+      "Gibt nach. Beim Holz ist mir das lieb. Beim Sohn hätt ich mir’s anders gewünscht.",
+      "Sechs Paar. Was guckst du? Du hast dich doch eben noch für mager gehalten."
+    ]
+  },
+  "voiceRules": {
+    "address": "Brettsteher",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Gerade stehen."
+    ],
+    "suffixes": [
+      "Das hält."
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Reißt den Stuhl unter sich weg und treibt alle Kunden auf den Hof. Dem letzten ruft er hinterher, dass er das Geld gern zurückgibt, wenn dafür einer den Gläubiger aus der Erde holt.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:seth-sherratt",
+      "cause": "Der Junge sagte vor allen Trägern, jetzt sei endlich die Werkstatt bezahlt. William kann den zweiten Satz inzwischen mitsprechen. „Hättest du mir ja mal danken können.“"
+    },
+    {
+      "with": "villager:cuthbert-marl",
+      "cause": "Marl bietet dem Gesellen für den schmalen Span vom Verwaltersarg schon mehr als William für einen Monat Arbeit. Er hat damit gedroht, die Erben noch einmal anrücken zu lassen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:seth-sherratt",
+      "why": "Würde jeden der Träger auf einen losen Ast im Deckel schwören lassen. Er weiß, für wen der Sohn das Klopfen überhört hat."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:uriah-sherratt",
+      "kind": "family",
+      "strength": 3,
+      "note": "Sein Ältester bestellt neuerdings abnehmbare Griffe. William hat ihm gesagt, dass der Tote wenigstens die mit ins Grab nehmen darf, gleich wer noch Geld kriegt."
+    },
+    {
+      "to": "villager:temperance-sherratt",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Schwiegertochter ist die Einzige, die beim Abendessen vor dem Platz des Alten stehen bleibt, bis er sie bittet, sich zu setzen. Sie weiß, was unterm Sitz steckt."
+    },
+    {
+      "to": "villager:seth-sherratt",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für den jüngeren Sohn liegt das beste Holz oben auf dem Boden. Als Seth es zum Probeliegen benutzte, hat William ihm wortlos eine Decke gebracht."
+    },
+    {
+      "to": "villager:winnie-sherratt",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Enkelin darf aus jedem Astloch einen Ring für ihre Kränze machen. Den einen blauen Ring hat William sich behalten."
+    },
+    {
+      "to": "villager:gideon-gawber",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Zwei Soden in der Breite und sechs in der Länge, das war die Abmachung mit Gideon. Über das Gewicht vorm Zumachen schweigt William auch vor ihm."
+    },
+    {
+      "to": "villager:mary-newbold",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Als die Erben wissen wollten, wer den Verwalter gewaschen hatte, ging er mit vier Dielen zum Dörrhaus. Mary verschaffte ihm Ediths Unterschrift. Die übrigen Bretter liegen noch auf dem Hof."
+    },
+    {
+      "to": "villager:theophilus-upton",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Aus Sicht von Theophilus Upton: Schuldet dem Sargtischler noch zwei freie Durchgänge für die Sägearbeit unter der Bank. Der nächste gilt auch für einen Begleiter."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stuhl",
+      "kind": "object",
+      "name": "der Stuhl mit dem schiefen Geflecht",
+      "text": "Zur Meisterprüfung hatte er ein Bein zu kurz gemacht. Unter der Ferse steckt ein Holzstück, auf dem der alte Gläubiger „Bestanden“ eingeritzt hat.",
+      "strength": 5
+    },
+    {
+      "id": "leimofen",
+      "kind": "place",
+      "name": "die Nische am Leimofen",
+      "text": "Dort hat er beiden Jungen das Hobeln beigebracht. Den ersten langen Span jedes Sohns hat er in einer Schleife an die Wand gehängt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "coin"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Dose weißes Bienenwachs für die klemmenden Schubladen",
+    "favourAsk": "Frag im Stichhaus nach dem Gewicht von zwölf nassen Soden. Wenn Gideon fragt, für wen, steig selber auf die Waage."
+  }
+}

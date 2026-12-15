@@ -1,0 +1,179 @@
+{
+  "tier": "core",
+  "name": "Wilfred Woolgar",
+  "sex": "m",
+  "age": 57,
+  "trade": "Barbier",
+  "home": "Barbierstube am Markt unter dem Glasdach",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "trauerrand",
+      "text": "Lässt jedem Bittsteller, der seine Rasur noch bar bezahlt, einen feinen Trauerrand ums Kinn stehen. Der Armenrat streicht den Männern die Unterstützung. Von jeder eingesparten Wochenration kriegt Wilfred den Speck.",
+      "severity": 4,
+      "knownBy": [
+        "villager:harold-haxby",
+        "villager:suzanna-woolgar"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "vorlage",
+      "text": "Hat Enderby vor elf Jahren den halben Schnurrbart als Muster für die Rasur eines Toten überlassen. Die Witwe sollte ihren Mann am offenen Sarg wiedererkennen und endlich die Rente kriegen. Der Richtige lag noch im Moor. Cyril hat aus den Resten trotz seines Versprechens einen Zopf für den Haarbund gemacht.",
+      "severity": 5,
+      "knownBy": [
+        "villager:cyril-enderby",
+        "villager:ellen-forster"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "wachsgesicht",
+      "text": "Stellt oben bei Vera die Wachsköpfe für den Armenrat aus. Eines der Kinne trägt einen aufgeklebten Trauerrand vom letzten Kunden. Die Herren haben für ihr Urteil über den Bittsteller nur das Kinn zu sehen bekommen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:vera-yarrow"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Am Hals lass ich jedem so viel stehen, wie ihm der Kragen abscheuert. Der Rest ist eine Frage der Wäsche.",
+    "protects": "trauerrand"
+  },
+  "quirks": [
+    {
+      "text": "Trägt seit elf Jahren bloß den rechten halben Schnurrbart. Die linke Seite soll frei bleiben, bis Cyril Enderby sich vor versammelter Kundschaft entschuldigt.",
+      "behaviour": "Spricht einer die ersten Worte einer Entschuldigung, dreht er unwillkürlich die kahle Seite zum Spiegel. Von dort sieht man in der offenen Schublade das Bild des zurechtgemachten Toten."
+    },
+    {
+      "text": "Bestreicht zum Feierabend einen sauren Apfel mit Schaum und übt daran den Schnitt für den nächsten Morgen. Dem besten Kunden lässt er den Stiel als Backenbart.",
+      "behaviour": "An der stehen gelassenen Schale kann man vor der Sitzung ablesen, ob der nächste Bittsteller seine Ration behält. Beißt man in den Apfel, jagt Wilfred einen aus dem Laden."
+    }
+  ],
+  "voice": {
+    "syntax": "Lobt eine Gesichtshälfte und wartet auf die Frage nach der anderen. Flüstert Klatsch dem Spiegel zu.",
+    "favouriteWord": "Von der Seite.",
+    "tic": "Hält den Kamm unter den eigenen Bart, als könnte er damit die fehlende Hälfte ergänzen.",
+    "addressesInvestigatorAs": "Prachtkerl",
+    "sampleLines": [
+      "Von der Seite bist du ein Prachtkerl. Soll ich dich mal umdrehen oder hast du heut noch was Schönes vor?",
+      "So glatt krieg ich dich auch. Du musst bloß sagen, wer dich hinterher erkennen soll.",
+      "Mit dem Kinn kriegst du vom Rat keine Kartoffel. Aber vom Fräulein gegenüber kriegst du jetzt ein Lächeln."
+    ]
+  },
+  "voiceRules": {
+    "address": "Prachtkerl",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Dreh dich ein Stück."
+    ],
+    "suffixes": [
+      "Von der Seite."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Rasiert dem ersten wartenden Mann gratis das Kinn ganz glatt. Ruft die Herren vom Armenrat herein und lässt vor ihnen bestätigen, was eine Rasur bei ihm kostet.",
+  "patience": 6,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:cyril-enderby",
+      "cause": "Enderby hat die Hälfte seines Barts im Kloster abgegeben. Das Muster sieht er auf jedem zweiten Pfeifenkopf im Dorf wieder. Seit elf Jahren hat er seine Antwort auf die Entschuldigung fertig."
+    },
+    {
+      "with": "villager:tobias-wetherell",
+      "cause": "Der Aufseher hat ihm fürs warme Wasser der ersten Rasur den Preis für eine ganze Badewanne berechnet. Wilfred hat das grüne Handtuch seitdem im Fenster."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ellen-forster",
+      "why": "Sie nahm dem Toten auf dem Bild die Narbe am Kinn und setzte der Witwe die Hand auf seine Schulter. Erst danach glaubte die Kasse an die Ehe."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:victoria-woolgar",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Frau hat ihm für den Umzug den alten Stuhl aus Enderbys Laden tragen geholfen. Wenn es ums Fortgehen geht, hebt sie noch heute das schwere Ende zuerst."
+    },
+    {
+      "to": "villager:warren-woolgar",
+      "kind": "family",
+      "strength": 3,
+      "note": "Vom Sohn nimmt er das weiche Leder für die Kopfstütze. Dass es seit einiger Zeit nach Friedhofsblumen riecht, behält er für sich."
+    },
+    {
+      "to": "villager:suzanna-woolgar",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Tochter kommt nach jeder Sitzung mit leeren Taschen zu ihm. Er hat ihr die erste Schublade überlassen, in der für jeden abgewiesenen Mann ein Groschen liegt."
+    },
+    {
+      "to": "villager:harold-haxby",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Der Bruchmeister schickt die Männer für die Sitzung zu ihm. Wer den falschen Herren im Armenrat wählt, kriegt für einen Penny die feinste Rasur."
+    },
+    {
+      "to": "villager:vera-yarrow",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Vera gießt die Köpfe. Den Bart drückt er erst an, wenn sie sich umgedreht hat. Er weiß, wie genau sie es sonst mit der Ähnlichkeit nimmt."
+    },
+    {
+      "to": "villager:quentin-poynder",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Aus Sicht von Quentin Poynder: Schuldet dem Barbier den zweiten, von innen gepolsterten Scheitel. Den ersten gab Oliver voller Erbitterung im Schafstall ab."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "drehstuhl",
+      "kind": "object",
+      "name": "der alte Barbierstuhl",
+      "text": "Stand mit der Lehne an Cyrils Stuhl. Im Holz sitzen noch die beiden Nägel, an denen sie ihr gemeinsames Handtuch aufhängten.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "fensterplatz",
+      "kind": "place",
+      "name": "der Fensterplatz unterm Glasdach",
+      "text": "Wenn die Sonne von hinten durch den Laden scheint, fällt der Schatten seines Barts doppelt auf die Scheibe. Um die Zeit gönnt er sich eine ganze Viertelstunde Mittag.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Tiegel feste Bartwichse mit Zitronenduft",
+    "favourAsk": "Geh zu Enderby, setz dich auf meinen alten Platz und sag, dass du so lang sitzen bleibst, bis er mit dir zum Markt kommt."
+  }
+}

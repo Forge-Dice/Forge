@@ -1,0 +1,158 @@
+{
+  "tier": "core",
+  "name": "Hannah Jopling",
+  "sex": "f",
+  "age": 48,
+  "trade": "Kräuterweib",
+  "home": "Haus mit dem grünen Glasdach am Moorrand",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "aufguss",
+      "text": "Suchte dem Wanderarzt, der ihre Mutter zu Tode kuriert hatte, persönlich den letzten Tee aus. Er starb noch am Tisch. Dem Dorfarzt zeigte sie die Rechnung, auf der der Tote für jeden Besuch am leeren Bett der Mutter einen weiteren Schilling verlangt hatte.",
+      "severity": 5,
+      "knownBy": [
+        "villager:josiah-jopling"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "sohle",
+      "text": "Ließ sich vom Gehilfen des Doktors die Schuhe von Kranken bringen, die schon wieder gehen konnten. Wer von der Bahn noch Krankengeld bezog, bekam seine Schuhe erst nach der nächsten Auszahlung wieder. Die Hälfte ging an die Hinterbliebenen vom Torffeld.",
+      "severity": 4,
+      "knownBy": [],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Mann hat sein Zeug immer selber mitgebracht. Ich hab ihm eine Tasse hingestellt, mit dem Henkel nach links, so wie er’s wollte.",
+    "protects": "aufguss"
+  },
+  "quirks": [
+    {
+      "text": "Lässt das Honorar in den Schuh des Kranken stecken. Herausnehmen darf sie es erst, wenn der Mann in dem Schuh wieder bis zu ihr kommt.",
+      "behaviour": "Eine blanke Münze im Schaft widerlegt die angebliche wochenlange Krankheit. Sie prüft an der Sohle, in welchem Garten der Genesene zuerst war."
+    },
+    {
+      "text": "Will bei jeder Beerdigung wissen, ob die Hände auf oder unter der Decke lagen. Die beiden Antworten trocknet sie als Kräutersträuße an verschiedenen Seiten vom Herd.",
+      "behaviour": "Bei einem Toten hängt auf beiden Seiten ein Bund. Hannah schickt den Ermittler zu der Frau, die ihn ein zweites Mal zudeckte."
+    }
+  ],
+  "voice": {
+    "syntax": "Ordnet drei Dinge an und lässt nur beim vierten Widerspruch gelten.",
+    "favouriteWord": "Zu Fuß.",
+    "tic": "Schiebt die Tasse immer zum linken Ellbogen, wenn sie einen Namen nicht ausstehen kann.",
+    "addressesInvestigatorAs": "Nachteule",
+    "sampleLines": [
+      "Raus aus den Federn, Strümpfe an, Fuß hoch. Den andern darfst du gern behalten.",
+      "Lauf mir nach, wenn du dich beschweren willst. Das Geld bringst du dann gleich mit."
+    ]
+  },
+  "voiceRules": {
+    "address": "Nachteule",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Zunge rein."
+    ],
+    "suffixes": [
+      "Zu Fuß."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt die Tasse vom obersten Brett und schenkt sich aus der leeren Kanne ein. Erzählt, was sie dem Wanderarzt an Stelle der letzten Rechnung serviert hat.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "poison"
+  ],
+  "hasKilled": true,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:lawrence-jopling",
+      "cause": "Er hat in ihrem Namen eine gesunde Frau auf Lebenszeit zur Behandlung bestellt und kassiert bei ihrem angeblichen Sohn."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:josiah-jopling",
+      "why": "Josiah hat ihr die ganze Nacht die Tasse von der linken in die rechte Hand gestellt, wenn sie wieder auf die Uhr sah."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:josiah-jopling",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seit dem Abend mit dem Arzt lässt sie ihren Mann den ersten Tee kosten. Er weiß, was sie ihm damit verspricht."
+    },
+    {
+      "to": "villager:lydia-jopling",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hält der Tochter am Abend die Schüssel mit dem Wasser hin, bis alles wieder weg ist, was sie dem Tag aufgemalt hat."
+    },
+    {
+      "to": "villager:lawrence-jopling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat für Lawrence den ersten Blutegel in einem alten Marmeladenglas aufgehoben. Diese eine Aufschrift hat er nie gewechselt."
+    },
+    {
+      "to": "villager:isabel-jopling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Nimmt die abgefallenen Blüten als Lohn für die Behandlung der zerstochenen Finger. Für jede intakte Rose gibt es eine freie Hand."
+    },
+    {
+      "to": "villager:victoria-woolgar",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Aus Sicht von Victoria Woolgar: Hannah sagt ihr, wie lange die Schuhe ausbleiben sollen. Victoria schreibt den richtigen Namen unter den rechten Absatz, damit jeder wieder im eigenen Paar nach Hause kommt."
+    },
+    {
+      "to": "villager:walter-tredwell",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Walter Tredwell: Sie nimmt das Geld aus dem Schaft und schickt die Schuhe über die Schusterin zurück. Er holt sie erst, wenn die Kasse durch ist."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "tasse",
+      "kind": "object",
+      "name": "die links angeschlagene Tasse",
+      "text": "Die Mutter rührte den Tee immer linksherum. Bei jeder Runde stieß der Löffel an die angeschlagene Stelle. Sie hört das noch gern.",
+      "strength": 5
+    },
+    {
+      "id": "beet",
+      "kind": "place",
+      "name": "das Kräuterbeet im alten Wagenrad",
+      "text": "Für jede Speiche ein kleiner Abschnitt. In dem für den Arzt wächst eine einzige Brennnessel, die sie seit Jahren ungestört lässt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Paar weiche Einlegesohlen aus Schaffell",
+    "favourAsk": "Frag bei der Schusterin nach den Schuhen mit dem vollen Schaft und lies mir den Namen unterm rechten Absatz vor."
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "tier": "core",
+  "name": "Esther Bickford",
+  "sex": "f",
+  "age": 38,
+  "trade": "Vermieterin von Schlafstellen",
+  "home": "Ehemaliger Wartesaal dritter Klasse",
+  "faction": "faction:bahnleute",
+  "sect": "sect:witwenwache",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "ruhebett",
+      "text": "Gibt Männern auf der Suche nach ihren untergetauchten Frauen ein Gratisbett. Solange einer schläft, trägt sie seine Stiefel zur Postkutsche und lässt sie drei Dörfer weiter abgeben. Einem hat sie den Weg zu Mercy erst verraten, als seine Frau schon über die Grenze war.",
+      "severity": 5,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:dora-ackroyd"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "bettwanzen",
+      "text": "Schickt den Wirten, die nach einzelnen Frauen fragen, die Wanzen aus den Ritzen im Wartesaal im Umschlag. Bei Gall kroch es ausgerechnet aus einer Zusage für einen Leichenschmaus.",
+      "severity": 3,
+      "knownBy": [
+        "villager:bert-bickford",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Wer seine Frau sucht, kriegt bei mir ein Bett aus christlichem Erbarmen. Morgens stehen die Schuhe vor der Tür.",
+    "protects": "ruhebett"
+  },
+  "quirks": [
+    {
+      "text": "Liest den Männern im Gratisbett die Todesanzeigen der Vorwoche vor. Ändert jedes Alter auf das ihres Gastes.",
+      "behaviour": "An den Zahlen unterm frischen Tintenfleck lässt sich prüfen, welcher Sucher die Nacht bei Esther verbracht hat. Ein falsches Alter macht ihn im Bett hellwach."
+    },
+    {
+      "text": "Stopft beim Bettenklopfen die Uhren der Schläfer in die Kopfkissen und weckt niemanden, bis alle dasselbe schlagen.",
+      "behaviour": "Wer zwei Uhren vergleicht, findet den Nachweis für eine zurechtgerückte Abfahrtszeit. Esther erklärt den späteren Schlag zur Hauszeit."
+    }
+  ],
+  "voice": {
+    "syntax": "Sagt was zu tun ist, zählt stumm bis drei und wird dann laut.",
+    "favouriteWord": "Nachtruhe.",
+    "tic": "Zupft beim Reden die Kissen an allen vier Ohren.",
+    "addressesInvestigatorAs": "Schlafgast",
+    "sampleLines": [
+      "Auf den Rücken. Es schläft sich schlecht, wenn einer dauernd in meine Zeitung guckt.",
+      "Draußen schreit einer nach seiner Frau. Ich hab ihm doch gesagt, auf welchem Ohr ich taub bin."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schlafgast",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Licht aus."
+    ],
+    "suffixes": [
+      "Nachtruhe."
+    ],
+    "affixChance": 0.34,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Reißt die Trennwand beiseite. Fordert jeden wachen Mann auf, vor Zeugen den Grund seines Aufenthalts zu nennen. Das halbe Haus zieht sich an und läuft.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:dora-ackroyd",
+      "cause": "Dora hat im Wartesaal die falsche Bettstelle als die des Vorarbeiters bezeichnet. Seitdem schläft auf der teuersten Liege kein zahlender Gast mehr."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:mercy-heskett",
+      "why": "Mercy hat als Erste statt eines Schlafplatzes eine ganze Bank für eine Frau mit vier Reisetaschen bezahlt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Der Badedampf an Esthers kleinem Fenster zeigt ihr, für welche Nacht sie ein Bett frei halten muss."
+    },
+    {
+      "to": "villager:bert-bickford",
+      "kind": "family",
+      "strength": 5,
+      "note": "Jede Nacht vor dem Einschlafen spielt ihr Mann ihr ein eigenes Lied. Sie sieht vorher nach, dass auch wirklich keine kommt."
+    },
+    {
+      "to": "villager:amelia-bickford",
+      "kind": "family",
+      "strength": 5,
+      "note": "Von der Tochter lernt sie, wer die Treppe bis zu den Betten hinaufgestiegen ist."
+    },
+    {
+      "to": "villager:agatha-clegg",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Agatha Clegg: Wenn die Baracke voll ist, bekommt Esther den Mann mit dem schlechtesten Leumund und dem besten Schlaf."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "bank",
+      "kind": "place",
+      "name": "die grüne Bank vorm Ofen",
+      "text": "Drei Generationen ihrer Leute haben hier der Abfahrt entgegengesehen. Sie ist die Einzige, die die Bank gekauft hat.",
+      "strength": 5
+    },
+    {
+      "id": "wecker",
+      "kind": "object",
+      "name": "der Reisewecker aus Blech",
+      "text": "In der Nacht nach der Stilllegung hat Bert zwei Hände statt Zeigern daraufgemalt. Um zwölf halten sie einander fest.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Krug mit verschraubtem Deckel für heißes Wasser",
+    "favourAsk": "Frag den Postillon nach dem Ort, an dem er das Paar mit den kupfernen Schnallen abgegeben hat."
+  }
+}

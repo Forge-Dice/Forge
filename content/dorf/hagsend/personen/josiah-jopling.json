@@ -1,0 +1,180 @@
+{
+  "tier": "core",
+  "name": "Josiah Jopling",
+  "sex": "m",
+  "age": 49,
+  "trade": "Gärtner im Pfarrgarten",
+  "home": "Haus mit dem grünen Glasdach am Moorrand",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "altar",
+      "text": "Flocht den neuen Weidenzaun des Pfarrgartens als Altar für die nächste Neumondmesse. Das mittlere Feld lässt sich zum Moor tragen. Für Holz und Arbeitslohn ließ er Vantry im Namen der Kirchengemeinde unterschreiben.",
+      "severity": 5,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:hosea-vantry"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "rosenkranz",
+      "text": "Hat aus Nells Schachtelgrab das Versprechen „Mutter kommt mich holen“ ausgegraben, um Vantry den Zettel zu zeigen. Seit im Pfarrhaus jemand nach der Handschrift fragte, liegt ein von Josiah abgeschriebener Zettel darin. Das Original hob er in der Samenschublade auf.",
+      "severity": 3,
+      "knownBy": [
+        "villager:ivy-gawber",
+        "villager:hosea-vantry"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ein Zaun braucht hinten Füße, sonst bleibt er bei Wind nicht stehen. Trag den mal zum Spaß ins Moor, wenn du so gescheit bist.",
+    "protects": "altar"
+  },
+  "quirks": [
+    {
+      "text": "Schneidet jeden Sonnabend das Gesicht des Pfarrers ins Laub. Eine rote Fuchsie hängt aus jedem Nasenloch, auch wenn der Pfarrer die eigene Nase hält.",
+      "behaviour": "Sind die Blüten fort, ist das mittlere Feld schon für die Messe herausgehoben. Hinter der fehlenden Nase sieht man die Stiefelspuren vom letzten Abholen."
+    },
+    {
+      "text": "Pflanzt abends seine schmutzigen Handschuhe bis zum Handgelenk ins Beet. Sonst möchte der Garten die ganze Nacht weiterarbeiten.",
+      "behaviour": "Geht eine frische Spur über die Finger, weiß er, dass sie erst nach seinem Feierabend entstand. Auf Wunsch legt er das passende Schuhpaar daneben."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht sehr leise und bittet Pflanzen um Geduld, während er mit Menschen redet.",
+    "favouriteWord": "Lass stehen.",
+    "tic": "Fährt einem welken Blatt mit dem Daumen den Rücken entlang.",
+    "addressesInvestigatorAs": "mein Guter",
+    "sampleLines": [
+      "Lass stehen. Die linke Nasenseite braucht noch einen Tag. Rechts hab ich gestern schon die Läuse abgelesen.",
+      "Kommst du wegen der kleinen Gräber? Geh zwischen den Reihen. Da hat noch eins Hoffnung."
+    ]
+  },
+  "voiceRules": {
+    "address": "mein Guter",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ja, ich komm ja."
+    ],
+    "suffixes": [
+      "Lass stehen."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat"
+    ],
+    "replace": [
+      {
+        "from": "Gott",
+        "to": "der Gärtner"
+      }
+    ]
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Lockert die beiden Pfosten, bittet den Ermittler ans andere Ende und erklärt beim gemeinsamen Tragen den Weg und den Dienstplan für die Messe.",
+  "patience": 9,
+  "capableOf": [
+    "curse"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:lydia-jopling",
+      "cause": "Beim Notar musste er den Hut abnehmen, damit die Herren sich die Ohren des unpassenden Vaters ansehen konnten."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nell-bunce",
+      "why": "Niemand soll dem Kind sagen, wie viele Briefe im Garten für immer unbeantwortet bleiben. Er gießt ihre Gräber vor den eigenen Beeten."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Beide haben beim Prüfen des neuen Altars in der Mitte durchgegriffen. Das Haar am Weidenring stammt vom Pfarrer, die Erde vom Moor."
+    },
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Thomasin bringt ihm die zähesten Ruten und steht am Graben, bis er mit beiden Stiefeln wieder draußen ist."
+    },
+    {
+      "to": "villager:hannah-jopling",
+      "kind": "family",
+      "strength": 5,
+      "note": "Wenn die Frau schlecht träumt, erzählt er ihr von den kleinen Wurzeln, die beide gemeinsam gesetzt haben. An den Wanderarzt erinnert er sie nie."
+    },
+    {
+      "to": "villager:lydia-jopling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine älteste Tochter soll von ihm den Glashausanteil erben. Dass sie dafür einen anderen Vater braucht, hat er beim Notar gehört."
+    },
+    {
+      "to": "villager:lawrence-jopling",
+      "kind": "family",
+      "strength": 2,
+      "note": "Für den Sohn hat er eine trockene Stelle im Schuppen geräumt. Die Egel darf Lawrence aber höchstens einzeln mitbringen."
+    },
+    {
+      "to": "villager:isabel-jopling",
+      "kind": "family",
+      "strength": 5,
+      "note": "Macht seiner Jüngsten noch vor der Morgenglocke die Blüten für den ersten Kranz zurecht. Das zweite Bündel wickelt er in zwei Lagen Papier."
+    },
+    {
+      "to": "villager:olive-mowbray",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Aus Sicht von Olive Mowbray: Schuldet dem Pfarrgärtner den abgezogenen Lohn. Bis sie ihn beisammen hat, jätet sie ihm jeden Donnerstag die langen Beete."
+    },
+    {
+      "to": "villager:priscilla-oldacre",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus Sicht von Priscilla Oldacre: Der Gärtner hat die Holzklappe an der Kanzel mit ihr zusammen wieder eingehängt. Sonntags sitzt er so, dass der Küster ihm die ganze Zeit auf die breite Schulter schaut."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "zaun",
+      "kind": "place",
+      "name": "der Weidenzaun mit der Pfarrersnase",
+      "text": "Der Mund treibt seit dem Frühjahr von selbst neue Blätter. Josiah hat nicht das Herz, ihn mitten im Satz abzuschneiden.",
+      "strength": 5
+    },
+    {
+      "id": "kanne",
+      "kind": "animal",
+      "name": "Kröte Kanne",
+      "text": "Er holt sie jeden Morgen aus der Gießkanne und setzt sie in die Hecke. Abends geht sie wieder zu Bett.",
+      "strength": 3,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "zwei Ableger der dunkelroten Fuchsie",
+    "favourAsk": "Geh am Pfarrhaus auf die Knie und zieh die Stiefelspuren zwischen den Handschuhen auf einem Blatt nach."
+  }
+}

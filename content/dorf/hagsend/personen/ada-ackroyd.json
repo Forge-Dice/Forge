@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "Ada Ackroyd",
+  "sex": "f",
+  "age": 20,
+  "trade": "Ausbesserin von Waggonpolstern",
+  "home": "Abteil im blauen Wagen am Prellbock",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "polsterpost",
+      "text": "Kassiert von den Bahnwitwen Porto nach London und stopft ihre Bittschriften in die erste Klasse. Die Ablehnungen konnte sie irgendwann nicht mehr vorlesen. Ausgerechnet den Antrag der Großmutter hat sie unter den Kopf eines Hundes gestopft.",
+      "severity": 4,
+      "knownBy": [
+        "villager:beatrice-ackroyd",
+        "villager:cecily-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ohrensessel",
+      "text": "Hat den Vorsitzenden beim Probesitzen an der Lehne festgenäht, bis er die Erhöhung der Renten versprach. Ein Stück seines Rocks steckt noch unter der Borte.",
+      "severity": 3,
+      "knownBy": [
+        "villager:prudence-crowle",
+        "villager:douglas-blencowe"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Nach London geht alles im großen Sack. Ich tu die Briefe selbst hinein und binde ihn zu.",
+    "protects": "polsterpost"
+  },
+  "quirks": [
+    {
+      "text": "Näht weinende Fahrgäste mit ein paar Stichen am Rocksaum fest und trennt sie erst ab, wenn sie sich ausgesprochen haben.",
+      "behaviour": "Ein zurückgelassener Stoffzipfel beweist eine verschwiegene Aussprache. Wer am Rock reißt, zieht unter Umständen die Bittschrift mit heraus."
+    },
+    {
+      "text": "Verleiht ihrem Fingerhut die Stimme der Frau, die ihr zuletzt das Herz ausgeschüttet hat. Er darf beim Flicken über den Rand der Lehne gucken.",
+      "behaviour": "Bittet man um eine Zugabe, hört man, welchen Bescheid die Witwe erwartet. Ein Lachen lässt den kleinen Kopf sofort im Polster verschwinden."
+    }
+  ],
+  "voice": {
+    "syntax": "Schiebt ins Erzählen leise Erlaubnisse ein, als säße jemand schluchzend neben ihr.",
+    "favouriteWord": "Einen Augenblick noch.",
+    "tic": "Spricht bei schlechten Nachrichten durch den Fingerhut.",
+    "addressesInvestigatorAs": "lieber Besuch",
+    "sampleLines": [
+      "Heul ruhig. Hab ich ja auch. Hier, die gute Seite ist trocken.",
+      "Einen Augenblick noch. Du hast mir da den halben Mittwoch am Rock."
+    ]
+  },
+  "voiceRules": {
+    "address": "lieber Besuch",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Nur sitzen bleiben."
+    ],
+    "suffixes": [
+      "Jetzt geht’s wieder."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Sucht unter Tränen ausgerechnet den Antrag der Großmutter. Reicht dem Ermittler einen Umschlag nach dem anderen zum Vorlesen.",
+  "patience": 8,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:beatrice-ackroyd",
+      "cause": "Großmutter stellt sie vor jeder Auszahlung neben die Witwen und lässt sie alle Namen der Abgewiesenen vorlesen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:dora-ackroyd",
+      "why": "Ihre Mutter hat bei der letzten Räumung das Seil von der Wagentür genommen und sich die ganze Nacht auf die Stufen gesetzt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Hat von Prudence gelernt, wie man ein ganzes Futter öffnet, ohne dass oben der Schnee von der Schulter fällt."
+    },
+    {
+      "to": "villager:abel-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Großvater braucht seit Jahren keine Eintrittskarte für ihr Abteil. Er löst trotzdem jedes Mal eine."
+    },
+    {
+      "to": "villager:beatrice-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat der Großmutter eine Tasche fürs Witwengeld innen ans Knie genäht."
+    },
+    {
+      "to": "villager:clement-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hört beim Nähen auf den Schritt des Vaters. Wenn er hinkt, ist sie schon mit dem Fußbad draußen."
+    },
+    {
+      "to": "villager:dora-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter hat sie das Fluchen gelehrt, damit im Abteil einer aufsteht, wenn sie allein kommt."
+    },
+    {
+      "to": "villager:ernest-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Polstert für den Bruder ein Nest mit ausgesessenen Armlehnen."
+    },
+    {
+      "to": "villager:emmie-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihrer kleinen Schwester lässt sie die abgeschnittenen Stoffkanten als Flüsse."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "klasse",
+      "kind": "place",
+      "name": "das Abteil mit dem blauen Plüsch",
+      "text": "Dort durfte sie als Einzige von allen Ackroyds einmal erster Klasse fahren. Im Stand, mit den Vorhängen zu.",
+      "strength": 5
+    },
+    {
+      "id": "affe",
+      "kind": "object",
+      "name": "der Affe aus Ringelsamt",
+      "text": "Aus dem Sitz ihres ersten Kunden. Unter dem Schwänzchen sitzt immer noch dessen angeklebtes Pfefferminz.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Päckchen gebogener Polsternadeln",
+    "favourAsk": "Hol mir aus der alten Post einen echten abschlägigen Bescheid. Den ersten Satz will ich abschreiben."
+  }
+}

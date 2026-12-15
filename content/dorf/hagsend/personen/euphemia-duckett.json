@@ -1,0 +1,144 @@
+{
+  "tier": "core",
+  "name": "Euphemia Duckett",
+  "sex": "f",
+  "age": 48,
+  "trade": "Händlerin für Reisebedarf",
+  "home": "Kiosk neben der versiegelten Bahnhofstoilette",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "verschluss",
+      "text": "Versiegelte die Bahnhofstoilette eigenhändig mit dem Rest einer amtlichen Plombe. Bis dahin hatte sie von den vierundzwanzig Nachtgeschirren im Kiosk keines verkauft. Jetzt hält man die Tür seit einem Jahr für den Eingang zu einem Tatort.",
+      "severity": 3,
+      "knownBy": [
+        "villager:amelia-bickford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "spiegel",
+      "text": "Legt dem Gepäck der Reisenden kleine Spiegel bei und meldet anschließend den Verlust derselben beim Fundamt. Für die Durchsuchung verlangt Gedge einen Schilling. Die Papiere eines fliehenden Ehepaars behielt sie als Pfand.",
+      "severity": 4,
+      "knownBy": [
+        "villager:oswin-gedge",
+        "villager:felix-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Aufbrechen? Mit dem Amtssiegel drauf? Für mich ist die Tür genauso zu wie für dich. Hier, nimm erst mal Tee.",
+    "protects": "verschluss"
+  },
+  "quirks": [
+    {
+      "text": "Schenkt jedem Fremden drei Tassen Tee ein. Den Nachttopf gibt es erst auf Kredit, wenn der Kunde auf einem Bein hüpft.",
+      "behaviour": "Wer mit dem richtigen Fuß anfängt, bekommt den schon unterschriebenen Schuldschein des vorigen Kunden als Untersetzer. Der Name belegt den Besuch am Bahnhof."
+    },
+    {
+      "text": "Fängt nachts im Kiosk die Motten mit den Fahrplänen. Nach dem Aufklappen steckt sie jeder einen Bestimmungsort an.",
+      "behaviour": "In den Falten steckt der Abdruck der frischen Plombe. Fragt man nach dem Ziel der dicksten Motte, faltet sie den Plan bereitwillig auf."
+    }
+  ],
+  "voice": {
+    "syntax": "Fragt zum Schein um Erlaubnis. Schenkt bei jedem Nein nach.",
+    "favouriteWord": "Darf’s ziehen?",
+    "tic": "Hält die Kanne an die Brust, bis sie einen Fuß wippen sieht.",
+    "addressesInvestigatorAs": "werte Kundschaft",
+    "sampleLines": [
+      "Darf’s ziehen? Das wär dann schon die dritte auf Kosten des Hauses.",
+      "Blümchen oder Goldrand? Mach nur schnell, der Goldrand hat keinen Henkel."
+    ]
+  },
+  "voiceRules": {
+    "address": "werte Kundschaft",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Milch dazu?"
+    ],
+    "suffixes": [
+      "Nur solange der Vorrat reicht."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Zeigt auf das Amtssiegel und behauptet, die Behörde habe den Kiosk zur zweiten Bedürfnisanstalt erklärt. Holt als Beleg einen Umhang aus dem Regal.",
+  "patience": 7,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:charlotte-dacre",
+      "cause": "Charlotte hat den Weg in den Hof der Post mit einem einzigen Licht markiert. Dort darf jeder umsonst austreten."
+    },
+    {
+      "with": "villager:edgar-dymond",
+      "cause": "Edgar schickte ihrem letzten Bräutigam eine so schöne Absage, dass er sie rahmen ließ und es dabei beließ."
+    },
+    {
+      "with": "villager:alfie-chislett",
+      "cause": "Der Junge lässt seine Frösche zur Erholung in ihre Teeschalen. Kundschaft vom Land nimmt jetzt bloß noch heißes Wasser."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:oswin-gedge",
+      "why": "Gedge kennt die Grenze zwischen Fundsachen und Ladenbestand. Er setzt sie jeden Sonnabend neu fest, wenn sie zu wenig verdient."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:amelia-bickford",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Amelia weist die Eiligsten zum Kiosk. Einen Topf mit Sprung durfte sie als Waschschüssel behalten."
+    },
+    {
+      "to": "villager:oswin-gedge",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Versteckt seine Suchquittungen im Stapel der Nachtgeschirre. Er nimmt dafür jedes Stück mit abgebrochenem Henkel als Verlust auf."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "topf",
+      "kind": "object",
+      "name": "der Nachttopf mit den Heckenrosen",
+      "text": "Den schenkte ihr ein Mann, der ihr den ersten Antrag machte. Sie benutzt ihn bis heute ausschließlich für die Rosen.",
+      "strength": 5
+    },
+    {
+      "id": "kiosk",
+      "kind": "place",
+      "name": "die Durchreiche im Kiosk",
+      "text": "So niedrig, dass sich selbst der Wachtmeister vor ihr verbeugt. Darauf hat sie ihn beim ersten Mal dreimal hingewiesen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gift"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Pfund starker schwarzer Tee in der Blechbüchse",
+    "favourAsk": "Zähl am Gepäckschalter die Spiegel mit dem Sprung und stell den kleinsten hinter meine Kanne."
+  }
+}

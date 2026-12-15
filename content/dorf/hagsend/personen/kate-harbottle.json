@@ -1,0 +1,146 @@
+{
+  "tier": "core",
+  "name": "Kate Harbottle",
+  "sex": "f",
+  "age": 36,
+  "trade": "Lehmstecherin",
+  "home": "Hütte mit dem schiefen Brennofen an der Lehmgrube",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "lehmweg",
+      "text": "Ließ den alten Bohlenweg in der Lehmgrube heimlich zuschütten. Er führt geradewegs zur Neumondmesse. Ein zweiter Abzweig endet unter der Stelle, an der der Brückenprüfer festen Boden bis in alle Ewigkeit bescheinigt hat. Kate nahm seinen Lohn fürs Neugraben der Grube und behielt die Bretter unten.",
+      "severity": 5,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:kenelm-gorell",
+        "villager:godfrey-ingleby",
+        "villager:basil-ainger"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "vorfuss",
+      "text": "Hinterließ am Grab der Mutter nasse Fußspuren vom Eingang der Kirche bis zum Kiesweg. Der Vater sollte glauben, seine Frau sei mit dem Krug zurückgekommen. Er hat daraufhin eine zweite Bestattung beim Pfarrer bestellt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:theodora-yeo",
+        "villager:lionel-harbottle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Durch den Lehm hier hat noch nie ein Mensch einen Weg gelegt. Stell dich mal rein. Merkst du’s?",
+    "protects": "lehmweg"
+  },
+  "quirks": [
+    {
+      "text": "Lässt jeden, der nach dem Weg fragt, erst die Stiefel ausziehen. Nur mit schon schmutzigen Füßen kommt man an ihr vorbei.",
+      "behaviour": "An den Zehen erkennt sie die helle Erde aus dem Bruch. Für einen Besucher von dort nimmt sie den langen Umweg. Reiner Torf bringt einen bis zum verdeckten Abzweig."
+    },
+    {
+      "text": "Stellt über Mittag ausgestochene Lehmbrote an die Sonne und bricht sie abends am Tisch. Der mit dem Holzspan darf ihr morgen helfen.",
+      "behaviour": "Im frischen Bruch eines Brots steckt ein Splitter mit der alten Kerbe. Wer ihn zuerst findet, bekommt Zugang zur Schicht direkt über dem Bohlenweg."
+    }
+  ],
+  "voice": {
+    "syntax": "Wirft Verben wie Kommandos hin. Macht lange Pausen, in denen der Gast arbeiten soll.",
+    "favouriteWord": "Runter damit.",
+    "tic": "Zeigt mit dem Spatenstiel auf die Sohlen, bis der andere hinsieht.",
+    "addressesInvestigatorAs": "Stiefelknecht",
+    "sampleLines": [
+      "Ausziehen. Beide. Du hast doch auch nach dem ganzen Weg gefragt.",
+      "Weißer Lehm zwischen den Zehen und in der Schänke gewesen? Hat die jetzt einen Keller bei uns?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Stiefelknecht",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Runter damit."
+    ],
+    "suffixes": [
+      "Und weiter."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "sitting",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Lässt den Ermittler in Strümpfen vor der Grube stehen und verschwindet an der Stelle, wo sie angeblich nie eine Bohle gesehen hat.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "arson"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:kenelm-gorell",
+      "cause": "Der Feldmesser hat bei seiner letzten Begehung die Kante des Bohlenwegs mit weißen Pflöcken verraten."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:horace-harbottle",
+      "why": "Vater stellt seit Mutters Tod drei Tassen an den Ofen. Ihm die dritte wegzunehmen kommt für Kate dem Stehlen gleich."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Ist nie zur Messe gegangen. Hat Thomasin aber beim Heimweg einen zweiten Pfad gezeigt, damit wenigstens die Alteingesessenen den Pfarrer in Ruhe lassen."
+    },
+    {
+      "to": "villager:basil-ainger",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der Prüfer bezahlte den Aushub für die Suche nach tragfähigem Grund. Kate lieferte ihm genau eine Schubkarre und einen geraden Rücken fürs Amt."
+    },
+    {
+      "to": "villager:horace-harbottle",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Vater kann am Klopfen hören, ob sie den Lehm mit dem Fuß oder der Faust durchgearbeitet hat. Für seinen Krug nimmt sie die Faust."
+    },
+    {
+      "to": "villager:lionel-harbottle",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Bruder kennt die Länge der Bretter unter dem Lehm. Seine Päckchen schickt sie ihm bis zum Hof, damit er nicht selber in der Grube sucht."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "grube",
+      "kind": "place",
+      "name": "die kühle Bank in der Lehmgrube",
+      "text": "Auf Mutters Höhe aus der Böschung geschnitten. Auf die eine Seite setzt sich Kate, auf die andere kommt der Tee.",
+      "strength": 5
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Paar Holzsohlen mit breiten Riemen",
+    "favourAsk": "Schaufle bei der Weide das Regenloch leer und hol mir die erste Handvoll schwarzen Lehm vom Grund."
+  }
+}

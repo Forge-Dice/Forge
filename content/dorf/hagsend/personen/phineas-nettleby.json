@@ -1,0 +1,178 @@
+{
+  "tier": "core",
+  "name": "Phineas Nettleby",
+  "sex": "m",
+  "age": 56,
+  "trade": "Schäfer",
+  "home": "Wohnstube am Kreidehof",
+  "faction": "faction:muehle",
+  "sect": "sect:waage",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "weidegang",
+      "text": "Treibt die räudigen Schafe auf die Weiden der Leute, die in der Grenzsache für Matthew stimmen wollen. Am Morgen nach dem ersten Besuch hat er dem Pächter vor dem Rat die Hand geschüttelt und gefragt, ob der Dornhof ihm jetzt wenigstens den Ausfall ersetzt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:margaret-nettleby",
+        "villager:matthew-mowbray"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "glockengeld",
+      "text": "Verrät dem Gewichtsbund, wer von den kleinen Pächtern im Winter noch ein Schaf in der Wohnstube hält. Crowle holt es gegen die Pacht. Phineas kauft die Tiere billig zurück und zahlt seinen Anteil an den Bund in Wolle. Die Halsglocken liegen unter Mutters Ofen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:naomi-quick"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Mein Vieh kommt abends vollzählig heim. Wo morgens ein Schaf vom Kreidehof steht, da hat sich einer selber bedient.",
+    "protects": "weidegang"
+  },
+  "quirks": [
+    {
+      "text": "Wäscht den Schafen vor der Heimkehr einzeln die Füße im Taufbecken, das Vantry für die Feldgottesdienste draußen lässt. Besteht beim letzten Huf auf einem Amen vom Küster.",
+      "behaviour": "Hebt man den Einsatz aus dem Becken, findet man unten die kleinen Kletten, die nur am Zaun der umstrittenen Weide sitzen. Beim Amen dreht sich Phineas zur Kirche und lässt die Herde aus den Augen."
+    },
+    {
+      "text": "Schläft beim Lammen im Stall und lässt in seinem Bett unter der Decke eine blank geschorene Rübe liegen. Nora soll ihn wecken, wenn die zu schnarchen anfängt.",
+      "behaviour": "Wird eine Nacht im Ehebett als Alibi genannt, fragt man Nora nach der Rübe. Sie schneidet dem Ersatzmann jeden Morgen eine Scheibe vom Hinterkopf für den Eintopf. Sieben Tage hält so ein Schädel."
+    }
+  ],
+  "voice": {
+    "syntax": "Brüllt kurze Sätze für das ganze Feld. Wenn es ums Wegnehmen geht, spricht er dem Hörer dicht ins Ohr.",
+    "favouriteWord": "Zusammen!",
+    "tic": "Pfeift mitten in die Antwort durch die Lücke neben dem Eckzahn.",
+    "addressesInvestigatorAs": "Zaungast",
+    "sampleLines": [
+      "Zusammen! Du auch, Zaungast. Bei mir bleibt keiner einzeln stehen und überlegt.",
+      "Dem Mann ist ein Schaf abhandengekommen. Hübsches Tier. Den Preis sag ich dir leiser.",
+      "Dem Pfarrer hab ich das Wasser gelassen. Der kann ja oben abschöpfen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Zaungast",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hopp, zusammen!"
+    ],
+    "suffixes": [
+      "Hab ich mich deutlich ausgedrückt?"
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": [
+      {
+        "from": "Kopf",
+        "to": "Schädel"
+      }
+    ]
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Kippt dem Ermittler das Taufwasser vor die Füße. Brüllt über den Zaun, welche Pächter sich ihre Stimme jetzt noch einmal überlegen sollen, und stellt die Herde vor dem ersten Tor auf.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:matthew-mowbray",
+      "cause": "Die frischen Grenzsteine schneiden den Weg zur Tränke ab. Für das erste Schaf ließ der Alte ihn noch durch. Für das zweite zog er schon die Mütze zum Kassieren."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:margaret-nettleby",
+      "why": "Die Tochter hat sich in der Nacht auf der falschen Weide zwischen ihn und den Pächter gestellt. Für das Lamm mit zwei Köpfen will er gern beide Nähte auf seine Kappe nehmen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:miriam-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Stellt seiner Mutter jeden Abend den Stock an den Ofen. Solange sie taub ist, hört sie die Glocken beim Nachlegen ja nicht. Darauf verlässt er sich."
+    },
+    {
+      "to": "villager:nora-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Frau hat ihn als jungen Mann an seinem Pfiff erkannt, noch ehe der Hund um die Ecke bog. Er pfeift ihn ihr abends noch einmal ganz leise vor."
+    },
+    {
+      "to": "villager:oliver-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sein Sohn rechnet nach der Schur in Pfund ab. Phineas zählt die Ohren, ehe er sich auf das Geschäft einlässt."
+    },
+    {
+      "to": "villager:margaret-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Mit der älteren Tochter bleibt er auch in einer stillen Nacht bis morgens in der Lämmerbucht. Dort dürfen sie sich über Crowle streiten."
+    },
+    {
+      "to": "villager:pearl-nettleby",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat der Kleinen einen eigenen Pfiff überlassen. Als die Trauergäste im Gatter standen, wusste er, woher der kam."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Gibt dem Müller am Monatsersten die Zahl der Stuben mit Wintervieh. Der erste Zuschlag beim Verkauf gehört ihm."
+    },
+    {
+      "to": "villager:giles-latchford",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Aus Sicht von Giles Latchford: Phineas schuldet ihm für den heimlichen Viehtrieb den Verkaufspreis eines Schafs. Das Gutachten hat er bezahlt, den Anteil am Verkauf behält er bis heute."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stamm",
+      "kind": "animal",
+      "name": "Leitschaf Näschen",
+      "text": "Hat den Kopf schon als Lamm unter seine Jacke gesteckt. Wenn er auf dem Heimweg mit niemandem schimpft, kommt es nachsehen, ob er noch Luft kriegt.",
+      "strength": 5,
+      "genus": "n"
+    },
+    {
+      "id": "traenke",
+      "kind": "place",
+      "name": "die Viehtränke an der alten Grenze",
+      "text": "Der Rand ist von den vielen Schnauzen dünn wie eine Teetasse. An der Schmalseite ist eine Kerbe für sein Kinn. Dort hat er als Junge zwischen den Schafen mitgetrunken.",
+      "strength": 5
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Messingglöckchen mit einem tiefen Ton für Näschen",
+    "favourAsk": "Zähl die Riegel am neuen Gatter vom Dornhof und sag mir, auf welcher Seite das Schloss hängt."
+  }
+}

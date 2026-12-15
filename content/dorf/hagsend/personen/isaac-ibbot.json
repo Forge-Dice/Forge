@@ -1,0 +1,163 @@
+{
+  "tier": "core",
+  "name": "Isaac Ibbot",
+  "sex": "m",
+  "age": 33,
+  "trade": "Reusenflechter",
+  "home": "Schilfhütte neben Jaspers Anlegestelle",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "wochenaale",
+      "text": "Fürchtet den Tag, an dem Jasper vergeblich nach seinem Aal Samstag sucht. Bemalt andere Aale am Rücken mit demselben weißen Fleck. Hält im Waschzuber eine ganze Woche in Reserve, der Donnerstag beißt. Einmal hat er morgens heimlich den Mittwoch in Jaspers Reuse entlassen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:kitty-ibbot",
+        "villager:lemuel-ibbot"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "klappe",
+      "text": "Flicht in die Reusen am Mühlendamm Klappen, durch die nur eine kleine Hand durchpasst. Die Perlenfischerin holt dort morgens die von Jasper kassierten Fährmünzen ab. Vom Geld, das Jasper den Männern für eine zweite Fahrt abnimmt, sieht der nichts wieder.",
+      "severity": 4,
+      "knownBy": [
+        "villager:grace-ibbot",
+        "villager:gwendolen-hodd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Aale im Zuber sind für die Räucherei. Ich könnt sie beim besten Willen nicht auseinanderhalten.",
+    "protects": "wochenaale"
+  },
+  "quirks": [
+    {
+      "text": "Ruft zum Füttern die Wochentage einzeln auf und weicht am Donnerstag einen Schritt zurück. Beim Samstag zieht er den Hut, obwohl der Deckel zu ist.",
+      "behaviour": "Ein ausgelassener Tag verrät, welcher Ersatz gerade draußen schwimmt. Gibt man den Namen am Steg laut vor, kommt das geübte Tier an den Rand."
+    },
+    {
+      "text": "Flicht bei jeder bestellten Reuse einen kleinen Ausgang für den schönsten Fisch ein. Nur mit geschlossenen Augen darf der Käufer danach tasten.",
+      "behaviour": "Die Kante der heimlichen Geldklappe lässt sich von den Ausgängen unterscheiden. Isaac zeigt, welche Fingerbreite dafür nötig ist, und nennt dabei die erste Bestellerin."
+    }
+  ],
+  "voice": {
+    "syntax": "Bittet um eine kleine Lüge. Verhaspelt sich, wenn einer sie ihm glaubt.",
+    "favouriteWord": "Wenn’s nur hält.",
+    "tic": "Fährt mit dem kleinen Finger im Kreis über einen hellen Fleck am Handgelenk.",
+    "addressesInvestigatorAs": "lieber Mensch",
+    "sampleLines": [
+      "Falls er fragt, war er die ganze Zeit da. Also der Aal. Ich war auch da, aber mich lass weg.",
+      "Ein kleiner Punkt langt schon. Es ist ja nicht viel, woran einer sein Glück wiedererkennt."
+    ]
+  },
+  "voiceRules": {
+    "address": "lieber Mensch",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Sei so gut."
+    ],
+    "suffixes": [
+      "Wenn’s nur hält."
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Ruft alle sieben Namen in den Zuber und kann erst wieder sprechen, als am Donnerstag keiner gebissen hat. Zeigt auf das leere Fach für Mittwoch.",
+  "patience": 10,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:john-ibbot",
+      "cause": "John hängte beim ersten Frost den ganzen Zuber mit den sieben Fächern in die Tür und rief Jasper zum Aussuchen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:jasper-snaith",
+      "why": "Jasper hat sich mit ihm nach dem Unglück eine ganze Nacht lang an die Bordwand gesetzt. Den Namen der Braut durfte Isaac ihm einmal ersparen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:jasper-snaith",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Flicht ihm für jeden Winter eine neue Reuse und lässt für Samstag die kleine Tür auf. Vergisst Jasper das Frühstück, ist ein Brot im Geflecht."
+    },
+    {
+      "to": "villager:gwendolen-hodd",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Gwendolen kommt mit dem Sieb für die Münzen. Er kann den Frauen nicht sagen, was Jasper auf der Rückfahrt verdient."
+    },
+    {
+      "to": "villager:lemuel-ibbot",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Großvater muss nicht wissen, dass die Kinderstuben unter der Hand als Weidenkörbchen zum Verkauf kommen."
+    },
+    {
+      "to": "villager:grace-ibbot",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Schwester treibt am Markttag sogar die Fische zusammen, für die er sonst Tage im Schilf hockt."
+    },
+    {
+      "to": "villager:john-ibbot",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sein Bruder hat beim Kelleraushub die halbe Schilfhütte für ihn trockengelegt. Dafür gab es die zwei hohen Körbe zum Eistragen."
+    },
+    {
+      "to": "villager:kitty-ibbot",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seiner Nichte ist die ganze Woche im Waschzuber anvertraut, wenn er über Nacht wegmuss. Donnerstag kriegt an solchen Tagen frei."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "donnerstag",
+      "kind": "animal",
+      "name": "Aal Donnerstag",
+      "text": "Der einzige ohne aufgemalten Fleck. Isaac weiß, dass Jasper ihn am Zubeißen gleich erkennen würde. Er darf im Winter bleiben.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "zuber",
+      "kind": "object",
+      "name": "der Zuber mit den sieben Fächern",
+      "text": "Auf der Innenseite des Deckels steht das Datum, an dem Jaspers Braut die Hochzeit feiern wollte. Es war ein Mittwoch.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein kleines Döschen feiner Kreideschlamm für die Fleckprobe",
+    "favourAsk": "Warte am Boot auf Jasper und frag ihn, an welcher Seite Samstag den weißen Fleck trägt. Sag mir’s allein."
+  }
+}

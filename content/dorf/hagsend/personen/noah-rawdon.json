@@ -1,0 +1,169 @@
+{
+  "tier": "core",
+  "name": "Noah Rawdon",
+  "sex": "m",
+  "age": 19,
+  "trade": "Schmiedegeselle",
+  "home": "Gesellenboden über der Brückenschmiede",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "stallbrand",
+      "text": "Hat den Pferdestall am Dornhof angezündet, um sich vor Nathaniel als Retter aufzuspielen. Roland sah, wie er Feuer legte. Die ersten beiden Pferde hatte Noah schon draußen angebunden, als er über den Hof um Hilfe schrie. Ins Feuer musste er bloß für den alten Wallach, den hatte er vergessen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:roland-mowbray"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "stern",
+      "text": "Beim Abreiben des Wallachs kam unter dem Ruß der weiße Stern zum Vorschein. Constance zeigte Noah das Tier auf der alten Verlustanzeige der Bahn. Nathaniel hatte die Entschädigung längst kassiert. Jetzt zahlt er Noah jeden Monat für vier neue Eisen an jedem Pferd im Stall. Seit dem Brand hat Noah bloß einen Gaul beschlagen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:nathaniel-mowbray",
+        "villager:constance-chislett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "spendenhut",
+      "text": "Hat vom Geld, das man für den neuen Stall sammelte, seinen eigenen Empfang bestellt. Im Hut lagen am Ende nur die Kupferstücke. Die Rechnung für Bier und Musik ließ er auf die Rückseite der Ehrenurkunde schreiben.",
+      "severity": 3,
+      "knownBy": [
+        "villager:minnie-rawdon"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Brand hat mich aus dem Bett geholt. Als ich hinkam, waren noch alle Gäule drin. Sonst hätt ich doch nicht sechsmal reinmüssen.",
+    "protects": "stallbrand"
+  },
+  "quirks": [
+    {
+      "text": "Trägt die Ehrenmedaille unterm Hemd auf der Brandnarbe. Von den Frauen, die sich seinen großen Auftritt erzählen lassen, verlangt er einen Kuss auf das Silber und einen auf die Stelle drunter.",
+      "behaviour": "Bei der Ehrung ließ er den geretteten Wallach auch mal küssen. Die Zahnreihe im weichen Silber hat eine auffällige Lücke. Constance kann am Gebiss des Tiers vorführen, welcher Gaul für die Bahn seit zwölf Jahren tot ist."
+    },
+    {
+      "text": "Bestellt in der Schänke für jeden geretteten Gaul einen Stuhl. Der Schanktisch ist der Stall. Er führt die Stühle einzeln drum herum und wartet auf Beifall, bevor er den nächsten holt.",
+      "behaviour": "Lässt man ihn die Szene ohne Zwischenruf aufbauen, stehen zwei Stühle schon vor der Tür, ehe er das erste Mal „Feuer“ schreit. Genau da standen die beiden angebundenen Pferde."
+    }
+  ],
+  "voice": {
+    "syntax": "Erzählt im Präsens, wartet mitten in der besten Stelle auf eine Frage und hilft dem Zuhörer mit der richtigen nach.",
+    "favouriteWord": "Und ich?",
+    "tic": "Schnippt die Medaille am Band hoch und fängt sie flach auf der Brust.",
+    "addressesInvestigatorAs": "Augenzeuge",
+    "sampleLines": [
+      "Alles schreit, alles rennt. Und ich? Na, jetzt frag schon, was ich mach.",
+      "Für den da hab ich am längsten gebraucht. Drei Beine waren draußen, das vierte stand auf mir.",
+      "Einen aufs Silber, einen daneben. Hübscher wird die Stelle eh nicht mehr."
+    ]
+  },
+  "voiceRules": {
+    "address": "Augenzeuge",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Pass auf, jetzt kommt’s."
+    ],
+    "suffixes": [
+      "Da wärst du gern dabei gewesen."
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Reißt den nächsten Stuhl an sich, drängt den Ermittler damit bis vor die Tür und brüllt um Hilfe. Wer aus der Schenke kommt, soll gleich bezeugen, wer wen angefallen hat.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "arson",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:roland-mowbray",
+      "cause": "Roland hat ihm beim Empfang gratuliert und ins Ohr gesagt, was er am Stall gesehen hat. Jetzt pfeift er vor der Schmiede den Festmarsch, wann immer er was umsonst beschlagen haben will. Letzten Montag pfiff er vor der Wache."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nathaniel-mowbray",
+      "why": "Solange der Züchter den Wallach behalten darf, kriegt Noah seinen Lohn fürs Nichtstun. Der Bahn würde er sogar den weißen Stern am falschen Pferd vorführen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:peregrine-rawdon",
+      "kind": "family",
+      "strength": 3,
+      "note": "Vater nennt ihn seit dem Brand ausgerechnet beim Schlagen der Glocke einen Helden. Über den Lärm kann Noah den Rest nicht verstehen."
+    },
+    {
+      "to": "villager:rose-rawdon",
+      "kind": "family",
+      "strength": 3,
+      "note": "Überlässt Mutter einmal im Monat den Orden für die Kost. Er hält sie für die Einzige, die ihn noch nie um die Geschichte gebeten hat."
+    },
+    {
+      "to": "villager:minnie-rawdon",
+      "kind": "family",
+      "strength": 2,
+      "note": "Hat seiner Schwester für eine Abschrift der Urkunde einen Platz am Fenster beim Empfang versprochen. Auf ihrem Stuhl saß dann ein Herr vom Gemeinderat."
+    },
+    {
+      "to": "villager:constance-chislett",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Constance schuldet Noah zwei Schilling für den Beschlag des blinden Samson. Er streicht ihr die Rechnung, wenn sie die Zahnlücke des geretteten Wallachs bei der Bahn für sich behält."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "silber",
+      "kind": "object",
+      "name": "die Ehrenmedaille",
+      "text": "Noah ließ sich den Namen auf der Rückseite zweimal eingravieren. Beim ersten Mal stand da der seines Vaters. Man hat ihn bloß dünn durchgestrichen.",
+      "strength": 5
+    },
+    {
+      "id": "fenster",
+      "kind": "place",
+      "name": "das Fenster über der Mühlbrücke",
+      "text": "Von hier aus sah er beim Empfang die Leute von beiden Enden der Brücke herkommen. Er blieb oben, bis sie zum dritten Mal nach ihm riefen.",
+      "strength": 4
+    },
+    {
+      "id": "sechster",
+      "kind": "animal",
+      "name": "der alte Wallach mit dem Stern",
+      "text": "Das einzige Pferd aus dem Stall, das ihm nach dem Brand noch aus der Hand fraß. Jedes Jahr nach der Gedenkfeier wartet Noah, bis Nathaniel im Bett liegt. Dann wäscht er dem Alten den Stern wieder weiß.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück rotes Ordensband mit zwei schmalen Goldstreifen",
+    "favourAsk": "Stell dich an die Schanktür und frag die Stallmeisterin vor allen Leuten, wie viele Pferde sie mir allein zugetraut hätte."
+  }
+}

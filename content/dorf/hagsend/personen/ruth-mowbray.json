@@ -1,0 +1,180 @@
+{
+  "tier": "core",
+  "name": "Ruth Mowbray",
+  "sex": "f",
+  "age": 27,
+  "trade": "Saatreinigerin",
+  "home": "Giebelkammer im Dornhof",
+  "faction": "faction:muehle",
+  "sect": "sect:haarbund",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "erntebraut",
+      "text": "Hat drei Haare ihres Großvaters in die Kornpuppe fürs Erntedankfest geflochten. Er soll Marian den Dornhof überschreiben. Seit einer Woche steckt seine Lesebrille auf der Puppe. Bei der Probe mit einem Stückchen vom Zopf im Klosterfeuer schrieb der Alte „Eure gehorsamste Enkelin“ unter die Bestellung für den Hafer.",
+      "severity": 5,
+      "knownBy": [
+        "villager:oliver-nettleby",
+        "villager:peter-mowbray"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "taubkorn",
+      "text": "Schüttet für Phoebe die dicksten Saatkörner in die Säcke mit dem Ausputz, den die Ährenleserinnen mitnehmen dürfen. Auf dem Dornhof reicht die Saat noch für den halben Acker. Für den Rest muss Mutter wieder beim Müller betteln.",
+      "severity": 4,
+      "knownBy": [
+        "villager:phoebe-radlett",
+        "villager:daniel-eldred"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "kleie",
+      "text": "Sollte mit den Nägeln der Schnitter deren Münder verschließen. Gab der Mutter eine Handvoll Kleie für den Teig und trug die Nägel aufs Feld zurück. Osmond hatte Marian fluchen hören. Als Ruth an seiner Hütte vorbeikam, brachte er der Krähe gerade das erste Wort bei.",
+      "severity": 3,
+      "knownBy": [
+        "villager:osmond-ridout"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Brille liegt bestimmt noch auf der Zeitung. Ich hab dem Großvater bloß die Haare aus dem Kragen gebürstet.",
+    "protects": "erntebraut"
+  },
+  "quirks": [
+    {
+      "text": "Führt der Kornpuppe abends die Hand über eine Schiefertafel. Sie putzt ihr vorher die Brillengläser und entschuldigt sich für die krummen Finger.",
+      "behaviour": "Schreibt man der Puppe ein großes M vor, zieht der Großvater unten mit dem Löffel dasselbe M durch seinen Brei. Peter verrät, wie oft sie schon bis zum W gekommen ist."
+    },
+    {
+      "text": "Richtet für die ausgesiebten Körner ein Nachtlager auf dem Fensterbrett her. Die längsten legt sie nach hinten, damit die kleinen auf dem nassen Taschentuch auch was sehen.",
+      "behaviour": "An den grünen Spitzen sieht man, was in den angeblich tauben Resten steckt. Gibt man ihr einen Sack zurück, führt sie einen zu der Frau, die heute leer ausgegangen ist."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet leise auf den anderen ein. Am Ende traut sie sich doch noch, um etwas für sich zu bitten.",
+    "favouriteWord": "Wenn du magst.",
+    "tic": "Rollt bei einer Bitte ein Korn zwischen den Lippen, bis die Schale abgeht.",
+    "addressesInvestigatorAs": "guter Geist",
+    "sampleLines": [
+      "Halt ihn bitte am Ellbogen. Er schämt sich so, wenn er kleckert. Und sag mir, mit welcher Hand er isst.",
+      "Ein schlechtes Korn schwimmt oben. Das hier schwimmt bloß, weil ich’s noch festhalt.",
+      "Du darfst die Brille aufsetzen, wenn du magst. Ich möcht einmal wissen, wie klein ich für ihn bin."
+    ]
+  },
+  "voiceRules": {
+    "address": "guter Geist",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [],
+    "suffixes": [
+      "Wenn du magst.",
+      "Wärst du so gut?"
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Nimmt der Puppe die Brille ab. Weint beim Putzen so sehr, dass sie um ein trockenes Tuch bitten muss, und sagt dem Großvater durch den Fußboden, er dürfe das Blatt zerreißen.",
+  "patience": 8,
+  "capableOf": [
+    "curse",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:oliver-nettleby",
+      "cause": "Oliver legte dem Bund die Haferbestellung als gelungene Probe vor. Seitdem soll sie den Alten auch noch den Verkauf der strittigen Weide an den Kreidehof unterschreiben lassen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:phoebe-radlett",
+      "why": "Phoebe hat ihr nach dem Hagel den ersten Keim im zertretenen Korn gezeigt und gewartet, bis Ruth selber wieder hinsehen konnte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:matthew-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Großvater setzte die Brille auf, wenn er ihr einen Splitter ziehen musste. Auch bei der Puppe wartet sie immer noch auf sein „Gleich ist’s gut“."
+    },
+    {
+      "to": "villager:nathaniel-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Vater bringt ihr den saubersten Hafer für die Probe und nimmt abends das Tuch weg, auf dem nichts wächst."
+    },
+    {
+      "to": "villager:marian-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihrer Mutter möchte sie zum Erntedank den Hof schenken. Wie sie den Großvater dazu bringt, will sie ihr erst nach der Unterschrift sagen."
+    },
+    {
+      "to": "villager:roland-mowbray",
+      "kind": "family",
+      "strength": 3,
+      "note": "An Rolands Stiefeln fand sie vor der Aussaat Halme vom Brachstreifen. Den Bruder fragt sie lieber, ob er gut schläft."
+    },
+    {
+      "to": "villager:olive-mowbray",
+      "kind": "family",
+      "strength": 4,
+      "note": "Überlässt der kleinen Schwester die Spreu für die Gänsenester. Olive bringt ihr dafür jeden Abend eine Feder mit einer ordentlichen Spitze zum Schreiben."
+    },
+    {
+      "to": "villager:peter-mowbray",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der kleine Bruder stellt ihr beim Üben Großvaters Hände nach. Wenn ihm die Finger müde werden, darf er der Puppe vorlesen."
+    },
+    {
+      "to": "villager:daniel-eldred",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Daniel hat ihr gezeigt, wie man nach dem Speicherbrand den Geruch von Rauch aus dem Saatkorn kriegt. Ihm allein erzählt sie, wie wenig im Speicher geblieben ist."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "braut",
+      "kind": "object",
+      "name": "die Kornbraut mit der Brille",
+      "text": "Hat Großvaters eingefallenes Kinn und zwei Daumen an der rechten Hand. Einen hat Peter gemacht. Sie konnte sich nicht entschließen, welchen sie abnehmen sollte.",
+      "strength": 5
+    },
+    {
+      "id": "schwarm",
+      "kind": "animal",
+      "name": "die drei grauen Tauben",
+      "text": "Kamen zum ersten Mal, als sie nach dem Hagel auf dem Dach saß und die Halme aus der Rinne las. Eine frisst ihr aus dem Mund.",
+      "strength": 4,
+      "genus": "pl"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück ganz weiches Wildleder für Großvaters Brillengläser",
+    "favourAsk": "Lass dir unten die Haferbestellung zeigen und lies mir vor, wie der Großvater sich verabschiedet hat."
+  }
+}

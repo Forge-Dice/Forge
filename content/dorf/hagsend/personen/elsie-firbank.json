@@ -1,0 +1,139 @@
+{
+  "tier": "core",
+  "name": "Elsie Firbank",
+  "sex": "f",
+  "age": 37,
+  "trade": "Brieftaubenzüchterin",
+  "home": "Schlag im Wasserturm der Bahn",
+  "faction": "faction:bahnleute",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "heimatschlag",
+      "text": "Lieferte der Wache für Notrufe Tauben, deren Heimatschlag in Thomasins Hütte steht. Jede Bitte um Verstärkung erreicht zuerst die Schlammgemeinde. Als die Wache am Damm eintraf, war vom letzten Treffen nur noch ein Abdruck nackter Zehen da.",
+      "severity": 5,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:ben-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "herzbriefe",
+      "text": "Gibt Bess die Briefe zurück, die sie an ihren toten Mann schickt. Elsie befeuchtet den Rand mit Wasser aus dem Mühlgraben und streut Rost in den Umschlag. So soll die Frau glauben, der Zug brauche noch Zeit und sie könne warten.",
+      "severity": 3,
+      "knownBy": [
+        "villager:bess-dymond",
+        "villager:ambrose-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Eine Taube will nach Hause. Wenn der Wachtmeister die Fenster nicht offen hält, kann ich ihr schlecht im Fliegen den Weg erklären.",
+    "protects": "heimatschlag"
+  },
+  "quirks": [
+    {
+      "text": "Bindet jeder einzeln heimkehrenden Taube Trauerflor ans Bein. Bis der Partner wieder da ist, legt sie den ganzen Flugverkehr still.",
+      "behaviour": "Schwarzer Flor an einem Fuß widerlegt jede Behauptung, an diesem Nachmittag sei noch ein Notruf vom Turm abgegangen. Öffnet jemand die Klappe, schlägt Elsie die Sturmglocke."
+    },
+    {
+      "text": "Mischt für die Vögel der Wache rote Linsen ins Futter. Die Gemeindetauben bekommen nur graue, weil sich sonst beim Beten alle verfliegen.",
+      "behaviour": "In einem Nest voller roter Linsen findet sich eine Hülse für amtliche Nachrichten. Auf dem Boden vor Thomasins Hütte keimt dieselbe Sorte."
+    }
+  ],
+  "voice": {
+    "syntax": "Sagt erst, wer da ist, und fügt nach einer Weile den fehlenden Namen an.",
+    "favouriteWord": "Zu zweit.",
+    "tic": "Bietet zwischen den Sätzen die leere Hand als Landeplatz an.",
+    "addressesInvestigatorAs": "Heimkehrer",
+    "sampleLines": [
+      "Da bist du ja. Wo hast du denn den andern gelassen?",
+      "Wart noch einen Flügelschlag. Wenn ich jetzt das Fenster zumach, denkt sie, ich hab sie aufgegeben."
+    ]
+  },
+  "voiceRules": {
+    "address": "Heimkehrer",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Lass offen."
+    ],
+    "suffixes": [
+      "Immer zu zweit."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "violence",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Ruft nach allen fehlenden Partnern, bis ihre Stimme versagt. Öffnet dann statt des Fensters die kleine Falltür mit den eingesammelten Notrufen.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:bess-dymond",
+      "cause": "Bess hat einer Taube die Fahrkarte statt des Briefs angebunden. Seitdem fehlt die Täubin im Schlag."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:thomasin-bettany",
+      "why": "Thomasin hat am ersten Abend die Hütte so lange offen gelassen, bis der allerletzte Jungvogel da war."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:bess-dymond",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Hat ihren eigenen Mann auch am Bahnhof verloren. Will Bess mit einem Brief nach dem anderen bis zum nächsten Frühjahr halten."
+    },
+    {
+      "to": "villager:ben-blackett",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Ben bringt ihr die abgelösten Hülsen aus dem Schilf. Dafür gibt sie ihm die Ringe der ausgestorbenen Linien."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "paar",
+      "kind": "animal",
+      "name": "die Tauben Brot und Krume",
+      "text": "Kehren immer zu zweit zurück und warten auf der Fensterbank, bis sie beide mit derselben Hand berührt hat.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "turm",
+      "kind": "place",
+      "name": "die oberste Sprosse im Wasserturm",
+      "text": "Von hier hat sie zum letzten Mal ihren Mann auf dem Bahnsteig ausmachen können. Die Stelle für seine Tasche kennt sie besser als die für sein Gesicht.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Pfund rote Linsen im kleinen Leinensack",
+    "favourAsk": "Zähl die leeren Nester unter Thomasins Dach und bring mir den Ring mit dem roten Strich aus dem kleinsten."
+  }
+}

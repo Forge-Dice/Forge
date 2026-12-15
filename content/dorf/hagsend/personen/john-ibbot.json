@@ -1,0 +1,177 @@
+{
+  "tier": "core",
+  "name": "John Ibbot",
+  "sex": "m",
+  "age": 30,
+  "trade": "Eisschneider",
+  "home": "Eiskeller am Hechtloch",
+  "faction": "faction:moorleute",
+  "sect": "sect:fahrgaeste",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "taufrist",
+      "text": "Lagert seit dem letzten Frost einen gut erhaltenen Herrn im Eiskeller. Die Fahrgäste wollen ihn für die erste Klasse. John hat sich bei der Bergung als Vetter ausgegeben, dabei trug der Tote in der Brusttasche die genaue Anschrift seines Bruders. Die hat John mit eingefroren.",
+      "severity": 5,
+      "knownBy": [
+        "villager:bess-dymond",
+        "villager:louisa-kilvert",
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "doppelte-kuehlung",
+      "text": "Berechnet Gall die Kühlung des Fisches und seiner Schwester die Kühlung von Galls Bier. Beide zahlen für denselben Block. Die kleineren Eisstücke kommen aus der Kammer des Herrn, obwohl die Wirtin sie für die Bowle bestellt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:winifred-gall",
+        "villager:grace-ibbot"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das dritte Fach ist voll Schweinefleisch. Den Geruch stellst du dir vor. Lass die Tür zu, das kostet mich den Winter.",
+    "protects": "taufrist"
+  },
+  "quirks": [
+    {
+      "text": "Besteht bei Tauwetter auf Vorkasse für den Reisenden. Als erste Lieferung legt er dem Käufer ein tropfnasses Taschentuch auf den Tresen.",
+      "behaviour": "Im Saum steht das Zeichen der Wäscherei. Die Initialen lassen sich mit der Anschrift im Eis vergleichen. Gegen ein zu kleines Gebot wandert beides zurück in den Keller."
+    },
+    {
+      "text": "Schneidet vom ersten Frost einen ganzen Stuhl aus einem einzigen Block und nötigt die Kunden zum Sitzen, bis sie sich auf einen Preis geeinigt haben.",
+      "behaviour": "Auf dem Boden unter dem Stuhl bleibt der Schmutz vom letzten Rock zurück. Feine Messingspäne führen zur Käuferin aus dem Kloster."
+    }
+  ],
+  "voice": {
+    "syntax": "Gibt Anweisungen in der Länge eines Atemstoßes. Schreit Preise, auch in leeren Räumen.",
+    "favouriteWord": "Tür zu.",
+    "tic": "Pustet nach jedem Wort in die Fäuste und schaut, ob man es sehen kann.",
+    "addressesInvestigatorAs": "Frostbeule",
+    "sampleLines": [
+      "Ein Vorschuss, Frostbeule. Bis du bezahlt hast, krieg ich den Kerl in eine Tasse.",
+      "Tür zu. Der Herr liegt seit Januar und hat sich noch nicht einmal über die Luft beschwert."
+    ]
+  },
+  "voiceRules": {
+    "address": "Frostbeule",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Schnell jetzt."
+    ],
+    "suffixes": [
+      "Tür zu."
+    ],
+    "affixChance": 0.33,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Schiebt den Ermittler in die kalte Vorkammer und setzt sich auf die Klinke. Erst ein Vorschuss unterm Türblatt bringt ihn wieder auf die Beine.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:isaac-ibbot",
+      "cause": "Isaac fragt bei jedem Frühstück nach der Familie des unbekannten Herrn. Zuletzt stellte er dem Bruder das Gedeck eines Toten auf den Platz."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:bess-dymond",
+      "why": "Bess hat als Erste gefragt, ob der Herr eine Decke braucht. Ihr würde er auch ohne Anzahlung den Platz freihalten."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:bess-dymond",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Bess soll in den Laderaum. Er hat ihr versprochen, die Hutschachtel bei der ersten Kontrolle gleich neben den gut gekühlten Herrn zu stellen."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "feud",
+      "strength": 3,
+      "note": "Die Wirtin verlangt bei jedem Wetter einen ganzen Winter Eis für einen Sommerlohn. Seit der ersten Bowle lächelt er beim Liefern."
+    },
+    {
+      "to": "villager:lemuel-ibbot",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hat Großvaters Gräten beim letzten Frost in eine eigene Schublade gebettet. Das Fach des Gastes durfte er dafür nicht öffnen."
+    },
+    {
+      "to": "villager:grace-ibbot",
+      "kind": "family",
+      "strength": 3,
+      "note": "Grace bekommt jeden Morgen den saubersten Block. Die andere Seite vom Keller öffnet er vor der Schwester nicht mehr."
+    },
+    {
+      "to": "villager:isaac-ibbot",
+      "kind": "family",
+      "strength": 4,
+      "note": "Isaac kann die Fische im Eis noch nach dem Geburtstag auseinanderhalten. Bei dem Herrn wollte John keine zweite Meinung."
+    },
+    {
+      "to": "villager:kitty-ibbot",
+      "kind": "family",
+      "strength": 4,
+      "note": "Verschenkt an die Nichte die allerersten Blumen, die er im Herbst im Eis gefangen hat."
+    },
+    {
+      "to": "villager:louisa-kilvert",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Die Frau mit den Messingspänen hat den Herrn aus der dritten Kammer für eine etwaige Umbuchung bestellt. Er wartet auf die Anzahlung."
+    },
+    {
+      "to": "villager:reginald-melling",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Aus Sicht von Reginald Melling: John bekam einen Ochsen auf Borg. Dafür schuldet er Reginald noch vier Nächte Kühlung für die Geschworenen. Die erste verlangt Reginald seit Wochen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stuhl",
+      "kind": "object",
+      "name": "der Stuhl aus dem ersten Frost",
+      "text": "Innen sitzt ein Schilfhalm in der Luft wie der Zeiger einer Uhr. Er ist schon auf halb sechs heruntergetaut.",
+      "strength": 4
+    },
+    {
+      "id": "keller",
+      "kind": "place",
+      "name": "die dritte Kammer im Eiskeller",
+      "text": "Sein Bruder half ihm beim Ausheben. Ein schmaler Lichtspalt wirft mittags ein Kreuz auf die Stelle, an der er zuerst liegen wollte.",
+      "strength": 5
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Paar gefütterte Fäustlinge mit einzelnem Zeigefinger",
+    "favourAsk": "Geh zum Gepäckschalter und lass dir das zulässige Gewicht für eine Hutschachtel vorrechnen."
+  }
+}

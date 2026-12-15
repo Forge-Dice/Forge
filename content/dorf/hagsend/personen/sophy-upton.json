@@ -1,0 +1,159 @@
+{
+  "tier": "core",
+  "name": "Sophy Upton",
+  "sex": "f",
+  "age": 13,
+  "trade": "Chorsängerin",
+  "home": "Küsterhaus, Zimmer mit dem Harmonium",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "osterhandel",
+      "text": "Wechselte die Kollekte fürs neue Gesangbuch in Glasmurmeln und kaufte Nell sämtliche Orgelpausen bis Ostern ab. Im alten Buch hat sie über die Löcher, aus denen Kitty die Fische schnitt, weißes Papier geklebt. Vantry hat sich schon für die Neuanschaffung bedankt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:nell-bunce",
+        "villager:kitty-ibbot"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zugerufen",
+      "text": "Hat in einer Pause gehört, wie unter der letzten Bank ein Mann um Hilfe bat. Sagte den Leuten draußen, der Küster habe im Schlaf geredet. Vom Mann bekam sie später einen Brief für den Pfarrer. Sie übt an der Unterschrift das große B.",
+      "severity": 4,
+      "knownBy": [
+        "villager:selma-whitcombe"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das ist das neue Buch. Guck, hinten sind die Seiten noch ganz zusammengeklebt.",
+    "protects": "osterhandel"
+  },
+  "quirks": [
+    {
+      "text": "Niest jedes Mal in die bestellte Stille. Seit Wochen wünscht der Pfarrer ihr mitten im Lied gute Besserung. Sie wartet, bis er mit beiden Händen sein Buch hält.",
+      "behaviour": "Wünscht man ihr zuerst gute Besserung, setzt Vantry nicht ein. Dann hört man von der Empore her für einen Augenblick, was an der letzten Bank geflüstert wird."
+    },
+    {
+      "text": "Führt mit zwei aufgemalten Augen auf dem Handrücken eine strenge Aufsicht im Chor. Wenn sie selber was anstellt, dreht sie die Hand um.",
+      "behaviour": "Fragt man die Aufsicht statt Sophy, gibt sie mit tiefer Stimme Auskunft über jedes Vergehen, auch das eigene. Bei dem Brief zeigt der ausgestreckte Zeigefinger in den linken Ärmel."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht mit gespitztem Mund, als dürfte sie mitten im Lied kurz schwatzen. Die Aufsicht spricht im Befehlston.",
+    "favouriteWord": "Noch nicht!",
+    "tic": "Holt für ein Niesen Luft und schielt über die gefalteten Hände, wer alles wartet.",
+    "addressesInvestigatorAs": "Vorsänger",
+    "sampleLines": [
+      "Noch nicht! Erst muss er umblättern. Dann hat er keine Hand frei zum Zeigen.",
+      "Wenn du so laut Gesundheit sagst, hört doch keiner, ob er wieder klopft.",
+      "Die Aufsicht war da. Die hat alles gesehn. Mach mal deine Hand auf, ich zeig dir, wie man sie fragt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Vorsänger",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Pst, gleich."
+    ],
+    "suffixes": [
+      "Hatschi!"
+    ],
+    "affixChance": 0.21,
+    "forbiddenTags": [
+      "flirt",
+      "old",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Klappt das Gesangbuch auf und behauptet mit der tiefen Stimme der Aufsicht, für jede weiße Stelle müsse erst noch ein Vers erfunden werden. Die freie Hand schiebt den Brief in den Ärmel.",
+  "patience": 7,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:sylvia-upton",
+      "cause": "Mutter hat beim letzten Totenlied ihre schönste Pause für einen Witwer verbraucht. Sophy hat den Mann nachher allein auf der Treppe sitzen sehen. Die Murmel bekam sie auch nicht wieder."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nell-bunce",
+      "why": "Nell ließ ihr die Stille einmal umsonst, als sie selber mitsingen sollte und vor lauter Lampenfieber nur Luft holte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:theophilus-upton",
+      "kind": "family",
+      "strength": 5,
+      "note": "Großvater hört vom Hof aus zu, wenn sie übt. Seit sie den Brief hat, wartet sie mit der letzten Strophe, bis er wieder im Haus ist."
+    },
+    {
+      "to": "villager:sylvia-upton",
+      "kind": "family",
+      "strength": 5,
+      "note": "Wenn Mutter am Harmonium einschläft, zieht sie ihr die Schuhe aus. Das darf sonst keiner, auch wenn sie nicht festgeschlossen sind."
+    },
+    {
+      "to": "villager:simon-upton",
+      "kind": "family",
+      "strength": 5,
+      "note": "Onkel Simon übt mit ihr auf der Treppe das Niesen gegen den Glockenschlag. Einmal hat man sie noch unten auf dem Markt gehört."
+    },
+    {
+      "to": "villager:nell-bunce",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Die blauen Murmeln gelten für sonntags. Für die grüne darf Sophy am letzten Sonntag vor Ostern die Strophe selbst aussuchen."
+    },
+    {
+      "to": "villager:kitty-ibbot",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Hat die Fische im Buch nach Größe geordnet, damit Kitty sich für jede Schuld die richtige Flosse aussuchen konnte."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "aufsicht",
+      "kind": "object",
+      "name": "die kleine blaue Tintenflasche",
+      "text": "Onkel Simon hat einen Korken mit zwei Spitzen geschnitzt. Einmal aufdrücken, schon schaut die Aufsicht wieder.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "echo",
+      "kind": "place",
+      "name": "das Gewölbe über dem Chor",
+      "text": "Wenn sie sich beim Einsingen beeilt, hält der erste Ton noch, wenn der zweite kommt. So singt sie mit sich selbst im Duett.",
+      "strength": 4,
+      "genus": "n"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine grüne Glasmurmel mit einer Luftblase genau in der Mitte",
+    "favourAsk": "Stell dich am Sonntag unter die Empore und wünsch mir als Erster gute Besserung. Dann sag mir, was du gehört hast."
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "tier": "core",
+  "name": "Orpah Rudge",
+  "sex": "f",
+  "age": 36,
+  "trade": "Brauerin",
+  "home": "Brauhaus am unteren Mühlgraben",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "schankbier",
+      "text": "Schickt Gall seit einem Jahr die Fässer, die sie früher zum Essigmann rollen ließ. Im Streit um den Preis hatte Gall ihr an den Kopf geworfen, für eine einzige Fahrkarte hätte sie das ganze Rezept von Rhoda haben können. Wallace bringt das schale Bier noch an den Gemeinderat. Seit Orpah das weiß, nimmt sie einen Schilling mehr.",
+      "severity": 3,
+      "knownBy": [
+        "villager:rhoda-rudge",
+        "villager:wallace-sproat"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "kupfer",
+      "text": "Vater hat jeder Tochter einen Braukessel hinterlassen. Orpah ließ den kleineren noch in der Trauerwoche verkaufen. Der Schwester zeigte sie den grünen Rand eines alten Waschtopfs als letzten Rest ihres Erbes. Mit dem Erlös hat sie das Brauhaus schuldenfrei gemacht.",
+      "severity": 4,
+      "knownBy": [
+        "villager:percival-musgrove"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Durch den Kessel meiner Schwester konntest du Zeitung lesen. Mit dem Grünspan allein hätt ich das Dach streichen können.",
+    "protects": "kupfer"
+  },
+  "quirks": [
+    {
+      "text": "Gibt jedem guten Fass vor der Abfahrt ein Küsschen auf den Spund. Bei der Ware für Gall spuckt sie den Probeschluck durchs Loch zurück und macht sich den Mund an der Schürze sauber.",
+      "behaviour": "Beim Küssen hinterlässt sie vom Kosten zwei feuchte Halbmonde im Malzstaub. Lässt man Gall den Wagen vor der Abfahrt besichtigen, dreht Orpah schleunigst die geküssten Spunde zur Wand."
+    },
+    {
+      "text": "Stellt für jeden verstorbenen Kunden eine volle Flasche auf den Kaminsims. Wer sein Erbe antritt, muss die Hälfte austrinken. Die andere gehört dem Toten.",
+      "behaviour": "Vaters Flasche ist noch randvoll. Lässt man sich von Orpah erklären, wie das mit zwei Erbinnen geht, holt sie ein zweites Glas. Rhoda habe ihren Anteil noch nicht gesehen, sagt sie. Dann stellt sie beide Gläser wieder weg."
+    }
+  ],
+  "voice": {
+    "syntax": "Sagt kühl, was der andere bestellt hat. Nennt den Preis erst, wenn der schon geschluckt hat.",
+    "favouriteWord": "Ab Hof.",
+    "tic": "Stellt das leere Probierglas genau in den feuchten Ring des vorigen zurück.",
+    "addressesInvestigatorAs": "Herr Besteller",
+    "sampleLines": [
+      "Mild hast du gesagt. Von frisch war keine Rede.",
+      "Ab Hof ein Schilling weniger. In deinem Fall musst du den Hof dann auch verlassen.",
+      "Die Wirtin hat sich noch nie beschwert. Die lässt ihre Gäste vorkosten."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Besteller",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Erst kosten."
+    ],
+    "suffixes": [
+      "Ab Hof."
+    ],
+    "affixChance": 0.22,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Kippt den Waschtopf um und erklärt die kleinen Füße am Boden zu den Stümpfen eines Braukessels. Will dem Ermittler den grünen Rand zur Begutachtung gleich mitgeben.",
+  "patience": 6,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:rhoda-rudge",
+      "cause": "Für Vaters Rezept hätte Rhoda ein eigenes Haus verlangen können. Sie wollte bloß die Fahrkarte. Orpah lässt sie seit dem Streit nicht mehr ausreden, wenn sie sagt, für wen."
+    },
+    {
+      "with": "villager:winifred-gall",
+      "cause": "Die Wirtin hat ihr beim Feilschen den ersten Vers von Vaters Braulied vorgesungen. Den bekam zu Hause nur zu hören, wer einmal das Brauhaus haben sollte."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:percival-musgrove",
+      "why": "Percival hat den Kessel im Fass vom Hof gerollt. Als die Wache an die Dauben klopfte, wurde er kreidebleich. Seither gibt Orpah an, sie habe die Fuhre selbst besorgt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:rhoda-rudge",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die kleine Schwester schob früher beim Brauen einen Schemel neben ihren. Orpah hebt ihn immer noch auf. Der dritte Fuß ist inzwischen ein Stück Eichenholz vom großen Bottich."
+    },
+    {
+      "to": "villager:wallace-sproat",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Gibt dem Kellermeister die sauren Fässer. In den zurückgeschickten Spund ritzt er ihr den ältesten Jahrgang, auf den die Herren am Tisch getippt haben."
+    },
+    {
+      "to": "villager:percival-musgrove",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Schuldet dem Fassbinder für den heimlichen Abtransport des Kupferkessels eine Woche Arbeit. Er will, dass sie mit ihm den Grund des Mühlteichs nach weiteren Fassreifen absucht."
+    },
+    {
+      "to": "villager:percival-musgrove",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Aus Sicht von Percival Musgrove: Schuldet der Brauerin sechs volle Fässer zum Ersatz für die verkürzten. Bis zur Lieferung hängt sein bester Hobel bei ihr im Brauhaus."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kelle",
+      "kind": "object",
+      "name": "die Schöpfkelle mit den zwei Griffen",
+      "text": "Vater hatte ihr und Rhoda je einen Griff angesetzt, als beide die volle Kelle noch nicht allein halten konnten. Orpah schöpft noch immer auf ihrer Seite.",
+      "strength": 5
+    },
+    {
+      "id": "kuehlung",
+      "kind": "place",
+      "name": "der kalte Absatz am Mühlgraben",
+      "text": "Auf dem Stein kühlten die Mädchen im Sommer nach der Arbeit die Fußsohlen. An den Hitzetagen stellt sie zwei Paar Schuhe oben hin, damit keiner herunterkommt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Steintopf Heidehonig mit einem großen Stück Wabe darin",
+    "favourAsk": "Bestell bei Gall das älteste Bier im Keller und lass die Herren den Jahrgang sagen, bevor du den Krug herumreichst."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "tier": "core",
+  "name": "Jonathan Laverick",
+  "sex": "m",
+  "age": 35,
+  "trade": "Steinbrecher",
+  "home": "Schlafbaracke über der Nordwand des Steinbruchs",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "fremde-schicht",
+      "text": "Ließ sich im Bruch unter dem Namen eines verstorbenen Torfstechers anwerben. Als Jonathan Laverick schuldet er der Witwe seines alten Vorarbeiters drei Jahre Lohn für die verschwundene Sterbekasse. Unter dem fremden Namen schickt er jetzt die Hälfte an die alte Mutter des Torfstechers.",
+      "severity": 5,
+      "knownBy": [
+        "villager:josephine-kershaw",
+        "villager:lawrence-jopling",
+        "villager:lucy-haxby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "sterbekasse",
+      "text": "Hat die gemeinsame Sterbekasse der Steinbrecher am alten Arbeitsort für eine Überfahrt nach Übersee ausgegeben. Am Kai gab er das Billet einer Frau aus Mercys Badestube. Als er zurückkam, hatte die Witwe des Vorarbeiters schon den Sarg verkaufen müssen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:ambrose-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Name steht am Brett, der Name steht im Buch, die Mutter sagt ihn selber zu mir. Welchen brauchst du noch?",
+    "protects": "fremde-schicht"
+  },
+  "quirks": [
+    {
+      "text": "Lässt sich an jedem Zahltag von der alten Frau die Haare schneiden wie ihrem Sohn. Vor dem Spiegel weinen sie beide, bis sie sich für die nächste Schicht wieder ähnlich sehen.",
+      "behaviour": "Unter dem Rahmen steckt das Bild, nach dem die Mutter schneidet. Auf dem Foto fehlt dem Sohn das linke Ohrläppchen. Jonathan bittet sie vor jedem Besuch, die Strähnen darüber lang zu lassen."
+    },
+    {
+      "text": "Schiebt beim Appell dem Nachbarn einen Knopf zu, damit der bei der richtigen Silbe niest. Dann braucht er auf keinen der beiden Vornamen zu antworten.",
+      "behaviour": "Wird die Reihe von hinten aufgerufen, kommt der Knopf zu spät. Er dreht sich für einen Augenblick nach einem ganz anderen Ruf um."
+    }
+  ],
+  "voice": {
+    "syntax": "Sagt zu jedem Aufruf ja. Alles Weitere passt in den Rest eines Atemzugs.",
+    "favouriteWord": "Anwesend.",
+    "tic": "Fährt mit dem Handrücken den frisch geschnittenen Nacken entlang.",
+    "addressesInvestigatorAs": "Schichtführer",
+    "sampleLines": [
+      "Anwesend. Wie am Montag. Du kannst im Buch den Strich gerade runterziehen.",
+      "Man kann zwei Mütter haben. Bloß beim Zahltag muss man sich entscheiden."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schichtführer",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Anwesend."
+    ],
+    "suffixes": [
+      "Wie gehabt."
+    ],
+    "affixChance": 0.21,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Lässt am Ausfalltor sein Bündel fallen und läuft zur Pfahlhütte der alten Frau. In seiner Kappe steckt ein halb geschriebener Brief an die Witwe seines Vorarbeiters.",
+  "patience": 5,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:lawrence-jopling",
+      "cause": "Er hat bei der alten Frau nachgefragt, was Lawrence ihr eigentlich gibt. Sie kannte nicht einmal den Namen des Egelmanns."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:josephine-kershaw",
+      "why": "Nur Josephine kann die beiden Zahlungen so aufteilen, dass die alte Frau die richtige Hälfte und einen vollständigen Namen mit heimnimmt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:lawrence-jopling",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Lawrence besorgte den Lohnstempel. Dass die alte Frau in der ganzen Zeit nie krank war, hat sie ihm beim letzten Haarschnitt erzählt."
+    },
+    {
+      "to": "villager:lucy-haxby",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Lucy setzte ihn ohne Bedenken zu den Männern, die für ihr Wasser nichts zahlen. Für sie trägt er jede zweite Fuhre den Hang hinauf."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "spiegel",
+      "kind": "object",
+      "name": "der kleine Spiegel zum Aufklappen",
+      "text": "Hatte Platz für zwei Gesichter, als er noch nicht gebrochen war. Die Mutter trägt die zweite Hälfte in der Schürze.",
+      "strength": 5
+    },
+    {
+      "id": "bank",
+      "kind": "place",
+      "name": "die Ruhebank über der Nordwand",
+      "text": "Hier tauscht er vor dem Abstieg die beiden Mützen und liest die Briefe mit seinem eigenen Namen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein sauberes Handtuch mit einem schwarzen eingewebten Strich",
+    "favourAsk": "Lass die alte Frau das Haar auf dem Bild teilen und sag mir, wo der Scheitel vor dem letzten Zahltag lag."
+  }
+}

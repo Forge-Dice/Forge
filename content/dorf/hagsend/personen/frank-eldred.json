@@ -1,0 +1,174 @@
+{
+  "tier": "core",
+  "name": "Frank Eldred",
+  "sex": "m",
+  "age": 55,
+  "trade": "Kesselflicker",
+  "home": "Waschhaus hinter dem Lokschuppen",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "feiertag",
+      "text": "Ließ seinen Gesellen im alten Kessel ersticken. Hatte den Mann noch klopfen hören und den Werkmeister zum Mittagessen eingeladen. Der Geselle wollte der Bahn die Abrechnung für vier nie ausgeführte Reparaturen bringen. Frank berechnete für die Bergung doppelten Feiertagslohn.",
+      "severity": 5,
+      "knownBy": [
+        "villager:eliza-eldred",
+        "villager:daniel-eldred"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "bleisiegel",
+      "text": "Verschloss für seinen Bruder die leeren Kornsäcke mit Plomben aus der Lokwerkstatt. Edwin lieh ihm das Siegel für eine einzige Garnitur. Frank setzte es dreimal ein.",
+      "severity": 4,
+      "knownBy": [
+        "villager:daniel-eldred",
+        "villager:edwin-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "lehrgeld",
+      "text": "Hat James die längst besetzte Lehrstelle angeboten. Als Anzahlung ließ er sich das Stimmrecht des Jungen bei der Wahl zum Streikrat übertragen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:annie-eldred",
+        "villager:james-gawber"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Den Gesellen hab ich erst gesucht, als beim Essen einer den Löffel zu viel hingelegt hat. Vorher war Ruhe im Kessel.",
+    "protects": "feiertag"
+  },
+  "quirks": [
+    {
+      "text": "Fragt vor jedem Auftrag in den Kessel, ob noch jemand drin ist. Das Nein für den Gesellen ruft er selber hinterher.",
+      "behaviour": "Antwortet ihm eine zweite Stimme von hinten, lässt er den Hammer fallen und läuft zur Luke, an der der Tote zuletzt klopfte."
+    },
+    {
+      "text": "Hat sich an der hinteren Werkbank ein kleines Standesamt für Bleche eingerichtet. Verheiratet vor dem Löten die Flicken mit ihren Kesseln, mit Datum und zwei Zeugen.",
+      "behaviour": "In seinem Traubuch fehlen ausgerechnet die vier Verbindungen auf der alten Rechnung. Fragt man nach den Zeugen, schickt er einen zum Friedhof."
+    }
+  ],
+  "voice": {
+    "syntax": "Nennt den Satz für die Arbeit zuerst. Mit jedem Einwand wird der Satz kürzer und der Preis höher.",
+    "favouriteWord": "Zuschlag.",
+    "tic": "Spricht bei der Gegenrede für den Gesellen in die hohle Faust.",
+    "addressesInvestigatorAs": "Meister vom Amt",
+    "sampleLines": [
+      "Fürs Öffnen sechs. Zumachen geht heut aufs Haus.",
+      "Hat’s geklopft? Nein. Gut, dann krieg ich den Zuschlag fürs Nachsehen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister vom Amt",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Vertragsgemäß."
+    ],
+    "suffixes": [
+      "Zuschlag."
+    ],
+    "affixChance": 0.22,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Treibt den Ermittler mit der Schulter in die Kesselöffnung und schreit ins Blech, bis dem anderen die Ohren klingen. Die Rechnung stopft er sich in die Weste.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": true,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:eliza-eldred",
+      "cause": "Eliza hat seine Antwort aus dem Kessel nachgemacht, bis ein Bahnmann zum Nachsehen kam."
+    },
+    {
+      "with": "villager:frederick-forster",
+      "cause": "Der Junge verstand genug vom Rechnungslesen, um im Hof laut nach den vier Kesseln zu fragen."
+    },
+    {
+      "with": "villager:james-gawber",
+      "cause": "James hat bei der nächsten Rede vor den Knechten den Preis einer Lehrstelle ausgerufen und seinen Namen dazugesagt."
+    },
+    {
+      "with": "villager:luke-haxby",
+      "cause": "Luke legte die Wange an den Kessel und klopfte dem Meister das letzte Zeichen des Gesellen vor. Zwei vom Gericht hörten zu."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:daniel-eldred",
+      "why": "Wenn Daniel den Mund hält, sind die Säcke mit dem Feuer fort. Frank hat ihm die erste Nacht am Zuber die Hand gereicht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:edwin-blackett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Brauchte Edwins Plombe bis zum Morgen. Hat sie zurückgegeben, noch ehe der erste gefüllte Sack zur Darre kam."
+    },
+    {
+      "to": "villager:annie-eldred",
+      "kind": "family",
+      "strength": 3,
+      "note": "Mutter hat ihn am Feiertag zweimal zum Essen gerufen. Er gibt ihr die neuen Kessel nur zum Einkaufspreis."
+    },
+    {
+      "to": "villager:eliza-eldred",
+      "kind": "family",
+      "strength": 2,
+      "note": "Zahlt seiner Schwester die Miete. Den Morgen, an dem sie einmal nicht kassiert, fürchtet er mehr als die Wache."
+    },
+    {
+      "to": "villager:daniel-eldred",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ließ für den kleinen Bruder das alte Siegel aus der Werkstatt kommen. Die Rechnung hat er ins Ofenloch gesteckt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "traubuch",
+      "kind": "object",
+      "name": "das kleine Traubuch der Bleche",
+      "text": "Zwischen den ersten Reparaturen hat der Geselle die einzige Zeichnung von Franks Händen hinterlassen. Die Brandnarben hat er ihm weggelassen.",
+      "strength": 5
+    },
+    {
+      "id": "kessel",
+      "kind": "place",
+      "name": "der große Kessel im Waschhaus",
+      "text": "Von der Arbeitsbühne bis in den Boden eine Stimme lang. Morgens hört er nach, ob seine eigene unten noch so klingt wie früher.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Fläschchen feines Maschinenöl mit langem Schnabel",
+    "favourAsk": "Bring den Lohnzettel für den Bergungstag zum Postmeister und lass dir den Wochentag bestätigen."
+  }
+}

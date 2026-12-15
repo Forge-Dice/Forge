@@ -1,0 +1,173 @@
+{
+  "tier": "core",
+  "name": "Patience Melling",
+  "sex": "f",
+  "age": 72,
+  "trade": "Wurstmacherin",
+  "home": "Hinterstube der Fleischerei am Mühlplatz",
+  "faction": "faction:muehle",
+  "sect": "sect:witwenwache",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "badetag",
+      "text": "Suchte mit Mercy den Zahltag aus, an dem ihr Mann zum letzten Mal baden ging. Bestellte für den Fuhrmann die Zwiebelsuppe und legte ihm das frische Hemd hin. Als er den Teller selbst in die Küche trug, hätte sie ihm noch absagen können. Sie ging nach Hause und ließ Mercy mit ihm allein.",
+      "severity": 5,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "heimlohn",
+      "text": "Nahm den letzten Fuhrlohn ihres Mannes aus der Tasche des nassen Rocks. Die Quittung hat sie über dem Herd getrocknet, das Kreuz ihres Mannes weggeschabt und den Lohn als Witwe noch mal kassiert. Als man dem Stallknecht auch noch Jemimas fehlenden Beutel anrechnete, hängte sie ihm aus Scham ein ganzes Schwein vor die Tür.",
+      "severity": 4,
+      "knownBy": [
+        "villager:jemima-latchford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "falscher-eid",
+      "text": "Hat ihrem Sohn den Satz über den gestohlenen Ochsen vorgesprochen, auf den Reginald später schwor. Vor dem Gericht stand der Viehhändler. Das Tier hing längst in ihrer Räucherkammer. Sie kennt noch das Gewicht von jedem Stück.",
+      "severity": 4,
+      "knownBy": [
+        "villager:reginald-melling",
+        "villager:nicholas-melling"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Am Zahltag hat er immer gebadet. Woher sollt ich wissen, dass ich diesmal das Hemd wieder mit heimkrieg, wie ich’s gefaltet hab?",
+    "protects": "badetag"
+  },
+  "quirks": [
+    {
+      "text": "Füllt am Zahltag eine Blutwurst genau so lang wie der Gürtel ihres Mannes. In der Badestube kriegt jede Frau eine Scheibe. Den Abschnitt an der Schnalle beansprucht sie selbst.",
+      "behaviour": "Legt man den Gürtel daneben, kommt es an jedem Loch zu einer kleinen Pause. Da nennt sie die Frau, für die das Stück bestimmt ist. Eine Portion nimmt sie jedes Mal wieder mit nach Hause."
+    },
+    {
+      "text": "Lässt die Kunde von einer Verlobung erst gelten, wenn beide bei ihr ein Stück Wurst am selben Ende angegessen haben. Bis dahin räuchert sie den Rest über dem Herd.",
+      "behaviour": "Oben hängen zwei Würste mit Rachels Biss und zwei verschiedenen Bindfäden. Fragt man nach den Farben, zeigt Patience die Schürzen der Männer, aus denen sie die Fäden gezogen hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht die Leute einzeln an, auch wenn sie in einer vollen Stube steht. Wartet mit dem nächsten Satz, bis einer geschluckt hat.",
+    "favouriteWord": "Nimm hin.",
+    "tic": "Schiebt vor jeder Antwort den obersten Schürzenknopf durch ein anderes Loch.",
+    "addressesInvestigatorAs": "Kostgänger",
+    "sampleLines": [
+      "Nimm hin. Wenn du noch was auf dem Herzen hast, kaust du erst fertig.",
+      "Er hat den Teller bis in die Küche getragen. In fünfundvierzig Jahren ein einziges Mal. Ausgerechnet da.",
+      "Du willst wissen, wie lang ich mit ihm verheiratet war? Halt das Ende fest, ich hol den Gürtel."
+    ]
+  },
+  "voiceRules": {
+    "address": "Kostgänger",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Teller her."
+    ],
+    "suffixes": [
+      "Nimm hin."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Ruft jede Frau, die an dem Abend mitgegessen hat, einzeln bei ihrem Vornamen. Schlägt den leeren Teller auf den Tisch und will von jeder hören, wann sie an ihrer Stelle aufgestanden wäre.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:victoria-woolgar",
+      "cause": "Hat der Witwenwache eine Geschichte über den Schuhhändler aufgetischt und seiner Witwe das Geld für die gestohlenen Stiefel abgenommen. Patience hat der Frau für den nächsten Zahltag den Platz an der Schnalle angeboten."
+    },
+    {
+      "with": "villager:nicholas-melling",
+      "cause": "Ihr Enkel hat für die fremde Brautkammer die Räucherkammer als Sicherheit angegeben. Seit der ersten Mahnung verlangt der Hauswirt bei ihr jeden Morgen einen Schinken auf Abschlag."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:mercy-heskett",
+      "why": "Sie tat, was Patience sich selber nicht zutraute. Zur Wache würde Patience notfalls allein gehen und auf das frische Hemd schwören, dass sie ihn selber unter Wasser hielt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:reginald-melling",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Sohn hält nachts Gericht. Sie setzt ihm den Teekessel schon auf, wenn der erste Geschworene aus der Kühlung kommt."
+    },
+    {
+      "to": "villager:nicholas-melling",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der Enkel kriegt von ihr jeden Morgen genau ein Kalbsherz. Sie hat ihm einmal gezeigt, wie man es teilt. Für wen, hat er ihr erst beim zweiten Heiratsantrag gesagt."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Den Zahltag haben sie zusammen ausgesucht. Mercy nahm die Badmarke in Empfang. Patience hat das nie getragene Hemd noch im Schrank."
+    },
+    {
+      "to": "villager:edith-scrope",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Edith hat die Zwiebeln für die Suppe geschnitten und Patience eine halbe hingelegt. Die war für den Fall, dass sie am Morgen vor der Wache keine Träne herausbrachte."
+    },
+    {
+      "to": "villager:jemima-latchford",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Für den unschuldig beschuldigten Stallknecht legen sie zusammen. Patience muss noch einen ganzen Fuhrlohn beisteuern, von dem Jemima allein weiß."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schnalle",
+      "kind": "object",
+      "name": "die Schnalle vom Fuhrmannsgürtel",
+      "text": "Seit dem Bad geht der Dorn leicht. Patience hat ihn am ersten Abend vor dem Herd so lange auf und zu gemacht, bis sie sich an das Geräusch gewöhnt hatte.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "kochstelle",
+      "kind": "place",
+      "name": "die Bank an Mercys Herd",
+      "text": "Passt für drei. Zum ersten Mal haben sie hier mit Edith zu Abend gegessen, ohne bei jedem Schritt vor der Tür die Löffel hinzulegen.",
+      "strength": 5,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein schwerer weißer Suppenteller mit einer Rille für den Löffel",
+    "favourAsk": "Lass die Witwe des Schuhhändlers durch die Hintertür der Badestube herein und setz sie an meinen Platz, bevor Victoria kommt."
+  }
+}

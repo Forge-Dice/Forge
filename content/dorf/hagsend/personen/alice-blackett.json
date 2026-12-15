@@ -1,0 +1,154 @@
+{
+  "tier": "core",
+  "name": "Alice Blackett",
+  "sex": "f",
+  "age": 7,
+  "trade": "Kind der Telegrafistin",
+  "home": "Dienstwohnung über dem stillgelegten Telegrafenamt",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "schleife",
+      "text": "Stopfte die Amtsglocke mit ihrer Sonntagsschleife aus, damit Mutter den Prinzen zu Ende vorliest. Der Bote aus der Wachstube musste bis zum Morgen warten. Auf dem Zettel stand, man solle die Tore vom Armenhaus bewachen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:ben-blackett",
+        "villager:cecily-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "prinzensuche",
+      "text": "Gibt alle Prinzen aus den abgebrochenen Geschichten als vermisst an. Für den mit den goldenen Knien ließ Vantry schon beten. Im Suchbuch der Wache hat er jetzt den Platz eines wirklich vermissten Knechts.",
+      "severity": 3,
+      "knownBy": [
+        "villager:hosea-vantry",
+        "villager:emmie-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Wenn der Prinz dran ist, sind in London alle ganz still. Die wollen ja auch das Ende hören.",
+    "protects": "schleife"
+  },
+  "quirks": [
+    {
+      "text": "Schiebt dem Pfarrer nach jedem halben Märchen ein neues Suchbild unter die Tür. Der Prinz trägt immer den Hut, der beim Abbruch im Amt hing.",
+      "behaviour": "Erkennt man den Hut auf dem Bild, lässt sich der Besucher bestimmen, bei dem die Mutter zu lesen aufhörte."
+    },
+    {
+      "text": "Stellt am Frühstückstisch ein umgedrehtes Ei für jedes noch offene Ende auf. Wer eins aufklopft, muss das Märchen fertig erzählen.",
+      "behaviour": "Ein gutes Ende tauscht sie gegen eine verrutschte Seite. Auf der Rückseite schlägt die Schrift der amtlichen Nachricht durch."
+    }
+  ],
+  "voice": {
+    "syntax": "Fragt sich von einem Satz zum nächsten und hilft bei langen Wörtern mit der ersten Silbe.",
+    "favouriteWord": "Und dann?",
+    "tic": "Hält mit dem kleinen Finger im Buch die Stelle frei.",
+    "addressesInvestigatorAs": "Vorleser",
+    "sampleLines": [
+      "Und dann? Da ist ja noch Platz, guck, bis ganz unten.",
+      "Wenn du auch aufhörst, muss ich dich beim Pfarrer melden. Hat er selber gesagt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Vorleser",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Es war einmal."
+    ],
+    "suffixes": [
+      "Und dann?"
+    ],
+    "affixChance": 0.21,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt die Schleife mit beiden Händen aus der Glocke, setzt sich unter den Tisch und sagt dort auch den Namen des vermissten Knechts.",
+  "patience": 9,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:emmie-ackroyd",
+      "cause": "Emmie hat den Pfarrer gefragt, ob der Prinz schon im Rechenbuch vorkomme. Jetzt soll Alice seine Jahre vorrechnen."
+    },
+    {
+      "with": "villager:fanny-forster",
+      "cause": "Fanny hat den Prinzen mit den Goldknien für ein Gruppenbild aus dem Buch ausgeschnitten. Jetzt kommt er in der Geschichte nicht mehr vor."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ben-blackett",
+      "why": "Ben hat ihr den Knoten beigebracht, mit dem man sogar ein Klingeln festhalten kann."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Er hat dem Prinzen in der Fürbitte einen Platz neben der Königin gegeben. Sie hebt ihm die Seite mit den Knien auf."
+    },
+    {
+      "to": "villager:cecily-blackett",
+      "kind": "family",
+      "strength": 5,
+      "note": "Im Märchen darf Mutter die Königin sein. Bloß nicht wieder der alte Direktor."
+    },
+    {
+      "to": "villager:edwin-blackett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Bei Onkel Edwin darf sie die klingelnde Bettstelle als Postkutsche benutzen."
+    },
+    {
+      "to": "villager:dorcas-blackett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Wenn Dorcas auf dem Dach winkt, weiß sie, wo die Prinzessin geblieben ist."
+    },
+    {
+      "to": "villager:ben-blackett",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Bruder kriegt am Sonntag die Eierspitzen. Er ist der Einzige, der noch Platz für neue Märchen lässt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "seite",
+      "kind": "object",
+      "name": "die letzte Seite vom Prinzenbuch",
+      "text": "Noch ungefaltet. Mutter und Tochter wollen sie zusammen aufschneiden, wenn es einen ganzen Abend lang still bleibt.",
+      "strength": 5
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Blatt Goldpapier für die Knie vom Prinzen",
+    "favourAsk": "Lies mir die Geschichte am Fenster bis zum letzten Wort vor, auch wenn die Glocke geht."
+  }
+}

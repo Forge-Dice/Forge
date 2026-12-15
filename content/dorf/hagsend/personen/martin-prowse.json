@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "Martin Prowse",
+  "sex": "m",
+  "age": 27,
+  "trade": "Dammmaurer",
+  "home": "Anbau am Schleusenhaus",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "abt",
+      "text": "Hat die Grabplatte eines Abtes aus dem Kreuzgang in den Damm gemauert. Das erstaunlich gut erhaltene Bein darunter nahm er mit. Leonard strich den Abt aus dem Verzeichnis und berechnete der Mühle zwei Fuhren. Martin gab für die zweite Platte ein anderes Todesjahr an. Jetzt stehen in Huberts Schulheft beide Jahre beim selben Abt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:leonard-kilvert",
+        "villager:cuthbert-marl",
+        "villager:hubert-kilvert"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "probe",
+      "text": "Fand unter den gesprungenen Blöcken einen mit zwei Nummern. Die eine steht auf seiner Rechnung für erstklassigen Stein, die andere auf einer Lieferung Ausschuss. Er hat das Stück für einen Wochenlohn an Hester zurückgegeben. Seither müssen die anderen Maurer den angeblich zu schlechten Mörtel aus eigener Tasche ersetzen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hester-haxby",
+        "villager:harold-haxby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das ist eine gewöhnliche Bodenplatte. Im Kreuzgang lagen sie alle so, mit der glatten Seite nach oben. Darunter war bloß Sand.",
+    "protects": "abt"
+  },
+  "quirks": [
+    {
+      "text": "Zieht dem Abt, sobald der Pegel steigt, einen trockenen Strumpf an. Meistens einen von denen, die Miles sucht. Für den großen Zeh schneidet er ein Loch, damit er die Farbe prüfen kann.",
+      "behaviour": "Lässt man die Hündin vom Kreidehof am Gegenstück schnuppern, führt sie einen ans Fußende von Martins Bett. Solange er drinliegt, schauen unten zwei rechte Füße heraus."
+    },
+    {
+      "text": "Legt nach Feierabend das Ohr an die Dammwand und reicht jedem Stein, der hohl klingt, einen Löffel warmen Kalk. Für den Abt nimmt er einen aus Silber.",
+      "behaviour": "Folgt man dem Silberlöffel, findet man die Grabplatte. Wischt man den Kalk vom Stiel, stehen da untereinander beide Liefernummern des gesprungenen Steins."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet mit einem abwesenden Dritten und bittet den Zuhörer, ihm bei der Pflege zu helfen. Senkt bei Beschwerden die Stimme.",
+    "favouriteWord": "So besser?",
+    "tic": "Wärmt die Hand durch Anhauchen, bevor er Stein oder Haut berührt.",
+    "addressesInvestigatorAs": "Pfleger",
+    "sampleLines": [
+      "Fühl mal hier. Der rechte ist kalt. Mit dem linken bin ich leider nicht bekannt.",
+      "So besser? Ich frag ihn jeden Abend. Wenn ich mal eine Antwort krieg, schläfst du bei mir.",
+      "Vorsichtig an der Ferse, Pfleger. Das ist noch seine erste."
+    ]
+  },
+  "voiceRules": {
+    "address": "Pfleger",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Sachte aufsetzen."
+    ],
+    "suffixes": [
+      "So besser?"
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Wickelt das Bein in seine Arbeitsjacke und läuft zum Kreuzgang zurück. Im Gewölbe findet er das Grab nicht mehr und ruft nach Hubert, der ihm die fehlende Jahreszahl vorlesen soll.",
+  "patience": 7,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:harold-haxby",
+      "cause": "Haxby lässt ihn in jedem Gutachten als Kalkdieb dastehen. Beim ersten Lohnabzug hat der Meister ihm vor allen die weiße Schürze als Beweis ausgeschüttelt."
+    },
+    {
+      "with": "villager:miles-prowse",
+      "cause": "Miles schickte die Hündin in seine Kammer. Der ganze Mahlboden sah zu, wie sie mit einer Socke im Maul um die Wette zogen. Martin musste erklären, warum er hinterher fünf Zehennägel einzusammeln hatte."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:hubert-kilvert",
+      "why": "Der Junge hat die ganze Inschrift für ihn abgeschrieben und am Schluss noch „Gute Besserung“ dazugesetzt. Die falsche Jahreszahl will Martin vor dem Pfarrer auf sich nehmen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:owen-prowse",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seinem Vater zuliebe hat er den alten Wasserstrich mit frischem Kalk zugestrichen. Bei Regen kommt die Zahl wieder durch."
+    },
+    {
+      "to": "villager:rebecca-prowse",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter hat ihm für das Floß einen Sitz versprochen. Auf die Frage, ob man einen Geistlichen mitnehmen dürfe, hat sie Platz für ein weiteres Bein gemacht."
+    },
+    {
+      "to": "villager:miles-prowse",
+      "kind": "family",
+      "strength": 4,
+      "note": "Früher teilten sie ein Paar Stiefel. Martin hat beim Schuster schon nachgefragt, ob man statt des dritten Stiefels auch bloß einen Schuh bestellen könnte."
+    },
+    {
+      "to": "villager:polly-prowse",
+      "kind": "family",
+      "strength": 3,
+      "note": "Die Schwester nimmt ihn manchmal auf dem leeren Wagen heim. Für den Abt hat sie ihm einen halben Fahrpreis angeboten."
+    },
+    {
+      "to": "villager:leonard-kilvert",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Der Hüter hat den Namen entfernt, Martin dafür die zweite Fuhre quittiert. Bei der ersten saßen sie nebeneinander auf der Platte."
+    },
+    {
+      "to": "villager:hester-haxby",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Für die Rückgabe des Steins mit den zwei Nummern zählte sie ihm einen Wochenlohn auf den Handrücken. Er hat vorher beide Nummern in den Stiel des silbernen Löffels geritzt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "bein",
+      "kind": "object",
+      "name": "das rechte Bein des Abtes",
+      "text": "Der kleine Zeh liegt über dem vierten. Martin hat zeitlebens geglaubt, das sei in seiner Familie erblich. Seit dem Fund würde er gern den Stammbaum sehen.",
+      "strength": 5
+    },
+    {
+      "id": "nische",
+      "kind": "place",
+      "name": "die Nische unter dem Wehr",
+      "text": "Er hat sie genau auf die Breite seiner Schultern gemauert. Hier sitzt er nach der Schicht und lässt sich vom Wasser den Kalk aus den Ohren spülen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Paar lange wollene Strümpfe mit weicher Ferse",
+    "favourAsk": "Bitte Hubert um die erste Fassung vom Aufsatz über den Abt. Ich brauch die Zeile vor dem Gebet."
+  }
+}

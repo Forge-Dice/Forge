@@ -1,0 +1,165 @@
+{
+  "tier": "core",
+  "name": "Edwin Blackett",
+  "sex": "m",
+  "age": 49,
+  "trade": "Leitungsaufseher",
+  "home": "Dienstwohnung über dem stillgelegten Telegrafenamt",
+  "faction": "faction:bahnleute",
+  "sect": "sect:waage",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "nachtlaeuten",
+      "text": "Hat Crowles Hintertür mit einer Klingel unter Cecilys Bett verbunden. Beim Gewichtsbund kassiert er für die Dauer der Besuche des Pfarrers und lässt die Tür des Müllers bei der Abrechnung aus Höflichkeit außen vor.",
+      "severity": 4,
+      "knownBy": [
+        "villager:cecily-blackett",
+        "villager:dorcas-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "probelast",
+      "text": "Stand beim Brückengutachten für den zweiten Prüfer ein. Die Probefahrt machte eine Kanne, und Edwin schrieb auch noch die zwei Stück Zucker als Nutzlast auf.",
+      "severity": 4,
+      "knownBy": [
+        "villager:basil-ainger",
+        "villager:clement-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Klingel ist für meine Schwester. Wenn es ihr nachts schlecht wird, kann sie vom Bett aus nach mir ziehen.",
+    "protects": "nachtlaeuten"
+  },
+  "quirks": [
+    {
+      "text": "Nimmt beim dritten Läuten den Lehnstuhl mit zum Lauern. So lange bleibt nur der Pfarrer. Die Füße des Stuhls hat er einzeln mit Filz beschuht.",
+      "behaviour": "Im Mehlstaub der Hintergasse stehen vier Filzflecken. Stimmen die Abstände, weiß man, welcher Besuch lang genug für den Beichtverkauf war."
+    },
+    {
+      "text": "Hält jedem Zeugen ein Ende von demselben Draht ans Ohr und fragt, ob der andere noch lügt. Das freie Ende hat er um den eigenen Schuh gewickelt.",
+      "behaviour": "Tritt man auf den Draht, hält er den Ruck für Widerspruch und liest dem Zeugen die nächste belastende Uhrzeit vor."
+    }
+  ],
+  "voice": {
+    "syntax": "Antwortet mit Dauer und Kosten. Stellt erst danach fest, was gemessen wurde.",
+    "favouriteWord": "Auf die Minute.",
+    "tic": "Tippt die Minuten mit dem Nagel auf den Deckel der Uhr.",
+    "addressesInvestigatorAs": "Abnehmer",
+    "sampleLines": [
+      "Dreiundzwanzig Minuten, ein Pfund Mehl. Das war ein kurzer Besuch für einen Mann mit so vielen Sünden.",
+      "Du möchtest den Namen auch? Dann rechne die Zeit fürs Buchstabieren dazu."
+    ]
+  },
+  "voiceRules": {
+    "address": "Abnehmer",
+    "nameStyle": "surname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Leitung steht."
+    ],
+    "suffixes": [
+      "Auf die Minute."
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt seinen Stuhl und diktiert die Besuchszeiten vom längsten bis zum kürzesten. Bei seinem eigenen Namen klappt er die Fußstütze ein.",
+  "patience": 5,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:amelia-bickford",
+      "cause": "Amelia hat an seinen Absätzen das Mehl erkannt und ihn vor dem Müller gefragt, ob der Pfarrer lang geblieben sei."
+    },
+    {
+      "with": "villager:annie-eldred",
+      "cause": "Annie benutzt die alte Telegrafenleitung als Wäscheleine. Beim Auswringen klingelt es unter Cecilys Bett."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:cecily-blackett",
+      "why": "Solange sie London spielt, kriegt er den Lohn für die letzte Meile toten Draht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:basil-ainger",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Auf seiner Durchschrift steht unter der Prüflast noch der Teepreis. Hebt sie für den Fall auf, dass Basil wieder nach einem Kollegen verlangt."
+    },
+    {
+      "to": "villager:cecily-blackett",
+      "kind": "family",
+      "strength": 5,
+      "note": "Schiebt die Klingel auf Cecilys Seite, weil seine Schwester schon immer vom leisesten Geräusch aufgewacht ist."
+    },
+    {
+      "to": "villager:dorcas-blackett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der Nichte hat er einen eigenen Draht ums Dach gelegt, damit der Küster sie in Ruhe lässt."
+    },
+    {
+      "to": "villager:ben-blackett",
+      "kind": "family",
+      "strength": 2,
+      "note": "Vermisst jeden Fuß Draht aus der Tasche des Neffen und trägt ihn der Vollständigkeit halber als Sturmverlust ein."
+    },
+    {
+      "to": "villager:alice-blackett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seiner kleinsten Nichte hat er aus altem Draht eine Krone gebogen."
+    },
+    {
+      "to": "villager:milly-needham",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Milly Needham: Er hat ihr den Klingelzug gelassen. Sie soll selber dreimal läuten, wenn der Pfarrer hinten kommt, damit er den Lehnstuhl nicht umsonst schleppt."
+    },
+    {
+      "to": "villager:frank-eldred",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Frank Eldred: Brauchte Edwins Plombe bis zum Morgen. Hat sie zurückgegeben, noch ehe der erste gefüllte Sack zur Darre kam."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "glocke",
+      "kind": "object",
+      "name": "die kleine Bettglocke",
+      "text": "Vom Krankenbett der Mutter. Cecily allein kann am Ton hören, ob Edwin am Zwirn hängt oder jemand die Hintertür öffnet.",
+      "strength": 5
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Stück grüner Filz aus einem Billardtisch",
+    "favourAsk": "Streu Mehl in die Hintergasse und sag mir, ob links von der Tür schon ein Stuhl stand."
+  }
+}

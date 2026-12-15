@@ -1,0 +1,139 @@
+{
+  "tier": "core",
+  "name": "Gertrude Lunt",
+  "sex": "f",
+  "age": 37,
+  "trade": "Binsenflechterin",
+  "home": "Schwarzes Doppelhaus am Binsensteg",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "ernahrer",
+      "text": "Fand unter dem durchgesessenen Polster von Thomasins Moormann sämtliche Ersparnisse Reynards, samt dem Zettel mit den Wochenlöhnen für den heimlichen Steg. Für das Geld reichte es zur Neueindeckung beider Haushälften. Die leere Tüte flocht sie wieder ein.",
+      "severity": 4,
+      "knownBy": [
+        "villager:joseph-lunt",
+        "villager:theodora-yeo"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "vierte-strebe",
+      "text": "Flechtet in die Reisekörbe für die Frauen aus der Badestube ein schmales Fach für ihre Papiere. Bei der letzten Auslieferung verkaufte sie den fertigen Korb samt der alten Heiratsurkunde an die falsche Frau. An deren Tür fragt jetzt ein Mann nach seiner Gattin.",
+      "severity": 4,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:dinah-chislett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Im alten Sitz war außer zwei Mäusen und einem halben Binsenbündel nichts mehr drin. Frag den Herrn, er saß ja drauf.",
+    "protects": "ernahrer"
+  },
+  "quirks": [
+    {
+      "text": "Stellt dem Moormann jeden Sonnabend einen frischen Korb vor die Knie und bedankt sich mit einem Knicks beim Ernährer der Familie.",
+      "behaviour": "Bleibt Thomasin zur Begrüßung im Haus, hebt Gertrude die Stimme beim Knicks. Glaubt sie sich allein, tastet sie die vierte Strebe nach einem vergessenen Schein ab."
+    },
+    {
+      "text": "Liefert die Körbe mit einer unreifen Birne im Boden aus. Wird sie braun, soll ein Geheimfach reif zum Aufmachen sein.",
+      "behaviour": "Am dunklen Fleck unterm Boden erkennt man einen vertauschten Korb. Auf der sauberen Seite sitzt die lose Binse über der Urkunde."
+    }
+  ],
+  "voice": {
+    "syntax": "Wünscht dem Gegenüber alles Gute und schiebt den Preis in den Glückwunsch hinein.",
+    "favouriteWord": "Wie gewünscht.",
+    "tic": "Kniet beim Danken tief genug, um die Unterseite eines Korbs zu sehen.",
+    "addressesInvestigatorAs": "Hausschatz",
+    "sampleLines": [
+      "Gute Reise, Hausschatz. Und dass dir die drei Schilling nicht länger im Beutel liegen.",
+      "Wer so still sitzt und so pünktlich zahlt, kriegt bei mir den Sonntagskorb geschenkt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Hausschatz",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Schönsten Dank."
+    ],
+    "suffixes": [
+      "Wie gewünscht."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Nennt das Geld einen Vorschuss des Herrn im Sessel. Fordert den Ermittler auf, sich die Bestätigung beim Auftraggeber selbst abzuholen.",
+  "patience": 7,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:theodora-yeo",
+      "cause": "Die Korbmacherin hat ihren Kunden gezeigt, wie sich unter der vierten Strebe die Briefe herausziehen lassen. Drei Bestellungen gingen sofort zurück."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:joseph-lunt",
+      "why": "Joseph hat den Zettel mit den Wochenlöhnen gelesen und ihr die Tüte zum Einflechten zurückgegeben. Woher das Geld für sein Dach kam, hat er seitdem nur sie gefragt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Sind die Reisekörbe zu dick, flicht sie für Mercy lieber zweimal den Boden neu, als die Papiere der Frauen obenauf zu legen."
+    },
+    {
+      "to": "villager:joseph-lunt",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Mann hat am Tag nach der Neueindeckung drei Stunden im Regen auf dem First gelegen, nur um ihr die trockene Stelle zu zeigen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "tuer",
+      "kind": "place",
+      "name": "die gemeinsame Tür im schwarzen Doppelhaus",
+      "text": "Rechts und links kommt jetzt kein Wasser mehr herein. Über dem Türstock steckt als Haussegen ein geflochtener Stuhl mit winzigen Knien.",
+      "strength": 5
+    },
+    {
+      "id": "maus",
+      "kind": "animal",
+      "name": "Maus Pfund",
+      "text": "Aus dem Sessel gezogen und in der Schürze mit heimgenommen. Sie darf nur die ganz dünnen Binsen abknabbern.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "eine Handvoll kleiner Winterbirnen mit festen Stielen",
+    "favourAsk": "Dreh vor Thomasins Hütte den Korb vom letzten Sonnabend um und schau nach einem braunen Fleck."
+  }
+}

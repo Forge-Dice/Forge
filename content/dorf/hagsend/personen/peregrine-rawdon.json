@@ -1,0 +1,170 @@
+{
+  "tier": "core",
+  "name": "Peregrine Rawdon",
+  "sex": "m",
+  "age": 48,
+  "trade": "Schmied",
+  "home": "Schmiede an der Mühlbrücke",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "bahnglocke",
+      "text": "Bekam den Lohn fürs Einschmelzen der Bahnsteigglocke. Sie hängt unter den Dielen seiner Schmiede. Das Metall für die Gedenktafel am Bahnhof hat er sich aus den Messinggriffen der Abteiltüren zusammengesucht. Die letzte Tür ließ sich nur noch von außen öffnen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:simon-upton",
+        "villager:rose-rawdon"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "stallbrand",
+      "text": "Trat noch in der Brandnacht den verkohlten Türpfosten am Dornhof um. An der Innenseite hatte sich Noah beim Anzünden den Ärmel aufgerissen. Peregrine zog den Stofffetzen aus dem Spalt und zeigte ihn später dem Rat. Der Junge habe den Pferden damit die Augen verbunden.",
+      "severity": 5,
+      "knownBy": [
+        "villager:noah-rawdon",
+        "villager:nathaniel-mowbray"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "vier-eisen",
+      "text": "Schickt dem Kirchspiel für das blinde Rangierpferd jeden Monat eine Rechnung, auch wenn Samson auf der Weide barfuß läuft. Mit dem Eisen aus der Armenfahrt bessert er das Dach der Schmiede aus.",
+      "severity": 3,
+      "knownBy": [
+        "villager:constance-chislett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Lies die Namen auf der Tafel. Da hängt eure Glocke. Steht sogar noch drauf, wer sie gestiftet hat.",
+    "protects": "bahnglocke"
+  },
+  "quirks": [
+    {
+      "text": "Sobald die Glocke unter den Dielen mitschwingt, brüllt er über den Lärm die Anschlüsse aus. Mitten im letzten lässt er den Hammer in der Luft stehen.",
+      "behaviour": "Lässt man ihn den verpassten Anschluss noch einmal ausrufen, tritt er für die Abfahrt auf das lose Brett. Genau dort hängt der Riemen, mit dem er die Glocke stilllegt."
+    },
+    {
+      "text": "Holt bei jeder Brandmeldung die Sonntagshemden der ganzen Familie auf den Hof. Zählt die Ärmel und ruft sie paarweise zum Löschen auf.",
+      "behaviour": "Am linken Aufschlag von Noahs Hemd sitzt ein Flicken. Legt man den Fetzen vom Gemeinderat darauf, passen die Streifen zusammen. Fragt man nach dem fehlenden Stück, muss Nathaniel als Zeuge her."
+    }
+  ],
+  "voice": {
+    "syntax": "Ruft bis zum Ortsnamen so laut, dass die Leute am andern Ufer stehen bleiben. Was bloß den Kunden angeht, sagt er ihm dicht ans Ohr.",
+    "favouriteWord": "Anschluss!",
+    "tic": "Hört sich die Antwort mit offenem Mund an, als müsste er sie gleich weiterbrüllen.",
+    "addressesInvestigatorAs": "Brückensteher",
+    "sampleLines": [
+      "ANSCHLUSS NACH LONDON! Und du zahlst mir erst das Eisen, eh du irgendwohin fährst.",
+      "Heiß. Hab ich doch gesagt. Zeig her, ich blas drauf.",
+      "Geh von dem Brett, Brückensteher. Du stehst grad mit beiden Füßen auf meinem Lohn."
+    ]
+  },
+  "voiceRules": {
+    "address": "Brückensteher",
+    "nameStyle": "surname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Weg da!"
+    ],
+    "suffixes": [
+      "Hast du’s jetzt gehört?"
+    ],
+    "affixChance": 0.22,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Hebt das lose Brett an und schreit die Namen der einunddreißig Toten in die Grube. Beim letzten zeigt er auf die Tür und verlangt, dass der Ermittler den Sohn aus dem Spiel lässt.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:nathaniel-mowbray",
+      "cause": "Mowbray holt seit dem Brand jeden Beschlag umsonst. Beim letzten Mal wünschte er noch Silber an den Nägeln und fragte, wie es dem Jungen wohl im Zuchthaus ginge."
+    },
+    {
+      "with": "villager:simon-upton",
+      "cause": "Der Glöckner hat den Ton von unter den Dielen beim Pfarrer auf dem Harmonium angeschlagen. Jetzt will das Kirchspiel die Tafel auf ihre Herkunft prüfen lassen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:noah-rawdon",
+      "why": "Er weiß, wer den Stall angesteckt hat. Bei der Verleihung hat er seinem Sohn die Medaille angesteckt, mit dem Daumen genau auf der Brandnarbe."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:rose-rawdon",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Frau hatte für das Blech auf dem Dach noch genau zwei Nägel übrig. Er mag es, wenn sie das schon vorher weiß."
+    },
+    {
+      "to": "villager:noah-rawdon",
+      "kind": "family",
+      "strength": 5,
+      "note": "Als der Junge nach dem Brand die Faust nicht schließen konnte, schob er ihm den Lohn jeden Abend einzeln in die Westentasche."
+    },
+    {
+      "to": "villager:minnie-rawdon",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Tochter schreibt ihm die Anschlüsse ins reine Heft. Er zahlt ihr für jeden Zug, auch für den gestrichenen am Sonntag."
+    },
+    {
+      "to": "villager:constance-chislett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Sie bestätigt den Beschlag und holt für eine eigene Versteigerung ein paar zu hohe Eisen ab. Er hat bis jetzt nie gefragt, wessen Gaul dafür lahmen musste."
+    },
+    {
+      "to": "villager:louisa-kilvert",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Louisa besorgte die letzten Griffe für die Tafel. Er schuldet ihr das große Messing-T vom Schild „WARTESAAL“, sobald er an die Leiter kommt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "glocke",
+      "kind": "object",
+      "name": "die Bahnsteigglocke",
+      "text": "Sein Vater stellte ihn beim Abschied auf den Kofferkarren, damit er einmal selber läuten konnte. Auf dem Rand steht noch sein Vorname in den krummen Buchstaben des Vaters.",
+      "strength": 5
+    },
+    {
+      "id": "brueckenbank",
+      "kind": "place",
+      "name": "die Bank an der Mühlbrücke",
+      "text": "Rose und er haben an ihrem ersten freien Abend hier gesessen. An der Lehne liegen die beiden schwarzen Abdrücke ihrer Hemden Schulter an Schulter.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Paar breite Hosenträger mit hitzefesten Schnallen",
+    "favourAsk": "Hol das Hemd mit dem angesetzten Ärmel von der Leine über der Schmiede, bevor der Rat zu seiner Besichtigung kommt."
+  }
+}

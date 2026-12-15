@@ -1,0 +1,170 @@
+{
+  "tier": "core",
+  "name": "Theodore Twigg",
+  "sex": "m",
+  "age": 34,
+  "trade": "Gemeindeschreiber",
+  "home": "Schulhaus, Stube unter dem Kartenboden",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:haarbund",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "wohnsitz",
+      "text": "Machte sich per Nachtrag zum einzigen Stimmberechtigten des überfluteten Viertels. Als Wohnung gab er den Bottich an, in dem er zu den Sitzungen hinausrudert. Bewilligte sich die Entschädigung für alle geräumten Häuser. Die Anträge der früheren Bewohner wies er mangels Wohnsitz ab.",
+      "severity": 5,
+      "knownBy": [
+        "villager:sybil-twigg",
+        "villager:kenelm-gorell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "beisitzer",
+      "text": "Hat der Köchin im Bruch eine Haarsträhne des Feldmessers für den Haarbund gebracht. Seit der Verbrennung im Kloster hebt Kenelm beim Abstimmen ausgerechnet die Hand, mit der er seinen Einspruch festhalten wollte. Im Protokoll steht seine Zustimmung zum neuen Wohnsitz.",
+      "severity": 4,
+      "knownBy": [
+        "villager:judith-haxby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "teezeit",
+      "text": "Trug als Antwort auf die Frage nach der Fluchthilfe ein Ja ein, während der Zeuge ohnmächtig unterm Tisch lag. Seit der Mann, der den Wäschesack zunähte, im Arrest sitzt, kassiert Theodore dessen Waschlohn für das Viertel. Da gibt es keine Wäsche mehr.",
+      "severity": 5,
+      "knownBy": [
+        "villager:walter-tredwell",
+        "villager:stephen-vickers"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Den Nachtrag kann jeder Anwohner anfechten. Die Ladung hing vier Wochen am alten Gemeindehaus, bei Niedrigwasser gut zu lesen.",
+    "protects": "wohnsitz"
+  },
+  "quirks": [
+    {
+      "text": "Tagt im Bottich über dem alten Ratszimmer. Bei der Gegenprobe hängt er den Kopf über den Rand und wartet, bis das letzte Bläschen platzt.",
+      "behaviour": "Stochert man vom Ufer mit einer Stange im Schlamm, vertagt er die Sitzung. Das Gemeindebuch liegt derweil beim einzigen trockenen Pfosten auf dem Steg."
+    },
+    {
+      "text": "Macht vor dem Siegeln die Manschette auf und lässt den Gänsekiel über die Härchen am Arm laufen. Wo er sich sträubt, prüft er das Schriftstück ein zweites Mal.",
+      "behaviour": "Bei gefälschten Aussagen fährt er immer wieder über dasselbe Wort. Gibt man ihm eine wortgetreue Abschrift, bleibt auch dort die Feder auf dem Ja stehen."
+    }
+  ],
+  "voice": {
+    "syntax": "Verliest seine Antwort wie einen Beschluss. Für unerwünschte Rückfragen spricht er leise beide Seiten des Wortwechsels selbst.",
+    "favouriteWord": "Gegenprobe.",
+    "tic": "Wartet mit gespitzten Lippen, bis an der Wasseroberfläche Ruhe ist.",
+    "addressesInvestigatorAs": "Herr Beisitzer",
+    "sampleLines": [
+      "Wer ist dagegen? Ich seh einen. Ach, der kommt jetzt erst hoch.",
+      "Ist der Zeuge da? Ja. Ist er bei sich? Das war keine Frage an den Zeugen.",
+      "Sie kriegen einen Stuhl, Herr Beisitzer. Den Grund drunter müssten Sie sich mitbringen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Beisitzer",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Zur Niederschrift."
+    ],
+    "suffixes": [
+      "Gegenprobe."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "crude",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Stößt den Bottich vom Ufer ab und erklärt die Sitzung für nicht öffentlich. Beim ersten Ruderschlag fliegt die Mappe mit den abgewiesenen Anträgen auf den Steg.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "curse",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:walter-tredwell",
+      "cause": "Der Gehilfe kam zum Abschreiben mit einem Zeugen und will jetzt vor Gericht den Satz zu Ende sagen. Damit wäre Theodore den Waschlohn und sein Amt los."
+    },
+    {
+      "with": "villager:titus-vickers",
+      "cause": "Vickers hat ihm auf den einzigen trockenen Pfosten eine Laterne gesetzt. Seither sieht man vom Ufer, dass der Schreiber nachts heimrudert und morgens dem Bottich eine Miete quittiert."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:sybil-twigg",
+      "why": "Mutter hat auf dem Plan fürs Schulhaus seine Stube zum Kartenboden geschlagen. So kann er vor der Gemeinde schwören, dass er daheim kein Zimmer hat."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:zillah-twigg",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Tante schläft unter dem Kartenboden. Wenn sie mit dem Diktat anfängt, hängt er ihr den Plan vom trockenen Dorf übers Bett."
+    },
+    {
+      "to": "villager:sybil-twigg",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Mutter überlässt er das Vorlesen, bei Stellen mit Beträgen zählt er mit der Schleife am Federhalter die Zeilen ab."
+    },
+    {
+      "to": "villager:judith-haxby",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Sie hat am Tor des Klosters den ersten Versuch mit der Hand des Feldmessers gemacht. Er hob sie schon, bevor die Frage zu Ende war."
+    },
+    {
+      "to": "villager:kenelm-gorell",
+      "kind": "feud",
+      "strength": 5,
+      "note": "Der Feldmesser hat ihm für die nächste Versammlung eine Karte mit sämtlichen früheren Bewohnern versprochen. Theodore hat sich bei Pettifer schon nach dem Preis einer kleinen Beerdigung für einen Mann im Zelt erkundigt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "ratssitz",
+      "kind": "object",
+      "name": "der Sitz im Waschbottich",
+      "text": "Ein Brett aus der alten Ratsbank. Sein Großvater hat an der Unterseite mit dem Daumennagel eine Kerbe für jede verlorene Abstimmung gezogen. Theodore hat erst eine.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "beisitzerin",
+      "kind": "animal",
+      "name": "Wasserhenne Antrag",
+      "text": "Brütet zweimal im Jahr im alten Briefkasten. Wenn sie ihr Nest bezieht, trägt er die Post in der Brusttasche und wartet mit der Leerung bis zum Schlüpfen.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bogen ölgetränktes Leinen für die Sitzungsmappe",
+    "favourAsk": "Lass den Feldmesser auf seinem Plan zeigen, welches Dach bei Niedrigwasser aus dem Viertel ragt. Bring mir die Hausnummer."
+  }
+}

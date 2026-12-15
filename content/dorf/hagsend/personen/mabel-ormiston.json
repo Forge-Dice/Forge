@@ -1,0 +1,180 @@
+{
+  "tier": "core",
+  "name": "Mabel Ormiston",
+  "sex": "f",
+  "age": 44,
+  "trade": "Milchbäuerin",
+  "home": "Wohnküche des Kesselhofs",
+  "faction": "faction:muehle",
+  "sect": "sect:witwenwache",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "reichweite",
+      "text": "Als ihr Mann in der Jauchegrube nach der Leiter griff, zog Mabel sie eine Sprosse höher und wartete, bis er ertrunken war. Mittags hatte sie ihm vor der versammelten Witwenwache seine liebste Lauchsuppe aufgetischt. Sein Teller lag noch unter der Bank, unter die sie sich vor seinen Fäusten verkrochen hatte.",
+      "severity": 5,
+      "knownBy": [
+        "villager:rachel-ormiston",
+        "villager:mercy-heskett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zweite-milch",
+      "text": "Soll für den Armenrat prüfen, ob Noras Spinnerinnen wirklich am Kreidehof essen. Als sie den Ehemann am Tor sah, leerte sie die beiden versiegelten Milchkannen in den Brunnen. Vor dem Rat schwor sie, sie hätte beiden Frauen beim Austrinken zugesehen. Für diese Lüge will sie jetzt die Hälfte vom Kostgeld.",
+      "severity": 4,
+      "knownBy": [
+        "villager:nora-nettleby",
+        "villager:mercy-heskett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachlass",
+      "text": "Verkauft Käse, den Nancy fürs Armenhaus beiseitelegt, an die Küche des Müllers. Mit dem Geld kauft sie bei Pilbeam Stück für Stück die Weide zurück, die ihr Mann beim Schlachter für ein Jahr Fleisch verschrieben hatte. Nancy hält die Weide immer noch für ihr Erbe.",
+      "severity": 3,
+      "knownBy": [
+        "villager:nancy-ormiston",
+        "villager:morris-pilbeam"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Leiter blieb bis zum Morgen unten in der Grube. Ich hab den Knecht geweckt, weil ich sie allein nicht hochkrieg.",
+    "protects": "reichweite"
+  },
+  "quirks": [
+    {
+      "text": "Hängt die Gästehandtücher auf die Sprossen der gewaschenen Leiter. Ganz oben hängt seins. Jedes Jahr zum Todestag rückt das der Witwe eine Sprosse höher.",
+      "behaviour": "Bittet man sie um das oberste Tuch, hebt sie die Leiter mit einer Hand aus den Haken. An der Rückseite sieht man noch, bis wohin die Jauche gestanden hat."
+    },
+    {
+      "text": "Gibt beim Melken jeder Kuh eine Tasse von der eigenen Milch zu kosten. Wenn die Zunge hineingeht, darf die Ware raus. Wenn nicht, kocht Mabel sich Brei davon.",
+      "behaviour": "Distels Tasse leckt. Fragt man, womit Mabel den Sprung kittet, holt sie aus der Schürze die beiden blauen Siegel, die angeblich erst die Spinnerinnen von den Kannen gebrochen haben."
+    }
+  ],
+  "voice": {
+    "syntax": "Macht eine ruhige Angabe über die Arbeit. Alles Schlimme steht in einem kurzen Satz dahinter.",
+    "favouriteWord": "Langt.",
+    "tic": "Streicht den Schaum mit dem Zeigefinger glatt und wischt ihn an der Hüfte ab.",
+    "addressesInvestigatorAs": "Hausgast",
+    "sampleLines": [
+      "Das untere Tuch ist frei, Hausgast. Das obere gehört meinem Mann. Der kommt da nicht mehr hin.",
+      "Distel gibt jetzt wieder acht Maß. Die ersten Wochen nach seinem Tod war sie von der Ruhe ganz durcheinander.",
+      "Ich hab das Kleid dreimal gekocht. Den Geruch hatte ich in der Nase."
+    ]
+  },
+  "voiceRules": {
+    "address": "Hausgast",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [],
+    "suffixes": [
+      "Langt."
+    ],
+    "affixChance": 0.33,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Stellt die Leiter schräg an den Tisch und bittet den Ermittler, die unterste Sprosse anzufassen. Zieht sie eben aus seiner Reichweite. „So weit. Mehr hab ich nicht gebraucht.“",
+  "patience": 7,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": true,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:nora-nettleby",
+      "cause": "Nora beteuerte bei der Wache, der Mann hätte nie eine Anschrift gesehen. Mabel musste dem Kerl die ganze Nacht am Hoftor erklären, warum er die Straße auf dem Paket nicht finden würde."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:rachel-ormiston",
+      "why": "Rachel hat bei der Bergung vor allen Leuten so getan, als müssten sie die Leiter zu zweit heben. Dafür wird Mabel vor dem Pfarrer jeden der beiden Verlobten für den einzigen erklären."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:rachel-ormiston",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihre Schwägerin nahm in der ersten Nacht nach dem Tod des Bruders ihr Kissen mit in die Wohnküche. Beim Frühstück sagte sie nur, wie still so ein Hof sein kann."
+    },
+    {
+      "to": "villager:newton-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der älteste Sohn darf seinen feinen Herrn im Haus halten, solange der beim Essen nicht auf den Stuhl des Vaters will."
+    },
+    {
+      "to": "villager:mark-ormiston",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihrer Hand beim Melken fehlt seit Jahren die Kraft in zwei Fingern. Mark setzt sich wortlos mit dem zweiten Schemel dazu."
+    },
+    {
+      "to": "villager:nancy-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihre Tochter hat ihr den Siegelknopf schon dreimal als Pfand auf den Tisch gelegt. Mabel nimmt ihn nie, sonst hat das Mädchen am Morgen nichts mehr in der Hand."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Mercy holte seinen Teller unter der Bank hervor und gab ihn dem Wachtmeister. Der Mann habe sogar noch ein zweites Mal gegessen, als seine Frau schon längst im Bett lag."
+    },
+    {
+      "to": "villager:nicholas-melling",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Aus Sicht von Nicholas Melling: Sie bestätigt ihm die Besuche des anderen Verlobten. Er lässt dafür den Bleistift auf der Rechnung springen, wenn sie den Sonntagsbraten abholt."
+    },
+    {
+      "to": "villager:susan-wetherell",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Aus Sicht von Susan Wetherell: Mabel nimmt die Küken mit den abgelaufenen Wochenzetteln auf den Kesselhof zurück. Das nächste Gelege bekommt Susan für einen Korb voll Hafer."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "leiter",
+      "kind": "object",
+      "name": "die Leiter mit den Eschensprossen",
+      "text": "War das erste Stück ihrer Aussteuer, mit dem sie oben ans Heu kam. Das letzte Stück, das sie wegen ihres Mannes noch scheuern musste.",
+      "strength": 5
+    },
+    {
+      "id": "distel",
+      "kind": "animal",
+      "name": "Kuh Distel",
+      "text": "Lässt sich nur vor dem offenen Fenster melken. Früher wartete Mabel auf den ersten Laut von draußen, um aus der Küche zu dürfen.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gift"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Paar Becher aus dickem Steingut, einer mit einem blauen Rand",
+    "favourAsk": "Zähl vorm Kesselhof die nassen Handtücher auf der Leiter und bring mir das trockene von der obersten Sprosse."
+  }
+}

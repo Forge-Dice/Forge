@@ -1,0 +1,139 @@
+{
+  "tier": "core",
+  "name": "Lavinia Jukes",
+  "sex": "f",
+  "age": 60,
+  "trade": "Lumpensammlerin",
+  "home": "Abgestellter Packwagen am Weg zum Steinbruch",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "nachtbesuch",
+      "text": "Stopft die Uniformen der toten Bahnleute mit Lumpen aus und setzt die Männer vors Fenster ihrer Schuldner. Vor dem Haus eines Kassenprüfers saß einer mit jener echten Unterschrift im Ärmel, die der Prüfer im Dienstbuch nachgemacht hatte. Die Witwen haben seither ihr Geld. Das Blatt hat Lavinia noch.",
+      "severity": 4,
+      "knownBy": [
+        "villager:beatrice-ackroyd",
+        "villager:prudence-crowle",
+        "villager:oswin-gedge"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "innenfutter",
+      "text": "Liefert Prudence beim Ausräumen der Lumpensäcke die Uniformknöpfe. Einen der leeren Röcke verkaufte sie Douglas als den seines Sohnes. Ausgerechnet im Futter steckt noch die Wäschenummer des neuen Gepäckträgers, der nie zum Dienst erschien.",
+      "severity": 4,
+      "knownBy": [
+        "villager:prudence-crowle",
+        "villager:douglas-blencowe"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hol die Herren immer morgens ab. Wer sie am Abend zu Besuch gebeten hat, musst du schon die Herrschaften selber fragen.",
+    "protects": "nachtbesuch"
+  },
+  "quirks": [
+    {
+      "text": "Liest den Scheuchen vor der Abholung die Zeitung vor. Bei den Todesanzeigen muss sie zurückblättern. Es fehlt immer einer, der angeblich schon lange tot ist.",
+      "behaviour": "Fragt man nach der ausgelassenen Anzeige, liest sie die Wäschenummer des fehlenden Mannes aus dem leeren Ärmel. Gedge kennt den dazugehörigen Koffer."
+    },
+    {
+      "text": "Schneidert einer Lüge, die sie gern noch mal hören möchte, einen Kragen aus der Zeitung vom selben Tag. Den stellt sie an der Scheuche hoch, sobald der Lügner vorbeigeht.",
+      "behaviour": "Datiert ein Zeuge seine Begegnung falsch, steckt sie ihm den passenden Kragen an den Rock. Die alten Marktpreise sind auf beiden Seiten des Halses noch lesbar."
+    }
+  ],
+  "voice": {
+    "syntax": "Liest wie vom Blatt. Schiebt genau vor dem Nachnamen einen weitschweifigen Titel ein.",
+    "favouriteWord": "Anprobieren?",
+    "tic": "Zupft beim Nennen eines Dienstgrads am leeren Uniformärmel.",
+    "addressesInvestigatorAs": "feine Herrschaft",
+    "sampleLines": [
+      "Heute zu Gast der hochgeehrte, immer noch im Rückstand befindliche Herr von gegenüber.",
+      "Sitzt gut. Wenn er jetzt noch den Mund halten tät, wär er ganz wie zu Lebzeiten."
+    ]
+  },
+  "voiceRules": {
+    "address": "feine Herrschaft",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "In der heutigen Ausgabe."
+    ],
+    "suffixes": [
+      "Anprobieren?"
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Dreht den Kragen nach außen und liest vor, wie viel bei der Kleidersammlung angeblich für die Witwen zusammenkam. Die Zahl gehört zum Preis für einen Ochsen.",
+  "patience": 8,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:douglas-blencowe",
+      "cause": "Douglas holte sich mit einem fremden Rock bei der Kleiderausgabe eine zweite Entschädigung und blamierte sie damit vor den Witwen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:beatrice-ackroyd",
+      "why": "Beatrice hat sie nach dem ersten Schuldenbesuch zum Frühstück gebeten und für den ausgestopften Mann ein Ei mehr gekocht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Prudence weiß, welcher Uniformknopf wohin gehört und wessen Rock nur noch Hülle ist. Für das Schulterstück haben sie sich auf Tausch verständigt."
+    },
+    {
+      "to": "villager:oswin-gedge",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Gedge lieferte den Mantel des Prüfers und möchte den Zettel mit der Unterschrift für sein nächstes Rückfahrgeschäft."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "wehner",
+      "kind": "object",
+      "name": "der Streckenmann aus Lumpen",
+      "text": "Die Mütze gehörte ihrem Vater. Seine linke Hand besteht aus ihrem ersten Paar Strümpfe, fünfmal gestopft und noch einmal für jeden Finger.",
+      "strength": 5
+    },
+    {
+      "id": "wagen",
+      "kind": "place",
+      "name": "der Packwagen am Bruchweg",
+      "text": "Alle Haken haben einen Namen. An der Tür hängt der kleine Besen, mit dem sie morgens jedem die Nacht von den Schultern kehrt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "eine zusammengerollte Zeitung vom Tag der Bahnschließung",
+    "favourAsk": "Lies am Fundschalter die Nummer am blauen Rock ab und frag Gedge, wann der Mann zum Dienst kam."
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "tier": "core",
+  "name": "Newton Ormiston",
+  "sex": "m",
+  "age": 23,
+  "trade": "Schweinehirt",
+  "home": "Ehemalige Räucherkammer am Kesselhof",
+  "faction": "faction:bahnleute",
+  "sect": "sect:fahrgaeste",
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "hoher-besuch",
+      "text": "Will dem Nachtzug ein Schwein als Fahrgast unterschieben. Hat das kleinste Ferkel in seine Stube geholt und erzieht es zum Herrn. Den Fahrgästen hat er versprochen, selber einzusteigen, falls der Schaffner Herrn Crowle stehen lässt. Die Karte hat er schon auf den Namen des Müllers ausstellen lassen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:nancy-ormiston",
+        "villager:polly-prowse"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "sauglueck",
+      "text": "Gibt den Knechten, die Polly zur Nachtschicht holt, die Schlüssel zum Schweineauslauf. Zwei sind schon durch den Pferch entwischt. Ihren Vorschuss hat er für sie in der Mühle abgeliefert und dabei beide als verstorben gemeldet. Ihre Familien kriegen jetzt Sterbegeld.",
+      "severity": 3,
+      "knownBy": [
+        "villager:rachel-ormiston",
+        "villager:simon-upton"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Herr hat selber zugesagt. Wie sollt ich sonst seinen Abdruck haben, da unten in dem weichen Wachs?",
+    "protects": "hoher-besuch"
+  },
+  "quirks": [
+    {
+      "text": "Beim Anblick einer Fahrkarte erhebt sich Herr Crowle auf die Hinterbeine. Newton zieht den Stuhl zurück und wartet, bis der Herr sitzen möchte. Manchmal essen sie erst am Nachmittag.",
+      "behaviour": "Zeigt man ein Billet über der Stuhllehne, steht das Ferkel auf dem Sitz. Im Wachs auf Newtons Zusage findet sich derselbe gespaltene Abdruck wie in der Butter auf dem Tisch."
+    },
+    {
+      "text": "Ruft den Schweinestall zur ersten Klasse aus. Ist die Zahl der Plätze im Abteil erreicht, führt er die überzähligen Schweine zur billigen Unterkunft. Die beiden Knechte müssen dort schon mit der Kleie warten.",
+      "behaviour": "Lässt man ihn vorweggehen, zieht er mit der Herde auf dem Fluchtweg der Knechte bis zur Turmtür. Ruft jemand „Crowle“, kehren alle um."
+    }
+  ],
+  "voice": {
+    "syntax": "Richtet jede Frage erst an den Herrn und gibt dann kleinlaut dessen Bescheid weiter.",
+    "favouriteWord": "Geruhen",
+    "tic": "Lauscht mit vorgestrecktem Ohr und wischt einen Klecks Butter vom Stuhlsitz.",
+    "addressesInvestigatorAs": "Herr Kontrolleur",
+    "sampleLines": [
+      "Der Herr geruht noch zu kauen. Wenn du die Karte rausholst, macht er sofort Schluss.",
+      "Fensterplatz, Herr Kontrolleur. Da hat er was zu gucken. Am Gang riecht er die Brote.",
+      "Nein, Herr Crowle. Damit wartet ein Herr, bis er draußen ist."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Kontrolleur",
+    "nameStyle": "full",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Ich frag den Herrn."
+    ],
+    "suffixes": [
+      "Er nickt."
+    ],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Rutscht vom Stuhl, schlingt dem Ferkel beide Arme um den Bauch und weint in die Borsten. Bittet den Ermittler, dem Herrn wenigstens das mit dem Aussteigen beizubringen.",
+  "patience": 8,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:polly-prowse",
+      "cause": "Polly hat den Fahrgästen den Herrn zum Abendbrot angeboten. Sie konnte sogar schon aufs Pfund sagen, was nach Abzug des Sonntagsrocks übrig bleibt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nancy-ormiston",
+      "why": "Als Mabel das Siegel der Armenkasse im Käse bemerkte, nahm er die Schuld auf sich. Nancy hat dem Herrn das erste Mal einen Teller hingestellt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:mabel-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter hat beim Herrichten der Stube das Räuchergestell selbst herausgetragen. Das Schwein bedankt sich jeden Morgen mit einem Knicks, wenn sie das Frühstück bringt."
+    },
+    {
+      "to": "villager:rachel-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Tante Rachel wäscht ihm die Hosen der Knechte aus. Ihr hat er versprochen, dass bei ihm kein Freier durch den Auslauf verschwindet."
+    },
+    {
+      "to": "villager:mark-ormiston",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Bruder hat ihm den Eimer für das Kalb dagelassen. Newton muht jetzt im Stall, wenn Mutter abends die Tiere zählt."
+    },
+    {
+      "to": "villager:nancy-ormiston",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die kleine Schwester macht dem Herrn aus den absichtlich schief geratenen Käsen einen Stapel für den Fensterplatz."
+    },
+    {
+      "to": "villager:simon-upton",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Simon lässt die beiden Knechte auf der Turmtreppe schlafen. Newton nimmt ihnen morgens die Stiefel zur Schicht mit, um im Pferch Spuren zu machen."
+    },
+    {
+      "to": "villager:charles-cripps",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der Schildermaler hat „Herr“ in derselben Größe wie „Crowle“ auf die Tür geschrieben. Newton hatte mit einem Zuschlag gerechnet."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "herr-crowle",
+      "kind": "animal",
+      "name": "das Ferkel Herr Crowle",
+      "text": "Die Sau ließ es nicht trinken. Newton saß drei Nächte mit dem Löffel daneben. Seither rührt der Herr ohne Besteck keinen Tropfen Milch an.",
+      "strength": 5
+    },
+    {
+      "id": "serviette",
+      "kind": "object",
+      "name": "die Serviette mit der Krone",
+      "text": "Nancy bestickte sie nach der Zeichnung auf einer Münze. An den sieben kleinen Spitzen erkennt Newton die ersten Zähne seines Schülers.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Porzellanteller mit einer tiefen Mulde für die Schnauze",
+    "favourAsk": "Lass Rush auf dem Bahnsteig zeigen, wie hoch die erste Stufe ist, und halt meinen Stuhl daneben."
+  }
+}

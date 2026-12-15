@@ -87,6 +87,18 @@
     {
       "with": "villager:nell-bunce",
       "cause": "Sie hat bei seiner eigenen Probe die Orgel verstummen lassen. Seitdem weiß das ganze Kirchspiel, dass er seine Grabrede selbst flüstert und wo er darin zu weinen anfängt."
+    },
+    {
+      "with": "villager:ivy-gawber",
+      "cause": "Ivy hat sein Schild für den Kirchenvorstand bei der Suche nach einem Platz für Nell unter die Empore geworfen. Nun sitzt ein fremder Herr auf seinem Stammplatz."
+    },
+    {
+      "with": "villager:gilbert-haxby",
+      "cause": "Gilbert trägt sich in die Gästeliste bei jeder Trauerfeier einmal als Leidtragender und einmal als Verstorbener ein. Für beide will er essen."
+    },
+    {
+      "with": "villager:isabel-jopling",
+      "cause": "Isabel benutzte die Schleife für seine Generalprobe zweimal. Beim zweiten Mal fiel ihm die eigene Widmung auf den Zylinder."
     }
   ],
   "protects": [
@@ -107,6 +119,12 @@
       "kind": "owed",
       "strength": 3,
       "note": "Hat den Pfarrer bei Sturm sechs Beerdigungen lang am Rock festgehalten. Für jede steht ihm ein Vers in der eigenen Grabrede zu."
+    },
+    {
+      "to": "villager:sylvia-upton",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Aus Sicht von Sylvia Upton: Der Leichenbitter streicht ihr auf der Gästeliste an, vor wem der Choral verstummen soll. Für den richtigen Einsatz steht er jedes Mal auf."
     }
   ],
   "heartpieces": [
@@ -124,5 +142,18 @@
       "text": "Hier wendete der Karren mit seiner Frau. Er lädt dort noch immer zum Tanz und dreht sich einmal allein.",
       "strength": 4
     }
-  ]
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück schwarzer Hutflor, lang genug für zwei",
+    "favourAsk": "Lass Duggleby die schmale Friedhofspforte ausmessen und bring mir die Latte, ehe er sie kürzt."
+  }
 }
