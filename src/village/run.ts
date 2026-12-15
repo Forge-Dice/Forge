@@ -11,6 +11,8 @@ import type { Bank } from "./voice/blocks.ts";
 export type RunCase = {
   readonly index: number;
   readonly cast: Cast;
+  /** The village as it was when this case happened (before its crime). */
+  readonly before: VillageState;
   readonly reactions: readonly Reaction[];
   /** Problems of this case's cast (for example too few liars). */
   readonly problems: readonly string[];
@@ -63,7 +65,7 @@ export function generateRun(start: VillageState, seed: number, opts: RunOptions)
     }
     const cast = best;
     const reactions = cast.participants.map((p) => react({ village, cast, bank: opts.bank, used, losses, investigatorSurname: opts.investigatorSurname }, p.id));
-    cases.push({ index: i + 1, cast, reactions, problems: cast.problems });
+    cases.push({ index: i + 1, cast, before: village, reactions, problems: cast.problems });
     if (cast.crime === "heartpiece") heartCases++;
     village = afterCrime(village, cast);
     for (const p of cast.participants) if (p.role === "culprit") culprits.add(p.id);
