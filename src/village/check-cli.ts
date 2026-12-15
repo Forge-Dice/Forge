@@ -29,7 +29,17 @@ function dorf(): number {
     return 1;
   }
   const village = parseVillage(input);
-  const report = checkVillage(village);
+  const raw = checkVillage(village);
+  // --offen: parallel runs write different parts of liste.json at the same time. A reference to a
+  // person that is in liste.json but not written yet is then only a hint, not an error.
+  const open = args.includes("--offen") ? rosterSlugs(dir) : new Set<string>();
+  const report = {
+    ...raw,
+    findings: raw.findings.map((f) => {
+      const target = f.code === "UNKNOWN_PERSON" ? /unbekannte Person villager:([a-z0-9-]+)/.exec(f.text)?.[1] : undefined;
+      return target !== undefined && open.has(target) ? { ...f, severity: "warning" as const, code: "OPEN_PERSON", text: `${f.text} (steht in liste.json, wird parallel geschrieben)` } : f;
+    }),
+  };
   const extra = [...takenNames(village.villagers), ...rosterIssues(dir, village.villagers)];
   for (const f of extra) console.log(f);
   const extraErrors = extra.filter((l) => l.startsWith("FEHLER")).length;
@@ -37,6 +47,15 @@ function dorf(): number {
   const errors = report.findings.filter((f) => f.severity === "error").length;
   console.log(`\n${report.stats.people} Personen · ${errors + extraErrors} Fehler · ${report.findings.length - errors + extra.length - extraErrors} Hinweise`);
   return errors + extraErrors > 0 ? 1 : 0;
+}
+
+function rosterSlugs(dir: URL): Set<string> {
+  try {
+    const roster: unknown = JSON.parse(readFileSync(new URL("liste.json", dir), "utf8"));
+    return new Set(Array.isArray(roster) ? roster.map((r: { slug?: unknown }) => r.slug).filter((x): x is string => typeof x === "string") : []);
+  } catch {
+    return new Set();
+  }
 }
 
 type Person = { readonly id: string; readonly name: string; readonly sex: string; readonly age: number };
@@ -120,6 +139,6 @@ function stimmen(): number {
 if (what === "dorf") process.exitCode = dorf();
 else if (what === "stimmen") process.exitCode = stimmen();
 else {
-  console.log("Aufruf: check-cli.ts dorf|stimmen [--dir <ordner>] [--target <n>]");
+  console.log("Aufruf: check-cli.ts dorf|stimmen [--dir <ordner>] [--target <n>] [--offen]");
   process.exitCode = 2;
 }
