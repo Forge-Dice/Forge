@@ -1,0 +1,166 @@
+import type { VillageState, Villager } from "./register.ts";
+
+// Automatic part of the village rules check ("Dorfregeln", Figurenbau and Verbotsliste).
+// Errors break a rule; warnings mark what the village still lacks on its way to ~200 people
+// or what an author should look at. The judgement questions (is the voice recognisable, is the
+// quirk more than decoration) need a reader or a language model and are not checked here.
+
+export type Severity = "error" | "warning";
+export type Finding = { readonly severity: Severity; readonly code: string; readonly who: string | null; readonly text: string };
+export type VillageReport = { readonly ok: boolean; readonly findings: readonly Finding[]; readonly stats: VillageStats };
+export type VillageStats = {
+  readonly people: number;
+  readonly alive: number;
+  readonly anchors: number;
+  readonly core: number;
+  readonly generated: number;
+  readonly capableOfMurder: number;
+  readonly haveKilled: number;
+  readonly supernaturalContact: number;
+  readonly women: number;
+  readonly men: number;
+};
+
+/** Phrases every villager must avoid (Verbotsliste), compared without case and punctuation. */
+export const FORBIDDEN_PHRASES: readonly string[] = [
+  "ich habe nichts gesehen",
+  "ich hab nichts gesehen",
+  "das ist ja schrecklich",
+  "er war ein guter mann",
+  "sie war eine gute frau",
+  "hier passiert doch sonst nie etwas",
+  "hier passiert sonst nie etwas",
+];
+
+/** Target size of the village and the mix rules that only make sense at that size. */
+export const VILLAGE_TARGET = { people: 200, capableOfMurder: 20, haveKilled: 10, contactShare: 0.1, maxPerTrade: 5, anchors: 5 } as const;
+
+const norm = (t: string): string =>
+  t
+    .toLowerCase()
+    .replace(/[„“”"'’.,!?;:()…–-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** Every sentence a villager says or claims, for the phrase check. */
+function spoken(v: Villager): string[] {
+  return [v.standingLie.claim, ...v.voice.sampleLines];
+}
+
+export function checkVillage(village: VillageState): VillageReport {
+  const findings: Finding[] = [];
+  const add = (severity: Severity, code: string, who: Villager | null, text: string) =>
+    findings.push({ severity, code, who: who === null ? null : who.name, text });
+
+  const ids = new Map(village.villagers.map((v) => [v.id as string, v]));
+  const pending = new Set(village.pendingPeople.map((p) => p.id as string));
+  const factions = new Set(village.factions.map((f) => f.id as string));
+
+  // ---------- Village level ----------
+  for (const p of village.pendingPeople) {
+    if (ids.has(p.id)) add("error", "PENDING_DUPLICATE", null, `${p.name} steht im Register und zugleich in der Liste der noch nicht angelegten Personen.`);
+  }
+  const seenIds = new Set<string>();
+  for (const v of village.villagers) {
+    if (seenIds.has(v.id)) add("error", "DUPLICATE_ID", v, `Die ID ${v.id} kommt doppelt vor.`);
+    seenIds.add(v.id);
+  }
+  if (village.factions.length < 3 || village.factions.length > 5) add("error", "FACTION_COUNT", null, `Das Dorf braucht 3 bis 5 Lager, es hat ${village.factions.length}.`);
+  for (const f of village.factions) {
+    if (!factions.has(f.hates) || f.hates === f.id) add("error", "FACTION_HATE", null, `Lager ${f.name} muss ein anderes bestehendes Lager hassen.`);
+  }
+  if (village.laws.length < 5 || village.laws.length > 8) add("error", "LAW_COUNT", null, `Das Dorf braucht 5 bis 8 übernatürliche Gesetze, es hat ${village.laws.length}.`);
+
+  // ---------- Per villager ----------
+  const quirkOwners = new Map<string, string>();
+  const trades = new Map<string, number>();
+  const hatedBy = new Map<string, number>();
+  for (const v of village.villagers) {
+    for (const f of v.feuds) hatedBy.set(f.with, (hatedBy.get(f.with) ?? 0) + 1);
+  }
+
+  for (const v of village.villagers) {
+    const handwritten = v.tier !== "generated";
+    const ref = (target: string, what: string) => {
+      if (target === v.id) add("error", "SELF_REFERENCE", v, `${what} verweist auf die Person selbst.`);
+      else if (pending.has(target)) add("warning", "PENDING_REFERENCE", v, `${what} verweist auf ${village.pendingPeople.find((p) => p.id === target)!.name}, die noch nicht angelegt ist.`);
+      else if (!ids.has(target)) add("error", "UNKNOWN_PERSON", v, `${what} verweist auf unbekannte Person ${target}.`);
+    };
+
+    if (!factions.has(v.faction)) add("error", "UNKNOWN_FACTION", v, `Lager ${v.faction} gibt es nicht.`);
+
+    // Regel 1: Jeder lügt. Geheimnisse: Kern 2 bis 4, generiert 1 bis 2.
+    const [minS, maxS] = handwritten ? [2, 4] : [1, 2];
+    if (v.secrets.length === 0) add("error", "NO_SECRET", v, "Hat kein Geheimnis. Regel 1: Jeder lügt.");
+    else if (v.secrets.length < minS || v.secrets.length > maxS) add("warning", "SECRET_COUNT", v, `Hat ${v.secrets.length} Geheimnisse, vorgesehen sind ${minS} bis ${maxS}.`);
+    const secretIds = new Set(v.secrets.map((s) => s.id));
+    if (secretIds.size !== v.secrets.length) add("error", "DUPLICATE_SECRET", v, "Zwei Geheimnisse haben dieselbe ID.");
+    if (!secretIds.has(v.standingLie.protects)) add("error", "LIE_PROTECTS_NOTHING", v, `Die Standardlüge schützt das Geheimnis „${v.standingLie.protects}“, das es nicht gibt.`);
+    for (const s of v.secrets) for (const k of s.knownBy) ref(k, `Mitwisser von „${s.id}“`);
+    if (!v.secrets.some((s) => s.severity >= 3)) add("warning", "NOTHING_TO_LOSE", v, "Kein Geheimnis ab Schwere 3: Hat sie etwas zu verlieren, wenn der Ermittler gräbt?");
+
+    // Regel 4: Jeder hasst jemanden und deckt jemanden.
+    if (v.feuds.length === 0) add("error", "NO_FEUD", v, "Hat keinen Feind. Regel 4: Jeder hasst jemanden im Dorf.");
+    if (v.protects.length === 0) add("error", "NO_PROTECTED", v, "Deckt niemanden. Regel 4 verlangt einen Menschen, den sie decken würde.");
+    for (const f of v.feuds) ref(f.with, "Feindschaft");
+    for (const p of v.protects) ref(p.who, "Deckt");
+    if ((hatedBy.get(v.id) ?? 0) === 0) add("warning", "NOBODY_HATES", v, "Niemand im Register will diese Person tot sehen (Prüffrage 4).");
+
+    // Regel 8: Eine Sache ist komplett irre. Kern 2 bis 3 Eigenheiten, generiert 1.
+    if (v.quirks.length === 0) add("error", "NO_QUIRK", v, "Hat keine Eigenheit. Regel 8: Eine Sache ist komplett irre.");
+    else if (handwritten && v.quirks.length < 2) add("warning", "QUIRK_COUNT", v, `Hat ${v.quirks.length} Eigenheit, für Kernfiguren sind 2 bis 3 vorgesehen.`);
+    for (const q of v.quirks) {
+      const key = norm(q.text);
+      const owner = quirkOwners.get(key);
+      if (owner !== undefined) add("error", "DUPLICATE_QUIRK", v, `Dieselbe Eigenheit hat schon ${owner}.`);
+      quirkOwners.set(key, v.name);
+    }
+
+    // Stimme: mindestens zwei feste Merkmale.
+    const marks = [v.voice.favouriteWord, v.voice.tic, v.voice.addressesInvestigatorAs].filter((t) => t.trim() !== "").length + 1;
+    if (marks < 2) add("error", "THIN_VOICE", v, "Die Stimme braucht mindestens zwei feste Merkmale.");
+
+    // Regel 10 und Verbotsliste: keine 0815-Sätze.
+    for (const line of spoken(v)) {
+      const n = norm(line);
+      for (const phrase of FORBIDDEN_PHRASES) if (n.includes(phrase)) add("error", "FORBIDDEN_PHRASE", v, `Verbotener 0815-Satz: „${line}“`);
+    }
+
+    // Kinder: können Opfer sein, nie Täter.
+    if (v.age < 14 && v.capableOf.length > 0) add("error", "CHILD_CAPABLE", v, "Kinder sind nie Täter: capableOf muss leer sein.");
+    if (v.hasKilled && v.capableOf.length === 0) add("error", "KILLER_INCAPABLE", v, "Hat schon getötet, ist aber zu nichts fähig.");
+
+    trades.set(v.trade, (trades.get(v.trade) ?? 0) + 1);
+  }
+
+  for (const [trade, n] of trades) {
+    if (n > VILLAGE_TARGET.maxPerTrade) add("error", "TRADE_TOO_COMMON", null, `Beruf „${trade}“ kommt ${n}-mal vor, höchstens ${VILLAGE_TARGET.maxPerTrade} sind erlaubt.`);
+  }
+
+  // ---------- Mix rules (warnings until the village is full) ----------
+  const alive = village.villagers.filter((v) => v.status === "alive");
+  const stats: VillageStats = {
+    people: village.villagers.length,
+    alive: alive.length,
+    anchors: village.villagers.filter((v) => v.tier === "anchor").length,
+    core: village.villagers.filter((v) => v.tier === "core").length,
+    generated: village.villagers.filter((v) => v.tier === "generated").length,
+    capableOfMurder: alive.filter((v) => v.capableOf.includes("murder") && v.tier !== "anchor").length,
+    haveKilled: village.villagers.filter((v) => v.hasKilled).length,
+    supernaturalContact: village.villagers.filter((v) => v.supernatural === "contact" || v.supernatural === "afflicted").length,
+    women: village.villagers.filter((v) => v.sex === "f").length,
+    men: village.villagers.filter((v) => v.sex === "m").length,
+  };
+  if (stats.people < VILLAGE_TARGET.people) add("warning", "VILLAGE_SIZE", null, `${stats.people} von etwa ${VILLAGE_TARGET.people} Personen angelegt.`);
+  if (stats.capableOfMurder < VILLAGE_TARGET.capableOfMurder) add("warning", "FEW_MURDERERS", null, `${stats.capableOfMurder} mögliche Mörder (ohne Anker), Ziel mindestens ${VILLAGE_TARGET.capableOfMurder}.`);
+  if (stats.haveKilled < VILLAGE_TARGET.haveKilled) add("warning", "FEW_KILLERS", null, `${stats.haveKilled} haben schon getötet, Ziel mindestens ${VILLAGE_TARGET.haveKilled}.`);
+  if (stats.anchors > VILLAGE_TARGET.anchors + 2) add("warning", "MANY_ANCHORS", null, `${stats.anchors} Ankerfiguren, vorgesehen sind etwa ${VILLAGE_TARGET.anchors}.`);
+  if (stats.people >= 50 && stats.supernaturalContact > stats.people * VILLAGE_TARGET.contactShare * 2) add("warning", "TOO_MUCH_CONTACT", null, `${stats.supernaturalContact} Personen mit direktem übernatürlichem Kontakt, vorgesehen ist etwa ein Zehntel.`);
+  const minors = village.villagers.filter((v) => v.age < 18).length;
+  const elders = village.villagers.filter((v) => v.age > 75).length;
+  if (minors === 0) add("warning", "NO_YOUNG", null, "Noch niemand unter 18.");
+  if (elders === 0) add("warning", "NO_OLD", null, "Noch niemand über 75.");
+  if (Math.abs(stats.women - stats.men) > Math.max(2, stats.people * 0.2)) add("warning", "SEX_MIX", null, `${stats.women} Frauen und ${stats.men} Männer.`);
+
+  return { ok: !findings.some((f) => f.severity === "error"), findings, stats };
+}
