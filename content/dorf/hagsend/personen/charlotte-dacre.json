@@ -1,0 +1,138 @@
+{
+  "tier": "core",
+  "name": "Charlotte Dacre",
+  "sex": "f",
+  "age": 28,
+  "trade": "Dochtflechterin",
+  "home": "Binshütte am Bahngraben",
+  "faction": "faction:moorleute",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "prozession",
+      "text": "Kürzte die Dochte für Vantrys Prozession. Auf Höhe des verbotenen Moorpfads gehen alle Flammen aus und die hinterste Reihe biegt zur Neumondmesse ab. Einen Mann, der ihr nachging, brachte sie im Kreis bis zur eigenen Haustür zurück.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hosea-vantry",
+        "villager:thomasin-bettany"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "rufer",
+      "text": "Hörte Levi Kibble draußen einen Namen rufen. Damit niemand ihn erkennt, sang sie die erste Zeile vom Morgenlied so laut, bis alle einfielen. Levi schuldet dem Moor noch immer einen Menschen. Charlotte hat das rechte Schuhband des Boten am Steg gefunden.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ben-blackett",
+        "villager:edmund-dacre"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Luft da draußen ist zu nass für die Lichter. Gib mir Wachs vom Pfarrer, und sie brennen bis zur Kirche.",
+    "protects": "prozession"
+  },
+  "quirks": [
+    {
+      "text": "Bringt die Gemeinde mit geschlossenen Augen heim. Auf drei Schritte genau weiß sie, wie weit einer allein im Dunkeln kommt.",
+      "behaviour": "Nennt man die Zahl der Schritte, zeigt sie die Stelle, an der der vermisste Mitgänger die Reihe verlassen hat. Fasst man sie am Arm, fängt sie beim ersten Schritt wieder an."
+    },
+    {
+      "text": "Flechtet für jeden, der sich fürchtet, einen eigenen Griff in die Leine der Prozession. Neuankömmlinge müssen erst hinter ihr in die Hände klatschen.",
+      "behaviour": "Die Griffe verraten die Reihenfolge. Fehlt einer am abgeschnittenen Ende, kann der Letzte unmöglich gesehen haben, was beim Pfarrer geschah."
+    }
+  ],
+  "voice": {
+    "syntax": "Bietet Begleitung an, ehe sie einen Ort nennt. Hängt eine kleine Wegbeschreibung an.",
+    "favouriteWord": "Ich geh mit.",
+    "tic": "Sucht im Gehen mit dem Handrücken die nächste Schulter.",
+    "addressesInvestigatorAs": "Mitgänger",
+    "sampleLines": [
+      "Noch fünf Schritte bis zum Graben. Wenn du dich fürchtest, mach drei draus, ich wart hier.",
+      "Du darfst singen. Nur mit dem Rufen wartest du, bis wir die Schuhe ausziehn."
+    ]
+  },
+  "voiceRules": {
+    "address": "Mitgänger",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ich geh mit."
+    ],
+    "suffixes": [
+      "Hier ist meine Hand."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "violence",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Öffnet die Augen und fängt mitten in der vertrauten Gasse zu weinen an. Findet erst heim, als jemand vor ihr in die Hände klatscht.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:euphemia-duckett",
+      "cause": "Duckett hat ihr Binsenlicht als Ursache für die Sperre am Abort angegeben. Jetzt werden keine Dochte mehr bestellt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:edmund-dacre",
+      "why": "Ihr Bruder hat drei Menschen vor dem Einsteigen bewahrt und darf dafür in ihrem Haus auch tagsüber schlafen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Thomasin schneidet ihr die Binsen an der Stelle, wo die letzten Leute den Zug der Lichter verlassen sollen."
+    },
+    {
+      "to": "villager:edmund-dacre",
+      "kind": "family",
+      "strength": 5,
+      "note": "Edmund brauchte nur einmal nach einem langen Docht zu fragen. Sie weiß genau, wie lange er leuchten muss."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "leine",
+      "kind": "object",
+      "name": "die lange Leine mit den Handschlaufen",
+      "text": "Der winzige erste Griff ist ihrer. Seit sie vorn geht, darf dort jeder hinfassen, der keine Hand mehr findet.",
+      "strength": 5
+    },
+    {
+      "id": "steg",
+      "kind": "place",
+      "name": "die drei trockenen Schritte vorm Haus",
+      "text": "Hier macht sie die Augen auf. Beim Hochwasser hielt Edmund ihr drei Tage ein Brett vor die Tür.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Knäuel weicher Hanf für die Handschlaufen",
+    "favourAsk": "Lauf mit der Leine vom Kreuz bis zum Binsensteg und sag mir, welcher Griff zuerst den nassen Boden berührt."
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "tier": "core",
+  "name": "Bernard Chislett",
+  "sex": "m",
+  "age": 26,
+  "trade": "Pferdescherer",
+  "home": "Kammer über den Boxen am Fuhrhof",
+  "faction": "faction:bahnleute",
+  "sect": "sect:haarbund",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "fuchszopf",
+      "text": "Musste dem Haarbund Mutters Zopf bringen und hat die Mähne der Fuchsstute geliefert. Seit dem ersten Brand im Kloster knickst die Stute vorm Küster. Bernard spürt jedes Mal den Ruck im eigenen Knie. Ein Haar von ihm war mit hineingeraten.",
+      "severity": 5,
+      "knownBy": [
+        "villager:constance-chislett",
+        "villager:cyril-enderby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "umkehrung",
+      "text": "Hat Marls Käuferliste um eine Zeile verlängert. Wer Constances Haar verlangt, kriegt heimlich ein Bündel vom letzten Bart des Bestellers selbst zurück. Beim Barbier fehlt seither die Hälfte der Abfälle.",
+      "severity": 4,
+      "knownBy": [
+        "villager:dinah-chislett",
+        "villager:cuthbert-marl"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Mutters Zopf hab ich sauber am Nacken abgenommen. Die kurze Stelle trägt sie unterm Sonntagsband.",
+    "protects": "fuchszopf"
+  },
+  "quirks": [
+    {
+      "text": "Führt die Fuchsstute zum Tee in die gute Stube, wenn die Herren vom Bund kommen. Für jede höfliche Verbeugung bekommt sie ein Stück Zucker.",
+      "behaviour": "Geht ein Knie des Scherers mit hinunter, ist der letzte Befehl für Constance bestimmt gewesen. Beim Namen des Auftraggebers klirrt sein Löffel."
+    },
+    {
+      "text": "Schneidet jedem Pferd einen schmalen Scheitel, genau über dem Auge seines Reiters, das schlechter sieht.",
+      "behaviour": "Ein geschorener Ersatzgaul verrät, für wen er vorgesehen war. Beim Wechsel der Seite nennt Bernard den bisherigen Reiter von selbst."
+    }
+  ],
+  "voice": {
+    "syntax": "Berichtigt jede Mengenangabe um ein Winziges und lässt das letzte Wort ausklingen.",
+    "favouriteWord": "Haarbreit.",
+    "tic": "Streicht mit einem Finger die Brauen gegen den Strich.",
+    "addressesInvestigatorAs": "Meister",
+    "sampleLines": [
+      "Haarbreit tiefer und Sie können sich die Mütze sparen.",
+      "Die Dame nimmt zwei Stück. Sie trinkt aus der Untertasse, wenn’s Ihnen recht ist."
+    ]
+  },
+  "voiceRules": {
+    "address": "Meister",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Kinn still."
+    ],
+    "suffixes": [
+      "Kein Haar mehr."
+    ],
+    "affixChance": 0.22,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Lässt die Stute zwischen Tisch und Tür treten und ruft sie zum Knicks. Er selber fällt auf die Knie und reißt den Fragenden mit.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "curse",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "afflicted",
+  "feuds": [
+    {
+      "with": "villager:charles-cripps",
+      "cause": "Charles hat Lady mit Kreide für den Gepäckwagen beschriftet und dabei den Namen der Mutter druntergesetzt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:constance-chislett",
+      "why": "Seine Mutter hat ihm die ganze Nacht den Kopf gehalten, als er nach dem ersten Knicks nicht mehr hochkam."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Marl lässt ihn jeden Freitag eintragen, wer jetzt mit dem eigenen Bart verhext werden soll."
+    },
+    {
+      "to": "villager:constance-chislett",
+      "kind": "family",
+      "strength": 5,
+      "note": "Von seiner Mutter hat er den Schemel, den er bei den Pferden benutzt. Sie hat ihm die Höhe am Knie abgelesen."
+    },
+    {
+      "to": "villager:francis-chislett",
+      "kind": "family",
+      "strength": 2,
+      "note": "Die Mähne von Vaters Gespann schneidet er zum halben Preis. Die zweite Hälfte behält er in Haaren."
+    },
+    {
+      "to": "villager:dinah-chislett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Behält für die Schwester einen Sack Pferdehaar zurück, falls die Bettfedern ausgehen."
+    },
+    {
+      "to": "villager:alfie-chislett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hat dem kleinen Bruder aus der abgeschnittenen Mähne Siegerquasten gebunden."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "lady",
+      "kind": "animal",
+      "name": "Fuchsstute Lady",
+      "text": "Der weiße Strich unter ihrer Lippe sieht aus wie Mutters Narbe. Vor dem Schlafen fragt er sie, ob er das Licht löschen darf.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "dienst",
+      "kind": "object",
+      "name": "das Teegeschirr mit den Haferblumen",
+      "text": "Die Untertasse ist eine Waschschüssel. Den Henkel hat er ihr mit der Hand vorgeformt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Säckchen fein gebrochener Kandis für die Stute",
+    "favourAsk": "Sammle den roten Schweifrest unterm Klosterrost ein und zähl die dunklen Haare dazwischen."
+  }
+}

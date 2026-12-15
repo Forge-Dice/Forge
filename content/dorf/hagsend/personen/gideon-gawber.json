@@ -1,0 +1,175 @@
+{
+  "tier": "core",
+  "name": "Gideon Gawber",
+  "sex": "m",
+  "age": 74,
+  "trade": "Vorsteher der Torfstecher",
+  "home": "Stichhaus am abgesoffenen Torffeld",
+  "faction": "faction:moorleute",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "aermel",
+      "text": "Ließ den alten Gutsverwalter versinken, als der die Stecher vom Land jagen wollte. Der Mann hing noch am Rock, als Gideon sich losriss. Harriet hat die ausgerissene Naht noch am Abend zugenäht. Der Siegelring blieb unten.",
+      "severity": 5,
+      "knownBy": [
+        "villager:harriet-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "neuer-rain",
+      "text": "Schickte seine Lohnleute mit den Grenzpfählen der alten Abbaurechte in die trockene Lehmgrube. Sie machten aus drei schmalen Stichen einen ganzen Morgen Pachtland. Der Feldmesser hat den Weg der Pfähle auf die Innenseite seiner Zeltbahn gezeichnet.",
+      "severity": 4,
+      "knownBy": [
+        "villager:lettice-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ausstand",
+      "text": "Ließ sich von der Mühle für jeden Tag ohne Streik einen Sack Kleie für die Hütten geben. Seit James die Arbeit niedergelegt hat, stehen die letzten Säcke unter seinem Bett und er zählt die Namen der Hungernden.",
+      "severity": 3,
+      "knownBy": [
+        "villager:eliza-eldred",
+        "villager:james-gawber"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Alte wollte noch die Stiefel ausziehen. Als ich hinkam, stand bloß einer davon am Rand.",
+    "protects": "aermel"
+  },
+  "quirks": [
+    {
+      "text": "Zieht zum ersten Stich im Frühjahr den alten Rock an. Zwei Knechte müssen am Ärmel zerren, bis die immer gleiche Naht wieder aufgeht.",
+      "behaviour": "An den Stichen erkennt Harriet, wer den Rock nach dem Unglück flickte. Die beiden Knechte müssen genau dort stehen, wo damals der Verwalter sank."
+    },
+    {
+      "text": "Gibt jeden Winter eine Stunde lang den Boden unter dem Tisch an den Meistbietenden ab. Die Füße der Verlierer müssen bis zum Nachtisch in der Luft bleiben.",
+      "behaviour": "Wer jahrelang kein Gebot mehr abgeben durfte, ist auf Gideons heimlicher Liste für den nächsten Landtausch. Er liest sie beim Auftischen selbst vor."
+    }
+  ],
+  "voice": {
+    "syntax": "Gibt das Kommando für zwei Leute. Begründungen brüllt er dem zu, der zuletzt noch steht.",
+    "favouriteWord": "Breitbeinig.",
+    "tic": "Greift bei jeder Erwähnung des Verwalters in den rechten Ärmel.",
+    "addressesInvestigatorAs": "Stehknecht",
+    "sampleLines": [
+      "Fester! Ein Rock muss so viel aushalten wie der Kerl, der ihn anhat.",
+      "Weg mit dem Papier. Zeig mir bei Hochwasser, wo dein Feld anfängt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Stehknecht",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Zugleich!"
+    ],
+    "suffixes": [
+      "Breitbeinig."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Packt den Ermittler am Ärmel und zieht ihn hinaus an die Stelle, an der der Verwalter versank. Erst wenn die Naht reißt, lässt er los.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "arson"
+  ],
+  "hasKilled": true,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:lettice-gawber",
+      "cause": "Auf Lettices Ziegel entdeckte er denselben Brandstempel wie auf den Dammsteinen. Zum ersten Mal traut er ihren Füßen nicht mehr."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:harriet-gawber",
+      "why": "Harriet hat mit einer Zeile im Pachtbrief mehr Leute über den Winter gebracht als er in vierzig Jahren mit den Pfählen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:jasper-snaith",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Jasper zeigte ihm beim Feilschen den Siegelring. Er fürchtet den Tag, an dem der Aalfänger die Stelle bekannt gibt."
+    },
+    {
+      "to": "villager:harriet-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Frau brachte ihm im ersten Winter den Vertrag bei. Seitdem geht er auf die Knie, wenn sie das Loch im Papier sucht."
+    },
+    {
+      "to": "villager:lettice-gawber",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seine Älteste kann ihn heute noch blind durch die abgetorften Felder führen. Er fragt sich, wo sie den Weg gelernt hat."
+    },
+    {
+      "to": "villager:henry-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Prüft die Ladung des Sohnes mit der Faust. Was ihm zwischen den Fingern wegläuft, geht die Mühle an."
+    },
+    {
+      "to": "villager:kezia-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Er hat seiner Tochter die Haustür am ersten Morgen wieder eingehängt. Den Riegel wollte er ausbauen. Sie hat ihm die Hand vom Holz genommen."
+    },
+    {
+      "to": "villager:james-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seinen Enkel lässt er am Sonntag vor allen reden. Den Wochenlohn legt er ihm trotzdem erst am Montag hin."
+    },
+    {
+      "to": "villager:ivy-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Lässt die Enkelin die erste Handvoll Torf an der Ofenecke abbröseln. Die schwarzen Fingerabdrücke bleiben bis zum nächsten Mai."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "rock",
+      "kind": "object",
+      "name": "der Rock mit dem ewigen Riss",
+      "text": "Innen am Ellenbogen hat Harriet eine Hand aufgezeichnet. Beim Anziehen schiebt er die eigene genau hinein und prüft, ob sie schon kleiner ist.",
+      "strength": 5
+    },
+    {
+      "id": "erster",
+      "kind": "place",
+      "name": "der erste Stich der Stecher",
+      "text": "Eine einzige trockene Kante ist geblieben. Jeden Mai stehen die jüngsten Arbeiter dort zum ersten Mal mit einem ganzen Tag Lohn in der Hand.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück gewachstes Sattlergarn für den Ärmel",
+    "favourAsk": "Frag den Tischler, wie schwer der Sarg vom Verwalter war, als er über die Schwelle ging."
+  }
+}

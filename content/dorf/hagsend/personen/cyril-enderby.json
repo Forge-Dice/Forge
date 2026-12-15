@@ -1,0 +1,150 @@
+{
+  "tier": "core",
+  "name": "Cyril Enderby",
+  "sex": "m",
+  "age": 48,
+  "trade": "Barbier der Bahnsiedlung",
+  "home": "Eckladen beim ehemaligen Fahrkartenschalter",
+  "faction": "faction:bahnleute",
+  "sect": "sect:haarbund",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "letzte-rasur",
+      "text": "Rasierte im Auftrag des Haarbunds die geborgenen Männer aus dem Zug. Unter einem Bart fand er den Schlüssel zur Lohntruhe. Die Witwen haben noch immer keinen Penny gesehen. Ausgerechnet den Bart mit dem Abdruck des Schlüssels hat er Marl verkauft.",
+      "severity": 5,
+      "knownBy": [
+        "villager:cuthbert-marl"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "halber-bart",
+      "text": "Versprach Wilfred am ersten Jahrestag des Unglücks, aus den Resten keinen Zopf zu flechten. Der halbe Schnurrbart liegt jetzt als Muster im Kloster. Seit elf Jahren verlangt Wilfred dafür eine öffentliche Entschuldigung.",
+      "severity": 3,
+      "knownBy": [
+        "villager:ellen-forster"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "scheitelprobe",
+      "text": "Hat den Fuchszopf beim ersten Anfassen erkannt und als Menschenhaar durchgehen lassen. Mit einem Schreibfehler im Auftragsbuch lässt sich jeder missglückte Befehl der Köchin aus dem Bruch anlasten.",
+      "severity": 4,
+      "knownBy": [
+        "villager:bernard-chislett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Herren aus dem Zug kamen ohne jeden Heller bei mir an. Hände und Taschen hat Marl geprüft, ich mach nur das Gesicht.",
+    "protects": "letzte-rasur"
+  },
+  "quirks": [
+    {
+      "text": "Klemmt dem Kunden eine Münze zwischen die Lippen und zeigt ihm während der Rasur den Schlüssel. Wer das Geld ausspuckt, zahlt nichts.",
+      "behaviour": "Auf der Lehne unter dem Kopfpolster macht Cyril für jede Gratisrasur ein Zeichen. Die Männer dort kennen das Schloss zur Lohntruhe."
+    },
+    {
+      "text": "Frisiert bei Ladenschluss den Pinsel nach der Mode des letzten Kunden. Kommt der Herr wieder, muss er sich mit seinem kleinen Ebenbild ins Benehmen setzen.",
+      "behaviour": "Man kann vom vorigen Abend noch einen Seitenscheitel oder den gespaltenen Bart ablesen. Ein zweiter Kunde am Morgen macht das Alibi zunichte."
+    }
+  ],
+  "voice": {
+    "syntax": "Schmeichelt in leisen Fragesätzen, sobald der Kunde nicht mehr widersprechen kann.",
+    "favouriteWord": "Darf ich noch?",
+    "tic": "Prüft die Wange mit dem Rücken des kleinen Fingers und lächelt in den Spiegel.",
+    "addressesInvestigatorAs": "Schönheit",
+    "sampleLines": [
+      "Schließ die Lippen, Schönheit. Wer heute was ausplaudert, spart die ganze Rasur.",
+      "Die Grube am Kinn lass ich dir, hm? Da passt noch eine kleine Sünde rein."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schönheit",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Näher an den Spiegel."
+    ],
+    "suffixes": [
+      "Darf ich noch?"
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Öffnet mit einem anderen Schlüssel die Trinkgeldkasse, schließt sie wieder ab und will den Unterschied der beiden Schlüssel vor den Augen des Ermittlers wegpolieren.",
+  "patience": 7,
+  "capableOf": [
+    "murder",
+    "curse",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:daniel-eldred",
+      "cause": "Daniel ließ die Lohntruhe im Feuer stehen. Als er sie endlich ins Freie holte, war das Schloss verzogen."
+    },
+    {
+      "with": "villager:david-forster",
+      "cause": "David hat einen Kunden mit der Münze zwischen den Lippen fotografiert. Der Abzug hing eine Woche im Laden des Konkurrenten."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:bernard-chislett",
+      "why": "Der junge Scherer hat einmal schlauer geliefert, als der Bund bestellt hatte. Solche Leute braucht Cyril, wenn das eigene Haar grau wird."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Marl kaufte den Bart für den Preis einer ganzen Jahresernte Haare. Dafür muss Cyril ihm sagen, welcher Kunde die Münze ausgespuckt hat."
+    },
+    {
+      "to": "villager:douglas-blencowe",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der alte Gepäckträger ließ die Lohntruhe nach der Bergung einen Nachmittag lang hinter der Waage stehen und gab ihm einen Stuhl dazu."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schluessel",
+      "kind": "object",
+      "name": "der Schlüssel unter dem Bart",
+      "text": "Die Hohlkehle hat er nie saubergemacht. Beim Anblick der zwei grauen Haare darin sagt er immer noch guten Morgen.",
+      "strength": 5
+    },
+    {
+      "id": "seifenstuhl",
+      "kind": "place",
+      "name": "der Platz am zweiten Fenster",
+      "text": "Vor dem Unglück standen dort zwei Stühle Rücken an Rücken. Wilfred hat seinen mitgenommen. Cyril hat die Löcher im Boden mit Seife gefüllt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Stück Mandelkernseife im feinen Papier",
+    "favourAsk": "Frag Woolgar vor der Kundschaft, ob er mir für eine ganze Entschuldigung auch die andere Hälfte zeigt."
+  }
+}

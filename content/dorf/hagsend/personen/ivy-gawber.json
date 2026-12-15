@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "Ivy Gawber",
+  "sex": "f",
+  "age": 9,
+  "trade": "Kind vom Torffeld",
+  "home": "Schlafboden im Stichhaus am Torffeld",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "himmelspost",
+      "text": "Gräbt Nells Schachtelgräber aus, weil sie sie für die Post an den lieben Gott hält. Was sie erfüllen kann, stellt sie nachts aufs Fensterbrett. Auf der letzten Bestellung steht eine Mutter. Ivy hat dafür in der Schule die Namen aller Frauen abgeschrieben, die zwei Kinder haben.",
+      "severity": 3,
+      "knownBy": [
+        "villager:harriet-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zugesagt",
+      "text": "Schob Nell eine Antwort unter die Tür. „Mutter kommt am Sonntag.“ Ihre eigene Mutter weiß noch nichts von der Verabredung. Ivy hat den beiden schon die Plätze nebeneinander freigehalten und dafür die Schilder des Kirchenvorstands versteckt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:kezia-gawber",
+        "villager:alice-blackett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hol bloß die Streichhölzer, die noch brennen. Die Post macht der liebe Gott selber auf.",
+    "protects": "himmelspost"
+  },
+  "quirks": [
+    {
+      "text": "Prüft jeden Morgen vor der Schule die Fensterbretter. Für jeden abgeholten Wunsch malt sie eine winzige Sonne auf den Fensterkitt.",
+      "behaviour": "Unter einer halb fertigen Sonne liegt noch der Zettel des Empfängers. Hält man die Hand davor, verrät Ivy, wann sie wiederkommen will."
+    },
+    {
+      "text": "Schneidet für jede Kirchenbank Mütter aus Papier aus. Jede hat zwei Arme zum Anklappen. Ein Arm muss für Nell frei bleiben.",
+      "behaviour": "Lässt man eine Figur mit beiden Armen offen stehen, ordnet Ivy ihr die beiden Namen zu. Das erklärt den vermeintlichen Familienbesuch am Sonntag."
+    }
+  ],
+  "voice": {
+    "syntax": "Nennt erst den Wunsch, dann das kleinste Stück davon, mit dem sie sich zufriedengäbe.",
+    "favouriteWord": "Geht das bis Sonntag?",
+    "tic": "Faltet die Finger nacheinander um einen unsichtbaren Umschlag.",
+    "addressesInvestigatorAs": "Briefengel",
+    "sampleLines": [
+      "Eine Mutter. Für immer, wenn eine übrig ist. Oder erst mal bis nach der Kirche.",
+      "Den Sonnenschein kriegst du schneller. Wart, ich hol das Gelb."
+    ]
+  },
+  "voiceRules": {
+    "address": "Briefengel",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Für wen denn?"
+    ],
+    "suffixes": [
+      "Geht das bis Sonntag?"
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Legt die Antwort auf den Tisch und bittet ganz leise, der lieben Nell ein paar Minuten Vorsprung zum Freuen zu lassen.",
+  "patience": 9,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:septimus-pettifer",
+      "cause": "Er zeigt Fremden die Namen auf den Schachteln und hat für den Wunsch nach einer Mutter zwei Pence mehr verlangt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nell-bunce",
+      "why": "Keiner soll sehen, was Nell unter dem kleinsten Kreuz vergraben hat. Ivy hat die Schachtel zum Schlafen in der Faust."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:nell-bunce",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Hat für Nells Maus einen ganzen Winter lang die kleinsten Haferkörner aus dem Brei gefischt und getrocknet."
+    },
+    {
+      "to": "villager:gideon-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Großvater kann mit einem Griff eine ganze Wand aus Torf heben. Sie hat ihn für den Bau der Himmelstreppe vorgemerkt."
+    },
+    {
+      "to": "villager:harriet-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Bei Oma steht die erste Hütte auf der Liste, die einen warmen Stein kriegt. Ohne sie fängt Ivy nicht an zu verteilen."
+    },
+    {
+      "to": "villager:lettice-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Bei der Tante bestellt sie alles, was so weit weg ist, dass sie es vor der Schule nicht mehr schafft."
+    },
+    {
+      "to": "villager:henry-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Den Onkel hat sie in ihrem Heft als Stellvertreter eingetragen, falls der liebe Gott gerade die Füße trocknet."
+    },
+    {
+      "to": "villager:kezia-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Mutter kann eine ganze Tür aushängen. Für Nell braucht sie bloß den zweiten Arm."
+    },
+    {
+      "to": "villager:james-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Übt mit dem Bruder das Zustimmen. Sie ist die Einzige, die da sitzen bleiben darf."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "fenster",
+      "kind": "place",
+      "name": "das Fensterbrett am Pfarrhaus",
+      "text": "Auf die schmale Stelle zwischen Kitt und Mauer passt nur eine ganz kleine Gabe. Für eine Mutter hat sie unten am Boden ein Kreuzchen gemacht.",
+      "strength": 5
+    },
+    {
+      "id": "schachtel",
+      "kind": "object",
+      "name": "die leere Sonnenschachtel",
+      "text": "Das Gelb für die gemalten Sonnen ist fast alle. Sie bewahrt das Licht vom Morgen darin auf und macht zum Nachsehen nur einen Spalt breit auf.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück gelbe Schulkreide in Papier",
+    "favourAsk": "Leg die zwei freien Platzschilder nebeneinander auf die letzte Bank und frag Nell, ob sie da gut sehen kann."
+  }
+}

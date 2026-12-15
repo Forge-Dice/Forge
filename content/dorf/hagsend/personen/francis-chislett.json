@@ -1,0 +1,169 @@
+{
+  "tier": "core",
+  "name": "Francis Chislett",
+  "sex": "m",
+  "age": 44,
+  "trade": "Frachtfuhrmann",
+  "home": "Fuhrhof an der Laderampe",
+  "faction": "faction:muehle",
+  "sect": "sect:waage",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "vorabend",
+      "text": "Holt zu pfändende Möbel schon am Vorabend ab. Hamish lässt ihn selbst bestimmen, wessen Wechsel am nächsten Morgen fällig sein soll. Auf der Liste für Freitag steht die Frau, die beim letzten Mal seine Tochter im Hof erkannt hat.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:dinah-chislett",
+        "villager:clara-dymond"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "lagerzins",
+      "text": "Vermietet gepfändete Betten über Nacht an die Besitzer der geräumten Waggons. Verlangt von den Eheleuten, denen sie gehören, am nächsten Tag Geld für frisch bezogene Laken.",
+      "severity": 4,
+      "knownBy": [
+        "villager:delia-butters",
+        "villager:archibald-duggleby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "aussenfach",
+      "text": "Hat dem Postillon das zweite Fach im Boden der Kutsche auf das Maß einer liegenden Frau abgerechnet und den Preis auf die Kirchenrechnung für Armenfahrten gesetzt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:ambrose-dymond",
+        "villager:alfie-chislett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Müller schickt mir morgens seine Liste. Bis dahin steht bei mir im Hof bloß die Luft herum.",
+    "protects": "vorabend"
+  },
+  "quirks": [
+    {
+      "text": "Ordnet die Ehebetten nach der Aussicht auf Versöhnung. Die aussichtslosen stehen gleich am Mist, ans Tor kommt alles mit einem Brief vom Pfarrer.",
+      "behaviour": "Wandert ein Bett über Nacht zum Tor, findet man im Strohsack den Brief, mit dem sich einer beim Müller losgekauft hat."
+    },
+    {
+      "text": "Gibt jedem abgeholten Schrank einen Kuss auf das Schlüsselloch. Zurück lässt er einen Schnurrbart aus Wagenschmiere.",
+      "behaviour": "Auch ein abgewaschener Schrank riecht am Schloss nach seiner Fuhre. Im weichen Wachs an den geschnitzten Türen bleiben sogar die steifen Barthaare stecken."
+    }
+  ],
+  "voice": {
+    "syntax": "Rechnet dem anderen eine Ersparnis vor. Die eigene Gebühr kommt beim Händedruck dazu.",
+    "favouriteWord": "Vorteilhaft.",
+    "tic": "Breitet die Arme auf die Breite eines Ehebetts aus.",
+    "addressesInvestigatorAs": "Teilhaber",
+    "sampleLines": [
+      "Zwei Kopfkissen? Dann seid ihr ja noch zu zweit. Macht für jeden bloß die Hälfte.",
+      "Hübsches Büfett, Teilhaber. Weißt du schon, wohin du’s mir morgen stellst?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Teilhaber",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Unter uns Kaufleuten."
+    ],
+    "suffixes": [
+      "Vorteilhaft."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Greift unter die Matratze am Tor und zieht eine fertige Liste hervor. Auf allen Zeilen steht bereits die Unterschrift des Müllers, nur die Häuser fehlen.",
+  "patience": 6,
+  "capableOf": [
+    "murder",
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:delia-butters",
+      "cause": "Delia hat ihm eine Strophe über seine Betten gedreht. Jetzt freuen sich alle aufs Lied und keiner bezahlt für den Abtransport."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:alfie-chislett",
+      "why": "Seit der Junge in der Kutsche spielt, sagt er jedem Neugierigen, die Stufe sei von allein auseinandergefallen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Beim Wiegen flüstert er Hamish den nächsten Schuldner ins Ohr und nimmt den leeren Wechsel mit nach Hause."
+    },
+    {
+      "to": "villager:constance-chislett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Lässt Constance im Hof gewähren, seit ihr blinder Wallach als Einziger durch den Nebel am Damm kam."
+    },
+    {
+      "to": "villager:bernard-chislett",
+      "kind": "family",
+      "strength": 2,
+      "note": "Hätte den Sohn lieber als Fuhrmann gesehen und lässt ihn im Hof die Haare am Kutschbock ausbürsten."
+    },
+    {
+      "to": "villager:dinah-chislett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Weiß, woher die Federn im Kamin kommen. Die erste hat er sich als Lesezeichen ins Pfandbuch geklebt."
+    },
+    {
+      "to": "villager:alfie-chislett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sein Junge darf die Nummern an die abgeladenen Möbel malen. Hinter den Spiegeln steht, wer sie zuerst besaß."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "wagen",
+      "kind": "object",
+      "name": "der Möbelwagen mit den goldenen Ecken",
+      "text": "Vom ersten gepachteten Pferd bis zum vierten hat er jedes Zugtier auf die Seitenwand malen lassen. Die goldenen Ecken stammen von der Wiege, die er zuerst abholen musste.",
+      "strength": 5
+    },
+    {
+      "id": "mist",
+      "kind": "place",
+      "name": "der hintere Winkel am Misthaufen",
+      "text": "Hier stand das Bett seiner Eltern zwei Tage. Am dritten haben sie es sich gemeinsam zurückgeholt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Paar goldene Messingrosetten für die Wagenwand",
+    "favourAsk": "Geh ans Hintertor der Mühle und hör nach, welche Adresse der Müller dem Boten zweimal diktiert."
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "tier": "core",
+  "name": "Ellen Forster",
+  "sex": "f",
+  "age": 39,
+  "trade": "Retuscheurin",
+  "home": "Glasdachatelier am Bahnhofsvorplatz",
+  "faction": "faction:bahnleute",
+  "sect": "sect:haarbund",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "pinsel",
+      "text": "Malt die Falten mit einem einzelnen Haar des Kunden aus der Aufnahme. Den gebrauchten Pinsel schickt sie an den Haarbund im Kloster. Unter dem Griff steht, welchen Wunsch der Kunde beim Blick auf sein erstes Bild geäußert hat.",
+      "severity": 5,
+      "knownBy": [
+        "villager:cyril-enderby",
+        "villager:fanny-forster"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "gruppenrand",
+      "text": "Hat vom Bild der Hinrichtung heimlich einen zweiten Abzug gemacht. Am Rand steht Ralph Quick mit dem Sack Brot für die Zuschauer. Auf dem Sack prangt der bezahlte Bestellzettel, datiert zwei Tage vor dem Urteil. Dunnage wollte die ganze Ecke weghaben.",
+      "severity": 4,
+      "knownBy": [
+        "villager:prudence-crowle",
+        "villager:david-forster"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Wenn ich fertig bin, verbrenn ich den Pinsel über der Lampe. Mit einem fremden Haar hält keine Farbe.",
+    "protects": "pinsel"
+  },
+  "quirks": [
+    {
+      "text": "Wer sie ein altes Mädchen nennt, bekommt auf jedem Abzug die Augen der eigenen Mutter. Ellen bewahrt dafür die Bilder der Damen in einem Fächer auf.",
+      "behaviour": "Beim Aufklappen stehen die Familien in einer anderen Ordnung als im Kirchenbuch. Ein Paar Augen fehlt genau an der Stelle der heimlichen Bestellung."
+    },
+    {
+      "text": "Lässt jede Person auf dem Probebild mit Kohle den Teil umranden, der ihr am wenigsten gefällt. Die Kreise legt sie abends wie eine Brille übereinander.",
+      "behaviour": "Deckt ein Kreis ein ganzes zweites Gesicht zu, weiß Ellen, wer auf dem endgültigen Bild verschwinden sollte. Für einen passenden Gefallen holt sie die Probe wieder hervor."
+    }
+  ],
+  "voice": {
+    "syntax": "Bietet jede Auskunft in einer schmeichelhaften und einer teureren Fassung an.",
+    "favouriteWord": "Etwas jünger?",
+    "tic": "Schaut beim Reden durch den Spalt zwischen zwei Pinseln.",
+    "addressesInvestigatorAs": "Augenweide",
+    "sampleLines": [
+      "Zehn Jahre gehen ab, Augenweide. Für die elf brauchst du Mutters Augen.",
+      "Das lässt sich machen. Wird dein Mann dabei mit weggewünscht oder soll ich den lassen?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Augenweide",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Halt das Lächeln."
+    ],
+    "suffixes": [
+      "Etwas jünger?"
+    ],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Lässt den Fächer aufspringen und steigt durch die Klappe aufs Glasdach. Ein frisch gebundener Pinsel bleibt an der Klappe hängen.",
+  "patience": 8,
+  "capableOf": [
+    "curse",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:elijah-cripps",
+      "cause": "Elijah klebt ihre ausgeschabten Faltenbilder an die Fensterscheiben der Glaserwerkstatt, wo die Kunden sie sehen können."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:fanny-forster",
+      "why": "Die Kleine hat ihr die ersten Augenpaare in der richtigen Reihenfolge aufgeklebt. Ellen sagt, den ganzen Fächer habe sie allein gemacht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Prudence hat vom überzähligen Abzug den unteren Rand fürs Stopfei erbeten. Ellen gab ihr den Mann mit dem Sack gleich dazu."
+    },
+    {
+      "to": "villager:david-forster",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat David für die erste gemeinsame Aufnahme den Stuhl hingeschoben. Seit der Vermietung bekommen sie kein Bild zu zweit mehr hin."
+    },
+    {
+      "to": "villager:frederick-forster",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihm hat sie den Pinsel gezeigt, mit dem sie Vater das graue Haar wegnimmt. Seinen eigenen Kopf lässt er sie seither nicht mehr kämmen."
+    },
+    {
+      "to": "villager:fanny-forster",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat für die Tochter eine eigene Schublade mit schlechten Abzügen eingerichtet. Die Gesichter darauf bleiben, wie sie sind."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "faecher",
+      "kind": "object",
+      "name": "der Fächer mit den Mütteraugen",
+      "text": "Ganz innen sitzt ihre eigene Mutter und zwinkert ihr zu. Der Deckel über dem linken Auge ist mit einem Bindfaden beweglich.",
+      "strength": 5
+    },
+    {
+      "id": "falter",
+      "kind": "animal",
+      "name": "Nachtfalter Samt",
+      "text": "Seit dem letzten Winter hält sie den geschlüpften Falter für den Besucher, der immer zuerst vor die Lampe kommt. Sie schneidet ihm jeden Abend Obst auf.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Muschelschälchen mit weißem Perlmuttgrund",
+    "favourAsk": "Hol mir beim Buchbinder den Umschlag mit den ausgeschnittenen Gesichtern ab. Die Augen müssen drinbleiben."
+  }
+}

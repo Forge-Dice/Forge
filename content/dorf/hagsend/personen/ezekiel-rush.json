@@ -21,7 +21,8 @@
       "text": "Verkauft bei jedem Neumond eine Fahrkarte für den Nachtzug und sucht selbst aus, wer eine bekommt.",
       "severity": 5,
       "knownBy": [
-        "villager:oswin-gedge"
+        "villager:oswin-gedge",
+        "villager:charles-cripps"
       ],
       "exposed": false
     }
@@ -89,6 +90,18 @@
       "kind": "complicity",
       "strength": 5,
       "note": "Das Gegenbuch des Schrankenwärters gibt ihm eine Stunde Vorsprung. Beide können nur zusammen vor dem Arzt bestehen."
+    },
+    {
+      "to": "villager:charles-cripps",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Charles bekommt die Namen zuerst. Der Lohn für die gelbe Tür steht noch aus."
+    },
+    {
+      "to": "villager:bess-dymond",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Im Frachtbuch stehen bei der alten Post zwölf Zylinder. Rush kann jeden Morgen nachzählen, wie viele sich davon bewegen."
     }
   ],
   "heartpieces": [

@@ -1,0 +1,155 @@
+{
+  "tier": "core",
+  "name": "Constance Chislett",
+  "sex": "f",
+  "age": 46,
+  "trade": "Stallmeisterin",
+  "home": "Fuhrhof an der Laderampe",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "kirchenross",
+      "text": "Beim Ausverkauf der Bahn ersteigerte sie auf Vantrys Namen das blinde Rangierpferd. Es weidet auf Kirchengrund. Vantry kennt seinen neuen Besitz seit der ersten Rechnung des Schmieds. Das Kirchspiel glaubt noch, es zahle für ein Gespann zur Armenfahrt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hosea-vantry",
+        "villager:francis-chislett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "scheintritt",
+      "text": "Lässt jedem Pfandpferd vor der Versteigerung ein zu hohes Eisen anpassen, damit es lahmt und der Besitzer es billig zurückkaufen kann. Ein Händler hat ein Dutzend solcher Eisen aus dem Hof geholt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:bernard-chislett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Herr Pfarrer hat selbst geboten. Du weißt doch, wie er immer zwei Finger hebt.",
+    "protects": "kirchenross"
+  },
+  "quirks": [
+    {
+      "text": "Holt sonntags an der Krippe in einer Predigt nach, was Vantry ausgelassen hat. Bei den Zehn Geboten stampft der Blinde für jedes Vergehen einmal.",
+      "behaviour": "An der Stelle vom falschen Zeugnis wiederholt sie den verschwundenen Teil der Predigt mit Namen. Öffnet jemand die Stalltür, wechselt sie zum Vaterunser."
+    },
+    {
+      "text": "Tauscht nachts die Schilder der Pferde gegen die der jeweiligen Reiter. Dann liest sie die Stallordnung den richtigen Säufern vor.",
+      "behaviour": "Nachts zeigt jedes freie Fach, welcher Reiter noch unterwegs ist. Wer ein Schild abnimmt, muss die Mistgabel übernehmen, bis das Pferd heimkehrt."
+    }
+  ],
+  "voice": {
+    "syntax": "Bellt kurze Kommandos. Bei Tieren kommt die ganze Sonntagssprache zum Vorschein.",
+    "favouriteWord": "Bei Fuß.",
+    "tic": "Schnalzt mit der Zunge und wartet auf ein Ohrenspiel.",
+    "addressesInvestigatorAs": "Reitgast",
+    "sampleLines": [
+      "Weg vom Gatter. Der Herr hier nimmt sein Evangelium im Stehen.",
+      "Er hat nicht gescheut. Er wollte bloß da nicht hin. Das versteht ihr erst, wenn’s ein Pfarrer sagt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Reitgast",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hoo."
+    ],
+    "suffixes": [
+      "Rührt euch."
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Legt dem Pferd die Hand auf die Stirn und sagt in einem Zug, wer geboten, wer genickt und wer das Eisen bestellt hat.",
+  "patience": 4,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:agatha-clegg",
+      "cause": "Agatha hat dem Kirchspiel für einen Monat Armenfahrten bescheinigt, obwohl Samson die ganze Zeit im Stall war."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:bernard-chislett",
+      "why": "Ihr Ältester führt den Blinden an jeder offenen Grube vorbei und hat ihm einen dünnen Schweif aus fremdem Haar angesetzt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der Pfarrer duldet das Ross auf dem Kirchacker. Sie erklärt dafür, warum die Armenfahrt schon wieder ausfällt."
+    },
+    {
+      "to": "villager:francis-chislett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Mann darf über den Preis für die Tiere reden. Bei der Auswahl zeigt sie ihm den Ausgang."
+    },
+    {
+      "to": "villager:bernard-chislett",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr ältester Sohn musste ihr schwören, nur die Spitzen abzuschneiden. Dass er ihr Knie mitträgt, merkt sie am Gang."
+    },
+    {
+      "to": "villager:dinah-chislett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Schickt der Tochter bei schlechtem Wetter den Stallburschen bis zur ersten trockenen Stelle entgegen."
+    },
+    {
+      "to": "villager:alfie-chislett",
+      "kind": "family",
+      "strength": 5,
+      "note": "Lässt ihrem Jüngsten den Hut für den Sieger. Vor der Preisverleihung muss er das Futter abdecken."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "samson",
+      "kind": "animal",
+      "name": "Wallach Samson",
+      "text": "Kam blind aus dem Rangierdienst. Auf dem Hof findet er sich am Klang ihrer Schürzenringe zurecht. Verstummen sie, bleibt er stehen.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "kuhle",
+      "kind": "place",
+      "name": "die Sandkuhle am Pfarracker",
+      "text": "Sobald er die Vorderbeine einknickt, setzt sie sich dazu. Beim Wälzen pusten sich beide den Sand aus der Nase.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Beutel getrockneter Apfelschalen",
+    "favourAsk": "Hol Samsons ersten Hufzettel hinterm Opferstock hervor und kreise die Rechnung für vier Eisen ein."
+  }
+}

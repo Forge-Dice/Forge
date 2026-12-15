@@ -1,0 +1,139 @@
+{
+  "tier": "core",
+  "name": "Delia Butters",
+  "sex": "f",
+  "age": 32,
+  "trade": "Drehorgelspielerin",
+  "home": "Karren unter dem Vordach der Güterhalle",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "auszug",
+      "text": "Spielt vor der Güterhalle für die Abstimmung über die Räumung der Waggons. Drinnen bieten die Herren um die leeren Wagen, draußen hören die Bewohner nur den Walzer. Für ihren eigenen Platz unterm Vordach hat Delia sogar beim Rauswurf ihrer besten Freundin weitergekurbelt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:clement-ackroyd",
+        "villager:ada-ackroyd",
+        "villager:francis-chislett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schlussakkord",
+      "text": "Lässt die Musik für einen Takt abreißen, wenn jemand für einen besonders hohen Preis bietet. Der Postillon hört die Zahl und treibt für sie den Preis fürs Abfahren der Möbel hoch. Einmal rief er schon den Namen des Käufers, ehe der Hammer fiel.",
+      "severity": 3,
+      "knownBy": [
+        "villager:ambrose-dymond",
+        "villager:prudence-crowle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Sonntags übe ich vor der Halle, da stört’s keinen. Über die Wagen wird doch erst montags entschieden.",
+    "protects": "auszug"
+  },
+  "quirks": [
+    {
+      "text": "Bricht für jeden Rauswurf einen Stift aus der Walze. Der Walzer hinkt schon auf beiden Beinen.",
+      "behaviour": "Der Ermittler kann die fehlenden Schläge mit den beschlossenen Räumungen vergleichen. Einer fehlt schon, obwohl für morgen noch gar keine Abstimmung angesetzt ist."
+    },
+    {
+      "text": "Stellt beim Spielen ihren linken Schuh vor sich auf die Straße. Münzen gehören ihr, gefaltete Zettel schiebt sie ungelesen durch die Bodenritze der Halle.",
+      "behaviour": "Eine Bitte im Schuh erreicht den Vorsitzenden. Will man wissen, wo er sitzt, braucht man nur auf den Zettel zu treten, sobald von innen einer daran zieht."
+    }
+  ],
+  "voice": {
+    "syntax": "Teilt jeden Satz in die drei Schläge ihres Walzers. Beim Fluchen hält sie sich die Ohren zu.",
+    "favouriteWord": "Eins noch.",
+    "tic": "Kurbelt am Handgelenk des Zuhörers mit.",
+    "addressesInvestigatorAs": "Taktklopfer",
+    "sampleLines": [
+      "Geld rein, Mund zu, ab dafür.",
+      "Eins noch. Wenn du tanzen willst, bring beide Füße mit. Ich geb schon einen her."
+    ]
+  },
+  "voiceRules": {
+    "address": "Taktklopfer",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Eins, zwei."
+    ],
+    "suffixes": [
+      "Ausgespielt."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Kurbelt mit aller Kraft über die Frage hinweg und tritt mit dem bloßen Fuß die Tür zur Versammlung auf.",
+  "patience": 3,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:francis-chislett",
+      "cause": "Francis hielt beim letzten Auszug den Wagen an, bis die Schaulustigen auch noch fürs Zuschauen zahlten. Ausziehen musste Adas Sitznachbarin."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:clement-ackroyd",
+      "why": "Clement hat aus einem Abteil den kleinen Ofen für ihren Karren gerettet. Sie weiß genau, aus welchem."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ada-ackroyd",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Ada hat der Orgel den Wintermantel aus Plüsch gemacht. Den Zettel über Adas eigene Räumung trägt Delia seitdem bei sich."
+    },
+    {
+      "to": "villager:ambrose-dymond",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Ambrose hört durch die Musik hindurch nur Zahlen. Die Hälfte vom Aufpreis wirft er beim Vorbeifahren in ihren Schuh."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "walze",
+      "kind": "object",
+      "name": "die löchrige Walze",
+      "text": "Vater hat ihr den Tanz beigebracht und ihn hinterher für sie auf die Walze gesetzt. Vom Teil, in dem sie sich drehen sollte, ist fast nichts mehr übrig.",
+      "strength": 5
+    },
+    {
+      "id": "laube",
+      "kind": "place",
+      "name": "das Vordach der Güterhalle",
+      "text": "Zwei Haken für den Karren, einer für den Hut. Die Miete fällt jedes Mal an, wenn man drinnen die Stühle zusammenrückt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Bündel gerader Messingstifte für die Walze",
+    "favourAsk": "Schreib mir die Nummer vom Wagen ab, an dem die Herren heute den weißen Strich gemacht haben."
+  }
+}

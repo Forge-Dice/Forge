@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "Henry Gawber",
+  "sex": "m",
+  "age": 41,
+  "trade": "Torfknecht der Mühle",
+  "home": "Kammer am Brennstofflager der Wassermühle",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "wassergeld",
+      "text": "Nässt die Torffuhren seines Vaters, ehe die Mühle sie kauft. Die Mühle zahlt nach Gewicht. Einen Teil des Aufpreises lässt er Harriet als Ausgleich für die verschwundenen Fuder zukommen, der Rest geht in die Schürzentasche der Schwester.",
+      "severity": 4,
+      "knownBy": [
+        "villager:lettice-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schirmfach",
+      "text": "Hat in den Stock des großen Schirms ein gerolltes Angebot des Müllers gesteckt. Für ein festes Zimmer bekäme Crowle jeden Morgen die Namen der Streikenden. In Henrys erster Meldung standen die Männer vom letzten Winter, darunter ein Toter.",
+      "severity": 3,
+      "knownBy": [
+        "villager:dorcas-blackett",
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Fuhre ist nass bei mir angekommen. Frag den Müller, der hat den Regen noch vor dem Aufstehen ins Gesicht gekriegt.",
+    "protects": "wassergeld"
+  },
+  "quirks": [
+    {
+      "text": "Weckt bei jeder nassen Fuhre den Müller mit offenem Schirm über dem Bett. Lässt ihm einen Tropfen nach dem anderen auf die Stirn fallen, bis er Regen bezeugt.",
+      "behaviour": "Beim Trocknen steht ein weißer Salzrand auf dem Schirm. Das Wasser stammt aus dem Pökelfass hinterm Lager. Der Regen erreicht die Straße nie."
+    },
+    {
+      "text": "Benennt die Torfhaufen nach dem Monat, in dem sie brennen sollen. Für den Februar nimmt er nur die kleinsten Stücke.",
+      "behaviour": "Warme Asche im Augusthaufen verrät, wo er abends die alte Abrechnung verbrannt hat. Im nassen Kern bleiben ganze Ziffern erhalten."
+    }
+  ],
+  "voice": {
+    "syntax": "Zieht den Verlust vom ersten Satz ab. Lässt vom zweiten nur die Zahl stehen.",
+    "favouriteWord": "Nassgewicht.",
+    "tic": "Streicht beim Antworten immer die linke Hand trocken, auch wenn beide stauben.",
+    "addressesInvestigatorAs": "Fuhrherr",
+    "sampleLines": [
+      "Drei Zentner rein. Trocken? Zwei. Das Trocknen steht dir frei.",
+      "Mit dem Regen kannst du dich beim Pfarrer beschweren. Die Waage stimmt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Fuhrherr",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Abzüglich Schwund."
+    ],
+    "suffixes": [
+      "Nassgewicht."
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Schüttet den Eimer vor den Stiefeln des Ermittlers aus und rechnet bis auf das letzte Lot vor, wie viel er seiner Schwester gegeben hat.",
+  "patience": 5,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:dorcas-blackett",
+      "cause": "Sie hat das Fach im Schirmstock so gewissenhaft verschlossen, dass er die Abrede mit Crowle nicht mehr herauskriegt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:harriet-gawber",
+      "why": "Seine Mutter muss schon im Sommer an den Winter denken. Er will ihr wenigstens die Rechnungen abnehmen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:dorcas-blackett",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Hat Dorcas die Streikliste nicht gezeigt, als der Schirm aufsprang. Er wird ihr weiter die Miete für den Platz im Pfarrhaus zustecken, obwohl er ihr das Lötzinn verflucht."
+    },
+    {
+      "to": "villager:gideon-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Vater war vor dem Damm einen Kopf größer als er. Seit er an der Mühle arbeitet, bückt er sich beim Grüßen."
+    },
+    {
+      "to": "villager:harriet-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Sie nimmt seine Münzen und bringt die Schüssel mit einer ordentlichen Portion zurück, auch wenn sie dafür selber später isst."
+    },
+    {
+      "to": "villager:lettice-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Den Weg der Schwester hat er morgens am zerdrückten Heidekraut erkannt. Er streute Torf auf die Spuren."
+    },
+    {
+      "to": "villager:kezia-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Trägt seiner Schwester die Ofentür auf den Boden, damit sie sie nach Neumond auch wiederfindet."
+    },
+    {
+      "to": "villager:james-gawber",
+      "kind": "family",
+      "strength": 2,
+      "note": "Nimmt seinem Neffen die krummen Soden ab, die nach jeder Versammlung übrig bleiben."
+    },
+    {
+      "to": "villager:ivy-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Transportiert die Päckchen der Nichte im leeren Futterbeutel. Am Pfarrhaus hat er einen Nagel für die großen Wünsche."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schirm",
+      "kind": "object",
+      "name": "der Schirm mit dem hohlen Stock",
+      "text": "Das einzige trockene Stück davon ist die Stelle am Griff, die sein Vater beim ersten Fahren festgehalten hat. Da lässt er kein Wasser dran.",
+      "strength": 5
+    },
+    {
+      "id": "pferd",
+      "kind": "animal",
+      "name": "Stute Wolke",
+      "text": "Schüttelt sich erst auf dem Hof. Das bringt ein paar Pfund mehr, für die Wolke abends einen Apfel bekommt.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück gegerbtes Leder für den Schirmgriff",
+    "favourAsk": "Trockne eine Sode vom ersten Wagen am Küchenofen und leg sie mir noch einmal auf die Waage."
+  }
+}

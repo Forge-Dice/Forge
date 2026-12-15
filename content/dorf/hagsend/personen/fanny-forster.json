@@ -1,0 +1,152 @@
+{
+  "tier": "core",
+  "name": "Fanny Forster",
+  "sex": "f",
+  "age": 8,
+  "trade": "Schülerin",
+  "home": "Glasdachatelier am Bahnhofsvorplatz",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "nadelloch",
+      "text": "Stach ein Loch in den schwarzen Vorhang und kann sehen, wer beim Familienbild hinterm Rücken die Finger kreuzt. Als Stephen Vickers mit einer angeblichen Schwester kam, sah sie zwei überkreuzte Hände und zwei gleiche Ringe. Dem Pfarrer hat sie beide abgemalt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:frederick-forster",
+        "villager:alice-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "papierrock",
+      "text": "Faltete aus dem verschwundenen Abzug der Kesselrechnung den Sonntagsrock einer Puppe. Den Umschlag mit der Puppe hat sie Felix für die Witwe des Gesellen übergeben. Fanny will sie zurück, bevor jemand den Rock zum Bügeln ausbreitet.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ellen-forster",
+        "villager:felix-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "In den Vorhang kommen die Löcher von den Motten. Die mögen schwarz, weil man sie da nicht sitzen sieht.",
+    "protects": "nadelloch"
+  },
+  "quirks": [
+    {
+      "text": "Stellt die Familien auf den Bildern mit ihren Puppen nach. Wer die Finger gekreuzt hat, muss beim Essen stehen.",
+      "behaviour": "Dreht man den Stuhl der betreffenden Puppe um, schimpft Fanny und stellt den ganzen Besuch nach. Diesmal sieht man die Hände von hinten."
+    },
+    {
+      "text": "Lässt beim Verstecken alle Sucher erst mit dem Rücken zur Wand die Augen schließen. Sie zählt laut die Schritte vom Eingang bis zu ihrem Loch.",
+      "behaviour": "Wer vor dem letzten Schritt stehen bleibt, hört sie genau auf der anderen Seite. So findet man die Stelle, von der aus sie die Ringe sah."
+    }
+  ],
+  "voice": {
+    "syntax": "Erklärt mit Puppenstimmen, welche Regel für wen gilt. Die Kleinste darf das letzte Wort haben.",
+    "favouriteWord": "Gilt bloß vorn.",
+    "tic": "Hält die eigenen Hände für jede Antwort gut sichtbar nach vorn.",
+    "addressesInvestigatorAs": "Guckloch",
+    "sampleLines": [
+      "Gilt bloß vorn. Hinten darf ich lachen, da nimmt mich Papa gar nicht mit aufs Bild.",
+      "Die muss stehen. Vorn sagt sie, das ist ihr Bruder. Hinten macht sie so. Siehst du den Ring?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Guckloch",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Alle mal hersehen!"
+    ],
+    "suffixes": [
+      "Jetzt von hinten."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Holt die Puppen aus der Kiste und gesteht in der Stimme der kleinsten, wie sie den Rock in den Briefumschlag bekommen hat.",
+  "patience": 8,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:alice-blackett",
+      "cause": "Alice hat die Puppen mit gekreuzten Fingern sämtlich zu Prinzessinnen ernannt und ihnen den besten Platz gegeben."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:frederick-forster",
+      "why": "Ihr Bruder lässt sie an der Tür mitzählen, bis er wieder Luft holt. Beim Vater gilt das schon als richtige Arbeit."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:alice-blackett",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Alice gibt ihr von den verschollenen Prinzen die Hüte aus Papier. Damit gehen die Puppen sonntags zur Post."
+    },
+    {
+      "to": "villager:david-forster",
+      "kind": "family",
+      "strength": 4,
+      "note": "Von Vater hat sie die Anweisung, die Hände schön ruhig zu halten. Für die eigenen Puppen gilt das streng."
+    },
+    {
+      "to": "villager:ellen-forster",
+      "kind": "family",
+      "strength": 5,
+      "note": "Aus Mutters Bildern darf sie alle Bäuche ausschneiden. Für die Köpfe muss sie erst fragen."
+    },
+    {
+      "to": "villager:frederick-forster",
+      "kind": "family",
+      "strength": 5,
+      "note": "Frederick hat ihr die Abzüge geschenkt, auf denen er beim Luftanhalten wackelte. Die verwischt sie zu Wolken."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "puppe",
+      "kind": "object",
+      "name": "die Puppe ohne Sonntagsschuhe",
+      "text": "Die Schuhe sind daheim geblieben, während sie im Postsack reist. Durch das Papier sieht man die blauen Tintenflecke an den Füßen.",
+      "strength": 5
+    },
+    {
+      "id": "spinne",
+      "kind": "animal",
+      "name": "Spinne Knopf",
+      "text": "Bewacht das Loch von der anderen Seite. Fanny schiebt ihr für die Nacht einen schwarzen Faden bis zur Wand.",
+      "strength": 3,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Fetzen kariertes Papier für ein Puppenkleid",
+    "favourAsk": "Bitte Felix, den Umschlag mit den blauen Fußabdrücken vor der Auslieferung noch einmal zu mir zu bringen."
+  }
+}

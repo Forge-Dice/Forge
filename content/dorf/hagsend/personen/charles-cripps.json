@@ -1,0 +1,149 @@
+{
+  "tier": "core",
+  "name": "Charles Cripps",
+  "sex": "m",
+  "age": 47,
+  "trade": "Schildermaler",
+  "home": "Bretterbude hinter der Bahnhofsuhr",
+  "faction": "faction:bahnleute",
+  "sect": "sect:fahrgaeste",
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "tueranschlag",
+      "text": "Beschriftete im Lokschuppen alte Abteiltüren mit den Namen der Leute, die bei Neumond mitfahren sollen. Wer ihn dafür entlohnt, darf einen Namen gegen einen anderen austauschen. Den seiner Mutter hat er am ersten Abend selber draufgesetzt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ezekiel-rush",
+        "villager:florence-cripps"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zustieg",
+      "text": "Hat vom Schuppen aus bei Neumond den Nachtzug anhalten sehen. Einem wartenden Mann zeigte er die Tür mit dessen Namen und behielt die Arbeitstasche. Tags darauf suchte die Familie schon am falschen Flussufer.",
+      "severity": 4,
+      "knownBy": [
+        "villager:kezia-gawber",
+        "villager:edmund-dacre"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Alles alte Wagenschilder. Die Namen standen schon drauf, als sie mir die Türen zum Ablaugen brachten.",
+    "protects": "tueranschlag"
+  },
+  "quirks": [
+    {
+      "text": "Hört am Knarren der Angeln, wer schon zugesagt hat. Bei der Mutter ölt er jeden Abend nach, bis die Tür lautlos schwingt.",
+      "behaviour": "Hört man beim Öffnen erst ein Schaben, kommt unter der frischen Farbe ein älterer Name zum Vorschein. Die ölige Tür hält Charles immer mit der Schulter zu."
+    },
+    {
+      "text": "Schreibt die Rechnung mit dem Pinselstiel in den Dreck vor dem Haus des Auftraggebers. Bezahlt ist, wenn einer von drinnen mit dem Absatz drüberfährt.",
+      "behaviour": "Bei Regen läuft Farbe aus der Spitze des Stiels in die Rillen. Unter dem Fenster des letzten Bestellers ist noch zu lesen, wer für wen einsteigt."
+    }
+  ],
+  "voice": {
+    "syntax": "Ruft Namen in die Stille und redet erst nach dem nächsten Knarren weiter.",
+    "favouriteWord": "Angenommen.",
+    "tic": "Macht die Antwort einer Tür mit zusammengebissenen Zähnen nach.",
+    "addressesInvestigatorAs": "Platzsucher",
+    "sampleLines": [
+      "Noch wer für die Fensterseite? Ach, die Tür sagt, du bist schon drin.",
+      "Mutter hat keine Lust. Hör mal, wie still sie ist."
+    ]
+  },
+  "voiceRules": {
+    "address": "Platzsucher",
+    "nameStyle": "full",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Die Tür spricht."
+    ],
+    "suffixes": [
+      "Angenommen."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Holt mit der Tür zum Schließen aus und klemmt dem Ermittler den Mantel ein. Beginnt auf der anderen Seite mit dem Nachnamen.",
+  "patience": 6,
+  "capableOf": [
+    "murder",
+    "curse",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:bernard-chislett",
+      "cause": "Bernard schnitt der Stute die beschriftete Stelle aus dem Fell und schickte den Büschel als Rücktritt von der Fahrt."
+    },
+    {
+      "with": "villager:kezia-gawber",
+      "cause": "Kezia hat ihm mitten vor den Fahrgästen die Tür seiner Mutter ausgehängt. Er hörte sie die ganze Nacht auf dem Boden kratzen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:florence-cripps",
+      "why": "Seine Schwester hat ihm die Platte weggenommen, bevor er für die Mutter eine Fahrkarte drucken konnte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ezekiel-rush",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Rush nennt ihm den nächsten Empfänger der Fahrkarte. Charles streicht den Namen erst nach der Abfahrt wieder durch."
+    },
+    {
+      "to": "villager:elijah-cripps",
+      "kind": "family",
+      "strength": 3,
+      "note": "Elijahs rote Scherben knirschen in der Türschwelle. Er muss heimlich kommen, seit der Bruder die Mutter warnen will."
+    },
+    {
+      "to": "villager:florence-cripps",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat sich den Schlüssel zur Presse von der Schwester wieder abnehmen lassen. Seitdem schreibt er alle Namen mit dem Pinsel."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "muttertuer",
+      "kind": "object",
+      "name": "die gelbe Tür der Mutter",
+      "text": "Er misst an den Buchstaben, wie stark ihm die Hände zittern. Den Querstrich vom A lässt er offen, bis sie sich entschieden hat.",
+      "strength": 5
+    },
+    {
+      "id": "schuppen",
+      "kind": "place",
+      "name": "der Gang zwischen den Türen",
+      "text": "Hier kann er durch zwölf Türen gehen und immer noch daheim sein. In einer Nacht stand der letzte Griff auf der falschen Seite.",
+      "strength": 3
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Pinseldöschen mit echtem Eichhörnchenhaar",
+    "favourAsk": "Öle die zweite Angel an der gelben Tür und merk dir, was auf der Schwelle abgeschabt wurde."
+  }
+}

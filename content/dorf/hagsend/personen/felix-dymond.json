@@ -1,0 +1,158 @@
+{
+  "tier": "core",
+  "name": "Felix Dymond",
+  "sex": "m",
+  "age": 14,
+  "trade": "Laufbursche der Post",
+  "home": "Alte Post am Ende der Marktgasse",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "farbpost",
+      "text": "Überklebt seit dem Ohnmachtsanfall einer Empfängerin die schwarzen Ränder der Trauerbriefe mit buntem Papier. Eine Witwe hielt den Brief für eine Einladung zum Tanz und brachte den Geiger zum Leichenschmaus mit. Die Rechnung hängt im Postamt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:clara-dymond",
+        "villager:edgar-dymond"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "flotter",
+      "text": "Meldet bei jedem Trauerbrief eine zweite Zustellung an, weil er das Sofakissen später abholen muss. Den Lohn spart er für die Reise, auf die seine Mutter ihn nicht mitnehmen will. Ihren Gepäckschein hat er schon beiseitegelegt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:alfie-chislett",
+        "villager:bess-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Schwarz färbt auf die Finger ab. So bunt kommt das Zeug schon vom Schalter.",
+    "protects": "farbpost"
+  },
+  "quirks": [
+    {
+      "text": "Läuft der Schwester mit dem Sofakissen voraus und legt es hinter der Empfängerin ab. Wo niemand zu Hause ist, bekommt die Tür das Kissen.",
+      "behaviour": "Ein frischer Abdruck vom Kissen im Staub verrät, wo Clara einen Trauerbrief hätte abgeben müssen. Der schwarze Rand klebt manchmal noch auf dem Bezug."
+    },
+    {
+      "text": "Gibt den Tauben vor der alten Post Unterricht im richtigen Beileid. Ein Kopfnicken gilt, zwei pickende Köpfe bedeuten nahestehende Verwandte.",
+      "behaviour": "Auf die Bitte um eine Vorführung stellt Felix die letzte Trauergesellschaft im Hof nach. In der Mitte steht ein Futternapf für den überraschenden Gast."
+    }
+  ],
+  "voice": {
+    "syntax": "Kündigt die Nachricht mit drei Anläufen an und fragt erst, ob man gut steht.",
+    "favouriteWord": "Vorsicht, bitte.",
+    "tic": "Schiebt bei jedem tiefen Atemzug beide Hände nach hinten, um das Kissen festzuhalten.",
+    "addressesInvestigatorAs": "Eilbote",
+    "sampleLines": [
+      "Halt, noch nicht öffnen. Du stehst ja auf Stein.",
+      "Die gelben sind für einen Onkel. Bei einem Vater hab ich noch keine gute Farbe gefunden."
+    ]
+  },
+  "voiceRules": {
+    "address": "Eilbote",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Vorsicht, bitte."
+    ],
+    "suffixes": [
+      "Stehst du noch?"
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Ruft nach Clara, setzt sich selbst aufs Kissen und krümelt die bunten Papierränder in seine offene Hand.",
+  "patience": 8,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:amelia-bickford",
+      "cause": "Amelia stellte seine Stiefel zur falschen Tür. Beim letzten Trauerbrief fiel der Geiger über das Kissen und die Rechnung ging an Felix."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:bess-dymond",
+      "why": "Hat die Mutter in der Schachtel Probe liegen sehen. Seither bringt er ihr nachts ein Kissen und behält die Adresse für sich."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:edgar-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat als Erster dem Großonkel das Kissen angeboten. Edgar brauchte es bloß, um den Strauß abzulegen."
+    },
+    {
+      "to": "villager:bess-dymond",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat den Deckel von Mutters Hutschachtel von innen blau bemalt. So ist wenigstens Himmel über ihr."
+    },
+    {
+      "to": "villager:ambrose-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sein Onkel erlaubt ihm, vom Bock aus nach den schmalen Trauerrändern zu schauen."
+    },
+    {
+      "to": "villager:clara-dymond",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für die Schwester hat er eine Liste mit allen Leuten angelegt, die das Fluchen schon bis zum Ende aushalten."
+    },
+    {
+      "to": "villager:alfie-chislett",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Die Messschnur des Bischofs ist bei ihm in der Tasche sicher. Alfie schenkt ihm dafür die bunten Streifen von der Siegerehrung."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kissen",
+      "kind": "object",
+      "name": "das blaue Sofakissen",
+      "text": "Mitten im Muster sind zwei Plätze blank, einer für jeden seiner Ellbogen. Hierauf hat er der Mutter beim Vorlesen zugesehen.",
+      "strength": 5
+    },
+    {
+      "id": "taube",
+      "kind": "animal",
+      "name": "Taube Beileid",
+      "text": "Nickt auch ohne Korn. Er trägt ihr die Briefe vor, die er selber nicht bis zum Schluss lesen kann.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Heftchen buntes Papier in sechs Farben",
+    "favourAsk": "Hol das Kissen von der Treppe beim Steinmetz und klopf es über einem weißen Blatt aus."
+  }
+}

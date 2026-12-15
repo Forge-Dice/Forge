@@ -1,0 +1,166 @@
+{
+  "tier": "core",
+  "name": "David Forster",
+  "sex": "m",
+  "age": 43,
+  "trade": "Fotograf",
+  "home": "Glasdachatelier am Bahnhofsvorplatz",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "ehrenplatz",
+      "text": "Setzte auf Prudences Wunsch den toten Jonah ins Gruppenbild vom Tag der Hinrichtung, genau zwischen Pfarrer und Wachtmeister. Vermietet Dunnage seither den mittleren Stuhl wochenweise. Solange die Miete kommt, bleibt das Bild im Schrank.",
+      "severity": 5,
+      "knownBy": [
+        "villager:prudence-crowle",
+        "villager:ellen-forster",
+        "villager:reuben-dunnage"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zeugenzimmer",
+      "text": "Fertigt aus dem dunklen Holzverschlag hinter der Wachstube für Crowle Bilder der Leute an, die ihn anzeigen. Auf der letzten Platte spiegelt sich am Rand die Manschette des Müllers. Er stand zur Auswahl gleich neben der Kamera.",
+      "severity": 4,
+      "knownBy": [
+        "villager:elijah-cripps",
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "spuren",
+      "text": "Bewahrt für Eliza das Bild der Gesellenrechnung im Glasrahmen des Kesselhauses auf. Hat ihrem Bruder eine leere Platte aus demselben Rahmen zur Vernichtung überlassen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:eliza-eldred",
+        "villager:frederick-forster"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Auf dem Bild steht jeder so, wie ich ihn vor der Linse hatte. In der Mitte war an dem Tag ein Stuhl frei.",
+    "protects": "ehrenplatz"
+  },
+  "quirks": [
+    {
+      "text": "Lässt jeden, der den mittleren Stuhl mieten will, erst mit Hut und Mantel darauf sitzen. Vor dem Auslösen zieht er ihm den Stuhl unterm Hintern weg.",
+      "behaviour": "Wer sich auf den Sturz gefasst macht, war schon einmal hier. Der Wachtmeister bleibt beim Anblick des Stuhls gleich stehen und legt die Miete auf die Lehne."
+    },
+    {
+      "text": "Hat für die Toten eine eigene Belichtungszeit. Die Uhr dazu geht erst los, wenn der nächste Angehörige die Hand vom leeren Stuhl nimmt.",
+      "behaviour": "Nennt man die Zeit auf einer Platte, findet er den passenden Angehörigen im Bestellbuch. Zu einer einzigen Aufnahme sind zwei verschiedene Zeiten vermerkt."
+    }
+  ],
+  "voice": {
+    "syntax": "Stellt die Leute in der Reihenfolge auf, in der sie sprechen sollen. Zählt bei Antworten die Sekunden mit.",
+    "favouriteWord": "Unverrückt.",
+    "tic": "Blinzelt nur, solange der Kunde die Augen schließen muss.",
+    "addressesInvestigatorAs": "Herr von der Platte",
+    "sampleLines": [
+      "Den Kopf links. Die Unschuld einen Fingerbreit tiefer. So kauft sie dir vielleicht die Mutter ab.",
+      "Zwei Sekunden noch. Und wenn sich auf dem freien Platz was rührt, sagen Sie mir’s nachher."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr von der Platte",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Still jetzt."
+    ],
+    "suffixes": [
+      "Besten Dank."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Stellt Pfarrer und Wachtmeister mit zwei Jacken nach. Nennt das dritte Gesicht einen Fehler im Glas und zeigt dem Ermittler nur die Rückseite.",
+  "patience": 6,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:cyril-enderby",
+      "cause": "Der Barbier hat seinen zweiten Stuhl so aufgestellt, dass man im Spiegel die heimlichen Kunden des Ateliers erkennt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:prudence-crowle",
+      "why": "Sie brachte ihm als Einzige eine ordentliche Beschreibung von Jonahs Sonntagsgesicht und bat um einen sauberen Kragen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:elijah-cripps",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Elijah setzte die Scheibe ein. Im Holzverschlag hängt noch die schwarze Decke, unter der beide prüften, was Dunnage von drinnen sehen konnte."
+    },
+    {
+      "to": "villager:eliza-eldred",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Eliza darf die Platte aus dem Rahmen nehmen, sobald der Bruder ihr die Miete verweigert. Für eine Kopie zahlt Frank jetzt doppelt."
+    },
+    {
+      "to": "villager:ellen-forster",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Frau bessert ihm seit zwanzig Jahren den eigenen Blick auf Familienbildern aus. Er sitzt immer ein wenig zu weit von ihr entfernt."
+    },
+    {
+      "to": "villager:frederick-forster",
+      "kind": "family",
+      "strength": 4,
+      "note": "Dem Sohn überlässt er das Rotlicht. Hört er den Jungen drüben pfeifen, weiß er, dass er noch Luft hat."
+    },
+    {
+      "to": "villager:fanny-forster",
+      "kind": "family",
+      "strength": 4,
+      "note": "Auf den Bildern der Tochter hält er immer ihre linke Hand. Sie hat ihm das Auslösen mit der anderen beigebracht."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stuhl",
+      "kind": "object",
+      "name": "der Stuhl mit der hohen Lehne",
+      "text": "Auf der Innenseite sind die Namen aller Paare eingeritzt, die sich hier einmal einig waren. Sein Name steht ganz oben, Ellens gleich darunter.",
+      "strength": 5
+    },
+    {
+      "id": "atelier",
+      "kind": "place",
+      "name": "das Glasdachatelier",
+      "text": "Das große Milchglas fing beim letzten Hagel genau über der Kamera an zu springen. Ellen hat den Riss mit Blattgold nachgezogen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Stück schwarzer Samt ohne Glanz",
+    "favourAsk": "Lass Dunnage auf dem mittleren Stuhl Platz nehmen und beschreib mir, wie er dabei die Knie hält."
+  }
+}

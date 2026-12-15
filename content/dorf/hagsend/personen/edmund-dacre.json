@@ -1,0 +1,145 @@
+{
+  "tier": "core",
+  "name": "Edmund Dacre",
+  "sex": "m",
+  "age": 35,
+  "trade": "Lampenwärter",
+  "home": "Laternenkammer am Stellwerk",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "gegenlicht",
+      "text": "Hat die grünen Lampen an der Strecke zu den Stirnlichtern eines Gegenzugs umgehängt. Drei von Rushs Fahrgästen machten im Nebel kehrt. Der letzte hat Edmund an der Leiter erkannt und vom Bahnsteig aus seinen Namen gebrüllt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:charles-cripps",
+        "villager:charlotte-dacre"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "dochtlohn",
+      "text": "Hat für die Rechnung nach dem Unglück eine ganze Kiste neues Signalglas quittiert. Geliefert wurde nur das eine rote Glas, das heute in der Dunkelkammer steckt. Vom Rest ließ Edmund den Sarg des Lampenputzers bezahlen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:elijah-cripps",
+        "villager:frederick-forster"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Zwei grüne Augen so dicht nebeneinander gibt’s an der Strecke nur an einer fahrenden Lok. Da steig ich selber nicht auf die Schiene.",
+    "protects": "gegenlicht"
+  },
+  "quirks": [
+    {
+      "text": "Zündet für jeden Umgekehrten ein grünes Licht in der Kirche an. Am Docht hängt ein Stück vom zurückgelassenen Gepäckschein.",
+      "behaviour": "Das kürzeste Licht gehört dem Mann, der zuerst heimlief. An der Nummer lässt sich bei Gedge der Name feststellen."
+    },
+    {
+      "text": "Prüft die Windrichtung am Feuerzeug des Gegenübers. Ein Fremder muss es in allen vier Himmelsrichtungen anreißen.",
+      "behaviour": "Bei Wind vom Moor führt er einen unter die Lampen und zeigt, wo man den Gegenzug zuerst sieht. Bei Gegenwind verweigert er den Gang."
+    }
+  ],
+  "voice": {
+    "syntax": "Warnt zuerst mit einem einzigen Wort. Liefert den Grund erst, wenn man stehen geblieben ist.",
+    "favouriteWord": "Aus damit.",
+    "tic": "Deckt mit der Hand die nächstbeste Flamme ab.",
+    "addressesInvestigatorAs": "Funkenfänger",
+    "sampleLines": [
+      "Runter! Von da oben seh ich den ganzen Weg, und der ganze Weg sieht mich.",
+      "Grün heißt frei. Hast du je einen gefragt, wovon?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Funkenfänger",
+    "nameStyle": "surname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Zurück!"
+    ],
+    "suffixes": [
+      "Aus damit."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Schlägt den Blechladen vor die Lampe und brüllt aus dem Dunkeln die Namen der drei Umgekehrten. Für jeden verlangt er einen Zeugen.",
+  "patience": 3,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:elijah-cripps",
+      "cause": "Elijah hat den Leuten die Scherben mit dem Blut als die letzten Stücke aus der Lampe seines toten Kollegen verkauft."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:charlotte-dacre",
+      "why": "Charlotte kennt den Unterschied zwischen einem Licht, das ausgeht, und einem, das bloß um die Ecke geht. Sie hat ihm die Leiter gehalten."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:frederick-forster",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Ließ Frederick mit der quittierten Rechnung ziehen. Zum ersten Mal hat ein Junge von der Bahn etwas aufgehoben, das gegen seine Vorgesetzten spricht."
+    },
+    {
+      "to": "villager:charlotte-dacre",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Bruder legt eine Hand auf ihre Schulter, wenn am Ende der Prozession kein anderer mehr da ist."
+    },
+    {
+      "to": "villager:florence-cripps",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Die Druckerin hat ihm eine Karte mit falscher Endstation überlassen. Die trägt er bei der Nachtarbeit nah am Herzen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "laternen",
+      "kind": "object",
+      "name": "die beiden grünen Lampen",
+      "text": "Die eine ist etwas trüber. Der alte Lampenputzer nannte sie sein Glasauge. Edmund putzt sie noch immer zuerst.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "leiter",
+      "kind": "place",
+      "name": "der Absatz auf der Signalleiter",
+      "text": "Von dort aus hat man beim Warten den Rücken an warmem Blech. Seine Schwester hat als Kind auf der Stufe das Binden von Schuhen gelernt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Päckchen grüner Wachsstümpfe aus der Sakristei",
+    "favourAsk": "Geh im Nebel vom Stellwerk bis zum Knick und stell dort einen Stock hin, wo aus zwei Lampen eine wird."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "tier": "core",
+  "name": "Frederick Forster",
+  "sex": "m",
+  "age": 16,
+  "trade": "Gehilfe in der Dunkelkammer",
+  "home": "Glasdachatelier am Bahnhofsvorplatz",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "dunkelrot",
+      "text": "Entwendete das rote Glas aus Rushs alter Signallampe für die Dunkelkammer. Im Rahmen steckte die Rechnung vom Tag nach dem Unglück. Rush wollte mit eben dieser Scheibe belegen, dass die Lampe in der Unglücksnacht heil war. Frederick hat sich den Rahmen ins Bett gelegt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:elijah-cripps",
+        "villager:edmund-dacre"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "leerstelle",
+      "text": "Hat für den Kesselflicker die leere Platte zerschlagen, die der für den Beleg seiner falschen Rechnung hielt. Zur Übung entwickelte Frederick nachts einen zweiten Abzug des Originals. Nun ist der weg und sein Name steht auf dem Rücken.",
+      "severity": 3,
+      "knownBy": [
+        "villager:eliza-eldred",
+        "villager:david-forster"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Rot ist von Elijah, eine gewöhnliche Scheibe aus der Werkstatt. Die Bahnhofslampe hab ich nie aufgemacht.",
+    "protects": "dunkelrot"
+  },
+  "quirks": [
+    {
+      "text": "Hält beim Entwickeln die Luft an, bis das letzte Gesicht da ist. Bei einer Gruppe muss Vater einspringen.",
+      "behaviour": "Wer ihn nach der Reihenfolge auf einem Gruppenbild fragt, merkt an der Stelle, wo er nach Luft schnappt, ab wann der Vater allein mit der Platte war."
+    },
+    {
+      "text": "Hängt Probestreifen hinter den Fensterladen und macht mit der Sonne eine Uhr daraus. Für den Mittag hat er sich extra einen Schatten ausgeschnitten.",
+      "behaviour": "Am Grad der Schwärzung kann er zeigen, ob die Dunkelkammer am fraglichen Nachmittag offen stand. Reißt jemand den Laden auf, geht der Nachweis verloren."
+    }
+  ],
+  "voice": {
+    "syntax": "Packt alles Wesentliche in einen Atemzug. Nachfragen kriegen kurze, heftige Antworten.",
+    "favouriteWord": "Noch eins.",
+    "tic": "Holt mit aufgerissenen Augen Luft, wenn das letzte Gesicht endlich da ist.",
+    "addressesInvestigatorAs": "Blinzler",
+    "sampleLines": [
+      "Erst war da der Hut und dann die Nase und dann hat er direkt zu mir geguckt. Noch eins mach ich nicht.",
+      "Zu hell! Nimm den Daumen von der Ritze, der leuchtet ja durch."
+    ]
+  },
+  "voiceRules": {
+    "address": "Blinzler",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Tür zu!"
+    ],
+    "suffixes": [
+      "Licht weg!"
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Knallt die Tür zu und legt das rote Glas auf ein weißes Tuch. Schreit die Nummer der Bestellung durch die Wand, bis der Vater von drüben antwortet.",
+  "patience": 4,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:frank-eldred",
+      "cause": "Frank hat die letzte Platte vom Gesellen am Kessel vor ihm in zwei Stücke gebrochen und ihm anschließend eine Lehrstelle angeboten."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:edmund-dacre",
+      "why": "Edmund hat damals für den Sarg des Lampenputzers gesorgt. Jetzt will Frederick die falsche Rechnung zeigen, ohne den Unterzeichner zu nennen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:elijah-cripps",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der Glaser zeigte ihm den Unterschied zwischen Lampenglas und gewöhnlicher Scherbe. Frederick hat noch keinem Käufer davon erzählt."
+    },
+    {
+      "to": "villager:david-forster",
+      "kind": "family",
+      "strength": 4,
+      "note": "Muss der Vater das Gruppenbild zu Ende bringen, bekommt Frederick nachher den ganzen Lohn. Das beschämt ihn jedes Mal."
+    },
+    {
+      "to": "villager:ellen-forster",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Mutter pfeift leise vor der Dunkelkammer, wenn er vergaß, das Licht im Gang auszumachen."
+    },
+    {
+      "to": "villager:fanny-forster",
+      "kind": "family",
+      "strength": 5,
+      "note": "Lässt die kleine Schwester belichten spielen, sobald die teuren Platten in Sicherheit sind."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "rot",
+      "kind": "object",
+      "name": "die rote Scheibe",
+      "text": "Im Rahmen sitzt ein eingetrockneter Flügel. Er nennt ihn den ersten Fahrgast, den er ganz allein aufs Bild gebracht hat.",
+      "strength": 5
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine kleine Sanduhr für die Gruppenbilder",
+    "favourAsk": "Halt am Stellwerk das weiße Papier hinter die Laterne und zeichne die Kerbe im Rahmen nach."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "tier": "core",
+  "name": "Agatha Clegg",
+  "sex": "f",
+  "age": 66,
+  "trade": "Krankenwärterin",
+  "home": "Stube im ehemaligen Lazarett der Bahn",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:witwenwache",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "sechswochen",
+      "text": "Bescheinigt kerngesunden Ehefrauen ein ansteckendes Fieber. Sperrt zur Vorsicht ihre Männer für sechs Wochen in die Baracke. In einem Fall hat sie die Genesung dreimal verschoben, damit die Frau in Ruhe den Hof verkaufen konnte.",
+      "severity": 5,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:esther-bickford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "mitternachtsrunde",
+      "text": "Hat für die Nacht des Zugunglücks eine Krankenrunde mit Silas Tredwell abgezeichnet. Zu der Zeit wartete er an Abels Schranke. Agatha hatte die ganze Nacht nach ihrem eigenen Mann gesucht und die Schicht ohne Erlaubnis an Mercy abgegeben.",
+      "severity": 4,
+      "knownBy": [
+        "villager:bess-dymond",
+        "villager:mercy-heskett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Baracke macht der Doktor zu. Ich darf höchstens den Fensterriegel aufmachen, wenn einer Luft braucht.",
+    "protects": "sechswochen"
+  },
+  "quirks": [
+    {
+      "text": "Führt sonntags die Herren im langen Krankenhemd vor die Kirche. Die Frauen entscheiden von der Empore aus über die Genesung. Ein hochgezogenes Taschentuch gibt eine Woche Aufschub.",
+      "behaviour": "Wer neben den Frauen steht, sieht, wessen Heimkehr gefürchtet wird. Unten trägt Agatha das Ergebnis als gemessene Temperatur ein."
+    },
+    {
+      "text": "Bewahrt das letzte Gähnen jeder Nachtwache in einem Arzneiglas auf. Zur Übergabe macht sie den Deckel auf und wartet, bis die Ablösung mitgähnt.",
+      "behaviour": "Bleibt die Ablösung wach, unterstellt Agatha ihr einen heimlichen Besucher und schickt den Ermittler ans Bett des einzigen Mannes, der noch Stiefel trägt."
+    }
+  ],
+  "voice": {
+    "syntax": "Teilt schlechte Neuigkeiten in Tagesrationen auf. Zwischen zwei Befunden lässt sie Zeit zum Schlucken.",
+    "favouriteWord": "Beobachten.",
+    "tic": "Zählt während der Antwort die Atemzüge ihres Gegenübers.",
+    "addressesInvestigatorAs": "Begleitperson",
+    "sampleLines": [
+      "Heute die Diagnose. Übermorgen reden wir drüber, wer die Rechnung kriegt.",
+      "Der Herr kann laufen, gewiss. Aber seine Frau kann noch nicht weit genug laufen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Begleitperson",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Mund auf."
+    ],
+    "suffixes": [
+      "Weiter beobachten."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Legt ein frisch beschriftetes Fieberblatt auf den Tisch und hält dem Ermittler das Thermometer hin. Er sei der nächste Verdacht im Haus.",
+  "patience": 5,
+  "capableOf": [
+    "blackmail",
+    "poison"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:constance-chislett",
+      "cause": "Constance ließ die angeblich hochansteckenden Frauen in aller Öffentlichkeit auf dem Pferd reiten."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:mercy-heskett",
+      "why": "Mercy hielt in der Unglücksnacht die Stellung in der Baracke und wusch morgens noch Agathas schlammige Schürze, bevor der Arzt kam."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:esther-bickford",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Wenn die Baracke voll ist, bekommt Esther den Mann mit dem schlechtesten Leumund und dem besten Schlaf."
+    },
+    {
+      "to": "villager:abel-ackroyd",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Abel hat ihr gezeigt, wo sie am Übergang nach ihrem Mann suchen sollte. Sie sagt ihm dafür, wann der Arzt das Haus verlässt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "baracke",
+      "kind": "place",
+      "name": "die Baracke mit dem blauen Fenster",
+      "text": "Die Betten sind fortlaufend nummeriert, nur die Nummer ihres Mannes hat sie herausgesägt. Der Platz bleibt für ihre Nachtwache frei.",
+      "strength": 5
+    },
+    {
+      "id": "glockenband",
+      "kind": "object",
+      "name": "das rote Zugband",
+      "text": "Auf der flachen Seite kann sie die Finger aller Patienten fühlen, die ihr zu schwach zum Läuten waren. Sie wäscht es immer nur auf der Rückseite.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine Schachtel weicher Leinenbinden mit Webkante",
+    "favourAsk": "Zähl von der Empore die hochgezogenen Tücher und sag mir, ob die Frau am Pfeiler ihres ganz oben hatte."
+  }
+}

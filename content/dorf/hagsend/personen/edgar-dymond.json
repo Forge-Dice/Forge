@@ -1,0 +1,154 @@
+{
+  "tier": "core",
+  "name": "Edgar Dymond",
+  "sex": "m",
+  "age": 81,
+  "trade": "Postmeister im Ruhestand",
+  "home": "Alte Post am Ende der Marktgasse",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "aufgebot",
+      "text": "Stellt Verlobten vor der Trauung eine Absage in der Handschrift der Braut zu. Ein Bräutigam verließ Hagsend mit der Postkutsche, noch ehe Edgar ihm sagen konnte, dass es die Probe gewesen war. Die Braut bezahlte ein Jahr für das leer stehende Zimmer.",
+      "severity": 4,
+      "knownBy": [
+        "villager:bess-dymond"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "unbestellbar",
+      "text": "Hat die Antwort auf seinen eigenen letzten Brief an die verschwundene Braut als unzustellbar abgestempelt. Sie wohnt seit vierzig Jahren an derselben Anschrift. Edgar verkauft die Hausnummer als Glückszahl für den Kirchenbau.",
+      "severity": 3,
+      "knownBy": [
+        "villager:clara-dymond",
+        "villager:cecily-blackett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Absagen müssen ausgehändigt werden, auch wenn sie mir noch so wehtun. Ich hab noch keiner Braut die Feder geführt.",
+    "protects": "aufgebot"
+  },
+  "quirks": [
+    {
+      "text": "Wer nach der Absage erleichtert ausatmet, muss ihm eine Stunde lang den Brautstrauß halten. Edgar weint mit der Uhr in der Hand.",
+      "behaviour": "Die Schleife am Strauß trägt noch den Stempel der letzten Zustellung. Nach der Stunde gibt er zu, welchem Bräutigam er keine Erklärung mehr hinterherbringen konnte."
+    },
+    {
+      "text": "Klebt jeden Abend eine Briefmarke auf die Zunge eines hölzernen Hampelmanns. Bei guter Post darf der Kerl bis zum Morgen tanzen.",
+      "behaviour": "Zieht man an der Schnur, fällt aus der Weste der letzte Brief an die alte Adresse. Liest man die Anschrift laut, nimmt Edgar den Tänzer mit ins Bett."
+    }
+  ],
+  "voice": {
+    "syntax": "Macht aus jeder Nachricht eine umständliche Bitte und holt vor den Namen zweimal Luft.",
+    "favouriteWord": "Darf ich bitten?",
+    "tic": "Leckt sich beim letzten Wort die trockene Oberlippe.",
+    "addressesInvestigatorAs": "guter Freund",
+    "sampleLines": [
+      "Dürft ich dir den Strauß anvertrauen? Die welken Stellen gehören zu mir, die musst du nicht halten.",
+      "Ich hab vorm Altar gestanden, bis die Blumen Wasser brauchten. Dann sind wir beide heim."
+    ]
+  },
+  "voiceRules": {
+    "address": "guter Freund",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Mit besten Grüßen."
+    ],
+    "suffixes": [
+      "Wenn’s keine Mühe macht."
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "crude",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Sucht am leeren Schalter nach einem trockenen Umschlag. Liest die Anschrift seiner Braut dreimal vor und muss dann den Namen buchstabieren lassen.",
+  "patience": 10,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:euphemia-duckett",
+      "cause": "Zum vierzigsten Jahrestag der geplatzten Hochzeit stellte sie ihm einen Nachttopf mit Hochzeitsgruß vor den Altar. Er hat die Rosen darauf noch heute vor Augen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:felix-dymond",
+      "why": "Der Kleine hat noch nie einen Brief aufgemacht, der den Großonkel zum Weinen bringen könnte. Dafür ist der Alte dem bunten Papier ewig gut."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Vantry hat dem abgereisten Bräutigam einen Brief nachgeschickt. Den genauen Grund verschwiegen beide der Braut."
+    },
+    {
+      "to": "villager:bess-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seiner Nichte hat er am ersten Morgen in der Paketstube den Ehering als Gewicht geliehen. Er war noch ungetragen."
+    },
+    {
+      "to": "villager:ambrose-dymond",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hat dem Neffen den ersten Ritt durch den Markt auf dem eigenen Rücken beigebracht."
+    },
+    {
+      "to": "villager:clara-dymond",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Großnichte schreibt eine mustergültige Absage. Er bittet sie um die Abschriften, wenn die Hände zittern."
+    },
+    {
+      "to": "villager:felix-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Übt mit dem Großneffen das Zustellen von Glückwünschen. Felix macht die Umschläge von Woche zu Woche bunter."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "strauss",
+      "kind": "object",
+      "name": "der Brautstrauß aus Papier",
+      "text": "Jede Blüte besteht aus einem unbestellten Brief. Nur beim letzten Veilchen ist die Adresse nach außen gefaltet.",
+      "strength": 5
+    },
+    {
+      "id": "schalter",
+      "kind": "place",
+      "name": "der erste Schalter der alten Post",
+      "text": "Das kleine Fenster war auf ihrer Höhe. Wann immer er sich bückt, um hindurchzusehen, steht er einen Augenblick ganz still.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein weißes Spitzentaschentuch mit gesticktem Vergissmeinnicht",
+    "favourAsk": "Bring den Umschlag mit der Glückszahl zur alten Post und lass den Stempel diesmal weg."
+  }
+}

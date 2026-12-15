@@ -1,0 +1,151 @@
+{
+  "tier": "core",
+  "name": "Daniel Eldred",
+  "sex": "m",
+  "age": 35,
+  "trade": "Heizer am Kornspeicher",
+  "home": "Verschlag unter der Darre am Mühlhof",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "saatrettung",
+      "text": "Schleppte beim Brand zuerst die versicherten Säcke aus dem Speicher. Die anderen ließ er brennen. Er hatte das Korn vorher als Saatgut an die Vertriebenen vom Torffeld verteilt und die leeren Hüllen von Frank wieder versiegeln lassen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:frank-eldred",
+        "villager:harriet-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "dampf",
+      "text": "Leitet den Dampf der Darre abends in Annies Waschhaus. Dort bringen zwei Frauen vom Torffeld ihre nassen Kleider zum Trocknen hin. In der Mühle musste ein Knecht gehen, weil seine letzte Lieferung Mehl klumpte. Daniel hat ihm zum Abschied ein trockenes Hemd gegeben.",
+      "severity": 3,
+      "knownBy": [
+        "villager:charlotte-dacre",
+        "villager:annie-eldred"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab beim Brand nach dem nächstbesten Sack gegriffen. Ich kann doch im Qualm keine Nummern lesen.",
+    "protects": "saatrettung"
+  },
+  "quirks": [
+    {
+      "text": "Schläft seit dem Brand in einem vollen Zuber. Beim ersten Funken springt er auf und setzt die ganze Stube unter Wasser.",
+      "behaviour": "Nach einer solchen Nacht bleibt nur der Boden unter den leeren Säcken trocken. Im Mehl am Rand zeichnen sich die runden Abdrücke der Plomben ab."
+    },
+    {
+      "text": "Bläst zum Feierabend jedem Kollegen die Asche aus den Augenbrauen. Leute, die zweimal niesen, bekommen sein eigenes Abendbrot.",
+      "behaviour": "Fühlt er am Haar einen harten Klumpen, nimmt er das Korn zwischen die Zähne und sagt, in welcher Darre der Mann gearbeitet hat. So platzt ein behaupteter freier Abend."
+    }
+  ],
+  "voice": {
+    "syntax": "Vergewissert sich mit kurzen Fragen, ehe er antwortet. Nimmt einen Vorwurf gern auf die eigene Kappe.",
+    "favouriteWord": "Alles aus?",
+    "tic": "Streicht mit nassen Fingern Funken von fremden Schultern.",
+    "addressesInvestigatorAs": "Kamerad",
+    "sampleLines": [
+      "Alles aus? Guck noch mal unter die Stiege. Ich wart hier so lang.",
+      "Er hat’s gut gemeint mit mir. Ich hätt bloß den Mund aufmachen müssen, als sie ihm den Lohn gestrichen haben."
+    ]
+  },
+  "voiceRules": {
+    "address": "Kamerad",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Riechst du was?"
+    ],
+    "suffixes": [
+      "Alles aus?"
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Schüttet eine Handvoll Mehl auf den Tisch und zeichnet mit dem nassen Zeigefinger den Weg vom Speicher zu den Hütten nach. Nennt an jeder Biegung eine neue Sacknummer.",
+  "patience": 8,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:cyril-enderby",
+      "cause": "Der Barbier hat Kunden aus der Mühle für ein paar Haare die Herkunft des Saatguts verraten. Zwei Hütten wurden durchsucht."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:frank-eldred",
+      "why": "Frank hat ihn zum ersten Mal seit Jahren kleiner Bruder genannt, als er die Plomben holte. Für die hat er nie Geld verlangt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:charlotte-dacre",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Charlotte lässt ihm die kalten Dochtenden zum Verschnüren der Säcke. Sie weiß, warum er keine angebrannten mehr anfassen mag."
+    },
+    {
+      "to": "villager:annie-eldred",
+      "kind": "family",
+      "strength": 5,
+      "note": "Mutter trägt ihm abends den Schöpflöffel zur Darre und pfeift das Lied, mit dem sie ihn früher in die Wanne bekam."
+    },
+    {
+      "to": "villager:frank-eldred",
+      "kind": "family",
+      "strength": 5,
+      "note": "Sah, welchen Zuschlag Frank der Bahn für die Bergung berechnete. Seitdem ist ihm der Bruder eine Erklärung schuldig."
+    },
+    {
+      "to": "villager:eliza-eldred",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Schwester hat für seinen Korntransport drei Säcke mit dem falschen Mühlenzeichen bedruckt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "zuber",
+      "kind": "object",
+      "name": "der tannene Zuber",
+      "text": "Darin lernten alle Geschwister untertauchen. Auf seiner Seite ist das Holz noch einmal erhöht, weil er sich im Schlaf an die Wand lehnt.",
+      "strength": 5
+    },
+    {
+      "id": "hafer",
+      "kind": "animal",
+      "name": "Maus Hafer",
+      "text": "Wohnt im Löschsand und bringt ihm die trockenen Körner bis ans Bett. Jede Nacht bekommt sie dafür einen Deckel als Boot.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück trockener Torf in einer Blechdose",
+    "favourAsk": "Geh bei den Hütten nachsehen, ob aus der Saat am überschwemmten Feld schon etwas Grünes kommt."
+  }
+}

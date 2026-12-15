@@ -1,0 +1,157 @@
+{
+  "tier": "core",
+  "name": "Alfie Chislett",
+  "sex": "m",
+  "age": 12,
+  "trade": "Stalljunge",
+  "home": "Fuhrhof an der Laderampe",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "trittbrett",
+      "text": "Nahm die Trittstufe der Postkutsche als Sprungbrett für seine Frösche ab. Im zweiten Boden darunter lag eine Frau aus Mercys Badestube. Als die Wache suchte, behauptete er, der Kutscher führe im Fach eine kranke Ziege mit. Das Meckern besorgte er selbst.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ambrose-dymond",
+        "villager:dinah-chislett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "sprungmass",
+      "text": "Hat die Messschnur vom Pfarrsportfest in heißem Wasser schrumpfen lassen. Jetzt hält sein bester Frosch den Rekord über die Breite eines ganzen Kirchenschiffs. Der Pfarrer hat schon eine Gedenktafel bestellt.",
+      "severity": 2,
+      "knownBy": [
+        "villager:felix-dymond"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Da ist bloß ein Fach für Werkzeug. Wenn was drin quakt, gehört’s mir.",
+    "protects": "trittbrett"
+  },
+  "quirks": [
+    {
+      "text": "Verrät den Inhalt der Kutsche nur dem, der seinen Champion im Weitsprung schlägt. Aus der Hocke und mit der Zunge draußen.",
+      "behaviour": "Bleibt man dicht vor der Stufe hocken, erkennt man die Schrammen von innen. Wer weiter springt als der Frosch, darf an der richtigen Fuge ziehen."
+    },
+    {
+      "text": "Schreibt die Platzierungen mit Haferkörnern in den Trog. Der letzte Frosch bekommt den Namen des letzten Besuchers im Stall.",
+      "behaviour": "Fragt man nach dem Verlierer, nennt er den späten Gast samt Titel. Nach der Fütterung muss das Rennen wiederholt werden."
+    }
+  ],
+  "voice": {
+    "syntax": "Erklärt die Regeln erst beim zweiten Versuch. Ruft die Namen wie auf einem Jahrmarkt.",
+    "favouriteWord": "Noch mal!",
+    "tic": "Geht bei großen Zahlen selber in die Hocke.",
+    "addressesInvestigatorAs": "Herausforderer",
+    "sampleLines": [
+      "Du hast dich mit den Händen abgestützt. Das darf der Bischof, der hat vier Beine.",
+      "Herrschaften, jetzt geht’s um alles. Um die Stufe und das Stück Kuchen von gestern."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herausforderer",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Plätze frei!"
+    ],
+    "suffixes": [
+      "Noch mal!"
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Zieht eine Handvoll Stroh hervor und behauptet, die Ziege sei in der Stadt verkauft. Meckert dabei vor Aufregung selbst.",
+  "patience": 6,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:euphemia-duckett",
+      "cause": "Duckett hat das Nachtgeschirr auf die Trittstufe gestellt, während sein bester Springer noch in der Luft war."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ambrose-dymond",
+      "why": "Ambrose hat für die fehlende Stufe geradegestanden. Seitdem darf er auf den Sieger wetten, wenn alle schon gesprungen sind."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:constance-chislett",
+      "kind": "family",
+      "strength": 5,
+      "note": "Beim Amtseid des Bischofs hat Mutter die Hand gehoben und wirklich mitgesprochen."
+    },
+    {
+      "to": "villager:francis-chislett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vater trägt bei den Wettsprüngen den Hut des Kampfrichters. Die Stufe hat er sich noch nicht zurückgeholt."
+    },
+    {
+      "to": "villager:bernard-chislett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Wenn Bernard knickst, kündigt er den Kniefall als feierlichen Beginn des Rennens an."
+    },
+    {
+      "to": "villager:dinah-chislett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hält die Schwester mit seinem Rennen so lange im Blick, bis sie mit den Betten am letzten Fenster vorbei ist."
+    },
+    {
+      "to": "villager:felix-dymond",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der Postbursche trocknet ihm die Schrumpfschnur unter der Jacke und bringt die Post für den Bischof mit."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "bischof",
+      "kind": "animal",
+      "name": "Frosch Bischof",
+      "text": "Er hat zwei gelbe Tupfen wie goldene Knöpfe. Nach jedem Sieg darf er im besten Hut der Familie bis zum Tümpel reisen.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "brett",
+      "kind": "object",
+      "name": "das lackierte Trittbrett",
+      "text": "Auf der Hinterkante steht der Rekord der ersten Kröte. Die ist nie gesprungen und hält ihn immer noch.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück rotes Flanell als Siegerfahne",
+    "favourAsk": "Miss die Kutschenbreite mit meinem Bindfaden und leg ihn dann an die Stufe, wenn keiner guckt."
+  }
+}

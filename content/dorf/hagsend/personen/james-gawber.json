@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "James Gawber",
+  "sex": "m",
+  "age": 16,
+  "trade": "Torfwender",
+  "home": "Schlafboden im Stichhaus am Torffeld",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "alle-mann",
+      "text": "Hat im Namen sämtlicher Stecher die Arbeit niedergelegt. Auf der Liste für den Streik stehen die Kreuze von der Ausgabe des Frühstücks. Die meisten erfuhren es erst mit dem Löffel im Mund. Das Kirchspiel will jetzt alle von der Essensliste streichen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:eliza-eldred",
+        "villager:gideon-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "stimme",
+      "text": "Trat seine eigene Stimme an Frank für eine Lehrstelle ab, die längst besetzt war. Einen halben Tag lang saß er in der leeren Werkstatt mit einem selbst gemachten Gesellenstück, bis Eliza ihn holte.",
+      "severity": 3,
+      "knownBy": [
+        "villager:frank-eldred",
+        "villager:harriet-gawber"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Jede Hand ging hoch, bevor ich den Streik ausgerufen hab. Beim Frühstück ging’s bloß noch um die zweite Schüssel.",
+    "protects": "alle-mann"
+  },
+  "quirks": [
+    {
+      "text": "Stellt die Torfsoden als Versammlung auf und tritt beim Üben der Rede jeden um, der ihm widerspricht.",
+      "behaviour": "Die schräg liegenden Soden tragen in der Unterseite die Hauszeichen der Gegner. Eine Reihe hat er noch vor der ersten echten Abstimmung ganz flach getreten."
+    },
+    {
+      "text": "Sorgt für eine Rednertribüne aus den leeren Frühstücksschüsseln. Einwände sind erst erlaubt, wenn er sicher oben steht.",
+      "behaviour": "Das leise Klirren verrät, aus welchem Topf noch einer isst, der auf der Liste fehlt. Saugt sich die unterste Schale im Torf fest, lässt James sich nur vom Besitzer herunterhelfen."
+    }
+  ],
+  "voice": {
+    "syntax": "Beginnt im Namen aller, endet allein und holt für eine Gegenrede tief Luft.",
+    "favouriteWord": "Einstimmig!",
+    "tic": "Hebt die eigene Hand für jedes Ja als Erster und lässt sie oben.",
+    "addressesInvestigatorAs": "Versammlungsleiter",
+    "sampleLines": [
+      "Wer noch für die Arbeit ist, soll mir erst zeigen, wo sie liegt.",
+      "Einstimmig! Nimm die Hand aus der Tasche, sonst zählst du als krank."
+    ]
+  },
+  "voiceRules": {
+    "address": "Versammlungsleiter",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Zur Ordnung!"
+    ],
+    "suffixes": [
+      "Das gilt für alle."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Stampft die ganze vordere Reihe in den Torf und verlangt eine namentliche Gegenprobe. Die Namen der Ungefragten kommen ihm zuerst heraus.",
+  "patience": 4,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:frank-eldred",
+      "cause": "Frank ließ ihn für eine Lehrstelle stimmen, an die ein anderer längst seinen Namen gehängt hatte."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:eliza-eldred",
+      "why": "Eliza hat beim Abholen aus der Werkstatt kein Wort gesagt. Sie stellte sein Gesellenstück neben die gute Uhr."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:eliza-eldred",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Er schrieb die Forderungen, sie druckte sie. Am unteren Rand ließen sie Platz für den Widerspruch des Großvaters."
+    },
+    {
+      "to": "villager:gideon-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Will den Großvater beim nächsten Ausstand vorn sehen und hat die größte Sode nach ihm benannt."
+    },
+    {
+      "to": "villager:harriet-gawber",
+      "kind": "family",
+      "strength": 3,
+      "note": "Von Großmutter weiß er, wie man beim Vorlesen alle mitkriegt, auch die ganz hinten."
+    },
+    {
+      "to": "villager:lettice-gawber",
+      "kind": "family",
+      "strength": 2,
+      "note": "Legt der Tante beim Streik die Namen der Leute vor, die noch Arbeit bei der Mühle kriegen. Sie liest immer nur die erste Zeile."
+    },
+    {
+      "to": "villager:henry-gawber",
+      "kind": "family",
+      "strength": 2,
+      "note": "Onkel Henry hat ihm erklärt, wie eine nasse Stimme in der Mühle mehr wiegt. James schreibt jedes Wort auf."
+    },
+    {
+      "to": "villager:kezia-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter hat seinen ersten Aufruf gelesen, bevor er ihn hinausgetragen hat. Die leisen Stellen hat sie alle gestrichen."
+    },
+    {
+      "to": "villager:ivy-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Hat seiner kleinen Schwester die flachste Sode für ihren Briefkasten ausgehöhlt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "tribuene",
+      "kind": "place",
+      "name": "der Hügel hinterm Stichhaus",
+      "text": "Hier kann er dem Großvater beim Sprechen gerade in die Augen sehen. Er hat zwei Stufen in den weichen Hang getreten.",
+      "strength": 5
+    },
+    {
+      "id": "stueck",
+      "kind": "object",
+      "name": "die kleine Kanne ohne Ausguss",
+      "text": "Sein Gesellenstück für Frank. Eliza schenkt ihm daraus den Tee mit einer Schöpfkelle ein.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein weißes Hemd mit festem Kragen für die Versammlung",
+    "favourAsk": "Hol mir die Frühstücksliste aus der Küche und deck beim Vorlesen die Kreuze mit der Hand ab."
+  }
+}

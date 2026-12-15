@@ -1,0 +1,151 @@
+{
+  "tier": "core",
+  "name": "Elijah Cripps",
+  "sex": "m",
+  "age": 50,
+  "trade": "Glaser",
+  "home": "Werkstatt am Güterschuppen",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "letzte-splitter",
+      "text": "Verkauft zerbrochenes rotes Fensterglas als letzte Splitter vom Signal der Unglücksnacht. Das Blut kostet einen Penny mehr und stammt aus den eigenen Fingern. Beim Vater eines Zugtoten hat er für beide Seiten der Scheibe kassiert.",
+      "severity": 4,
+      "knownBy": [
+        "villager:frederick-forster",
+        "villager:charles-cripps"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "durchsicht",
+      "text": "Setzte in die Wand zum Wachhof eine klare Scheibe und verkaufte sie Dunnage als Spiegel. Bei der letzten Vernehmung saß der Fotograf im dunklen Holzverschlag dahinter und machte für den Müller ein Bild von der Frau, die ihn angezeigt hatte.",
+      "severity": 4,
+      "knownBy": [
+        "villager:cecily-blackett",
+        "villager:david-forster"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Glas ist vom alten Signal. Ich hab’s nach dem Unglück eigenhändig aus dem Torf gewaschen.",
+    "protects": "letzte-splitter"
+  },
+  "quirks": [
+    {
+      "text": "Wickelt beim Feilschen nacheinander die Pflaster ab und zeigt die viele Arbeit. Bei zehn Fingern beginnt er wieder am Daumen.",
+      "behaviour": "Unter einem Verband steckt die Preisliste für rotes Glas von letzter Woche. Kauft man zu früh, bleibt der Daumen eingepackt."
+    },
+    {
+      "text": "Schaut jeden Neukunden erst durch gelbes, dann durch blaues Glas an. Er schwört, dass dabei der letzte Bezahler im Gesicht des Nächsten hängen bleibt.",
+      "behaviour": "Beim Vergleich verplappert er sich und nennt den Käufer vom Vortag. Stammt der Auftrag aus der Wache, bleibt das blaue Glas in seiner Schürze."
+    }
+  ],
+  "voice": {
+    "syntax": "Stoßweise, mit abgezählten Wörtern. Wird bei der kleinsten Nachkommastelle laut.",
+    "favouriteWord": "Stückpreis.",
+    "tic": "Bläst sich zwischen zwei Angeboten über die Finger.",
+    "addressesInvestigatorAs": "Feilscher",
+    "sampleLines": [
+      "Für rot zwei. Mit Blut drei. Den Verband krieg ich wieder.",
+      "Mach die Augen zu, dann wird’s billiger. Im Dunkeln tut’s auch weißes Glas."
+    ]
+  },
+  "voiceRules": {
+    "address": "Feilscher",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Finger weg."
+    ],
+    "suffixes": [
+      "Bar auf die Hand."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "occult"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Reißt die Verbände ab und schlägt die Hände so fest auf den Tresen, dass das frische Rot auf der nächsten Bestellung sitzt.",
+  "patience": 4,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:edmund-dacre",
+      "cause": "Edmund ließ sich vorm Kiosk laut das Datum der letzten Glaslieferung bestätigen. Dabei stand eine Witwe neben ihm."
+    },
+    {
+      "with": "villager:ellen-forster",
+      "cause": "Ellen hat die roten Flecken von seinen Fingern gekratzt. Auf dem Bild für den Entschädigungsantrag sah er aus, als hätte er nie Glas in der Hand gehabt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:frederick-forster",
+      "why": "Der Junge hat das echte Signalglas aufgehoben. Elijah will wenigstens ein Stück davon heil lassen."
+    },
+    {
+      "who": "villager:florence-cripps",
+      "why": "Seine Schwester hat für ihn die Scheiben in den Kranzpapieren zurechtgerückt, bis der rote Rand überall gleich breit war."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:david-forster",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Liefert Glas fürs Atelier und für das Loch in der Wache. Hat David versprochen, ihm beim Einsetzen den Rücken zu decken."
+    },
+    {
+      "to": "villager:charles-cripps",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hat dem Bruder das Fenster zum Schuppen geliefert. Die Tür mit Mutters Namen sah er erst beim Kittabziehen."
+    },
+    {
+      "to": "villager:florence-cripps",
+      "kind": "family",
+      "strength": 4,
+      "note": "Aus der Druckerei seiner Schwester bekam er die Schablone für die Form der alten Signale."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "splitter",
+      "kind": "object",
+      "name": "der erste rote Splitter",
+      "text": "Hat ihn seiner Mutter geschenkt, als sie noch Farben unterscheiden konnte. Sie erkannte ihn später immer noch an der Form.",
+      "strength": 5
+    },
+    {
+      "id": "blase",
+      "kind": "place",
+      "name": "das runde Guckfenster am Güterschuppen",
+      "text": "Mit einem Auge an der Blase kann man den ganzen Vorplatz auf dem Kopf sehen. Dort hat er als Lehrling die ersten Pferde fliegen lassen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift"
+    ],
+    "insultedBy": [
+      "favour"
+    ],
+    "favourite": "ein Stück Waschleder groß genug für eine Schaufensterscheibe",
+    "favourAsk": "Hol aus der Dunkelkammer den Packzettel, der hinter dem roten Glas klemmt. Das Glas lässt du heil."
+  }
+}

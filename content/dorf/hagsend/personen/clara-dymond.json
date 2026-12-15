@@ -1,0 +1,162 @@
+{
+  "tier": "core",
+  "name": "Clara Dymond",
+  "sex": "f",
+  "age": 30,
+  "trade": "Briefträgerin",
+  "home": "Schlafkammer hinter der Mehlhandlung",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "mahnung",
+      "text": "Lässt die letzte Mahnung des Müllers im Postsack. Am nächsten Tag bekommt ihr Liebster Miles Arbeit als Geldeintreiber. Sie spricht ihm die Forderung vor, weil er nicht lesen kann. Ausgerechnet den Zettel für die eigene Mutter hat sie ihm verschwiegen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:felix-dymond",
+        "villager:francis-chislett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zehnter",
+      "text": "Ändert am Briefkasten der Mühle den Tag der Leerung mit einem Kreidestrich. Wer am Ersten um Aufschub bittet, ist am Zehnten schon gepfändet. Für das erste geräumte Zimmer bekam sie die Kammer hinter der Mehlhandlung.",
+      "severity": 3,
+      "knownBy": [
+        "villager:edgar-dymond",
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Wenn ich den Sack umstülpe, fällt Staub raus. Wer seine Mahnung verlegt, kann mich schlecht noch mal dafür laufen lassen.",
+    "protects": "mahnung"
+  },
+  "quirks": [
+    {
+      "text": "Prüft ihren Liebsten abends im Fluchen an der Haustür. Bei der zartesten Verwünschung lässt sie ihn neu anfangen, bis die Nachbarn die Wache holen.",
+      "behaviour": "Dunnage kennt die Uhrzeit jeder Probe. Am Abend eines strittigen Besuchs hatte das Fluchen schon vor der Zustellung begonnen."
+    },
+    {
+      "text": "Leckt die Briefmarken nur an drei Ecken an und liest Miles am Abend mit hochgeklappter Ecke das Alphabet vor. Pro Buchstabe gibt es einen Kuss auf die Fingerspitze.",
+      "behaviour": "Unter der losen Ecke sitzt der erste Buchstabe des nächsten Kunden. Wer Miles einen falsch markierten Umschlag gibt, schickt ihn an die falsche Tür."
+    }
+  ],
+  "voice": {
+    "syntax": "Fängt in Zimmerlautstärke an. Spricht Zahlen so laut, dass sie auch die Nachbarn hören.",
+    "favouriteWord": "Fällig.",
+    "tic": "Schlägt mit der flachen Hand auf die Tasche, wenn etwas zugestellt sein soll.",
+    "addressesInvestigatorAs": "Drückeberger",
+    "sampleLines": [
+      "Eine Mahnung, ja. DREI SCHILLING. Den Rest musst du nicht jedem erzählen.",
+      "Zu freundlich. Wenn einer nach dem Fluchen die Tür aufmacht und dir Tee anbietet, gehst du wieder von vorn los."
+    ]
+  },
+  "voiceRules": {
+    "address": "Drückeberger",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Aufmachen!"
+    ],
+    "suffixes": [
+      "Fällig."
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Kippt die Tasche auf dem Pflaster aus. Ruft die Schulden jedes Nachbarn durchs Fenster und stellt sich mit beiden Füßen auf das Schreiben für die Mutter.",
+  "patience": 4,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:ambrose-dymond",
+      "cause": "Ihr Onkel hat für die unzustellbaren Mahnungen bei Hamish Fuhrlohn verlangt. Der ging von ihrem Lohn ab."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:felix-dymond",
+      "why": "Felix bekommt den Ärger für die verfärbten Briefe. Sie sagt dann, der Sack habe in ihrem Zimmer im Färbewasser gestanden."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Der Müller überlässt ihr das Brett am Kasten. Den Aufschub, den er selber braucht, schreibt er immer mit Tinte."
+    },
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Prudence hat die tiefe Falte in den Postsack genäht und erst nach Feierabend gefragt, was sich darin so hart anfühlt."
+    },
+    {
+      "to": "villager:edgar-dymond",
+      "kind": "family",
+      "strength": 5,
+      "note": "Beim Großonkel hat sie die Schrift des Müllers aus den alten Geschäftsbriefen gelernt."
+    },
+    {
+      "to": "villager:bess-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Will der Mutter beim nächsten Neumond eine Eilsendung in die Hände drücken, damit sie an der Post bleibt."
+    },
+    {
+      "to": "villager:ambrose-dymond",
+      "kind": "family",
+      "strength": 3,
+      "note": "Onkel Ambrose bringt ihr die nicht angenommenen Mahnungen einzeln zurück. Die Tasche war einmal zu schwer dafür."
+    },
+    {
+      "to": "villager:felix-dymond",
+      "kind": "family",
+      "strength": 5,
+      "note": "Macht ihrem kleinen Bruder unauffällig einen Weg durch die Trauergäste. Auf dem Heimweg trägt sie das Kissen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "klopfer",
+      "kind": "object",
+      "name": "der Türklopfer mit dem Messingmaul",
+      "text": "Miles übt daran, ehe er die Treppe hochkommt. Sie erkennt ihn an der langen Pause nach dem ersten Versuch.",
+      "strength": 5
+    },
+    {
+      "id": "igel",
+      "kind": "animal",
+      "name": "Igel Bote",
+      "text": "Geht jeden Abend denselben Weg bis zur Hintertür der Mühle. Die Ankunft meldet Clara mit dem Hut in der Hand.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein zweites Paar eiserner Absätze für die Poststiefel",
+    "favourAsk": "Schreib auf, wie oft Miles an die Tür der Witwe klopft, und komm vor seiner zweiten Runde zurück."
+  }
+}

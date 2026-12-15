@@ -1,0 +1,157 @@
+{
+  "tier": "core",
+  "name": "Dinah Chislett",
+  "sex": "f",
+  "age": 22,
+  "trade": "Eseltreiberin",
+  "home": "Lehmkate am Saumpfad zum Torfstich",
+  "faction": "faction:moorleute",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "schneefahrt",
+      "text": "Fährt die Federbetten, die Vater den Leuten aus den Hütten gepfändet hat, unter Torf zurück. Als ein Mann seine Frau vor die Tür setzte, gab Dinah ihr beide Decken. Er zahlt bei Vater noch für die Lagerung.",
+      "severity": 4,
+      "knownBy": [
+        "villager:francis-chislett",
+        "villager:thomasin-bettany",
+        "villager:ambrose-dymond"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "saumrecht",
+      "text": "Hat den Eselspfad den Hüttenleuten als Gemeindeweg versprochen. Auf dem Kaufbrief steht aber der Name von Reynard, der ihr den Weg für eine einzige Nacht überlassen hatte. Das Original liegt in einer Satteltasche.",
+      "severity": 3,
+      "knownBy": [
+        "villager:reynard-bettany"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Wenn ich abends leichter heimkomme, hat mir einer Torf abgekauft. Federn würd der Esel gar nicht merken.",
+    "protects": "schneefahrt"
+  },
+  "quirks": [
+    {
+      "text": "Zupft jeder geretteten Ehe eine Daune aus und schickt Vater zum Hochzeitstag den ganzen Schnee durch den Schornstein.",
+      "behaviour": "Fängt man eine gestreifte Daune auf, erkennt der ursprüngliche Besitzer sein seltenes Entenbett. Dinah führt den Ermittler nur hin, wenn er die Feder in der Hand behält."
+    },
+    {
+      "text": "Bleibt vor jeder Hütte so lange stehen, bis der Esel ans Fenster schnaubt. Der warme Fleck im Glas dient als Schreibtafel für Wünsche.",
+      "behaviour": "Gegen eine kalte Scheibe gehaucht, kommen ältere Schriftzüge wieder. Unter einem Einkaufszettel steht noch der Name der Frau, die hier schlief."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet mit dem Esel weiter, wenn sie sich vor dem Menschen schämt.",
+    "favouriteWord": "Gemach.",
+    "tic": "Klopft die Zunge im Takt der Hufe gegen die Zähne.",
+    "addressesInvestigatorAs": "Weggefährte",
+    "sampleLines": [
+      "Du, er fragt nach dem Bett. Wollen wir ihm sagen, wie kalt die da liegen?",
+      "Gemach. Beim letzten Haus war ein Licht. Wir gehen nachher noch mal hin."
+    ]
+  },
+  "voiceRules": {
+    "address": "Weggefährte",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Sachte, Grauer."
+    ],
+    "suffixes": [
+      "Wir haben Zeit."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Löst ein Bündel. Beim Anblick der angenähten Initialen fängt sie an zu weinen und hält sich das Kissen vors Gesicht, bis der Esel es ihr aus der Hand nimmt.",
+  "patience": 7,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:archibald-duggleby",
+      "cause": "Duggleby hat den Weg zur Hütte für den Esel gesperrt, seit sie in der Dämmerung auf seinem Land ein Bett abwarf."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:thomasin-bettany",
+      "why": "Thomasin lässt die Frauen auch dann unter Dach, wenn Dinah ihnen noch keine Decke besorgen konnte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "loyalty",
+      "strength": 5,
+      "note": "Findet das Versteck am Torfschuppen im Dunkeln. Thomasin stellt ihr die sauberen Bezüge immer nach ganz unten."
+    },
+    {
+      "to": "villager:constance-chislett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Von der Mutter hat sie das Geheimnis der hohen Eisen. Ihr eigener Esel ist schon viermal für lahm erklärt worden."
+    },
+    {
+      "to": "villager:francis-chislett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Früher hielt der Vater jedes Mal an, wenn ein Kissen vom Karren fiel. Jetzt wirft sie ihm welche runter."
+    },
+    {
+      "to": "villager:bernard-chislett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Bürstet dem Bruder nach der Schur die Ärmel über einer Schüssel aus. Keins seiner Haare soll verloren gehen."
+    },
+    {
+      "to": "villager:alfie-chislett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Zeigt dem kleinen Bruder, wo die Kaulquappen bis Mai bleiben. Er verrät dafür den Weg zum Moor nicht."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "esel",
+      "kind": "animal",
+      "name": "Esel Dekan",
+      "text": "Hat einen weißen Kragen und bleibt bei jedem Amen stehen. Beim Pfarrer hat er einmal den ganzen Gottesdienst lang ausgeharrt.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "kammer",
+      "kind": "place",
+      "name": "die niedrige Lehmkate",
+      "text": "Unter der Dachschräge bleibt genau genug Platz für zwei Personen und vier Körbe. Wenn sie voll ist, schläft Dinah draußen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Säckchen getrockneter Möhrenscheiben für den Dekan",
+    "favourAsk": "Trag die Decke mit der grünen Ecke zum Torfschuppen und lass sie unter den sauberen Bezügen."
+  }
+}

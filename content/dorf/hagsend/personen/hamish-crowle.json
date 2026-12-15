@@ -65,6 +65,10 @@
     {
       "with": "villager:thomasin-bettany",
       "cause": "Die Moorleute wollen seinen Damm einreißen, und sie führt sie an."
+    },
+    {
+      "with": "villager:harriet-gawber",
+      "cause": "Harriet führt mit einem Loch im Pachtbrief mehr Leute vor seine Tür als ein Gerichtsvollzieher mit zehn Siegeln."
     }
   ],
   "protects": [
@@ -98,6 +102,12 @@
       "kind": "owed",
       "strength": 5,
       "note": "Besteht auf drei Wintern Pacht. Wasser sei auch Grund, bloß mit Aussicht."
+    },
+    {
+      "to": "villager:lettice-gawber",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Sie führte ihn am Heidekraut vorbei bis zum festen Boden. Er hat die Mehlrechnung zu seiner eigenen am Damm genagelt."
     }
   ],
   "heartpieces": [

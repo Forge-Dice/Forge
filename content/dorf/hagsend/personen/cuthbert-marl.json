@@ -20,7 +20,9 @@
       "id": "kaeuferliste",
       "text": "Verkauft Haar und Nägel der Toten an jeden, der zahlt. Jeder Fluch in Hagsend geht durch seine Hände, und er führt eine Liste der Käufer.",
       "severity": 5,
-      "knownBy": [],
+      "knownBy": [
+        "villager:cyril-enderby"
+      ],
       "exposed": false
     }
   ],
@@ -89,6 +91,18 @@
       "kind": "owed",
       "strength": 3,
       "note": "Für den Stein ist bezahlt. Für die nächtliche Arbeit ohne Zeugen kann er bei Prudence noch einen Gefallen einfordern."
+    },
+    {
+      "to": "villager:bernard-chislett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Für jeden rückwärts wirkenden Auftrag bekommt er von Bernard ein Büschel vom Auftraggeber. Am Freitag lassen sie die Liste offen auf der Bank liegen."
+    },
+    {
+      "to": "villager:cyril-enderby",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Hat dem Barbier für den einen Bart mehr bezahlt als für alle übrigen zusammen. Die Abdrücke im Haar taugen noch immer zum Wiedererkennen des Schlüssels."
     }
   ],
   "heartpieces": [

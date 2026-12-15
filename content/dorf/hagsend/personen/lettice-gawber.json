@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "Lettice Gawber",
+  "sex": "f",
+  "age": 46,
+  "trade": "Moorführerin",
+  "home": "Hinterstube im Stichhaus am Torffeld",
+  "faction": "faction:moorleute",
+  "sect": "sect:waage",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "trittstein",
+      "text": "Führte den Müller für einen Winter Mehl über die einzigen tragfähigen Stellen im Moor. Auf ihren Fußspuren steht heute der Damm, unter Wasser liegen die Stiche ihres Vaters. Aus dem ersten Sack buk sie Gideon das Weihnachtsbrot.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:henry-gawber"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "umweg",
+      "text": "Hat Reynard den Umweg zum Steg als einzige trockene Strecke verkauft und dem Gewichtsbund im selben Monat den kurzen Weg gezeigt. Der Mann, der ihm am letzten Abend folgte, brauchte dafür bloß die Hälfte der Zeit.",
+      "severity": 4,
+      "knownBy": [
+        "villager:reynard-bettany"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Müller ist mir keinen Schritt gefolgt. Ich hab den ganzen Winter mit dem Fuß im Verband hinterm Ofen gesessen.",
+    "protects": "trittstein"
+  },
+  "quirks": [
+    {
+      "text": "Braucht beim Lügen festen Boden. Trägt im Muff einen Ziegel, legt ihn hin und rückt beide Stiefel auf einen Fleck.",
+      "behaviour": "Schiebt man ihr im Gehen eine unerwartete Frage unter, fehlt ihr der Tritt zum Lügen. Auf gefrorenem Boden gibt es keinen Unterschied."
+    },
+    {
+      "text": "Verkleidet ihre Wegzeichen als verirrte Wanderer, mit Halstuch und schäbiger Mütze. Wer einem davon hilft, kommt wieder am Ausgangspunkt an.",
+      "behaviour": "Dreht man die Mütze um, ist innen die nächste Hütte aufgestickt. Eine der Mützen weist zur Hintertür der Mühle."
+    }
+  ],
+  "voice": {
+    "syntax": "Verspricht eine Abkürzung, zieht zwei Wörter in die Länge und erhöht den Preis.",
+    "favouriteWord": "Nur ein Schritt.",
+    "tic": "Hakt beim Rechnen die kleine Fingerspitze in den Muff.",
+    "addressesInvestigatorAs": "Tagesgast",
+    "sampleLines": [
+      "Nur ein Schritt, Tagesgast. Für den Rückweg musst du mir erst den anderen Fuß zeigen.",
+      "Der Weg mit den Schildern ist umsonst. Da triffst du dich nachher selber wieder."
+    ]
+  },
+  "voiceRules": {
+    "address": "Tagesgast",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hier entlang."
+    ],
+    "suffixes": [
+      "Trockenen Fußes."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Breitet den Muff auf der Erde aus, steigt auf den Ziegel und bezichtigt den Feldmesser, sie im Schlaf vermessen zu haben.",
+  "patience": 6,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:gideon-gawber",
+      "cause": "Der Vater ließ bei der letzten Versammlung alle Führer barfuß auf den nassen Boden treten und fragte der Reihe nach, wer den Müller kennt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:henry-gawber",
+      "why": "Ihr Bruder zahlte von jeder zu schweren Fuhre einen Teil des Mehls zurück, das sie sich vom Müller hatte schenken lassen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Bei der ersten Wägung im Bund war ihr Weg zum Damm nur ein Strich im Mehl. Sie hat ihn mit der flachen Hand weggewischt."
+    },
+    {
+      "to": "villager:gideon-gawber",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der Vater ist der einzige Mensch, für den sie auch mit nassen Füßen umkehrt. Für eine Beichte reicht es noch nicht."
+    },
+    {
+      "to": "villager:harriet-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutters Vorlesestunde hätte sie gern ohne den Eimer für das durchlaufende Wasser zurück."
+    },
+    {
+      "to": "villager:henry-gawber",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Bruder weiß vom ersten Sack Mehl. Sie hat ihm die Arbeit in der Mühle verschafft, damit auch er über Wasser bleibt."
+    },
+    {
+      "to": "villager:kezia-gawber",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der Schwester zeigt sie den trockenen Heimweg zu den Kindern, wenn Kezia die eigene Tür loswerden will."
+    },
+    {
+      "to": "villager:james-gawber",
+      "kind": "family",
+      "strength": 2,
+      "note": "Hat dem Neffen ihren Muff als Kasse für die Versammlung angeboten. Der Ziegel musste drinbleiben."
+    },
+    {
+      "to": "villager:ivy-gawber",
+      "kind": "family",
+      "strength": 4,
+      "note": "Bringt der Nichte aus den Hütten winzige Gaben für die Fenster. Sie kennt die Stellen im Kitt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "muff",
+      "kind": "object",
+      "name": "der Muff aus Hasenfell",
+      "text": "Mutter hat ihn mit den Resten vom Weihnachtskleid gefüttert. An der Stelle, wo der Ziegel reibt, sitzt innen ein gesticktes Haus.",
+      "strength": 5
+    },
+    {
+      "id": "insel",
+      "kind": "place",
+      "name": "die Kuppe mit dem roten Heidekraut",
+      "text": "Ihr erster trockener Schlafplatz nach dem Bau. Von unten sieht man die Mühle, oben gerade noch den Schornstein vom Elternhaus.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Paar dünner Korksohlen für die Schnürschuhe",
+    "favourAsk": "Zeig mir auf dem Feldplan den schiefen Absatz und deck den Rest mit der Hand zu, wenn Kenelm vorbeigeht."
+  }
+}

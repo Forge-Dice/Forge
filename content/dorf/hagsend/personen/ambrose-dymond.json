@@ -1,0 +1,162 @@
+{
+  "tier": "core",
+  "name": "Ambrose Dymond",
+  "sex": "m",
+  "age": 50,
+  "trade": "Postillon",
+  "home": "Remise der Postkutsche am Fuhrhof",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "zweiter-boden",
+      "text": "Bringt Frauen aus Mercys Badestube im doppelten Boden der Kutsche an Dunnage vorbei. Einmal nahm er Geld von beiden Seiten, nannte dem suchenden Ehemann den richtigen Zielort und ließ die Frau vorsichtshalber vorher aussteigen. Sie musste barfuß weiter.",
+      "severity": 5,
+      "knownBy": [
+        "villager:alfie-chislett",
+        "villager:mercy-heskett",
+        "villager:francis-chislett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "falscher-halt",
+      "text": "Sagt Delia, welche leeren Wagen er für den nächsten Räumungstag zugesagt hat. Die Bewohner, die er vorher warnt, holt er für den doppelten Fahrpreis ab. Die anderen zahlen erst an der zweiten Haltestelle, noch mehr.",
+      "severity": 4,
+      "knownBy": [
+        "villager:delia-butters",
+        "villager:ada-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Unter meinem Sitz ist gerade für die Truhe mit der Post Platz. Würd ich da Leute stapeln, müsstest du ja das ganze Gepäck auf meinem Schoß sehen.",
+    "protects": "zweiter-boden"
+  },
+  "quirks": [
+    {
+      "text": "Bläst Dunnage zur Durchfahrt jedes Mal ein Ständchen. Sobald der sich beide Ohren zuhält, fährt er an.",
+      "behaviour": "Beim Nachspielen kann der Wachtmeister genau die Stelle zeigen, an der er die Hände von den Zügeln nahm. Der letzte Ton war da schon hinter der Wache."
+    },
+    {
+      "text": "Steckt für jeden, den er unterwegs rauslässt, ein Gänseblümchen ans Hutband. Heimwärts verteilt er sie an die Meilensteine, damit ihm keiner verlorengeht.",
+      "behaviour": "Eine Blüte auf dem Stein vor der Haltestelle verrät, wo der heimliche Fahrgast den Rest der Strecke zu Fuß antrat."
+    }
+  ],
+  "voice": {
+    "syntax": "Bietet zwei Fahrten zur Wahl, ohne anzuhalten. Zieht das letzte Wort in die Länge.",
+    "favouriteWord": "Hü und fort.",
+    "tic": "Bläst die Backen auf, wenn ein Name ausbleiben soll.",
+    "addressesInvestigatorAs": "Mitfahrer",
+    "sampleLines": [
+      "Sitzplatz oder Aussicht? Beides auf einmal kriegst du bloß auf dem Pferd.",
+      "Das hat er gehört bis in die Zehen. Nachgesehen hat er mit beiden Händen an den Ohren."
+    ]
+  },
+  "voiceRules": {
+    "address": "Mitfahrer",
+    "nameStyle": "firstname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Tritt frei!"
+    ],
+    "suffixes": [
+      "Hü und fort."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Bläst mitten in die Befragung, hebt die obere Bodenklappe und zeigt aufs blanke Brett. Den unteren Riegel hält er mit der Stiefelkappe zu.",
+  "patience": 7,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:clara-dymond",
+      "cause": "Clara hat einen Mahnbrief an die Frau im Boden der Kutsche mit vollem Namen quer über den Hof verlesen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:alfie-chislett",
+      "why": "Alfie hat mit seinem Gemecker eine ganze Kutsche voll Leute zum Lachen gebracht und die Wache auf die falsche Fährte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:delia-butters",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Ein ausgelassener Schlag im Walzer lässt ihn den Preis des nächsten Abtransports mithören. Delia kriegt die Hälfte vom Aufschlag."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Mercy hat ihm nach dem langen Fußmarsch der Frau die Sohlen ihrer Füße gezeigt. Seither legt er für jede Fahrt Schuhe ins Fach."
+    },
+    {
+      "to": "villager:edgar-dymond",
+      "kind": "family",
+      "strength": 3,
+      "note": "Nimmt den Onkel jedes Frühjahr einmal im leeren Wagen mit zur Kirche. Edgar steigt nie aus."
+    },
+    {
+      "to": "villager:bess-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Lässt die Schwester in dem Glauben, die Hutschachtel passe in die Kutsche. Die lichte Weite hat er dreimal gemessen."
+    },
+    {
+      "to": "villager:clara-dymond",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hält der Nichte beim Üben mit Miles den Rücken frei und spielt den schwerhörigen Gärtner."
+    },
+    {
+      "to": "villager:felix-dymond",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat dem Neffen den vorderen Platz zum Halten des Horns angeboten. Jetzt muss bei jeder Ausfahrt das Kissen mit."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "posthorn",
+      "kind": "object",
+      "name": "das Posthorn mit der Beule",
+      "text": "Die Beule hat der Wachtmeister mit der Stirn hineingemacht, als er zu nah am Kutschbock stand. An der Stelle kippt der schönste Ton.",
+      "strength": 5
+    },
+    {
+      "id": "traenke",
+      "kind": "place",
+      "name": "die Tränke an der alten Post",
+      "text": "Sein Vater stellte ihn hier als kleinen Kerl auf den Rand, damit er den Pferden auf Augenhöhe für die Fahrt danken konnte.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein neues rotes Band für die Schnur am Posthorn",
+    "favourAsk": "Geh bis zum ersten Meilenstein und bring die Schuhe vom Wegrand zu Mercy. Lass die Blumen liegen."
+  }
+}
