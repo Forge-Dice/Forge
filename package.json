@@ -14,7 +14,9 @@
     "play:web": "node --experimental-transform-types --no-warnings src/play/web-server.ts",
     "generate-case": "node --experimental-transform-types --no-warnings src/authoring/generate-case-cli.ts",
     "playtest": "node --experimental-transform-types --no-warnings src/play/playtest-cli.ts",
-    "build:web": "node --experimental-transform-types --no-warnings src/play/standalone/build.ts"
+    "build:web": "node --experimental-transform-types --no-warnings src/play/standalone/build.ts",
+    "check:dorf": "node --experimental-transform-types --no-warnings src/village/check-cli.ts dorf",
+    "check:stimmen": "node --experimental-transform-types --no-warnings src/village/check-cli.ts stimmen"
   },
   "dependencies": {
     "zod": "4.6.5"

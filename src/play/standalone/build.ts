@@ -29,6 +29,18 @@ function caseFiles(): Record<string, string> {
   return files;
 }
 
+/** Village and text bank (content/dorf, content/stimmen), keyed by repository path. */
+function contentFiles(): Record<string, string> {
+  const files: Record<string, string> = {};
+  for (const root of ["content/dorf", "content/stimmen"]) {
+    for (const rel of readdirSync(`${repo}${root}`, { recursive: true }) as string[]) {
+      const path = `${root}/${rel.replace(/\\/g, "/")}`;
+      if (path.endsWith(".json") || path.endsWith(".jsonl")) files[path] = readFileSync(`${repo}${path}`, "utf8");
+    }
+  }
+  return files;
+}
+
 /** Script text safe inside an inline <script> element. */
 const inline = (js: string) => js.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
 
@@ -60,7 +72,7 @@ export async function bundleScript(): Promise<string> {
 }
 
 export async function buildStandalone(): Promise<string> {
-  const files = JSON.stringify(caseFiles()).replace(/</g, "\\u003c");
+  const files = JSON.stringify({ ...caseFiles(), ...contentFiles() }).replace(/</g, "\\u003c");
   return `<!doctype html>
 <html lang="de">
 <head>

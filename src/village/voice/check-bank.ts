@@ -1,0 +1,99 @@
+import { PRESSURE_RESPONSES } from "../register.ts";
+import { FORBIDDEN_PHRASES } from "../check.ts";
+import {
+  FEELINGS,
+  OCCASIONS,
+  PLACEHOLDERS,
+  QUESTION_OCCASIONS,
+  STANCES,
+  placeholdersOf,
+  type Bank,
+  type Block,
+  type Occasion,
+  type ParseIssue,
+} from "./blocks.ts";
+
+// Prüfung der Textbausteine: what `npm run check:stimmen` reports. Errors make the bank unusable
+// or break a rule (unknown placeholder, forbidden phrase, duplicate); coverage shows which cells
+// of occasion x feeling x stance are still thin, so whoever writes the next batch knows where.
+
+export type BankFinding = { readonly severity: "error" | "warning"; readonly code: string; readonly block: string | null; readonly text: string };
+export type CoverageCell = { readonly occasion: Occasion; readonly feeling: string; readonly stance: string; readonly count: number };
+export type BankReport = {
+  readonly ok: boolean;
+  readonly blocks: number;
+  readonly signatureLines: number;
+  readonly findings: readonly BankFinding[];
+  readonly coverage: readonly CoverageCell[];
+  /** Cells with no block at all: the engine falls back to a neighbouring feeling there. */
+  readonly empty: number;
+  /** Cells below the target count. */
+  readonly thin: number;
+};
+
+/** Blocks per cell the bank should reach; below it the text starts to repeat across runs. */
+export const COVERAGE_TARGET = 40;
+/** Occasions that are not questions only vary by feeling (and pressured by reaction). */
+const QUESTIONS = new Set<string>(QUESTION_OCCASIONS);
+
+const norm = (t: string): string =>
+  t
+    .toLowerCase()
+    .replace(/\{[a-z]+\}/gi, "x")
+    .replace(/[„“”"'’.,!?;:()…–-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+export function stancesFor(occasion: Occasion): readonly string[] {
+  if (QUESTIONS.has(occasion)) return STANCES;
+  if (occasion === "pressured") return PRESSURE_RESPONSES;
+  return ["*"];
+}
+
+export function checkBank(bank: Bank, opts: { knownVillagers?: ReadonlySet<string>; parseIssues?: readonly ParseIssue[]; target?: number } = {}): BankReport {
+  const findings: BankFinding[] = [];
+  const add = (severity: "error" | "warning", code: string, b: Block | null, text: string) => findings.push({ severity, code, block: b?.id ?? null, text });
+  for (const p of opts.parseIssues ?? []) findings.push({ severity: "error", code: "PARSE", block: null, text: `${p.file}:${p.line}: ${p.text}` });
+
+  const ids = new Set<string>();
+  const texts = new Map<string, string>();
+  const known = new Set(Object.keys(PLACEHOLDERS));
+  for (const b of bank.blocks) {
+    if (ids.has(b.id)) add("error", "DUPLICATE_ID", b, `Die id „${b.id}“ gibt es mehrfach.`);
+    ids.add(b.id);
+    const n = norm(b.text);
+    const twin = texts.get(n);
+    if (twin !== undefined) add("error", "DUPLICATE_TEXT", b, `Gleicher Text wie ${twin}.`);
+    else texts.set(n, b.id);
+
+    for (const p of placeholdersOf(b.text)) if (!known.has(p)) add("error", "UNKNOWN_PLACEHOLDER", b, `Unbekannter Platzhalter {${p}}.`);
+    if (/[{}]/.test(b.text.replace(/\{[A-Za-z]+\}/g, ""))) add("error", "BROKEN_BRACES", b, "Geschweifte Klammer ohne gültigen Platzhalter.");
+    const allowed = new Set(["*", ...stancesFor(b.occasion)]);
+    if (!allowed.has(b.stance)) add("error", "STANCE_FOR_OCCASION", b, `Haltung „${b.stance}“ passt nicht zu „${b.occasion}“ (erlaubt: ${[...allowed].join(", ")}).`);
+    for (const f of FORBIDDEN_PHRASES) if (n.includes(f)) add("error", "FORBIDDEN_PHRASE", b, `Enthält die verbotene Floskel „${f}“.`);
+    if (b.occasion === "about_person" && !b.text.includes("{Person}")) add("warning", "PERSON_MISSING", b, "about_person ohne {Person}.");
+    if (b.occasion === "pressured" && b.stance === "*" && b.villager === undefined) add("warning", "PRESSURE_ANY", b, "Druck-Baustein ohne Reaktion passt zu jeder Reaktion.");
+    if (b.villager !== undefined && opts.knownVillagers !== undefined && !opts.knownVillagers.has(b.villager)) {
+      add("error", "UNKNOWN_VILLAGER", b, `Signatursatz für unbekannte Person ${b.villager}.`);
+    }
+    if (/TODO|XXX|lorem/i.test(b.text)) add("error", "PLACEHOLDER_TEXT", b, "Platzhaltertext.");
+  }
+
+  // Abdeckung: nur die gemeinsame Bank, Signatursätze zählen nicht.
+  const shared = bank.blocks.filter((b) => b.villager === undefined);
+  const target = opts.target ?? COVERAGE_TARGET;
+  const coverage: CoverageCell[] = [];
+  for (const occasion of OCCASIONS) {
+    const pool = shared.filter((b) => b.occasion === occasion);
+    for (const feeling of FEELINGS) {
+      for (const stance of stancesFor(occasion)) {
+        const count = pool.filter((b) => (b.feeling === "*" || b.feeling === feeling) && (b.stance === "*" || stance === "*" || b.stance === stance)).length;
+        coverage.push({ occasion, feeling, stance, count });
+      }
+    }
+  }
+  const empty = coverage.filter((c) => c.count === 0).length;
+  const thin = coverage.filter((c) => c.count < target).length;
+  const errors = findings.filter((f) => f.severity === "error").length;
+  return { ok: errors === 0, blocks: bank.blocks.length, signatureLines: bank.blocks.length - shared.length, findings, coverage, empty, thin };
+}

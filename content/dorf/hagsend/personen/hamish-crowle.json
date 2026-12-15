@@ -1,0 +1,118 @@
+{
+  "tier": "core",
+  "name": "Hamish Crowle",
+  "sex": "m",
+  "age": 58,
+  "trade": "Müller",
+  "home": "Wassermühle",
+  "faction": "faction:muehle",
+  "secrets": [
+    {
+      "id": "magd",
+      "text": "Hat vor neun Jahren eine Magd erschlagen und die Tat seinem Bruder Jonah angehängt. Er bezahlte Dunnage, Jonah wurde gehenkt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:reuben-dunnage"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "beichtkauf",
+      "text": "Kauft Beichten vom Pfarrer und Gerede von der Wirtin und hält damit das Dorf in der Hand.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hosea-vantry",
+        "villager:winifred-gall"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Jonah war krank im Kopf. Ich hab für ihn gebetet.",
+    "protects": "magd"
+  },
+  "quirks": [
+    {
+      "text": "Trägt eine Feinwaage bei sich und wiegt alles: Brot, Münzen, Briefe, einmal einen abgeschnittenen Finger.",
+      "behaviour": "Zahlt für Auskünfte in Mehl, nach Gewicht. Wer von ihm Mehl hat, hat ihm etwas verkauft."
+    }
+  ],
+  "voice": {
+    "syntax": "Feilscht bei allem, auch beim Beileid",
+    "favouriteWord": "Was wiegt das?",
+    "tic": "Wiegt beim Reden etwas ab.",
+    "addressesInvestigatorAs": "Fremder",
+    "sampleLines": [
+      "Zwei Pfund Mehl für einen Namen. Drei, wenn er falsch ist und trotzdem hängt.",
+      "Mein Bruder hat gestanden, Fremder. In der Kirche. Und er hat nicht geblutet."
+    ]
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Erst Bestechung, dann lässt er dich von Dunnage verhaften, dann schickt er nachts jemanden.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "arson"
+  ],
+  "hasKilled": true,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:thomasin-bettany",
+      "cause": "Die Moorleute wollen seinen Damm einreißen, und sie führt sie an."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:prudence-crowle",
+      "why": "Seine Tochter stiehlt bei den Bahnleuten."
+    }
+  ],
+  "temperament": "sly",
+  "bonds": [
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Tochter."
+    },
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Hat ihn für Jonahs Strick bezahlt."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Sie schuldet ihm noch Gerede für drei Monate."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "feinwaage",
+      "kind": "object",
+      "name": "die Feinwaage",
+      "text": "Messing, geeicht in London, wiegt auf den Gran genau.",
+      "strength": 5
+    },
+    {
+      "id": "muehlendamm",
+      "kind": "place",
+      "name": "der Mühlendamm",
+      "text": "Hat das halbe Moor ertränkt und die Mühle reich gemacht.",
+      "strength": 4
+    }
+  ],
+  "voiceRules": {
+    "address": "Fremder",
+    "nameStyle": "surname",
+    "suffixes": [
+      "Was wiegt das?"
+    ],
+    "affixChance": 0.3
+  },
+  "sect": "sect:waage"
+}

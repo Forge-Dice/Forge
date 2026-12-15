@@ -1,0 +1,96 @@
+{
+  "tier": "core",
+  "name": "Cuthbert Marl",
+  "sex": "m",
+  "age": 38,
+  "trade": "Totengräber",
+  "home": "Friedhof mit Leichenhalle",
+  "faction": "faction:bahnleute",
+  "secrets": [
+    {
+      "id": "ringe",
+      "text": "Zieht den Toten Ringe und Goldzähne ab.",
+      "severity": 3,
+      "knownBy": [
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "kaeuferliste",
+      "text": "Verkauft Haar und Nägel der Toten an jeden, der zahlt. Jeder Fluch in Hagsend geht durch seine Hände, und er führt eine Liste der Käufer.",
+      "severity": 5,
+      "knownBy": [],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab nur die Schaufel angefasst.",
+    "protects": "ringe"
+  },
+  "quirks": [
+    {
+      "text": "Summt Wiegenlieder, aber nur an leeren Gräbern. An vollen schweigt er.",
+      "behaviour": "Sein Summen verrät, welches Grab leer ist, auch wenn es voll sein müsste."
+    }
+  ],
+  "voice": {
+    "syntax": "Stotternd höflich",
+    "favouriteWord": "Entschuldigung",
+    "tic": "Entschuldigt sich für alles, außer für das, was er tut.",
+    "addressesInvestigatorAs": "Sie",
+    "sampleLines": [
+      "Entschuldigung. Entschuldigung. Das Grab da hinten ist noch frei. Nur so als Hinweis.",
+      "Haare wachsen nach dem Tod weiter, wussten Sie das? Irgendwer muss sie ja schneiden."
+    ]
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Flieht ins Moor und kommt nach zwei Tagen ohne Erinnerung zurück.",
+  "patience": 5,
+  "capableOf": [
+    "theft",
+    "curse",
+    "murder"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:reuben-dunnage",
+      "cause": "Der Wachtmeister hat ihn einmal eine Woche in Ketten gelegt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:edith-scrope",
+      "why": "Er hat das Loch unter dem Apfelbaum gegraben."
+    }
+  ],
+  "temperament": "sly",
+  "bonds": [
+    {
+      "to": "villager:edith-scrope",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Er hat das Loch unter dem Apfelbaum gegraben."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schaufel",
+      "kind": "object",
+      "name": "die Schaufel seines Vaters",
+      "text": "Der Stiel ist dreimal ersetzt, das Blatt nie. Er spricht mit ihr.",
+      "strength": 4
+    }
+  ],
+  "voiceRules": {
+    "address": "",
+    "prefixes": [
+      "Entschuldigung.",
+      "Entschuldigung, Entschuldigung."
+    ],
+    "affixChance": 0.5
+  },
+  "sect": "sect:haarbund"
+}

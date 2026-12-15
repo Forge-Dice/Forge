@@ -25,8 +25,15 @@ export function applyOutcome(village: VillageState, cast: Cast, accused: readonl
   const accusedSet = new Set<string>(accused);
   const correct = accusedSet.size === culprits.length && culprits.every((c) => accusedSet.has(c.id));
 
-  // Opfer
-  for (const x of victims) {
+  // Opfer; beim Herzstück-Fall trifft es das Herzstück, nicht den Besitzer.
+  if (cast.target !== null) {
+    const hp = get(cast.target.owner).heartpieces.find((h) => h.id === cast.target!.heartpiece.id);
+    if (hp !== undefined) {
+      hp.status = cast.target.harm === "killed" ? "dead" : cast.target.harm === "stolen" ? "stolen" : "desecrated";
+      changes.push(`${hp.name} von ${get(cast.target.owner).name}: ${HARM_TEXT[cast.target.harm]}.`);
+    }
+  }
+  for (const x of cast.target === null ? victims : []) {
     const status = cast.crime === "murder" ? "dead" : cast.crime === "disappearance" ? "missing" : cast.crime === "curse" ? "cursed" : x.status;
     if (status !== x.status) {
       x.status = status;
@@ -35,6 +42,7 @@ export function applyOutcome(village: VillageState, cast: Cast, accused: readonl
   }
 
   const hang = cast.crime === "murder" || cast.crime === "curse";
+  // Herzstück-Täter werden nicht gehenkt, sondern eingesperrt (die Strafe des Besitzers kommt später).
   if (correct) {
     for (const c of culprits) {
       c.status = hang ? "dead" : "jailed";
@@ -84,4 +92,5 @@ export function applyOutcome(village: VillageState, cast: Cast, accused: readonl
 }
 
 const STATUS_TEXT = { alive: "lebt", dead: "tot", banished: "verbannt", jailed: "eingesperrt", missing: "verschwunden", cursed: "verflucht" } as const;
-const CRIME_TEXT = { murder: "Mord", theft: "Diebstahl", curse: "Fluch", disappearance: "Verschwinden" } as const;
+const CRIME_TEXT = { murder: "Mord", theft: "Diebstahl", curse: "Fluch", disappearance: "Verschwinden", heartpiece: "Herzstück" } as const;
+const HARM_TEXT = { killed: "getötet", stolen: "gestohlen", desecrated: "geschändet" } as const;

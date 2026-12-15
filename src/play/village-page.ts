@@ -6,12 +6,14 @@ import { escape, layout } from "./web-page.ts";
 // Dorf page of the case tester: the village register, the result of the rules check and one
 // cast drawn from it. German only for now.
 
-const CRIME = { murder: "Mord", theft: "Diebstahl", curse: "Fluch", disappearance: "Verschwinden" } as const;
+const CRIME = { murder: "Mord", theft: "Diebstahl", curse: "Fluch", disappearance: "Verschwinden", heartpiece: "Herzstück" } as const;
 const MECHANISM = { ordinary: "rein menschlich", mixed: "gemischt", supernatural: "übernatürlich" } as const;
 const ROLE = { direct_actor: "ausführend", planner: "planend", facilitator: "helfend" } as const;
 const TIER = { anchor: "Anker (nie Täter)", core: "Kernfigur", generated: "generiert" } as const;
 const STATUS = { alive: "lebt", dead: "tot", banished: "verbannt", jailed: "eingesperrt", missing: "verschwunden", cursed: "verflucht" } as const;
 const SUPER = { none: "glaubt nicht daran", believer: "glaubt daran", contact: "Kontakt", afflicted: "selbst betroffen" } as const;
+const TEMPER = { soft: "weich", hard: "hart", cold: "kalt", sly: "verschlagen", mad: "wahnhaft" } as const;
+const BOND = { family: "Familie:", love: "liebt", loyalty: "treu zu", owes: "schuldet", owed: "bekommt noch von", feud: "Feind:", complicity: "Komplize von" } as const;
 const CAP = { murder: "Mord", theft: "Diebstahl", curse: "Fluch", arson: "Brandstiftung", blackmail: "Erpressung", poison: "Gift" } as const;
 
 const STYLE = `
@@ -41,6 +43,10 @@ function personCard(village: VillageState, v: Villager): string {
     ["Unter Druck", `${v.pressureText} Geduld: ${v.patience} Fragen.`],
     ["Fähig zu", v.capableOf.length === 0 ? "nichts" : v.capableOf.map((c) => CAP[c]).join(", ") + (v.hasKilled ? " (hat getötet)" : "")],
     ["Übernatürlich", SUPER[v.supernatural]],
+    ["Temperament", TEMPER[v.temperament]],
+    ["Bindungen", v.bonds.map((b) => `${BOND[b.kind]} ${nameOf(village, b.to)} (${b.strength}): ${b.note}`).join(" · ")],
+    ["Herzstücke", v.heartpieces.map((h) => `${h.name} (${h.strength}): ${h.text}`).join(" · ")],
+    ["Sekte", v.sect === null ? "keine" : (village.sects.find((s) => s.id === v.sect)?.name ?? v.sect)],
   ];
   if (v.memories.length > 0) facts.push(["Erinnert sich", v.memories.map((m) => m.text).join(" · ")]);
   return `<section class="card person"><h3>${escape(v.name)}, ${v.age}, ${escape(v.trade)}</h3>
@@ -50,7 +56,7 @@ ${v.voice.sampleLines.map((l) => `<blockquote>„${escape(l)}“</blockquote>`).
 }
 
 function castSection(village: VillageState, cast: Cast | null, problem: string | null, seed: number, next: number): string {
-  const again = `<p><a class="button" href="/dorf?seed=${next}#besetzung">Neue Besetzung würfeln</a> <span class="muted">Seed ${seed}</span></p>`;
+  const again = `<p><a class="button" href="/dorf?seed=${next}#besetzung">Neue Besetzung würfeln</a> <a class="button ghost" href="/dorf/run?seed=${seed}">Run mit 5 Fällen</a> <span class="muted">Seed ${seed}</span></p>`;
   if (cast === null) return `<section class="card" id="besetzung"><h2>Fallbesetzung</h2><p>${escape(problem ?? "")}</p>${again}</section>`;
   const line = (p: Cast["participants"][number]) => {
     const role = p.role === "culprit" ? `Täter (${ROLE[p.culpritRole!]})` : p.role === "victim" ? "Opfer" : "beteiligt";
@@ -86,6 +92,7 @@ ${castSection(village, cast, castProblem, seed, next)}
 <ul class="findings">${[...errors, ...warnings].map(finding).join("")}</ul>
 <p class="muted">Automatisch geprüft: Pflichtfelder, Verweise, Doppelungen, Verbotsphrasen, Mischregeln. Ob Stimme und Eigenheit wirklich wiedererkennbar sind, prüft das noch nicht.</p></section>
 <section class="card"><h2>Lager</h2><dl class="facts">${village.factions.map((f) => `<dt>${escape(f.name)}</dt><dd>${escape(f.members)}. Glaubt: ${escape(f.believes)}. Hasst ${escape(village.factions.find((g) => g.id === f.hates)?.name ?? "")}: ${escape(f.hatesWhy)}</dd>`).join("")}</dl></section>
+${village.sects.length === 0 ? "" : `<section class="card"><h2>Geheimsekten</h2><dl class="facts">${village.sects.map((x) => `<dt>${escape(x.name)}</dt><dd>${escape(x.believes)} Ritual: ${escape(x.ritual)} Erkennungszeichen: ${escape(x.sign)} Will: ${escape(x.wants)} Fürchtet: ${escape(x.fear)} Mitglieder: ${escape(village.villagers.filter((v) => v.sect === x.id).map((v) => v.name).join(", ") || "noch keine")}.</dd>`).join("")}</dl></section>`}
 <section class="card"><h2>Gesetze von ${escape(village.name)}</h2><ol>${village.laws.map((l) => `<li><strong>${escape(l.title)}</strong> ${escape(l.text)}</li>`).join("")}</ol></section>
 <h2>Personen</h2>
 <div class="grid">${village.villagers.map((v) => personCard(village, v)).join("")}</div>

@@ -1,0 +1,347 @@
+import type { Cast, Participant } from "./casting.ts";
+import { prng, type BondKind, type VillageState, type Villager } from "./register.ts";
+import { type Bank, type Feeling, type Occasion, type Stance, type VictimKind } from "./voice/blocks.ts";
+import { nameAs, pickBlock, renderBlock, timeAs, type Facts } from "./voice/voice.ts";
+
+// Reaktion (reaction): how one villager meets one case. Step 1 ("Was") works out what the person
+// feels and how they answer each question, from their ties to victim and culprit and what they
+// stand to lose. Step 2 ("Wie") turns that into a sentence in their voice (voice/voice.ts).
+// The same Edith grieves for her cat, gloats over the priest and lies for Cuthbert.
+
+/** -5 (hated) .. 5 (loved) for the victim; culpritTie the same for the culprit; ownRisk 0..5. */
+export type Stake = {
+  readonly victimCloseness: number;
+  readonly culpritTie: number;
+  readonly ownRisk: number;
+  /** Severity of an own secret the victim knew (0 = none). Dead victims take it with them. */
+  readonly victimKnewSecret: number;
+  /** Money or inheritance the case brings. */
+  readonly gain: number;
+  /** Loss of a close person earlier in this run. */
+  readonly grudge: number;
+};
+
+export type Answer = {
+  readonly occasion: Occasion;
+  readonly stance: Stance | null;
+  readonly feeling: Feeling;
+  readonly blockId: string | null;
+  readonly text: string;
+  /** true: the claim is true; false: a lie; null: no claim (evading, refusing …). */
+  readonly truthful: boolean | null;
+};
+
+export type Reaction = {
+  readonly villager: Villager;
+  readonly role: Participant["role"];
+  readonly stake: Stake;
+  /** What the person shows. */
+  readonly feeling: Feeling;
+  readonly secondFeeling: Feeling;
+  /** What the person really feels; differs only for culprits, and slips through now and then. */
+  readonly realFeeling: Feeling;
+  /** Questions until "Für dich bin ich fertig", after feeling. */
+  readonly patience: number;
+  readonly answers: readonly Answer[];
+  /** Short readable reasons for the feeling, for the tester. */
+  readonly why: readonly string[];
+};
+
+export type ReactionContext = {
+  readonly village: VillageState;
+  readonly cast: Cast;
+  readonly bank: Bank;
+  /** Shared across a run: which blocks each speaker already used (Wiederholsperre). */
+  readonly used: Set<string>;
+  /** People who died or vanished earlier in this run. */
+  readonly losses?: readonly string[];
+  readonly investigatorSurname?: string | undefined;
+};
+
+const POSITIVE: readonly BondKind[] = ["family", "love", "loyalty"];
+const clamp5 = (n: number) => Math.max(-5, Math.min(5, n));
+
+function hash(...parts: (string | number)[]): number {
+  let h = 2166136261;
+  for (const c of parts.join("|")) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return h >>> 0;
+}
+
+/** Strength of a's tie to b, -5..5, from bonds, feuds, protects and a shared sect. */
+export function closeness(a: Villager, b: Villager): number {
+  let pos = 0;
+  let neg = 0;
+  for (const bond of a.bonds) {
+    if (bond.to !== b.id) continue;
+    if (POSITIVE.includes(bond.kind)) pos = Math.max(pos, bond.strength);
+    else if (bond.kind === "complicity") pos = Math.max(pos, Math.ceil(bond.strength / 2));
+    else if (bond.kind === "feud") neg = Math.max(neg, bond.strength);
+  }
+  if (a.protects.some((p) => p.who === b.id)) pos = Math.max(pos, 4);
+  if (a.feuds.some((f) => f.with === b.id)) neg = Math.max(neg, 3);
+  if (a.sect !== null && a.sect === b.sect) pos = Math.max(pos, 2);
+  return clamp5(pos - neg);
+}
+
+const bondOf = (a: Villager, b: Villager, kind: BondKind) => a.bonds.find((x) => x.to === b.id && x.kind === kind);
+
+export function stakeOf(ctx: ReactionContext, v: Villager): { stake: Stake; why: string[] } {
+  const { village, cast } = ctx;
+  const byId = new Map(village.villagers.map((x) => [x.id as string, x]));
+  const get = (id: string) => byId.get(id)!;
+  const culprits = cast.participants.filter((p) => p.role === "culprit").map((p) => get(p.id));
+  const victims = cast.participants.filter((p) => p.role === "victim").map((p) => get(p.id));
+  const others = cast.participants.filter((p) => p.id !== v.id).map((p) => get(p.id));
+  const why: string[] = [];
+
+  // Nähe zum Opfer. Beim Herzstück: eigenes Herzstück voll, sonst gedämpft über den Besitzer.
+  let victimCloseness = 0;
+  if (cast.target !== null) {
+    const owner = get(cast.target.owner);
+    if (owner.id === v.id) {
+      victimCloseness = cast.target.heartpiece.strength;
+      why.push(`es ist ${cast.target.heartpiece.name}, das eigene Herzstück`);
+    } else {
+      const c = closeness(v, owner);
+      victimCloseness = Math.trunc(c * 0.7);
+      if (c >= 3) why.push(`steht ${owner.name} nah`);
+      if (c <= -3) why.push(`gönnt ${owner.name} den Schaden`);
+    }
+  } else {
+    for (const x of victims) {
+      const c = closeness(v, x);
+      if (Math.abs(c) > Math.abs(victimCloseness)) victimCloseness = c;
+      if (c >= 3) why.push(`stand ${x.name} nah`);
+      if (c <= -3) why.push(`hasste ${x.name}`);
+    }
+  }
+
+  // Nähe zum Täter (auch wenn die Person nicht weiß, dass er es war).
+  let culpritTie = 0;
+  for (const c of culprits) {
+    if (c.id === v.id) continue;
+    const t = closeness(v, c);
+    if (Math.abs(t) > Math.abs(culpritTie)) culpritTie = t;
+  }
+
+  // Eigenes Risiko.
+  let ownRisk = 0;
+  const isCulprit = culprits.some((c) => c.id === v.id);
+  if (isCulprit) {
+    ownRisk = 5;
+  } else {
+    for (const s of v.secrets.filter((x) => !x.exposed)) {
+      // Gefährlich ist nur, wer das Geheimnis kennt und ihr nicht wohlgesonnen ist.
+      const holder = others.find((o) => s.knownBy.includes(o.id) && !victims.includes(o) && closeness(v, o) <= 0);
+      if (holder !== undefined) {
+        ownRisk = Math.max(ownRisk, Math.ceil(s.severity * 0.6));
+        why.push(`${holder.name} kennt ein Geheimnis von ihr/ihm und ist im Fall`);
+      }
+    }
+    if (v.sect !== null && cast.mechanism !== "ordinary" && culprits.some((c) => c.sect === v.sect)) {
+      ownRisk = Math.max(ownRisk, 3);
+      why.push("die eigene Sekte steckt mit drin");
+    }
+    if (v.hasKilled && v.capableOf.some((c) => c === "murder" || c === "poison")) ownRisk = Math.max(ownRisk, 2);
+  }
+
+  // Ein totes Opfer nimmt Geheimnisse mit ins Grab.
+  let victimKnewSecret = 0;
+  const victimGone = cast.crime === "murder" || cast.crime === "disappearance";
+  if (victimGone) {
+    for (const s of v.secrets.filter((x) => !x.exposed)) {
+      if (victims.some((x) => s.knownBy.includes(x.id))) victimKnewSecret = Math.max(victimKnewSecret, s.severity);
+    }
+    if (victimKnewSecret > 0) why.push("das Opfer kannte ein Geheimnis von ihr/ihm");
+  }
+
+  // Geld und Erbe.
+  let gain = 0;
+  for (const x of victimGone ? victims : []) {
+    const owes = bondOf(v, x, "owes");
+    if (owes !== undefined) {
+      gain = Math.max(gain, owes.strength);
+      why.push(`schuldete ${x.name} etwas, das jetzt keiner mehr eintreibt`);
+    }
+    const family = bondOf(v, x, "family");
+    if (family !== undefined && (v.temperament === "cold" || v.temperament === "sly")) {
+      gain = Math.max(gain, family.strength);
+      why.push(`erbt von ${x.name}`);
+    }
+  }
+
+  let grudge = 0;
+  for (const id of ctx.losses ?? []) {
+    const lost = byId.get(id);
+    if (lost !== undefined && closeness(v, lost) >= 3) {
+      grudge = Math.max(grudge, 2);
+      why.push(`hat ${lost.name} in diesem Run schon verloren`);
+    }
+  }
+
+  return { stake: { victimCloseness, culpritTie, ownRisk, victimKnewSecret, gain, grudge }, why };
+}
+
+/** How strongly each temperament shows a feeling. */
+const SHOW: Readonly<Record<Villager["temperament"], Readonly<Partial<Record<Feeling, number>>>>> = {
+  soft: { grief: 2, anger: 0.7, glee: 0.6, fear: 1.3, indifference: 0.6 },
+  hard: { grief: 0.8, anger: 2, glee: 1.4, fear: 0.7, indifference: 1 },
+  cold: { grief: 0.5, anger: 0.8, glee: 1.1, fear: 0.8, indifference: 2, greed: 1.4 },
+  sly: { grief: 0.9, anger: 0.8, glee: 2, fear: 1, indifference: 1, greed: 1.6 },
+  mad: { grief: 1, anger: 1, glee: 1, fear: 1, indifference: 0.7, madness: 2 },
+};
+
+export function feelingScores(v: Villager, s: Stake, mechanism: Cast["mechanism"]): Record<Feeling, number> {
+  const k = (f: Feeling) => SHOW[v.temperament][f] ?? 1;
+  const close = Math.max(0, s.victimCloseness);
+  const hate = Math.max(0, -s.victimCloseness);
+  const touched = v.supernatural === "contact" || v.supernatural === "afflicted";
+  return {
+    grief: (close >= 2 ? close : 0) * k("grief"),
+    anger: ((close >= 2 ? close * 0.9 : 0) + s.grudge) * k("anger"),
+    glee: (hate >= 2 ? hate : 0) * k("glee"),
+    relief: (s.victimKnewSecret * 1.1 + (s.gain > 0 && v.temperament === "soft" ? s.gain : 0)) * k("relief"),
+    fear: s.ownRisk * 1.2 * k("fear") + (s.culpritTie >= 3 ? 1.5 : 0),
+    greed: (v.temperament === "soft" ? 0 : s.gain * 1.1) * k("greed"),
+    indifference: (close < 2 && hate < 2 ? 1.5 : 0.3) * k("indifference"),
+    madness: touched ? (v.temperament === "mad" ? 4 : mechanism !== "ordinary" ? 1.8 : 0.5) * k("madness") : 0,
+  };
+}
+
+function topTwo(scores: Record<Feeling, number>, rng: () => number): [Feeling, Feeling] {
+  // Kleiner Zufall bricht Gleichstände und lässt knappe Fälle je Run kippen.
+  const ranked = (Object.entries(scores) as [Feeling, number][]).map(([f, n]) => [f, n + rng() * 0.4] as const).sort((a, b) => b[1] - a[1]);
+  return [ranked[0]![0], ranked[1]![0]];
+}
+
+const CRIME_DE: Readonly<Record<Cast["crime"], string>> = { murder: "der Mord", theft: "der Diebstahl", curse: "der Fluch", disappearance: "das Verschwinden", heartpiece: "die Sache" };
+const HARM_DE = { killed: "der Tod", stolen: "der Diebstahl", desecrated: "die Schändung" } as const;
+const ELSEWHERE = ["in der Taverne", "am Bahnhof", "in der Kirche", "auf dem Friedhof", "am Moorrand", "an der Mühle", "im Bett", "auf dem Markt"];
+
+type Ask = { readonly occasion: Occasion; readonly stance: Stance | null; readonly facts: Facts; readonly truthful: boolean | null };
+
+function chooseStance(v: Villager, p: Participant, occasion: Occasion, feeling: Feeling, rng: () => number): Stance {
+  const motive = p.lie?.motive ?? null;
+  if (p.role === "culprit") {
+    if (occasion === "whereabouts" || occasion === "own_secret") return "lie";
+    if (occasion === "suspicion") return "deflect";
+    if (occasion === "about_victim") return feeling === "glee" ? "truth" : rng() < 0.5 ? "feign" : "evade";
+  }
+  if (motive === "cover" && occasion === "whereabouts") return "lie";
+  if (motive === "cover" && occasion === "suspicion") return "deflect";
+  if (motive === "frame" && occasion === "suspicion") return "lie";
+  if (motive === "own_secret" && occasion === "own_secret") return "lie";
+  if (motive === "own_secret" && occasion === "whereabouts" && rng() < 0.5) return "lie";
+  if (occasion === "own_secret") return rng() < 0.6 ? "refuse" : "evade";
+  const r = rng();
+  if (feeling === "fear" && r < 0.5) return "evade";
+  if (feeling === "anger" && r < 0.35) return "refuse";
+  if (feeling === "indifference" && r < 0.3) return "feign";
+  if (feeling === "madness" && r < 0.35) return "deflect";
+  return "truth";
+}
+
+/** Works out the reaction of one participant and lets them answer the standard questions. */
+export function react(ctx: ReactionContext, participantId: string): Reaction {
+  const { village, cast } = ctx;
+  const byId = new Map(village.villagers.map((x) => [x.id as string, x]));
+  const v = byId.get(participantId)!;
+  const p = cast.participants.find((x) => x.id === participantId)!;
+  const rng = prng(hash(cast.caseId, cast.seed, v.id));
+  const { stake, why } = stakeOf(ctx, v);
+
+  const isCulprit = p.role === "culprit";
+  // Täter zeigen, was ein Unschuldiger mit denselben Bindungen zeigen würde.
+  const shownStake = isCulprit ? { ...stake, ownRisk: 0 } : stake;
+  const [feeling, secondFeeling] = topTwo(feelingScores(v, shownStake, cast.mechanism), rng);
+  const realFeeling: Feeling = isCulprit ? (stake.victimCloseness <= -2 ? "glee" : "fear") : feeling;
+  const patience = Math.max(1, v.patience + (feeling === "glee" ? 2 : 0) - (feeling === "anger" || feeling === "fear" ? 1 : 0));
+
+  const culprits = cast.participants.filter((x) => x.role === "culprit").map((x) => byId.get(x.id)!);
+  const victims = cast.participants.filter((x) => x.role === "victim").map((x) => byId.get(x.id)!);
+  const others = cast.participants.filter((x) => x.id !== v.id && x.role !== "victim").map((x) => byId.get(x.id)!);
+  const victimKind: VictimKind = cast.target === null ? "human" : cast.target.heartpiece.kind;
+  const owner = cast.target === null ? null : byId.get(cast.target.owner)!;
+  const surname = ctx.investigatorSurname ?? "Brack";
+
+  // Fakten, die diese Person kennt oder behauptet.
+  const minutes = (21 * 60 + (hash(cast.caseId, "zeit") % 360)) % (24 * 60);
+  const base: Facts = {
+    Opfer: cast.target !== null ? cast.target.heartpiece.name : victims.map((x) => nameAs(v, x.name)).join(" und "),
+    Tat: cast.target !== null ? HARM_DE[cast.target.harm] : CRIME_DE[cast.crime],
+    Zeit: timeAs(v, minutes),
+    ...(owner !== null && owner.id !== v.id ? { Besitzer: nameAs(v, owner.name) } : {}),
+    ...(v.heartpieces[0] !== undefined ? { Herzstueck: v.heartpieces[0].name } : {}),
+  };
+  const ally = village.villagers.find((x) => x.status === "alive" && x.id !== v.id && closeness(v, x) >= 3);
+  const enemy = others.find((o) => closeness(v, o) <= -3 && !culprits.includes(o)) ?? others.find((o) => closeness(v, o) < 0);
+  const knowsCulpritSecret = culprits.find((c) => c.id !== v.id && c.secrets.some((s) => s.knownBy.includes(v.id)));
+  const pickOther = () => others.filter((o) => !culprits.includes(o) || !isCulprit)[Math.floor(rng() * Math.max(1, others.length))];
+
+  const facts = (occasion: Occasion, stance: Stance): Facts => {
+    const f: Facts = { ...base };
+    if (occasion === "whereabouts") {
+      if (stance === "lie") {
+        const covered = culprits.find((c) => c.id !== v.id && closeness(v, c) > 0);
+        const witness = covered ?? ally;
+        f.Ort = covered !== undefined ? `bei ${nameAs(v, covered.name)}` : ELSEWHERE[Math.floor(rng() * ELSEWHERE.length)]!;
+        if (witness !== undefined) f.Zeuge = nameAs(v, witness.name);
+      } else {
+        f.Ort = "zu Hause";
+        if (ally !== undefined && rng() < 0.6) f.Zeuge = nameAs(v, ally.name);
+      }
+    }
+    if (occasion === "suspicion") {
+      const target =
+        stance === "truth" ? (knowsCulpritSecret ?? enemy ?? pickOther()) : stance === "lie" || stance === "deflect" ? (enemy ?? pickOther()) : undefined;
+      if (target !== undefined && target.id !== v.id) f.Verdaechtiger = nameAs(v, target.name);
+    }
+    if (stance === "deflect" && f.Verdaechtiger === undefined) {
+      const target = enemy ?? pickOther();
+      if (target !== undefined && target.id !== v.id) f.Verdaechtiger = nameAs(v, target.name);
+    }
+    if (occasion === "about_person") {
+      const ranked = [...others].sort((a, b) => Math.abs(closeness(v, b)) - Math.abs(closeness(v, a)));
+      if (ranked[0] !== undefined) f.Person = nameAs(v, ranked[0].name);
+    }
+    return f;
+  };
+
+  const asks: Ask[] = [];
+  const victimSpeaks = p.role !== "victim" || cast.crime === "theft" || cast.crime === "curse" || cast.crime === "heartpiece";
+  if (victimSpeaks) {
+    if (owner !== null && owner.id === v.id) asks.push({ occasion: "heartpiece_lost", stance: null, facts: base, truthful: null });
+    asks.push({ occasion: "greeting", stance: null, facts: base, truthful: null });
+    for (const occasion of ["whereabouts", "about_victim", "suspicion", "about_person", "own_secret"] as const) {
+      if (occasion === "about_victim" && p.role === "victim" && cast.target === null) continue;
+      const stance = chooseStance(v, p, occasion, feeling, rng);
+      asks.push({ occasion, stance, facts: facts(occasion, stance), truthful: stance === "truth" ? true : stance === "lie" ? false : null });
+    }
+  }
+
+  const answers: Answer[] = [];
+  let questions = 0;
+  for (const a of asks) {
+    if (a.stance !== null) questions++;
+    if (questions > patience) {
+      answers.push(speak(ctx, v, "out_of_patience", null, feeling, base, victimKind, rng, surname, null));
+      break;
+    }
+    // Täter verraten sich ab und zu: das echte Gefühl rutscht durch.
+    const shown = isCulprit && a.stance !== null && rng() < 0.15 ? realFeeling : feeling;
+    // Lügen bleiben stabil: die Standardlüge wird wörtlich wiederholt.
+    if (a.occasion === "own_secret" && a.stance === "lie") {
+      answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: v.standingLie.claim, truthful: false });
+      continue;
+    }
+    answers.push(speak(ctx, v, a.occasion, a.stance, shown, a.facts, victimKind, rng, surname, a.truthful));
+  }
+
+  return { villager: v, role: p.role, stake, feeling, secondFeeling, realFeeling, patience, answers, why };
+}
+
+function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: Stance | null, feeling: Feeling, facts: Facts, victimKind: VictimKind, rng: () => number, surname: string, truthful: boolean | null): Answer {
+  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind }, v, facts, ctx.used, rng);
+  if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful };
+  return { occasion, stance, feeling, blockId: block.id, text: renderBlock(block, v, facts, rng, surname), truthful };
+}

@@ -16,10 +16,18 @@ Lügen, Feindschaften, Vertrauen und Erinnerungen. Im Fall-Tester unter `/dorf`.
 | Datei | Inhalt |
 | --- | --- |
 | `src/village/register.ts` | Datenmodell (Person, Lager, Gesetz, Dorfzustand) |
-| `src/village/hagsend.ts` | Hagsend: 4 Lager, 6 Gesetze, die Kernfiguren aus den Dokumenten |
+| `content/dorf/hagsend/` | Hagsend als Daten: `dorf.json` (4 Lager, 5 Geheimsekten, 6 Gesetze) und `personen/<slug>.json`, eine Datei pro Person |
+| `src/village/load.ts`, `hagsend.ts` | lädt das Dorf aus den Dateien und meldet Fehler pro Datei |
 | `src/village/check.ts` | automatische Regelprüfung nach den Dorfregeln (Fehler und Hinweise) |
 | `src/village/casting.ts` | Fallbesetzung: Täter, Opfer, Beteiligte und wer warum lügt, je Seed |
 | `src/village/outcome.ts` | Folgen einer Anklage zurück ins Register (Tod, Haft, Vertrauen, Erinnerungen) |
+| `src/village/reaction.ts` | Reaktion einer Person auf einen Fall: Betroffenheit, Gefühl, Haltung pro Frage, Antworten |
+| `src/village/voice/` | Textbausteine (Format, Laden, Prüfung) und Stimmfilter |
+| `content/stimmen/` | die Textbausteine, eine JSON-Zeile pro Baustein, Signatursätze in `figuren/` |
+| `src/village/run.ts` | Run: ein Seed schnitzt 5 aufeinander aufbauende Fälle, im Tester unter `/dorf/run` |
+
+Prüfen: `npm run check:dorf` (Personen und Dorfregeln) und `npm run check:stimmen` (Textbausteine und Abdeckung).
+Den Inhalt schreibt Codex nach den Aufträgen in [`docs/codex/`](docs/codex/README.md).
 
 Noch offen: aus einer Besetzung einen spielbaren Fall bauen, die übrigen Figuren und die
 Persönlichkeitsprüfung (Stimme, Wiedererkennbarkeit).

@@ -55,6 +55,7 @@ export function checkVillage(village: VillageState): VillageReport {
   const ids = new Map(village.villagers.map((v) => [v.id as string, v]));
   const pending = new Set(village.pendingPeople.map((p) => p.id as string));
   const factions = new Set(village.factions.map((f) => f.id as string));
+  const sects = new Set(village.sects.map((s) => s.id as string));
 
   // ---------- Village level ----------
   for (const p of village.pendingPeople) {
@@ -69,6 +70,7 @@ export function checkVillage(village: VillageState): VillageReport {
   for (const f of village.factions) {
     if (!factions.has(f.hates) || f.hates === f.id) add("error", "FACTION_HATE", null, `Lager ${f.name} muss ein anderes bestehendes Lager hassen.`);
   }
+  if (village.sects.length !== 0 && village.sects.length !== 5) add("error", "SECT_COUNT", null, `Das Dorf hat genau 5 Geheimsekten, nicht ${village.sects.length}.`);
   if (village.laws.length < 5 || village.laws.length > 8) add("error", "LAW_COUNT", null, `Das Dorf braucht 5 bis 8 übernatürliche Gesetze, es hat ${village.laws.length}.`);
 
   // ---------- Per villager ----------
@@ -80,7 +82,9 @@ export function checkVillage(village: VillageState): VillageReport {
   }
 
   for (const v of village.villagers) {
+    // Endfassung: alle 200 sind volle Figuren. "generated" bleibt nur für alte Daten erlaubt.
     const handwritten = v.tier !== "generated";
+    if (v.tier === "generated") add("warning", "GENERATED_TIER", v, "Stufe „generated“ ist veraltet: In der Endfassung ist jede Person eine volle Figur (core).");
     const ref = (target: string, what: string) => {
       if (target === v.id) add("error", "SELF_REFERENCE", v, `${what} verweist auf die Person selbst.`);
       else if (pending.has(target)) add("warning", "PENDING_REFERENCE", v, `${what} verweist auf ${village.pendingPeople.find((p) => p.id === target)!.name}, die noch nicht angelegt ist.`);
@@ -130,6 +134,23 @@ export function checkVillage(village: VillageState): VillageReport {
     if (v.age < 14 && v.capableOf.length > 0) add("error", "CHILD_CAPABLE", v, "Kinder sind nie Täter: capableOf muss leer sein.");
     if (v.hasKilled && v.capableOf.length === 0) add("error", "KILLER_INCAPABLE", v, "Hat schon getötet, ist aber zu nichts fähig.");
 
+    // Bindungen, Herzstücke, Sekte, Stimmregeln (Konzept „Wie Figuren je nach Fall anders reagieren“).
+    for (const b of v.bonds) ref(b.to, `Bindung (${b.kind})`);
+    const bondTargets = new Set(v.bonds.map((b) => `${b.to}|${b.kind}`));
+    if (bondTargets.size !== v.bonds.length) add("error", "DUPLICATE_BOND", v, "Zwei Bindungen gleicher Art zur selben Person.");
+    if (handwritten && v.bonds.length < 2) add("warning", "FEW_BONDS", v, `Hat ${v.bonds.length} Bindung(en) neben Feind und Gedecktem, vorgesehen sind mindestens 2 (Familie, Liebe, Schuld, Komplizenschaft).`);
+    if (v.age < 18 && v.bonds.some((b) => b.kind === "love")) add("error", "MINOR_LOVE", v, "Unter 18: keine Liebesbindung.");
+    if (handwritten && v.heartpieces.length === 0) add("warning", "NO_HEARTPIECE", v, "Hat kein Herzstück (Tier, Ding oder Ort), an dem sie hängt.");
+    if (v.heartpieces.length > 3) add("warning", "MANY_HEARTPIECES", v, `${v.heartpieces.length} Herzstücke, vorgesehen sind 1 bis 3.`);
+    const hpIds = new Set(v.heartpieces.map((h) => h.id));
+    if (hpIds.size !== v.heartpieces.length) add("error", "DUPLICATE_HEARTPIECE", v, "Zwei Herzstücke haben dieselbe ID.");
+    if (v.sect !== null && !sects.has(v.sect)) add("error", "UNKNOWN_SECT", v, `Sekte ${v.sect} gibt es nicht.`);
+    if (v.sect !== null && v.age < 14) add("error", "CHILD_IN_SECT", v, "Kinder unter 14 sind in keiner Sekte.");
+    const r = v.voiceRules;
+    if (r.address === "" && r.prefixes.length + r.suffixes.length + r.replace.length === 0 && r.nameStyle === "full" && r.timeStyle === "plain") {
+      add("warning", "THIN_VOICE_RULES", v, "Stimmregeln leer: Anrede, Vor- oder Nachsatz, Wortersatz oder Namensstil fehlen, die generierten Sätze klingen dann nach niemandem.");
+    }
+
     trades.set(v.trade, (trades.get(v.trade) ?? 0) + 1);
   }
 
@@ -160,6 +181,12 @@ export function checkVillage(village: VillageState): VillageReport {
   const elders = village.villagers.filter((v) => v.age > 75).length;
   if (minors === 0) add("warning", "NO_YOUNG", null, "Noch niemand unter 18.");
   if (elders === 0) add("warning", "NO_OLD", null, "Noch niemand über 75.");
+  const inSect = village.villagers.filter((v) => v.sect !== null).length;
+  if (stats.people >= 50 && (inSect < stats.people * 0.15 || inSect > stats.people * 0.5)) add("warning", "SECT_SHARE", null, `${inSect} von ${stats.people} in einer Sekte, vorgesehen sind 15 bis 50 %.`);
+  for (const s of village.sects) {
+    const n = village.villagers.filter((v) => v.sect === s.id).length;
+    if (stats.people >= 50 && n < 4) add("warning", "SECT_SMALL", null, `${s.name} hat nur ${n} Mitglieder.`);
+  }
   if (Math.abs(stats.women - stats.men) > Math.max(2, stats.people * 0.2)) add("warning", "SEX_MIX", null, `${stats.women} Frauen und ${stats.men} Männer.`);
 
   return { ok: !findings.some((f) => f.severity === "error"), findings, stats };

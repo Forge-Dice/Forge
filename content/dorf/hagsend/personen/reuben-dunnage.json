@@ -1,0 +1,105 @@
+{
+  "tier": "anchor",
+  "name": "Reuben Dunnage",
+  "sex": "m",
+  "age": 54,
+  "trade": "Wachtmeister",
+  "home": "Wachstube",
+  "faction": "faction:kirchspiel",
+  "secrets": [
+    {
+      "id": "bestechung",
+      "text": "Nahm vor neun Jahren Geld von Hamish Crowle und ließ dessen Bruder Jonah hängen, obwohl Ezekiel Rush ihm ein Alibi für Jonah geben wollte.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:ezekiel-rush"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "winifred",
+      "text": "Liebt seit zwanzig Jahren die Wirtin Winifred Gall.",
+      "severity": 2,
+      "knownBy": [],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Fall Crowle war sauber. Er hat gestanden.",
+    "protects": "bestechung"
+  },
+  "quirks": [
+    {
+      "text": "Bewahrt den Strick jeder Hinrichtung nummeriert in der Wachstube auf. Es sind neun. Nagel Nummer zehn ist schon eingeschlagen.",
+      "behaviour": "Droht mit Nagel zehn, sobald ihm jemand Arbeit macht. Die Stricke sind Beweisstücke für jeden alten Fall."
+    }
+  ],
+  "voice": {
+    "syntax": "Protokollsprache",
+    "favouriteWord": "Vermerkt.",
+    "tic": "Sagt nach jeder Antwort „Vermerkt.“",
+    "addressesInvestigatorAs": "Sie (duzt niemanden)",
+    "sampleLines": [
+      "Name, Herkunft, Grund des Aufenthalts. In dieser Reihenfolge. Vermerkt.",
+      "Nagel zehn ist für den Nächsten, der mir Arbeit macht. Arbeitest du gerade an etwas?"
+    ]
+  },
+  "pressureResponse": "rage",
+  "pressureText": "Wut, dann Amtsgewalt: Arrest, Hausverbot, Nachtwache vor deiner Tür.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:ezekiel-rush",
+      "cause": "Ezekiel will seine Aussage zu Jonah Crowle immer noch machen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:winifred-gall",
+      "why": "Er liebt sie seit zwanzig Jahren und kommt immer, wenn sie ruft."
+    }
+  ],
+  "temperament": "cold",
+  "bonds": [
+    {
+      "to": "villager:winifred-gall",
+      "kind": "love",
+      "strength": 5,
+      "note": "Seit zwanzig Jahren, nie ausgesprochen."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Hat sein Geld genommen und Jonah hängen lassen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stricke",
+      "kind": "object",
+      "name": "die neun Stricke",
+      "text": "Nummeriert an der Wand der Wachstube. Nagel zehn ist leer.",
+      "strength": 4
+    }
+  ],
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "surname",
+    "suffixes": [
+      "Vermerkt."
+    ],
+    "affixChance": 0.6,
+    "forbiddenTags": [
+      "flirt"
+    ]
+  },
+  "sect": null
+}

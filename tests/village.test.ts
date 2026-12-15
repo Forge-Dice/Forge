@@ -85,7 +85,8 @@ describe("casting", () => {
     for (const c of casts) {
       for (const p of c.participants) {
         const v = village.villagers.find((x) => x.id === p.id)!;
-        if (p.role !== "involved") expect(v.tier).not.toBe("anchor");
+        // Anker sind nie Täter und nie Opfer, nur ihr Herzstück darf getroffen werden.
+        if (p.role === "culprit" || (p.role === "victim" && c.crime !== "heartpiece")) expect(v.tier).not.toBe("anchor");
         if (p.role === "culprit") expect(v.capableOf.length).toBeGreaterThan(0);
       }
     }

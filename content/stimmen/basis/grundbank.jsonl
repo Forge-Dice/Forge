@@ -1,0 +1,104 @@
+// Grundbank: kleine Startmenge, damit die Engine immer etwas findet. Die Masse schreibt Codex (docs/codex/textbausteine.md).
+{"id": "basis.greeting.any.001", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Was willst du, {Anrede}? Ich hab zu tun."}
+{"id": "basis.greeting.any.002", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Du schon wieder. Oder einer, der aussieht wie du. Ihr Fremden seht alle gleich nass aus."}
+{"id": "basis.greeting.any.003", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Mach die Tür zu, {Anrede}. Der Nebel kommt sonst mit rein und hört zu."}
+{"id": "basis.greeting.grief.001", "occasion": "greeting", "feeling": "grief", "stance": "*", "text": "Wenn du wegen {Opfer} kommst, sag es schnell. Ich hab heute schon genug geheult.", "victimKind": ["human"]}
+{"id": "basis.greeting.grief.002", "occasion": "greeting", "feeling": "grief", "stance": "*", "text": "Ich hab die Kerze für {Opfer} noch nicht ausgemacht. Red leise.", "victimKind": ["human"]}
+{"id": "basis.greeting.anger.001", "occasion": "greeting", "feeling": "anger", "stance": "*", "text": "Wegen {Opfer}? Dann bring einen Strick mit, {Anrede}, und keine Fragen.", "victimKind": ["human"]}
+{"id": "basis.greeting.anger.002", "occasion": "greeting", "feeling": "anger", "stance": "*", "text": "Wer das getan hat, soll mir vorher noch einmal in die Augen sehen."}
+{"id": "basis.greeting.glee.001", "occasion": "greeting", "feeling": "glee", "stance": "*", "text": "Ah, der Herr Ermittler. Hast du schon gehört? {Opfer}. Was für ein Jammer. Wirklich."}
+{"id": "basis.greeting.glee.002", "occasion": "greeting", "feeling": "glee", "stance": "*", "text": "Komm rein, {Anrede}. Heute ist ein guter Tag. Für manche."}
+{"id": "basis.greeting.fear.001", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Nicht hier vorn. Komm nach hinten, da sieht uns keiner."}
+{"id": "basis.greeting.fear.002", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Ich weiß nichts, und das sag ich dir gleich, bevor du fragst."}
+{"id": "basis.greeting.indifference.001", "occasion": "greeting", "feeling": "indifference", "stance": "*", "text": "{Opfer}? Ja, hab’s gehört. Und?"}
+{"id": "basis.greeting.indifference.002", "occasion": "greeting", "feeling": "indifference", "stance": "*", "text": "Frag, was du fragen musst. Mein Feuer geht sonst aus."}
+{"id": "basis.greeting.madness.001", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Du riechst nach Moor, {Anrede}. Er hat dich schon gekostet.", "tags": ["occult"]}
+{"id": "basis.greeting.madness.002", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Drei Krähen auf dem Dach heute früh. Ich wusste, dass einer kommt.", "tags": ["occult"]}
+{"id": "basis.greeting.greed.001", "occasion": "greeting", "feeling": "greed", "stance": "*", "text": "Setz dich. Fragen kosten nichts. Antworten schon.", "tags": ["sitting", "money"]}
+{"id": "basis.greeting.relief.001", "occasion": "greeting", "feeling": "relief", "stance": "*", "text": "Ich hab heute zum ersten Mal seit Jahren durchgeschlafen. Frag mich nicht, warum."}
+{"id": "basis.whereabouts.truth.001", "occasion": "whereabouts", "feeling": "*", "stance": "truth", "text": "{Zeit}? {Ort}. Wo sonst."}
+{"id": "basis.whereabouts.truth.002", "occasion": "whereabouts", "feeling": "*", "stance": "truth", "text": "{Ort}, {Zeit}. Frag {Zeuge}, der war dabei und hat geschnarcht."}
+{"id": "basis.whereabouts.truth.003", "occasion": "whereabouts", "feeling": "*", "stance": "truth", "text": "Ich war {Ort}. Das ist langweilig, aber es ist wahr."}
+{"id": "basis.whereabouts.lie.001", "occasion": "whereabouts", "feeling": "*", "stance": "lie", "text": "{Zeit}? Da war ich {Ort}. Frag {Zeuge}, wenn du mir nicht glaubst."}
+{"id": "basis.whereabouts.lie.002", "occasion": "whereabouts", "feeling": "*", "stance": "lie", "text": "{Ort}. Den ganzen Abend. Und keiner hat mich gesehen, weil keiner hingeschaut hat."}
+{"id": "basis.whereabouts.lie.003", "occasion": "whereabouts", "feeling": "*", "stance": "lie", "text": "Ich war {Ort}, {Anrede}. Hab ich doch schon gesagt. Oder hab ich nicht?"}
+{"id": "basis.whereabouts.evade.001", "occasion": "whereabouts", "feeling": "*", "stance": "evade", "text": "Wo man halt ist, {Zeit}. Nicht da, wo du denkst."}
+{"id": "basis.whereabouts.evade.002", "occasion": "whereabouts", "feeling": "*", "stance": "evade", "text": "Was ist das für eine Frage? Ich bin alt, ich bin abends irgendwo."}
+{"id": "basis.whereabouts.refuse.001", "occasion": "whereabouts", "feeling": "*", "stance": "refuse", "text": "Das geht dich einen feuchten Dreck an, {Anrede}."}
+{"id": "basis.whereabouts.refuse.002", "occasion": "whereabouts", "feeling": "*", "stance": "refuse", "text": "Frag den Wachtmeister. Der schreibt alles auf. Ich nicht."}
+{"id": "basis.whereabouts.deflect.001", "occasion": "whereabouts", "feeling": "*", "stance": "deflect", "text": "Frag lieber, wo {Verdaechtiger} war. Den hab ich {Zeit} nämlich nicht gesehen."}
+{"id": "basis.whereabouts.deflect.002", "occasion": "whereabouts", "feeling": "*", "stance": "deflect", "text": "Ich? Frag dich lieber, warum du so spät im Dorf warst, {Anrede}."}
+{"id": "basis.whereabouts.feign.001", "occasion": "whereabouts", "feeling": "*", "stance": "feign", "text": "{Zeit}? Weiß nicht mehr. Hab Moorwasser getrunken, glaub ich."}
+{"id": "basis.whereabouts.feign.002", "occasion": "whereabouts", "feeling": "*", "stance": "feign", "text": "Gestern? Ist das der Tag mit dem Regen? Hier regnet’s jeden Tag."}
+{"id": "basis.about_victim.truth.001", "occasion": "about_victim", "feeling": "*", "stance": "truth", "text": "{Opfer}? Hab nicht viel mit zu tun gehabt. Nur, dass über {Opfer} jeder was wusste und keiner was sagte.", "victimKind": ["human"]}
+{"id": "basis.about_victim.truth.002", "occasion": "about_victim", "feeling": "*", "stance": "truth", "text": "Über {Opfer} sag ich dir die Wahrheit, weil’s eh bald jeder weiß."}
+{"id": "basis.about_victim.lie.001", "occasion": "about_victim", "feeling": "*", "stance": "lie", "text": "{Opfer}? Kaum gekannt. Guten Tag, guten Weg, mehr nicht.", "victimKind": ["human"]}
+{"id": "basis.about_victim.lie.002", "occasion": "about_victim", "feeling": "*", "stance": "lie", "text": "{Opfer} und ich? Nie ein böses Wort. Schreib das auf.", "victimKind": ["human"]}
+{"id": "basis.about_victim.evade.001", "occasion": "about_victim", "feeling": "*", "stance": "evade", "text": "Über Tote redet man nicht. Und über Lebende auch nicht, wenn man klug ist.", "victimKind": ["human"]}
+{"id": "basis.about_victim.evade.002", "occasion": "about_victim", "feeling": "*", "stance": "evade", "text": "{Opfer} ist jetzt beim Moor. Frag das Moor.", "victimKind": ["human"]}
+{"id": "basis.about_victim.refuse.001", "occasion": "about_victim", "feeling": "*", "stance": "refuse", "text": "Nein. Über {Opfer} nicht. Nicht mit dir."}
+{"id": "basis.about_victim.deflect.001", "occasion": "about_victim", "feeling": "*", "stance": "deflect", "text": "Warum fragst du mich nach {Opfer}? Frag {Verdaechtiger}, die hatten Streit.", "victimKind": ["human"]}
+{"id": "basis.about_victim.feign.001", "occasion": "about_victim", "feeling": "*", "stance": "feign", "text": "{Opfer}? Welche Familie? Hier heißen doch alle gleich.", "victimKind": ["human"]}
+{"id": "basis.suspicion.truth.001", "occasion": "suspicion", "feeling": "*", "stance": "truth", "text": "Wenn du mich fragst: {Verdaechtiger}. Aber du fragst ja nur, du hörst nicht zu."}
+{"id": "basis.suspicion.truth.002", "occasion": "suspicion", "feeling": "*", "stance": "truth", "text": "{Verdaechtiger}. Ich sag nicht, dass es so war. Ich sag nur, dass ich an deiner Stelle da anfangen würde."}
+{"id": "basis.suspicion.lie.001", "occasion": "suspicion", "feeling": "*", "stance": "lie", "text": "{Verdaechtiger}. Hab ich mit eigenen Augen gesehen, wie {Verdaechtiger} {Zeit} rumgeschlichen ist."}
+{"id": "basis.suspicion.lie.002", "occasion": "suspicion", "feeling": "*", "stance": "lie", "text": "Das war {Verdaechtiger}, so sicher wie Nebel im November."}
+{"id": "basis.suspicion.evade.001", "occasion": "suspicion", "feeling": "*", "stance": "evade", "text": "Ich zeig nicht mit dem Finger. Finger wachsen hier nicht nach."}
+{"id": "basis.suspicion.refuse.001", "occasion": "suspicion", "feeling": "*", "stance": "refuse", "text": "Ich nenn dir keinen Namen. Namen kosten hier Leben."}
+{"id": "basis.suspicion.deflect.001", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Schau dir {Verdaechtiger} an. Die Stiefel. Schau dir einfach mal die Stiefel an."}
+{"id": "basis.suspicion.deflect.002", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Warum fragst du nicht, wer was davon hat? {Verdaechtiger} zum Beispiel."}
+{"id": "basis.suspicion.feign.001", "occasion": "suspicion", "feeling": "*", "stance": "feign", "text": "Keine Ahnung. Ich kümmer mich um meinen eigenen Dreck."}
+{"id": "basis.about_person.truth.001", "occasion": "about_person", "feeling": "*", "stance": "truth", "text": "{Person}? Lügt, wenn’s regnet, und hier regnet’s immer."}
+{"id": "basis.about_person.truth.002", "occasion": "about_person", "feeling": "*", "stance": "truth", "text": "Über {Person} weiß ich mehr, als mir lieb ist. Das Meiste davon stimmt sogar."}
+{"id": "basis.about_person.lie.001", "occasion": "about_person", "feeling": "*", "stance": "lie", "text": "{Person} ist anständig. Anständiger als du jedenfalls."}
+{"id": "basis.about_person.evade.001", "occasion": "about_person", "feeling": "*", "stance": "evade", "text": "{Person}? Wir grüßen uns. Manchmal."}
+{"id": "basis.about_person.refuse.001", "occasion": "about_person", "feeling": "*", "stance": "refuse", "text": "Über {Person} sag ich nichts. Die Wände hier haben Ohren und die Ohren haben Verwandte."}
+{"id": "basis.about_person.deflect.001", "occasion": "about_person", "feeling": "*", "stance": "deflect", "text": "Frag {Person} doch selbst. Oder hast du Angst vor der Antwort?"}
+{"id": "basis.about_person.feign.001", "occasion": "about_person", "feeling": "*", "stance": "feign", "text": "{Person}? Kenn ich nicht. Nie gehört. Wer soll das sein?"}
+{"id": "basis.own_secret.truth.001", "occasion": "own_secret", "feeling": "*", "stance": "truth", "text": "Ja. Ist wahr. Jetzt weißt du’s, und jetzt musst du damit leben."}
+{"id": "basis.own_secret.lie.001", "occasion": "own_secret", "feeling": "*", "stance": "lie", "text": "Wer erzählt so was? Den will ich sehen."}
+{"id": "basis.own_secret.evade.001", "occasion": "own_secret", "feeling": "*", "stance": "evade", "text": "Jeder hier hat einen Keller, {Anrede}. Ich auch. Da unten ist nichts, was dich angeht."}
+{"id": "basis.own_secret.refuse.001", "occasion": "own_secret", "feeling": "*", "stance": "refuse", "text": "Noch ein Wort davon, und du gehst nicht mehr gerade nach Hause."}
+{"id": "basis.own_secret.deflect.001", "occasion": "own_secret", "feeling": "*", "stance": "deflect", "text": "Und was ist mit dir? Woher kommt das Blut an deinem Kragen?"}
+{"id": "basis.own_secret.feign.001", "occasion": "own_secret", "feeling": "*", "stance": "feign", "text": "Weiß nicht, wovon du redest. Ehrlich nicht."}
+{"id": "basis.whereabouts.truth.grief.001", "occasion": "whereabouts", "feeling": "grief", "stance": "truth", "text": "{Ort}. Ich hab {Opfer} noch gewunken, {Zeit}. Das war das Letzte.", "victimKind": ["human"]}
+{"id": "basis.whereabouts.lie.fear.001", "occasion": "whereabouts", "feeling": "fear", "stance": "lie", "text": "{Ort}! Den ganzen Abend {Ort}. Frag {Zeuge}. Bitte frag {Zeuge}."}
+{"id": "basis.about_victim.truth.glee.001", "occasion": "about_victim", "feeling": "glee", "stance": "truth", "text": "{Opfer}? Das Moor hat lange genug gewartet.", "victimKind": ["human"]}
+{"id": "basis.about_victim.truth.glee.002", "occasion": "about_victim", "feeling": "glee", "stance": "truth", "text": "Ich sag’s, wie’s ist: Um {Opfer} weint hier keiner, der nicht dafür bezahlt wird.", "victimKind": ["human"]}
+{"id": "basis.about_victim.truth.grief.001", "occasion": "about_victim", "feeling": "grief", "stance": "truth", "text": "{Opfer} hat mir einmal im Winter Holz gebracht, ohne was zu wollen. Einmal. Das reicht hier für ein ganzes Leben.", "victimKind": ["human"]}
+{"id": "basis.about_victim.truth.greed.001", "occasion": "about_victim", "feeling": "greed", "stance": "truth", "text": "{Opfer} hatte Schulden bei der halben Mühle. Wer jetzt erbt, erbt auch die.", "tags": ["money"], "victimKind": ["human"]}
+{"id": "basis.about_victim.truth.relief.001", "occasion": "about_victim", "feeling": "relief", "stance": "truth", "text": "{Opfer} wusste zu viel über zu viele. Jetzt nicht mehr.", "victimKind": ["human"]}
+{"id": "basis.about_victim.evade.madness.001", "occasion": "about_victim", "feeling": "madness", "stance": "evade", "text": "{Opfer} hat letzte Woche den Namen gerufen. Am Wasser. Ich hab’s gehört. Er hört alles.", "tags": ["moor", "occult"], "victimKind": ["human"]}
+{"id": "basis.suspicion.truth.anger.001", "occasion": "suspicion", "feeling": "anger", "stance": "truth", "text": "{Verdaechtiger}. Und wenn du es nicht tust, tu ich es.", "tags": ["threat"]}
+{"id": "basis.suspicion.deflect.madness.001", "occasion": "suspicion", "feeling": "madness", "stance": "deflect", "text": "Kein Mensch war das. Aber {Verdaechtiger} hat ihm die Tür aufgemacht.", "tags": ["occult"]}
+{"id": "basis.pressured.confess.001", "occasion": "pressured", "feeling": "*", "stance": "confess", "text": "Gut. Gut! Ja. Ich war’s nicht, aber ich weiß, wer. Und das ist schlimmer."}
+{"id": "basis.pressured.lie_again.001", "occasion": "pressured", "feeling": "*", "stance": "lie_again", "text": "Wer sagt das? {Zeuge}? {Zeuge} lügt, sobald der Mund aufgeht."}
+{"id": "basis.pressured.lie_again.002", "occasion": "pressured", "feeling": "*", "stance": "lie_again", "text": "Das hast du dir ausgedacht. Oder einer hat’s dir für Mehl verkauft."}
+{"id": "basis.pressured.rage.001", "occasion": "pressured", "feeling": "*", "stance": "rage", "text": "Raus. RAUS! Noch ein Wort und ich vergess, dass du einen Rock trägst."}
+{"id": "basis.pressured.break_down.001", "occasion": "pressured", "feeling": "*", "stance": "break_down", "text": "Ich kann nicht mehr. Ich kann seit Jahren nicht mehr. Frag, was du willst."}
+{"id": "basis.pressured.attack.001", "occasion": "pressured", "feeling": "*", "stance": "attack", "text": "Du drohst mir? Hier draußen drohen nur die, die den Weg nach Hause kennen."}
+{"id": "basis.pressured.flee.001", "occasion": "pressured", "feeling": "*", "stance": "flee", "text": "Moment. Ich muss nur kurz ... Bin gleich zurück."}
+{"id": "basis.out_of_patience.001", "occasion": "out_of_patience", "feeling": "*", "stance": "*", "text": "Für dich bin ich fertig, {Anrede}."}
+{"id": "basis.out_of_patience.002", "occasion": "out_of_patience", "feeling": "*", "stance": "*", "text": "Genug. Die Tür ist da, wo du reingekommen bist."}
+{"id": "basis.out_of_patience.003", "occasion": "out_of_patience", "feeling": "*", "stance": "*", "text": "Noch eine Frage, und du stellst die nächste dem Moor."}
+{"id": "basis.out_of_patience.anger.001", "occasion": "out_of_patience", "feeling": "anger", "stance": "*", "text": "Raus, bevor ich mich vergesse."}
+{"id": "basis.secret_exposed.001", "occasion": "secret_exposed", "feeling": "*", "stance": "*", "text": "Jetzt weißt du es. Glaub nicht, dass du damit besser schläfst als ich."}
+{"id": "basis.secret_exposed.002", "occasion": "secret_exposed", "feeling": "*", "stance": "*", "text": "Wer hat’s dir gesagt? Sag mir nur den Namen. Nur den Namen."}
+{"id": "basis.heartpiece_lost.animal.001", "occasion": "heartpiece_lost", "feeling": "*", "stance": "*", "text": "Wer tut so was einem Tier an? Wer? Ich will einen Namen, {Anrede}, keinen Bericht.", "victimKind": ["animal"]}
+{"id": "basis.heartpiece_lost.object.001", "occasion": "heartpiece_lost", "feeling": "*", "stance": "*", "text": "Weg. {Opfer} ist weg. Das war älter als dieses ganze verfluchte Dorf.", "victimKind": ["object"]}
+{"id": "basis.heartpiece_lost.place.001", "occasion": "heartpiece_lost", "feeling": "*", "stance": "*", "text": "Sie haben {Opfer} geschändet. Da kann ich jetzt nie wieder hin, ohne zu sehen, was sie getan haben.", "victimKind": ["place"]}
+{"id": "basis.heartpiece_lost.grief.001", "occasion": "heartpiece_lost", "feeling": "grief", "stance": "*", "text": "Ich hab {Opfer} gehabt, als ich sonst nichts hatte. Jetzt hab ich gar nichts mehr."}
+{"id": "basis.heartpiece_lost.anger.001", "occasion": "heartpiece_lost", "feeling": "anger", "stance": "*", "text": "Finde den, der das war. Bevor ich ihn finde. Für ihn ist es besser, wenn du schneller bist.", "tags": ["threat"]}
+{"id": "basis.about_victim.any.thing.001", "occasion": "about_victim", "feeling": "*", "stance": "*", "text": "{Opfer}? Jeder im Dorf wusste, was daran hing. Und jeder wusste, wem es gehörte.", "victimKind": ["object", "place"]}
+{"id": "basis.about_victim.glee.thing.001", "occasion": "about_victim", "feeling": "glee", "stance": "*", "text": "{Opfer}. Ach Gott. Da wird jemand heute Nacht schlecht schlafen. Ich nicht.", "victimKind": ["animal", "object", "place"]}
+{"id": "basis.about_victim.any.animal.001", "occasion": "about_victim", "feeling": "*", "stance": "*", "text": "Ein Tier. Hier werden Leute für weniger gehenkt, und für mehr nicht.", "victimKind": ["animal"]}
+{"id": "basis.about_victim.feign.thing.001", "occasion": "about_victim", "feeling": "*", "stance": "feign", "text": "{Opfer}? Nie drauf geachtet. Ich hab eigene Sorgen.", "victimKind": ["animal", "object", "place"]}
+{"id": "basis.about_victim.evade.thing.001", "occasion": "about_victim", "feeling": "*", "stance": "evade", "text": "Was mit {Besitzer} und dem Ding ist, geht nur {Besitzer} was an.", "victimKind": ["animal", "object", "place"]}
+{"id": "basis.greeting.grief.thing.001", "occasion": "greeting", "feeling": "grief", "stance": "*", "text": "Du kommst wegen der Sache bei {Besitzer}. Das hat keiner verdient. Nicht mal {Besitzer}.", "victimKind": ["animal", "object", "place"]}
+{"id": "basis.about_victim.deflect.002", "occasion": "about_victim", "feeling": "*", "stance": "deflect", "text": "Warum fragst du ausgerechnet mich? Was hast du selber mit {Opfer} zu schaffen gehabt, {Anrede}?"}
+{"id": "basis.suspicion.deflect.003", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Frag dich lieber, wer dich hergeholt hat. Und warum gerade jetzt."}
+{"id": "basis.suspicion.lie.003", "occasion": "suspicion", "feeling": "*", "stance": "lie", "text": "Einer von der Mühle. Die riechen alle nach Mehl und Lügen."}
+{"id": "basis.suspicion.truth.003", "occasion": "suspicion", "feeling": "*", "stance": "truth", "text": "Ich hab einen Verdacht, aber keinen Namen. Wer’s war, kennt das Moor gut. Das ist hier keine kleine Zahl."}
+{"id": "basis.whereabouts.lie.004", "occasion": "whereabouts", "feeling": "*", "stance": "lie", "text": "Daheim. Wo denn sonst um die Zeit. Ich bin doch nicht verrückt und lauf im Nebel rum."}
+{"id": "basis.whereabouts.truth.004", "occasion": "whereabouts", "feeling": "*", "stance": "truth", "text": "Daheim, {Zeit}. Allein. Glaub es oder lass es."}
+{"id": "basis.about_person.truth.003", "occasion": "about_person", "feeling": "*", "stance": "truth", "text": "Über die Leute hier sag ich dir eins: Jeder hat einen, den er begraben will."}

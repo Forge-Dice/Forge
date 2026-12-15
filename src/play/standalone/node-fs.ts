@@ -19,9 +19,14 @@ export function existsSync(path: URL | string): boolean {
   return embedded(path) !== undefined;
 }
 
-// Imported by shared authoring code but never called while playing.
-export function readdirSync(_path: string): string[] {
-  return [];
+/** Lists embedded files below a folder (the village and the text bank are read this way). */
+export function readdirSync(path: URL | string, opts?: { recursive?: boolean }): string[] {
+  let dir = (typeof path === "string" ? path : path.pathname).replace(/^\/?app\//, "").replace(/^\//, "");
+  dir = decodeURIComponent(dir);
+  if (dir !== "" && !dir.endsWith("/")) dir += "/";
+  const files = Object.keys((globalThis as { __kfFiles?: Record<string, string> }).__kfFiles ?? {});
+  const below = files.filter((f) => f.startsWith(dir)).map((f) => f.slice(dir.length));
+  return opts?.recursive === true ? below : [...new Set(below.map((f) => f.split("/")[0]!))];
 }
 export function writeFileSync(): never {
   throw new Error("No file system in the browser build.");

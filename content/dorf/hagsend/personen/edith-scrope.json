@@ -1,0 +1,99 @@
+{
+  "tier": "core",
+  "name": "Edith Scrope",
+  "sex": "f",
+  "age": 61,
+  "trade": "Totenwäscherin",
+  "home": "Haus mit Apfelbaum am Friedhof",
+  "faction": "faction:kirchspiel",
+  "secrets": [
+    {
+      "id": "apfelbaum",
+      "text": "Hat ihren Mann nach dreißig Jahren Prügel erschlagen. Er liegt unter ihrem Apfelbaum.",
+      "severity": 5,
+      "knownBy": [
+        "villager:cuthbert-marl",
+        "villager:hosea-vantry",
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "totengespraeche",
+      "text": "Spricht nach dem dritten Gesetz mit jedem Toten in seiner Todesnacht und weiß über jeden Tod mehr als alle anderen.",
+      "severity": 3,
+      "knownBy": [],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Mein Mann ist auf See geblieben.",
+    "protects": "apfelbaum"
+  },
+  "quirks": [
+    {
+      "text": "Kocht jedem Toten seine Lieblingssuppe und isst sie selbst, „damit nichts verkommt“.",
+      "behaviour": "Bietet unter Druck Suppe an. Die Suppe ist mit Moorwasser gekocht."
+    }
+  ],
+  "voice": {
+    "syntax": "Lebende nur mit Nachnamen, Tote mit Kosenamen",
+    "favouriteWord": "mein Schätzchen",
+    "tic": "Redet Tote mit „mein Schätzchen“ an.",
+    "addressesInvestigatorAs": "mit Nachnamen",
+    "sampleLines": [
+      "Die Toten erzählen mir mehr als du. Und sie riechen ehrlicher.",
+      "Setz dich. Graupensuppe. Die mochte der Schmied. Der braucht sie nicht mehr."
+    ]
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Wird freundlich und bietet Suppe an. Die Suppe ist mit Moorwasser gekocht.",
+  "patience": 5,
+  "capableOf": [
+    "murder"
+  ],
+  "hasKilled": true,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:hosea-vantry",
+      "cause": "Der Pfarrer hat ihre Beichte verkauft."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:cuthbert-marl",
+      "why": "Er hat das Loch unter dem Apfelbaum gegraben."
+    }
+  ],
+  "temperament": "soft",
+  "bonds": [
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Er hat das Loch unter dem Apfelbaum gegraben."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kater",
+      "kind": "animal",
+      "name": "Kater Pfennig",
+      "text": "Dreibeinig, frisst nur Suppe und schläft jede Nacht unter dem Apfelbaum.",
+      "strength": 5
+    },
+    {
+      "id": "apfelbaum",
+      "kind": "place",
+      "name": "der Apfelbaum",
+      "text": "Trägt die größten Äpfel im Dorf. Niemand außer ihr darf sie pflücken.",
+      "strength": 5
+    }
+  ],
+  "voiceRules": {
+    "address": "{Nachname}",
+    "nameStyle": "surname"
+  },
+  "sect": "sect:witwenwache"
+}

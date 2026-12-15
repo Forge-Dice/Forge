@@ -1,0 +1,92 @@
+{
+  "tier": "core",
+  "name": "Ezekiel Rush",
+  "sex": "m",
+  "age": 70,
+  "trade": "Bahnhofswärter",
+  "home": "Bahnhof Hagsend",
+  "faction": "faction:bahnleute",
+  "secrets": [
+    {
+      "id": "weiche",
+      "text": "Hat in der Unglücksnacht betrunken die Weiche falsch gestellt. Der Zug fuhr ins Moor, 31 Tote.",
+      "severity": 5,
+      "knownBy": [],
+      "exposed": false
+    },
+    {
+      "id": "fahrkarten",
+      "text": "Verkauft bei jedem Neumond eine Fahrkarte für den Nachtzug und sucht selbst aus, wer eine bekommt.",
+      "severity": 5,
+      "knownBy": [],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Signal stand auf Rot. Der Lokführer war betrunken.",
+    "protects": "weiche"
+  },
+  "quirks": [
+    {
+      "text": "Antwortet nur in Uhrzeiten nach Fahrplan.",
+      "behaviour": "Seine Zeiten stimmen immer, aber er lässt Zeiten weg. Die Lücke ist der Hinweis."
+    }
+  ],
+  "voice": {
+    "syntax": "Uhrzeit, dann ein halber Satz",
+    "favouriteWord": "Gleis eins",
+    "tic": "Stempelt beim Reden Fahrkarten.",
+    "addressesInvestigatorAs": "",
+    "sampleLines": [
+      "0:14, Gleis eins. Einfache Fahrt. Rückfahrkarten führen wir nicht.",
+      "22:50, Crowle der Jüngere auf Bahnsteig zwei. Vor neun Jahren. Hat keiner aufgeschrieben."
+    ]
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Bietet dir eine Fahrkarte an.",
+  "patience": 8,
+  "capableOf": [
+    "murder"
+  ],
+  "hasKilled": false,
+  "supernatural": "afflicted",
+  "feuds": [
+    {
+      "with": "villager:reuben-dunnage",
+      "cause": "Der Wachtmeister hat seine Aussage zu Jonah Crowle nie aufgeschrieben."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:thomasin-bettany",
+      "why": "Ihr Vater starb im Zug. Er legt ihr jeden Monat anonym Geld vor die Tür."
+    }
+  ],
+  "temperament": "cold",
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Ihr Vater starb in dem Zug, den er ins Moor geschickt hat."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "bahnhofsuhr",
+      "kind": "object",
+      "name": "die Bahnhofsuhr",
+      "text": "Steht seit der Unglücksnacht auf 0:14. Er zieht sie trotzdem jeden Morgen auf.",
+      "strength": 5
+    }
+  ],
+  "voiceRules": {
+    "address": "",
+    "timeStyle": "timetable",
+    "suffixes": [
+      "Gleis eins."
+    ],
+    "affixChance": 0.25
+  },
+  "sect": "sect:fahrgaeste"
+}
