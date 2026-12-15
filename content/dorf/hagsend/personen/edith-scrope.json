@@ -22,7 +22,9 @@
       "id": "totengespraeche",
       "text": "Spricht nach dem dritten Gesetz mit jedem Toten in seiner Todesnacht und weiß über jeden Tod mehr als alle anderen.",
       "severity": 3,
-      "knownBy": [],
+      "knownBy": [
+        "villager:cuthbert-marl"
+      ],
       "exposed": false
     }
   ],
@@ -34,6 +36,10 @@
     {
       "text": "Kocht jedem Toten seine Lieblingssuppe und isst sie selbst, „damit nichts verkommt“.",
       "behaviour": "Bietet unter Druck Suppe an. Die Suppe ist mit Moorwasser gekocht."
+    },
+    {
+      "text": "Legt die Seife nach jeder Wäsche in die Stube des Toten zurück. Den letzten Rest drückt sie ins Schlüsselloch, damit der Heimkehrer erst bei ihr klopft.",
+      "behaviour": "Am Morgen erkennt sie am Abdruck im Seifenpfropf, ob der Schlüssel von innen oder von außen kam. Wer ihn herauspult, macht sich zum letzten Besucher."
     }
   ],
   "voice": {
@@ -100,7 +106,30 @@
   ],
   "voiceRules": {
     "address": "{Nachname}",
-    "nameStyle": "surname"
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hände her."
+    ],
+    "suffixes": [],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old"
+    ],
+    "replace": []
   },
-  "sect": "sect:witwenwache"
+  "sect": "sect:witwenwache",
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein kleines Milchkännchen mit drei Füßen wie Pfennig",
+    "favourAsk": "Bring mir den Schöpfkellenstiel aus Mercys Feuerholz. Da stehen noch die Namen der Frauen drauf."
+  }
 }

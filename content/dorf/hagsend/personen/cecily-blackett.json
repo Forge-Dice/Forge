@@ -1,0 +1,156 @@
+{
+  "tier": "core",
+  "name": "Cecily Blackett",
+  "sex": "f",
+  "age": 52,
+  "trade": "Telegrafistin",
+  "home": "Dienstwohnung über dem stillgelegten Telegrafenamt",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "oberamt",
+      "text": "Spielt Dunnage seit der Trennung der Londoner Leitung seine ganze vorgesetzte Behörde auf der Taste vor. Auf ihren eigenen Befehl ließ er die Akte mit Jonahs Gnadengesuch verschließen. So blieb auch ihr verlorenes Telegramm an den Richter darin.",
+      "severity": 5,
+      "knownBy": [
+        "villager:edwin-blackett",
+        "villager:alice-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "dienstweg",
+      "text": "Das Telegramm der Bahnwitwen an den Richter nahm sie am Abend vor Jonahs Hinrichtung an. Damals ging der Draht noch bis London. Sie hielt den Streifen bis zum Morgen zurück, weil Dunnage ihr eine Stelle für Edwin versprochen hatte.",
+      "severity": 4,
+      "knownBy": [
+        "villager:abel-ackroyd",
+        "villager:beatrice-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Aus London kommt, was ich vorlese. Beschwer dich beim Herrn Direktor, er sitzt grad wieder an der Taste.",
+    "protects": "oberamt"
+  },
+  "quirks": [
+    {
+      "text": "Gibt jeden Vorgesetzten mit einem anderen Körperteil. Bei Beförderungen nimmt sie den Ellbogen, so zittrig ist der Direktor schon.",
+      "behaviour": "Bestellt man für Dunnage eine amtliche Belobigung, hat Cecily beide Hände frei zum Teeeinschenken. Die Kanne wackelt genau im Takt des Direktorengrußes."
+    },
+    {
+      "text": "Verwendet die Lochstreifen als Lockenwickler. Die schlechtesten Nachrichten wickelt sie hinten auf, wo sie sie im Spiegel nicht lesen muss.",
+      "behaviour": "Lässt sie sich die Haare machen, kann man die verlorene Depesche vom Hinterkopf abrollen. Vor Regen versteckt sie alles unter der Haube."
+    }
+  ],
+  "voice": {
+    "syntax": "Wechselt zwischen kurzem Depeschenstil und dem breiten Ton einer Vorgesetzten.",
+    "favouriteWord": "Auf höhere Weisung.",
+    "tic": "Drückt beim Punkt mit dem Kinn auf die Brust.",
+    "addressesInvestigatorAs": "Herr Geheimrat",
+    "sampleLines": [
+      "Antrag eingegangen. Bitte warten. Ich muss erst auf den Herrn Direktor einen Unterteller stellen.",
+      "Auf höhere Weisung wird die Tür geschlossen. Es zieht dem Amt ins Kreuz."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Geheimrat",
+    "nameStyle": "full",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Amtlich."
+    ],
+    "suffixes": [
+      "Ende der Durchsage."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Lässt die angeblich vorgesetzte Behörde vor den Augen des Ermittlers drahten, die örtliche Telegrafistin sei für unentbehrlich befunden worden.",
+  "patience": 8,
+  "capableOf": [
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:dorcas-blackett",
+      "cause": "Auf dem Dach kann die Tochter ins Amt schauen. Sie hat den Herrn Direktor vorm Küster mit dem Ellbogen gegrüßt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:edwin-blackett",
+      "why": "Ihr Bruder kennt als Einziger den Ton des Herrn Direktors gut genug, um sie am Sonntag zu vertreten."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Dunnage hat ihr den Amtsschlüssel auch nach der Kündigung gelassen. Sie hält ihn seither für ihren einzigen Untergebenen."
+    },
+    {
+      "to": "villager:edwin-blackett",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr jüngerer Bruder darf bei seinen Meldungen zwei Mal stottern, ehe sie ihm das Wort abschneidet."
+    },
+    {
+      "to": "villager:dorcas-blackett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Hat für die älteste Tochter einen Brief an den Himmel geklopft, damit es vorerst trocken bleibt."
+    },
+    {
+      "to": "villager:ben-blackett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Junge trägt noch ihre alte Amtsmütze. Sie streicht die Nummer nach, wenn er sie abkratzt."
+    },
+    {
+      "to": "villager:alice-blackett",
+      "kind": "family",
+      "strength": 5,
+      "note": "In der guten Stunde vor dem Schlafengehen gehört die Behörde der jüngsten Tochter."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "taste",
+      "kind": "object",
+      "name": "die Taste mit der Hornplatte",
+      "text": "Unter der Platte klemmt die erste Nachricht ihrer Tochter. Der einzige Buchstabe kommt vierundzwanzigmal hintereinander.",
+      "strength": 5
+    },
+    {
+      "id": "draht",
+      "kind": "place",
+      "name": "das tote Ende der Londoner Leitung",
+      "text": "Ein letzter Drahtbogen dicht am Fenster. Hier hängt sie den Käfig auf, wenn der Kanarienvogel mit dem Direktor schimpft.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Päckchen schmaler Papierrollen mit rotem Rand",
+    "favourAsk": "Lass Dunnage den letzten Befehl aus London laut vorlesen und merke dir, an welcher Stelle er salutiert."
+  }
+}

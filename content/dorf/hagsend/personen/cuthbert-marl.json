@@ -32,6 +32,10 @@
     {
       "text": "Summt Wiegenlieder, aber nur an leeren Gräbern. An vollen schweigt er.",
       "behaviour": "Sein Summen verrät, welches Grab leer ist, auch wenn es voll sein müsste."
+    },
+    {
+      "text": "Gibt jedem Toten einen Klumpen weichen Lehm in die Hand. Nach dem Begräbnis stellt er die Fäuste in den Schuppen und hängt die Gartengeräte dran.",
+      "behaviour": "Fehlt an einem Abdruck der Ring, der auf dem Aufbahrungsbild noch zu sehen ist, kann man Marl den Zeitpunkt des Diebstahls auf den Finger genau zeigen."
     }
   ],
   "voice": {
@@ -79,6 +83,12 @@
       "kind": "complicity",
       "strength": 4,
       "note": "Hat dem Aalfänger das Wappen auf dem Siegelring erklärt. Holt sich seinen Anteil an der ersparten Pacht in geräucherten Aalen."
+    },
+    {
+      "to": "villager:prudence-crowle",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Für den Stein ist bezahlt. Für die nächtliche Arbeit ohne Zeugen kann er bei Prudence noch einen Gefallen einfordern."
     }
   ],
   "heartpieces": [
@@ -96,7 +106,28 @@
       "Entschuldigung.",
       "Entschuldigung, Entschuldigung."
     ],
-    "affixChance": 0.5
+    "affixChance": 0.5,
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "suffixes": [],
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude"
+    ],
+    "replace": []
   },
-  "sect": "sect:haarbund"
+  "sect": "sect:haarbund",
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "gift"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Büchse Nelkenöl für den hohlen Backenzahn",
+    "favourAsk": "Besorg mir aus der Tischlerei den Span, auf dem William die Sargbreite des Verwalters angezeichnet hat."
+  }
 }

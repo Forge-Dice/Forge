@@ -1,0 +1,156 @@
+{
+  "tier": "core",
+  "name": "Dorcas Blackett",
+  "sex": "f",
+  "age": 31,
+  "trade": "Schirmflickerin",
+  "home": "Dachstube unterm Blitzableiter des Pfarrhauses",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "mad",
+  "secrets": [
+    {
+      "id": "kaefig",
+      "text": "Hat vom Dach den Pfarrer barfuß zum Moor gehen sehen. Als er zurückkam, gab sie ihm einen tropfnassen Schirm und erklärte vor dem Küster, er habe sie die ganze Nacht vom Dach heruntergebetet. Für das Alibi darf sie im Pfarrhaus bleiben.",
+      "severity": 4,
+      "knownBy": [
+        "villager:nell-bunce",
+        "villager:edwin-blackett"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "seelenfang",
+      "text": "Lötet Gedges Fundschirme zu, damit die Seelen aus den Fundsachen nicht entweichen. Den einen, der von innen anklopfte, hat sie der falschen Witwe gegeben. Die hört jetzt beim Spaziergang ihren Vorgänger husten.",
+      "severity": 3,
+      "knownBy": [
+        "villager:oswin-gedge",
+        "villager:douglas-blencowe"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Pfarrer war bei mir oben. Die halbe Nacht hat er an meinem Rock gezerrt, dass ich runterkomm.",
+    "protects": "kaefig"
+  },
+  "quirks": [
+    {
+      "text": "Klettert bei Gewitter mit dem leeren Vogelkäfig aufs Pfarrdach. Bei jedem Blitz macht sie kurz das Türchen auf und meldet, was auf dem Weg unten vorbeigelaufen ist.",
+      "behaviour": "Auf dem Boden des Käfigs liegt für jeden Blitz eine Bohne. Zählt man bis zur dunklen Bohne, nennt sie den Mann ohne Schuhe."
+    },
+    {
+      "text": "Verlost bei Begräbnissen trockene Plätze unter den zugelöteten Schirmen. Die Gewinner müssen sich zu zweit um den Griff stellen und ganz leise beichten.",
+      "behaviour": "Fragt man nach dem letzten Los, führt sie einen zu zwei Gästen, die sich auf der Beerdigung angeblich nie begegnet sind."
+    }
+  ],
+  "voice": {
+    "syntax": "Flüstert ganze Sätze und schreckt beim eigenen letzten Wort hoch.",
+    "favouriteWord": "Husch!",
+    "tic": "Zwitschert kurz ins Scharnier, ehe sie den Schirm auf den Tisch legt.",
+    "addressesInvestigatorAs": "Schlechtwetterfreund",
+    "sampleLines": [
+      "Wenn’s an die Seide klopft, klopfst du zurück. Sonst denkt der drin, er wär ganz allein.",
+      "Husch! Da ging er. Kein Strumpf am Bein und meine schönsten Schuhe unterm Arm."
+    ]
+  },
+  "voiceRules": {
+    "address": "Schlechtwetterfreund",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Unterstellen!"
+    ],
+    "suffixes": [
+      "Husch!"
+    ],
+    "affixChance": 0.34,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "money",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Klammert sich an den leeren Käfig und bettelt um ein neues Dach zum Schlafen. Zeigt dabei auf den Weg zur Messe.",
+  "patience": 8,
+  "capableOf": [
+    "curse"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:cecily-blackett",
+      "cause": "Mutter hat ihr einen amtlichen Befehl zum Abstieg geschickt und die Kosten dem Pfarrer in Rechnung gestellt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nell-bunce",
+      "why": "Nell pfeift die Melodie, bei der ein voller Schirm endlich stillhält."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Der Pfarrer hat ihr eine Stiege zum Fenster bauen lassen und fragt vor jeder Messe nach dem Wetter."
+    },
+    {
+      "to": "villager:cecily-blackett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Die Mutter hat ihr den Käfig mitgegeben und eine Regel dazu. Solange er leer bleibt, darf sie sonntags heim."
+    },
+    {
+      "to": "villager:edwin-blackett",
+      "kind": "family",
+      "strength": 3,
+      "note": "Bei Gewitter lässt sie Onkel Edwin die Schlüssel zum Käfig halten. Er fragt nie, was drin ist."
+    },
+    {
+      "to": "villager:ben-blackett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Bruder liefert ihr die feinen Speichen aus der obersten Leitung."
+    },
+    {
+      "to": "villager:alice-blackett",
+      "kind": "family",
+      "strength": 4,
+      "note": "Spielt für ihre kleine Schwester hinter aufgespanntem Schirm die Flucht aus dem Turm."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kaefig",
+      "kind": "object",
+      "name": "der Käfig mit der Elfenbeinstange",
+      "text": "Mit der Stange hält sie die Dachluke offen. Auf ihr knabberte ihr letzter Vogel die Kerben für die Psalmen.",
+      "strength": 5
+    },
+    {
+      "id": "first",
+      "kind": "place",
+      "name": "der First über der Pfarrküche",
+      "text": "Direkt über der warmen Stelle vom Herd. Hier hört sie, wie der Pfarrer unter ihr das Tischgebet übt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine Handvoll blauer Glasperlen für die Schirmspitzen",
+    "favourAsk": "Steig in die Dachstube und stell den Käfig mit offener Tür ans Fenster, bevor es donnert."
+  }
+}

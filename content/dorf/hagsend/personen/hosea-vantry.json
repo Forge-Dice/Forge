@@ -35,6 +35,10 @@
     {
       "text": "Führt eine Strichliste über jede Lüge, die er im Dorf hört, und liest sonntags die Zahlen vor, ohne Namen.",
       "behaviour": "Sagt seine Standardlüge nur draußen vor der Kirche, nie drinnen, weil er dort bluten würde. Seine Strichliste verrät, wer gelogen hat."
+    },
+    {
+      "text": "Nimmt beim Tischgebet den Deckel vom Salzfass und beichtet hinein, was er beim Predigen erfunden hat. Das Salz lässt er anschließend im Pfarrgarten vergraben.",
+      "behaviour": "Wer beim Abräumen hilft, kann den ausgedachten Vers vom echten Auftrag an die Gemeinde trennen. Fragt man zu früh, muss man draußen das Loch graben."
     }
   ],
   "voice": {
@@ -81,6 +85,18 @@
       "kind": "complicity",
       "strength": 3,
       "note": "Verkauft ihm Beichten."
+    },
+    {
+      "to": "villager:septimus-pettifer",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Pettifer hat ihn sechsmal am Grab vor dem Umwehen bewahrt. Muss für ihn sechs Verse aufsparen, die in keiner Bibel stehen."
+    },
+    {
+      "to": "villager:dorcas-blackett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Dorcas ist die einzige Zeugin, die ihn bei Regen die ganze Nacht auf dem Pfarrdach gesehen haben will."
     }
   ],
   "heartpieces": [
@@ -94,7 +110,31 @@
   ],
   "voiceRules": {
     "address": "mein Kind",
-    "nameStyle": "firstname"
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "In Demut."
+    ],
+    "suffixes": [],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude"
+    ],
+    "replace": []
   },
-  "sect": "sect:schlammgemeinde"
+  "sect": "sect:schlammgemeinde",
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Paar wollene Strümpfe ohne Naht an der Sohle",
+    "favourAsk": "Hol meine guten Schuhe aus Thomasins Torfschuppen, bevor der Küster das Silber putzen kommt."
+  }
 }

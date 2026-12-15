@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "Dora Ackroyd",
+  "sex": "f",
+  "age": 41,
+  "trade": "Fassrollerin im Mehllager",
+  "home": "Streckenarbeiterhaus hinter der ersten Kurve",
+  "faction": "faction:muehle",
+  "sect": "sect:witwenwache",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "platzhalter",
+      "text": "Hat den Vorarbeiter unter einem Mehlfass zu Tode kommen lassen. Seine Frau kam den Abend zuvor mit gebrochenem Kiefer zu Mercy. Dora hatte ihr die Suppe durch eine hohle Feder eingeflößt, während er noch nach Salz rief.",
+      "severity": 5,
+      "knownBy": [
+        "villager:mercy-heskett",
+        "villager:esther-bickford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "handgeld",
+      "text": "Holt am freien Platz des Vorarbeiters den Zuschlag für schwere Arbeit ab. Seit seine Witwe wieder kauen kann, spart sie den Rest für die Überfahrt der Frau.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:ada-ackroyd"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich war an dem Tag ganz vorn beim Zahlen. Der Mann ist doch immer hinter mir dran gewesen.",
+    "protects": "platzhalter"
+  },
+  "quirks": [
+    {
+      "text": "Hält dem Vorarbeiter in der Lohnschlange eine Lücke frei. Will einer vor, fragt sie, ob er gleich ganz zu ihm möchte.",
+      "behaviour": "Wer hinter der Lücke bleibt, sieht, in wessen Hand der zweite Lohn verschwindet. Ein Drängler fliegt vom Hof, ehe er den Zahlmeister erreicht."
+    },
+    {
+      "text": "Probiert an jedem neuen Fass, ob es ihren Walzer kann. Beim dritten Takt lässt sie es los und macht einen Knicks.",
+      "behaviour": "An einer Delle erkennt sie das Fass vom Todestag am unrunden Takt. Erkennt sie es im Lager wieder, räumt sie den Gang für den Ermittler."
+    }
+  ],
+  "voice": {
+    "syntax": "Tut zuvorkommend und gibt dem anderen zwei üble Möglichkeiten zur Wahl.",
+    "favouriteWord": "Hinten an.",
+    "tic": "Spitzt die Lippen zum Walzer, bevor sie eine Drohung ausspricht.",
+    "addressesInvestigatorAs": "Vordermann",
+    "sampleLines": [
+      "Möchtest du deinen Lohn im Stehen oder sollen wir dich gleich auszahlen lassen?",
+      "Ein Schritt zurück, Vordermann. Sonst kommt der hinter dir heut zu früh heim."
+    ]
+  },
+  "voiceRules": {
+    "address": "Vordermann",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Nur der Reihe nach."
+    ],
+    "suffixes": [
+      "Darf ich bitten?"
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Rollt ein Fass in die Tür und ruft die Lohnschlange herein. Wer sich nicht rechtzeitig ins Mehl setzt, kommt unter die Stiefel.",
+  "patience": 6,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": true,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:esther-bickford",
+      "cause": "Esther hat die Stiefel eines Suchers in der Kutsche mit der Adresse der geflohenen Frau abgeben lassen. Dora holte sie gerade noch ein."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:mercy-heskett",
+      "why": "Mercy blieb einen ganzen Abend bei der Frau und hat sogar für sie geflucht, weil sie das selber nicht konnte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Den hohlen Federkiel haben sie auf zwei Schürzen verteilt. Ein Stück steckt in jeder Saumnaht."
+    },
+    {
+      "to": "villager:abel-ackroyd",
+      "kind": "family",
+      "strength": 2,
+      "note": "Holt den Schwiegervater am Zahltag persönlich vom Kegelabend. Er plaudert nach dem zweiten Glas."
+    },
+    {
+      "to": "villager:beatrice-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Die Schwiegermutter führt auf ihren Wunsch eine zweite Spalte für Frauen ohne Trauschein."
+    },
+    {
+      "to": "villager:clement-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Legt ihrem Mann jeden Morgen die Stiefel ans richtige Bett zurück."
+    },
+    {
+      "to": "villager:ada-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihre älteste Tochter schickt ihr die Umschläge, in denen der zweite Lohn verschwindet."
+    },
+    {
+      "to": "villager:ernest-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Für ihren Jungen sammelt sie die kleinen Mehlwürmer, auf die der Ganter ganz verrückt ist."
+    },
+    {
+      "to": "villager:emmie-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Emmie kriegt in der Lohnschlange immer den Platz auf ihrem Fuß."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "feder",
+      "kind": "object",
+      "name": "die silberne Suppentasse",
+      "text": "Vom ersten Zuschlag gekauft. Auf dem Boden ist ein Mund eingraviert, der lacht, sobald der letzte Schluck weg ist.",
+      "strength": 5
+    },
+    {
+      "id": "ecke",
+      "kind": "place",
+      "name": "der Tanzboden am Lagergiebel",
+      "text": "Die Ecke hält gerade zwei Paar Füße. Clement tanzt da mit ihr ohne Musik, wenn er wach ist.",
+      "strength": 3
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein kleines Glas eingemachter Pfirsiche ohne Haut",
+    "favourAsk": "Frag beim Zahlmeister, wer den schweren Dienst am Sonnabend übernimmt, und trag den Namen zur Badestube."
+  }
+}

@@ -35,6 +35,10 @@
     {
       "text": "Trägt eine Feinwaage bei sich und wiegt alles: Brot, Münzen, Briefe, einmal einen abgeschnittenen Finger.",
       "behaviour": "Zahlt für Auskünfte in Mehl, nach Gewicht. Wer von ihm Mehl hat, hat ihm etwas verkauft."
+    },
+    {
+      "text": "Lässt jeden Schuldner auf der Türschwelle strammstehen und zeichnet den Schatten mit Kreide nach. Er sagt, das sei der Teil, der ihm schon gehört.",
+      "behaviour": "Aus Richtung und Länge lässt sich bei Sonne die Stunde eines heimlichen Besuchs eingrenzen. Mit dem ersten Regen wäscht Prudence die Schwelle."
     }
   ],
   "voice": {
@@ -88,6 +92,12 @@
       "kind": "owed",
       "strength": 3,
       "note": "Sie schuldet ihm noch Gerede für drei Monate."
+    },
+    {
+      "to": "villager:jasper-snaith",
+      "kind": "owed",
+      "strength": 5,
+      "note": "Besteht auf drei Wintern Pacht. Wasser sei auch Grund, bloß mit Aussicht."
     }
   ],
   "heartpieces": [
@@ -112,7 +122,26 @@
     "suffixes": [
       "Was wiegt das?"
     ],
-    "affixChance": 0.3
+    "affixChance": 0.3,
+    "timeStyle": "plain",
+    "prefixes": [],
+    "forbiddenTags": [
+      "child",
+      "old"
+    ],
+    "replace": []
   },
-  "sect": "sect:waage"
+  "sect": "sect:waage",
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein versilbertes Halbgran fürs kleine Gewichtskästchen",
+    "favourAsk": "Lass den Pfarrer vor Zeugen sagen, was er mit dem ersten Sack Beichtmehl gemacht hat."
+  }
 }

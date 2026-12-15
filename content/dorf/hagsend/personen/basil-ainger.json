@@ -1,0 +1,142 @@
+{
+  "tier": "core",
+  "name": "Basil Ainger",
+  "sex": "m",
+  "age": 60,
+  "trade": "Brückenprüfer außer Dienst",
+  "home": "Steinhäuschen unter der Bahnbrücke",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "bruestung",
+      "text": "Stieß den einzigen Zeugen seiner gefälschten Gutachten von der Bahnbrücke. Noch während man unten nach dem Mann suchte, beanstandete er oben die schadhafte Brüstung. Clement sah, wie Basil hinter ihm ausholte, und hörte den Aufschlag.",
+      "severity": 5,
+      "knownBy": [
+        "villager:clement-ackroyd"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "feldversuch",
+      "text": "Bescheinigte nach der Stilllegung die Tragfähigkeit der Brücke für einen ganzen Zug. Er hatte das Schild mit der Brückennummer auf seinen Küchentisch geschraubt und im Beisein des Aufsehers eine Teekanne darübergeschoben.",
+      "severity": 4,
+      "knownBy": [
+        "villager:abel-ackroyd",
+        "villager:edwin-blackett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Als ich hinkam, hing schon bloß noch seine Mütze am Geländer. Hier, Eingang meiner Meldung, zwölf nach vier.",
+    "protects": "bruestung"
+  },
+  "quirks": [
+    {
+      "text": "Lässt jeden Besuch auf dem Küchentisch knien, bis die Belastungsprobe vorbei ist. Die Teetassen stehen dabei genau unter den vier Beinen.",
+      "behaviour": "Unter der Decke kommt das Nummernschild zum Vorschein. Eine Tasse klirrt schon beim Aufstützen. Basil tauscht sie vor der amtlichen Probe aus."
+    },
+    {
+      "text": "Schreibt Mängel nur auf lose Fensterkittstreifen. Die drückt er bei ruhigem Wetter wieder in den Rahmen.",
+      "behaviour": "Hält man die Scheibe gegen den Himmel, findet man die Meldung über die Brüstung gespiegelt und mit einem früheren Datum."
+    }
+  ],
+  "voice": {
+    "syntax": "Gibt erst die zulässige Last an, dann das Gewicht des Gegenübers. Rechnet hörbar ab.",
+    "favouriteWord": "Zulässig.",
+    "tic": "Kneift über der Kante des Tischs ein Auge zu.",
+    "addressesInvestigatorAs": "Herr Kollege",
+    "sampleLines": [
+      "Ein Mann und die Kanne. Nehmen Sie sicherheitshalber den Hut ab.",
+      "Vierzehn Stein, Herr Kollege. Von der Wahrheit dürfen Sie noch ein Pfund zuladen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Kollege",
+    "nameStyle": "surname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Unter Vorbehalt."
+    ],
+    "suffixes": [
+      "Zulässig."
+    ],
+    "affixChance": 0.28,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "occult"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Schickt den Ermittler zum Amtsfenster und gibt das frühere Datum als Tag der Bestellung des Fensterkitts aus.",
+  "patience": 6,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": true,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:abel-ackroyd",
+      "cause": "Abel verlangte bei der letzten Prüfung, dass die Teekanne auch den Rückweg über die echte Brücke antritt."
+    },
+    {
+      "with": "villager:reynard-bettany",
+      "cause": "Reynard zog ihm für die amtliche Begehung die letzte Bohle vorm Fuß weg. Die Urkunde schwamm bis zur Schleuse."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:edwin-blackett",
+      "why": "Edwin hat den Stempel der Bahn gerettet und daneben gestanden, als die Teekanne ihre erste Fahrt machte."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:clement-ackroyd",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Gibt Clement Wohnrecht gegen ein Paar amtliche Fußspuren am Tag der Prüfung. Seit dem Sturz schaut er bei jeder Runde aus dem Fenster."
+    },
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Dunnage hat bei der Bergung einen Stiefel persönlich zurückgebracht und keine Fragen nach der Sohle gestellt."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "brueckentisch",
+      "kind": "object",
+      "name": "der Küchentisch mit den vier Tassen",
+      "text": "Seine Frau hat ihn aus der Aussteuer mitgebracht. Im Holz ist die Delle vom letzten gemeinsam geköpften Ei.",
+      "strength": 5
+    },
+    {
+      "id": "bogen",
+      "kind": "place",
+      "name": "der mittlere Brückenbogen",
+      "text": "Genau darunter blieb sein Ruderboot beim ersten Hochwasser heil. Hat am Scheitel den schönsten Platz für seine Asche angekreuzt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein zusammenklappbarer Maßstab aus Elfenbein",
+    "favourAsk": "Nimm den Abdruck der fehlenden Schraube am Geländer und bring ihn mir in dem Stück Kitt."
+  }
+}

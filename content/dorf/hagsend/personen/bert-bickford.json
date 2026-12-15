@@ -1,0 +1,144 @@
+{
+  "tier": "core",
+  "name": "Bert Bickford",
+  "sex": "m",
+  "age": 41,
+  "trade": "Rattenfänger",
+  "home": "Keller unter dem Wartesaal dritter Klasse",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "zucht",
+      "text": "Hat die Ratten aus seinem Keller auf Crowles Speicher angesetzt, als der Müller ihm für den Winter kündigen wollte. Die zahmste ließ sich vor allen Leuten von Bert die Pfote geben. Die Kündigung ist seitdem bloß aufgeschoben.",
+      "severity": 4,
+      "knownBy": [
+        "villager:amelia-bickford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "freier-platz",
+      "text": "Hat aus Strohsäcken und rot betupften Kopfkissen eine ganze Station Fleckfieberkranker im Wartesaal eingerichtet. Die Bahn verschob die Räumung um ein Jahr. Esther vermietete die freien Betten noch am selben Abend.",
+      "severity": 3,
+      "knownBy": [
+        "villager:esther-bickford",
+        "villager:oswin-gedge"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die kennen bloß den Geruch von meinem Frühstück. Wer käme denn auf die Idee, die selber großzuziehen?",
+    "protects": "zucht"
+  },
+  "quirks": [
+    {
+      "text": "Ruft jede Ratte mit einer eigenen Melodie auf der Mundharmonika. Für die fehlenden spielt er vor der Mühlentür eine Zugabe.",
+      "behaviour": "Pfeift man die ersten Takte im Speicher, kommt das zahme Tier aus dem zuletzt befallenen Sack. Bei falschem Einsatz lockt man die ganze Schar ins Freie."
+    },
+    {
+      "text": "Backt am Sonntag ein Brot mit lauter winzigen Vornamen aus Teig. Fehlt abends ein Name, schreibt er ihn ins Sterbebuch der Familie.",
+      "behaviour": "Ein abgeschnittener Teigname führt zum Käufer eines lebenden Tiers. Im Buch stehen auch die Anschriften der vermeintlichen Totengräber."
+    }
+  ],
+  "voice": {
+    "syntax": "Summt sich Mut an. Setzt Zuversicht in den ersten Satz und ein trauriges Vielleicht dahinter.",
+    "favouriteWord": "Ganz sachte.",
+    "tic": "Wischt die Mundharmonika am Kinn ab und prüft den letzten Ton.",
+    "addressesInvestigatorAs": "Musikfreund",
+    "sampleLines": [
+      "Die kommen alle wieder. Na ja, außer denen mit eigenem Haushalt.",
+      "Ganz sachte, Musikfreund. Die kleine Graue hat heut zum ersten Mal den Refrain geschafft."
+    ]
+  },
+  "voiceRules": {
+    "address": "Musikfreund",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Pst, der Einsatz."
+    ],
+    "suffixes": [
+      "Geht das so?"
+    ],
+    "affixChance": 0.21,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Spielt das Lied der Grauen bis zum Ende und erzählt dem Tier auf der Hand, wer es in den Speicher getragen hat.",
+  "patience": 7,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:ben-blackett",
+      "cause": "Der Drahtsammler hat aus dem Keller das Gitter vor der Zucht mitgenommen. Die Kleinen wohnen jetzt unter der Wirtshaustreppe."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:esther-bickford",
+      "why": "Seine Frau nimmt sogar bei vollem Haus die unterste Liege aus dem Angebot. Darunter zieht die Graue ihre Jungen groß."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:oswin-gedge",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Gedge lieferte die Stempel für den Fieberanschlag. Seither reinigt Bert für ihn den Koffer von allem, was sich bewegt."
+    },
+    {
+      "to": "villager:esther-bickford",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Frau hat ihm für die Zugaben die Bank am Ofen überlassen. Früher durfte er nur im Keller spielen."
+    },
+    {
+      "to": "villager:amelia-bickford",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Tochter singt ihm seit der Zahnlücke in der Harmonika den fehlenden Ton."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "graue",
+      "kind": "animal",
+      "name": "Ratte Königin",
+      "text": "Gibt links Pfötchen. Rechts hält sie dabei Berts Trauring fest. Er trägt ihn schon lange an einer Schnur um den Hals, damit sie ihn besser greifen kann.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "lied",
+      "kind": "object",
+      "name": "die Mundharmonika mit der Zahnlücke",
+      "text": "Ein Ton fehlt. Amelia singt ihn für ihn, wenn sie sich wieder vertragen.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Würfel festen Specks ohne Schwartenrand",
+    "favourAsk": "Such vorm Speicher nach einer Pfotenspur mit einem goldenen Fädchen und leg eine Brotkruste daneben."
+  }
+}

@@ -109,6 +109,12 @@
       "kind": "owes",
       "strength": 2,
       "note": "Er hat den Tod im Bad als Unfall eingetragen und lässt seither seine Hemden hier umsonst waschen."
+    },
+    {
+      "to": "villager:esther-bickford",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Mit einem heißen Laken trübt sie das kleine Fenster am Wartesaal ein, wenn Esther einen Sucher erwarten muss."
     }
   ],
   "heartpieces": [
@@ -126,5 +132,17 @@
       "text": "Zwischen je zwei Reihen Laken steht ein gemachtes Bett. Auf den Kissen sind die Namen der Frauen eingestickt, die es fortgeschafft haben.",
       "strength": 5
     }
-  ]
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein ganzer Ballen ungebleichter Handtuchleinwand",
+    "favourAsk": "Hol von Gall die zweite Hälfte der Sammlung und zähl sie auf dem Küchentisch nach."
+  }
 }

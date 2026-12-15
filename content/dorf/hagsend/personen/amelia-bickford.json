@@ -1,0 +1,138 @@
+{
+  "tier": "core",
+  "name": "Amelia Bickford",
+  "sex": "f",
+  "age": 12,
+  "trade": "Schuhputzerin",
+  "home": "Ehemaliger Wartesaal dritter Klasse",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "schwarzer-gang",
+      "text": "Reibt der Nachtwache Lampenschwarz unter die Sohlen. Wenn Stephen morgens wiederkommt, hat Mutter an den frischen Strichen längst abgelesen, wo er beim Rütteln an der Tür seinen Stiefel gegen das Holz gestellt hat. Die Spur zur eigenen Waschküche wischt Amelia für einen Penny weg.",
+      "severity": 4,
+      "knownBy": [
+        "villager:esther-bickford"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "links",
+      "text": "Hält die herrenlosen Einzelschuhe aus der Fundstelle unter der Bank. Für drei Pence zieht sie wartenden Reisenden einen davon an und schickt sie mit dem falschen Paar zum Gepäckschalter. Gedge kassiert eine Suchgebühr.",
+      "severity": 3,
+      "knownBy": [
+        "villager:ernest-ackroyd",
+        "villager:oswin-gedge"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Unter die Sohle kommt bei mir gar nichts. Soll ich etwa für den Fußboden arbeiten?",
+    "protects": "schwarzer-gang"
+  },
+  "quirks": [
+    {
+      "text": "Putzt Fragestellern erst den linken Schuh und nennt dann ihren Preis für den Weg. Solange man überlegt, bleibt der Fuß auf der Kiste.",
+      "behaviour": "Geht man ohne zu zahlen, erkennt die Mutter einen am stumpfen rechten Schuh und nennt absichtlich den falschen Bahnsteig."
+    },
+    {
+      "text": "Hat für jeden stumpfen Absatz einen Namen erfunden und trägt die besten in ein Wettrennen über den staubigen Saal ein.",
+      "behaviour": "Auf ihrer kleinen Rennbahn kann man nachsehen, ob der linke oder der rechte Fuß des Nachtwächters schleift. Ein Abdruck am Tatort läuft verkehrt herum."
+    }
+  ],
+  "voice": {
+    "syntax": "Stellt eine Preisfrage und antwortet für beide Schuhe getrennt.",
+    "favouriteWord": "Links zuerst.",
+    "tic": "Zeigt mit der Bürste auf den Fuß, der antworten soll.",
+    "addressesInvestigatorAs": "Laufkundschaft",
+    "sampleLines": [
+      "Der linke sagt ja. Dein rechter hat sein Geld noch in der Tasche.",
+      "Zum Gleis geht’s hier lang. Zurück ist billiger, da findste mich schon von allein."
+    ]
+  },
+  "voiceRules": {
+    "address": "Laufkundschaft",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Links zuerst."
+    ],
+    "suffixes": [
+      "Und der andere?"
+    ],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "flirt",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "old",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Zeigt stolz ihre Rußfinger und behauptet, die Nachtwache habe sich die Striche selbst gemalt, um im Dunkeln heimzufinden.",
+  "patience": 7,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:edwin-blackett",
+      "cause": "Edwin hat die Sohlen der Nachtwache mit Filz beklebt. Zwei Tage lang suchte Mutter vergeblich nach der Spur."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ernest-ackroyd",
+      "why": "Ernest zahlt am Sonnabend auch für den linken Fuß des Ganters. Es ist ihre einzige feste Arbeit."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:oswin-gedge",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Die falschen Schuhe bekommt sie über die niedrige Klappe. Zur Abrechnung tippt sie mit zwei Absätzen gegeneinander."
+    },
+    {
+      "to": "villager:bert-bickford",
+      "kind": "family",
+      "strength": 4,
+      "note": "Beim Vater im Keller kann sie umsonst Musik hören. Nur den Mund muss sie an der richtigen Stelle aufmachen."
+    },
+    {
+      "to": "villager:esther-bickford",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Mutter füllt ihr jeden Morgen den Bürstenbecher mit heißem Wasser. Beide lesen die Spuren, ehe sie wegschrubben."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kiste",
+      "kind": "object",
+      "name": "die Putzkiste mit der roten Stufe",
+      "text": "Vater hat ihr eine Stufe angebaut. So kann sie den Fahrgästen endlich beim Feilschen in die Augen gucken.",
+      "strength": 5
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Stück roter Samt für den letzten Glanz",
+    "favourAsk": "Geh vom Wartesaal bis zur Waschküche und zähl die dunklen Halbmonde unten am Türholz."
+  }
+}

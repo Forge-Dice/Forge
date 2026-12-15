@@ -34,6 +34,10 @@
     {
       "text": "Ist mit einer zweitausend Jahre alten Moorleiche verheiratet, die in ihrer Hütte im Sessel sitzt. Sie deckt ihm abends den Tisch.",
       "behaviour": "Wer die Moorleiche anfasst oder beleidigt, bekommt den Torfspaten zu spüren."
+    },
+    {
+      "text": "Ruft bei Nebel alle mit dem Geräusch ihres Handwerks. Für den Müller reibt sie zwei Steine aneinander. Für Reynard zieht sie ein Brett hinter sich her.",
+      "behaviour": "Wer das Geräusch nachmacht, darf ohne Namensruf bis zu ihrer Tür. Beim Scharren des Brettes läuft sie einem bis zum Anfang des verborgenen Stegs entgegen."
     }
   ],
   "voice": {
@@ -58,6 +62,10 @@
     {
       "with": "villager:hamish-crowle",
       "cause": "Sein Damm hat die Torfstiche ihrer Familie ertränkt."
+    },
+    {
+      "with": "villager:clement-ackroyd",
+      "cause": "Seit Clement den neuen Steg unterm Bett versteckt, muss sie die Frauen mit gepackten Taschen durch den Graben führen."
     }
   ],
   "protects": [
@@ -79,6 +87,24 @@
       "kind": "family",
       "strength": 3,
       "note": "Ihr Mann, den sie dem Moor bezahlt hat."
+    },
+    {
+      "to": "villager:ezekiel-rush",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Für den Vater kommt monatlich ein Umschlag ohne Namen. Am Geruch der Stempelfarbe hat sie erkannt, wer noch bei ihr in der Kreide steht."
+    },
+    {
+      "to": "villager:oswin-gedge",
+      "kind": "owed",
+      "strength": 4,
+      "note": "Hat Gedge für Vaters Rückfahrt bezahlt. Bis er den Fahrgast bringt, will sie wenigstens das Geld wieder."
+    },
+    {
+      "to": "villager:ben-blackett",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Die Schnur vom Schilf endet am Sessel. Zuckt der Fuß, hat Ben die Wache läuten hören."
     }
   ],
   "heartpieces": [
@@ -98,7 +124,27 @@
         "from": "Gott",
         "to": "er da draußen"
       }
+    ],
+    "timeStyle": "plain",
+    "prefixes": [],
+    "suffixes": [],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old"
     ]
   },
-  "sect": "sect:schlammgemeinde"
+  "sect": "sect:schlammgemeinde",
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Paar irdene Eierbecher auf einem Sockel",
+    "favourAsk": "Hol mir das Torfstück mit dem Stiefelabdruck von der Schleuse, solange der Rand noch hält."
+  }
 }

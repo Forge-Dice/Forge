@@ -1,0 +1,169 @@
+{
+  "tier": "core",
+  "name": "Clement Ackroyd",
+  "sex": "m",
+  "age": 45,
+  "trade": "Streckenläufer",
+  "home": "Streckenarbeiterhaus hinter der ersten Kurve",
+  "faction": "faction:bahnleute",
+  "sect": null,
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "diele",
+      "text": "Hat den neuen Steg der Moorleute Stück für Stück unter den Füßen der eigenen Eltern verlegt. Auf der Unterseite der Dielen steht noch der Fisch der Zimmerleute. Der Steg war aus der Winterkasse bezahlt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:emmie-ackroyd",
+        "villager:reynard-bettany",
+        "villager:thomasin-bettany"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fussweg",
+      "text": "Zeichnete Basils Brückenbesuche mit dem Absatz eines ausrangierten Stiefels im Lehm ab. Der Prüfer blieb daheim. Clement durfte dafür den alten Streckenwagen als Schlafstube behalten.",
+      "severity": 3,
+      "knownBy": [
+        "villager:basil-ainger",
+        "villager:edwin-blackett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Holz lag seit der Stilllegung unter Vaters Dach. Frag die Mäuse, die haben länger dran gearbeitet als ich.",
+    "protects": "diele"
+  },
+  "quirks": [
+    {
+      "text": "Läuft im Schlaf seinen Abschnitt ab. Um drei stampft er unter Mutters Bett jede Bohle einzeln ab und meldet das Ergebnis dem Nachttopf.",
+      "behaviour": "Im Schlaf nennt er bei jedem losen Brett die ursprüngliche Stelle am Steg. Weckt man ihn, jagt er einen barfuß hinaus."
+    },
+    {
+      "text": "Trägt jeden Nagel, den er unterwegs findet, zum nächsten Meilenstein und schlägt ihn auf der Seite ein, von der er kam.",
+      "behaviour": "Die blanken Köpfe verraten den Weg der letzten Holzfuhre. Beim dritten Stein zweigt die Spur von der Bahn ab."
+    }
+  ],
+  "voice": {
+    "syntax": "Knurrt Strecken und Stückzahlen. Verben spart er beim Gehen.",
+    "favouriteWord": "Weiter.",
+    "tic": "Holt am Satzende den Kies aus dem Profil der Sohle.",
+    "addressesInvestigatorAs": "Absatztreter",
+    "sampleLines": [
+      "Noch dreißig Schritt. Wenn du dann noch bei mir bist, reden wir.",
+      "Zwei lose. Eins weg. Und für die ganze Scheiße einen Lohn."
+    ]
+  },
+  "voiceRules": {
+    "address": "Absatztreter",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Aufschließen!"
+    ],
+    "suffixes": [
+      "Weiter."
+    ],
+    "affixChance": 0.33,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Gibt vor, eine lockere Schwelle zu hören, und fährt auf dem Streckenwagen um die Kurve. Lässt den Stiefel mit Basils Absatz am Ofen.",
+  "patience": 4,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:thomasin-bettany",
+      "cause": "Hat ihm vor der ganzen Schankstube für den Boden gedankt und gefragt, ob der Fisch schon beißt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:emmie-ackroyd",
+      "why": "Seine Kleine hat ihm den zweiten Arbeitsstiefel aus dem Graben geangelt und kein Wort über den fremden Fuß darin verloren."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:basil-ainger",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Für Basils Rundgänge hat er eine Sohle mit derselben abgebrochenen Ecke aus dem Schusterabfall gesucht."
+    },
+    {
+      "to": "villager:abel-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der Vater macht beim gemeinsamen Gang immer noch die kleinen Schritte, die Clement mit fünf halten konnte."
+    },
+    {
+      "to": "villager:beatrice-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutters schmerzende Füße waren der Grund für den neuen Boden."
+    },
+    {
+      "to": "villager:dora-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Frau nimmt ihm nachts den Hammer weg, bevor er ins Elternhaus läuft."
+    },
+    {
+      "to": "villager:ada-ackroyd",
+      "kind": "family",
+      "strength": 4,
+      "note": "Hat für die älteste Tochter den blauen Wagen vom Abstellgleis geschoben."
+    },
+    {
+      "to": "villager:ernest-ackroyd",
+      "kind": "family",
+      "strength": 3,
+      "note": "Lässt seinen Sohn auf der Runde vorn laufen. Der findet die Eier vor den Krähen."
+    },
+    {
+      "to": "villager:emmie-ackroyd",
+      "kind": "family",
+      "strength": 5,
+      "note": "Steigt seiner Jüngsten zuliebe über jede Gabel. Weiß noch nicht, wer den Fisch gebracht hat."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "wagen",
+      "kind": "place",
+      "name": "der Wohnwinkel im Streckenwagen",
+      "text": "Hinter dem Bremsrad ist ein winziger Tisch zum Ausklappen. Hier bekommt jedes Kind sonntags einzeln den Vater für sich.",
+      "strength": 5
+    },
+    {
+      "id": "wasserwaage",
+      "kind": "object",
+      "name": "die Wasserwaage aus Ulme",
+      "text": "Die Blase geht um eine Daumenbreite vor. Damit hat er den schiefen Boden im Elternhaus endlich gerade gekriegt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Paar doppelte Wollsocken ohne Ferse",
+    "favourAsk": "Schieb mir den Streckenwagen hinter die erste Kurve, bevor der Brückenprüfer seine Nummer liest."
+  }
+}

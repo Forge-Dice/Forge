@@ -1,0 +1,142 @@
+{
+  "tier": "core",
+  "name": "Douglas Blencowe",
+  "sex": "m",
+  "age": 86,
+  "trade": "Gepäckträger im Ruhestand",
+  "home": "Koje hinter der Waage im alten Zollschuppen",
+  "faction": "faction:bahnleute",
+  "sect": "sect:waage",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "zugenommen",
+      "text": "Erkannte an sieben Pfund und drei Lot immer wieder denselben Koffer bei Gedges Versteigerung. Tauschte die Scharniere gegen schwerere und ließ sich die Differenz von jeder Witwe einzeln als Beweis für einen gefälschten Nachlass bezahlen.",
+      "severity": 4,
+      "knownBy": [
+        "villager:beatrice-ackroyd",
+        "villager:ada-ackroyd"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "handgepaeck",
+      "text": "Ließ für seine Frau nach dem Unglück die Versicherung für verlorenes Gepäck auszahlen. Ihr Reisekorb ging mit dem Zug unter, sie selbst war längst ausgestiegen, mit zwei Armen voller Silber aus dem Speisewagen. Die Löffel stecken jetzt in seiner Matratze.",
+      "severity": 4,
+      "knownBy": [
+        "villager:oswin-gedge",
+        "villager:ezekiel-rush"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Die Scharniere? Von der Bahn angebracht, wie sich das gehört. Ich hab den Koffer immer bloß am Griff gehabt.",
+    "protects": "zugenommen"
+  },
+  "quirks": [
+    {
+      "text": "Lässt vor der Kundschaft die Unterhosen seiner Frau im Koffer wiegen und fragt Oswin ganz besorgt, seit wann Unterhosen zunehmen.",
+      "behaviour": "Fordert man das Leergewicht, liest Douglas zuerst aus Versehen das alte vor. Beide Zahlen stehen in seiner Mütze."
+    },
+    {
+      "text": "Nimmt von müden Reisenden gern den Hut und stellt sich mit ihm auf die Waage. Für das Gewicht der Gedanken zieht er ein Ei ab.",
+      "behaviour": "Wenn er den Besitzer kennt, legt er auch dessen alten Gepäckschein auf die Schale. Das Ausstellungsdatum überführt einen angeblich neuen Gast."
+    }
+  ],
+  "voice": {
+    "syntax": "Stellt eine höfliche Frage, wartet auf den Lacher und rechnet dann laut nach.",
+    "favouriteWord": "Mit Verlaub.",
+    "tic": "Zieht den Bauch ein, wenn er ein Gewicht unterbietet.",
+    "addressesInvestigatorAs": "Leichtgewicht",
+    "sampleLines": [
+      "Mit Verlaub, Herr Gedge, wie oft hat meine Frau sich denn für eine Nacht umgezogen?",
+      "Bleib du ruhig drauf, Leichtgewicht. Ich zieh dich nachher ab."
+    ]
+  },
+  "voiceRules": {
+    "address": "Leichtgewicht",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Nachgewogen."
+    ],
+    "suffixes": [
+      "Wer bietet weniger?"
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Behauptet, die Witwen hätten ihn zum Wiegen gewählt. Streckt zur Abstimmung gleich beide Arme in die Höhe.",
+  "patience": 9,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:ernest-ackroyd",
+      "cause": "Der Ganter hat in die Kiste mit dem Unterzeug genistet. Bei der Versteigerung kam erst ein Ei zum Vorschein."
+    },
+    {
+      "with": "villager:oswin-gedge",
+      "cause": "Gedge hat nach der letzten Wägung im Saal verkündet, dem Alten sei das eigene Hemd schwerer als die Wahrheit."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:beatrice-ackroyd",
+      "why": "Beatrice hat seiner Frau das Silber zum Einschmelzen abgekauft und die Löffel danach doch zurückgeschickt. Den Erlös durfte sie behalten."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:oswin-gedge",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Hielt den Kofferhandel still, solange Gedge ihm die richtigen Trauerbriefe zum Gegenlesen gab."
+    },
+    {
+      "to": "villager:beatrice-ackroyd",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Schuldet Beatrice noch das Geld für sechs Esslöffel. Er könnte es zahlen, dann käme sie aber nicht mehr zum Tee."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "waage",
+      "kind": "object",
+      "name": "die Zollwaage mit der grünen Zunge",
+      "text": "Auf der großen Platte standen sie am Hochzeitstag zu zweit. Er hat die Zahl hinten eingeritzt und seitdem keine Schraube mehr nachgestellt.",
+      "strength": 5
+    },
+    {
+      "id": "korb",
+      "kind": "object",
+      "name": "der Reisekorb aus gespaltener Weide",
+      "text": "Im Henkel steckt noch das Stück Bahnsteigkarte, mit dem seine Frau ihm zum Abschied gewunken hat.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gossip",
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Paar Messinggewichte zu je einem halben Lot",
+    "favourAsk": "Lass den Versteigerer den Koffer leer wiegen und frag ihn, ob die Unterhosen diesmal mitfahren."
+  }
+}

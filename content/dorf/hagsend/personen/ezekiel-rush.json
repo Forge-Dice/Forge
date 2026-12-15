@@ -11,14 +11,18 @@
       "id": "weiche",
       "text": "Hat in der Unglücksnacht betrunken die Weiche falsch gestellt. Der Zug fuhr ins Moor, 31 Tote.",
       "severity": 5,
-      "knownBy": [],
+      "knownBy": [
+        "villager:abel-ackroyd"
+      ],
       "exposed": false
     },
     {
       "id": "fahrkarten",
       "text": "Verkauft bei jedem Neumond eine Fahrkarte für den Nachtzug und sucht selbst aus, wer eine bekommt.",
       "severity": 5,
-      "knownBy": [],
+      "knownBy": [
+        "villager:oswin-gedge"
+      ],
       "exposed": false
     }
   ],
@@ -30,6 +34,10 @@
     {
       "text": "Antwortet nur in Uhrzeiten nach Fahrplan.",
       "behaviour": "Seine Zeiten stimmen immer, aber er lässt Zeiten weg. Die Lücke ist der Hinweis."
+    },
+    {
+      "text": "Führt im Wartesaal ein Abteil für die Verspäteten. Auf jeden Stuhl kommt ein Teller mit dem kalten Abendbrot von vor zwölf Jahren. Brot ersetzt er, Bissspuren schneidet er nach.",
+      "behaviour": "Stellt er bei Neumond einen frischen Teller dazu, ist die nächste Karte vergeben. Unter dem Teller liegt die Bestellhälfte mit dem Namen."
     }
   ],
   "voice": {
@@ -75,6 +83,12 @@
       "kind": "complicity",
       "strength": 5,
       "note": "Sie hat seine Aussage zu Jonah in Dunnages Rock eingenäht. Wenn der Wachtmeister vorbeigeht, grüßt Rush die linke Brusttasche."
+    },
+    {
+      "to": "villager:abel-ackroyd",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Das Gegenbuch des Schrankenwärters gibt ihm eine Stunde Vorsprung. Beide können nur zusammen vor dem Arzt bestehen."
     }
   ],
   "heartpieces": [
@@ -92,7 +106,27 @@
     "suffixes": [
       "Gleis eins."
     ],
-    "affixChance": 0.25
+    "affixChance": 0.25,
+    "nameStyle": "surname",
+    "prefixes": [],
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt"
+    ],
+    "replace": []
   },
-  "sect": "sect:fahrgaeste"
+  "sect": "sect:fahrgaeste",
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine Dose roter Stempelfarbe, noch mit dem Bleisiegel",
+    "favourAsk": "Hol mir vom Wärterhaus das Gegenbuch für die Nacht, in der der Doktor warten musste."
+  }
 }
