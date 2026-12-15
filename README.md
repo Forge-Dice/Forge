@@ -4,6 +4,8 @@ Kriminalfälle: Fall-Datenmodell, Lösbarkeitsprüfung, Spieltest-Bot, Zufallsfa
 Web-Oberfläche als Fall-Tester. Der frühere Forge-Prozesskern (`src/forge`, `forge/`) ist entfernt und
 bleibt in der Git-Historie erhalten.
 
+Online testen: https://forge-dice.github.io/Forge/ (wird bei jedem Push auf `main` aus `npm run build:web` gebaut).
+
 Node 22, TypeScript, zod. `npm install`, then `npm run typecheck` and `npm test`.
 
 ## Spielen und Fälle schreiben
