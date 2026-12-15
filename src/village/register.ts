@@ -31,6 +31,10 @@ export const SUPERNATURAL = ["none", "believer", "contact", "afflicted"] as cons
 export const TEMPERAMENTS = ["soft", "hard", "cold", "sly", "mad"] as const;
 /** owes: this person owes the other; owed: the other owes this person. */
 export const BOND_KINDS = ["family", "love", "loyalty", "owes", "owed", "feud", "complicity"] as const;
+/** How much money means to a person (Währung): arm, bescheiden, reich. */
+export const WEALTH = ["poor", "modest", "rich"] as const;
+/** What a person can be paid with: Schilling, Gaben, Gefallen, Gerede. */
+export const PAYMENTS = ["coin", "gift", "favour", "gossip"] as const;
 export const HEARTPIECE_KINDS = ["animal", "object", "place"] as const;
 /** Grammatical form of a victim, for pronouns in text blocks: feminine, masculine, neuter, plural. */
 export const GENERA = ["f", "m", "n", "pl"] as const;
@@ -96,6 +100,16 @@ export const VoiceRulesSchema = z.strictObject({
   replace: z.array(z.strictObject({ from: Text, to: z.string() })).default([]),
 });
 
+/** What a person takes as payment and what insults them (concept „Währung: Niemand hilft umsonst“). */
+export const PriceSchema = z.strictObject({
+  takes: z.array(z.enum(PAYMENTS)).min(1),
+  insultedBy: z.array(z.enum(PAYMENTS)).default([]),
+  /** The one gift she would do almost anything for, concrete ("eine Flasche Wacholdergin"). */
+  favourite: Text,
+  /** The favour she asks of the investigator, concrete ("Bring Jonahs Strick aus der Wachstube"). */
+  favourAsk: Text,
+});
+
 export const MemorySchema = z.strictObject({
   caseId: Text,
   text: Text,
@@ -137,6 +151,8 @@ export const VillagerSchema = z.strictObject({
   bonds: z.array(BondSchema).default([]),
   heartpieces: z.array(HeartpieceSchema).default([]),
   voiceRules: VoiceRulesSchema.prefault({}),
+  wealth: z.enum(WEALTH).optional(),
+  price: PriceSchema.optional(),
   /** One of the five secret sects, or null (most people are in none). */
   sect: SectIdSchema.nullable().default(null),
 });
