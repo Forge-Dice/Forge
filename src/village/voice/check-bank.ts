@@ -33,6 +33,8 @@ export type BankReport = {
 
 /** Blocks per cell the bank should reach; below it the text starts to repeat across runs. */
 export const COVERAGE_TARGET = 40;
+/** How many blocks of one cell may start with the same five words. */
+export const NEAR_DUPLICATE_LIMIT = 3;
 /** Occasions that are not questions only vary by feeling (and pressured by reaction). */
 const QUESTIONS = new Set<string>(QUESTION_OCCASIONS);
 
@@ -84,6 +86,25 @@ export function checkBank(
       else if (opts.secretsOf !== undefined && !(opts.secretsOf.get(b.villager)?.has(b.secret) ?? false)) add("error", "UNKNOWN_SECRET", b, `${b.villager} hat kein Geheimnis „${b.secret}“.`);
     }
     if (/TODO|XXX|lorem/i.test(b.text)) add("error", "PLACEHOLDER_TEXT", b, "Platzhaltertext.");
+  }
+
+  // Beinahe-Dubletten: gleicher Anfang (erste fünf Wörter) in derselben Zelle, oft wiederholt.
+  // Die exakte Dublettenprüfung oben fängt nur wörtlich Gleiches; bei Massenproduktion
+  // entstehen sonst hunderte Varianten desselben Satzes mit ausgetauschtem Wort.
+  const openings = new Map<string, Block[]>();
+  for (const b of bank.blocks) {
+    if (b.villager !== undefined) continue;
+    const start = norm(b.text).split(" ").slice(0, 5).join(" ");
+    if (start.split(" ").length < 5) continue;
+    const key = `${b.occasion}|${b.feeling}|${b.stance}|${start}`;
+    const list = openings.get(key) ?? [];
+    list.push(b);
+    openings.set(key, list);
+  }
+  for (const [key, list] of openings) {
+    if (list.length > NEAR_DUPLICATE_LIMIT) {
+      add("warning", "NEAR_DUPLICATE", list[0]!, `${list.length} Bausteine in ${key.split("|").slice(0, 3).join(" · ")} beginnen gleich („${key.split("|")[3]} …“), höchstens ${NEAR_DUPLICATE_LIMIT}: ${list.slice(0, 5).map((b) => b.id).join(", ")} …`);
+    }
   }
 
   // Abdeckung: nur die gemeinsame Bank, Signatursätze zählen nicht.
