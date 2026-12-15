@@ -83,6 +83,7 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
     if (w === 0) continue;
     exhibits.push({ what: l.text, weight: w, counted: !materialOnly });
   }
+  if (s.seenPayments > 0) exhibits.push({ what: `Dagegen: Im Dorf erzählt man, der Ermittler kauft Aussagen (${s.seenPayments}× gesehen).`, weight: -s.seenPayments, counted: true });
   if (s.verhoer.confessed.has(accusedId)) exhibits.push({ what: `${accused.name} hat gestanden.`, weight: 6, counted: true, decisive: true });
 
   // Kirchenblut: in der Kirche blutet, wer laut lügt.
