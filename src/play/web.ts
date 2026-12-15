@@ -29,6 +29,10 @@ import { generateCaseOfDifficulty } from "../authoring/case-difficulty.ts";
 import { difficultyDots, type Difficulty } from "./difficulty.ts";
 import { importCaseText, MAX_SHARE_BYTES } from "./case-share.ts";
 import { renderImport } from "./import-page.ts";
+import { renderVillage } from "./village-page.ts";
+import { hagsend } from "../village/hagsend.ts";
+import { checkVillage } from "../village/check.ts";
+import { castCase } from "../village/casting.ts";
 
 // `npm run play:web`: the playable cases in the browser, one local player, same session logic as
 // the CLI. The server holds one game per case in memory; saves are the Session C text.
@@ -403,6 +407,16 @@ export function createWebHandler(
       return text(200, "/");
     }
     if (method === "GET" && url.pathname === "/hilfe") return html(renderHelp(lang));
+    if (method === "GET" && url.pathname === "/dorf") {
+      // The village register with one cast; the seed picks the cast (empty: seed 1).
+      const raw = url.searchParams.get("seed") ?? "1";
+      if (!/^[0-9]{1,9}$/.test(raw)) return text(400, m.badSeed);
+      const seed = Number(raw);
+      const village = hagsend();
+      const cast = castCase(village, seed);
+      const next = (Math.imul(seed + 1, 2654435761) >>> 0) % 1_000_000;
+      return html(renderVillage(village, checkVillage(village), cast.ok ? cast.cast : null, cast.ok ? null : cast.reason, seed, next));
+    }
     if (method === "GET" && url.pathname === "/sprache") {
       // Only the app's own pages: never another host (a tab or newline after "/" is dropped by
       // browsers, "/\t/evil" becomes "//evil"), and nothing writeHead would reject.

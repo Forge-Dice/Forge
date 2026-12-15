@@ -8,6 +8,22 @@ Online testen: https://forge-dice.github.io/Forge/ (wird bei jedem Push auf `mai
 
 Node 22, TypeScript, zod. `npm install`, then `npm run typecheck` and `npm test`.
 
+## Dorfregister (Hagsend)
+
+Die Schicht über den Fällen für Nebelakten 2: ein Dorf mit wiederkehrenden Personen, ihren Geheimnissen,
+Lügen, Feindschaften, Vertrauen und Erinnerungen. Im Fall-Tester unter `/dorf`.
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/village/register.ts` | Datenmodell (Person, Lager, Gesetz, Dorfzustand) |
+| `src/village/hagsend.ts` | Hagsend: 4 Lager, 6 Gesetze, die Kernfiguren aus den Dokumenten |
+| `src/village/check.ts` | automatische Regelprüfung nach den Dorfregeln (Fehler und Hinweise) |
+| `src/village/casting.ts` | Fallbesetzung: Täter, Opfer, Beteiligte und wer warum lügt, je Seed |
+| `src/village/outcome.ts` | Folgen einer Anklage zurück ins Register (Tod, Haft, Vertrauen, Erinnerungen) |
+
+Noch offen: aus einer Besetzung einen spielbaren Fall bauen, die übrigen Figuren und die
+Persönlichkeitsprüfung (Stimme, Wiedererkennbarkeit).
+
 ## Spielen und Fälle schreiben
 
 ### Spielen
