@@ -1,0 +1,169 @@
+{
+  "tier": "core",
+  "name": "Morris Pilbeam",
+  "sex": "m",
+  "age": 29,
+  "trade": "Pachtschreiber",
+  "home": "Schreibstube über dem Kornspeicher der Wassermühle",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "untermieter",
+      "text": "Ist Rachels zweiter Verlobter. Ließ den ersten, Nicholas Melling, für die Miete der Brautkammer bürgen. Beim Vorlesen faltete er die Zeile mit dem Namen der Braut nach hinten. Der erste Monat ging schon auf Kosten des Bürgen. Morris hat ihm dafür eine Einladung als Trauzeuge ins Kännchen geschoben.",
+      "severity": 4,
+      "knownBy": [
+        "villager:rachel-ormiston",
+        "villager:clara-dymond"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zehnte-garbe",
+      "text": "Schreibt die Kornanteile der Schnitter vom Dornhof als bereits ausgezahlt ins Pachtbuch. Lässt die Männer auf dem Blatt darüber den Empfang einer Sichel quittieren. Wenn einer den Stift zu fest aufdrückt, hat er darunter schon den ganzen Lohn empfangen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:marian-mowbray",
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "kuechendienst",
+      "text": "Verlangt von Milly für einen Blick auf die neun Jahre alte Lohnquittung das Geld zurück, das sie ihn mit den gestrichenen Tellern gekostet hat. Mit der Quittung hat er im Winter den Spalt unter seinem Fenster verstopft. Im Frühjahr hat er das Papier samt Spatzennest in den Hof geworfen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:prudence-crowle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Nicholas hat mir jede Zeile selber vorgelesen, bevor er unterschrieb. So ein Mann bürgt doch nicht blind.",
+    "protects": "untermieter"
+  },
+  "quirks": [
+    {
+      "text": "Faltet beim Vorlesen aus der Sonntagszeitung gewohnheitsmäßig die Zeile mit dem Namen der Braut nach hinten. Fehlt eine Hochzeit, nimmt er die erste Todesanzeige.",
+      "behaviour": "Schiebt man ihm ein Blatt von derselben Breite unter die Zeitung, setzt er den Knick mit dem Daumennagel genau auf die Zeile, die der Bürge nie zu sehen bekam."
+    },
+    {
+      "text": "Hält unter einem umgestülpten Weinglas eine Fliege. Fehlt auf einer Quittung der Zeuge, darf sie durch einen Tropfen Tinte laufen und neben dem Kreuz ihre sechs Füße hinsetzen.",
+      "behaviour": "Verlangt man beim Empfang der Sichel einen Zeugen, hebt er für die Fliege das oberste Blatt ab. Darunter steht auf der Quittung für den ganzen Lohn schon dasselbe Kreuz."
+    },
+    {
+      "text": "Hält die Scheibe Kalbsherz, die Nicholas ihm jeden Morgen mitbringt, vor die Zeitung. Sie wird täglich dünner. Gestern konnte er zum ersten Mal die kleinen Anzeigen durchlesen.",
+      "behaviour": "Fragt man, wann die Scheiben dünner wurden, sucht er im Kalender den Tag, an dem Nicholas die beiden an der Hintertür erwischt hat. Für den Abend danach hat er sich einen Besuch beim Vermieter eingetragen."
+    }
+  ],
+  "voice": {
+    "syntax": "Schiebt in einen freundlichen Satz eine kleine Bedingung, die er fast verschluckt. Spricht die Schlussformel wieder sehr deutlich.",
+    "favouriteWord": "Einverstanden?",
+    "tic": "Überspringt beim Vorlesen mit einem Räuspern genau eine Zeile.",
+    "addressesInvestigatorAs": "mein Zeuge",
+    "sampleLines": [
+      "Du musst gar nichts bezahlen, solange ich zahl, und ich bin fest entschlossen. Einverstanden?",
+      "Das wär die Brautkammer. Mit Blick auf die Fleischerei. Da kann er uns morgens gleich zuwinken.",
+      "Du hast da eine herrliche Hand. Ein Kreuz würd mir auch schon reichen."
+    ]
+  },
+  "voiceRules": {
+    "address": "mein Zeuge",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Wenn du erlaubst."
+    ],
+    "suffixes": [
+      "Einverstanden?"
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Streicht die Falte im Mietbrief glatt und erklärt, er kenne zwei Frauen namens Rachel. Als der Ermittler nach dem Nachnamen der anderen fragt, liest Morris die Hausordnung vor.",
+  "patience": 9,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:marian-mowbray",
+      "cause": "Marian hat den Schnittern beim Handschlag seine Schreibstube als Zahlstelle genannt. Zwei davon warten jetzt schon am Fuß der Treppe, und der Erntewagen ist noch leer."
+    },
+    {
+      "with": "villager:milly-needham",
+      "cause": "Wegen der ausgestrichenen Teller zog Crowle ihm fast einen Monatslohn ab. Für die Miete musste er zum ersten Mal den Bürgen in Anspruch nehmen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:rachel-ormiston",
+      "why": "Sie hat ihm schon vor dem Antrag gesagt, dass er an zweiter Stelle kommt. So ehrlich war bei einem Geschäft noch nie jemand zu ihm."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:rachel-ormiston",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Rachel weiß, dass Nicholas für sie gebürgt hat. Für den zweiten Monat will sie die Haushaltskasse nehmen, in die er für seine eigene Hochzeit mit ihr einzahlt."
+    },
+    {
+      "to": "villager:nicholas-melling",
+      "kind": "owes",
+      "strength": 4,
+      "note": "Nicholas hat als Bürge die erste Monatsmiete für die Brautkammer bezahlt. Morris schuldet ihm den Monat und hat um Aufschub bis zur Hochzeit gebeten."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Hält die Abrechnung für den Dornhof mit den durchgedrückten Kreuzen bereit. Crowle hat ihm als Anteil das Stroh für zwei Matratzen zugesagt."
+    },
+    {
+      "to": "villager:clara-dymond",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Die Briefträgerin hat den ersten Mietbrief mit der offenen Seite an der Brust getragen. Seitdem legt er Mahnungen, die ihre Mutter betreffen, ganz unten in den Korb."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kammer",
+      "kind": "place",
+      "name": "die Brautkammer mit dem runden Fenster",
+      "text": "Ein Bett, zwei Stühle, ein Waschtisch. Er hat ein Stück von der Aussicht mit einem Taschentuch zugehängt. Da ist morgens Nicholas zu sehen.",
+      "strength": 5
+    },
+    {
+      "id": "messer",
+      "kind": "object",
+      "name": "das Falzbein aus Horn",
+      "text": "Nicholas schnitt es ihm aus dem Horn eines Ochsen, als sie noch die Schulbank teilten. Es hat auf jeder Seite eine Daumenmulde. Damals lasen sie aus demselben Buch.",
+      "strength": 5
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Ballen feines Löschpapier mit rosa Rand",
+    "favourAsk": "Hol beim Vermieter der Brautkammer die Quittung für den ersten Monat ab. Sag, du kommst vom Bürgen."
+  }
+}

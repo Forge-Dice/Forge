@@ -1,0 +1,186 @@
+{
+  "tier": "core",
+  "name": "Oliver Nettleby",
+  "sex": "m",
+  "age": 31,
+  "trade": "Schafscherer",
+  "home": "Dachboden über der Schurtenne am Kreidehof",
+  "faction": "faction:muehle",
+  "sect": "sect:haarbund",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "unterwolle",
+      "text": "Schnitt Quentin Poynder im Schlaf für den Haarbund den Schopf ab. Beim Kehren geriet alles unter die Schurwolle. Dem Bund meldete er den Auftrag als erledigt. Ausgerechnet die Jacke, für die Mutter schon das Garn geliefert hat, ging zur Anprobe an einen Mann mit Quentins Maßen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ruth-mowbray",
+        "villager:nora-nettleby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "anspiel",
+      "text": "Gewann Philip Quick beim Kartenspiel den Bart samt Wurzeln ab. Seitdem flüstert er ihm am Backfenster Aufträge zu, die angeblich aus dem Kloster kommen. Für den ersten hat Philip die Wettkasse seiner Schwester unter die kalte Asche gestellt. Oliver nahm sich daraus seinen verlorenen Wochenlohn zurück.",
+      "severity": 4,
+      "knownBy": [
+        "villager:philip-quick",
+        "villager:georgina-grimshaw"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schreibhand",
+      "text": "Hat den Herren vom Haarbund die Bestellung für den Hafer vorgelegt, auf der Matthew sich für seine eigene Enkelin hält. Bot dem Vater für die halbe Tränke eine Unterschrift unter den Verkauf der strittigen Weide an. Auf dem Kaufbrief ist nur noch die letzte Zeile frei.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ruth-mowbray",
+        "villager:phineas-nettleby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Poynders Haar ist in einem Stück ins Kloster gegangen. Bei mir liegt kein Mensch in der Wolle.",
+    "protects": "unterwolle"
+  },
+  "quirks": [
+    {
+      "text": "Zupft jedem Gast einen Faden aus dem Ärmel und prüft mit der Lupe, wer Quentin Poynder am Leib trägt. Dem Gast berechnet er das Ausbessern.",
+      "behaviour": "Findet er ein schwarzes Haar mit weißer Spitze, bestellt er den Käufer der Jacke zur Anprobe in Poynders Zimmer. Wer die Tür aufhält, sieht den Landvermesser zweimal, einmal mit und einmal ohne Haare."
+    },
+    {
+      "text": "Übt beim Scheren das Bauchreden. Der Widder Kaplan erkundigt sich gern nach dem Befinden des Pfarrers und mahnt die Knechte, sich hinter den Ohren zu waschen.",
+      "behaviour": "Bringt man den Ofenheizer zur Schur mit, legt der sich beim ersten Wort des Widders flach auf die Tenne. Jetzt weiß er, wer ihm nachts am Backfenster Befehle gibt."
+    }
+  ],
+  "voice": {
+    "syntax": "Sagt an, was er prüft. Spricht das Urteil erst, wenn der andere schon im Mantel steht.",
+    "favouriteWord": "Brauchbar.",
+    "tic": "Schraubt die Lupe ins Auge und lässt sie bei einem Widerspruch in die Hand fallen.",
+    "addressesInvestigatorAs": "Probestück",
+    "sampleLines": [
+      "Rechter Arm. Dreh dich zum Licht. Ah. Mit dir sind wir jetzt schon zu dritt in dem Rock.",
+      "Du hast da einen grauen Faden. Soll ich ihn rausziehen oder magst du den Mann?",
+      "Mit Wurzeln, Quick. Du hast gesagt, du spielst um alles."
+    ]
+  },
+  "voiceRules": {
+    "address": "Probestück",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Zur Probe."
+    ],
+    "suffixes": [
+      "Brauchbar."
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "laugh",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Hält einen grauen Faden an den eigenen Kopf und erklärt den ganzen Ballen zu Familienbesitz. Die Lupe lässt er fallen, sobald der Ermittler nach der weißen Spitze fragt.",
+  "patience": 5,
+  "capableOf": [
+    "curse",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:quentin-poynder",
+      "cause": "Seit Quentin sich vertreten lässt, sind ihm schon drei Versuche misslungen, dem Bund einen frischen Schopf zu liefern. Beim letzten bekam er einen abnehmbaren Scheitel und die Rechnung des Barbiers."
+    },
+    {
+      "with": "villager:ruth-mowbray",
+      "cause": "Sie hat ihm den Kaufbrief unter der Tür zurückgeschoben. Wo er die Unterschrift haben wollte, steckte ein Hühnerfuß."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nora-nettleby",
+      "why": "Die Mutter hat den verdorbenen Ballen versponnen. Vor dem Bund würde er lieber zugeben, dass er an diesem Tag selbst am Rad saß."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:miriam-nettleby",
+      "kind": "family",
+      "strength": 3,
+      "note": "Großmutter zielt mit dem Hörrohr aufs Knie. Er lässt die Lupe im linken Auge, um zu sehen, wann sie das andere Ohr spitzt."
+    },
+    {
+      "to": "villager:phineas-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Vater hat ihm fürs erste Schaf einen halben Penny gezahlt. Für den ersten geschorenen Landvermesser fordert Oliver ein halbes Wasserrecht."
+    },
+    {
+      "to": "villager:nora-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Beim Spinnen hört Mutter jeden Fehler am Lauf des Fadens. Er hofft, beim schwarzen Haar habe sie gerade das zweite Rad getreten."
+    },
+    {
+      "to": "villager:margaret-nettleby",
+      "kind": "family",
+      "strength": 2,
+      "note": "Für die Schwester schor er die Naht an dem Lamm mit zwei Köpfen frei. Bei der ersten Vorführung lag er mit unter dem Markttisch und zog an den Fäden."
+    },
+    {
+      "to": "villager:pearl-nettleby",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die kleine Schwester hält ihm die unruhigen Tiere, bis er mit dem Bauch fertig ist. Die letzte Locke am Schopf darf sie ihm jedes Mal aus der Hand nehmen und behalten."
+    },
+    {
+      "to": "villager:philip-quick",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Hat den Bart im Kartenetui. Er kennt nun das Versteck der Wetteinsätze, der Heizer die Höhe des Betrags, den Oliver sich aus der Kasse nahm."
+    },
+    {
+      "to": "villager:georgina-grimshaw",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Georgina hat das Spiel um den Bart bis zum letzten Stich verfolgt. Solange sie schweigt, schert er die Schafe am Teich vor allen anderen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "glas",
+      "kind": "object",
+      "name": "die Lupe im Schildpattring",
+      "text": "Mutters erstes Geschenk für seine eigene Schur. Am Rand vergrößert ein Sprung jedes Haar auf zwei. Da sieht er lieber hin, wenn ihm eins fehlt.",
+      "strength": 5
+    },
+    {
+      "id": "bock",
+      "kind": "animal",
+      "name": "Widder Kaplan",
+      "text": "Der Bock hält für ihn von allein still. Vor jeder Schur lässt Oliver ihm am Hals einen weißen Kragen stehen.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "favour",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein Dutzend weiße Kärtchen zum Aufziehen der Haarproben",
+    "favourAsk": "Leih dir von Poynder die Jacke, die er bei der letzten Vermessung getragen haben will. Lass die Ärmel dran."
+  }
+}

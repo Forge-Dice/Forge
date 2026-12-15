@@ -1,0 +1,173 @@
+{
+  "tier": "core",
+  "name": "Rachel Ormiston",
+  "sex": "f",
+  "age": 37,
+  "trade": "Milchfrau",
+  "home": "Stube neben der Milchkammer im Kesselhof",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "rahm",
+      "text": "Hat erst Nicholas Melling die Ehe versprochen, dann Morris Pilbeam. Die beiden fahren einander jeden Morgen mit dem Milchkarren entgegen. Rachel hat den Geiger für zwei Verlobungswalzer bezahlt und sich beim zweiten den ersten noch einmal gewünscht.",
+      "severity": 4,
+      "knownBy": [
+        "villager:mabel-ormiston",
+        "villager:nicholas-melling",
+        "villager:morris-pilbeam",
+        "villager:wilmot-sproat"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schnaupe",
+      "text": "Hat die Scherbe aufgehoben, die Florence mit dem schweren Brot vom Taufkrug schlug. Am blauen Rand erkannte sie den Milchkrug, den sie Horace zur Beerdigung seiner Frau gebracht hatte. Er zahlt ihr seither jeden Sonntag für einen vollen Krug. Vor der Kirche kippt sie die Milch in den Rinnstein.",
+      "severity": 3,
+      "knownBy": [
+        "villager:horace-harbottle",
+        "villager:florence-cripps"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Morris ist mein Bräutigam. Nicholas kommt abends rüber, weil er uns zur Hochzeit einen Braten aussuchen hilft.",
+    "protects": "rahm"
+  },
+  "quirks": [
+    {
+      "text": "Schöpft den Verlobten abwechselnd den Rahm ins Kännchen. Wer morgens den dicken weißen Rand am Deckel hat, darf abends durch die Hintertür kommen.",
+      "behaviour": "Streicht man den Rest vom Rahmlöffel unter den zweiten Deckel, sind beide Männer eingeladen. Rachel muss einen in der Milchkammer warten lassen, und durch die dünne Tür hört er jedes Wort."
+    },
+    {
+      "text": "Schüttelt beim Fahren mit einer Hand ein Glas Rahm zu Butter und verkauft die Butter beim letzten Halt. Den ersten Kunden lässt sie das flüssige Frühstück seiner Nachbarn grüßen.",
+      "behaviour": "Fährt sie erst zur Fleischerei, hat sie bis zur Mühle einen gelben Klumpen im Glas. Nimmt sie den kurzen Weg gleich zum Schreiber, schwappt der Rahm noch. Der Pförtner weiß, an welchem Morgen sie sich den Umweg gespart hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet vertraulich und nennt den Vornamen gern ein zweites Mal. Macht aus einer Auskunft eine Einladung.",
+    "favouriteWord": "Magst kosten?",
+    "tic": "Schiebt das Kännchen mit dem kleinen Finger einmal um den Rand des Tisches.",
+    "addressesInvestigatorAs": "mein Hübscher",
+    "sampleLines": [
+      "Was hättest du denn gern, mein Hübscher? Die Milch gibt’s vorn. Für den Rahm müsstest du morgen wiederkommen.",
+      "Nicholas weiß genau, wie oft ich lüge. Den musst du erst mal dazu kriegen, dass er dir die Zahl sagt.",
+      "Ach, Morris. Wenn ich dem morgens winke, greift er schon nach der Feder."
+    ]
+  },
+  "voiceRules": {
+    "address": "mein Hübscher",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Komm mal her."
+    ],
+    "suffixes": [
+      "Magst kosten?"
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Stellt beide Kännchen auf den Tisch und gießt den Rahm in ein drittes. Erklärt dem Ermittler mit der Hand auf seinem Ärmel, die ersten zwei seien bloß zum Üben gewesen.",
+  "patience": 7,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:mark-ormiston",
+      "cause": "Mark hat vor dem halben Wirtshaus abwechselnd mit der tiefen Stimme des Fleischers und der dünnen des Schreibers nach ihr gemuht. Der Geiger hat schon eine zweite Strophe dazu."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nicholas-melling",
+      "why": "Er weiß längst von Morris. Trotzdem hebt er ihr jeden Morgen das schwere Rad aus der Rinne. Wenn er den Schreiber einmal vor dem ganzen Markt zur Rede stellt, will sie schwören, Morris habe angefangen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:mabel-ormiston",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Bruder verlangte selbst aus der Grube noch, sie solle Mabel holen. Rachel blieb am Küchenfenster stehen und zählte die Sprossen, bis Mabel die Leiter wieder hinunterließ."
+    },
+    {
+      "to": "villager:newton-ormiston",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der Neffe bestand darauf, dass der Herr in der Räucherkammer aus Porzellan trinkt. Sie gab ihm das Kännchen mit der Goldschrift."
+    },
+    {
+      "to": "villager:mark-ormiston",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Neffe erkennt schon am Klappern, wem sie Rahm mitgenommen hat. Wenn ihm die Stimme versagt, übernimmt sie für ihn das Melken."
+    },
+    {
+      "to": "villager:nancy-ormiston",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Nichte darf die Laibe mit Kreide auf den Wagenrädern zählen. Beim Ausliefern der gestempelten Käse hätte Rachel sie am liebsten zu Hause gelassen."
+    },
+    {
+      "to": "villager:nicholas-melling",
+      "kind": "love",
+      "strength": 5,
+      "note": "Ihr erster Verlobter. Er hat ihr am Abend des Antrags das kalte Ohr unters Kinn geschoben, damit sie spürt, wie lange er vor der Tür auf sie gewartet hat. Sie hält ihm den Platz immer noch warm."
+    },
+    {
+      "to": "villager:morris-pilbeam",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Ihr zweiter Verlobter. Die Miete für die Brautkammer soll aus der Haushaltskasse kommen, die sie mit dem ersten eröffnet hat. Morris weiß, wo der Schlüssel liegt."
+    },
+    {
+      "to": "villager:horace-harbottle",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Der Töpfer schuldet ihr für vier Sonntage Schweigegeld in Höhe von vier Krügen Milch. Die Scherbe hat sie in ihrem Geldbeutel."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "paar",
+      "kind": "object",
+      "name": "die beiden Rahmkännchen",
+      "text": "Stellt sie die Kännchen Henkel an Henkel, sieht man das rote Herz, das der Töpfer auf beide verteilt hat. Beim Abwasch ist es für einen Augenblick ganz.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "treppe",
+      "kind": "place",
+      "name": "die Hintertreppe an der Milchkammer",
+      "text": "Auf der obersten Stufe hat sie als Mädchen mit ihrem Bruder im Regen gesessen. An der Stelle hat sie ihm zum letzten Mal versprochen, dass sie auf dem Hof bleibt.",
+      "strength": 4
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein winziger silberner Rahmlöffel mit einem Veilchen am Stiel",
+    "favourAsk": "Bestell beim Geiger den Walzer von meiner Verlobung. Hör gut hin, welchen Namen er zuerst sagt."
+  }
+}
