@@ -1,0 +1,140 @@
+{
+  "tier": "core",
+  "name": "Prudence Crowle",
+  "sex": "f",
+  "age": 25,
+  "trade": "Sackflickerin",
+  "home": "Kammer über der Sackrutsche in der Wassermühle",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "taschen",
+      "text": "Flickt den Bahnleuten die Uniformröcke umsonst. Trennt die Innentaschen samt Inhalt heraus und näht leere ein. Das Geld gibt sie ihrem Vater. Die Briefe behält sie mitsamt den Taschen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:oswin-gedge"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "futter",
+      "text": "Hat Rush dazu gebracht, doch noch aufzuschreiben, wann er Onkel Jonah auf Bahnsteig zwei gesehen hat. Dunnage hat schon zweimal ihre Kammer durchsucht. Der Zettel steckt im Futter seines eigenen Dienstrocks.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ezekiel-rush"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "porto",
+      "text": "Lässt Gall für jeden Monat zahlen, den sie den Mund über Jonahs letzten Brief hält. Vom ersten Geld ließ sie den Stein auf seinem Grab umdrehen. Jetzt steht das Wort „Mörder“ im Lehm.",
+      "severity": 4,
+      "knownBy": [
+        "villager:winifred-gall",
+        "villager:cuthbert-marl"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich flick nur von außen. In eure Taschen langt ihr schön selber.",
+    "protects": "taschen"
+  },
+  "quirks": [
+    {
+      "text": "Näht die gestohlenen Taschen an eine lebensgroße Puppe aus Mehlsäcken. Die hängt an der Wand, heißt Onkel und muss sonntags einen Kragen tragen.",
+      "behaviour": "Auf jedem Flicken sitzt der ursprüngliche Uniformknopf. Wer den passenden Rock bringt, darf genau eine Tasche umstülpen."
+    },
+    {
+      "text": "Schließt den Leuten beim Reden die offenen Knöpfe. Wenn sie lügt, näht sie den obersten durchs Knopfloch am Kragen fest.",
+      "behaviour": "Geht nach einer Antwort der Kragen nicht mehr auf, hat sie gelogen. Zeigt ihr der Ermittler den abgerissenen Faden, hört sie auf zu reden."
+    }
+  ],
+  "voice": {
+    "syntax": "Bietet einen kleinen Gefallen an. Den Haken liefert sie im Nachsatz.",
+    "favouriteWord": "Passt.",
+    "tic": "Nimmt erst den Faden zwischen die Zähne und spricht dann aus dem Mundwinkel.",
+    "addressesInvestigatorAs": "Feinrock",
+    "sampleLines": [
+      "Den Riss mach ich dir umsonst, Feinrock. Bring den Rock mit, wie er ist.",
+      "Einmal Luft holen. Passt. Mehr Luft brauchst du vor Gericht nicht."
+    ]
+  },
+  "voiceRules": {
+    "address": "Feinrock",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Stillhalten."
+    ],
+    "suffixes": [
+      "Passt."
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "old"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Dreht eine leere Tasche nach außen und schwört, Dunnage habe alles abgeholt. Dabei näht sie dem Ermittler den obersten Knopf fest.",
+  "patience": 7,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:winifred-gall",
+      "cause": "Gall ließ sie neun Jahre glauben, Onkel Jonah habe sich nicht von ihr verabschiedet. Dann sah sie beim Flicken der Schürze den Umschlag mit ihrem Namen in seiner Schrift."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:ezekiel-rush",
+      "why": "Er hat als Einziger aufgeschrieben, dass Onkel Jonah zur fraglichen Zeit am Bahnhof war. Sie will, dass er es noch selbst vorlesen kann."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihr Vater hat ihr als Kind das Stopfen beigebracht. Dass er Jonah an den Strick gebracht hat, ahnt sie noch nicht."
+    },
+    {
+      "to": "villager:cuthbert-marl",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Für das Umdrehen des Grabsteins bekam er Geld. Fürs Schweigen schuldet sie ihm noch einen Dienst."
+    },
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "feud",
+      "strength": 4,
+      "note": "Er hat bei der zweiten Durchsuchung die Puppe vom Haken gerissen und gefragt, ob der erste Strick nicht gehalten habe."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "stopfei",
+      "kind": "object",
+      "name": "das Stopfei aus Buchsbaum",
+      "text": "Jonah schnitzte ihr ein Gesicht hinein. Der Mund ist vom vielen Stopfen weg, das linke Auge schielt immer noch.",
+      "strength": 5
+    },
+    {
+      "id": "rutsche",
+      "kind": "place",
+      "name": "die Sackrutsche",
+      "text": "Als sie klein war, fing Jonah sie unten auf. Oben im Holz stehen die Kerben für jeden Zoll, den sie gewachsen ist.",
+      "strength": 4
+    }
+  ]
+}

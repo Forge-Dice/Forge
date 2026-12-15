@@ -1,0 +1,129 @@
+{
+  "tier": "core",
+  "name": "Nell Bunce",
+  "sex": "f",
+  "age": 12,
+  "trade": "Balgtreterin der Kirchenorgel",
+  "home": "Verschlag hinter dem Wäscheschrank im Pfarrhaus",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "stille",
+      "text": "Lässt mitten im lautesten Vers die Luft aus der Orgel. Dann hört man bis zur Empore, was hinten in der Kirche geflüstert wird. Für eine Glasmurmel darf man sich den Vers aussuchen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:hosea-vantry",
+        "villager:septimus-pettifer"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "antwort",
+      "text": "Der Wachtmeister fragt sonntags an der verschlossenen Kirchentür, ob der Herr ihm die Sache mit Jonah verzeiht. Nell hat durch das Schlüsselloch „Ja“ geflüstert. Seitdem schläft er nach eigener Auskunft prächtig.",
+      "severity": 4,
+      "knownBy": [
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Bei den hohen Tönen frisst die Orgel zu viel Luft. Da kann ich noch so treten.",
+    "protects": "stille"
+  },
+  "quirks": [
+    {
+      "text": "Hat jedem im Dorf einen Ton zugeteilt. Wer ihr lieb ist, kriegt einen, den sie gut pfeifen kann. Der Pfarrer ist das tiefe Brummen, für das sie die Nase zuhalten muss.",
+      "behaviour": "Wenn sie keinen Namen sagen mag, pfeift sie. Wer ihr beim Begrüßen der Leute zuhört, kann einen verschwiegenen Zeugen erkennen."
+    },
+    {
+      "text": "Begräbt jedes gebrochene Versprechen in einer Streichholzschachtel. Schreibt auf den Deckel, wer was versprochen hat. Die Schachteln kriegen kleine Holzkreuze aus den Streichhölzern.",
+      "behaviour": "Wer ihr etwas verspricht und es bricht, findet sein Kreuz im Pfarrgarten. Bis er sein Wort hält, pfeift sie ihm auch die anderen Namen nicht mehr vor."
+    }
+  ],
+  "voice": {
+    "syntax": "Stellt erst eine Bedingung auf und handelt dann mit sich selbst eine Ausnahme aus.",
+    "favouriteWord": "Gilt das?",
+    "tic": "Pfeift anstelle eines Namens und schaut, ob man ihn errät.",
+    "addressesInvestigatorAs": "Spürnase",
+    "sampleLines": [
+      "Wenn ich’s pfeife, hab ich’s ja nicht gesagt. Gilt das?",
+      "Du darfst einmal raten, Spürnase. Na gut, zweimal. Du hast ja das Brummen noch nie gehört."
+    ]
+  },
+  "voiceRules": {
+    "address": "Spürnase",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Kleiner Finger drauf."
+    ],
+    "suffixes": [
+      "Gilt das?"
+    ],
+    "affixChance": 0.35,
+    "forbiddenTags": [
+      "flirt",
+      "old",
+      "threat",
+      "violence",
+      "crude",
+      "drink"
+    ],
+    "replace": [
+      {
+        "from": "Geld",
+        "to": "Murmelgeld"
+      }
+    ]
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Versucht zu pfeifen, kriegt keinen Ton heraus und schiebt dem Ermittler schluchzend die Murmel für den letzten bestellten Vers hin.",
+  "patience": 6,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:septimus-pettifer",
+      "cause": "Er hat gegen Eintritt ihre Schachtelgräber vorgeführt. Seitdem muss sie jeden Sonntag erklären, warum auf einem Kreuz „Unser Herr, bis Ostern“ steht."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:edith-scrope",
+      "why": "Edith hat als Einzige eine Blume auf so ein Grab gelegt. Auf das mit „Mutter kommt mich holen“."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Wenn er die letzte Strophe zweimal singen lässt, will er beim zweiten Mal hören, wer hinten Geschäfte macht."
+    },
+    {
+      "to": "villager:reuben-dunnage",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Schuldet ihm ein Geständnis darüber, wer an der Kirchentür Gott gespielt hat. Hat es schon auf drei Zettel geschrieben und keinen abgegeben."
+    },
+    {
+      "to": "villager:winifred-gall",
+      "kind": "loyalty",
+      "strength": 2,
+      "note": "Gall gibt ihr die Glaskugeln aus den leeren Brauseflaschen und bekommt dafür ihren Lieblingston."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "sommersprosse",
+      "kind": "animal",
+      "name": "Maus Sommersprosse",
+      "text": "Wohnt im aufgerollten Notenblatt über dem Balg. Den allerhöchsten Ton kann Nell nur pfeifen, wenn die Maus im Ärmel sitzt.",
+      "strength": 5
+    }
+  ]
+}
