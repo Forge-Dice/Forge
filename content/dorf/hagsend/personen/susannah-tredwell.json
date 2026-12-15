@@ -32,7 +32,7 @@
     {
       "id": "gutachten",
       "text": "Hat in der Praxis ihres Mannes die Bescheinigung für eine Hausgeburt umgeschrieben. Auf der neuen steht Silas als Arzt, obwohl er erst zum Frühstück kam. Die Gemeinde zahlt dreimal so viel, wenn der Doktor dabeistand. Seit der ersten Zahlung stellt Verity am Morgen den dritten Teller auch dann hin, wenn Silas zu Hause geschlafen hat.",
-      "severity": 4,
+      "severity": 3,
       "knownBy": [
         "villager:verity-tredwell"
       ],
@@ -50,7 +50,7 @@
     },
     {
       "text": "Bestellt jeden jungen Vater zum Unterricht an einem fest gewickelten Kohlkopf. Redet er beim Üben dauernd von sich, drückt sie ihm noch einen in die freie Hand.",
-      "behaviour": "Am zweiten Kopf erklärt der Mann meist von selbst, wer am Abend die Arbeit daheim für ihn macht. Susannah nennt die Helferin auch dann, wenn der Mann einen Besuch vor der Wache bestreitet."
+      "behaviour": "Stellt man beide Wickelkinder in den Erker, klopft wenig später Mercy an die Hintertür. Zwei Kohlköpfe im Fenster sind für sie das Zeichen, dass im Haus eines frischgebackenen Vaters eine Frau auf sie wartet."
     }
   ],
   "voice": {
@@ -84,7 +84,7 @@
     "replace": []
   },
   "pressureResponse": "rage",
-  "pressureText": "Schiebt den Ermittler aus dem Zimmer, stellt sich breit in den Türrahmen und ruft die Namen der Männer durchs Haus, für die sie schon falsche Glückwünsche bestellt hat. Den zweiten Familiennamen behält sie für sich.",
+  "pressureText": "Schiebt den Ermittler aus dem Zimmer, stellt sich breit in den Türrahmen und brüllt ihm die Namen aller Männer nach, denen sie schon zu erfundenen Söhnen gratuliert hat. Den Namen der zweiten Familie behält sie für sich.",
   "patience": 4,
   "capableOf": [
     "blackmail",
@@ -101,7 +101,7 @@
   "protects": [
     {
       "who": "villager:tabitha-tredwell",
-      "why": "Die Botin hat dem einen Zwilling eine Locke des anderen gebracht. Wo die Locke liegt, soll auch dann keiner von der Tochter erfahren, wenn der Haarbund schon mit der Schere wartet."
+      "why": "Tabitha hat dem einen Zwilling eine Locke des anderen gebracht. Falls der Haarbund danach fragt, will Susannah ihren eigenen Kamm vorzeigen und schwören, die Locke sei von ihr."
     }
   ],
   "bonds": [
@@ -147,7 +147,7 @@
       "id": "paar",
       "kind": "object",
       "name": "die beiden einzelnen Schühchen",
-      "text": "Auf jedem sitzt ein halber blauer Vogel. Legt sie die Füße zum Anprobieren zusammen, hat er zum ersten Mal seit einer Woche wieder zwei Flügel.",
+      "text": "Auf jedem sitzt ein halber blauer Vogel. Beim Tauschen legt sie die Schühchen auf der Fensterbank kurz aneinander. Montags hat er für einen Augenblick beide Flügel.",
       "strength": 5,
       "genus": "pl"
     },

@@ -44,18 +44,18 @@
     }
   ],
   "voice": {
-    "syntax": "Wendet sich zu einem Einzelnen ganz nah hin und spricht ihn in der Mehrzahl an. Wenn sie böse wird, klingt sie besonders fürsorglich.",
-    "favouriteWord": "Ihr Lieben.",
+    "syntax": "Redet einem Menschen genauso gut zu wie einem Schwarm. Je wütender sie wird, desto leiser und freundlicher fragt sie nach.",
+    "favouriteWord": "Sachte.",
     "tic": "Legt beide Zeigefinger an die Mundwinkel, um das Summen drinnen zu behalten.",
-    "addressesInvestigatorAs": "ihr Lieben",
+    "addressesInvestigatorAs": "Bienchen",
     "sampleLines": [
-      "Rückt ruhig noch ein Stück herein, ihr Lieben. Für einen Menschen seid ihr sehr wenig.",
+      "Komm näher, Bienchen. Was hast du denn auf dem Herzen, dass du so mit den Händen fuchteln musst?",
       "Der Herr Pfarrer hat uns in der Hölle braten sehen. Im August. Da sind wir mit dem Honig noch lang nicht fertig.",
       "Er ist bei der dritten Sünde schon beim Segen. Ein guter Sonntag für die Knie."
     ]
   },
   "voiceRules": {
-    "address": "ihr Lieben",
+    "address": "Bienchen",
     "nameStyle": "firstname",
     "timeStyle": "plain",
     "prefixes": [
@@ -75,7 +75,7 @@
     "replace": []
   },
   "pressureResponse": "confess",
-  "pressureText": "Klettert auf die Kanzel hinauf, setzt sich mitten auf die Treppe und erklärt der versammelten Gemeinde, für wen sie das Gerüstgeld ausgegeben hat. Ganz oben steht ein neuer Korb mit Distelwolle.",
+  "pressureText": "Setzt sich mitten auf die Kanzeltreppe und rechnet dem Küster vor versammelter Gemeinde vor, was der neue Korb gekostet hat. Vom Geld fürs Gerüst sind noch vier Pence übrig. Die hat sie ihm für den Klingelbeutel mitgebracht.",
   "patience": 9,
   "capableOf": [
     "theft"
@@ -145,6 +145,6 @@
       "coin"
     ],
     "favourite": "eine Schachtel voll trockener Distelwolle, noch ohne Samen",
-    "favourAsk": "Leg am Sonntag dein Gesangbuch auf die unterste Kanzelstufe und bring mir das Blatt, das beim Zuschlagen dazwischenfällt."
+    "favourAsk": "Setz dich am Sonntag unter die Kanzel. Wenn ich summe, fang das lose Blatt auf und bring mir die Namen, die draufstehen."
   }
 }

@@ -21,7 +21,7 @@
     },
     {
       "id": "letzter-lohn",
-      "text": "Hat beim Ausräumen der Kammer den Durchschlag der letzten Lohnquittung gefunden. Auf der Zeile für den Empfänger fehlt der Name. Zillah rieb das Blatt mit dem weichen Bleistift ab und bekam den Abdruck von fünf Buchstaben. Sie hat nur die ersten vier an Milly geschickt. Der fünfte kam ihr in der Nacht wie ein Galgen vor.",
+      "text": "Fand im Lohnbuch den Abdruck der herausgerissenen Quittung für den letzten Lohn der Magd. Sie rieb das Blatt mit einem weichen Bleistift ab. Fünf Buchstaben wurden lesbar. Vier schickte sie Milly. Wer damals die Lohntüte abgeholt hat, bekommt vor jedem Zahltag denselben Brief. „Einen Wochenlohn für Milly, sonst bekommt sie den fünften auch.“",
       "severity": 4,
       "knownBy": [
         "villager:prudence-crowle"
@@ -50,7 +50,7 @@
     },
     {
       "text": "Verlangt am Morgen von der Landkarte über ihrem Bett Rechenschaft über jeden Weg, den sie im Traum gemacht hat. Fehlt einer, näht sie ihn mit rotem Wollgarn hinein.",
-      "behaviour": "Auf der Rückseite enden zwei Fäden an der Mühle. Zieht man am kürzeren, fällt aus der Falte hinter dem Kartenstab der abgeriebene letzte Buchstabe."
+      "behaviour": "Auf der Rückseite enden zwei Fäden an der Mühle. Zieht man am kürzeren, fällt aus der Falte hinter dem Kartenstab ein Papierfetzchen mit dem fünften Buchstaben."
     }
   ],
   "voice": {
@@ -84,7 +84,7 @@
     "replace": []
   },
   "pressureResponse": "break_down",
-  "pressureText": "Greift der Schwester nach der Hand, damit die Feder nicht wieder kratzt. Bringt zum ersten Mal den Namen der Magd hinter die Anrede, dreht das Blatt um und schluchzt die Empfehlung auf die leere Seite.",
+  "pressureText": "Hält der Schwester die Hand fest, damit die Feder nicht wieder kratzt. Bringt zum ersten Mal den Namen der Magd hinter die Anrede. Dann weint sie so, dass Sybil das Blatt wenden muss, ehe sie weiterschreiben kann.",
   "patience": 8,
   "capableOf": [
     "blackmail"
@@ -104,7 +104,7 @@
   "protects": [
     {
       "who": "villager:milly-needham",
-      "why": "Sie hat schon eine Schwester in die Mühle geschickt. Wenn jemand nach der zweiten fragt, zeigt Zillah auf der Karte die Straße, die am weitesten von der Mühle wegführt."
+      "why": "Eine Schwester hat sie schon an die Mühle verloren. Falls Milly beim Durchstöbern der Lohnbücher erwischt wird, soll sie den Brief vorzeigen, in dem Zillah ihr die Suche bei Strafe aufgetragen hat."
     }
   ],
   "bonds": [
@@ -152,7 +152,7 @@
     "insultedBy": [
       "coin"
     ],
-    "favourite": "ein ganz weicher Bleistift in Holz, der beim Schreiben nicht quietscht",
+    "favourite": "ein weicher Bleistift, der auch auf billigem Papier nicht quietscht",
     "favourAsk": "Setz dich nachts neben Sybil und merk dir den ersten Satz nach der Anrede. Schreib ihn erst auf, wenn du wieder vor der Tür bist."
   }
 }

@@ -22,7 +22,7 @@
     {
       "id": "frauenplatz",
       "text": "Kaufte bei Rush eine Fahrkarte für seine Frau. In jener Neumondnacht verschwand sie. Solomon erklärte den Fahrgästen, er habe sie im Nachtzug sitzen sehen. Die unbenutzte Karte steckt noch in der Wachsbüste. Vincent hat ihm einen Brief von ihr gezeigt, der eine Woche nach der Abfahrt geschrieben wurde.",
-      "severity": 5,
+      "severity": 4,
       "knownBy": [
         "villager:ezekiel-rush",
         "villager:vincent-wetherell"
@@ -40,13 +40,13 @@
     }
   ],
   "standingLie": {
-    "claim": "Der Laden ist einem einzigen Mann versprochen. Willst du den Vertrag sehen? Sag mir bloß, wer dich schickt, damit ich gleich die richtige Lade aufmach.",
+    "claim": "Der Laden ist einem einzigen Mann versprochen. Willst du den Vertrag sehen? Sag mir bloß, wer dich schickt, damit ich gleich die richtige Schublade aufmach.",
     "protects": "ladentochter"
   },
   "quirks": [
     {
       "text": "Dreht die Büste seiner Frau morgens zum zahlungskräftigsten der drei Freier. Ist einer im Rückstand, muss er beim Einkauf an ihrem Hinterkopf vorbei.",
-      "behaviour": "Drei Kreidestriche am Sockel zeigen, in welche Richtung er die Büste dreht. Richtet man die Nase auf den Mann mit dem Koffer, greift Solomon auch ohne Bestellung in die Lade mit dessen Vertrag."
+      "behaviour": "Drei Kreidestriche am Sockel zeigen, in welche Richtung er die Büste dreht. Richtet man die Nase auf den Mann mit dem Koffer, greift Solomon auch ohne Bestellung in die Schublade mit dessen Vertrag."
     },
     {
       "text": "Führt im Laden eine Probehochzeit für jeden neuen Schwiegersohn durch. Die Ladenglocke läutet zur Trauung, eine Sackkarre im Schleier steht für Una. Die Kasse vertritt den Pfarrer.",
@@ -88,7 +88,7 @@
     ]
   },
   "pressureResponse": "flee",
-  "pressureText": "Springt auf den Ladentisch, quetscht sich mit der Kasse durchs offene Schaufenster und schließt von außen das Geschäft ab. Den Schlüssel zu den Vertragsladen hat er unter der Büste vergessen.",
+  "pressureText": "Springt auf den Ladentisch, quetscht sich mit der Kasse durchs offene Schaufenster und schließt von außen das Geschäft ab. Den Schlüssel zu den drei Schubladen mit den Verträgen hat er unter der Büste vergessen.",
   "patience": 6,
   "capableOf": [
     "murder",
@@ -163,7 +163,7 @@
       "id": "tuer",
       "kind": "place",
       "name": "die Schwelle vom Eckladen",
-      "text": "Auf der Schwelle des ersten winzigen Ladens hat er sie über die Lache vor der Tür getragen. Beim Umbau ließ sie den Stein mit der kleinen Kuhle für seinen Absatz in die neue Tür setzen.",
+      "text": "Am Tag, als sie den Laden aufmachten, stand das Wasser vor der Tür. Er trug sie über die Lache. Beim Umbau ließ sie den Stein mit der kleinen Kuhle für seinen Absatz in die neue Tür setzen.",
       "strength": 4
     }
   ],

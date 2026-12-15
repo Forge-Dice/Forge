@@ -11,7 +11,7 @@
   "secrets": [
     {
       "id": "schluesselnacht",
-      "text": "Hat der Schlammgemeinde Owens Schlüssel für die Nacht versprochen, in der der Damm fallen soll. Tobias ließ schon eine Kopie gießen und verlor sie im Marktbrunnen. Jetzt muss sie ihrem Mann den echten abnehmen. Sie hat Thomasin ihr Wort gegeben, dass Owen die Hütte auch dann nicht verlässt, wenn er aufwacht.",
+      "text": "Hat der Schlammgemeinde Owens Schlüssel für die Nacht versprochen, in der der Damm fallen soll. Tobias ließ schon eine Kopie gießen und verlor sie im Marktbrunnen. Jetzt muss sie ihrem Mann den echten abnehmen. Sie hat Thomasin ihr Wort gegeben, dass Owen das Schleusenhaus auch dann nicht verlässt, wenn er aufwacht.",
       "severity": 5,
       "knownBy": [
         "villager:thomasin-bettany",
@@ -21,7 +21,7 @@
     },
     {
       "id": "winkend",
-      "text": "Stand am Fenster, als Owen den alten Stich volllaufen ließ. Der Nachtwächter unten winkte mit beiden Armen. Rebecca winkte zurück und zeigte später auf der Wache vor, wie freundlich der Mann sich vor dem Heimweg von ihnen verabschiedet habe. Die Witwe dankt ihr noch immer für den letzten Gruß.",
+      "text": "Stand am Fenster, als Owen den alten Stich volllaufen ließ. Der Nachtwächter unten winkte mit beiden Armen. Rebecca winkte zurück. Auf der Wache schwor sie, der Mann hätte schon oben auf dem Heimweg gestanden. Die Witwe dankt ihr noch immer für den letzten Gruß.",
       "severity": 5,
       "knownBy": [
         "villager:owen-prowse",
@@ -50,7 +50,7 @@
     },
     {
       "text": "Verlangt von Besuchern am Graben, dass sie mit beiden Armen winken, bevor sie die Tür aufmacht. Winkt einer mit einer Hand, kommt sie ans Fenster und macht es ihm so lange vor, bis es stimmt.",
-      "behaviour": "Vom anderen Ufer sieht man, wie genau sie auf dem Grund die alte Arbeitsstelle des Wächters zeigt. Sie konnte seinen Gruß unmöglich vom Heimweg aus gesehen haben, da liegt der Damm dazwischen."
+      "behaviour": "Winkt man vom Heimweg des Wächters, bleibt die Tür zu. Der Damm verdeckt den ganzen Weg. Erst unten im alten Stich bekommt man vom Fenster aus Antwort."
     }
   ],
   "voice": {
@@ -103,7 +103,7 @@
   "protects": [
     {
       "who": "villager:martin-prowse",
-      "why": "Harold liefert Steine, die ihm in den Händen springen. Für den ersten Riss im Damm hat sie dem Müller den eigenen voll beladenen Reisigkarren als Ursache vorgeführt."
+      "why": "Die Steine aus dem Bruch springen Martin beim ersten Frost unter den Händen. Den ersten Riss im Damm hat sie beim Müller auf sich genommen. Sie hätte den Reisigkarren zu schwer beladen."
     }
   ],
   "bonds": [
@@ -123,7 +123,7 @@
       "to": "villager:polly-prowse",
       "kind": "family",
       "strength": 3,
-      "note": "Ihre Tochter wollte ihr neulich den besten Knecht für eine gut bezahlte Nacht ausspannen. Rebecca schob ihr statt des Mannes den schwersten Sack auf die Karre."
+      "note": "Ihre Tochter wollte ihr neulich den besten Knecht für eine Nachtschicht am Bahnhof abwerben. Rebecca schob Polly den schwersten Sack auf die Karre und sagte, der könne genauso gut Abschied nehmen."
     },
     {
       "to": "villager:martin-prowse",
