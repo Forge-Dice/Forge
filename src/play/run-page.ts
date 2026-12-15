@@ -1,3 +1,4 @@
+import type { Cast } from "../village/casting.ts";
 import type { Run } from "../village/run.ts";
 import type { Reaction } from "../village/reaction.ts";
 import type { VillageState } from "../village/register.ts";
@@ -52,20 +53,24 @@ function reactionCard(r: Reaction): string {
 ${gm}${r.answers.length === 0 ? `<p class="muted">${r.role === "victim" ? "Spricht nicht mehr." : "Sagt nichts."}</p>` : `<ul class="answers">${answers}</ul>`}</section>`;
 }
 
+/** One line on what happened in a case: "Mord an …" or "… von … gestohlen". */
+export function caseTitle(village: VillageState, cast: Cast): string {
+  const name = (id: string) => village.villagers.find((v) => v.id === id)?.name ?? id;
+  const victims = cast.participants.filter((p) => p.role === "victim").map((p) => name(p.id));
+  return cast.target === null ? `${CRIME[cast.crime]} an ${victims.join(" und ")}` : `${cast.target.heartpiece.name} von ${name(cast.target.owner)} ${HARM[cast.target.harm]}`;
+}
+
 export function renderRun(start: VillageState, run: Run, opts: { next: number; padded: boolean }): string {
   const name = (id: string) => start.villagers.find((v) => v.id === id)?.name ?? id;
   const link = (seed: number, pad: boolean) => `/dorf/run?seed=${seed}${pad ? "&fuellen=1" : ""}`;
   const cases = run.cases
     .map((c) => {
-      const victims = c.cast.participants.filter((p) => p.role === "victim").map((p) => name(p.id));
       const culprits = c.cast.participants.filter((p) => p.role === "culprit").map((p) => name(p.id));
-      const what =
-        c.cast.target === null
-          ? `${CRIME[c.cast.crime]} an ${victims.join(" und ")}`
-          : `${c.cast.target.heartpiece.name} von ${name(c.cast.target.owner)} ${HARM[c.cast.target.harm]}`;
+      const what = caseTitle(start, c.cast);
       return `<section class="card" id="fall-${c.index}"><h2>Fall ${c.index}: ${escape(what)}</h2>
 <p class="lead-ink">${MECHANISM[c.cast.mechanism]}${c.cast.fakeHaunting ? ", sieht aus wie ein Fluch" : ""}. Täter: ${escape(culprits.join(" und "))}. ${Math.round(c.cast.liarShare * 100)} % der Befragbaren lügen.</p>
 ${c.problems.length === 0 ? "" : `<ul class="findings">${c.problems.map((p) => `<li class="error">${escape(p)}</li>`).join("")}</ul>`}
+<p><a class="button" href="/dorf/verhoer?seed=${run.seed}&amp;fall=${c.index}${opts.padded ? "&amp;fuellen=1" : ""}">Diesen Fall verhören</a></p>
 <div class="grid">${c.reactions.map(reactionCard).join("")}</div></section>`;
     })
     .join("");

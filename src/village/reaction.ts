@@ -29,7 +29,11 @@ export type Answer = {
   readonly text: string;
   /** true: the claim is true; false: a lie; null: no claim (evading, refusing …). */
   readonly truthful: boolean | null;
+  /** Who and what the answer points at, for leverage: the suspect named, the person talked about, the alibi given. */
+  readonly about?: AnswerAbout | undefined;
 };
+
+export type AnswerAbout = { readonly suspect?: string; readonly person?: string; readonly witness?: string; readonly place?: string };
 
 export type Reaction = {
   readonly villager: Villager;
@@ -56,6 +60,8 @@ export type ReactionContext = {
   /** People who died or vanished earlier in this run. */
   readonly losses?: readonly string[];
   readonly investigatorSurname?: string | undefined;
+  /** All standard answers, without stopping at the patience limit (the interrogation keeps its own meter). */
+  readonly allAnswers?: boolean | undefined;
 };
 
 const POSITIVE: readonly BondKind[] = ["family", "love", "loyalty"];
@@ -218,7 +224,7 @@ const CRIME_DE: Readonly<Record<Cast["crime"], string>> = { murder: "der Mord", 
 const HARM_DE = { killed: "der Tod", stolen: "der Diebstahl", desecrated: "die Schändung" } as const;
 const ELSEWHERE = ["in der Taverne", "am Bahnhof", "in der Kirche", "auf dem Friedhof", "am Moorrand", "an der Mühle", "im Bett", "auf dem Markt"];
 
-type Ask = { readonly occasion: Occasion; readonly stance: Stance | null; readonly facts: Facts; readonly truthful: boolean | null };
+type Ask = { readonly occasion: Occasion; readonly stance: Stance | null; readonly facts: Facts; readonly truthful: boolean | null; readonly about?: AnswerAbout };
 
 function chooseStance(v: Villager, p: Participant, occasion: Occasion, feeling: Feeling, rng: () => number): Stance {
   const motive = p.lie?.motive ?? null;
@@ -279,33 +285,51 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   const knowsCulpritSecret = culprits.find((c) => c.id !== v.id && c.secrets.some((s) => s.knownBy.includes(v.id)));
   const pickOther = () => others.filter((o) => !culprits.includes(o) || !isCulprit)[Math.floor(rng() * Math.max(1, others.length))];
 
-  const facts = (occasion: Occasion, stance: Stance): Facts => {
+  const facts = (occasion: Occasion, stance: Stance): { f: Facts; about: AnswerAbout } => {
     const f: Facts = { ...base };
+    const about: { suspect?: string; person?: string; witness?: string; place?: string } = {};
     if (occasion === "whereabouts") {
       if (stance === "lie") {
         const covered = culprits.find((c) => c.id !== v.id && closeness(v, c) > 0);
         const witness = covered ?? ally;
         f.Ort = covered !== undefined ? `bei ${nameAs(v, covered.name)}` : ELSEWHERE[Math.floor(rng() * ELSEWHERE.length)]!;
-        if (witness !== undefined) f.Zeuge = nameAs(v, witness.name);
+        about.place = covered !== undefined ? `with:${covered.id}` : f.Ort;
+        if (witness !== undefined) {
+          f.Zeuge = nameAs(v, witness.name);
+          about.witness = witness.id;
+        }
       } else {
         f.Ort = "zu Hause";
-        if (ally !== undefined && rng() < 0.6) f.Zeuge = nameAs(v, ally.name);
+        about.place = "home";
+        if (ally !== undefined && rng() < 0.6) {
+          f.Zeuge = nameAs(v, ally.name);
+          about.witness = ally.id;
+        }
       }
     }
     if (occasion === "suspicion") {
       const target =
         stance === "truth" ? (knowsCulpritSecret ?? enemy ?? pickOther()) : stance === "lie" || stance === "deflect" ? (enemy ?? pickOther()) : undefined;
-      if (target !== undefined && target.id !== v.id) f.Verdaechtiger = nameAs(v, target.name);
+      if (target !== undefined && target.id !== v.id) {
+        f.Verdaechtiger = nameAs(v, target.name);
+        about.suspect = target.id;
+      }
     }
     if (stance === "deflect" && f.Verdaechtiger === undefined) {
       const target = enemy ?? pickOther();
-      if (target !== undefined && target.id !== v.id) f.Verdaechtiger = nameAs(v, target.name);
+      if (target !== undefined && target.id !== v.id) {
+        f.Verdaechtiger = nameAs(v, target.name);
+        about.suspect = target.id;
+      }
     }
     if (occasion === "about_person") {
       const ranked = [...others].sort((a, b) => Math.abs(closeness(v, b)) - Math.abs(closeness(v, a)));
-      if (ranked[0] !== undefined) f.Person = nameAs(v, ranked[0].name);
+      if (ranked[0] !== undefined) {
+        f.Person = nameAs(v, ranked[0].name);
+        about.person = ranked[0].id;
+      }
     }
-    return f;
+    return { f, about };
   };
 
   const asks: Ask[] = [];
@@ -316,7 +340,8 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     for (const occasion of ["whereabouts", "about_victim", "suspicion", "about_person", "own_secret"] as const) {
       if (occasion === "about_victim" && p.role === "victim" && cast.target === null) continue;
       const stance = chooseStance(v, p, occasion, feeling, rng);
-      asks.push({ occasion, stance, facts: facts(occasion, stance), truthful: stance === "truth" ? true : stance === "lie" ? false : null });
+      const { f, about } = facts(occasion, stance);
+      asks.push({ occasion, stance, facts: f, about, truthful: stance === "truth" ? true : stance === "lie" ? false : null });
     }
   }
 
@@ -324,7 +349,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   let questions = 0;
   for (const a of asks) {
     if (a.stance !== null) questions++;
-    if (questions > patience) {
+    if (questions > patience && ctx.allAnswers !== true) {
       answers.push(speak(ctx, v, "out_of_patience", null, feeling, base, { victimKind, victimForm }, rng, surname, null));
       break;
     }
@@ -335,16 +360,28 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: v.standingLie.claim, truthful: false });
       continue;
     }
-    answers.push(speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm }, rng, surname, a.truthful));
+    answers.push({ ...speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm }, rng, surname, a.truthful), about: a.about });
   }
 
   return { villager: v, role: p.role, stake, feeling, secondFeeling, realFeeling, patience, answers, why };
 }
 
-type Victim = { readonly victimKind: VictimKind; readonly victimForm: Genus | null };
+export type Victim = { readonly victimKind: VictimKind; readonly victimForm: Genus | null; readonly secret?: string | undefined };
+
+/** The victim of a cast as the text blocks see it. */
+export function victimOf(village: VillageState, cast: Cast): Victim {
+  if (cast.target !== null) return { victimKind: cast.target.heartpiece.kind, victimForm: genusOf(cast.target.heartpiece) };
+  const victims = cast.participants.filter((p) => p.role === "victim").map((p) => village.villagers.find((x) => x.id === p.id)!);
+  return { victimKind: "human", victimForm: victims.length > 1 ? "pl" : (victims[0]?.sex ?? null) };
+}
+
+/** Says one line outside the standard questions (pressure, exposed secret, end of patience). */
+export function say(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: Stance | string | null, feeling: Feeling, facts: Facts, victim: Victim, rng: () => number): Answer {
+  return speak(ctx, v, occasion, stance as Stance | null, feeling, facts, victim, rng, ctx.investigatorSurname ?? "Brack", null);
+}
 
 function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: Stance | null, feeling: Feeling, facts: Facts, victim: Victim, rng: () => number, surname: string, truthful: boolean | null): Answer {
-  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", ...victim }, v, facts, ctx.used, rng);
+  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind: victim.victimKind, victimForm: victim.victimForm, secret: victim.secret }, v, facts, ctx.used, rng);
   if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful };
   return { occasion, stance, feeling, blockId: block.id, text: renderBlock(block, v, facts, rng, surname), truthful };
 }
