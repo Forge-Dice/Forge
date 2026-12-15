@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:letter-opener",
+  "revision": 2,
+  "truthHash": "24accd1071c10c9b3539b46ab1034c22293f64d0b84fcf3fc861d7bca2610f96",
+  "resolutions": [
+    {
+      "eventId": "event:murder",
+      "targets": [
+        {
+          "kind": "person",
+          "id": "person:clara"
+        }
+      ],
+      "responsibility": {
+        "completeness": "complete",
+        "assignments": [
+          {
+            "personId": "person:ben",
+            "roles": [
+              "direct_actor"
+            ]
+          }
+        ]
+      },
+      "intent": "intended",
+      "mechanism": "ordinary",
+      "causesComplete": true
+    },
+    {
+      "eventId": "event:argument",
+      "targets": [],
+      "responsibility": {
+        "completeness": "complete",
+        "assignments": []
+      },
+      "intent": "not_applicable",
+      "mechanism": "ordinary",
+      "causesComplete": true
+    }
+  ],
+  "conclusions": [
+    {
+      "id": "conclusion:ben-responsible",
+      "claim": {
+        "kind": "personResponsibleForEvent",
+        "personId": "person:ben",
+        "eventId": "event:murder"
+      }
+    },
+    {
+      "id": "conclusion:anna-responsible",
+      "claim": {
+        "kind": "personResponsibleForEvent",
+        "personId": "person:anna",
+        "eventId": "event:murder"
+      }
+    },
+    {
+      "id": "conclusion:clara-responsible",
+      "claim": {
+        "kind": "personResponsibleForEvent",
+        "personId": "person:clara",
+        "eventId": "event:murder"
+      }
+    },
+    {
+      "id": "conclusion:ben-actor",
+      "claim": {
+        "kind": "personRoleForEvent",
+        "personId": "person:ben",
+        "eventId": "event:murder",
+        "role": "direct_actor"
+      }
+    },
+    {
+      "id": "conclusion:intended",
+      "claim": {
+        "kind": "eventIntent",
+        "eventId": "event:murder",
+        "value": "intended"
+      }
+    },
+    {
+      "id": "conclusion:dorian-responsible",
+      "claim": {
+        "kind": "personResponsibleForEvent",
+        "personId": "person:dorian",
+        "eventId": "event:murder"
+      }
+    }
+  ],
+  "requiredConclusions": [
+    {
+      "conclusionId": "conclusion:ben-responsible",
+      "value": true
+    },
+    {
+      "conclusionId": "conclusion:anna-responsible",
+      "value": false
+    },
+    {
+      "conclusionId": "conclusion:dorian-responsible",
+      "value": false
+    }
+  ]
+}

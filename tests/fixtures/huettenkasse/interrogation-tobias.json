@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:huettenkasse",
+  "truthHash": "7eb089891564275ca1e43ee76a8404bc99768a906729973fd1df2c668701e070",
+  "catalogueHash": "824ec0d55a99af7117c73cd6cf5393304d6f4c86f8dbe18a4d50e0e839899f4b",
+  "npcId": "person:tobias",
+  "revision": 1,
+  "rules": [
+    {
+      "questionId": "question:q06",
+      "act": "answer",
+      "claim": {
+        "kind": "personAt",
+        "personId": "person:tobias",
+        "locationId": "location:winterraum",
+        "at": 2400
+      },
+      "reveal": []
+    },
+    {
+      "questionId": "question:q05",
+      "act": "lie",
+      "claim": {
+        "kind": "personAt",
+        "personId": "person:tobias",
+        "locationId": "location:stube",
+        "at": 7800
+      },
+      "stance": "denies",
+      "reveal": []
+    }
+  ],
+  "confrontations": [
+    {
+      "questionId": "question:q05",
+      "evidenceId": "evidence:banderole",
+      "claim": {
+        "kind": "personAt",
+        "personId": "person:tobias",
+        "locationId": "location:stube",
+        "at": 7800
+      },
+      "reveal": []
+    }
+  ]
+}

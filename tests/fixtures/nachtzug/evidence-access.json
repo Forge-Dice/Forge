@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:nachtzug",
+  "truthHash": "c8807cc498002fcdae7a65f7b5df1435cce251658b09f0b4b8d52ef5a986c6a9",
+  "entries": [
+    {
+      "evidenceId": "evidence:kassenjournal",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:speisewagen"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:riegelvermerk",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:liegewagen"
+          },
+          {
+            "kind": "examine_item",
+            "itemId": "item:dienstbuch"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:abfertigung",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "examine_item",
+            "itemId": "item:dienstbuch"
+          },
+          {
+            "kind": "examine_person",
+            "personId": "person:janek"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:bildschirmfoto",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "examine_person",
+            "personId": "person:felix"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:terminalhinweis",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:schlafwagen"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:tuerlog",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "examine_item",
+            "itemId": "item:terminal"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:korken",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:abteil7"
+          }
+        ]
+      }
+    }
+  ]
+}

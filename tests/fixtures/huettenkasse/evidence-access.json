@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:huettenkasse",
+  "truthHash": "7eb089891564275ca1e43ee76a8404bc99768a906729973fd1df2c668701e070",
+  "entries": [
+    {
+      "evidenceId": "evidence:schrank",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:stube"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:abdruck",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:stube"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:eintrag",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "examine_item",
+            "itemId": "item:buch"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:funkbuch",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:funkraum"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:funkprotokoll",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "examine_item",
+            "itemId": "item:funkgeraet"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:stativ",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:terrasse"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:sternserie",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "examine_item",
+            "itemId": "item:kamera"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:felle",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:winterraum"
+          }
+        ]
+      }
+    },
+    {
+      "evidenceId": "evidence:banderole",
+      "access": {
+        "kind": "discoverable",
+        "paths": [
+          {
+            "kind": "search_location",
+            "locationId": "location:winterraum"
+          }
+        ]
+      }
+    }
+  ]
+}

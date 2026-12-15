@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:huettenkasse",
+  "truthHash": "7eb089891564275ca1e43ee76a8404bc99768a906729973fd1df2c668701e070",
+  "solutionHash": "6e404e5860e94d0494fc326b1519ec7944a4d48ca3bf322c99a0c0b72af2232e",
+  "allowedClaims": [
+    {
+      "kind": "personRoleForEvent",
+      "personId": "person:lukas",
+      "eventId": "event:diebstahl",
+      "role": "direct_actor"
+    },
+    {
+      "kind": "personRoleForEvent",
+      "personId": "person:mira",
+      "eventId": "event:diebstahl",
+      "role": "direct_actor"
+    },
+    {
+      "kind": "personRoleForEvent",
+      "personId": "person:gerd",
+      "eventId": "event:diebstahl",
+      "role": "direct_actor"
+    },
+    {
+      "kind": "personRoleForEvent",
+      "personId": "person:johanna",
+      "eventId": "event:diebstahl",
+      "role": "direct_actor"
+    },
+    {
+      "kind": "personRoleForEvent",
+      "personId": "person:tobias",
+      "eventId": "event:diebstahl",
+      "role": "direct_actor"
+    }
+  ]
+}

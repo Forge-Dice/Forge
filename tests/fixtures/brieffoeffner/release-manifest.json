@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "releaseContextHash": "TO_BE_COMPUTED_FROM_FINAL_ARTIFACT",
+  "adapterVersion": "forge-release-proof-v1",
+  "certificateData": {
+    "schemaVersion": 1,
+    "steps": [
+      {
+        "stepId": "search-library",
+        "event": {
+          "type": "investigate",
+          "action": "search_location",
+          "target": {
+            "$playerRefOf": {
+              "kind": "location",
+              "id": "location:library"
+            }
+          }
+        }
+      },
+      {
+        "stepId": "search-garden",
+        "event": {
+          "type": "investigate",
+          "action": "search_location",
+          "target": {
+            "$playerRefOf": {
+              "kind": "location",
+              "id": "location:garden"
+            }
+          }
+        }
+      },
+      {
+        "stepId": "search-kitchen",
+        "event": {
+          "type": "investigate",
+          "action": "search_location",
+          "target": {
+            "$playerRefOf": {
+              "kind": "location",
+              "id": "location:kitchen"
+            }
+          }
+        }
+      },
+      {
+        "stepId": "ask-ben-presence",
+        "event": {
+          "type": "interrogate",
+          "npc": {
+            "$playerRefOf": {
+              "kind": "person",
+              "id": "person:ben"
+            }
+          },
+          "questionId": "question:q01"
+        }
+      },
+      {
+        "stepId": "confront-ben",
+        "event": {
+          "type": "confront",
+          "npc": {
+            "$playerRefOf": {
+              "kind": "person",
+              "id": "person:ben"
+            }
+          },
+          "questionId": "question:q01",
+          "evidence": {
+            "$playerRefOf": {
+              "kind": "evidence",
+              "id": "evidence:cuff-button"
+            }
+          }
+        }
+      }
+    ],
+    "observations": [
+      {
+        "id": "reported:ben-denies",
+        "kind": "REPORTED_BY_NPC",
+        "npcId": "person:ben",
+        "literal": {
+          "kind": "proposition",
+          "propositionId": "proposition:ben-at-murder",
+          "value": false
+        },
+        "alternatives": [
+          {
+            "kind": "npc",
+            "questionId": "question:q01",
+            "claim": {
+              "kind": "eventHasParticipant",
+              "event": {
+                "$playerRefOf": {
+                  "kind": "event",
+                  "id": "event:murder"
+                }
+              },
+              "person": {
+                "$playerRefOf": {
+                  "kind": "person",
+                  "id": "person:ben"
+                }
+              }
+            },
+            "stance": "denies"
+          }
+        ]
+      },
+      {
+        "id": "reported:ben-admits",
+        "kind": "REPORTED_BY_NPC",
+        "npcId": "person:ben",
+        "literal": {
+          "kind": "proposition",
+          "propositionId": "proposition:ben-at-murder",
+          "value": true
+        },
+        "alternatives": [
+          {
+            "kind": "admission",
+            "questionId": "question:q01",
+            "evidenceId": "evidence:cuff-button",
+            "claim": {
+              "kind": "eventHasParticipant",
+              "event": {
+                "$playerRefOf": {
+                  "kind": "event",
+                  "id": "event:murder"
+                }
+              },
+              "person": {
+                "$playerRefOf": {
+                  "kind": "person",
+                  "id": "person:ben"
+                }
+              }
+            },
+            "stance": "affirms"
+          }
+        ]
+      },
+      {
+        "id": "public-rule:participation",
+        "kind": "PUBLIC_RULE",
+        "rules": [
+          {
+            "edgeId": "responsible:ben",
+            "allOf": [
+              "observation:ben-admits"
+            ],
+            "yields": {
+              "kind": "conclusion",
+              "conclusionId": "conclusion:ben-responsible",
+              "value": true
+            }
+          }
+        ],
+        "ruleId": "rule:participation",
+        "afterObservations": [
+          "reported:ben-admits"
+        ]
+      },
+      {
+        "id": "observed:garden",
+        "kind": "OBSERVED",
+        "literal": {
+          "kind": "proposition",
+          "propositionId": "proposition:anna-in-garden",
+          "value": true
+        },
+        "source": {
+          "kind": "evidence",
+          "evidenceId": "evidence:muddy-path"
+        },
+        "alternatives": [
+          {
+            "report": {
+              "claim": {
+                "kind": "personAt",
+                "person": {
+                  "$playerRefOf": {
+                    "kind": "person",
+                    "id": "person:anna"
+                  }
+                },
+                "location": {
+                  "$playerRefOf": {
+                    "kind": "location",
+                    "id": "location:garden"
+                  }
+                },
+                "at": 1500
+              },
+              "stance": "affirms",
+              "source": {
+                "kind": "observation"
+              }
+            },
+            "licenseRuleId": "rule:certified-sources"
+          }
+        ]
+      },
+      {
+        "id": "observed:kitchen",
+        "kind": "OBSERVED",
+        "literal": {
+          "kind": "proposition",
+          "propositionId": "proposition:dorian-in-kitchen",
+          "value": true
+        },
+        "source": {
+          "kind": "evidence",
+          "evidenceId": "evidence:kitchen-log"
+        },
+        "alternatives": [
+          {
+            "report": {
+              "claim": {
+                "kind": "personAt",
+                "person": {
+                  "$playerRefOf": {
+                    "kind": "person",
+                    "id": "person:dorian"
+                  }
+                },
+                "location": {
+                  "$playerRefOf": {
+                    "kind": "location",
+                    "id": "location:kitchen"
+                  }
+                },
+                "at": 1500
+              },
+              "stance": "affirms",
+              "source": {
+                "kind": "observation"
+              }
+            },
+            "licenseRuleId": "rule:certified-sources"
+          }
+        ]
+      },
+      {
+        "id": "public-rule:alibi",
+        "kind": "PUBLIC_RULE",
+        "rules": [
+          {
+            "edgeId": "alibi:anna",
+            "allOf": [
+              "observation:garden"
+            ],
+            "yields": {
+              "kind": "conclusion",
+              "conclusionId": "conclusion:anna-responsible",
+              "value": false
+            }
+          }
+        ],
+        "ruleId": "rule:alibi",
+        "afterObservations": [
+          "observed:garden"
+        ]
+      },
+      {
+        "id": "public-rule:alibi-kitchen",
+        "kind": "PUBLIC_RULE",
+        "rules": [
+          {
+            "edgeId": "alibi:dorian",
+            "allOf": [
+              "observation:kitchen"
+            ],
+            "yields": {
+              "kind": "conclusion",
+              "conclusionId": "conclusion:dorian-responsible",
+              "value": false
+            }
+          }
+        ],
+        "ruleId": "rule:alibi",
+        "afterObservations": [
+          "observed:kitchen"
+        ]
+      }
+    ]
+  }
+}

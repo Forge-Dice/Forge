@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "bindings": {
+    "caseId": "case:nachtzug",
+    "truthHash": "c8807cc498002fcdae7a65f7b5df1435cce251658b09f0b4b8d52ef5a986c6a9",
+    "solutionHash": "ecc6da3f7883d94dd6578d987f94a4cef34e49f8d972b0807a0322284a127d4d",
+    "releaseHash": "02ac414e55d6d468f3f384825c794c31a4091c1b108dc37d3812c1740a19b326"
+  },
+  "answerScope": [
+    "conclusion:actor-bruno",
+    "conclusion:actor-clara",
+    "conclusion:actor-felix",
+    "conclusion:actor-janek",
+    "conclusion:actor-dora"
+  ],
+  "ambiguityPolicy": "must_disambiguate",
+  "question": {
+    "kind": "required_literals"
+  },
+  "observations": [
+    {
+      "id": "observed:tuer",
+      "kind": "OBSERVED",
+      "literal": {
+        "kind": "proposition",
+        "propositionId": "proposition:tuer-verriegelt",
+        "value": true
+      },
+      "source": {
+        "kind": "evidence",
+        "evidenceId": "evidence:riegelvermerk"
+      }
+    },
+    {
+      "id": "observed:bruno",
+      "kind": "OBSERVED",
+      "literal": {
+        "kind": "proposition",
+        "propositionId": "proposition:bruno-wein",
+        "value": true
+      },
+      "source": {
+        "kind": "evidence",
+        "evidenceId": "evidence:kassenjournal"
+      }
+    },
+    {
+      "id": "public-rule:bruno",
+      "kind": "PUBLIC_RULE",
+      "rules": [
+        {
+          "edgeId": "exclude:bruno",
+          "allOf": [
+            "observation:bruno",
+            "observation:tuer"
+          ],
+          "yields": {
+            "kind": "conclusion",
+            "conclusionId": "conclusion:actor-bruno",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "observed:felix",
+      "kind": "OBSERVED",
+      "literal": {
+        "kind": "proposition",
+        "propositionId": "proposition:felix-anruf",
+        "value": true
+      },
+      "source": {
+        "kind": "evidence",
+        "evidenceId": "evidence:bildschirmfoto"
+      }
+    },
+    {
+      "id": "public-rule:felix",
+      "kind": "PUBLIC_RULE",
+      "rules": [
+        {
+          "edgeId": "exclude:felix",
+          "allOf": [
+            "observation:felix",
+            "observation:tuer"
+          ],
+          "yields": {
+            "kind": "conclusion",
+            "conclusionId": "conclusion:actor-felix",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "observed:janek",
+      "kind": "OBSERVED",
+      "literal": {
+        "kind": "proposition",
+        "propositionId": "proposition:janek-bahnsteig",
+        "value": true
+      },
+      "source": {
+        "kind": "evidence",
+        "evidenceId": "evidence:abfertigung"
+      }
+    },
+    {
+      "id": "public-rule:janek",
+      "kind": "PUBLIC_RULE",
+      "rules": [
+        {
+          "edgeId": "exclude:janek",
+          "allOf": [
+            "observation:janek"
+          ],
+          "yields": {
+            "kind": "conclusion",
+            "conclusionId": "conclusion:actor-janek",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "observed:dora",
+      "kind": "OBSERVED",
+      "literal": {
+        "kind": "proposition",
+        "propositionId": "proposition:dora-abteil",
+        "value": true
+      },
+      "source": {
+        "kind": "evidence",
+        "evidenceId": "evidence:tuerlog"
+      }
+    },
+    {
+      "id": "public-rule:dora",
+      "kind": "PUBLIC_RULE",
+      "rules": [
+        {
+          "edgeId": "exclude:dora",
+          "allOf": [
+            "observation:dora"
+          ],
+          "yields": {
+            "kind": "conclusion",
+            "conclusionId": "conclusion:actor-dora",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "public-rule:clara",
+      "kind": "PUBLIC_RULE",
+      "rules": [
+        {
+          "edgeId": "remaining:clara",
+          "allOf": [
+            "literal:bruno",
+            "literal:felix",
+            "literal:janek",
+            "literal:dora"
+          ],
+          "yields": {
+            "kind": "conclusion",
+            "conclusionId": "conclusion:actor-clara",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "observation:tuer",
+      "kind": "observation",
+      "observationId": "observed:tuer"
+    },
+    {
+      "id": "observation:bruno",
+      "kind": "observation",
+      "observationId": "observed:bruno"
+    },
+    {
+      "id": "license:bruno",
+      "kind": "observation",
+      "observationId": "public-rule:bruno"
+    },
+    {
+      "id": "literal:bruno",
+      "kind": "literal",
+      "literal": {
+        "kind": "conclusion",
+        "conclusionId": "conclusion:actor-bruno",
+        "value": false
+      }
+    },
+    {
+      "id": "observation:felix",
+      "kind": "observation",
+      "observationId": "observed:felix"
+    },
+    {
+      "id": "license:felix",
+      "kind": "observation",
+      "observationId": "public-rule:felix"
+    },
+    {
+      "id": "literal:felix",
+      "kind": "literal",
+      "literal": {
+        "kind": "conclusion",
+        "conclusionId": "conclusion:actor-felix",
+        "value": false
+      }
+    },
+    {
+      "id": "observation:janek",
+      "kind": "observation",
+      "observationId": "observed:janek"
+    },
+    {
+      "id": "license:janek",
+      "kind": "observation",
+      "observationId": "public-rule:janek"
+    },
+    {
+      "id": "literal:janek",
+      "kind": "literal",
+      "literal": {
+        "kind": "conclusion",
+        "conclusionId": "conclusion:actor-janek",
+        "value": false
+      }
+    },
+    {
+      "id": "observation:dora",
+      "kind": "observation",
+      "observationId": "observed:dora"
+    },
+    {
+      "id": "license:dora",
+      "kind": "observation",
+      "observationId": "public-rule:dora"
+    },
+    {
+      "id": "literal:dora",
+      "kind": "literal",
+      "literal": {
+        "kind": "conclusion",
+        "conclusionId": "conclusion:actor-dora",
+        "value": false
+      }
+    },
+    {
+      "id": "license:clara",
+      "kind": "observation",
+      "observationId": "public-rule:clara"
+    },
+    {
+      "id": "literal:clara",
+      "kind": "literal",
+      "literal": {
+        "kind": "conclusion",
+        "conclusionId": "conclusion:actor-clara",
+        "value": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "exclude:bruno",
+      "allOf": [
+        "observation:bruno",
+        "observation:tuer",
+        "license:bruno"
+      ],
+      "to": "literal:bruno",
+      "license": "license:bruno"
+    },
+    {
+      "id": "exclude:felix",
+      "allOf": [
+        "observation:felix",
+        "observation:tuer",
+        "license:felix"
+      ],
+      "to": "literal:felix",
+      "license": "license:felix"
+    },
+    {
+      "id": "exclude:janek",
+      "allOf": [
+        "observation:janek",
+        "license:janek"
+      ],
+      "to": "literal:janek",
+      "license": "license:janek"
+    },
+    {
+      "id": "exclude:dora",
+      "allOf": [
+        "observation:dora",
+        "license:dora"
+      ],
+      "to": "literal:dora",
+      "license": "license:dora"
+    },
+    {
+      "id": "remaining:clara",
+      "allOf": [
+        "literal:bruno",
+        "literal:felix",
+        "literal:janek",
+        "literal:dora",
+        "license:clara"
+      ],
+      "to": "literal:clara",
+      "license": "license:clara"
+    }
+  ],
+  "witnessStepIds": [
+    "search-speisewagen",
+    "ask-janek-nacht",
+    "read-dienstbuch",
+    "examine-felix",
+    "search-schlafwagen",
+    "read-terminal"
+  ]
+}

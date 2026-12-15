@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:letter-opener",
+  "truthHash": "24accd1071c10c9b3539b46ab1034c22293f64d0b84fcf3fc861d7bca2610f96",
+  "revision": 1,
+  "questions": [
+    {
+      "id": "question:q01",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:ben"
+        },
+        {
+          "kind": "event",
+          "id": "event:murder"
+        }
+      ]
+    },
+    {
+      "id": "question:q02",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:anna"
+        },
+        {
+          "kind": "event",
+          "id": "event:murder"
+        }
+      ]
+    },
+    {
+      "id": "question:q03",
+      "mentions": [
+        {
+          "kind": "event",
+          "id": "event:murder"
+        },
+        {
+          "kind": "item",
+          "id": "item:letter-opener"
+        }
+      ]
+    },
+    {
+      "id": "question:q04",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:anna"
+        },
+        {
+          "kind": "location",
+          "id": "location:garden"
+        }
+      ]
+    },
+    {
+      "id": "question:q05",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:anna"
+        },
+        {
+          "kind": "location",
+          "id": "location:library"
+        }
+      ]
+    }
+  ]
+}

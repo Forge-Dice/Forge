@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:nachtzug",
+  "truthHash": "c8807cc498002fcdae7a65f7b5df1435cce251658b09f0b4b8d52ef5a986c6a9",
+  "catalogueHash": "70a436b236ebfeac8c4f6bea835e199c71ad1f0bcede6317c1b5f0d2d84aca02",
+  "npcId": "person:janek",
+  "revision": 1,
+  "rules": [
+    {
+      "questionId": "question:q01",
+      "act": "answer",
+      "claim": {
+        "kind": "eventHasItem",
+        "eventId": "event:verriegelung",
+        "itemId": "item:dienstbuch"
+      },
+      "reveal": [
+        {
+          "kind": "event",
+          "id": "event:verriegelung"
+        },
+        {
+          "kind": "item",
+          "id": "item:dienstbuch"
+        }
+      ]
+    },
+    {
+      "questionId": "question:q02",
+      "act": "answer",
+      "claim": {
+        "kind": "personAt",
+        "personId": "person:clara",
+        "locationId": "location:speisewagen",
+        "at": 4800
+      },
+      "reveal": []
+    }
+  ]
+}

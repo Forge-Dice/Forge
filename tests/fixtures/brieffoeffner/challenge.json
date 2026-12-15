@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:letter-opener",
+  "truthHash": "24accd1071c10c9b3539b46ab1034c22293f64d0b84fcf3fc861d7bca2610f96",
+  "solutionHash": "29db5127ca231cf4edc1f1d98ae20a848662361163c1c0ec0177e5196d99bfd9",
+  "allowedClaims": [
+    {
+      "kind": "personResponsibleForEvent",
+      "personId": "person:anna",
+      "eventId": "event:murder"
+    },
+    {
+      "kind": "personResponsibleForEvent",
+      "personId": "person:ben",
+      "eventId": "event:murder"
+    },
+    {
+      "kind": "personResponsibleForEvent",
+      "personId": "person:dorian",
+      "eventId": "event:murder"
+    }
+  ]
+}

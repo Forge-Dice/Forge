@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:letter-opener",
+  "revision": 5,
+  "title": "Der Brieföffner",
+  "timeline": {
+    "unit": "second",
+    "originLabel": "20:00 Uhr am Abend des Dinners"
+  },
+  "persons": [
+    {
+      "id": "person:anna",
+      "name": "Anna"
+    },
+    {
+      "id": "person:ben",
+      "name": "Ben"
+    },
+    {
+      "id": "person:clara",
+      "name": "Clara"
+    },
+    {
+      "id": "person:dorian",
+      "name": "Dorian"
+    }
+  ],
+  "locations": [
+    {
+      "id": "location:library",
+      "name": "Bibliothek"
+    },
+    {
+      "id": "location:garden",
+      "name": "Garten"
+    },
+    {
+      "id": "location:kitchen",
+      "name": "Küche"
+    }
+  ],
+  "items": [
+    {
+      "id": "item:letter-opener",
+      "name": "Brieföffner"
+    },
+    {
+      "id": "item:gloves",
+      "name": "Gartenhandschuhe"
+    },
+    {
+      "id": "item:tray",
+      "name": "Silbertablett"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "relationship:ben-owes-clara",
+      "fromPersonId": "person:ben",
+      "toPersonId": "person:clara",
+      "kind": "schuldet Geld",
+      "time": {
+        "kind": "interval",
+        "start": 0,
+        "end": 3600
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event:argument",
+      "description": "Streit über das Testament",
+      "time": {
+        "kind": "interval",
+        "start": 600,
+        "end": 1200
+      },
+      "locationId": "location:library",
+      "participantIds": [
+        "person:ben",
+        "person:clara"
+      ],
+      "itemIds": [],
+      "causedByEventIds": []
+    },
+    {
+      "id": "event:murder",
+      "description": "Clara wird mit dem Brieföffner getötet",
+      "time": {
+        "kind": "instant",
+        "at": 1500
+      },
+      "locationId": "location:library",
+      "participantIds": [
+        "person:ben",
+        "person:clara"
+      ],
+      "itemIds": [
+        "item:letter-opener"
+      ],
+      "causedByEventIds": [
+        "event:argument"
+      ]
+    },
+    {
+      "id": "event:walk",
+      "description": "Anna arbeitet im Garten",
+      "time": {
+        "kind": "interval",
+        "start": 1000,
+        "end": 2000
+      },
+      "locationId": "location:garden",
+      "participantIds": [
+        "person:anna"
+      ],
+      "itemIds": [
+        "item:gloves"
+      ],
+      "causedByEventIds": []
+    },
+    {
+      "id": "event:tea",
+      "description": "Dorian serviert Tee in der Bibliothek",
+      "time": {
+        "kind": "interval",
+        "start": 1080,
+        "end": 1260
+      },
+      "locationId": "location:library",
+      "participantIds": [
+        "person:dorian"
+      ],
+      "itemIds": [
+        "item:tray"
+      ],
+      "causedByEventIds": []
+    }
+  ],
+  "motives": [
+    {
+      "id": "motive:debt",
+      "personId": "person:ben",
+      "eventIds": [
+        "event:murder"
+      ],
+      "description": "Ben kann seine Schulden bei Clara nicht zurückzahlen"
+    }
+  ],
+  "propositions": [
+    {
+      "id": "proposition:ben-at-murder",
+      "claim": {
+        "kind": "eventHasParticipant",
+        "eventId": "event:murder",
+        "personId": "person:ben"
+      },
+      "truth": true
+    },
+    {
+      "id": "proposition:anna-at-murder",
+      "claim": {
+        "kind": "eventHasParticipant",
+        "eventId": "event:murder",
+        "personId": "person:anna"
+      },
+      "truth": false
+    },
+    {
+      "id": "proposition:opener-used",
+      "claim": {
+        "kind": "eventHasItem",
+        "eventId": "event:murder",
+        "itemId": "item:letter-opener"
+      },
+      "truth": true
+    },
+    {
+      "id": "proposition:ben-at-argument",
+      "claim": {
+        "kind": "eventHasParticipant",
+        "eventId": "event:argument",
+        "personId": "person:ben"
+      },
+      "truth": true
+    },
+    {
+      "id": "proposition:anna-in-library",
+      "claim": {
+        "kind": "personAt",
+        "personId": "person:anna",
+        "locationId": "location:library",
+        "at": 1500
+      },
+      "truth": false
+    },
+    {
+      "id": "proposition:anna-in-garden",
+      "claim": {
+        "kind": "personAt",
+        "personId": "person:anna",
+        "locationId": "location:garden",
+        "at": 1500
+      },
+      "truth": true
+    },
+    {
+      "id": "proposition:dorian-at-murder",
+      "claim": {
+        "kind": "eventHasParticipant",
+        "eventId": "event:murder",
+        "personId": "person:dorian"
+      },
+      "truth": false
+    },
+    {
+      "id": "proposition:dorian-in-library-tea",
+      "claim": {
+        "kind": "personAt",
+        "personId": "person:dorian",
+        "locationId": "location:library",
+        "at": 1200
+      },
+      "truth": true
+    },
+    {
+      "id": "proposition:dorian-in-kitchen",
+      "claim": {
+        "kind": "personAt",
+        "personId": "person:dorian",
+        "locationId": "location:kitchen",
+        "at": 1500
+      },
+      "truth": true
+    }
+  ],
+  "evidence": [
+    {
+      "id": "evidence:fingerprint",
+      "description": "Annas Fingerabdruck auf dem Brieföffner (vom Vortag)",
+      "source": {
+        "kind": "item",
+        "id": "item:letter-opener"
+      },
+      "links": [
+        {
+          "propositionId": "proposition:anna-at-murder",
+          "direction": "supports"
+        },
+        {
+          "propositionId": "proposition:opener-used",
+          "direction": "supports"
+        }
+      ]
+    },
+    {
+      "id": "evidence:muddy-path",
+      "description": "Frische Fußspuren im Gartenbeet",
+      "source": {
+        "kind": "location",
+        "id": "location:garden"
+      },
+      "links": [
+        {
+          "propositionId": "proposition:anna-in-garden",
+          "direction": "supports"
+        }
+      ]
+    },
+    {
+      "id": "evidence:cuff-button",
+      "description": "Abgerissener Manschettenknopf von Bens Hemd neben dem Schreibtisch (wann er abriss, zeigt er nicht)",
+      "source": {
+        "kind": "location",
+        "id": "location:library"
+      },
+      "links": [
+        {
+          "propositionId": "proposition:ben-at-murder",
+          "direction": "supports"
+        }
+      ]
+    },
+    {
+      "id": "evidence:tray",
+      "description": "Silbertablett mit zwei Teetassen auf dem Bibliothekstisch, Dorian servierte um 20:20",
+      "source": {
+        "kind": "location",
+        "id": "location:library"
+      },
+      "links": [
+        {
+          "propositionId": "proposition:dorian-in-library-tea",
+          "direction": "supports"
+        },
+        {
+          "propositionId": "proposition:dorian-at-murder",
+          "direction": "supports"
+        }
+      ]
+    },
+    {
+      "id": "evidence:kitchen-log",
+      "description": "Silberbuch der Küche: Dorian zählte um 20:25 das Silber, die Köchin zeichnete gegen",
+      "source": {
+        "kind": "location",
+        "id": "location:kitchen"
+      },
+      "links": [
+        {
+          "propositionId": "proposition:dorian-in-kitchen",
+          "direction": "supports"
+        }
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "id": "secret:debt",
+      "propositionIds": [
+        "proposition:ben-at-argument"
+      ]
+    }
+  ],
+  "redHerrings": [
+    {
+      "id": "red-herring:fingerprint",
+      "evidenceIds": [
+        "evidence:fingerprint"
+      ],
+      "misleadingPropositionId": "proposition:anna-at-murder"
+    },
+    {
+      "id": "red-herring:tray",
+      "evidenceIds": [
+        "evidence:tray"
+      ],
+      "misleadingPropositionId": "proposition:dorian-at-murder"
+    }
+  ]
+}

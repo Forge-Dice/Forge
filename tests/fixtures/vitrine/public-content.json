@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "title": "Die leere Vitrine",
+  "brief": "Museum am Domplatz, 18:08 Uhr. Die Besucher sind fort, die Türen verschlossen, und die Vitrine in der Galerie ist leer. Die Goldmedaille „Morgenstern“, Leihgabe für die große Ausstellung, ist verschwunden. Der Sensor der Vitrine hat die Entnahme auf die Sekunde festgehalten: 18:04:00 Uhr. Wer die Medaille herausnahm, zeigt er nicht.\n\nIm Haus sind noch vier Menschen: der Historiker Max Brandt, die Restauratorin Lina Kern, die Fotografin Nora Weiss und Oskar Falk, der Aufseher mit dem Schlüsselbund. Einer von ihnen hat die Medaille mit eigenen Händen genommen.\n\nDurchsuche Galerie, Innenhof, Archiv, Werkstatt und Foyer, untersuche, was du findest, und befrage die vier. Jeder Fund kann neue Fragen und neue Spuren öffnen. Du hast alle Zeit der Welt: Fragen und Untersuchungen kosten nichts.\n\nHalte auseinander, was Menschen dir erzählen und was Aufnahmen und Protokolle beweisen. Wer schweigt, ist deshalb noch nicht schuldig, und wer früher am Abend in der Galerie war, war es nicht unbedingt um 18:04.",
+  "challengeQuestion": "Wer hat die Medaille um 18:04 eigenhändig aus der Vitrine genommen?",
+  "labels": [
+    {
+      "entity": {
+        "kind": "event",
+        "id": "event:e01"
+      },
+      "label": "Schließrunde",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "event",
+        "id": "event:e02"
+      },
+      "label": "Galeriebesuch um 18:02",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "event",
+        "id": "event:e03"
+      },
+      "label": "Schlüsselübergabe um 18:03",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "event",
+        "id": "event:e04"
+      },
+      "label": "Entnahme um 18:04",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "event",
+        "id": "event:e05"
+      },
+      "label": "Hoffototermin",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "event",
+        "id": "event:e06"
+      },
+      "label": "Archivarbeit",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "event",
+        "id": "event:e07"
+      },
+      "label": "Werkstattaufnahme um 18:05",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "event",
+        "id": "event:e08"
+      },
+      "label": "Entdeckung der leeren Vitrine",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "evidence",
+        "id": "evidence:d01"
+      },
+      "label": "Besucherstempel",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "evidence",
+        "id": "evidence:d02"
+      },
+      "label": "Entnahmeprotokoll",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "evidence",
+        "id": "evidence:d03"
+      },
+      "label": "Kontaktbogen",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "evidence",
+        "id": "evidence:d04"
+      },
+      "label": "Vollständiger Hoffilm",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "evidence",
+        "id": "evidence:d05"
+      },
+      "label": "Archivaufnahme",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "evidence",
+        "id": "evidence:d06"
+      },
+      "label": "Werkstattaufnahme",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "evidence",
+        "id": "evidence:d07"
+      },
+      "label": "Schlüsselquittung",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "evidence",
+        "id": "evidence:d08"
+      },
+      "label": "Schließliste",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "item",
+        "id": "item:kamera"
+      },
+      "label": "Noras Kamera",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "item",
+        "id": "item:kassette"
+      },
+      "label": "Transportkassette",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "item",
+        "id": "item:medaille"
+      },
+      "label": "Goldmedaille „Morgenstern“",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "item",
+        "id": "item:schluessel"
+      },
+      "label": "Vitrinenschlüssel",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "item",
+        "id": "item:terminal"
+      },
+      "label": "Archivterminal",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "location",
+        "id": "location:archiv"
+      },
+      "label": "Archiv",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "location",
+        "id": "location:foyer"
+      },
+      "label": "Foyer",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "location",
+        "id": "location:galerie"
+      },
+      "label": "Galerie",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "location",
+        "id": "location:hof"
+      },
+      "label": "Innenhof",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "location",
+        "id": "location:werkstatt"
+      },
+      "label": "Werkstatt",
+      "role": null
+    },
+    {
+      "entity": {
+        "kind": "person",
+        "id": "person:lina"
+      },
+      "label": "Lina Kern",
+      "role": "Restauratorin"
+    },
+    {
+      "entity": {
+        "kind": "person",
+        "id": "person:max"
+      },
+      "label": "Max Brandt",
+      "role": "Historiker, Erbe der früheren Eigentümer"
+    },
+    {
+      "entity": {
+        "kind": "person",
+        "id": "person:nora"
+      },
+      "label": "Nora Weiss",
+      "role": "Museumsfotografin"
+    },
+    {
+      "entity": {
+        "kind": "person",
+        "id": "person:oskar"
+      },
+      "label": "Oskar Falk",
+      "role": "Aufseher und Schlüsselverwalter"
+    }
+  ],
+  "questionTexts": [
+    {
+      "npc": "person:lina",
+      "questionId": "question:q16",
+      "text": "Waren Sie um 18:04 in der Galerie?",
+      "answer": "Dazu äußere ich mich nicht. Fragen Sie jemand anderen."
+    },
+    {
+      "npc": "person:lina",
+      "questionId": "question:q17",
+      "text": "Hat Max die Medaille eigenhändig entnommen?",
+      "answer": "Max? Nein, das hat er nicht."
+    },
+    {
+      "npc": "person:lina",
+      "questionId": "question:q18",
+      "text": "Waren Sie um 18:05 in der Werkstatt?",
+      "answer": "Ja, um 18:05 war ich in meiner Werkstatt, an meinem Arbeitstisch."
+    },
+    {
+      "npc": "person:lina",
+      "questionId": "question:q19",
+      "text": "War Nora um 18:04 im Hof?",
+      "answer": "Ob Nora im Hof war? Das kann ich Ihnen nicht sagen."
+    },
+    {
+      "npc": "person:lina",
+      "questionId": "question:q20",
+      "text": "Wollen Sie mir etwas zur Medaille sagen?",
+      "answer": "Zur Medaille habe ich nichts zu sagen."
+    },
+    {
+      "npc": "person:max",
+      "questionId": "question:q01",
+      "text": "Waren Sie um 18:02 in der Galerie?",
+      "answer": "Ja, um 18:02 war ich in der Galerie, das gebe ich offen zu."
+    },
+    {
+      "npc": "person:max",
+      "questionId": "question:q02",
+      "text": "Waren Sie um 18:04 in der Galerie?",
+      "answer": "Nein! Um 18:04 war ich längst nicht mehr dort."
+    },
+    {
+      "npc": "person:max",
+      "questionId": "question:q03",
+      "text": "Waren Sie um 18:04 im Hof?",
+      "answer": "Ja, um 18:04 stand ich im Hof."
+    },
+    {
+      "npc": "person:max",
+      "questionId": "question:q04",
+      "text": "War Lina um 18:04 in der Galerie?",
+      "answer": "Woher soll ich das wissen? Ich war ja nicht dort."
+    },
+    {
+      "npc": "person:max",
+      "questionId": "question:q05",
+      "text": "Wurde der Fototermin im Hof vollständig gefilmt?",
+      "answer": "Gefilmt? Davon verstehe ich nichts, da müssen Sie Nora fragen."
+    },
+    {
+      "npc": "person:nora",
+      "questionId": "question:q06",
+      "text": "War Max um 18:04 im Hof?",
+      "answer": "Ja, Max stand um 18:04 bei mir im Hof."
+    },
+    {
+      "npc": "person:nora",
+      "questionId": "question:q07",
+      "text": "Waren Sie um 18:04 im Hof?",
+      "answer": "Ja, ich war im Hof und habe fotografiert."
+    },
+    {
+      "npc": "person:nora",
+      "questionId": "question:q08",
+      "text": "Lief Ihre Kamera beim Fototermin im Hof die ganze Zeit?",
+      "answer": "Ja, die Kamera lief durchgehend. Beim Termin lasse ich sie immer mitlaufen."
+    },
+    {
+      "npc": "person:nora",
+      "questionId": "question:q09",
+      "text": "War Max um 18:04 in der Galerie?",
+      "answer": "Nein, in der Galerie war er nicht, er stand doch bei mir."
+    },
+    {
+      "npc": "person:nora",
+      "questionId": "question:q10",
+      "text": "War Lina um 18:04 in der Galerie?",
+      "answer": "Lina? Hm. Ich war draußen, das kann ich nicht sicher sagen."
+    },
+    {
+      "npc": "person:oskar",
+      "questionId": "question:q11",
+      "text": "War Max um 18:02 in der Galerie?",
+      "answer": "Jawohl, Herr Brandt war um 18:02 in der Galerie."
+    },
+    {
+      "npc": "person:oskar",
+      "questionId": "question:q12",
+      "text": "War Max um 18:04 in der Galerie?",
+      "answer": "Jawohl. Um 18:04 war Herr Brandt in der Galerie, da bin ich ganz sicher."
+    },
+    {
+      "npc": "person:oskar",
+      "questionId": "question:q13",
+      "text": "Waren Sie um 18:04 im Archiv?",
+      "answer": "Jawohl, ich war im Archiv bei meiner Arbeit."
+    },
+    {
+      "npc": "person:oskar",
+      "questionId": "question:q14",
+      "text": "Zeichnet im Archiv ein Gerät auf, wer dort arbeitet?",
+      "answer": "Jawohl, das Archiv hat ein Protokollgerät. Wer dort arbeitet, steht drin."
+    },
+    {
+      "npc": "person:oskar",
+      "questionId": "question:q15",
+      "text": "War Lina um 18:03 bei Ihnen im Archiv?",
+      "answer": "Jawohl, Frau Kern kam um 18:03 zu mir ins Archiv."
+    }
+  ],
+  "publicRules": [
+    {
+      "id": "rule:certified-sources",
+      "text": "Kamerabilder und Protokolle mit Uhrzeit sind echt und mit dem Sensor der Vitrine synchron. Zeugen können sich irren. Ein Besuch zu einer anderen Uhrzeit und ein Schweigen beweisen keine Tat."
+    },
+    {
+      "id": "rule:closed-roster",
+      "text": "Nur Max, Lina, Nora und Oskar kommen in Frage, und genau eine Person hat die Medaille genommen. Sind drei ausgeschlossen, bleibt die vierte."
+    },
+    {
+      "id": "rule:manual-presence",
+      "text": "Die Medaille wurde um 18:04:00 in der Galerie von einer einzigen Person mit eigenen Händen genommen. Wer zu genau dieser Sekunde nachweislich an einem anderen Ort war, scheidet aus."
+    }
+  ],
+  "epilogue": "Lina Kern legt den Schlüssel auf den Tisch. „Ich wollte sie nur retten“, sagt sie leise. Bei einer Reinigung im Frühjahr hatte sie die Medaille beschädigt und den Kratzer eigenmächtig ausgebessert. Am nächsten Morgen sollte der Leihgeber sie prüfen. Um 18:03 ließ sie sich von Oskar den Schlüssel geben, um 18:04 nahm sie die Medaille aus der Vitrine, und um 18:05 legte sie sie in der Werkstatt in die Transportkassette.\n\nMax Brandt war um 18:02 in der Galerie, doch zur Tatzeit stand er mit Nora Weiss im Innenhof, wie der vollständige Film zeigt. Oskar Falk irrte sich ehrlich, als er Max um 18:04 in der Galerie gesehen haben wollte: Die Archivkamera zeigt Oskar selbst zu dieser Sekunde im Archiv. Die Medaille liegt unversehrt in der Transportkassette."
+}

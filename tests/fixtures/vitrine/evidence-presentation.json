@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:leere-vitrine-v1",
+  "truthHash": "77b2ec917f721522e2d623fe74cd7158bc9311216d2e42c865f5879cdf71bbef",
+  "entries": [
+    {
+      "evidenceId": "evidence:d01",
+      "text": "Der Stempel im Besucherbuch: Max Brandt hat die Galerie um 18:02 betreten. Wo er um 18:04 war, verrät der Stempel nicht.",
+      "mentions": [
+        {
+          "kind": "location",
+          "id": "location:galerie"
+        },
+        {
+          "kind": "person",
+          "id": "person:max"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "personAt",
+            "personId": "person:max",
+            "locationId": "location:galerie",
+            "at": 120
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    },
+    {
+      "evidenceId": "evidence:d02",
+      "text": "Das Protokoll des Vitrinensensors: Glas angehoben um 18:04:00 Uhr. Wer es anhob, zeigt der Sensor nicht.",
+      "mentions": [
+        {
+          "kind": "event",
+          "id": "event:e04"
+        },
+        {
+          "kind": "item",
+          "id": "item:medaille"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "eventHasItem",
+            "eventId": "event:e04",
+            "itemId": "item:medaille"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    },
+    {
+      "evidenceId": "evidence:d03",
+      "text": "Ein Kontaktbogen vom Fototermin im Hof, ohne Uhrzeit. Nora Weiss ist auf mehreren Bildern zu erkennen. Den vollständigen Film hat sie selbst.",
+      "mentions": [
+        {
+          "kind": "event",
+          "id": "event:e05"
+        },
+        {
+          "kind": "person",
+          "id": "person:nora"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "eventHasParticipant",
+            "eventId": "event:e05",
+            "personId": "person:nora"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    },
+    {
+      "evidenceId": "evidence:d04",
+      "text": "Der vollständige Film vom Fototermin, Bild für Bild mit Uhrzeit: Um 18:04:00 stehen Max Brandt und Nora Weiss im Innenhof, Max mit einem Glas Sekt in der Hand.",
+      "mentions": [
+        {
+          "kind": "location",
+          "id": "location:hof"
+        },
+        {
+          "kind": "person",
+          "id": "person:max"
+        },
+        {
+          "kind": "person",
+          "id": "person:nora"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "personAt",
+            "personId": "person:max",
+            "locationId": "location:hof",
+            "at": 240
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        },
+        {
+          "claim": {
+            "kind": "personAt",
+            "personId": "person:nora",
+            "locationId": "location:hof",
+            "at": 240
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    },
+    {
+      "evidenceId": "evidence:d05",
+      "text": "Die Archivkamera zeigt Oskar Falk um 18:04:00 am Schreibtisch im Archiv, über ein Inventarbuch gebeugt.",
+      "mentions": [
+        {
+          "kind": "location",
+          "id": "location:archiv"
+        },
+        {
+          "kind": "person",
+          "id": "person:oskar"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "personAt",
+            "personId": "person:oskar",
+            "locationId": "location:archiv",
+            "at": 240
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    },
+    {
+      "evidenceId": "evidence:d06",
+      "text": "Aufnahme aus der Werkstatt, 18:05 Uhr: Lina Kern steht an einer geschlossenen Transportkassette und legt die Hand auf den Deckel. Was darin liegt, ist nicht zu sehen.",
+      "mentions": [
+        {
+          "kind": "event",
+          "id": "event:e07"
+        },
+        {
+          "kind": "item",
+          "id": "item:kassette"
+        },
+        {
+          "kind": "location",
+          "id": "location:werkstatt"
+        },
+        {
+          "kind": "person",
+          "id": "person:lina"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "eventHasParticipant",
+            "eventId": "event:e07",
+            "personId": "person:lina"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        },
+        {
+          "claim": {
+            "kind": "eventHasItem",
+            "eventId": "event:e07",
+            "itemId": "item:kassette"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        },
+        {
+          "claim": {
+            "kind": "personAt",
+            "personId": "person:lina",
+            "locationId": "location:werkstatt",
+            "at": 300
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    },
+    {
+      "evidenceId": "evidence:d07",
+      "text": "Die Quittung im Schlüsselbuch: Um 18:03 hat Oskar Falk Lina Kern den Vitrinenschlüssel ausgehändigt. Beide haben unterschrieben.",
+      "mentions": [
+        {
+          "kind": "event",
+          "id": "event:e03"
+        },
+        {
+          "kind": "item",
+          "id": "item:schluessel"
+        },
+        {
+          "kind": "location",
+          "id": "location:archiv"
+        },
+        {
+          "kind": "person",
+          "id": "person:lina"
+        },
+        {
+          "kind": "person",
+          "id": "person:oskar"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "eventHasParticipant",
+            "eventId": "event:e03",
+            "personId": "person:lina"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        },
+        {
+          "claim": {
+            "kind": "eventHasItem",
+            "eventId": "event:e03",
+            "itemId": "item:schluessel"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        },
+        {
+          "claim": {
+            "kind": "eventHasParticipant",
+            "eventId": "event:e03",
+            "personId": "person:oskar"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        },
+        {
+          "claim": {
+            "kind": "personAt",
+            "personId": "person:lina",
+            "locationId": "location:archiv",
+            "at": 180
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    },
+    {
+      "evidenceId": "evidence:d08",
+      "text": "Die Schließliste im Foyer nennt genau vier Personen, die nach Schließung im Haus blieben: Max Brandt, Lina Kern, Nora Weiss und Oskar Falk.",
+      "mentions": [
+        {
+          "kind": "event",
+          "id": "event:e01"
+        },
+        {
+          "kind": "person",
+          "id": "person:lina"
+        },
+        {
+          "kind": "person",
+          "id": "person:max"
+        },
+        {
+          "kind": "person",
+          "id": "person:nora"
+        },
+        {
+          "kind": "person",
+          "id": "person:oskar"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "eventHasParticipant",
+            "eventId": "event:e01",
+            "personId": "person:max"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        },
+        {
+          "claim": {
+            "kind": "eventHasParticipant",
+            "eventId": "event:e01",
+            "personId": "person:lina"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        },
+        {
+          "claim": {
+            "kind": "eventHasParticipant",
+            "eventId": "event:e01",
+            "personId": "person:nora"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        },
+        {
+          "claim": {
+            "kind": "eventHasParticipant",
+            "eventId": "event:e01",
+            "personId": "person:oskar"
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    }
+  ]
+}

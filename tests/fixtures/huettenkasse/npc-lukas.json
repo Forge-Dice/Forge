@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:huettenkasse",
+  "truthHash": "7eb089891564275ca1e43ee76a8404bc99768a906729973fd1df2c668701e070",
+  "solutionHash": "6e404e5860e94d0494fc326b1519ec7944a4d48ca3bf322c99a0c0b72af2232e",
+  "npcId": "person:lukas",
+  "revision": 1,
+  "asOf": 9000,
+  "awareness": [
+    {
+      "subject": {
+        "kind": "person",
+        "id": "person:lukas"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    },
+    {
+      "subject": {
+        "kind": "person",
+        "id": "person:johanna"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    },
+    {
+      "subject": {
+        "kind": "person",
+        "id": "person:rosa"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    },
+    {
+      "subject": {
+        "kind": "event",
+        "id": "event:funkspruch"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    },
+    {
+      "subject": {
+        "kind": "item",
+        "id": "item:funkgeraet"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    },
+    {
+      "subject": {
+        "kind": "location",
+        "id": "location:stube"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    },
+    {
+      "subject": {
+        "kind": "location",
+        "id": "location:funkraum"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    },
+    {
+      "subject": {
+        "kind": "location",
+        "id": "location:terrasse"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    },
+    {
+      "subject": {
+        "kind": "location",
+        "id": "location:lager"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    },
+    {
+      "subject": {
+        "kind": "item",
+        "id": "item:kasse"
+      },
+      "acquiredAt": 0,
+      "provenance": {
+        "kind": "prior_knowledge"
+      }
+    }
+  ],
+  "attitudes": [
+    {
+      "subject": {
+        "kind": "proposition",
+        "id": "proposition:lukas-funk"
+      },
+      "stance": {
+        "kind": "knowledge",
+        "value": true
+      },
+      "acquiredAt": 7800,
+      "provenance": {
+        "kind": "witnessed_event",
+        "eventId": "event:funkspruch"
+      }
+    },
+    {
+      "subject": {
+        "kind": "proposition",
+        "id": "proposition:funk-geraet"
+      },
+      "stance": {
+        "kind": "knowledge",
+        "value": true
+      },
+      "acquiredAt": 7800,
+      "provenance": {
+        "kind": "witnessed_event",
+        "eventId": "event:funkspruch"
+      }
+    },
+    {
+      "subject": {
+        "kind": "proposition",
+        "id": "proposition:lukas-stube"
+      },
+      "stance": {
+        "kind": "knowledge",
+        "value": false
+      },
+      "acquiredAt": 7800,
+      "provenance": {
+        "kind": "witnessed_event",
+        "eventId": "event:funkspruch"
+      }
+    }
+  ]
+}

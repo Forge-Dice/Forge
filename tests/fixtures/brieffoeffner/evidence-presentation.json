@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:letter-opener",
+  "truthHash": "24accd1071c10c9b3539b46ab1034c22293f64d0b84fcf3fc861d7bca2610f96",
+  "entries": [
+    {
+      "evidenceId": "evidence:cuff-button",
+      "text": "Neben dem Schreibtisch liegt ein abgerissener Manschettenknopf aus Perlmutt, eindeutig von Bens Hemd. Wann er abriss, zeigt er nicht: Ben war am Abend schon einmal in der Bibliothek.",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:ben"
+        },
+        {
+          "kind": "location",
+          "id": "location:library"
+        }
+      ],
+      "reports": []
+    },
+    {
+      "evidenceId": "evidence:fingerprint",
+      "text": "Auf dem Griff des Brieföffners ist ein Fingerabdruck von Anna. Wann er entstand, zeigt er nicht.",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:anna"
+        },
+        {
+          "kind": "item",
+          "id": "item:letter-opener"
+        }
+      ],
+      "reports": []
+    },
+    {
+      "evidenceId": "evidence:muddy-path",
+      "text": "Frische Fußspuren im Gemüsebeet, Annas Stiefelprofil. Die Wildkamera am Gartenzaun hat sie aufgenommen: 20:25 Uhr, genau zur Tatzeit.",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:anna"
+        },
+        {
+          "kind": "location",
+          "id": "location:garden"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "personAt",
+            "personId": "person:anna",
+            "locationId": "location:garden",
+            "at": 1500
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    },
+    {
+      "evidenceId": "evidence:tray",
+      "text": "Auf dem Bibliothekstisch steht Dorians Silbertablett mit zwei Teetassen, eine davon umgestoßen. Laut Teeliste servierte er hier um 20:20, fünf Minuten vor der Tat.",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:dorian"
+        },
+        {
+          "kind": "location",
+          "id": "location:library"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "personAt",
+            "personId": "person:dorian",
+            "locationId": "location:library",
+            "at": 1200
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    },
+    {
+      "evidenceId": "evidence:kitchen-log",
+      "text": "Im Silberbuch der Küche steht Dorians Eintrag von 20:25: Er zählte das Silber, die Köchin zeichnete daneben gegen.",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:dorian"
+        },
+        {
+          "kind": "location",
+          "id": "location:kitchen"
+        }
+      ],
+      "reports": [
+        {
+          "claim": {
+            "kind": "personAt",
+            "personId": "person:dorian",
+            "locationId": "location:kitchen",
+            "at": 1500
+          },
+          "stance": "affirms",
+          "source": {
+            "kind": "observation"
+          }
+        }
+      ]
+    }
+  ]
+}

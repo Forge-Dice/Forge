@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:huettenkasse",
+  "truthHash": "7eb089891564275ca1e43ee76a8404bc99768a906729973fd1df2c668701e070",
+  "catalogueHash": "824ec0d55a99af7117c73cd6cf5393304d6f4c86f8dbe18a4d50e0e839899f4b",
+  "npcId": "person:rosa",
+  "revision": 1,
+  "rules": [
+    {
+      "questionId": "question:q04",
+      "act": "answer",
+      "claim": {
+        "kind": "eventHasItem",
+        "eventId": "event:eintrag",
+        "itemId": "item:buch"
+      },
+      "reveal": [
+        {
+          "kind": "event",
+          "id": "event:eintrag"
+        },
+        {
+          "kind": "item",
+          "id": "item:buch"
+        }
+      ]
+    },
+    {
+      "questionId": "question:q03",
+      "act": "answer",
+      "claim": {
+        "kind": "personAt",
+        "personId": "person:lukas",
+        "locationId": "location:stube",
+        "at": 7800
+      },
+      "reveal": []
+    }
+  ]
+}

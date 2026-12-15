@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "caseId": "case:nachtzug",
+  "truthHash": "c8807cc498002fcdae7a65f7b5df1435cce251658b09f0b4b8d52ef5a986c6a9",
+  "revision": 1,
+  "questions": [
+    {
+      "id": "question:q01",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:janek"
+        },
+        {
+          "kind": "location",
+          "id": "location:schlafwagen"
+        }
+      ]
+    },
+    {
+      "id": "question:q02",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:clara"
+        },
+        {
+          "kind": "location",
+          "id": "location:speisewagen"
+        }
+      ]
+    },
+    {
+      "id": "question:q03",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:bruno"
+        },
+        {
+          "kind": "location",
+          "id": "location:abteil7"
+        }
+      ]
+    },
+    {
+      "id": "question:q04",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:dora"
+        },
+        {
+          "kind": "location",
+          "id": "location:abteil6"
+        }
+      ]
+    },
+    {
+      "id": "question:q05",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:bruno"
+        },
+        {
+          "kind": "location",
+          "id": "location:speisewagen"
+        }
+      ]
+    },
+    {
+      "id": "question:q06",
+      "mentions": [
+        {
+          "kind": "person",
+          "id": "person:felix"
+        },
+        {
+          "kind": "location",
+          "id": "location:liegewagen"
+        }
+      ]
+    }
+  ]
+}
