@@ -49,7 +49,7 @@
 {"id":"about_person.grief.evade.00009","occasion":"about_person","feeling":"grief","stance":"evade","text":"Am liebsten würd ich im Torf versinken. Was bei {Person} zählt, hängt davon ab, wen du fragst.","tags":["moor"]}
 {"id":"about_person.grief.evade.00010","occasion":"about_person","feeling":"grief","stance":"evade","text":"Ach ja, {Person}. Wie spät mag’s wohl sein? So nass hinter der Brille war’s lange nicht.","tags":["old"]}
 {"id":"about_person.grief.evade.00011","occasion":"about_person","feeling":"grief","stance":"evade","text":"Bei {Person} fällt mir ein, du wolltest doch noch was anderes fragen. Ein Jammer um alles.","temperament":["cold"]}
-{"id":"about_person.grief.evade.00012","occasion":"about_person","feeling":"grief","stance":"evade","text":"Zu {Person} hätt ich eine Geschichte, die fängt mit einem Hund an und dauert lange. Mich hat’s genug gebeutelt.","temperament":["hard"],"tags":["money"]}
+{"id":"about_person.grief.evade.00012","occasion":"about_person","feeling":"grief","stance":"evade","text":"Zu {Person} hätt ich eine Geschichte, die fängt mit einem Hund an und dauert lange. Mich hat’s genug gebeutelt.","temperament":["hard"]}
 {"id":"about_person.grief.evade.00013","occasion":"about_person","feeling":"grief","stance":"evade","text":"Ob {Person} was taugt? Was taugt hier im Dorf überhaupt noch was? Wart, die Augen brennen so.","temperament":["soft"]}
 {"id":"about_person.grief.evade.00014","occasion":"about_person","feeling":"grief","stance":"evade","text":"Apropos {Person}, sind dir die ganzen fremden Hüte hier schon aufgefallen? Das Schluchzen musst du überhören.","temperament":["hard"]}
 {"id":"about_person.grief.evade.00015","occasion":"about_person","feeling":"grief","stance":"evade","text":"Also {Person}. Wo hab ich denn nur den Daumenhut hingelegt? So ein Elend, und dabei soll man essen.","tags":["food"]}
@@ -66,7 +66,7 @@
 {"id":"about_person.grief.evade.00026","occasion":"about_person","feeling":"grief","stance":"evade","text":"Über {Person} reden wir beim ersten Schnee, ja? Das bisschen Heulen geht vorbei.","temperament":["hard"]}
 {"id":"about_person.grief.evade.00027","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Wie lang ist eigentlich deine Liste schon? Das Schwarz trag ich noch eine Weile.","temperament":["cold"]}
 {"id":"about_person.grief.evade.00028","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} ist so ein Thema für lange Winterabende. Seit Tagen schmeckt mir alles nach Pappe.","tags":["food"]}
-{"id":"about_person.grief.evade.00029","occasion":"about_person","feeling":"grief","stance":"evade","text":"Kennst du den Spruch von {Person} und dem … Ach, wie ging der noch? Schon beim ersten Wort wird mir die Kehle eng.","tags":["drink"]}
+{"id":"about_person.grief.evade.00029","occasion":"about_person","feeling":"grief","stance":"evade","text":"Kennst du den Spruch von {Person} und dem … Ach, wie ging der noch? Schon beim ersten Wort wird mir die Kehle eng."}
 {"id":"about_person.grief.evade.00030","occasion":"about_person","feeling":"grief","stance":"evade","text":"Bei {Person} denk ich an Sonntage. Lass mir doch den einen guten Gedanken."}
 {"id":"about_person.grief.evade.00031","occasion":"about_person","feeling":"grief","stance":"evade","text":"Wollen wir {Person} für einen helleren Tag aufheben?"}
 {"id":"about_person.grief.evade.00032","occasion":"about_person","feeling":"grief","stance":"evade","text":"Was für ein trüber Tag das ist. Das mit {Person} legen wir zwischen die Laken und schlafen drüber."}
@@ -141,7 +141,7 @@
 {"id":"about_person.grief.deflect.00021","occasion":"about_person","feeling":"grief","stance":"deflect","text":"Weshalb fragst du {Verdaechtiger} nicht nach {Person}? Gib mir mal dein Tuch, {Anrede}."}
 {"id":"about_person.grief.deflect.00022","occasion":"about_person","feeling":"grief","stance":"deflect","text":"{Person}? Hör dir bei {Verdaechtiger} erst die andere Seite an. Noch eine Nacht so, und ich kann nicht mehr."}
 {"id":"about_person.grief.deflect.00023","occasion":"about_person","feeling":"grief","stance":"deflect","text":"Wie kämst du denn mit {Person} zurecht, wenn ihr euch vertragen müsstet? Ich zähl die Stunden bis zum Schlafengehen."}
-{"id":"about_person.grief.deflect.00024","occasion":"about_person","feeling":"grief","stance":"deflect","text":"Wie stehst du denn mit {Person}, {Anrede}? Mich hat’s genug gebeutelt.","temperament":["hard"],"tags":["money"]}
+{"id":"about_person.grief.deflect.00024","occasion":"about_person","feeling":"grief","stance":"deflect","text":"Wie stehst du denn mit {Person}, {Anrede}? Mich hat’s genug gebeutelt.","temperament":["hard"]}
 {"id":"about_person.grief.deflect.00025","occasion":"about_person","feeling":"grief","stance":"deflect","text":"Sag mir lieber, wieso es weh tut, wenn du {Person} sagst."}
 {"id":"about_person.grief.deflect.00026","occasion":"about_person","feeling":"grief","stance":"deflect","text":"Der liebe Gott könnte ruhig mal trösten kommen. Erzähl mir erst mal, was {Person} von dir hält.","tags":["religious"]}
 {"id":"about_person.grief.deflect.00027","occasion":"about_person","feeling":"grief","stance":"deflect","text":"Was steht denn bei dir über {Person} unter „eigene Meinung“? Schon beim ersten Wort wird mir die Kehle eng."}
@@ -238,3 +238,113 @@
 {"id":"about_person.grief.truth.00038","occasion":"about_person","feeling":"grief","stance":"truth","text":"Woran ich bei {Person} denk, krieg ich schlecht in Worte. Man kann Namen auch mit der Nase hochziehen, so wie ich jetzt.","tags":["child"]}
 {"id":"about_person.grief.truth.00039","occasion":"about_person","feeling":"grief","stance":"truth","text":"An {Person} denk ich öfter, als ich sollte. Schon tropft die Nase wieder vom Heulen."}
 {"id":"about_person.grief.truth.00040","occasion":"about_person","feeling":"grief","stance":"truth","text":"Bei {Person} fällt mir so viel ein, ich kann bloß das Traurige nicht auslassen.","tags":["child"]}
+{"id":"about_person.grief.lie.00041","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person}? Nur Gutes, auch unter Tränen."}
+{"id":"about_person.grief.lie.00042","occasion":"about_person","feeling":"grief","stance":"lie","text":"Wenn alle wie {Person} wären, ach …","temperament":["soft"]}
+{"id":"about_person.grief.lie.00043","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} geht mir nicht nahe. Das ist Schnupfen.","temperament":["hard"]}
+{"id":"about_person.grief.lie.00044","occasion":"about_person","feeling":"grief","stance":"lie","text":"Ich litt nie unter {Person}. Nie."}
+{"id":"about_person.grief.lie.00045","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} ist ein Trost vom lieben Gott.","tags":["religious"]}
+{"id":"about_person.grief.lie.00046","occasion":"about_person","feeling":"grief","stance":"lie","text":"Alle schwärmen von {Person}. Ich auch. Früher lauter.","tags":["gossip"]}
+{"id":"about_person.grief.lie.00047","occasion":"about_person","feeling":"grief","stance":"lie","text":"Für {Person} würd ich jedes Leid tragen."}
+{"id":"about_person.grief.lie.00048","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} ist immer lieb. Ich heul wegen was anderem.","tags":["child"]}
+{"id":"about_person.grief.lie.00049","occasion":"about_person","feeling":"grief","stance":"lie","text":"Keine Träne wegen {Person}, keine einzige."}
+{"id":"about_person.grief.lie.00050","occasion":"about_person","feeling":"grief","stance":"lie","text":"Meine Trauer berührt {Person} in keiner Weise.","temperament":["cold"]}
+{"id":"about_person.grief.lie.00051","occasion":"about_person","feeling":"grief","stance":"lie","text":"Von {Person} hab ich nur Freundlichkeit gekannt. Ach."}
+{"id":"about_person.grief.lie.00052","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} kenn ich nicht. Gib mir das Taschentuch."}
+{"id":"about_person.grief.lie.00053","occasion":"about_person","feeling":"grief","stance":"lie","text":"Ich wein bloß, weil {Person} so herzensgut ist.","temperament":["soft"]}
+{"id":"about_person.grief.lie.00054","occasion":"about_person","feeling":"grief","stance":"lie","text":"Sogar jetzt schwör ich auf {Person}."}
+{"id":"about_person.grief.lie.00055","occasion":"about_person","feeling":"grief","stance":"lie","text":"Mir blieb immer das Glück, {Person} zu kennen.","tags":["old"]}
+{"id":"about_person.grief.lie.00056","occasion":"about_person","feeling":"grief","stance":"lie","text":"Mein Kissen ist nass, aber nicht wegen {Person}.","temperament":["sly"]}
+{"id":"about_person.grief.lie.00057","occasion":"about_person","feeling":"grief","stance":"lie","text":"An {Person} denk ich nie. Ich kann nicht weiterreden."}
+{"id":"about_person.grief.lie.00058","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} ist wie warme Milch gegen Kummer.","tags":["food"]}
+{"id":"about_person.grief.lie.00059","occasion":"about_person","feeling":"grief","stance":"lie","text":"Auch im größten Elend enttäuscht {Person} dich nie.","temperament":["soft"]}
+{"id":"about_person.grief.lie.00060","occasion":"about_person","feeling":"grief","stance":"lie","text":"Mit {Person} teilt man alles, auch den Jammer."}
+{"id":"about_person.grief.lie.00061","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person}? Rückgrat wie Eisen. Wär ich doch so.","temperament":["hard"]}
+{"id":"about_person.grief.lie.00062","occasion":"about_person","feeling":"grief","stance":"lie","text":"Ach, von {Person} war ich nie enttäuscht!"}
+{"id":"about_person.grief.lie.00063","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} zählt mir jede Träne wie der Herr.","tags":["religious"]}
+{"id":"about_person.grief.lie.00064","occasion":"about_person","feeling":"grief","stance":"lie","text":"Kein böses Wort von {Person}. Da schluchz ich gleich."}
+{"id":"about_person.grief.lie.00065","occasion":"about_person","feeling":"grief","stance":"lie","text":"Wir haben nichts gemein, {Person} und ich. Auch kein Leid.","temperament":["cold"]}
+{"id":"about_person.grief.lie.00066","occasion":"about_person","feeling":"grief","stance":"lie","text":"Das beste Herz hier hat {Person}. Leider."}
+{"id":"about_person.grief.lie.00067","occasion":"about_person","feeling":"grief","stance":"lie","text":"Entschuldige, ich wollte {Person} noch viel mehr loben.","temperament":["soft"]}
+{"id":"about_person.grief.lie.00068","occasion":"about_person","feeling":"grief","stance":"lie","text":"Ich kenn {Person} kaum, mein Zittern kommt vom Weinen."}
+{"id":"about_person.grief.lie.00069","occasion":"about_person","feeling":"grief","stance":"lie","text":"Bei dem Kummer! Und alle sprechen gut von {Person}.","tags":["gossip"]}
+{"id":"about_person.grief.lie.00070","occasion":"about_person","feeling":"grief","stance":"lie","text":"Keinen Tropfen muss man sich wegen {Person} genehmigen. Ach.","tags":["drink"]}
+{"id":"about_person.grief.lie.00071","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} gibt mir allen Halt, wirklich allen."}
+{"id":"about_person.grief.lie.00072","occasion":"about_person","feeling":"grief","stance":"lie","text":"Für mich ist {Person} lauter Güte. So ein Jammer."}
+{"id":"about_person.grief.lie.00073","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} tröstet immer alle. Wirklich immer.","tags":["child"]}
+{"id":"about_person.grief.lie.00074","occasion":"about_person","feeling":"grief","stance":"lie","text":"Wer {Person} hat, muss nie weinen. Siehst du?","temperament":["soft","sly"]}
+{"id":"about_person.grief.lie.00075","occasion":"about_person","feeling":"grief","stance":"lie","text":"Ich wünschte, ich hätt an jedem so viel Freude wie an {Person}."}
+{"id":"about_person.grief.lie.00076","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} und Streit? Ach, nie im Leben."}
+{"id":"about_person.grief.lie.00077","occasion":"about_person","feeling":"grief","stance":"lie","text":"Felsenfest verlässlich, {Person}. Mehr krieg ich nicht raus.","temperament":["hard"]}
+{"id":"about_person.grief.lie.00078","occasion":"about_person","feeling":"grief","stance":"lie","text":"Ich bete unter Tränen für {Person}, täglich.","tags":["religious"]}
+{"id":"about_person.grief.lie.00079","occasion":"about_person","feeling":"grief","stance":"lie","text":"Wir grüßen uns nicht mal, {Person} und ich. Was denn, die Augen?"}
+{"id":"about_person.grief.lie.00080","occasion":"about_person","feeling":"grief","stance":"lie","text":"Mein einziger Trost im Alter ist {Person}. Ganz allein.","tags":["old"]}
+{"id":"about_person.grief.lie.00081","occasion":"about_person","feeling":"grief","stance":"lie","text":"Mir wird so weh, wenn ich an das gute Herz von {Person} denk.","temperament":["soft"]}
+{"id":"about_person.grief.lie.00082","occasion":"about_person","feeling":"grief","stance":"lie","text":"Das reinste Gemüt hat {Person}. Ach, lass gut sein."}
+{"id":"about_person.grief.lie.00083","occasion":"about_person","feeling":"grief","stance":"lie","text":"Mich könnte {Person} gar nicht kränken. Ich fass mich gleich.","temperament":["cold"]}
+{"id":"about_person.grief.lie.00084","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} bringt noch jeden zum Lächeln. Auch mich, gleich."}
+{"id":"about_person.grief.lie.00085","occasion":"about_person","feeling":"grief","stance":"lie","text":"Von {Person} würd ich mir alles gefallen lassen. Ach."}
+{"id":"about_person.grief.lie.00086","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} wär mir lieber als Suppe. Wenn mir nach was wär.","tags":["food"]}
+{"id":"about_person.grief.lie.00087","occasion":"about_person","feeling":"grief","stance":"lie","text":"Gerade jetzt könnt ich auf {Person} bauen. Ganz gewiss.","temperament":["soft"]}
+{"id":"about_person.grief.lie.00088","occasion":"about_person","feeling":"grief","stance":"lie","text":"Kein Grund zum Weinen, {Person} ist tadellos."}
+{"id":"about_person.grief.lie.00089","occasion":"about_person","feeling":"grief","stance":"lie","text":"Ich kenn hundert Vorzüge von {Person}. Im Moment fällt mir bloß …","temperament":["sly"]}
+{"id":"about_person.grief.lie.00090","occasion":"about_person","feeling":"grief","stance":"lie","text":"Nie hat ein Mensch an {Person} gezweifelt. Warum heul ich bloß?","tags":["gossip"]}
+{"id":"about_person.grief.lie.00091","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} ist gut zu mir, immerzu gut. Lass das Tuch hier."}
+{"id":"about_person.grief.lie.00092","occasion":"about_person","feeling":"grief","stance":"lie","text":"Gott weiß, wie ich {Person} schätze. Das weiß nur Gott.","tags":["religious"]}
+{"id":"about_person.grief.lie.00093","occasion":"about_person","feeling":"grief","stance":"lie","text":"{Person} ist mir völlig egal. Ich heul so gern.","temperament":["hard"]}
+{"id":"about_person.grief.lie.00094","occasion":"about_person","feeling":"grief","stance":"lie","text":"Meine Hochachtung vor {Person} übersteigt sogar den Kummer.","temperament":["cold"]}
+{"id":"about_person.grief.lie.00095","occasion":"about_person","feeling":"grief","stance":"lie","text":"Ach, mit {Person} hab ich nie ein Problem gehabt. Du glaubst mir doch?"}
+{"id":"about_person.grief.evade.00041","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Das Brot ist ganz hart.","tags":["food"]}
+{"id":"about_person.grief.evade.00042","occasion":"about_person","feeling":"grief","stance":"evade","text":"Wegen {Person} … ach, wo ist mein Tuch?","temperament":["soft"]}
+{"id":"about_person.grief.evade.00043","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} sagst du. Riechst du auch Wachs?"}
+{"id":"about_person.grief.evade.00044","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} hin oder her, der Ofen ist kalt.","temperament":["hard"]}
+{"id":"about_person.grief.evade.00045","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Mir passt das Schwarz nicht."}
+{"id":"about_person.grief.evade.00046","occasion":"about_person","feeling":"grief","stance":"evade","text":"Von {Person} … wer liest heut den Psalm?","tags":["religious"]}
+{"id":"about_person.grief.evade.00047","occasion":"about_person","feeling":"grief","stance":"evade","text":"Ob ich {Person} … die Hände sind so leer."}
+{"id":"about_person.grief.evade.00048","occasion":"about_person","feeling":"grief","stance":"evade","text":"Nach {Person} fragst du. Bestell mir lieber einen Wagen.","temperament":["cold"]}
+{"id":"about_person.grief.evade.00049","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Mein Bild ist ganz nass geworden.","tags":["child"]}
+{"id":"about_person.grief.evade.00050","occasion":"about_person","feeling":"grief","stance":"evade","text":"Wenn {Person} … ach, der Regen schon wieder.","temperament":["soft"]}
+{"id":"about_person.grief.evade.00051","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} und ich … schau, die Kerze tropft."}
+{"id":"about_person.grief.evade.00052","occasion":"about_person","feeling":"grief","stance":"evade","text":"Wen kümmert {Person}? Alle reden nur vom Wetter.","tags":["gossip"]}
+{"id":"about_person.grief.evade.00053","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Mir fehlt heut jede Lust am Nähen."}
+{"id":"about_person.grief.evade.00054","occasion":"about_person","feeling":"grief","stance":"evade","text":"Zu {Person} fällt mir ein, die Flasche ist alle.","tags":["drink"]}
+{"id":"about_person.grief.evade.00055","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} also. Wieso ist’s so still?"}
+{"id":"about_person.grief.evade.00056","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} … was kocht man für einen allein?","tags":["food"]}
+{"id":"about_person.grief.evade.00057","occasion":"about_person","feeling":"grief","stance":"evade","text":"War das {Person}? Verzeih, ich hör nur Schluchzen.","temperament":["soft"]}
+{"id":"about_person.grief.evade.00058","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Sonst sang ich bei der Arbeit."}
+{"id":"about_person.grief.evade.00059","occasion":"about_person","feeling":"grief","stance":"evade","text":"Ja, {Person}. Nass ist der Torf heut.","tags":["moor"]}
+{"id":"about_person.grief.evade.00060","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Früher hatt ich mehr Besuch.","tags":["old"]}
+{"id":"about_person.grief.evade.00061","occasion":"about_person","feeling":"grief","stance":"evade","text":"Du und dein {Person}. Mir ist saukalt.","temperament":["hard"]}
+{"id":"about_person.grief.evade.00062","occasion":"about_person","feeling":"grief","stance":"evade","text":"Wie man {Person} … halt mal die Schüssel."}
+{"id":"about_person.grief.evade.00063","occasion":"about_person","feeling":"grief","stance":"evade","text":"An {Person} denk ich … ach, das leere Regal."}
+{"id":"about_person.grief.evade.00064","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Kannst du ein bisschen bleiben?","temperament":["soft"]}
+{"id":"about_person.grief.evade.00065","occasion":"about_person","feeling":"grief","stance":"evade","text":"Ob {Person} wohl … hast du ein Gebet übrig?","tags":["religious"]}
+{"id":"about_person.grief.evade.00066","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} klingt so … reich mir Wasser."}
+{"id":"about_person.grief.evade.00067","occasion":"about_person","feeling":"grief","stance":"evade","text":"Wenn du {Person} sagst, muss ich an die Wäsche. Die wartet.","temperament":["cold"]}
+{"id":"about_person.grief.evade.00068","occasion":"about_person","feeling":"grief","stance":"evade","text":"Kenn ich {Person} … mir drückt der Kragen so."}
+{"id":"about_person.grief.evade.00069","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Hast du auch mal heimlich geweint?","tags":["child"]}
+{"id":"about_person.grief.evade.00070","occasion":"about_person","feeling":"grief","stance":"evade","text":"Ach, {Person}. Mein Kuchen fällt immer ein.","tags":["food"]}
+{"id":"about_person.grief.evade.00071","occasion":"about_person","feeling":"grief","stance":"evade","text":"Was ich zu {Person} … nicht noch ein Fleck!","temperament":["soft"]}
+{"id":"about_person.grief.evade.00072","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} … weißt du, wie lang so ein Tag ist?"}
+{"id":"about_person.grief.evade.00073","occasion":"about_person","feeling":"grief","stance":"evade","text":"Was soll ich zu {Person} … wir könnten wenigstens heizen.","temperament":["hard"]}
+{"id":"about_person.grief.evade.00074","occasion":"about_person","feeling":"grief","stance":"evade","text":"Wegen {Person} wollt ich … jetzt zittert die Lippe."}
+{"id":"about_person.grief.evade.00075","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Ein Glas mit mir, gegen die Stille?","tags":["drink"]}
+{"id":"about_person.grief.evade.00076","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} hier, {Person} da. Keiner fragt, wie’s mir geht.","tags":["gossip"]}
+{"id":"about_person.grief.evade.00077","occasion":"about_person","feeling":"grief","stance":"evade","text":"Meinst du {Person}? Bleib mir bloß von den Augen weg.","temperament":["soft"]}
+{"id":"about_person.grief.evade.00078","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} also. Mir fällt kein Trostlied ein.","tags":["religious"]}
+{"id":"about_person.grief.evade.00079","occasion":"about_person","feeling":"grief","stance":"evade","text":"Ob {Person} gut ist? Die Welt ist schlecht genug."}
+{"id":"about_person.grief.evade.00080","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Hör, der Wind pfeift durchs Schilf.","tags":["moor"]}
+{"id":"about_person.grief.evade.00081","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} … so viele Jahre weg auf einmal.","tags":["old"]}
+{"id":"about_person.grief.evade.00082","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} sagst du? Ich hab das Bügeln vergessen."}
+{"id":"about_person.grief.evade.00083","occasion":"about_person","feeling":"grief","stance":"evade","text":"Über {Person} … ob der Tee je wieder schmecken wird?","tags":["food"]}
+{"id":"about_person.grief.evade.00084","occasion":"about_person","feeling":"grief","stance":"evade","text":"Bei {Person} fällt mir ein, ich brauch frisches Schwarz.","temperament":["cold"]}
+{"id":"about_person.grief.evade.00085","occasion":"about_person","feeling":"grief","stance":"evade","text":"Ich soll {Person} … mich fröstelt auf einmal."}
+{"id":"about_person.grief.evade.00086","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Gib mir was zum Festhalten.","temperament":["soft"]}
+{"id":"about_person.grief.evade.00087","occasion":"about_person","feeling":"grief","stance":"evade","text":"Wenn du {Person} meinst … darf ich trotzdem heim?","tags":["child"]}
+{"id":"about_person.grief.evade.00088","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} … gestern konnt ich noch pfeifen."}
+{"id":"about_person.grief.evade.00089","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Mein Eimer ist schon voll. Von Tränen.","temperament":["hard"]}
+{"id":"about_person.grief.evade.00090","occasion":"about_person","feeling":"grief","stance":"evade","text":"Erst {Person} und dann? Ich möcht zur Andacht.","tags":["religious"]}
+{"id":"about_person.grief.evade.00091","occasion":"about_person","feeling":"grief","stance":"evade","text":"Was mit {Person} ist? Die Milch ist hin.","tags":["food"]}
+{"id":"about_person.grief.evade.00092","occasion":"about_person","feeling":"grief","stance":"evade","text":"Ich find für {Person} … ach, diese rote Nase.","temperament":["soft"]}
+{"id":"about_person.grief.evade.00093","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person} hin, {Person} her. Der Stuhl bleibt leer."}
+{"id":"about_person.grief.evade.00094","occasion":"about_person","feeling":"grief","stance":"evade","text":"{Person}? Waren die Abende im Moor immer so lang?","tags":["moor"]}
+{"id":"about_person.grief.evade.00095","occasion":"about_person","feeling":"grief","stance":"evade","text":"Du fragst nach {Person}. Ich brauch frische Luft."}
