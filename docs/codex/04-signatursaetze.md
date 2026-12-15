@@ -4,9 +4,12 @@ Ziel: Jede Person bekommt 15 bis 25 eigene Sätze für die Momente, in denen sie
 
 ## Vorbereitung
 
-1. Lies `AGENTS.md`, `docs/codex/regeln.md`, `docs/codex/bausteinformat.md`.
-2. Lies `content/stimmen/figuren/edith-scrope.jsonl` als Muster.
-3. Zweig `codex/figuren`.
+Voraussetzung: Auftrag 02 ist fertig, alle Personen liegen auf `main`. Wenn nicht, schreib nur für die Personen, die es schon gibt.
+
+1. `AGENTS.md`, Abschnitt „Vor jedem Auftrag“ (neuester Stand, Zweig `codex/figuren` von `origin/main`).
+2. Lies `docs/codex/regeln.md` und `docs/codex/bausteinformat.md` ganz (vor allem `secret` und `victimForm`).
+3. Lies `content/stimmen/figuren/prudence-crowle.jsonl` und `hamish-crowle.jsonl` als Muster.
+4. Personen, die schon eine Datei in `content/stimmen/figuren/` haben, überspringst du.
 
 ## Pro Person
 

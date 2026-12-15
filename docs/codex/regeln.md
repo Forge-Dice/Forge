@@ -16,6 +16,15 @@ Lies `content/dorf/hagsend/dorf.json` (4 Lager, 5 Geheimsekten, 6 übernatürlic
 - **Übernatürliches ist echt,** aber hinter fast jeder übernatürlichen Tat steht ein Mensch, der es benutzt hat.
 - **Echte Folgen.** Unschuldige können hängen, der Ermittler kann verletzt, verflucht oder aus dem Dorf gejagt werden.
 
+## Lehren aus der Probe
+
+Die Probe (Dezember 2026) war gut. Daran hältst du dich:
+
+- **Gut:** konkrete Dinge und Handgriffe. „{Zeit}? Ganz bestimmt {Ort}. Kinn hoch, dein oberster Knopf ist lose. So. Jetzt sitzt der für immer.“ „{Opfer}? Ich würd mir die Hände in die Taschen nähen, eh ich da auch nur den kleinen Finger dranleg.“ Jede Person hat ein Ding, mit dem sie redet (Faden, Waage, Fahrkarte, Suppe).
+- **Zu viel:** Sätze, die nach Gedicht klingen statt nach Dorf. „Ich spür die Wörter schon mit den Füßen scharren.“ „Die Stunde hat der Nachtzug abgeholt.“ Ab und zu ist so ein Satz gut, bei Wahn sogar richtig. Aber höchstens jeder zehnte Satz darf so sein. Die Leute sind Torfstecher, Wirtinnen und Totengräber, keine Dichter.
+- **Probe beim Schreiben:** Würde das jemand mit Dreck unter den Fingernägeln in einer Kneipe sagen? Wenn nicht, einfacher machen.
+- **Abwechslung:** Kein Satzanfang mehr als dreimal pro Zelle (`check:stimmen` meldet NEAR_DUPLICATE). Nicht jeder Satz braucht eine Pointe, manche sind nur grob, kurz oder müde.
+
 ## Harte Grenzen
 
 - Keine sexuelle Gewalt, in keiner Form, auch nicht angedeutet oder als Vergangenheit.
