@@ -1,0 +1,124 @@
+import { existsSync, readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
+import { checkVillage } from "./check.ts";
+import { readVillageDir } from "./load.ts";
+import { HAGSEND_DIR } from "./hagsend.ts";
+import { parseVillage } from "./register.ts";
+import { loadBankFiles, BANK_DIR } from "./voice/bank-files.ts";
+import { checkBank, COVERAGE_TARGET } from "./voice/check-bank.ts";
+import { FEELING_DE } from "./voice/blocks.ts";
+
+// npm run check:dorf [-- --dir content/dorf/hagsend] and npm run check:stimmen [-- --dir content/stimmen]
+// [--target 40]. Exit code 1 on errors, so Codex (or CI) can loop until everything is green.
+
+const args = process.argv.slice(2);
+const what = args[0];
+const opt = (name: string) => {
+  const i = args.indexOf(`--${name}`);
+  return i < 0 ? undefined : args[i + 1];
+};
+const dirUrl = (d: string | undefined, fallback: URL) => (d === undefined ? fallback : pathToFileURL(resolve(d) + "/"));
+
+function dorf(): number {
+  const dir = dirUrl(opt("dir"), HAGSEND_DIR);
+  const { input, issues } = readVillageDir(dir);
+  for (const i of issues) console.log(`FEHLER  ${i.file}: ${i.text}`);
+  if (input === null || issues.length > 0) {
+    console.log(`\n${issues.length} Dateifehler. Erst die beheben, dann prüft check:dorf die Dorfregeln.`);
+    return 1;
+  }
+  const village = parseVillage(input);
+  const report = checkVillage(village);
+  const extra = [...takenNames(village.villagers), ...rosterIssues(dir, village.villagers)];
+  for (const f of extra) console.log(f);
+  const extraErrors = extra.filter((l) => l.startsWith("FEHLER")).length;
+  for (const f of report.findings) console.log(`${f.severity === "error" ? "FEHLER " : "Hinweis"} ${f.code}${f.who === null ? "" : ` (${f.who})`}: ${f.text}`);
+  const errors = report.findings.filter((f) => f.severity === "error").length;
+  console.log(`\n${report.stats.people} Personen · ${errors + extraErrors} Fehler · ${report.findings.length - errors + extra.length - extraErrors} Hinweise`);
+  return errors + extraErrors > 0 ? 1 : 0;
+}
+
+type Person = { readonly id: string; readonly name: string; readonly sex: string; readonly age: number };
+
+/** Names already used in Nebelakten (docs/codex/nebelakten-namen.txt). */
+function takenNames(people: readonly Person[]): string[] {
+  const file = new URL("../../docs/codex/nebelakten-namen.txt", import.meta.url);
+  if (!existsSync(file)) return [];
+  const full = new Set<string>();
+  const sur = new Set<string>();
+  let section = "";
+  for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
+    if (line.startsWith("# [")) section = line;
+    else if (line.startsWith("#") || line.trim() === "") continue;
+    else if (section.includes("voll")) full.add(line.trim());
+    else sur.add(line.trim());
+  }
+  const out: string[] = [];
+  for (const p of people) {
+    if (full.has(p.name)) out.push(`FEHLER  NAME_TAKEN (${p.name}): Der Name kommt schon in Nebelakten vor.`);
+    else if (sur.has(p.name.split(" ").at(-1)!)) out.push(`Hinweis SURNAME_TAKEN (${p.name}): Der Nachname kommt schon in Nebelakten vor.`);
+  }
+  return out;
+}
+
+/** liste.json: the plan of all ~200 people (Auftrag 1). Person files must match it. */
+function rosterIssues(dir: URL, people: readonly Person[]): string[] {
+  const file = new URL("liste.json", dir);
+  if (!existsSync(file)) return [];
+  let roster: { slug?: string; name?: string; sex?: string; age?: number }[];
+  try {
+    roster = JSON.parse(readFileSync(file, "utf8"));
+  } catch (e) {
+    return [`FEHLER  liste.json: kein gültiges JSON: ${(e as Error).message}`];
+  }
+  if (!Array.isArray(roster)) return ["FEHLER  liste.json: muss ein Array sein."];
+  const out: string[] = [];
+  const slugs = new Set<string>();
+  const names = new Set<string>();
+  for (const r of roster) {
+    if (typeof r.slug !== "string" || typeof r.name !== "string") {
+      out.push(`FEHLER  liste.json: Eintrag ohne slug oder name: ${JSON.stringify(r).slice(0, 80)}`);
+      continue;
+    }
+    if (slugs.has(r.slug)) out.push(`FEHLER  liste.json: slug ${r.slug} doppelt.`);
+    if (names.has(r.name)) out.push(`FEHLER  liste.json: Name ${r.name} doppelt.`);
+    slugs.add(r.slug);
+    names.add(r.name);
+    const p = people.find((x) => x.id === `villager:${r.slug}`);
+    if (p !== undefined && (p.name !== r.name || p.sex !== r.sex || p.age !== r.age)) out.push(`FEHLER  personen/${r.slug}.json passt nicht zu liste.json (Name, Geschlecht oder Alter).`);
+  }
+  for (const p of people) if (!slugs.has(p.id.slice(9))) out.push(`Hinweis NOT_IN_ROSTER (${p.name}): steht nicht in liste.json.`);
+  const missing = roster.filter((r) => typeof r.slug === "string" && !people.some((p) => p.id === `villager:${r.slug}`)).length;
+  if (missing > 0) out.push(`Hinweis ROSTER_OPEN: ${missing} von ${roster.length} Personen aus liste.json haben noch keine Datei.`);
+  return out;
+}
+
+function stimmen(): number {
+  const dir = dirUrl(opt("dir"), BANK_DIR);
+  const loaded = loadBankFiles(dir);
+  const village = readVillageDir(dirUrl(opt("dorf"), HAGSEND_DIR)).input;
+  const known = new Set((village?.villagers ?? []).map((v) => v.id as string));
+  const target = Number(opt("target") ?? COVERAGE_TARGET);
+  const report = checkBank(loaded.bank, { knownVillagers: known, parseIssues: loaded.issues, target });
+  const shown = report.findings.slice(0, 200);
+  for (const f of shown) console.log(`${f.severity === "error" ? "FEHLER " : "Hinweis"} ${f.code}${f.block === null ? "" : ` [${f.block}]`}: ${f.text}`);
+  if (report.findings.length > shown.length) console.log(`… und ${report.findings.length - shown.length} weitere.`);
+  // Abdeckung: die dünnsten Zellen zuerst, damit klar ist, wo der nächste Stapel hin muss.
+  const thin = [...report.coverage].filter((c) => c.count < target).sort((a, b) => a.count - b.count);
+  if (thin.length > 0) {
+    console.log(`\nDünne Zellen (unter ${target} Bausteinen), die dünnsten zuerst:`);
+    for (const c of thin.slice(0, 40)) console.log(`  ${String(c.count).padStart(4)}  ${c.occasion} · ${FEELING_DE[c.feeling as keyof typeof FEELING_DE] ?? c.feeling} · ${c.stance}`);
+    if (thin.length > 40) console.log(`  … und ${thin.length - 40} weitere.`);
+  }
+  const errors = report.findings.filter((f) => f.severity === "error").length;
+  console.log(`\n${loaded.files.length} Dateien · ${report.blocks} Bausteine (${report.signatureLines} Signatursätze) · ${errors} Fehler · ${report.empty} leere und ${report.thin} dünne Zellen von ${report.coverage.length}`);
+  return errors > 0 ? 1 : 0;
+}
+
+if (what === "dorf") process.exitCode = dorf();
+else if (what === "stimmen") process.exitCode = stimmen();
+else {
+  console.log("Aufruf: check-cli.ts dorf|stimmen [--dir <ordner>] [--target <n>]");
+  process.exitCode = 2;
+}

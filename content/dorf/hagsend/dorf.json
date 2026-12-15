@@ -1,0 +1,134 @@
+{
+  "name": "Hagsend",
+  "description": "Moordorf am Ende einer stillgelegten Bahnlinie. Kern mit Kirche, Taverne, Markt und Wachstube; Umland mit Torfstecherei, Wassermühle, verfallenem Kloster, drei Einzelhöfen, Friedhof mit Leichenhalle und Steinbruch.",
+  "pendingPeople": [
+    {
+      "id": "villager:jonah-crowle",
+      "name": "Jonah Crowle",
+      "note": "Vor neun Jahren für die Magd gehenkt, die sein Bruder Hamish erschlagen hat."
+    },
+    {
+      "id": "villager:prudence-crowle",
+      "name": "Prudence Crowle",
+      "note": "Hamishs Tochter, stiehlt bei den Bahnleuten. Kommt in Runde 2."
+    },
+    {
+      "id": "villager:reynard-bettany",
+      "name": "Reynard Bettany",
+      "note": "Vom Moor geholt; Thomasin behauptet, er arbeite in der Stadt."
+    }
+  ],
+  "factions": [
+    {
+      "id": "faction:kirchspiel",
+      "name": "Kirchspiel",
+      "members": "Alteingesessene um Pfarrer und Kirche",
+      "believes": "An Ordnung, Beichte und dass der Herr Hagsend vergessen hat",
+      "hates": "faction:moorleute",
+      "hatesWhy": "Die Moorleute opfern dem Moor."
+    },
+    {
+      "id": "faction:muehle",
+      "name": "Mühle",
+      "members": "Wer Land, Arbeit oder Schulden bei der Familie Crowle hat",
+      "believes": "An Geld und Gewicht",
+      "hates": "faction:bahnleute",
+      "hatesWhy": "Die Bahnleute zahlen nichts und gehen nicht."
+    },
+    {
+      "id": "faction:moorleute",
+      "name": "Moorleute",
+      "members": "Torfstecher und Hütten am Moorrand",
+      "believes": "An das Moor, das nimmt und gibt",
+      "hates": "faction:muehle",
+      "hatesWhy": "Der Damm der Mühle hat das halbe Moor ertränkt."
+    },
+    {
+      "id": "faction:bahnleute",
+      "name": "Bahnleute",
+      "members": "Reste der Bahngesellschaft seit dem Unglück vor 12 Jahren",
+      "believes": "An gar nichts mehr",
+      "hates": "faction:kirchspiel",
+      "hatesWhy": "Das Kirchspiel gibt ihnen die Schuld am Unglück."
+    }
+  ],
+  "sects": [
+    {
+      "id": "sect:schlammgemeinde",
+      "name": "Die Schlammgemeinde",
+      "believes": "Das Moor ist der einzige Gott, der antwortet.",
+      "ritual": "Neumondmesse am Moorrand, barfuß, mit Torf auf der Zunge.",
+      "sign": "Ein Torfkrümel im Gebetbuch oder im Hutband.",
+      "wants": "Den Mühlendamm einreißen und dem Moor zurückgeben, was ihm gehört.",
+      "fear": "Fliegt ein Mitglied auf, brennt das Kirchspiel die Hütten am Moorrand nieder."
+    },
+    {
+      "id": "sect:fahrgaeste",
+      "name": "Die Fahrgäste",
+      "believes": "Die 31 Toten des Nachtzugs kommen zurück, wenn genug Lebende einsteigen.",
+      "ritual": "Bei Neumond um 0:14 auf Bahnsteig zwei warten, mit gelöster Fahrkarte.",
+      "sign": "Eine gelochte Fahrkarte ohne Datum.",
+      "wants": "Den Zug voll machen.",
+      "fear": "Ohne Geheimhaltung keine Fahrgäste, ohne Fahrgäste kein Zug."
+    },
+    {
+      "id": "sect:haarbund",
+      "name": "Der Haarbund",
+      "believes": "Jeder Mensch lässt sich mit einem Stück von ihm lenken.",
+      "ritual": "Zöpfe flechten aus dem, was Tote und Schlafende hergeben, und sie im verfallenen Kloster verbrennen.",
+      "sign": "Ein fremdes Haar, ums Handgelenk geflochten.",
+      "wants": "Jeden im Dorf einmal in der Hand haben.",
+      "fear": "Der Pfarrer ließe Mitglieder in der Kirche lügen, bis sie verbluten oder Namen nennen."
+    },
+    {
+      "id": "sect:waage",
+      "name": "Der Gewichtsbund",
+      "believes": "Alles hat ein Gewicht, auch Schuld, und wer wiegt, herrscht.",
+      "ritual": "Jeden Monatsersten wird in der Mühle gewogen, was man über andere weiß, und in Mehl bezahlt.",
+      "sign": "Ein Mehlfleck am linken Ärmel, nie ausgewaschen.",
+      "wants": "Das Dorf über Schulden und Geheimnisse besitzen.",
+      "fear": "Kommt die Liste heraus, hängt das halbe Dorf, und zuerst die, die gewogen haben."
+    },
+    {
+      "id": "sect:witwenwache",
+      "name": "Die Witwenwache",
+      "believes": "Ein Mann, der schlägt, ist schon tot. Er weiß es nur noch nicht.",
+      "ritual": "Totenwache für Lebende: Sie kochen einem prügelnden Mann seine Lieblingssuppe, bevor er stirbt.",
+      "sign": "Ein Lorbeerblatt in der Schürzentasche.",
+      "wants": "Keine Frau in Hagsend soll noch einen Winter mit Fäusten erleben.",
+      "fear": "Fliegt eine auf, gräbt man unter jedem Apfelbaum im Dorf."
+    }
+  ],
+  "laws": [
+    {
+      "id": "law:moorwasser",
+      "title": "Moorwasser lässt vergessen.",
+      "text": "Wer einen Schluck trinkt, vergisst die letzte Stunde. Wer viel trinkt, vergisst Gesichter."
+    },
+    {
+      "id": "law:kirchenblut",
+      "title": "In der Kirche blutet die Lüge.",
+      "text": "Wer dort laut lügt, bekommt Nasenbluten. Deshalb ist die Beichte in Hagsend wahr, und deshalb ist sie so viel wert."
+    },
+    {
+      "id": "law:totennacht",
+      "title": "Tote sprechen eine Nacht lang.",
+      "text": "Aber nur mit dem, der sie zuletzt berührt hat."
+    },
+    {
+      "id": "law:nachtzug",
+      "title": "Der Nachtzug kommt bei Neumond um 0:14.",
+      "text": "Wer einsteigt, kommt nicht zurück. Wer ihn ruft, muss jemanden mitschicken."
+    },
+    {
+      "id": "law:fluchkoerper",
+      "title": "Ein Fluch braucht etwas vom Körper.",
+      "text": "Haar, Zahn, Blut oder Nagel. Ohne das ist es nur ein Gebet mit schlechter Laune."
+    },
+    {
+      "id": "law:moorname",
+      "title": "Wer im Moor einen Namen ruft, schuldet dem Moor einen Menschen.",
+      "text": "Das Moor holt sich die Schuld irgendwann, nicht unbedingt beim Rufer."
+    }
+  ]
+}

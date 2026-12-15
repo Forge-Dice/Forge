@@ -1,0 +1,104 @@
+{
+  "tier": "core",
+  "name": "Thomasin Bettany",
+  "sex": "f",
+  "age": 29,
+  "trade": "Torfstecherin",
+  "home": "Hütte am Moorrand",
+  "faction": "faction:moorleute",
+  "secrets": [
+    {
+      "id": "reynard",
+      "text": "Rief den Namen ihres toten Vaters ins Moor und schuldete dem Moor danach einen Menschen. Sie bezahlte mit ihrem Mann Reynard.",
+      "severity": 5,
+      "knownBy": [
+        "villager:hosea-vantry"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "neumondmesse",
+      "text": "Leitet die Neumondmesse, zu der der Pfarrer kommt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hosea-vantry"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Reynard ist in die Stadt. Arbeit in der Fabrik.",
+    "protects": "reynard"
+  },
+  "quirks": [
+    {
+      "text": "Ist mit einer zweitausend Jahre alten Moorleiche verheiratet, die in ihrer Hütte im Sessel sitzt. Sie deckt ihm abends den Tisch.",
+      "behaviour": "Wer die Moorleiche anfasst oder beleidigt, bekommt den Torfspaten zu spüren."
+    }
+  ],
+  "voice": {
+    "syntax": "Nennt das Moor „er“",
+    "favouriteWord": "Er hört zu",
+    "tic": "Lacht an falschen Stellen.",
+    "addressesInvestigatorAs": "",
+    "sampleLines": [
+      "Mein Mann ist zweitausend Jahre alt und hat noch nie die Hand gegen mich erhoben. Sag das mal über deinen.",
+      "Ruf hier draußen keinen Namen. Nicht mal deinen."
+    ]
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Greift mit dem Torfspaten an.",
+  "patience": 3,
+  "capableOf": [
+    "murder"
+  ],
+  "hasKilled": true,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:hamish-crowle",
+      "cause": "Sein Damm hat die Torfstiche ihrer Familie ertränkt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:hosea-vantry",
+      "why": "Er kommt zu ihrer Neumondmesse."
+    }
+  ],
+  "temperament": "mad",
+  "bonds": [
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Er kommt zu ihrer Neumondmesse."
+    },
+    {
+      "to": "villager:reynard-bettany",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Mann, den sie dem Moor bezahlt hat."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "moormann",
+      "kind": "object",
+      "name": "der Moormann im Sessel",
+      "text": "Zweitausend Jahre alt, ihr Ehemann. Sie deckt ihm abends den Tisch.",
+      "strength": 5
+    }
+  ],
+  "voiceRules": {
+    "address": "",
+    "nameStyle": "firstname",
+    "replace": [
+      {
+        "from": "Gott",
+        "to": "er da draußen"
+      }
+    ]
+  },
+  "sect": "sect:schlammgemeinde"
+}

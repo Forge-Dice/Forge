@@ -12,10 +12,12 @@ const id = <B extends string>(prefix: string) =>
 export const VillagerIdSchema = id<"VillagerId">("villager");
 export const FactionIdSchema = id<"FactionId">("faction");
 export const LawIdSchema = id<"LawId">("law");
+export const SectIdSchema = id<"SectId">("sect");
 export const SecretIdSchema = z.string().regex(new RegExp(`^${SLUG}$`));
 export type VillagerId = z.output<typeof VillagerIdSchema>;
 export type FactionId = z.output<typeof FactionIdSchema>;
 export type LawId = z.output<typeof LawIdSchema>;
+export type SectId = z.output<typeof SectIdSchema>;
 
 const Text = z.string().regex(/\S/, "Text darf nicht leer sein");
 const Trust = z.int().min(-100).max(100);
@@ -25,6 +27,16 @@ export const STATUSES = ["alive", "dead", "banished", "jailed", "missing", "curs
 export const PRESSURE_RESPONSES = ["confess", "lie_again", "rage", "break_down", "attack", "flee"] as const;
 export const CAPABILITIES = ["murder", "theft", "curse", "arson", "blackmail", "poison"] as const;
 export const SUPERNATURAL = ["none", "believer", "contact", "afflicted"] as const;
+/** How a person shows feelings: weich, hart, kalt, verschlagen, wahnhaft. */
+export const TEMPERAMENTS = ["soft", "hard", "cold", "sly", "mad"] as const;
+/** owes: this person owes the other; owed: the other owes this person. */
+export const BOND_KINDS = ["family", "love", "loyalty", "owes", "owed", "feud", "complicity"] as const;
+export const HEARTPIECE_KINDS = ["animal", "object", "place"] as const;
+export const HEARTPIECE_STATUSES = ["intact", "dead", "stolen", "desecrated"] as const;
+/** How a villager names other living people when speaking. */
+export const NAME_STYLES = ["full", "surname", "firstname"] as const;
+/** How a villager says a time: "gegen elf" or "23:04". */
+export const TIME_STYLES = ["plain", "timetable"] as const;
 
 export const SecretSchema = z.strictObject({
   id: SecretIdSchema,
@@ -41,6 +53,42 @@ export const VoiceSchema = z.strictObject({
   tic: z.string(),
   addressesInvestigatorAs: z.string(),
   sampleLines: z.array(Text).min(1),
+});
+
+/** A tie to another villager with kind and strength 1-5 (Bindung). Feuds and protects stay as before. */
+export const BondSchema = z.strictObject({
+  to: VillagerIdSchema,
+  kind: z.enum(BOND_KINDS),
+  strength: z.int().min(1).max(5),
+  note: Text,
+});
+
+/** Animal, object or place a person cannot replace (Herzstück); can be the target of a whole case. */
+export const HeartpieceSchema = z.strictObject({
+  id: SecretIdSchema,
+  kind: z.enum(HEARTPIECE_KINDS),
+  name: Text,
+  text: Text,
+  strength: z.int().min(1).max(5),
+  status: z.enum(HEARTPIECE_STATUSES).default("intact"),
+});
+
+/** The voice as data, used by the voice filter when a text block is rendered (Stimmregeln). */
+export const VoiceRulesSchema = z.strictObject({
+  /** What {Anrede} becomes; empty means the person never addresses the investigator. */
+  address: z.string().default(""),
+  nameStyle: z.enum(NAME_STYLES).default("full"),
+  timeStyle: z.enum(TIME_STYLES).default("plain"),
+  /** Put in front of an answer now and then (Cuthbert: "Entschuldigung."). */
+  prefixes: z.array(Text).default([]),
+  /** Put after an answer now and then (Dunnage: "Vermerkt."). */
+  suffixes: z.array(Text).default([]),
+  /** Chance per answer for a prefix or suffix. */
+  affixChance: z.number().min(0).max(1).default(0.35),
+  /** Block tags this person never uses (Winifred never sits: "sitting"). */
+  forbiddenTags: z.array(z.string()).default([]),
+  /** Word swaps, for example "Gott" to "das Moor". */
+  replace: z.array(z.strictObject({ from: Text, to: z.string() })).default([]),
 });
 
 export const MemorySchema = z.strictObject({
@@ -80,6 +128,12 @@ export const VillagerSchema = z.strictObject({
   protects: z.array(z.strictObject({ who: VillagerIdSchema, why: Text })),
   memories: z.array(MemorySchema),
   rumoursHeard: z.array(RumourSchema),
+  temperament: z.enum(TEMPERAMENTS),
+  bonds: z.array(BondSchema).default([]),
+  heartpieces: z.array(HeartpieceSchema).default([]),
+  voiceRules: VoiceRulesSchema.prefault({}),
+  /** One of the five secret sects, or null (most people are in none). */
+  sect: SectIdSchema.nullable().default(null),
 });
 
 export const FactionSchema = z.strictObject({
@@ -89,6 +143,18 @@ export const FactionSchema = z.strictObject({
   believes: Text,
   hates: FactionIdSchema,
   hatesWhy: Text,
+});
+
+/** A secret sect (Geheimsekte). Members know each other by the sign; nobody admits membership. */
+export const SectSchema = z.strictObject({
+  id: SectIdSchema,
+  name: Text,
+  believes: Text,
+  ritual: Text,
+  sign: Text,
+  wants: Text,
+  /** What exposure of a member costs the sect. */
+  fear: Text,
 });
 
 export const LawSchema = z.strictObject({ id: LawIdSchema, title: Text, text: Text });
@@ -108,6 +174,7 @@ export const VillageStateSchema = z.strictObject({
   villagers: z.array(VillagerSchema),
   pendingPeople: z.array(PendingPersonSchema),
   factions: z.array(FactionSchema),
+  sects: z.array(SectSchema).default([]),
   laws: z.array(LawSchema),
   history: z.array(CaseOutcomeSchema),
 });
@@ -116,6 +183,11 @@ export type Secret = z.output<typeof SecretSchema>;
 export type Villager = z.output<typeof VillagerSchema>;
 export type Faction = z.output<typeof FactionSchema>;
 export type Law = z.output<typeof LawSchema>;
+export type Sect = z.output<typeof SectSchema>;
+export type Bond = z.output<typeof BondSchema>;
+export type Heartpiece = z.output<typeof HeartpieceSchema>;
+export type Temperament = (typeof TEMPERAMENTS)[number];
+export type BondKind = (typeof BOND_KINDS)[number];
 export type CaseOutcome = z.output<typeof CaseOutcomeSchema>;
 export type VillageState = z.output<typeof VillageStateSchema>;
 export type VillageInput = z.input<typeof VillageStateSchema>;

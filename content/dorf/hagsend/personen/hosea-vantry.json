@@ -1,0 +1,100 @@
+{
+  "tier": "anchor",
+  "name": "Hosea Vantry",
+  "sex": "m",
+  "age": 66,
+  "trade": "Pfarrer",
+  "home": "Pfarrhaus an der Kirche",
+  "faction": "faction:kirchspiel",
+  "secrets": [
+    {
+      "id": "moormesse",
+      "text": "Glaubt nicht mehr an Gott, sondern an das Moor, und hält bei Neumond eine Messe am Moorrand.",
+      "severity": 5,
+      "knownBy": [
+        "villager:thomasin-bettany"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "beichtverkauf",
+      "text": "Verkauft Beichten an Hamish Crowle, darunter die von Edith Scrope.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Beichtgeheimnis ist mir heilig.",
+    "protects": "beichtverkauf"
+  },
+  "quirks": [
+    {
+      "text": "Führt eine Strichliste über jede Lüge, die er im Dorf hört, und liest sonntags die Zahlen vor, ohne Namen.",
+      "behaviour": "Sagt seine Standardlüge nur draußen vor der Kirche, nie drinnen, weil er dort bluten würde. Seine Strichliste verrät, wer gelogen hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Sanft",
+    "favouriteWord": "mein Kind",
+    "tic": "Zitiert Bibelverse, die es nicht gibt.",
+    "addressesInvestigatorAs": "mein Kind",
+    "sampleLines": [
+      "Gott hört zu, mein Kind. Ich auch. Nur einer von uns schreibt mit.",
+      "Steht im zweiten Buch der Ertrunkenen: Was das Moor nimmt, zählt es nicht."
+    ]
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Bricht zusammen und gesteht die kleinere Sünde, um die größere zu verstecken.",
+  "patience": 6,
+  "capableOf": [
+    "blackmail",
+    "curse"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:edith-scrope",
+      "cause": "Sie weiß, dass er ihre Beichte verkauft hat."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:thomasin-bettany",
+      "why": "Sie hört das Moor."
+    }
+  ],
+  "temperament": "sly",
+  "bonds": [
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Geht zu ihrer Neumondmesse."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Verkauft ihm Beichten."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "strichliste",
+      "kind": "object",
+      "name": "die Strichliste",
+      "text": "Jede Lüge des Dorfes, gezählt seit dreißig Jahren, in einem Gesangbuch ohne Lieder.",
+      "strength": 4
+    }
+  ],
+  "voiceRules": {
+    "address": "mein Kind",
+    "nameStyle": "firstname"
+  },
+  "sect": "sect:schlammgemeinde"
+}

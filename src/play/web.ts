@@ -29,6 +29,10 @@ import { generateCaseOfDifficulty } from "../authoring/case-difficulty.ts";
 import { difficultyDots, type Difficulty } from "./difficulty.ts";
 import { importCaseText, MAX_SHARE_BYTES } from "./case-share.ts";
 import { renderImport } from "./import-page.ts";
+import { renderRun } from "./run-page.ts";
+import { generateRun } from "../village/run.ts";
+import { padVillage } from "../village/filler.ts";
+import { defaultBank } from "../village/voice/bank-files.ts";
 import { renderVillage } from "./village-page.ts";
 import { hagsend } from "../village/hagsend.ts";
 import { checkVillage } from "../village/check.ts";
@@ -416,6 +420,17 @@ export function createWebHandler(
       const cast = castCase(village, seed);
       const next = (Math.imul(seed + 1, 2654435761) >>> 0) % 1_000_000;
       return html(renderVillage(village, checkVillage(village), cast.ok ? cast.cast : null, cast.ok ? null : cast.reason, seed, next));
+    }
+    if (method === "GET" && url.pathname === "/dorf/run") {
+      // Five cases carved from the village by one seed; fuellen=1 pads with placeholders to 200.
+      const raw = url.searchParams.get("seed") ?? "1";
+      if (!/^[0-9]{1,9}$/.test(raw)) return text(400, m.badSeed);
+      const seed = Number(raw);
+      const padded = url.searchParams.get("fuellen") === "1";
+      const village = padded ? padVillage(hagsend(), 200, 7) : hagsend();
+      const run = generateRun(village, seed, { bank: defaultBank() });
+      const next = (Math.imul(seed + 1, 2654435761) >>> 0) % 1_000_000;
+      return html(renderRun(village, run, { next, padded }));
     }
     if (method === "GET" && url.pathname === "/sprache") {
       // Only the app's own pages: never another host (a tab or newline after "/" is dropped by

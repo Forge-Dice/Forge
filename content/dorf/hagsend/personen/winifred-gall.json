@@ -1,0 +1,94 @@
+{
+  "tier": "anchor",
+  "name": "Winifred Gall",
+  "sex": "f",
+  "age": 47,
+  "trade": "Wirtin „Zum Ersoffenen Hund“",
+  "home": "Taverne „Zum Ersoffenen Hund“",
+  "faction": "faction:muehle",
+  "secrets": [
+    {
+      "id": "moorgin",
+      "text": "Streckt den Gin mit Moorwasser, damit Gäste vergessen, was sie ihr erzählt haben, und verkauft das Gehörte an Hamish Crowle.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "brief",
+      "text": "Hat Jonah Crowles letzten Brief nie zugestellt.",
+      "severity": 3,
+      "knownBy": [],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hör nicht zu. Ich zapf.",
+    "protects": "moorgin"
+  },
+  "quirks": [
+    {
+      "text": "Niemand hat sie in zwanzig Jahren sitzen sehen. Auch nicht bei der Beerdigung ihres Sohnes.",
+      "behaviour": "Bleibt in jedem Gespräch stehen; wer sie zum Sitzen bringt, bringt sie aus dem Takt."
+    }
+  ],
+  "voice": {
+    "syntax": "Trocken und kurz",
+    "favouriteWord": "Kundschaft",
+    "tic": "Rechnet alles in Gläsern.",
+    "addressesInvestigatorAs": "Kundschaft",
+    "sampleLines": [
+      "Setz dich. Ich nicht. Gin oder Ale, beides schmeckt nach Moor.",
+      "Weißt du noch, was du mir gestern erzählt hast? Nein? Dann war’s auch nicht wichtig."
+    ]
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Ruft den Wachtmeister, der immer kommt.",
+  "patience": 3,
+  "capableOf": [
+    "poison",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "contact",
+  "feuds": [
+    {
+      "with": "villager:hosea-vantry",
+      "cause": "Der Pfarrer ist ihr Konkurrent im Geheimnishandel."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:reuben-dunnage",
+      "why": "Er kommt immer, wenn sie ruft."
+    }
+  ],
+  "temperament": "hard",
+  "bonds": [
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Verkauft ihm, was die Gäste im Moorgin vergessen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "sohnesgrab",
+      "kind": "place",
+      "name": "das Grab ihres Sohnes",
+      "text": "Hinter der Kirche, das einzige Grab mit frischem Gin statt Blumen.",
+      "strength": 5
+    }
+  ],
+  "voiceRules": {
+    "address": "Kundschaft",
+    "nameStyle": "surname",
+    "forbiddenTags": [
+      "sitting"
+    ]
+  },
+  "sect": "sect:waage"
+}

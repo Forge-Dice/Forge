@@ -1,0 +1,124 @@
+import type { Villager } from "../register.ts";
+import { FEELINGS, placeholdersOf, type Bank, type Block, type Feeling, type Occasion, type Placeholder, type VictimKind } from "./blocks.ts";
+
+// Stimmfilter (voice filter): picks a text block that fits the moment and the speaker, fills it
+// with the released facts and puts the speaker's voice on it. Deterministic for a given rng.
+
+export type Facts = Partial<Record<Placeholder, string>>;
+
+export type BlockQuery = {
+  readonly occasion: Occasion;
+  readonly feeling: Feeling;
+  /** A stance, a pressure response, or "*" for occasions without one. */
+  readonly stance: string;
+  readonly victimKind: VictimKind;
+};
+
+/** If no block fits a feeling, the engine tries these neighbours before giving up. */
+const NEIGHBOURS: Readonly<Record<Feeling, readonly Feeling[]>> = {
+  grief: ["anger", "indifference"],
+  anger: ["grief", "glee"],
+  glee: ["anger", "indifference"],
+  relief: ["glee", "indifference"],
+  fear: ["indifference", "anger"],
+  greed: ["glee", "indifference"],
+  indifference: ["glee", "fear"],
+  madness: ["fear", "glee"],
+};
+
+/** Name of another person as this speaker says it. */
+export function nameAs(speaker: Villager, name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length < 2) return name;
+  if (speaker.voiceRules.nameStyle === "surname") return parts[parts.length - 1]!;
+  if (speaker.voiceRules.nameStyle === "firstname") return parts[0]!;
+  return name;
+}
+
+const HOURS = ["Mitternacht", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
+/** A time of day (minutes since midnight) as this speaker says it. */
+export function timeAs(speaker: Villager, minutes: number): string {
+  const h = Math.floor(minutes / 60) % 24;
+  const m = minutes % 60;
+  if (speaker.voiceRules.timeStyle === "timetable") return `${h}:${String(m).padStart(2, "0")}`;
+  const hour = h % 12 === 0 ? (h === 0 ? "Mitternacht" : "zwölf") : HOURS[h % 12]!;
+  if (m < 10) return hour === "Mitternacht" ? "um Mitternacht" : `gegen ${hour}`;
+  if (m < 40) return hour === "Mitternacht" ? "kurz nach Mitternacht" : `kurz nach ${hour}`;
+  const next = (h + 1) % 12 === 0 ? (h + 1 === 24 ? "Mitternacht" : "zwölf") : HOURS[(h + 1) % 12]!;
+  return `kurz vor ${next}`;
+}
+
+function fits(b: Block, q: BlockQuery, speaker: Villager, facts: Facts, feeling: Feeling): boolean {
+  if (b.feeling !== "*" && b.feeling !== feeling) return false;
+  if (b.stance !== "*" && b.stance !== q.stance) return false;
+  if (b.villager !== undefined && b.villager !== speaker.id) return false;
+  if (b.temperament !== undefined && !b.temperament.includes(speaker.temperament)) return false;
+  if (b.victimKind !== undefined && !b.victimKind.includes(q.victimKind)) return false;
+  if (b.tags.some((t) => speaker.voiceRules.forbiddenTags.includes(t))) return false;
+  if (b.tags.includes("child") && speaker.age >= 16) return false;
+  if (b.tags.includes("old") && speaker.age <= 70) return false;
+  if (b.tags.includes("flirt") && speaker.age < 18) return false;
+  for (const p of placeholdersOf(b.text)) if (p !== "Anrede" && (facts[p as Placeholder] ?? "") === "") return false;
+  return true;
+}
+
+function weightedPick(rng: () => number, items: readonly (readonly [Block, number])[]): Block {
+  const total = items.reduce((s, [, w]) => s + w, 0);
+  let r = rng() * total;
+  for (const [b, w] of items) {
+    r -= w;
+    if (r < 0) return b;
+  }
+  return items[items.length - 1]![0];
+}
+
+/**
+ * Picks a block: signature lines of the speaker first (70 %), exact feeling and stance over "*",
+ * never a block this speaker already used in the run (used), neighbouring feelings as fallback.
+ */
+export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: Facts, used: Set<string>, rng: () => number): Block | null {
+  const pool = bank.byOccasion.get(q.occasion) ?? [];
+  for (const allowUsed of [false, true]) {
+    for (const feeling of [q.feeling, ...NEIGHBOURS[q.feeling], ...FEELINGS.filter((f) => f !== q.feeling)]) {
+      const fitting = pool.filter((b) => fits(b, q, speaker, facts, feeling) && (allowUsed || !used.has(`${speaker.id}|${b.id}`)));
+      if (fitting.length === 0) continue;
+      const own = fitting.filter((b) => b.villager === speaker.id);
+      const from = own.length > 0 && rng() < 0.7 ? own : fitting;
+      const b = weightedPick(rng, from.map((x) => [x, x.weight * (x.feeling === feeling ? 3 : 1) * (x.stance === q.stance ? 2 : 1)] as const));
+      used.add(`${speaker.id}|${b.id}`);
+      return b;
+    }
+  }
+  return null;
+}
+
+/** Fills a block and puts the voice on it: address, word swaps, prefix or suffix, clean-up. */
+export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string): string {
+  const address = speaker.voiceRules.address.replaceAll("{Nachname}", investigatorSurname);
+  let t = b.text;
+  if (address === "") t = t.replace(/,?\s*\{Anrede\}\s*,?/g, " ");
+  t = t.replace(/\{([A-Za-z]+)\}/g, (_, p: string) => (p === "Anrede" ? address : (facts[p as Placeholder] ?? "")));
+  for (const r of speaker.voiceRules.replace) t = t.split(r.from).join(r.to);
+  // Signatursätze sind schon in der Stimme geschrieben und bekommen keine Zusätze.
+  if (b.villager === undefined && rng() < speaker.voiceRules.affixChance) {
+    const { prefixes, suffixes } = speaker.voiceRules;
+    const usePrefix = prefixes.length > 0 && (suffixes.length === 0 || rng() < 0.5);
+    if (usePrefix) t = `${prefixes[Math.floor(rng() * prefixes.length)]} ${t}`;
+    else if (suffixes.length > 0) t = `${t} ${suffixes[Math.floor(rng() * suffixes.length)]}`;
+  }
+  return tidy(t);
+}
+
+export function tidy(t: string): string {
+  let s = t
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,!?;:…])/g, "$1")
+    .replace(/,([.!?])/g, "$1")
+    .replace(/([.!?])\s*,/g, "$1")
+    .replace(/^[\s,]+/, "")
+    .trim();
+  // Satzanfang groß, auch nach Anführungszeichen.
+  s = s.replace(/^([„"]?)(\p{Ll})/u, (_, q: string, c: string) => q + c.toUpperCase());
+  s = s.replace(/([.!?]\s+[„"]?)(\p{Ll})/gu, (_, a: string, c: string) => a + c.toUpperCase());
+  return s;
+}

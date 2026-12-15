@@ -1,11 +1,12 @@
-import { prng, type Capability, type VillageState, type Villager, type VillagerId } from "./register.ts";
+import { prng, type Capability, type Heartpiece, type VillageState, type Villager, type VillagerId } from "./register.ts";
 
 // Besetzung (casting): draws the people of one case from the village register. Deterministic
 // per seed. It decides who did it, who suffers, who else is involved and why each of them would
 // lie. Turning a cast into a playable case package (truth, knowledge, dialogue rules) is the
 // next step and not done here.
 
-export const CRIMES = ["murder", "theft", "curse", "disappearance"] as const;
+/** heartpiece: an animal is killed, an object stolen or a place desecrated (Herzstück-Fall). */
+export const CRIMES = ["murder", "theft", "curse", "disappearance", "heartpiece"] as const;
 export type Crime = (typeof CRIMES)[number];
 /** Same three values as the case solution's mechanism. */
 export const MECHANISMS = ["ordinary", "mixed", "supernatural"] as const;
@@ -23,11 +24,27 @@ export type Participant = {
   readonly lie: { readonly motive: LieMotive; readonly reason: string } | null;
 };
 
+export type HeartpieceHarm = "killed" | "stolen" | "desecrated";
+/** The target of a heartpiece case. The owner is the victim and speaks. */
+export type HeartpieceTarget = { readonly owner: VillagerId; readonly heartpiece: Heartpiece; readonly harm: HeartpieceHarm };
+
+export type CastOptions = {
+  /** People who may not be culprits here (already culprits earlier in the run). */
+  readonly excludeCulprits?: ReadonlySet<string>;
+  /** Heartpieces already hit in this run, as "villagerId#heartpieceId". */
+  readonly excludeHeartpieces?: ReadonlySet<string>;
+  /** Crimes this case may have; default all. */
+  readonly crimes?: readonly Crime[];
+  readonly caseId?: string;
+};
+
 export type Cast = {
   readonly caseId: string;
   readonly seed: number;
   readonly crime: Crime;
   readonly mechanism: Mechanism;
+  /** Only for crime "heartpiece". */
+  readonly target: HeartpieceTarget | null;
   /** A crime that looks like a curse but is a human act (falscher Spuk). */
   readonly fakeHaunting: boolean;
   readonly participants: readonly Participant[];
@@ -45,12 +62,21 @@ const NEEDS: Readonly<Record<Crime, readonly Capability[]>> = {
   theft: ["theft"],
   curse: ["curse"],
   disappearance: ["murder", "curse"],
+  heartpiece: [],
+};
+
+const HARM: Readonly<Record<Heartpiece["kind"], HeartpieceHarm>> = { animal: "killed", object: "stolen", place: "desecrated" };
+const HEARTPIECE_NEEDS: Readonly<Record<Heartpiece["kind"], readonly Capability[]>> = {
+  animal: ["murder", "poison", "curse"],
+  object: ["theft"],
+  place: ["arson", "curse", "theft", "murder"],
 };
 
 const touchesSupernatural = (v: Villager): boolean => v.supernatural === "contact" || v.supernatural === "afflicted" || v.capableOf.includes("curse");
 
-function canCommit(v: Villager, crime: Crime, mechanism: Mechanism): boolean {
-  if (!NEEDS[crime].some((c) => v.capableOf.includes(c))) return false;
+function canCommit(v: Villager, crime: Crime, mechanism: Mechanism, hp?: Heartpiece): boolean {
+  const needs = crime === "heartpiece" ? (hp === undefined ? [] : HEARTPIECE_NEEDS[hp.kind]) : NEEDS[crime];
+  if (!needs.some((c) => v.capableOf.includes(c))) return false;
   // Behind almost every supernatural act stands a human who used it.
   if (mechanism !== "ordinary" && !touchesSupernatural(v)) return false;
   return true;
@@ -88,39 +114,61 @@ function tiesOf(v: Villager, culprits: readonly Villager[], victims: readonly Vi
   return out;
 }
 
-export function castCase(village: VillageState, seed: number): CastResult {
+export function castCase(village: VillageState, seed: number, opts: CastOptions = {}): CastResult {
   const rng = prng(seed);
   const alive = village.villagers.filter((v) => v.status === "alive");
-  const culpritPool = alive.filter((v) => v.tier !== "anchor" && v.age >= 14);
+  const culpritPool = alive.filter((v) => v.tier !== "anchor" && v.age >= 14 && !(opts.excludeCulprits?.has(v.id) ?? false));
+  const allowed = opts.crimes ?? CRIMES;
+
+  // Herzstücke, die noch heil sind und deren Besitzer lebt.
+  const hearts = alive.flatMap((o) => o.heartpieces.filter((h) => h.status === "intact" && !(opts.excludeHeartpieces?.has(`${o.id}#${h.id}`) ?? false)).map((h) => ({ owner: o, h })));
+  const heartCulprits = (mechanism: Mechanism, t: { owner: Villager; h: Heartpiece }) => culpritPool.filter((v) => v.id !== t.owner.id && canCommit(v, "heartpiece", mechanism, t.h));
 
   const mechanism = MECHANISMS[Math.floor(rng() * MECHANISMS.length)]!;
-  const crimes = CRIMES.filter((c) => (mechanism === "ordinary" ? c !== "curse" : c !== "theft") && culpritPool.some((v) => canCommit(v, c, mechanism)));
+  const crimes = allowed.filter((c) => {
+    if (c === "heartpiece") return hearts.some((t) => heartCulprits(mechanism, t).length > 0);
+    return (mechanism === "ordinary" ? c !== "curse" : c !== "theft") && culpritPool.some((v) => canCommit(v, c, mechanism));
+  });
   if (crimes.length === 0) return { ok: false, reason: `Niemand im Dorf kann eine Tat mit Mechanismus „${mechanism}“ begehen.` };
   const crime = crimes[Math.floor(rng() * crimes.length)]!;
 
-  // Täter: fähig, bevorzugt mit Fehden und Blut an den Händen.
-  const capable = culpritPool.filter((v) => canCommit(v, crime, mechanism));
-  const lead = weighted(rng, capable.map((v) => [v, 1 + (v.feuds.length > 0 ? 2 : 0) + (v.hasKilled ? 2 : 0)] as const));
+  let target: HeartpieceTarget | null = null;
+  let lead: Villager;
+  if (crime === "heartpiece") {
+    const options = hearts.filter((t) => heartCulprits(mechanism, t).length > 0);
+    const t = weighted(rng, options.map((o) => [o, o.h.strength] as const));
+    target = { owner: t.owner.id, heartpiece: t.h, harm: HARM[t.h.kind] };
+    // Täter: wer den Besitzer hasst, zuerst.
+    lead = weighted(rng, heartCulprits(mechanism, t).map((v) => [v, 1 + (hates(v, t.owner) ? 5 : 0) + (v.feuds.length > 0 ? 1 : 0)] as const));
+  } else {
+    // Täter: fähig, bevorzugt mit Fehden und Blut an den Händen.
+    const capable = culpritPool.filter((v) => canCommit(v, crime, mechanism));
+    lead = weighted(rng, capable.map((v) => [v, 1 + (v.feuds.length > 0 ? 2 : 0) + (v.hasKilled ? 2 : 0)] as const));
+  }
   const culprits: Villager[] = [lead];
   const roles = new Map<string, CulpritRole>([[lead.id, "direct_actor"]]);
 
   // Mittäter: jemand, der den Täter deckt oder von ihm gedeckt wird.
-  const accomplices = culpritPool.filter((v) => v.id !== lead.id && v.capableOf.length > 0 && (covers(v, lead) || covers(lead, v)));
+  const accomplices = culpritPool.filter((v) => v.id !== lead.id && v.id !== target?.owner && v.capableOf.length > 0 && (covers(v, lead) || covers(lead, v)));
   if (accomplices.length > 0 && rng() < 0.3) {
     const a = accomplices[Math.floor(rng() * accomplices.length)]!;
     culprits.push(a);
     roles.set(a.id, rng() < 0.5 ? "planner" : "facilitator");
   }
 
-  // Opfer: nie Anker, bevorzugt Feinde des Täters und Leute aus verhassten Lagern.
-  const victimPool = alive.filter((v) => v.tier !== "anchor" && !culprits.includes(v));
-  if (victimPool.length === 0) return { ok: false, reason: "Es gibt kein mögliches Opfer." };
-  const victimCount = (crime === "murder" || crime === "disappearance") && victimPool.length > 1 && rng() < 0.2 ? 2 : 1;
+  // Opfer: nie Anker, bevorzugt Feinde des Täters und Leute aus verhassten Lagern. Beim Herzstück der Besitzer.
   const victims: Villager[] = [];
-  const factionHates = new Map(village.factions.map((f) => [f.id as string, f.hates as string]));
-  while (victims.length < victimCount) {
-    const pool = victimPool.filter((v) => !victims.includes(v));
-    victims.push(weighted(rng, pool.map((v) => [v, 1 + (culprits.some((c) => hates(c, v)) ? 5 : 0) + (factionHates.get(lead.faction) === v.faction ? 2 : 0)] as const)));
+  if (target !== null) {
+    victims.push(alive.find((v) => v.id === target!.owner)!);
+  } else {
+    const victimPool = alive.filter((v) => v.tier !== "anchor" && !culprits.includes(v));
+    if (victimPool.length === 0) return { ok: false, reason: "Es gibt kein mögliches Opfer." };
+    const victimCount = (crime === "murder" || crime === "disappearance") && victimPool.length > 1 && rng() < 0.2 ? 2 : 1;
+    const factionHates = new Map(village.factions.map((f) => [f.id as string, f.hates as string]));
+    while (victims.length < victimCount) {
+      const pool = victimPool.filter((v) => !victims.includes(v));
+      victims.push(weighted(rng, pool.map((v) => [v, 1 + (culprits.some((c) => hates(c, v)) ? 5 : 0) + (factionHates.get(lead.faction) === v.faction ? 2 : 0)] as const)));
+    }
   }
 
   // Weitere Beteiligte: 3 bis 7. Anker fast immer, sonst bevorzugt Leute mit Verbindungen.
@@ -135,7 +183,7 @@ export function castCase(village: VillageState, seed: number): CastResult {
   }
 
   // Wer lügt warum. Nur der Täter lügt aus dem Grund, den der Spieler sucht.
-  const liveVictim = crime === "theft" || crime === "curse";
+  const liveVictim = crime === "theft" || crime === "curse" || crime === "heartpiece";
   const participants: Participant[] = [];
   for (const c of culprits) {
     participants.push({ id: c.id, role: "culprit", culpritRole: roles.get(c.id)!, ties: tiesOf(c, culprits.filter((x) => x !== c), victims), lie: { motive: "culprit", reason: "Der Grund, den der Spieler sucht." } });
@@ -159,7 +207,7 @@ export function castCase(village: VillageState, seed: number): CastResult {
   }
 
   // Falscher Spuk: mindestens jeder vierte menschliche Mord oder jedes vierte Verschwinden sieht aus wie ein Fluch.
-  const fakeHaunting = mechanism === "ordinary" && crime !== "theft" && rng() < 0.25;
+  const fakeHaunting = mechanism === "ordinary" && crime !== "theft" && crime !== "heartpiece" && rng() < 0.25;
   const problems: string[] = [];
   if (liarShare < 2 / 3) problems.push(`Nur ${Math.round(liarShare * 100)} % der Befragbaren lügen, verlangt sind mindestens zwei Drittel.`);
   const others = involved.length;
@@ -168,10 +216,11 @@ export function castCase(village: VillageState, seed: number): CastResult {
   return {
     ok: true,
     cast: {
-      caseId: `fall-${seed}`,
+      caseId: opts.caseId ?? `fall-${seed}`,
       seed,
       crime,
       mechanism,
+      target,
       fakeHaunting,
       participants,
       forbiddenPairs,
