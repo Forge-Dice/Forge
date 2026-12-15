@@ -1,0 +1,168 @@
+import { clockText, moonOn, phaseOf, PHASE_DE } from "../village/clock.ts";
+import { KIND_DE, type Trace } from "../village/evidence.ts";
+import { QUESTIONS } from "../village/interrogation.ts";
+import { allTraces, encodeInvestigation, exhausted, placeOpen, type Action, type InvestigationState } from "../village/investigation.ts";
+import type { Occasion } from "../village/voice/blocks.ts";
+import { escape, layout } from "./web-page.ts";
+
+// Ermittlung page of the case tester: a whole case with clock, places, traces and the notebook.
+// Like /dorf/verhoer it keeps no state: every link carries the action list, the server replays it.
+
+const QUESTION_DE: Readonly<Partial<Record<Occasion, string>>> = {
+  whereabouts: "Wo warst du?",
+  about_victim: "Über das Opfer",
+  suspicion: "Wer war es?",
+  about_person: "Über jemanden",
+  own_secret: "Was verbirgst du?",
+};
+const LEV_DE = { accusation: "Beschuldigung", secret: "Geheimnis", alibi: "Alibi hält nicht", lie: "Lüge" } as const;
+
+const STYLE = `
+.ermittlung .acts{display:flex;flex-wrap:wrap;gap:.35em;margin:.5em 0}
+.ermittlung .acts a{font-size:.85em}
+.ermittlung .log{list-style:none;padding:0}
+.ermittlung .log li{margin:.6em 0}
+.ermittlung .log .who{font-size:.85em;opacity:.75;display:block}
+.ermittlung .log .fx{font-size:.85em;margin:.2em 0 0 1em;opacity:.85}
+.ermittlung .closed{opacity:.55}
+.ermittlung .gm{font-size:.9em}
+.ermittlung .moon{font-size:1.3em;letter-spacing:.2em}
+.ermittlung .trace{margin:.6em 0}
+.ermittlung .trace .k{font-size:.8em;opacity:.7;text-transform:uppercase;letter-spacing:.05em}
+.ermittlung .clock{font-size:1.15em}
+`;
+
+export type InvestigationPageOptions = {
+  readonly seed: number;
+  readonly caseIndex: number;
+  readonly cases: number;
+  readonly padded: boolean;
+  readonly actions: readonly Action[];
+  readonly title: string;
+};
+
+function href(o: InvestigationPageOptions, actions: readonly Action[], caseIndex = o.caseIndex): string {
+  const q = new URLSearchParams({ seed: String(o.seed), fall: String(caseIndex) });
+  if (o.padded) q.set("fuellen", "1");
+  if (actions.length > 0) q.set("log", encodeInvestigation(actions));
+  return `/dorf/ermittlung?${q.toString()}`;
+}
+
+const time = (t: number) => {
+  const d = Math.floor(t / 1440) + 1;
+  const h = Math.floor((t % 1440) / 60);
+  return `T${d} ${String(h).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+};
+
+export function renderInvestigation(s: InvestigationState, o: InvestigationPageOptions): string {
+  const byId = new Map(s.village.villagers.map((v) => [v.id as string, v]));
+  const name = (id: string) => byId.get(id)?.name ?? id;
+  const faction = (id: string) => s.village.factions.find((f) => f.id === id)?.name ?? id;
+  const more = (a: Action) => (s.ended === null ? href(o, [...o.actions, a]) : "#");
+  const btn = (a: Action, label: string, ghost = false) => `<a class="button${ghost ? " ghost" : ""}" href="${more(a)}">${escape(label)}</a>`;
+
+  // Uhr und Mond.
+  const moon = Array.from({ length: 7 }, (_, i) => {
+    const m = moonOn(s.moonAge, s.runDay + i);
+    return `<span title="Tag ${i + 1}${m.phase === "new" ? ": Neumond, Nachtzug 0:14" : ""}">${m.symbol}</span>`;
+  }).join("");
+  const head = `<section class="card"><p class="clock"><b>${escape(clockText(s.t))}</b>${exhausted(s) ? " · <b>übermüdet</b>" : ""}</p>
+<p>Mondkalender, Tag 1 bis 7: <span class="moon">${moon}</span> <span class="muted">(● Neumond: Nachtzug um 0:14)</span></p>
+<p class="lead-ink">${escape(s.evidence.report.text)}</p>
+${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>` : ""}
+<div class="acts">${phaseOf(s.t) !== "evening" ? btn({ kind: "wait", until: "evening" }, "Warten bis Abend") : ""}${btn({ kind: "wait", until: "sleep" }, "Schlafen bis 6 Uhr")}</div>
+<p class="muted">Jede Handlung kostet Zeit: Frage 30 Min., Druck 45, Suchen 45 bis 120, Deuten lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person.</p></section>`;
+
+  // Orte.
+  const places = s.evidence.places
+    .map((p) => {
+      const closed = placeOpen(s, p);
+      return `<li><b>${escape(p.name)}</b> <span class="muted">(${p.minutes} Min., ${escape(p.note)})</span> ${closed === null ? btn({ kind: "search", place: p.id }, "Durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}</li>`;
+    })
+    .join("");
+
+  // Notizbuch: Personen.
+  const people = [...s.known]
+    .map((id) => {
+      const v = byId.get(id)!;
+      const r = s.verhoer.reactions.get(id);
+      const dead = s.dead.has(id) || r === undefined;
+      const closed = dead || s.verhoer.closed.has(id);
+      const left = s.verhoer.patience.get(id) ?? 0;
+      const max = s.verhoer.maxPatience.get(id) ?? 1;
+      const asks = QUESTIONS.map((q) => btn({ kind: "ask", who: id, occasion: q }, `${QUESTION_DE[q] ?? q}${s.verhoer.asked.has(`${id}|${q}`) ? " (nochmal)" : ""}`)).join("");
+      const presses = s.verhoer.leverage
+        .filter((l) => l.against === id && !s.verhoer.usedLeverage.has(l.id))
+        .map((l) => btn({ kind: "press", who: id, leverage: l.id }, `Druck: ${LEV_DE[l.kind]} #${l.id}`, false))
+        .join("");
+      const status = s.dead.has(id) ? "tot" : r === undefined ? (s.cast.participants.some((p) => p.id === id && p.role === "victim") ? "Opfer" : "nicht befragbar") : s.verhoer.confessed.has(id) ? "hat gestanden" : closed ? "redet nicht mehr" : `Geduld ${left}/${max}`;
+      return `<section class="card person${closed ? " closed" : ""}"><h3>${escape(v.name)}</h3>
+<p class="meta">${escape(v.trade)} · ${v.sex === "f" ? "Frau" : "Mann"}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)}</p>
+<p class="meta">${escape(status)}</p>
+${closed ? "" : `<div class="acts">${asks}${presses}</div>`}</section>`;
+    })
+    .join("");
+
+  // Spuren.
+  const traceItem = (t: Trace) => {
+    const reading = s.readings.get(t.id);
+    let body: string;
+    if (reading !== undefined) {
+      const by = reading.reader === "" ? "" : ` <span class="muted">(gedeutet von ${escape(name(reading.reader))})</span>`;
+      body = `<p>${escape(reading.text)}${reading.names.length > 0 ? ` Genannt: ${escape(reading.names.map(name).join(", "))}.` : ""}${by}</p>`;
+    } else {
+      const known = t.readBy.filter((id) => s.known.has(id));
+      const others = t.readBy.filter((id) => !s.known.has(id));
+      const readers = [...known, ...others].slice(0, 6);
+      body = `<div class="acts">${readers.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `Deuten: ${name(id)}`)).join("")}${t.readBy.length > readers.length ? `<span class="muted">… und ${t.readBy.length - readers.length} weitere</span>` : ""}</div>`;
+    }
+    return `<div class="trace"><span class="k">${escape(KIND_DE[t.kind])} · ${escape(s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place)} · ${time(s.found.get(t.id)!)}</span><p>${escape(t.text)}</p>${body}</div>`;
+  };
+  const found = allTraces(s).filter((t) => s.found.has(t.id));
+  const traces = found.length === 0 ? `<p class="muted">Noch nichts gefunden. Der Tatort ist nur heute frisch.</p>` : found.map(traceItem).join("");
+
+  const lev =
+    s.verhoer.leverage.length === 0
+      ? `<p class="muted">Noch keine. Druck geht nur mit etwas, das dir andere gegeben haben.</p>`
+      : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEV_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
+
+  const what = (a: Action) =>
+    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} deutet ${a.trace}` : a.until === "evening" ? "Warten" : "Schlafen";
+  const log =
+    s.log.length === 0
+      ? `<p class="muted">Noch nichts getan.</p>`
+      : `<ol class="log">${s.log.map((e) => `<li><span class="who">${time(e.t)} · ${escape(what(e.action))}</span>${escape(e.text)}${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`).join("")}</ol>`;
+
+  // Spielleitung.
+  const culprits = s.cast.participants.filter((p) => p.role === "culprit").map((p) => name(p.id));
+  const status = (t: Trace) => (s.destroyed.has(t.id) ? "vernichtet" : s.found.has(t.id) ? "gefunden" : t.decaysAt !== null && s.t >= t.decaysAt ? "verfallen" : "liegt");
+  const source = (t: Trace) => (t.source.kind === "crime" ? `Tat, Kette ${t.chain}` : t.source.kind === "secret" ? `Nebenspur: Geheimnis „${t.source.secretId}“ von ${name(t.source.person)}` : `gefälscht von ${name(t.source.by)}`);
+  const gm = `<details class="card gm"><summary>Spielleitung</summary>
+<p>Täter: ${escape(culprits.join(" und "))}. Frist des Täters: ${escape(clockText(s.deadline))}. Gewarnt seit dem letzten Abend: ${s.heat}×.</p>
+<p>Ketten: ${s.evidence.chains.map((c) => `${c.id} = ${escape(c.label)} (${escape(c.fits.map(name).join(", "))})`).join(" · ")}</p>
+<p>Offene Verdächtige nach jeder Spur, billigste zuerst: ${s.evidence.openCurve.join(" → ")} (von ${s.evidence.suspects.length})</p>
+${s.evidence.problems.length > 0 ? `<p><b>Generator-Prüfung:</b></p><ul>${s.evidence.problems.map((p) => `<li>${escape(p)}</li>`).join("")}</ul>` : "<p>Generator-Prüfung: alles erfüllt.</p>"}
+<ul>${allTraces(s).map((t) => `<li>${t.id} ${escape(KIND_DE[t.kind])} @${t.place} (${escape(source(t))}, ${status(t)}${t.decaysAt !== null ? `, verfällt ${time(t.decaysAt)}` : ""}): passt auf ${escape(t.pointsTo.map(name).join(", "))}; Deuter: ${t.readBy.length === 0 ? "keiner nötig" : escape(t.readBy.slice(0, 5).map(name).join(", ")) + (t.readBy.length > 5 ? " …" : "")}</li>`).join("")}</ul>
+${s.moves.length > 0 ? `<p>Züge des Täters:</p><ul>${s.moves.map((m) => `<li>${time(m.t)}: ${escape(m.text)}</li>`).join("")}</ul>` : ""}
+</details>`;
+
+  const caseLinks = Array.from({ length: o.cases }, (_, i) => (i + 1 === o.caseIndex ? `<b>Fall ${i + 1}</b>` : `<a href="${href(o, [], i + 1)}">Fall ${i + 1}</a>`)).join(" · ");
+  const back = `/dorf/run?seed=${o.seed}${o.padded ? "&fuellen=1" : ""}#fall-${o.caseIndex}`;
+  return layout(
+    `Ermittlung · Fall ${o.caseIndex} · Run ${o.seed}`,
+    `<header class="topbar"><a class="home" href="${back}"><span aria-hidden="true">←</span> Run ${o.seed}</a><div class="case-title"><p class="kicker">Ermittlung · Run ${o.seed} · Fall ${o.caseIndex} · ${escape(PHASE_DE[phaseOf(s.t)])}</p><h1>${escape(o.title)}</h1></div></header>
+<main class="manual village ermittlung">
+<section class="card"><p>${caseLinks} · <a href="${href(o, [])}">Von vorn</a></p></section>
+${head}
+<section class="card"><h2>Orte</h2><ul>${places}</ul></section>
+<section class="card"><h2>Spuren</h2>${traces}</section>
+<h2>Notizbuch</h2>
+<div class="grid">${people}</div>
+<section class="card"><h2>Deine Druckmittel</h2>${lev}</section>
+<section class="card"><h2>Verlauf</h2>${log}</section>
+${gm}
+</main>`,
+    "",
+    STYLE,
+  );
+}

@@ -35,6 +35,9 @@ import { decodeActions, replay } from "../village/interrogation.ts";
 import { generateRun } from "../village/run.ts";
 import { padVillage } from "../village/filler.ts";
 import { defaultBank } from "../village/voice/bank-files.ts";
+import { runCalendar } from "../village/clock.ts";
+import { decodeInvestigation, replayInvestigation } from "../village/investigation.ts";
+import { renderInvestigation } from "./investigation-page.ts";
 import { renderVillage } from "./village-page.ts";
 import { hagsend } from "../village/hagsend.ts";
 import { checkVillage } from "../village/check.ts";
@@ -449,6 +452,23 @@ export function createWebHandler(
       const actions = decodeActions(url.searchParams.get("log") ?? "");
       const state = replay(c.before, c.cast, bank, actions);
       return html(renderInterrogation(state, { seed, caseIndex: c.index, cases: run.cases.length, padded, actions, title: caseTitle(c.before, c.cast) }));
+    }
+    if (method === "GET" && url.pathname === "/dorf/ermittlung") {
+      // A whole case with clock, places, traces and notebook; the action list in the link is replayed.
+      const raw = url.searchParams.get("seed") ?? "1";
+      const rawCase = url.searchParams.get("fall") ?? "1";
+      if (!/^[0-9]{1,9}$/.test(raw) || !/^[1-9]$/.test(rawCase)) return text(400, m.badSeed);
+      const seed = Number(raw);
+      const padded = url.searchParams.get("fuellen") === "1";
+      const village = padded ? padVillage(hagsend(), 200, 7) : hagsend();
+      const bank = defaultBank();
+      const run = generateRun(village, seed, { bank });
+      const c = run.cases[Number(rawCase) - 1];
+      if (c === undefined) return text(404, "Diesen Fall gibt es in diesem Run nicht.");
+      const cal = runCalendar(seed, run.cases.length);
+      const actions = decodeInvestigation(url.searchParams.get("log") ?? "");
+      const state = replayInvestigation(c.before, c.cast, bank, actions, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge });
+      return html(renderInvestigation(state, { seed, caseIndex: c.index, cases: run.cases.length, padded, actions, title: caseTitle(c.before, c.cast) }));
     }
     if (method === "GET" && url.pathname === "/sprache") {
       // Only the app's own pages: never another host (a tab or newline after "/" is dropped by
