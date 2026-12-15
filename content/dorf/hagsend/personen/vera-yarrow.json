@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "Vera Yarrow",
+  "sex": "f",
+  "age": 38,
+  "trade": "Wachsbildnerin",
+  "home": "Glasdachstube über dem Barbier am Markt",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "letzte-frage",
+      "text": "Ließ Edith als Letzte die Hände ihres toten Schwagers waschen und ihn in der ersten Nacht fragen, wer ihm die Fahrkarte geschenkt hatte. „Sidney. Er wollte mich bis Montag los sein.“ Vera hat den Satz vor dem Notar verschwiegen und den Anteil des angeblichen Diebs an der Werkstatt übernommen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:edith-scrope"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "heimfahrt",
+      "text": "Nahm in Bienenwachs einen Abdruck von der unbenutzten Rückfahrkarte des Toten. Das Original hat sie dem Bahnhofswärter zur Aufbewahrung gegeben. Rush hat ihr versprochen, Sidney danach suchen zu lassen. Solange ihr Mann zu Hause noch eine Aufgabe hat, steigt er bei Neumond nicht ein.",
+      "severity": 4,
+      "knownBy": [
+        "villager:ezekiel-rush",
+        "villager:katherine-keeble"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "arme-koepfe",
+      "text": "Gießt für den Armenrat die Köpfe der Bittsteller. Den Trauerrand des Barbiers lässt sie stehen, auch wenn der Mann schon längst wieder unrasiert ist. Von einem einzigen Gesicht hat sie fünf Brüder geliefert. Für das fünfte reichte ein längeres Kinn.",
+      "severity": 4,
+      "knownBy": [
+        "villager:wilfred-woolgar",
+        "villager:harold-haxby"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Edith hat gefragt. Er hat die Lippen nicht mehr auseinandergebracht. Das kommt vor, wenn einer so lang im Wasser war.",
+    "protects": "letzte-frage"
+  },
+  "quirks": [
+    {
+      "text": "Gießt dem Wachsbild ihres Mannes jede Woche eine längere Nase. Sobald die Spitze die Schaufensterscheibe berührt, will sie ihm vor Zeugen die Antwort des Bruders sagen.",
+      "behaviour": "Im frischen Wachs steht der Abstand zum Glas als winziges Maß. Seit einigen Wochen wird er wieder größer. Wer morgens unter das Brett sieht, findet die Locken, die Tilly von der Spitze geschabt hat."
+    },
+    {
+      "text": "Hängt für jedes Versprechen, das man ihr gibt, ein Wachsohr an einen Nagel. Wer Wort hält, kriegt sein Ohr mit nach Hause. Einige Herren haben schon das dritte hängen.",
+      "behaviour": "Vor dem Abschließen flüstert sie jedem Ohr noch einmal sein Versprechen zu. Wer bis Ladenschluss bleibt, hört, wem der Bahnhofswärter die Karte auf keinen Fall aushändigen darf."
+    }
+  ],
+  "voice": {
+    "syntax": "Nennt den Fehler in einem kurzen Satz und lässt sich dessen Behebung gesondert bezahlen. Spricht über Verwandte wie über Modelle.",
+    "favouriteWord": "Im Profil.",
+    "tic": "Hält den kleinen Finger zwischen Nase und Scheibe und schließt erst das eine, dann das andere Auge.",
+    "addressesInvestigatorAs": "Modell",
+    "sampleLines": [
+      "Im Profil geht’s. Von vorn brauchen wir noch ein Stück von der andern Backe.",
+      "Ein halber Zoll. Wenn er sich bis dahin entschuldigt, krieg ich aus der Nase noch zwei gute Ohren.",
+      "Für ein Lächeln nehme ich sechs Pence. Wenn Sie’s selber mitbringen, vier."
+    ]
+  },
+  "voiceRules": {
+    "address": "Modell",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Das Kinn höher."
+    ],
+    "suffixes": [
+      "Im Profil."
+    ],
+    "affixChance": 0.21,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Wärmt die Nase zwischen den Handflächen, drückt sie an die Scheibe und ruft Sidney zum Fenster. Sagt ihm durch das Glas Wort für Wort, was Edith von seinem Bruder ausrichten sollte.",
+  "patience": 6,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:sidney-yarrow",
+      "cause": "Er hat seinen Bruder einen Dieb genannt. Vera hat es geglaubt und sich dessen halbe Werkstatt überschreiben lassen. Wenn die Sache auffliegt, steht unter dem Vertrag bloß ihr Name."
+    },
+    {
+      "with": "villager:harold-haxby",
+      "cause": "Haxby hält ihren eigenen Kopf im Armenrat für die nächste Abstimmung bereit. Er hat ihm den Bittstellerbart schon vor der ersten Forderung angeklebt."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:edith-scrope",
+      "why": "Edith war die Einzige, die bei der Frage an den Toten den Namen ihres Mannes nicht vorgeschlagen hat. Sie hat bloß gewartet, bis die Antwort kam."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:sidney-yarrow",
+      "kind": "family",
+      "strength": 4,
+      "note": "Von ihrem Mann lässt sie sich die Formen halten, wenn das Wachs abkühlt. Selbst im ärgsten Streit bleiben seine Hände so lange ruhig."
+    },
+    {
+      "to": "villager:tilly-yarrow",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Tochter darf die überzähligen Ohren behalten. Die an der Kinderzimmertür hat Vera so angebracht, dass man sie auch vom Bett aus sieht."
+    },
+    {
+      "to": "villager:wilfred-woolgar",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der Barbier setzt die Haare ein. Vera hält ihm den Spiegel dafür hin und lässt ihn glauben, dass sie mit dem Rücken zur Arbeit nichts davon sieht."
+    },
+    {
+      "to": "villager:edith-scrope",
+      "kind": "owes",
+      "strength": 5,
+      "note": "Schuldet Edith für die Frage in der Todesnacht einen Abguss von der Hand ihres Mannes nach der Lehmfaust in Marls Schuppen. Edith möchte ihn ohne Ehering."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kinn",
+      "kind": "object",
+      "name": "das Wachsbild mit der langen Nase",
+      "text": "Die Haut unterm Kinn ist noch der erste Guss. Dort sitzt ein winziger Abdruck von Sidneys Hand, weil er beim Stillhalten an derselben Stelle jedes Mal ein Jucken kriegt.",
+      "strength": 5,
+      "genus": "n"
+    },
+    {
+      "id": "kuehle",
+      "kind": "place",
+      "name": "die kühle Nische hinter der Schaufensterscheibe",
+      "text": "Im Sommer bleibt nur dieser Streifen vom Sonnenlicht verschont. Hier standen früher beide Brüder nebeneinander, auf gleich hohen Sockeln.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Platte helles, nach Honig duftendes Wachs ohne Docht",
+    "favourAsk": "Frag Katherine, ob von der Form mit dem Fahrkartenrand noch ein zweiter Abguss gemacht wurde. Lass dir die Zahl der Löcher zeigen."
+  }
+}

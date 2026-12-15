@@ -1,0 +1,147 @@
+{
+  "tier": "core",
+  "name": "Tilly Yarrow",
+  "sex": "f",
+  "age": 9,
+  "trade": "Tochter der Wachsbildnerin",
+  "home": "Glasdachstube über dem Barbier am Markt",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "zweiter-papa",
+      "text": "Hat beim Staubwischen im Wartesaal hinter Vaters Gesicht einen zweiten Vater gefunden und ihn mit nach Hause genommen. Auf der Rückseite steht mit Bleistift, was die Werkstatt kosten soll. Für die Geburtstagsgäste hat sie die Zahl in Kuchenstücke umgerechnet.",
+      "severity": 4,
+      "knownBy": [
+        "villager:fanny-forster",
+        "villager:wesley-wetherell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nasenspaene",
+      "text": "Schabt morgens mit dem Rand eines Pennys ein bisschen Wachs von Vaters Nase im Schaufenster. Mutter hat gesagt, wenn die ans Glas kommt, müssen sie miteinander abrechnen. Tilly hat nachgezählt. So viel wie auf dem Bild steht, haben sie nicht.",
+      "severity": 3,
+      "knownBy": [
+        "villager:wilfred-woolgar"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Papa hängt noch da, wo er war. Ich hab extra nachgeguckt, der mit dem geraden Zahn ist noch da.",
+    "protects": "zweiter-papa"
+  },
+  "quirks": [
+    {
+      "text": "Setzt das Bild zwischen zwei Spiegel und lädt die immer länger werdende Reihe von Onkeln zum Geburtstag ein. An der hintersten Stelle schreibt sie besonders groß, damit er’s lesen kann.",
+      "behaviour": "Rückt man den kleinen Spiegel schräg, erscheint im großen die Rückseite mit dem Kaufpreis. Tilly liest die Ziffern einzeln vor, solange man für jeden Onkel einen Platz frei hält."
+    },
+    {
+      "text": "Rollt aus den Wachsspänen eine Geburtstagskerze. Jeden Morgen hält sie die Kerze neben Vaters Nase und freut sich, dass sie schneller wächst als er.",
+      "behaviour": "Auf der Unterseite steht der Abdruck des Pennys. Tauscht man ihr einen blanken mit demselben Kopf, führt sie einen vor dem Frühstück zur losen Scheibe am Laden."
+    }
+  ],
+  "voice": {
+    "syntax": "Zählt erst die anwesenden Leute und dann die, die noch kommen sollen. Verbessert große Zahlen zu „noch einer“.",
+    "favouriteWord": "Rutsch mal.",
+    "tic": "Knickt einen Finger für jeden Gast ein und leiht sich beim zehnten eine Hand.",
+    "addressesInvestigatorAs": "Geburtstagsgast",
+    "sampleLines": [
+      "Du sitzt neben dem ersten. Der zweite sitzt auch neben dem ersten. Du musst ein bisschen rutschen.",
+      "Papa lacht so. Der andere macht den Mund schief, guck. Der eine Zahn will um die Ecke.",
+      "Ich wünsch mir, dass der ganz hinten nächstes Mal ganz vorn darf."
+    ]
+  },
+  "voiceRules": {
+    "address": "Geburtstagsgast",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Rutsch mal."
+    ],
+    "suffixes": [
+      "Dann passt noch einer."
+    ],
+    "affixChance": 0.29,
+    "forbiddenTags": [
+      "old",
+      "flirt",
+      "threat",
+      "violence",
+      "drink",
+      "crude",
+      "money"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Zieht das Bild unter der Schürze hervor. Gibt erst zu, dass sie es fortgetragen hat, dann, dass sie sich vom Kuchen schon das Stück mit der großen Zahl genommen hat.",
+  "patience": 10,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:wesley-wetherell",
+      "cause": "Er hat zwei Onkel für ein einziges Bonbon zum Teilen eingeladen. Als sie fragte, wie das gehen soll, hat er den einen Spiegel umgedreht und behauptet, jetzt wären es weniger."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:fanny-forster",
+      "why": "Fanny hat beim ersten Fest den ganzen Nachmittag mit Puppen für die Gäste gesprochen. Nur als Tilly Papa spielen wollte, hat sie die Puppen aus dem Zimmer geschickt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:sidney-yarrow",
+      "kind": "family",
+      "strength": 5,
+      "note": "Papa trägt die Rahmen, sie trägt den Staub. Nur den Mund soll sie nie putzen. Sie hätte ihn gern gefragt, ob der andere auch so eine Vorschrift hat."
+    },
+    {
+      "to": "villager:vera-yarrow",
+      "kind": "family",
+      "strength": 5,
+      "note": "Mutter formt ihr jedes Jahr zum Geburtstag ein Ohr in der neuen Größe. Das von ganz am Anfang passt Tilly inzwischen auf die Daumenspitze."
+    },
+    {
+      "to": "villager:fanny-forster",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Fanny hat ihr gezeigt, wie man auf einem Bild die gekreuzten Finger hinterm Rücken trotzdem sieht. Man muss den Spiegel an der Wand mit aufs Bild kriegen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "spiegel",
+      "kind": "object",
+      "name": "die beiden kleinen Spiegel",
+      "text": "Den einen hat Papa gerahmt, den anderen der Onkel. Seit Tilly die Rahmen aneinanderstellt, können die beiden wieder an derselben Ecke arbeiten.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "tisch",
+      "kind": "place",
+      "name": "der Platz am ausziehbaren Geburtstagstisch",
+      "text": "Ganz hinten lässt sich noch ein Brett herausziehen. Auf die Unterseite hat sie mit einem Wachsstummel die Namen aller geschrieben, die am liebsten neben Papa sitzen.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bogen silbernes Papier für die letzten Einladungen",
+    "favourAsk": "Setz dich zwischen die Spiegel und heb die Hand, wenn du den Onkel ganz hinten nicht mehr sehen kannst."
+  }
+}

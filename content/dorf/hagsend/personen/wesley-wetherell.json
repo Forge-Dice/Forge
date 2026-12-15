@@ -1,0 +1,171 @@
+{
+  "tier": "core",
+  "name": "Wesley Wetherell",
+  "sex": "m",
+  "age": 7,
+  "trade": "Krämerenkel",
+  "home": "Hinterhaus des Eckladens am Marktbrunnen",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "sonntagshaar",
+      "text": "Hat Großmutters gute Perücke an Peters Vogelscheuche auf dem Dornhof verliehen. Als die Leute sie vom Weg aus grüßten, hat er ihnen zurückgewinkt. Papa sucht Oma jetzt auf sämtlichen Höfen und hat dafür schon zwei Tage den Markt verpasst.",
+      "severity": 3,
+      "knownBy": [
+        "villager:peter-mowbray",
+        "villager:tilly-yarrow"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "heimweh",
+      "text": "Fand im grünen Handschuh der Scheuche einen Zettel mit Großmutters Schrift. „Bin gut angekommen.“ Hat ihn Uropa gezeigt und dann unter die Zuckerdose geklebt. Wenn alle wissen, dass sie angekommen ist, holt sie womöglich keiner mehr ab.",
+      "severity": 4,
+      "knownBy": [
+        "villager:vincent-wetherell"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Oma hat die Haare mitgenommen. Sie fährt doch nicht mit dem kalten Kopf weg.",
+    "protects": "sonntagshaar"
+  },
+  "quirks": [
+    {
+      "text": "Geht bei Heimweh mit einer Tüte Bonbons zur Vogelscheuche und kauft bei ihr ein, wie früher bei Oma. Neuerdings kriegt er Wechselgeld aus dem grünen Handschuh zurück.",
+      "behaviour": "Zählt man mit ihm nach, pult er von jedem zweiten Penny ein Stückchen Seife. Die riecht genau wie Vincents kleine Poststation. Im weichen Dach steckt noch ein halber Münzrand."
+    },
+    {
+      "text": "Hält für jedes Haus, das Uropa abends fortwäscht, einen Platz am Frühstückstisch frei. Am Tag nach dem Armenhaus mussten alle im Stehen essen.",
+      "behaviour": "Stellt man ihm einen Stuhl dazu, schiebt er ihn dorthin, wo das nächste Haus verschwinden soll. Legt man einen Penny auf den Teller, erzählt er, wer dort zuletzt zu Besuch war."
+    }
+  ],
+  "voice": {
+    "syntax": "Erklärt große Dinge mit den kleinen Regeln vom Ladentisch. Fragt am Ende nach dem Stück, das ihm fehlt.",
+    "favouriteWord": "Eins zurück.",
+    "tic": "Streicht die Ecken der Bonbontüte aus, ehe er weiterzählt.",
+    "addressesInvestigatorAs": "großer Kunde",
+    "sampleLines": [
+      "Oma hat mir mal aus Versehen zwei gegeben. Vor lauter Freude bin ich noch mal rein. Da hat sie’s noch mal aus Versehen gemacht.",
+      "Eins zurück. Und wenn du sie siehst, sag ihr, wir haben jetzt die gelben wieder.",
+      "Du darfst die Tüte halten. Ganz unten ist noch der Geruch."
+    ]
+  },
+  "voiceRules": {
+    "address": "großer Kunde",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Guck mal rein."
+    ],
+    "suffixes": [
+      "Eins zurück."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "flirt",
+      "old",
+      "threat",
+      "violence",
+      "crude",
+      "drink",
+      "occult"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Kippt die Pennys auf den Tisch und fängt bei jedem wieder mit eins an. Bittet unter Tränen darum, die Scheuche erst nach Ladenschluss nach Hause zu bringen.",
+  "patience": 9,
+  "capableOf": [],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:tilly-yarrow",
+      "cause": "Sie hat die Scheuche für ihren Geburtstag eingeladen und auf die Karte „mit eigenen Haaren“ geschrieben. Wesley hat sie seither kein einziges Mal vorgelassen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:peter-mowbray",
+      "why": "Peter hat extra einen zweiten grünen Handschuh drangehängt, damit Oma ihm winken und gleichzeitig kassieren kann."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:vincent-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Uropa wäscht das Dorf weg. Wesley hält dabei die Schüssel und fischt ihm die kleinen Fenster raus."
+    },
+    {
+      "to": "villager:solomon-wetherell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Opa hebt ihn jeden Abend auf den Ladentisch, damit er Oma an der Büste einen Gutenachtkuss geben kann."
+    },
+    {
+      "to": "villager:tobias-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Auf Papas Schultern ist er der Größte auf dem Markt. Er brüllt „Schluss“, bis sogar die Tauben abhauen."
+    },
+    {
+      "to": "villager:susan-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Mama hat ihm das erste Küken in die Mütze gesetzt. Da drin hält er ihm jetzt jeden Morgen den Platz warm."
+    },
+    {
+      "to": "villager:una-wetherell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Tante Una hat ihm die Schachtel für die Zuckerschnecke gezeigt. Mit seinen zwei Händen zusammen kriegt er den Deckel gerade so zu."
+    },
+    {
+      "to": "villager:peter-mowbray",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Hat Peter versprochen, die Haare bei Regen mit einem Topf abzudecken. Dafür darf er allein mit der Scheuche reden, solange die Tüte reicht."
+    },
+    {
+      "to": "villager:ivy-gawber",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Hat Ivy für ihre Himmelspost ein Stück von Uropas kleiner Seifenpost gegeben. Sie versprach, nach einer Großmutter zu fragen, sobald sie mit der Mutter für Nell fertig ist."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kueken",
+      "kind": "animal",
+      "name": "Küken Dienstag",
+      "text": "Kam am Mittwoch. Er hatte sich auf den Namen schon am Tag davor gefreut. Es schläft im untersten Fach der leeren Eierkiste.",
+      "strength": 5,
+      "genus": "n"
+    },
+    {
+      "id": "tuete",
+      "kind": "object",
+      "name": "die gestreifte Bonbontüte",
+      "text": "Von Oma aus einem Stück Ladenpapier gedreht. Sie hat ihm oben einen Henkel drangemacht, damit er ihr unterwegs beide Hände geben konnte.",
+      "strength": 5,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "eine gelbe Zuckerstange mit einer Schleife zum Aufhängen",
+    "favourAsk": "Stell dich am Dornhof auf die andere Seite vom Zaun und sag mir, ob die Oma auch winkt, wenn ich hinter ihr steh."
+  }
+}

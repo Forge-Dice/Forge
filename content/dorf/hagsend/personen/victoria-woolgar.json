@@ -1,0 +1,170 @@
+{
+  "tier": "core",
+  "name": "Victoria Woolgar",
+  "sex": "f",
+  "age": 52,
+  "trade": "Schusterin",
+  "home": "Schusterladen im Hof der Barbierstube",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:witwenwache",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "wanderware",
+      "text": "Hat dem reisenden Schuhhändler mit dem Leisten den Schädel eingeschlagen. Der Mann hatte an den Stiefeln für das Armenhaus sein eigenes Zeichen unter ihrem erkannt. Der Witwenwache erzählte sie, er hätte sie geschlagen. Warren war im Hof und hat den ganzen Streit gehört.",
+      "severity": 5,
+      "knownBy": [
+        "villager:warren-woolgar"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "restposten",
+      "text": "Ging nach der Totenwache mit der Witwe des Händlers die Ware durch. Für jedes fehlende Paar ließ sie sich von der Frau das Geld zur angeblichen Begleichung seiner Schulden geben. Die Stiefel standen längst im Armenhaus. Von der letzten Rate hat Victoria der Witwenwache einen neuen Suppentopf gekauft.",
+      "severity": 4,
+      "knownBy": [
+        "villager:patience-melling",
+        "villager:suzanna-woolgar"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "gehprobe",
+      "text": "Behält auf Hannahs Wunsch die guten Schuhe der Bahnarbeiter bis nach der Auszahlung des Krankengelds. Bei der Nachschau trägt sie dem Prüfer die zerlöcherten mit der Zange vors Gesicht. In einem Schaft steckt noch der volle Lohn für die Behandlung.",
+      "severity": 3,
+      "knownBy": [
+        "villager:hannah-jopling",
+        "villager:walter-tredwell"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Er hat zuerst zugeschlagen. Der Fleck an meiner Backe stand noch, als wir die Suppe gegessen haben.",
+    "protects": "wanderware"
+  },
+  "quirks": [
+    {
+      "text": "Stellt jedes Paar Stiefel vor dem Verkauf eine Nacht in die Ecke, die Spitzen zur Wand. Am Morgen müssen die beiden noch gerade stehen, sonst fängt die Erziehung wieder von vorn an.",
+      "behaviour": "In der Reihe sieht man nur Absätze. Das doppelte Zeichen unter der Kante findet man an den Paaren, die sie beim Hereinkommen eines Besuchers sofort herumreißt."
+    },
+    {
+      "text": "Will von jedem Kunden hören, wie er auf seiner eigenen Treppe geht. Hat dafür vier verschiedene Stufen nebeneinander an die Werkstattwand gesetzt.",
+      "behaviour": "Wenn sie hinterm Vorhang lauscht, erkennt sie einen Kunden am Tritt. Spielt man ihr den Gang des Händlers vor, ruft sie nach ihrem Sohn und fragt, ob er auch die Hintertür verriegelt hat."
+    }
+  ],
+  "voice": {
+    "syntax": "Gibt dem Menschen Anweisungen für den Fuß und dem Schuh welche für den Menschen. Den letzten Satz knurrt sie.",
+    "favouriteWord": "Gerade stehen.",
+    "tic": "Schiebt beim Widerspruch das Kinn über die Brust und mustert die Stellung der Zehen.",
+    "addressesInvestigatorAs": "Plattfuß",
+    "sampleLines": [
+      "Gerade stehen. Du auch, Plattfuß. Den rechten hab ich schon so weit.",
+      "Der Fuß will raus. Das versteh ich gut, mit dir tät ich auch keinen Winter lang gehen.",
+      "Einen Sonntag geb ich dir. Dann will ich hier zwei dreckige Stiefel sehen. Die guten sind zum Laufen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Plattfuß",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hacken zusammen!"
+    ],
+    "suffixes": [
+      "Gerade stehen."
+    ],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Schiebt den Ermittler an den Schultern rückwärts in die Ecke und ruft die ganze Reihe zur Ordnung. Erst als draußen der Tritt des Sohns zu hören ist, macht sie ihm Platz.",
+  "patience": 4,
+  "capableOf": [
+    "murder",
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": true,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:patience-melling",
+      "cause": "Die Wurstmacherin hat beim letzten Essen den neuen Suppentopf umgedreht und vor der ganzen Wache den Kaufpreis vorgelesen. Für den nächsten Zahltag hat sie die Witwe des Händlers eingeladen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:warren-woolgar",
+      "why": "Ihr Sohn hat mit der Wahrheit über den Hof seinen Vater und seine Schwester verschont. Für die verdorbene Lohe auf dem Friedhof hat Victoria ihren Namen schon unter einen Fuhrzettel gesetzt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:wilfred-woolgar",
+      "kind": "family",
+      "strength": 4,
+      "note": "Den Mann hat sie bei der ersten Anprobe gebeten, er solle doch seinen Freund mitbringen. Heute stellt sie nur für ihn einen Stuhl hin."
+    },
+    {
+      "to": "villager:warren-woolgar",
+      "kind": "family",
+      "strength": 5,
+      "note": "Der Sohn hat ihr nach dem Tod des Händlers die Arbeitsschürze aus der Hand genommen. Als sie sie wiederkriegte, hatte er die Tasche mit dem fremden Zeichen abgetrennt."
+    },
+    {
+      "to": "villager:suzanna-woolgar",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihrer Tochter hat sie den Tisch dicht ans Licht gerückt. Wenn der Armenrat kommt, setzt sie sich mit dem Rücken zur Tür davor."
+    },
+    {
+      "to": "villager:hannah-jopling",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Hannah sagt ihr, wie lange die Schuhe ausbleiben sollen. Victoria schreibt den richtigen Namen unter den rechten Absatz, damit jeder wieder im eigenen Paar nach Hause kommt."
+    },
+    {
+      "to": "villager:mercy-heskett",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Mercy hat ihr vor dem ersten Löffel den Platz neben sich freigemacht. Victoria hat es bisher jedes Mal geschafft, ihr dabei in die Augen zu sehen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "erstling",
+      "kind": "object",
+      "name": "die ersten Stiefel aus eigener Hand",
+      "text": "Beide für den linken Fuß. Ihr Vater zog sie trotzdem an und lief vor den Gesellen einmal um den Hof. Seitdem steht sein rechter Abdruck schief im Lehm.",
+      "strength": 5,
+      "genus": "pl"
+    },
+    {
+      "id": "treppe",
+      "kind": "place",
+      "name": "die Treppe mit den vier Stufen",
+      "text": "Eine vom Elternhaus, eine aus Wilfreds altem Laden und zwei aus dem Haus, das sie nie kaufen konnten. Führt bis an eine blanke Wand.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Rolle pechschwarzer Zwirn auf einem Kirschholzkern",
+    "favourAsk": "Such im Armenhaus die beiden hohen Stiefel mit dem doppelten Zeichen und bring mir einen Abrieb vom linken Absatz."
+  }
+}

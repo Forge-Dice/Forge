@@ -1,0 +1,187 @@
+{
+  "tier": "core",
+  "name": "Tobias Wetherell",
+  "sex": "m",
+  "age": 32,
+  "trade": "Marktaufseher",
+  "home": "Hinterhaus des Eckladens am Marktbrunnen",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "hard",
+  "secrets": [
+    {
+      "id": "brunnensperre",
+      "text": "Ließ für die Schlammgemeinde einen Nachschlüssel zur Schleuse gießen. Beim Vorzeigen am Marktbrunnen rutschte ihm das noch warme Ding aus der Hand. Er erklärte den Brunnen für verseucht. Wer einen Eimer hinablässt, verliert seinen Stand.",
+      "severity": 5,
+      "knownBy": [
+        "villager:rebecca-prowse",
+        "villager:titus-vickers"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zungenbelag",
+      "text": "Kaut vor der mittäglichen Wasserprobe einen grünen Pfefferminzbonbon aus Vaters Laden. Der Doktor hat die Farbe erkannt. Für sein Schweigen darf der Arztwagen jetzt quer vor den Fischständen parken, ohne Standgeld zu zahlen.",
+      "severity": 3,
+      "knownBy": [
+        "villager:silas-tredwell",
+        "villager:wilfred-woolgar"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "gebuehr",
+      "text": "Verkauft das Wasser aus dem Schulbrunnen als einzige bekömmliche Ware auf dem Platz. Verlangt von den Fischweibern sogar für das Schmelzwasser im Eis einen Gesundheitspfennig. Der Überschuss geht ans Schleusenhaus für einen zweiten Guss.",
+      "severity": 4,
+      "knownBy": [
+        "villager:grace-ibbot",
+        "villager:susan-wetherell"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Brunnen bleibt zu, bis mir der Doktor die Zunge wieder rosa schreibt. Von mir aus könnt ihr euer Geschirr im Regen spülen.",
+    "protects": "brunnensperre"
+  },
+  "quirks": [
+    {
+      "text": "Kostet mittags vor allen Leuten einen Löffel Brunnenwasser. Silas muss ihm sagen, wie weit das Grün schon die Zunge hinauf ist. Für die hintere Reihe steigt er auf eine Kiste.",
+      "behaviour": "Fordert man die Probe vor dem Zwölferschlag, hält er den Löffel so lange in die Höhe, bis ihm jemand vom Eckladen den Bonbon bringt. Mit einem weißen Tuch lässt sich der Zucker abnehmen."
+    },
+    {
+      "text": "Verhaftet jeden herrenlosen Korb auf dem Markt. Holt ihn bis zum Abend keiner ab, lässt er ihn an einem Seil zum Verhör in den Brunnen.",
+      "behaviour": "Unterm Korb hat er ein Stück Draht festgemacht. Hält man das Seil straff, spürt man, wie der Haken unten im Kreis kratzt. Klingt es einmal hell, jagt Tobias alle vom Brunnen und ruft nach Rebecca."
+    }
+  ],
+  "voice": {
+    "syntax": "Verkündet Verbote über die Köpfe der Leute hinweg. Schiebt leise die Ausnahme hinterher, wenn ihm einer nah genug kommt.",
+    "favouriteWord": "Weg da!",
+    "tic": "Streckt bei jeder Erwähnung des Brunnens für einen Wimpernschlag die Zunge heraus.",
+    "addressesInvestigatorAs": "Marktgast",
+    "sampleLines": [
+      "Weg da! Auch du mit dem Hut. Ach, du bist das. Komm hintenrum.",
+      "Drei Eimer für einen Hecht? Bring ihn vorbei, ich will ihn husten hören.",
+      "Wenn ich grün sag, hebst du die Hand. Sonst heißt’s wieder, ich lass bloß die vorn gucken."
+    ]
+  },
+  "voiceRules": {
+    "address": "Marktgast",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Platz machen!"
+    ],
+    "suffixes": [
+      "Das gilt auch für dich."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "sitting"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "attack",
+  "pressureText": "Stülpt dem Ermittler den größten beschlagnahmten Korb über den Kopf, brüllt nach der Marktordnung und schickt die anderen zum Doktor, seine Zunge begutachten zu lassen.",
+  "patience": 3,
+  "capableOf": [
+    "murder",
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:wilfred-woolgar",
+      "cause": "Der Barbier hat ihm mit einem feuchten Handtuch vor den Fischweibern den Mund ausgewischt. Wer den grünen Fleck im Schaufenster noch mit geschlossenen Augen findet, kriegt bei Wilfred eine Rasur umsonst."
+    },
+    {
+      "with": "villager:owen-prowse",
+      "cause": "Der Schleusenwärter will den Brunnen auf eigene Kosten ausschöpfen lassen und Rebecca beim Müller anzeigen, sobald er den Schlüssel hat. Tobias hat für die Nacht schon bei der Schlammgemeinde gefragt, wer Owens Stiefel erben will."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:rebecca-prowse",
+      "why": "Sie hat ihm den Schlüssel ihres Mannes zum Abformen gebracht. Als er ihn fallen ließ, stand sie als Erste mit ausgebreiteten Armen vor dem Brunnen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:vincent-wetherell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Großvater hat in seinem Dorf aus Seife noch einen Marktbrunnen. Tobias hat ihn gebeten, als Nächstes das Schleusenhaus fortzuwaschen."
+    },
+    {
+      "to": "villager:solomon-wetherell",
+      "kind": "family",
+      "strength": 3,
+      "note": "Vom Vater bezieht er die grünen Bonbons einzeln. Eine ganze Tüte käme billiger, aber der Alte will jeden Mittag die Neuigkeiten vom Platz."
+    },
+    {
+      "to": "villager:susan-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seiner Frau stellt er für jedes geschlüpfte Küken eine Urkunde aus. Auf der ersten hat er die Zeile für den Vater mit einem Fragezeichen versehen. Sie hängt über ihrem Bett."
+    },
+    {
+      "to": "villager:una-wetherell",
+      "kind": "family",
+      "strength": 3,
+      "note": "Die Schwester hat ihm die erste Aufsehermütze auf einen Topf gespannt, bis sie groß genug war. An Markttagen kocht er ihr in dem Topf noch immer den Haferbrei."
+    },
+    {
+      "to": "villager:wesley-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Sein Junge darf den Markt am Abend schließen. Damit das Rufen bis zur letzten Bude reicht, nimmt er ihn auf die Schultern."
+    },
+    {
+      "to": "villager:silas-tredwell",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der Doktor gibt jeden Mittag die Breite des grünen Streifens in Linien an. Tobias hält ihm dafür den Platz für den Wagen frei."
+    },
+    {
+      "to": "villager:rebecca-prowse",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Die beiden wollen den Schlüssel vor Owen wiederhaben. Bei jedem Besuch fragt Tobias die Frau vom Schleusenhaus, ob ihr Mann schon einen Schöpfer bestellt hat."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kiste",
+      "kind": "object",
+      "name": "die Apfelkiste mit der roten Krone",
+      "text": "Mutter stellte ihn beim ersten Verkauf darauf, damit er das Geld selber entgegennehmen konnte. Innen auf dem Boden stehen noch die Preise für Fallobst.",
+      "strength": 4,
+      "genus": "f"
+    },
+    {
+      "id": "rast",
+      "kind": "place",
+      "name": "der schmale Gang zwischen den Eierständen",
+      "text": "Vom Markt aus sieht man den kleinen Tisch dort nicht. Susan und er essen da jeden Tag zusammen das erste Ei, das nicht mehr in den Verkauf darf.",
+      "strength": 5,
+      "genus": "m"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "coin",
+      "favour"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "eine verzinnte Schöpfkelle mit schwarzem Horngriff",
+    "favourAsk": "Stell den leeren Fischkorb an den Brunnen und schau nach, wer vom Schleusenhaus aus zum Markt herunterkommt."
+  }
+}
