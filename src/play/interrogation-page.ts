@@ -58,7 +58,7 @@ export function renderInterrogation(s: InterrogationState, o: InterrogationPageO
       const closed = s.closed.has(id);
       const asks = QUESTIONS.map((q) => {
         const again = s.asked.has(`${id}|${q}`);
-        return `<a class="button ghost" href="${more({ kind: "ask", who: id, occasion: q })}">${escape(QUESTION_DE[q] ?? q)}${again ? " (nochmal)" : ""}</a>`;
+        return `<a class="button" href="${more({ kind: "ask", who: id, occasion: q })}">${escape(QUESTION_DE[q] ?? q)}${again ? " (nochmal)" : ""}</a>`;
       }).join("");
       const presses = s.leverage
         .filter((l) => l.against === id && !s.usedLeverage.has(l.id))
