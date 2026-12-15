@@ -1,0 +1,181 @@
+{
+  "tier": "core",
+  "name": "Nicholas Melling",
+  "sex": "m",
+  "age": 26,
+  "trade": "Fleischergeselle",
+  "home": "Kammer über der Fleischerei am Mühlplatz",
+  "faction": "faction:muehle",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "rahmtag",
+      "text": "Ist mit Rachel verlobt und hat Morris längst beim Abholen des Rahms beobachtet. An den Abenden, die dem anderen gehören, sitzt Nicholas bei Mabel in der Küche. Für jeden Besuch, den sie ihm schriftlich bestätigt, streicht er ihr ein Pfund Fleisch von der Rechnung seiner Großmutter.",
+      "severity": 4,
+      "knownBy": [
+        "villager:mabel-ormiston",
+        "villager:patience-melling"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "brautkammer",
+      "text": "Bürgte für die Miete von Morris’ Brautkammer. Beim Vorlesen war die Zeile mit Rachels Namen nach hinten gefaltet. Nicholas gab ohne Erlaubnis Großmutters Räucherkammer als Sicherheit an. Die erste fällige Rate von sechs Schilling hat er schon für Morris bezahlt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:morris-pilbeam",
+        "villager:patience-melling"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "ohrmarke",
+      "text": "Fand beim Zerlegen die Messingmarke des Ochsen, den der Viehhändler gestohlen haben soll. Hängte sie dem Mann am Gerichtstag hinten an die Jacke. Als der Vater schwor, drehten sich alle nach dem Klimpern um.",
+      "severity": 4,
+      "knownBy": [
+        "villager:reginald-melling",
+        "villager:patience-melling"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Pachtschreiber holt für die Mühle Magermilch. Den Rahm krieg ich. Du kannst meinetwegen mein Kännchen auslecken.",
+    "protects": "rahmtag"
+  },
+  "quirks": [
+    {
+      "text": "Bringt Morris jeden Morgen ein Stück Kalbsherz mit. Schneidet die Scheiben von Tag zu Tag dünner. Mittlerweile kann der Schreiber seine Zeitung durch das Frühstück lesen.",
+      "behaviour": "Legt man eine Scheibe beim Frühstück über die Zeile mit der Braut, versucht Morris das Blatt mit dem Fleisch zu falten. Am durchgeschlagenen Fett kann Nicholas anschließend nachlesen, wo er den Finger hingelegt hat."
+    },
+    {
+      "text": "Lässt sich und seinem Nebenbuhler auf dem Heimweg von der ersten Frau am Weg das Frühstück vorhersagen. Die darf unter beide Deckel schauen. Alle anderen müssen den Rahm am Schwappen erraten.",
+      "behaviour": "Vor dem ersten Haus sieht man, welches Kännchen den dicken Rand hat. Hinter der Biegung schmiert Nicholas seinen Deckel mit dem Rest von gestern aus, wenn er leer ausgegangen ist."
+    }
+  ],
+  "voice": {
+    "syntax": "Bestätigt die Bestellung mit einer genauen Menge. Bei persönlichen Fragen tut er es ebenso.",
+    "favouriteWord": "Reicht für zwei.",
+    "tic": "Wischt die beiden Seiten des Daumens nacheinander an getrennten Schürzenzipfeln ab.",
+    "addressesInvestigatorAs": "Mitesser",
+    "sampleLines": [
+      "Ein Herz. Eine Braut. Reicht für zwei, wenn du früh genug anfängst zu teilen.",
+      "Du brauchst bloß den Deckel schief zu halten. Läuft’s, bleibst du abends daheim.",
+      "Sechs Schilling für die Kammer. Zum Reinsehen hat’s noch nicht gereicht."
+    ]
+  },
+  "voiceRules": {
+    "address": "Mitesser",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Wie bestellt."
+    ],
+    "suffixes": [
+      "Genau abgewogen."
+    ],
+    "affixChance": 0.2,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh",
+      "religious"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Breitet den Mietvertrag auf dem Ladentisch aus, beschwert die umgeknickte Zeile mit dem Kännchen und rechnet bis auf den Penny vor, was ihn die Verlobung des anderen kostet.",
+  "patience": 5,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:morris-pilbeam",
+      "cause": "Pilbeam hat ihn für die Brautkammer seiner eigenen Verlobten bürgen lassen. Bei der zweiten Mahnung hat er ihm vorgerechnet, wie billig es wäre, wenn einer von ihnen draußen schliefe."
+    },
+    {
+      "with": "villager:suzanna-woolgar",
+      "cause": "Sie hat für dieselben Brauthandschuhe zweimal die Anzahlung genommen. Im Deckel seiner Schachtel stand „Für Rachel von Morris“. Der Name der Braut war diesmal gut zu lesen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:rachel-ormiston",
+      "why": "Sie hat ihm einmal den ganzen Rahm auf den Handrücken gelöffelt, als sie merkten, dass er das Kännchen vergessen hatte. Vor der Familie würde er immer noch sagen, sie hätte nur ihn."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:patience-melling",
+      "kind": "family",
+      "strength": 3,
+      "note": "Großmutter wartet morgens mit einem Kalbsherz in der Hand. Seit der ersten Mahnung fragt sie beim Abwiegen, wie viele Pfund von ihrer Räucherkammer ihm noch gehören."
+    },
+    {
+      "to": "villager:reginald-melling",
+      "kind": "family",
+      "strength": 4,
+      "note": "Für seinen Vater hat er die Marke am Gerichtstag eingesteckt. Wenn die zwölf Köpfe in der Stube stehen, nimmt er immer zuerst den mit dem Loch im Ohr fort."
+    },
+    {
+      "to": "villager:rachel-ormiston",
+      "kind": "love",
+      "strength": 5,
+      "note": "Er liebt seine Verlobte. Ob sie ihn auch liebt, hat er sie noch nie an einem Tag gefragt, an dem sein Kännchen mit dünner Milch heimkam."
+    },
+    {
+      "to": "villager:morris-pilbeam",
+      "kind": "owed",
+      "strength": 5,
+      "note": "Pilbeam schuldet ihm die als Bürge vorgestreckten sechs Schilling für die erste Rate der Brautkammer. Nicholas nimmt nur Geld, kein abgetretenes Mietrecht."
+    },
+    {
+      "to": "villager:mabel-ormiston",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Sie bestätigt ihm die Besuche des anderen Verlobten. Er lässt dafür den Bleistift auf der Rechnung springen, wenn sie den Sonntagsbraten abholt."
+    },
+    {
+      "to": "villager:horace-harbottle",
+      "kind": "loyalty",
+      "strength": 3,
+      "note": "Der Töpfer hat ihm die Kerbe am Kännchen des Schreibers gezeigt. Für den Hinweis hat Nicholas versprochen, die Scherbe aus Rachels Haus niemals in die Sakristei zu tragen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kannendeckel",
+      "kind": "object",
+      "name": "der Deckel mit der kleinen Delle",
+      "text": "Rachel hat ihm beim ersten Abschied mit dem Kännchen zugewinkt. An der Stelle, wo sie den Torpfosten traf, passt noch immer die Spitze seines Daumens hinein.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "ecke",
+      "kind": "place",
+      "name": "die Ausweiche vor dem Kesselhof",
+      "text": "Hier müssen beide Karren halten, weil sich die Naben sonst berühren. Im Gras steht ein umgedrehter Eimer. Einmal hat Rachel dort auf ihn gewartet, ohne Milch.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gossip"
+    ],
+    "insultedBy": [
+      "gift"
+    ],
+    "favourite": "ein schmales Milchkännchen mit dicht schließendem Deckel",
+    "favourAsk": "Lass den Pachtschreiber die Zeile unter der Falte vorlesen und frag ihn, wer das Zimmer bezahlen muss, wenn die Hochzeit ausfällt."
+  }
+}

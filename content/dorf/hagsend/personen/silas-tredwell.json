@@ -1,0 +1,182 @@
+{
+  "tier": "core",
+  "name": "Silas Tredwell",
+  "sex": "m",
+  "age": 49,
+  "trade": "Dorfarzt",
+  "home": "Arzthaus am Markt, Stube hinter der Praxis",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:waage",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "wunsch",
+      "text": "Hat einem Sterbenden auf dessen eigene Bitte das Kissen aufs Gesicht gedrückt, bis er tot war. Vor Dunnage gab Silas die Witwe als Auftraggeberin an. Der Mann hatte seine Bitte schon am Vortag auf die Rückseite einer Bestellung an die Apotheke geschrieben.",
+      "severity": 5,
+      "knownBy": [
+        "villager:verity-tredwell",
+        "villager:stanley-wragge"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "nachtvisite",
+      "text": "Ließ sich für die Stunde an Abels Schranke eine Visite im Bahnlazarett bescheinigen. Agatha zeichnete gegen. Keiner von beiden war dort. Die Bahn hat ihm die Runde bezahlt und die Wartezeit an der Schranke obendrein.",
+      "severity": 4,
+      "knownBy": [
+        "villager:agatha-clegg",
+        "villager:mercy-heskett",
+        "villager:abel-ackroyd"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "aufschub",
+      "text": "Verrät dem Gewichtsbund, wer den nächsten Zinstag noch erlebt. Bei den übrigen fährt Francis schon vor dem Tod vor. Einmal hat Silas einem Mann im leeren Zimmer noch ein halbes Jahr Schonung verordnet.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hamish-crowle",
+        "villager:francis-chislett"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ihr Mann brachte schon seit Dienstag kein Wort mehr heraus. Seine Frau hat mich darum gebeten. Zweimal.",
+    "protects": "wunsch"
+  },
+  "quirks": [
+    {
+      "text": "Fühlt bei Hausbesuchen beiden Eheleuten auf einmal den Puls. Wer das schnellere Herz hat, muss draußen warten, selbst wenn es der Kranke ist.",
+      "behaviour": "Beim Nachspielen der Visite verteilt er die Stühle. Für Verity steht einer am Kopfende. Wer ihm den zweiten ans Bett schiebt, bekommt zu hören, dass die Witwe schon vor der Bitte auf den Flur musste."
+    },
+    {
+      "text": "Legt sich nach jedem Todesfall für fünf Minuten ins frei gewordene Bett. Verlangt, dass die Angehörigen im Zimmer alles so weitermachen wie eben.",
+      "behaviour": "Bei der Wiederholung ordnet er jedem seinen Platz zu. Legt man ihm das falsche Kissen unter, fährt er hoch und schickt einen an den Schrank mit dem richtigen."
+    }
+  ],
+  "voice": {
+    "syntax": "Nennt erst den Befund. Was er vom Gegenüber hält, diktiert er dann in der dritten Person.",
+    "favouriteWord": "Regelmäßig.",
+    "tic": "Zählt am eigenen Handgelenk weiter, während der andere sich rechtfertigt.",
+    "addressesInvestigatorAs": "Herr Amtsarzt",
+    "sampleLines": [
+      "Achtzig. Regelmäßig. Der Herr Amtsarzt verträgt den Anblick einer Witwe erstaunlich gut.",
+      "Sie können ihn ruhig was fragen. Wenn er antwortet, muss ich die Rechnung ändern.",
+      "Noch einmal tief einatmen. Gut. Gegen den Husten kann ich was tun. Gegen Ihren Schwager müssen Sie selber vorgehen."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herr Amtsarzt",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Den Arm, bitte."
+    ],
+    "suffixes": [
+      "Das genügt mir."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "crude",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Bestellt die Witwe zum Gegenbeweis. Zeigt ihre Unterschrift und deckt mit zwei Fingern die Zeile darüber ab. Darin bestätigt sie den Empfang der Bettwäsche.",
+  "patience": 6,
+  "capableOf": [
+    "murder",
+    "blackmail"
+  ],
+  "hasKilled": true,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:stanley-wragge",
+      "cause": "Wragge hat beim Vorlesen des letzten Patientenbriefs mitten im Satz aufgehört. Für den Rest will er den Doktor in der Kirche auf den Zeugenstand setzen."
+    },
+    {
+      "with": "villager:abel-ackroyd",
+      "cause": "Seit dem Unglück zerrt ihn der Schrankenwärter auch an freien Tagen aus dem Bett. Neulich hat er der ganzen Schlange den Arzt im Nachthemd gezeigt und gefragt, ob der Herr heute wieder eine Stunde Zeit habe."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:agatha-clegg",
+      "why": "Ihr Name unter der falschen Runde hat ihm die Praxis gerettet. Den Abend, an dem sie ihren Mann suchte, würde er ihr noch einmal bescheinigen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:verity-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Mutter hat beim Sterbenden das Fenster geöffnet und ihn danach mit Doktor angesprochen. Zum ersten Mal, seit er das Schild an der Tür hat."
+    },
+    {
+      "to": "villager:susannah-tredwell",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seine Frau lässt ihn bei schweren Geburten draußen warten. Er hat den Hocker vor dem Erker inzwischen selbst gepolstert."
+    },
+    {
+      "to": "villager:walter-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Dem Sohn traut er jede Unterschrift zu, bloß die eigene übt Walter noch. Dafür lässt er ihm abends den Schreibtisch."
+    },
+    {
+      "to": "villager:tabitha-tredwell",
+      "kind": "family",
+      "strength": 3,
+      "note": "Für seine Tochter steht am Hinterausgang auch nachts ein zweites Paar trockene Schuhe. Er tut, als merke er nichts von ihren doppelten Wegen."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Aus der Mühle kommt jeden Ersten ein leerer Mehlbeutel. Silas gibt ihn mit den Aussichten für die nächste Pfändung zurück."
+    },
+    {
+      "to": "villager:stanley-wragge",
+      "kind": "owed",
+      "strength": 5,
+      "note": "Wragge schuldet ihm für die Übernahme der Apotheke noch die letzte Rate von zwölf Pfund. Bisher hat Silas statt der Raten Patientenbriefe angenommen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "horcher",
+      "kind": "object",
+      "name": "das Hörrohr aus Birne",
+      "text": "Verity hatte jahrelang den Lohn fürs Nachtwachen zurückgelegt. Durch das Rohr hörte er zuerst seine Mutter lachen. Sie hatte es verkehrt herum gehalten.",
+      "strength": 5,
+      "genus": "n"
+    },
+    {
+      "id": "stute",
+      "kind": "animal",
+      "name": "Stute Visite",
+      "text": "Vor jeder Tür, an der er einmal den Hut zog, bleibt sie stehen. Am Haus der Witwe muss er aussteigen und sie beim Zügel vorbeiführen.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "rich",
+  "price": {
+    "takes": [
+      "gossip",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Paar silberne Manschettenknöpfe mit je einem Zifferblatt",
+    "favourAsk": "Hol bei Abel das Gegenbuch und zeichne mir die Stelle ab, wo in der Unglücksnacht die Stunde verbessert wurde."
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "tier": "core",
+  "name": "Sylvia Upton",
+  "sex": "f",
+  "age": 41,
+  "trade": "Organistin",
+  "home": "Küsterhaus, Zimmer mit dem Harmonium",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:haarbund",
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "ernte",
+      "text": "Gab dem Haarbund eine Locke ihres Vorgängers. Beim Erntedank hielt der die Hände hoch, während sein linker Fuß den schmutzigsten Gassenhauer von Hagsend spielte. Sylvia saß am Montag schon auf seiner Bank. Die Eingabe wegen unsittlichen Spiels hatte sie am Donnerstag davor verfasst.",
+      "severity": 5,
+      "knownBy": [
+        "villager:cyril-enderby",
+        "villager:selma-whitcombe"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "zugabe",
+      "text": "Lässt sich von Erben dafür bezahlen, dass der Lieblingschoral des Verstorbenen in dem Augenblick abbricht, in dem ein bestimmter Verwandter vor den Sarg tritt. Ein Witwer durfte danach bei keinem seiner Brüder mehr essen. Er hatte das Lied selber bestellt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:nell-bunce",
+        "villager:septimus-pettifer"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Mein Vorgänger hat das Stück seit Jahren im Fuß. Ich hab ihn beim Üben oft genug gebeten, die Kirchentür zuzumachen.",
+    "protects": "ernte"
+  },
+  "quirks": [
+    {
+      "text": "Schließt vor dem Gottesdienst beide Schuhe mit kleinen Schlössern an der Orgel fest. Die Füße will sie im Ernstfall rechtzeitig herausziehen können.",
+      "behaviour": "Verlangt man den Gassenhauer, steigt sie sofort aus den Schuhen. Unter dem linken Absatz liegt das zusammengefaltete Blatt, mit dem sie das wackelnde Pedal unterfüttert hat. Oben steht das Datum ihrer Eingabe."
+    },
+    {
+      "text": "Gönnt den Pfeifen jeden Abend eine Beichte. Hält das Ohr nacheinander an die kleinen und gibt jeder zur Buße die ersten Takte vom Sonntag auf.",
+      "behaviour": "Sobald die Buße erklingt, geht unten der Küster vom Seiteneingang weg. Bittet man sie, eine besonders schlimme Pfeife dranzunehmen, reicht die Zeit für einen Blick unter die letzte Bank."
+    }
+  ],
+  "voice": {
+    "syntax": "Redet bei Geschenken und Komplimenten in weiten Bögen. Den Preis setzt sie kurz zwischen zwei Atemzüge.",
+    "favouriteWord": "Da capo.",
+    "tic": "Lässt die Fingerspitzen nach einem besonders schönen Schwindel noch einen Lauf auf dem Ärmel spielen.",
+    "addressesInvestigatorAs": "Kavalier",
+    "sampleLines": [
+      "Die Finger darfst du gern zählen, Kavalier. Was ich mit den Füßen mach, geht den Pfarrer schon genug an.",
+      "So schön haben die bei deiner Hochzeit noch nie geweint. Für sechs Pence spiel ich’s dir zur nächsten wieder.",
+      "Da capo? Ach, du meinst die Auskunft. Die kostet auch beim zweiten Mal."
+    ]
+  },
+  "voiceRules": {
+    "address": "Kavalier",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hör mal her."
+    ],
+    "suffixes": [
+      "Da capo?"
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Zieht die Füße aus den Schuhen und spielt die Melodie mit beiden Händen vor. Behauptet, ihr Vorgänger habe sie eigens für vier Hände eingerichtet, sie müsse bloß den zweiten Spieler suchen.",
+  "patience": 7,
+  "capableOf": [
+    "curse",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:selma-whitcombe",
+      "cause": "Hat dem Vorgänger gesteckt, wann Sylvia die Beschwerde verfasst hat. Jetzt sitzt der Mann am Sonntag auf der Treppe und hält ihr mit beiden Händen die Tür auf."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:nell-bunce",
+      "why": "Nell hat beim Erntedank den Balg bis zum letzten Ton getreten. Sie hätte die ganze Sache mit einem Schritt verderben können."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:theophilus-upton",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihr Vater hat ihr als Kind die Pedale mit Holzklötzen erhöht. Das leiseste Register zieht sie noch heute nur für ihn."
+    },
+    {
+      "to": "villager:simon-upton",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihrem Bruder spielt sie unten in der Kirche das Abendlied an. Den letzten Ton überlässt sie der Glocke, auch wenn sie dafür eine Weile warten muss."
+    },
+    {
+      "to": "villager:sophy-upton",
+      "kind": "family",
+      "strength": 5,
+      "note": "Ihre Tochter darf am Harmonium jede zweite Taste übernehmen. Zu zweit spielen sie die Stücke, die Sylvia allein zu traurig sind."
+    },
+    {
+      "to": "villager:cyril-enderby",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Enderby nahm die Locke in einem leeren Döschen für Pomade entgegen. Den Einsatz für den linken Fuß hat sie ihm auf der Ladentheke vorgespielt."
+    },
+    {
+      "to": "villager:septimus-pettifer",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Der Leichenbitter streicht ihr auf der Gästeliste an, vor wem der Choral verstummen soll. Für den richtigen Einsatz steht er jedes Mal auf."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "harmonium",
+      "kind": "object",
+      "name": "das Harmonium mit der hellen Taste",
+      "text": "Das hohe F ist aus der Knochenschnalle an Mutters Gürtel geschnitten. An einer Ecke ist noch das Loch für den Dorn.",
+      "strength": 5,
+      "genus": "n"
+    },
+    {
+      "id": "stiege",
+      "kind": "place",
+      "name": "die Wendeltreppe zur Empore",
+      "text": "Auf der breiten Stufe auf halber Höhe hat sie Sophy zum ersten Mal allein singen lassen. Von unten hörte es sich an, als wären es zwei.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Paar schwarze Tanzschuhe mit biegsamer Sohle",
+    "favourAsk": "Hol mir vom Leichenbitter die Gästeliste mit dem roten Strich und frag ihn, ob der Witwer wieder eingeladen wird."
+  }
+}

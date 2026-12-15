@@ -1,0 +1,164 @@
+{
+  "tier": "core",
+  "name": "Sybil Twigg",
+  "sex": "f",
+  "age": 58,
+  "trade": "Schulmeisterin",
+  "home": "Schulhaus an der Kirchhofsmauer",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "treue",
+      "text": "Las den Ratsherren den Verkauf der Schulwiese an Crowle als Treueschwur vor. Jeder setzte sein Kreuz. Für ihren Anteil hat sie sich das Stück am Zaun auf Lebenszeit zurückgekauft, mitsamt dem einzigen Brunnen der Schule.",
+      "severity": 5,
+      "knownBy": [
+        "villager:theodore-twigg",
+        "villager:hamish-crowle"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schreibstunde",
+      "text": "Gibt den Männern vom Rat sonntags heimlich Lesestunden. Alle üben am selben Vertrag. Auf deren Blättern steht, der Brunnen bleibe der Schule. Die Abschriften verteilt sie am Montag als Beleg für den guten Willen des Müllers.",
+      "severity": 4,
+      "knownBy": [
+        "villager:theophilus-upton",
+        "villager:stanley-wragge"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "anrede",
+      "text": "Hat aus den im Schlaf diktierten Anreden ihrer Schwester einen ganzen Brief an die ermordete Magd gemacht. Mit Zillahs Namen darunter bescheinigt er, dass die Stelle in der Mühle durch den Pfarrer kam. Prudence fand beim Flicken den ersten Entwurf in Sybils Rock.",
+      "severity": 4,
+      "knownBy": [
+        "villager:prudence-crowle"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab den Herren jedes Wort vorgelesen. Beim Brunnen haben sogar alle auf einmal genickt.",
+    "protects": "treue"
+  },
+  "quirks": [
+    {
+      "text": "Lässt in der Sitzung jeden, der widerspricht, das längste Wort des Antrags buchstabieren. Beim ersten Fehler schickt sie ihn vor die Tür.",
+      "behaviour": "Schiebt man ihr einen Antrag mit einem langen Ortsnamen zu, bleibt vom Rat nur der Schreiber übrig. Vor der Tür kann man die Männer nach dem Wortlaut der Unterrichtsblätter fragen."
+    },
+    {
+      "text": "Schreibt hartnäckige Fehler mit Johannisbeersaft auf Oblaten. Der Schüler muss sein Wort zum Tee essen. Für den Rat braucht sie eine ganze Blechdose.",
+      "behaviour": "Im feuchten Deckel bleiben die letzten Wörter spiegelverkehrt stehen. Unter „lebenslänglich“ ist noch der Nachname der Käuferin zu lesen."
+    }
+  ],
+  "voice": {
+    "syntax": "Stellt Fragen, auf die es genau eine richtige Antwort gibt. Teilt schwierige Wörter hörbar in Silben.",
+    "favouriteWord": "Vollständig.",
+    "tic": "Führt beim Zuhören einen roten Stift am Mund des Sprechers entlang.",
+    "addressesInvestigatorAs": "Prüfling",
+    "sampleLines": [
+      "Sie haben mich beim Lesen gestört. Fangen Sie oben an. Ja, beim Datum.",
+      "Wem gehört der Brunnen? Ein ganzer Satz, Prüfling. „Ihr“ hat mir schon einmal genügt.",
+      "Ei-gen-tum. Sehen Sie, wie leicht Ihnen das fällt, wenn’s erst weg ist?"
+    ]
+  },
+  "voiceRules": {
+    "address": "Prüfling",
+    "nameStyle": "full",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Aufgepasst."
+    ],
+    "suffixes": [
+      "Im ganzen Satz, bitte."
+    ],
+    "affixChance": 0.31,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "crude",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "lie_again",
+  "pressureText": "Verteilt die Übungsblätter und lässt den Rat im Chor lesen. Die echte Urkunde gibt sie dem schlechtesten Leser und ruft ihn erst auf, als alle den Satz auswendig können.",
+  "patience": 7,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:theophilus-upton",
+      "cause": "Der Küster hat vor der versammelten Schule einen Eimer an den Brunnen gestellt und „Eigentum von Frau Twig“ daraufgepinselt. Sie musste ihm vor allen das fehlende g ergänzen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:zillah-twigg",
+      "why": "Ihre Schwester schläft erst ein, wenn Sybil mit der Feder am Bett sitzt. Für einen einzigen ruhigen Morgen würde sie dem Pfarrer auch noch die Magd ins Hausbuch schreiben."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:zillah-twigg",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die ältere Schwester hat ihr das Schreiben beigebracht. Heute kritzelt Sybil mit einem weichen Bleistift auf Stoff, damit Zillah im Schlaf einmal über die Anrede hinauskommt."
+    },
+    {
+      "to": "villager:theodore-twigg",
+      "kind": "family",
+      "strength": 4,
+      "note": "Ihrem Sohn hat sie für sein erstes fehlerfreies Blatt eine Schleife an den Federhalter gebunden. Auf dem Kaufbrief erkennt sie den kleinen Spritzer, den die Schleife macht."
+    },
+    {
+      "to": "villager:hamish-crowle",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Der Müller stellt das Papier fürs Lesen. Er lässt die Blätter mit dem falschen Absatz eigenhändig bis zur Schule bringen."
+    },
+    {
+      "to": "villager:stanley-wragge",
+      "kind": "complicity",
+      "strength": 3,
+      "note": "Für das Zeugnis seines angeblichen Gehilfen gab der Apotheker ihr die Tinte. Beim Unterschreiben saßen sie zu zweit am Tisch, Stanley zählte drei."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "schulbrunnen",
+      "kind": "place",
+      "name": "der Brunnen an der Schulwiese",
+      "text": "Am unteren Ring läuft eine zweite kleine Kurbel. Zillah ließ sie ihr als Kind anbauen. Seit dem Verkauf bringt Sybil jeden Morgen das Wasser selbst ins Schulhaus.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "fibel",
+      "kind": "object",
+      "name": "die Fibel mit den Kirschen",
+      "text": "Die Kirschen hat Zillah nachträglich zu jedem richtigen Satz gemalt. Auf der letzten Seite ist nur noch Platz für den Stiel.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "modest",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Kästchen karminrote Stifte mit weicher Mine",
+    "favourAsk": "Geh in die Mühle und lass Crowle die Zeile über den Brunnen abschreiben. Sag ihm, ich möchte diesmal seine eigene Hand sehen."
+  }
+}

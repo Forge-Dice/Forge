@@ -1,0 +1,163 @@
+{
+  "tier": "core",
+  "name": "Selma Whitcombe",
+  "sex": "f",
+  "age": 36,
+  "trade": "Kirchendienerin",
+  "home": "Kammer unter der Freitreppe des Pfarrhauses",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "reue",
+      "text": "Sitzt hinter dem Altar und schluchzt, wenn Vantry die Gemeinde fragt, ob auch nur eine Seele bereut. Einmal hat er währenddessen auf eine Frau gezeigt, die eben erst hereinkam. Die Frau ist seitdem ihre Stelle im Pfarrhaus los. In ihrer Kammer schläft jetzt Selma.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hosea-vantry",
+        "villager:sylvia-upton"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "brautpost",
+      "text": "Schickt dem alten Postmeister vor jeder Trauung eine Einladung in der Handschrift seiner verschwundenen Braut. „Diesmal komme ich bestimmt.“ Edgar bringt den Papierstrauß mit. Wenn er am Altar zu weinen anfängt, kann Selma endlich auch.",
+      "severity": 4,
+      "knownBy": [
+        "villager:clara-dymond"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "rueckweg",
+      "text": "Hat dem Mann, der unter der Bank um Luft bat, durch den Spalt verraten, wo der Riegel sitzt. Vor dem Küster leugnete sie es. Der Mann kam noch einmal zurück, weil er ihr durch die Ritze die Hand geben wollte.",
+      "severity": 3,
+      "knownBy": [
+        "villager:theophilus-upton",
+        "villager:sophy-upton"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Ich hab den Kopf hinterm Altar bloß runtergenommen, weil die Frau so weinte. Frag den Pfarrer, der hat auf sie gezeigt.",
+    "protects": "reue"
+  },
+  "quirks": [
+    {
+      "text": "Kann erst weinen, wenn jemand mitweint. Sucht bei jeder Trauung aus ihrem Versteck nach Edgars Knien. Die fangen eine ganze Weile vor dem Gesicht an zu zittern.",
+      "behaviour": "Setzt man den Postmeister hinter einen Pfeiler, muss Selma sich beim ersten Aufruf des Pfarrers weit vorbeugen. Von der ersten Bank sieht man, woher die Reue kommt."
+    },
+    {
+      "text": "Fängt das Tropfen der Kirchenkerzen in ausrangierten Fingerhüten auf. Den kleinen Wachsleuten setzt sie abends die Haube der Frau auf, die sie um die Stelle gebracht hat.",
+      "behaviour": "Unter jeder Haube steht ein Tag, an dem die Frau vergeblich an der Tür war. Nimmt man die jüngste ab, erzählt Selma, wer sie an dem Abend fortschickte."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht zuerst über jemand anders. Bei einem stockenden Atemzug des Zuhörers fällt sie in dessen Tempo.",
+    "favouriteWord": "Ich tu ja schon.",
+    "tic": "Schiebt dem Gegenüber das trockene Ende ihres Taschentuchs hin und hält das andere fest.",
+    "addressesInvestigatorAs": "mein Trost",
+    "sampleLines": [
+      "Er kommt immer mit dem Strauß. Heut hab ich gedacht, vielleicht kommt sie wirklich.",
+      "Du kannst ruhig anfangen. Ich tu ja schon. Gib mir bloß ein bisschen von dem Tuch zurück.",
+      "Das ist eine gute Stufe, hier. Da hat man die Knie gleich unterm Kinn."
+    ]
+  },
+  "voiceRules": {
+    "address": "mein Trost",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ach, wart."
+    ],
+    "suffixes": [
+      "Geht’s wieder?"
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "crude",
+      "violence",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Reibt sich die trockenen Augen wund. Als das nichts hilft, liest sie dem Ermittler die Einladung an Edgar vor und bittet ihn, wenigstens bei „bestimmt“ ein wenig traurig zu schauen.",
+  "patience": 9,
+  "capableOf": [
+    "blackmail",
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:sophy-upton",
+      "cause": "Mitten in ihre erste echte Entschuldigung vor der Gemeinde hat Sophy so laut geniest, dass der Pfarrer dem Kind gute Besserung wünschte und Selma wieder hinter den Altar schickte."
+    },
+    {
+      "with": "villager:theophilus-upton",
+      "cause": "Der Küster hat nach ihrem Griff an den Riegel die Öffnung von außen vernagelt. Er kündigt ihr jeden Sonntag an, wessen Schluchzen sie beim nächsten Mal übertönen soll."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:edgar-dymond",
+      "why": "Hat ihr beim ersten gemeinsamen Weinen den Papierstrauß hingehalten und gesagt, von ein paar Tropfen gehe der endlich auf."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:hosea-vantry",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Er stellt beim Predigen den linken Absatz auf die Stufe, wenn er sie braucht. Sie kriegt für den Dienst die Kammer unter der Treppe."
+    },
+    {
+      "to": "villager:edgar-dymond",
+      "kind": "loyalty",
+      "strength": 4,
+      "note": "Nach jeder Trauung begleitet sie ihn zur alten Post. Das letzte Stück gehen sie Arm in Arm, damit er die beiden Sträuße tragen kann, seinen und den vom Bräutigam."
+    },
+    {
+      "to": "villager:clara-dymond",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Schuldet Clara fürs Vorzeigen der Handschrift einen Abend an der Haustür. Sie soll Miles beim Üben der Mahnung eine zahlungsunfähige Witwe vorspielen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "segen",
+      "kind": "animal",
+      "name": "Hund Segen",
+      "text": "Der alte Hund der abgewiesenen Frau. Wenn Selma seinen Namen sagt, kriecht er unter der Treppe vor und hält ihr die Pfote hin. Beim ersten Mal lag noch ein Hausschlüssel darunter.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "brett",
+      "kind": "place",
+      "name": "die unterste Stufe der Freitreppe",
+      "text": "Von unten ist das Holz an der Stelle blank, wo die anderen ihren Fuß abstellen. Wenn sie Edgar kommen hört, legt sie die Hand dagegen.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bogen Seidenpapier mit kleinen Vergissmeinnicht für Edgars Strauß",
+    "favourAsk": "Warte nach der Trauung bei der alten Post, nimm Edgar den Strauß ab und bleib bei ihm, bis er die Haustür aufkriegt."
+  }
+}

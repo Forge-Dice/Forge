@@ -1,0 +1,191 @@
+{
+  "tier": "core",
+  "name": "Stephen Vickers",
+  "sex": "m",
+  "age": 31,
+  "trade": "Nachtwächter",
+  "home": "Waschküche beim Gasbehälter",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "traustunde",
+      "text": "Hat Violet geheiratet, die einzige Gefangene, die ihm je entwischt ist. Simon, der einzige Trauzeuge, holte den Stundenschlag erst nach, als Stephen wieder vor dem Arrest stand. Zur Unterschrift hatte Stephen die Feder aus dem Wachbuch mitgenommen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:violet-vickers",
+        "villager:simon-upton"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "mittwoch",
+      "text": "Nahm dem Mann, der den Wäschesack zugenäht hatte, die Beschwerde über Walters falsche Aussage ab. Statt sie an Dunnage zu geben, liest er sie ihm jeden Mittwoch nach Violets Besuch vor. Der Mann meint, sie warteten beide auf Antwort.",
+      "severity": 5,
+      "knownBy": [
+        "villager:violet-vickers",
+        "villager:walter-tredwell"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "rueckwaerts",
+      "text": "Zahlt Amelia einen Penny dafür, dass sie die schwarzen Stiefelspuren zur Waschküche verschwinden lässt. An einem Morgen ohne Kleingeld lief er rückwärts zum Wartesaal und meldete einen Einbruch bei sich selbst.",
+      "severity": 3,
+      "knownBy": [
+        "villager:amelia-bickford",
+        "villager:esther-bickford"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das auf dem Bild ist meine Schwester. Die zwei Ringe sind von unseren Eltern, wir haben sie bloß fürs Bild angesteckt.",
+    "protects": "traustunde"
+  },
+  "quirks": [
+    {
+      "text": "Ruft vor jedem Haus die volle Stunde aus. Vor der eigenen Küche ruft er nur die Minuten, die seiner Frau noch bleiben, bis Dunnage um die Ecke kommt.",
+      "behaviour": "Ändert der Wachtmeister die Runde, wird aus sechs Minuten auf einmal eine. Wer jetzt noch an die Küchentür klopft, steht mit ihm zusammen vor der offenen Tür."
+    },
+    {
+      "text": "Hängt am Morgen für jeden Schläfer, der ihm im Traum antwortet, einen Löffel an den Gartenzaun. Er bringt sie erst zurück, wenn er sicher ist, dass alle wach sind.",
+      "behaviour": "Bittet man ihn beim Einsammeln, die Antworten zu wiederholen, spricht er jede im Dialekt des Hauses nach. Eine davon kam aus einem Zimmer, das laut Wache seit Wochen leer steht."
+    }
+  ],
+  "voice": {
+    "syntax": "Holt für den Stundenruf tief Luft. Zu Hause werden die Sätze mit jeder Minute kürzer und leiser.",
+    "favouriteWord": "Noch ein Weilchen.",
+    "tic": "Hält beim Flüstern den eigenen Ehering in der Faust, damit er nicht ans Türglas schlägt.",
+    "addressesInvestigatorAs": "Spätheimkehrer",
+    "sampleLines": [
+      "Hört, ihr Leut, es hat elf geschlagen. Du hast noch vier. Drei, er nimmt heut die Abkürzung.",
+      "Wart noch ein Weilchen. Wenn ich dich jetzt allein heimschick, muss ich ja mit mir selber reden.",
+      "Ich les ihm jede Woche den gleichen Brief vor. Diesmal hat er mich gebeten, hinten mit der Unterschrift anzufangen. Er hätt so gern mal eine andere gehört."
+    ]
+  },
+  "voiceRules": {
+    "address": "Spätheimkehrer",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Hört, ihr Leut."
+    ],
+    "suffixes": [
+      "Schlaf nachher gut."
+    ],
+    "affixChance": 0.24,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "threat",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Will die Stunde ausrufen und kommt nur bis „Hört“. Zieht die an den Falten schon ganz dünne Beschwerde aus der Mütze, streicht sie mit dem Ärmel glatt und bittet, sie diesmal wirklich abzugeben.",
+  "patience": 8,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:theodore-twigg",
+      "cause": "Der Schreiber ließ sich von Walter fürs Abschreiben eines einzigen Ja so viel zahlen wie für ein ganzes Geständnis. Stephen fand eine zweite Abschrift unter der eigenen Küchentür."
+    },
+    {
+      "with": "villager:reuben-dunnage",
+      "cause": "Dunnage lässt ihn die Steckbriefe der eigenen Frau vor der Waschküche ankleben. Er stellt sich daneben, bis der Leim trocken ist."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:violet-vickers",
+      "why": "Wenn sie fortmuss, ruft er den ganzen Markt wach, damit die Wache vor lauter offenen Türen ihre übersieht."
+    },
+    {
+      "who": "villager:simon-upton",
+      "why": "Für jede Minute, die der Glöckner ihnen geschenkt hat, würde Stephen eine Nacht vor dem Turm Wache stehen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:titus-vickers",
+      "kind": "family",
+      "strength": 3,
+      "note": "Seit der Sache mit dem Türbrett wechselt Vater vor der Wache die Straßenseite. Die Laterne vor Stephens Küche dreht er trotzdem jeden Abend ein Stück weg."
+    },
+    {
+      "to": "villager:ursula-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Mutter hält das Essen für ihn bis nach Mitternacht warm. Aus der Küche hört er schon vom Weg, für wie viele sie deckt."
+    },
+    {
+      "to": "villager:violet-vickers",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine heimlich angetraute Frau. Nach außen nennen sie sich Geschwister. Das Hochzeitsbild hängt mit dem Gesicht zur Wand."
+    },
+    {
+      "to": "villager:violet-vickers",
+      "kind": "love",
+      "strength": 5,
+      "note": "Beide tragen ihren Ring nachts offen. Morgens vor dem Ablegen dreht sie seinen einmal um den Finger, er ihren. Sie nennen das die zweite Trauung."
+    },
+    {
+      "to": "villager:sam-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Sein kleiner Bruder bringt der Waschküche einen Sack Futter für eine offiziell verstorbene Katze. Sie teilen sich das Schweigen über die beiden Hausgäste."
+    },
+    {
+      "to": "villager:simon-upton",
+      "kind": "complicity",
+      "strength": 5,
+      "note": "Als einziger Zeuge der Trauung ließ der Glöckner die Stunde warten. Stephen gibt ihm auf dem Heimweg durch die Turmtür Bescheid, dass sie beide noch da sind."
+    },
+    {
+      "to": "villager:walter-tredwell",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Für die Abschrift seiner Aussage schuldet er Walter fünf Minuten allein mit dem Mann vom Wäschesack. Jede Woche findet er einen Grund, den Besuch zu vertagen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "bild",
+      "kind": "object",
+      "name": "das Bild von den zwei Geschwistern",
+      "text": "Vorn schauen beide so ernst wie bestellt. Auf der Rückseite hat Violet zwei lachende Gesichter hingezeichnet. Das ist die Seite, die sie den Gästen zeigen.",
+      "strength": 5,
+      "genus": "n"
+    },
+    {
+      "id": "stufe",
+      "kind": "place",
+      "name": "die Stufe vor der Waschküche",
+      "text": "Unter dem Überstand bleiben zwei Paar Füße trocken. Wenn es regnet, setzen sie sich mit aufgespanntem Schirm hin und warten auf Feierabend.",
+      "strength": 5,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "ein Paar dünne wollene Handschuhe, unter denen ein Ring Platz hat",
+    "favourAsk": "Geh am Mittwoch zum Arrest und frag den Mann, ob er seine Beschwerde noch einmal schreiben kann. Diesmal soll er sie dir geben."
+  }
+}

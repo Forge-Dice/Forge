@@ -1,0 +1,177 @@
+{
+  "tier": "core",
+  "name": "Walter Tredwell",
+  "sex": "m",
+  "age": 24,
+  "trade": "Gehilfe des Arztes",
+  "home": "Arzthaus am Markt, Kammer am Hintereingang",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "kursgeld",
+      "text": "Bringt jungen Männern bei, wie man vor dem Militärarzt in Ohnmacht fällt. Wer das Geld für die Stunde nicht hat, darf zuschauen. Der letzte hat beim Umfallen noch Walter zugenickt. Jetzt will der Militärarzt die Namen sämtlicher Schüler.",
+      "severity": 4,
+      "knownBy": [
+        "villager:agatha-clegg",
+        "villager:noah-rawdon"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "schuhdienst",
+      "text": "Trägt Hannah die Schuhe längst gesunder Bahnarbeiter zu, damit die Männer beim Besuch der Kasse noch bettlägerig aussehen. Beim letzten Mal erhielt eine Witwe als Anteil am Krankengeld die Münze, die sie selbst als Honorar in den Schuh gesteckt hatte.",
+      "severity": 4,
+      "knownBy": [
+        "villager:hannah-jopling",
+        "villager:victoria-woolgar"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "halbsatz",
+      "text": "Sollte aussagen, ob der Mann, der den Wäschesack zunähte, von der Gefangenen darin gewusst hatte. Als Walter wieder zu sich kam, stand unter seinem Namen ein Ja. Er ließ es stehen. Auf dem Pult lag plötzlich eine seiner Quittungen fürs Kursgeld.",
+      "severity": 5,
+      "knownBy": [
+        "villager:theodore-twigg",
+        "villager:stephen-vickers"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Ja war von mir. Mir ist erst beim Unterschreiben so flau geworden.",
+    "protects": "halbsatz"
+  },
+  "quirks": [
+    {
+      "text": "Hat sich das Umfallen auf den Klang der Tischglocke so gründlich antrainiert, dass er mitten in der Aussage umkippte, als draußen einer zum Tee rief.",
+      "behaviour": "Schon ein leises Bimmeln unterbricht das Verhör. Bleibt man bei ihm, setzt er beim Aufwachen mit den genauen Worten vor dem Sturz ein. Nach der Frage über den Sack kommt ein deutliches Nein."
+    },
+    {
+      "text": "Lässt die Schuhe seiner Kranken auf dem Heimweg ein Stück selber gehen. Schlüpft mit den Händen hinein und geht auf allen vieren bis zur Hintertür.",
+      "behaviour": "Die kurzen Schritte zweier verschiedener Stiefel enden nebeneinander am Arzthaus. Macht man ihn auf ein Hinken aufmerksam, nennt er beide Besitzer und zeigt, wer schon wieder laufen kann."
+    }
+  ],
+  "voice": {
+    "syntax": "Fängt eine Entschuldigung an, hält inne und sagt dann überraschend geradeheraus, was ihm leidtut.",
+    "favouriteWord": "Mir wär lieb …",
+    "tic": "Tastet hinter sich nach etwas Weichem, sobald einer zum Löffel greift.",
+    "addressesInvestigatorAs": "gute Seele",
+    "sampleLines": [
+      "Verzeih, ich wollt bloß … Der Mann hat das gar nicht gewusst.",
+      "Mir wär lieb, du rührst den Tee mit dem Finger um. Nur heut.",
+      "Man hört noch alles, wenn man unten liegt. Am besten den, der fragt, ob man noch alles hört."
+    ]
+  },
+  "voiceRules": {
+    "address": "gute Seele",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Verzeih mir."
+    ],
+    "suffixes": [
+      "Bleibst du kurz?"
+    ],
+    "affixChance": 0.23,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "threat",
+      "violence",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Schiebt die Teetasse weit weg, kniet sich vors Schreibpult und spricht vom Boden aus den ganzen Satz zu Ende. Bittet um eine Abschrift für den Mann im Arrest.",
+  "patience": 8,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:theodore-twigg",
+      "cause": "Erst hat der Schreiber sein Nein verkauft, dann hat er dem Mann im Arrest für einen Penny vorgelesen, wer ihn hineingebracht hat."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:hannah-jopling",
+      "why": "Als ein Kranker seine Schuhe zurückverlangte, ist sie barfuß mit ihm zur Kasse gegangen und hat alle Schuld auf sich genommen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:verity-tredwell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Großmutter setzt sich zum Tee auf die Glocke. Er trägt ihr dafür jeden Morgen das erste heiße Wasser ans Bett."
+    },
+    {
+      "to": "villager:silas-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Vaters Schrift trifft er mit geschlossenen Augen. Die eigenen Buchstaben geraten ihm inzwischen auch schon so klein."
+    },
+    {
+      "to": "villager:susannah-tredwell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Mutter nimmt ihn nach der Nachtwache mit in den Erker. Da schlafen sie mit je einer Stirnhälfte an der kalten Scheibe ein."
+    },
+    {
+      "to": "villager:tabitha-tredwell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die kleine Schwester macht beim Hereinkommen einen Satz über ihn, stellt die Tasche hin und fragt dann erst, ob er Hilfe braucht."
+    },
+    {
+      "to": "villager:hannah-jopling",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Sie nimmt das Geld aus dem Schaft und schickt die Schuhe über die Schusterin zurück. Er holt sie erst, wenn die Kasse durch ist."
+    },
+    {
+      "to": "villager:stephen-vickers",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Stephen versprach ihm für eine Abschrift der Aussage fünf Minuten beim Gefangenen ohne Zuhörer. Die Abschrift hat Walter ihm gebracht. Auf den Besuch wartet er noch."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "ufer",
+      "kind": "place",
+      "name": "der Teppichrand vorm Herd",
+      "text": "Großmutter hat die Fransen vor dem Herd so kurz geschnitten, dass sie ihm beim Hinfallen die Wange frei lassen. Hier hat sie sich mal neben ihn gelegt und gefragt, ob der Unterricht auch für alte Damen sei.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "hase",
+      "kind": "animal",
+      "name": "Kaninchen Doktor",
+      "text": "Sitzt bei der Übungsstunde auf seiner Brust und mümmelt. Solange Walter stillhält, setzt es ihm zum Dank eine Pfote aufs Kinn.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine kleine Tischglocke aus Holz ohne Klöppel",
+    "favourAsk": "Bitte Stephen, mich für fünf Minuten zu dem Mann mit dem Wäschesack zu lassen. Ich wart an der Küchentür."
+  }
+}

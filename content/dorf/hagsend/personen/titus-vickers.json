@@ -1,0 +1,164 @@
+{
+  "tier": "core",
+  "name": "Titus Vickers",
+  "sex": "m",
+  "age": 55,
+  "trade": "Laternenanzünder",
+  "home": "Häuschen beim Gasbehälter hinter der Wachstube",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:schlammgemeinde",
+  "temperament": "cold",
+  "secrets": [
+    {
+      "id": "irrlicht",
+      "text": "Ließ den Mann, der ihm die Hütte angezündet hatte, im dichten Nebel dem falschen Licht bis in den offenen Steinbruch folgen. Der Mann rief ihm noch „Danke“ zu, bevor er fiel. Als Harold die Leiche fand, hielt Titus die Laterne immer noch hoch.",
+      "severity": 5,
+      "knownBy": [
+        "villager:ursula-vickers",
+        "villager:harold-haxby"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "lichtzins",
+      "text": "Kassiert beim Kirchspiel für sechs Laternen am Damm. Fünf Gläser hängen in den Hütten der Schlammgemeinde. Dem Prüfer hat er im Nebel fünfmal dieselbe Laterne gezeigt. Beim sechsten Mal wollte der Mann von selber heim.",
+      "severity": 4,
+      "knownBy": [
+        "villager:thomasin-bettany",
+        "villager:charlotte-dacre"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der Mann hat mich nach dem Weg gefragt. Ich hab ihm mein Licht mitgegeben und bin im Finstern nach Hause.",
+    "protects": "irrlicht"
+  },
+  "quirks": [
+    {
+      "text": "Trägt auf der Runde ein brennendes Licht im Rücken, falls der Tote den Rückweg findet. An jeder Ecke bleibt er stehen, um ihn aufholen zu lassen.",
+      "behaviour": "Wer in der Pause leise „Danke“ sagt, wird von Titus bis zum Abzweig am Bruch zurückbegleitet. Dort wechselt er die Straßenseite und zeigt so, von wo er das Licht gehalten hat."
+    },
+    {
+      "text": "Hängt sich morgens die geschwärzten Lampengläser vor die Augen und schaut damit in die Sonne. Für jedes saubere Glas verlangt er eine Erklärung vom Wind.",
+      "behaviour": "Wenn die Lampen der Hütten zum Putzen kommen, riechen fünf Gläser nach Torf. Vertauscht man eins mit einem vom Markt, geht Titus nach Feierabend zum richtigen Haus, um es zurückzuholen."
+    }
+  ],
+  "voice": {
+    "syntax": "Gibt Auskunft wie bei einer Wegbeschreibung. Zwischen zwei Angaben lässt er Zeit für den ganzen Weg.",
+    "favouriteWord": "Bis zur Ecke.",
+    "tic": "Schaut nach jeder Antwort über die Schulter und zählt lautlos bis vier.",
+    "addressesInvestigatorAs": "Nachgänger",
+    "sampleLines": [
+      "Bis zur Ecke. Von da siehst du die Kirche. Wem das reicht, der kann umkehren.",
+      "Der da hinten kommt mit. Seit dem Bruch braucht er bergauf ein bisschen länger.",
+      "Du gehst jetzt rechts. Ich steh noch so lang hier, bis du links abgebogen bist."
+    ]
+  },
+  "voiceRules": {
+    "address": "Nachgänger",
+    "nameStyle": "surname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Bleib im Licht."
+    ],
+    "suffixes": [
+      "Bis zur Ecke."
+    ],
+    "affixChance": 0.26,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "laugh"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Dreht dem Ermittler das Rückenlicht zu. Erzählt dem Mann dahinter, weshalb er ihn damals an der Abzweigung hat weitergehen lassen, und sagt erst ganz leise und dann laut „Gern geschehen“.",
+  "patience": 5,
+  "capableOf": [
+    "murder",
+    "theft"
+  ],
+  "hasKilled": true,
+  "supernatural": "believer",
+  "feuds": [
+    {
+      "with": "villager:stephen-vickers",
+      "cause": "Sein Sohn brachte ein verkohltes Stück ihrer Hüttentür zur Wache. Dunnage benutzte es als Unterlage für den Freispruch des Brandstifters. Stephen hat ihm auch noch die Tinte getrocknet."
+    },
+    {
+      "with": "villager:theodore-twigg",
+      "cause": "Der Schreiber hat die abgebrannte Hütte unter die überfluteten Häuser gezählt und das Geld dafür selbst abgeholt. Titus will den Bottich auch bei Nacht im Auge behalten."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:harold-haxby",
+      "why": "Der Bruchmeister fand die Stelle, an der er gewartet hatte. Bevor die Wache kam, war er mit seinen eigenen Stiefeln mehrmals durch die Abdrücke gegangen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:ursula-vickers",
+      "kind": "family",
+      "strength": 5,
+      "note": "Seine Frau hat ihm aus der Asche den Griff der Haustür geholt. Als sie wieder ein Haus hatten, passte er ihn in die neue Tür ein."
+    },
+    {
+      "to": "villager:stephen-vickers",
+      "kind": "family",
+      "strength": 3,
+      "note": "Für seinen ältesten Sohn stellt er trotz allem jede Nacht die Laterne vor der Waschküche so, dass man von der Wache aus nichts durchs Fenster sieht."
+    },
+    {
+      "to": "villager:violet-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Schwiegertochter hat ihm das Rückenlicht auf zwei Träger gesetzt. Als er sie zum ersten Mal so nannte, saß sie noch ein Weilchen mit der Nadel in der Luft da."
+    },
+    {
+      "to": "villager:sam-vickers",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der jüngere Sohn reicht ihm morgens die Leiter. Titus hält ihm abends die Tür für die Katze auf, die angeblich tot ist."
+    },
+    {
+      "to": "villager:thomasin-bettany",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Beim Austragen der fünf Gläser ging sie mit. Wenn eines springt, legt sie ihm den Scherben in den Torfkorb."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "klinke",
+      "kind": "object",
+      "name": "die eiserne Türklinke",
+      "text": "Vom alten Holz steckt noch ein Splitter in der Rosette. Die Klinke sitzt jetzt wieder so tief, wie die Jungen damals langen konnten.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "wartepunkt",
+      "kind": "place",
+      "name": "der Eckstein am Gasbehälter",
+      "text": "Hier saßen beide nach dem Brand bis zum Morgen. Die zwei flachen Stellen hat Ursula mit dem Rock vom Ruß befreit. An der dunklen Stelle dazwischen fehlt der Hund.",
+      "strength": 4,
+      "genus": "m"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein rundes Stück Spiegelglas im Durchmesser eines Pennys",
+    "favourAsk": "Stell dich bei Dunkelheit ans Ufer und lies mir im Licht der neuen Laterne die Nummer auf Twiggs Bottich ab."
+  }
+}

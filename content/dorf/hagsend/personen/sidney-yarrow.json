@@ -1,0 +1,168 @@
+{
+  "tier": "core",
+  "name": "Sidney Yarrow",
+  "sex": "m",
+  "age": 40,
+  "trade": "Rahmenmacher",
+  "home": "Glasdachstube über dem Barbier am Markt",
+  "faction": "faction:kirchspiel",
+  "sect": "sect:fahrgaeste",
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "fensterplatz",
+      "text": "Schenkte dem Bruder die Karte für den Unglückszug. Der sollte den Käufer ihrer Werkstatt in London treffen. Sidney wollte daheim in aller Ruhe mit Vera die Teilhaberschaft des Bruders aus dem Vertrag streichen. Nach dem Unglück erzählte er ihr, der Bruder sei mit der Anzahlung durchgebrannt.",
+      "severity": 5,
+      "knownBy": [
+        "villager:vera-yarrow",
+        "villager:edith-scrope",
+        "villager:ezekiel-rush"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "heimrecht",
+      "text": "Klebte im Wartesaal ein Porträt von sich selbst über das seines ertrunkenen Bruders. Wenn der Zug die Bilder mit den Heimkehrern vergleicht, soll er Sidney dabehalten und den anderen endlich nach Hause lassen. Gedge hat er den Schlüssel zur Werkstatt für den Umtausch gegeben.",
+      "severity": 4,
+      "knownBy": [
+        "villager:oswin-gedge",
+        "villager:bess-dymond"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "doppelrahmen",
+      "text": "Hat aus den Rahmen der Bahnwitwen die Briefe gefischt, die hinter den Bildern ihrer Männer steckten. David hat sie für ihn abgelichtet. Sidney sucht den Brief, in dem sein Bruder einer Frau den Kaufpreis verraten hat.",
+      "severity": 3,
+      "knownBy": [
+        "villager:david-forster"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Der hat sich die Karte selber gekauft. Aus der Anzahlung war am Abend kein Penny mehr in der Schublade.",
+    "protects": "fensterplatz"
+  },
+  "quirks": [
+    {
+      "text": "Poliert bei Neumond das Glas nur vor seinem Mund und wartet, bis es von innen beschlägt. Seit der letzten Fahrt bleibt sein eigener Atem in der Kälte unsichtbar, solange er vorm Bild steht.",
+      "behaviour": "Hält man eine kalte Scheibe vor sein Gesicht, bleibt sie klar. Auf dem Bild zeichnet der Beschlag den Rand des zweiten Porträts nach. Unten klafft eine Lücke, wo Tilly es herausgezogen hat."
+    },
+    {
+      "text": "Setzt leere Rahmen um alles, woran er sich später genau erinnern möchte. Den letzten Gast im Laden bittet er, beim Fortgehen einen Augenblick darin stehen zu bleiben.",
+      "behaviour": "Hebt man den Rahmen am nächsten Morgen wieder hoch, stellt Sidney den Besucher samt Gepäck nach. Außerhalb des Ausschnitts will er unter keinen Umständen etwas gesehen haben."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht erst zum Besucher, dann etwas leiser in die freie Stelle daneben. Bessert ein Ich oft zu einem Wir aus.",
+    "favouriteWord": "Rück ein wenig.",
+    "tic": "Macht beim Zuhören mit den Daumen und Zeigefingern ein Rechteck, in dem zwei Gesichter Platz hätten.",
+    "addressesInvestigatorAs": "Sitznachbar",
+    "sampleLines": [
+      "Rück ein wenig. Er hat die langen Beine. Die hab ich ihm immer über die Bank heben müssen, wenn er eingeschlafen war.",
+      "Ich hab den Laden gebaut. Wir. Die hintere Hälfte hat er ganz allein gemacht.",
+      "Wenn du das Glas putzt, lass den Mund aus, ja? Den hab ich eben erst warm gekriegt."
+    ]
+  },
+  "voiceRules": {
+    "address": "Sitznachbar",
+    "nameStyle": "firstname",
+    "timeStyle": "timetable",
+    "prefixes": [
+      "Rück ein wenig."
+    ],
+    "suffixes": [
+      "Ist noch Platz?"
+    ],
+    "affixChance": 0.25,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "flirt",
+      "threat",
+      "crude"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "break_down",
+  "pressureText": "Nimmt den Rahmen von der Wand und ruft zum ersten Mal Vera herbei. Sie soll ihn so lange halten, bis er mit beiden freien Händen zeigen kann, wie wenig von der Anzahlung übrig war.",
+  "patience": 7,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "afflicted",
+  "feuds": [
+    {
+      "with": "villager:vera-yarrow",
+      "cause": "Als die Nase im Fenster zum ersten Mal über die Preistafel reichte, ließ sie einen ganzen Sonntag lang die Kundschaft raten, was er seiner Frau wohl vorgelogen habe."
+    },
+    {
+      "with": "villager:oswin-gedge",
+      "cause": "Gedge ließ die Witwen für den Schlüssel zu seiner Werkstatt mitbieten. Jetzt muss Sidney morgens erst nachsehen, wer vor ihm an der Werkbank war."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:bess-dymond",
+      "why": "Sie will als Gepäck mitfahren, damit kein anderer für sie einsteigen muss. Er hat ihr die Schachtel persönlich einmal um den Bahnsteig getragen, damit sie sich an das Schaukeln gewöhnt."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:vera-yarrow",
+      "kind": "family",
+      "strength": 4,
+      "note": "Seine Frau hat bei der Hochzeit ihren Ring in weiches Wachs gedrückt. Die beiden Kreise hängen im kleinsten Rahmen, den er je gemacht hat."
+    },
+    {
+      "to": "villager:tilly-yarrow",
+      "kind": "family",
+      "strength": 5,
+      "note": "Die Tochter darf die fertigen Rahmen mit einem Staubtuch abholen. Stimmt die Breite, steckt er erst den Kopf hindurch und sie ihren dazu."
+    },
+    {
+      "to": "villager:david-forster",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Forster hat jeden Brief zweimal aufgenommen. Einmal mit der Schrift und einmal mit den Stockflecken, damit Sidney ihn wieder richtig einlegen kann."
+    },
+    {
+      "to": "villager:ezekiel-rush",
+      "kind": "owed",
+      "strength": 5,
+      "note": "Rush schuldet ihm das bezahlte Rückgeld für die unbenutzte Heimfahrt des Bruders. Für die Erstattung verlangt der Bahnhofswärter die zweite Hälfte der Karte."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "mundglas",
+      "kind": "object",
+      "name": "das Porträt hinter dem fleckigen Glas",
+      "text": "Der Bruder hatte rechts einen schiefen Schneidezahn. Auf dem Bild zeigt Sidney seinen eigenen geraden so deutlich er kann, damit man die beiden bei der Heimkehr auseinanderhält.",
+      "strength": 5,
+      "genus": "n"
+    },
+    {
+      "id": "werkbank",
+      "kind": "place",
+      "name": "die lange Bank unter dem Glasdach",
+      "text": "Am linken Ende konnte der Bruder die Leisten ohne Bücken schneiden. Sidney hat für sich ein hohes Brett unter die Füße gelegt, damit die Bank so bleiben kann.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Bogen feines Goldpapier für zwei schmale Rahmen",
+    "favourAsk": "Hauch im Wartesaal auf das Glas und schau nach, an welcher Ecke man unter mein Bild fassen kann. Heb es bloß nicht ab."
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "tier": "core",
+  "name": "Una Wetherell",
+  "sex": "f",
+  "age": 27,
+  "trade": "Putzmacherin",
+  "home": "Hutstube über dem Eckladen",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "sly",
+  "secrets": [
+    {
+      "id": "aussteuer",
+      "text": "Lässt sich vom ersten Freier die Reise nach London bezahlen, vom zweiten den Koffer und vom dritten das Hochzeitskleid. Hat das Kleid in London schon einer Witwe versprochen. Die will erst sehen, ob es sich schwarz färben lässt.",
+      "severity": 4,
+      "knownBy": [
+        "villager:solomon-wetherell",
+        "villager:suzanna-woolgar"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "reisehut",
+      "text": "Hat einem Mann den Reisehut seiner verschwundenen Frau verkauft, samt dem Zettel mit der Haltestelle im Futter. Sie brauchte das Geld für neue Bänder. Die Frau erkannte im Kutschenfenster ihren eigenen Hut auf seinem Kopf und musste noch vor der ersten Rast aussteigen.",
+      "severity": 5,
+      "knownBy": [
+        "villager:jemima-latchford",
+        "villager:ambrose-dymond"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "fond",
+      "text": "Trennte die Seide von der Unterseite der Büste ihrer vermissten Mutter und fand den Kaufbrief für den Eckladen. Der liegt jetzt im doppelten Boden ihres Koffers. Vater verspricht noch allen dreien den Laden als Mitgift.",
+      "severity": 3,
+      "knownBy": [
+        "villager:vincent-wetherell"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Das Kleid bleibt in der Familie. Wer mich heiratet, darf mir helfen, die vielen Knöpfe aufzumachen.",
+    "protects": "aussteuer"
+  },
+  "quirks": [
+    {
+      "text": "Steckt für den Abschied eine halbe Zwiebel unter den Schleier. Dreht den Kopf reihum zu den drei Freiern, damit jeder eine frische Träne abbekommt.",
+      "behaviour": "Hält man ihr ein Taschentuch hoch, rutscht der Schleier zur Seite. Wer die andere Hälfte auf dem Ladentisch entdeckt, kann dort am Zwiebelgeruch auch den feuchten Brief aus London finden."
+    },
+    {
+      "text": "Setzt die Hüte ihrer Kunden zum Trocknen auf eine Reihe Kohlköpfe. Bei einer heimlichen Verabredung legt sie die beiden Köpfe in denselben Korb und deckt sie zu.",
+      "behaviour": "Darf man nach Ladenschluss den Kohl heimtragen, sieht man, welche beiden Hüte zusammen liegen. Ein alter Zylinder im Korb riecht noch nach der Pomade des Mannes aus der Kutsche."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht in Fragen, die nach einem Antrag klingen. Gibt ihr Einverständnis stets nur für einen kleinen Teil davon.",
+    "favouriteWord": "Steht mir das?",
+    "tic": "Zupft ihren Schleier seitlich hoch, um zu sehen, bei wem die Tränen angekommen sind.",
+    "addressesInvestigatorAs": "Herzallerliebster",
+    "sampleLines": [
+      "Nur bis zur Post, Herzallerliebster. Wenn du dich da schon an mich gewöhnt hast, darfst du den Koffer weitertragen.",
+      "Ich hab ja gesagt. Er hat gefragt, ob der Koffer groß genug ist.",
+      "Steht mir das? Weinen kann ich auch auf der andern Seite."
+    ]
+  },
+  "voiceRules": {
+    "address": "Herzallerliebster",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Ach, wie aufmerksam."
+    ],
+    "suffixes": [
+      "Steht mir das?"
+    ],
+    "affixChance": 0.3,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "crude",
+      "threat"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "flee",
+  "pressureText": "Klappt den Schleier herunter, drückt dem Fragenden den leeren Hutkarton in die Arme und steigt zur Mittagskutsche ein. Der Koffer steht noch offen in der Hutstube.",
+  "patience": 6,
+  "capableOf": [
+    "theft",
+    "blackmail"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:jemima-latchford",
+      "cause": "Die Kürschnerin ist im Mantel der Reisenden vor ihren Laden getreten und hat bei jedem der drei Freier nach dem Preis einer Frau gefragt. Zwei haben ihren Hut gleich wieder mitgenommen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:vincent-wetherell",
+      "why": "Großvater hat ihr gezeigt, welche Straße sie nach der ersten Rast nehmen muss. So hat er auch Mutter fortgebracht."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:vincent-wetherell",
+      "kind": "family",
+      "strength": 5,
+      "note": "Am Kasten des Urgroßvaters, wie Wesley ihn nennt, sucht sie abends mit Vincent die Straßen aus, die keiner mehr finden soll."
+    },
+    {
+      "to": "villager:solomon-wetherell",
+      "kind": "family",
+      "strength": 3,
+      "note": "Ihr Vater dreht Mutters Büste zum besten Zahler. Una dreht sie abends wieder gegen die Wand, wenn er die Mitgift durchrechnet."
+    },
+    {
+      "to": "villager:tobias-wetherell",
+      "kind": "family",
+      "strength": 3,
+      "note": "Der ältere Bruder hebt den Schlagbaum am Markt für jeden Bewerber einzeln. Für ihre eigene Abfahrt hat sie ihm einen vierten Herrn angekündigt."
+    },
+    {
+      "to": "villager:susan-wetherell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Bei der Schwägerin liegen die drei halbfertigen Reisehüte in den Eierkörben. Manchmal hört sie es unter der Krempe piepsen."
+    },
+    {
+      "to": "villager:wesley-wetherell",
+      "kind": "family",
+      "strength": 4,
+      "note": "Für ihren Neffen hat sie eine winzige Schachtel in den Koffer gestellt. Aus London soll darin die größte Zuckerschnecke kommen, die noch durch den Briefschlitz passt."
+    },
+    {
+      "to": "villager:suzanna-woolgar",
+      "kind": "owes",
+      "strength": 3,
+      "note": "Schuldet Suzanna für die langen Brauthandschuhe zwei Schilling vom Verkauf des Kleids in London. Der Zahlungszettel steckt im rechten Daumen."
+    },
+    {
+      "to": "villager:ambrose-dymond",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Der Postillon hat sie nach der Sache mit dem Reisehut den Zettel aus dem Futter holen lassen. Er erzählte dem Mann, der Wind hätte ihn genommen."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "kopf",
+      "kind": "object",
+      "name": "die Büste im Eckladen",
+      "text": "Auf der Rückseite unter den Löckchen hat Vater einen Fleck übersehen. Hier hat Una als Kind jeden neuen Hut mit einer Stecknadel befestigt. Das erste Loch ist noch das schiefste.",
+      "strength": 5,
+      "genus": "f"
+    },
+    {
+      "id": "fenster",
+      "kind": "place",
+      "name": "das Fenster der Hutstube",
+      "text": "Von hier sieht man die Postkutsche zweimal, einmal am Markt und einmal an der Biegung nach der Brücke. Sie hat Mutter nur beim zweiten Mal winken sehen.",
+      "strength": 4,
+      "genus": "n"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "gift",
+      "gossip"
+    ],
+    "insultedBy": [
+      "coin"
+    ],
+    "favourite": "ein Yard rauchgrauer Schleiertüll mit aufgenähten Samtpunkten",
+    "favourAsk": "Gib dem Postillon einen leeren Hutkarton und frag ihn, an welcher Haltestelle er ihn einer Frau ohne Hut abgeben würde."
+  }
+}

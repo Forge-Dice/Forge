@@ -1,0 +1,170 @@
+{
+  "tier": "core",
+  "name": "Suzanna Woolgar",
+  "sex": "f",
+  "age": 25,
+  "trade": "Handschuhnäherin",
+  "home": "Schusterladen im Hof der Barbierstube",
+  "faction": "faction:kirchspiel",
+  "sect": null,
+  "temperament": "soft",
+  "secrets": [
+    {
+      "id": "heimarbeiter",
+      "text": "Nähte einem Einarmigen zwei Dutzend Paar Handschuhe. Beim Armenrat führt sie den fehlenden linken Arm als Heimarbeiter, der die rechten näht. Den Lohn schiebt sie dem Mann in den leeren Ärmel. Er bezahlt davon den Schlafplatz, den sie ihm wegen seiner Anstellung gestrichen haben.",
+      "severity": 4,
+      "knownBy": [
+        "villager:josephine-kershaw",
+        "villager:wilfred-woolgar"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "traurand",
+      "text": "Wäscht den Männern hinter Vaters Laden den Seifenschaum ab und bessert auf einem Sitzkissen im Hof die Rasur nach. Sechs bekommen seither wieder Unterstützung. Die Herren vom Armenrat haben dem Barbier für den nächsten Irrtum die Kündigung angedroht.",
+      "severity": 4,
+      "knownBy": [
+        "villager:grace-ibbot"
+      ],
+      "exposed": false
+    },
+    {
+      "id": "anzahlung",
+      "text": "Hat Rachels Hand zweimal auf dasselbe Blatt gezeichnet. Beide Verlobten zahlten ihr den vollen Vorschuss für das eine Paar Brauthandschuhe. Für den zweiten Vorschuss besorgte sie Una die Seide. In der Schachtel hat sie die Namen der Bräutigame verwechselt.",
+      "severity": 3,
+      "knownBy": [
+        "villager:una-wetherell",
+        "villager:rachel-ormiston"
+      ],
+      "exposed": false
+    }
+  ],
+  "standingLie": {
+    "claim": "Er näht die rechten, ich näh die linken. Ich geb ihm jeden Freitag den Lohn in die Hand, vor dem ganzen Rat.",
+    "protects": "heimarbeiter"
+  },
+  "quirks": [
+    {
+      "text": "Besteht nach jeder Auszahlung darauf, dass der Mann ihr die linke Hand reicht. Schüttelt vor dem Armenrat so lange seinen leeren Ärmel, bis auch der letzte Herr aufgestanden ist.",
+      "behaviour": "Beim dritten Schütteln klimpert der Lohn im Saum. Reicht man ihr selber die Linke, zeigt sie beim Gegengruß unwillkürlich, wo die Naht für das Geld aufgeht."
+    },
+    {
+      "text": "Schickt bei einem Streit erst die beiden Handschuhe zum Versöhnen. Hängt sie Finger in Finger an die Klinke und wartet in der Nähe, wer zuerst loslässt.",
+      "behaviour": "Am Morgen bleiben nur die Handschuhe derer hängen, die abends nicht heimgekommen sind. In einer Stulpe steckt noch der Zettel mit dem Namen des vereinbarten Treffpunkts."
+    }
+  ],
+  "voice": {
+    "syntax": "Spricht langsam für zwei, damit der andere bloß zu nicken braucht. Am Ende fragt sie noch leise nach.",
+    "favouriteWord": "Ist’s recht?",
+    "tic": "Streicht mit dem Daumen die Falten an der fremden Handwurzel aus.",
+    "addressesInvestigatorAs": "kalte Hand",
+    "sampleLines": [
+      "Darf ich dich so lassen, kalte Hand? Wenn du zur Faust willst, gib mir vorher ein bisschen Bescheid.",
+      "Er tut viel mit links. Am Freitag bringt er uns beide über die Woche.",
+      "Sein Bett kostet ihn jetzt genau so viel, wie er verdient. Sie haben ihm gratuliert."
+    ]
+  },
+  "voiceRules": {
+    "address": "kalte Hand",
+    "nameStyle": "firstname",
+    "timeStyle": "plain",
+    "prefixes": [
+      "Gib mal die Linke."
+    ],
+    "suffixes": [
+      "Ist’s recht?"
+    ],
+    "affixChance": 0.27,
+    "forbiddenTags": [
+      "child",
+      "old",
+      "threat",
+      "crude",
+      "violence"
+    ],
+    "replace": []
+  },
+  "pressureResponse": "confess",
+  "pressureText": "Krempelt ihren eigenen Ärmel um und zeigt an ihrer Hand, wohin der Lohn verschwindet. Bittet, beim Aufschreiben den Namen des Mannes durch ihren zu ersetzen.",
+  "patience": 9,
+  "capableOf": [
+    "theft"
+  ],
+  "hasKilled": false,
+  "supernatural": "none",
+  "feuds": [
+    {
+      "with": "villager:wilfred-woolgar",
+      "cause": "Vater hat den Einarmigen umsonst rasiert und ihm doch den schwarzen Rand stehen lassen. Um seinen Schlafplatz wiederzukriegen, musste Suzanna einen ganzen Winter lang für zwei nähen."
+    }
+  ],
+  "protects": [
+    {
+      "who": "villager:josephine-kershaw",
+      "why": "Sie hat bei der Prüfung nach dem Namen des zweiten Arbeiters gefragt und die Antwort „Links“ fein säuberlich in die Spalte eingetragen."
+    }
+  ],
+  "bonds": [
+    {
+      "to": "villager:wilfred-woolgar",
+      "kind": "family",
+      "strength": 5,
+      "note": "Für jeden, den der Vater abgewiesen hat, legt er einen Groschen in die Schublade. Sie nimmt das Geld für die Männer und lässt ihm darin die Fotos ihrer leeren Teller."
+    },
+    {
+      "to": "villager:victoria-woolgar",
+      "kind": "family",
+      "strength": 4,
+      "note": "Die Mutter schiebt ihr die weichsten Felle unters Fenster. Seit dem Besuch der Händlerwitwe fragt Suzanna beim Zuschneiden nach jedem Paar, wem es gehört."
+    },
+    {
+      "to": "villager:warren-woolgar",
+      "kind": "family",
+      "strength": 4,
+      "note": "Der Bruder liefert ihr das dünne Leder im gerollten Zustand. Steckt im Kern ein Apfel, soll sie nach der Arbeit an die Lohgrube kommen und sich zu ihm setzen."
+    },
+    {
+      "to": "villager:una-wetherell",
+      "kind": "owed",
+      "strength": 3,
+      "note": "Bekommt von Una für die langen Brauthandschuhe zwei Schilling aus dem Verkauf des Hochzeitskleids in London. Im rechten Daumen hat sie die Forderung mit einem roten Stich befestigt."
+    },
+    {
+      "to": "villager:josephine-kershaw",
+      "kind": "complicity",
+      "strength": 4,
+      "note": "Zu jeder Sitzung trägt die Lohnschreiberin einen von Suzannas linken Handschuhen. Die übrigen verteilt sie zum selben Preis unter den Frauen im Steinbruch."
+    }
+  ],
+  "heartpieces": [
+    {
+      "id": "daumen",
+      "kind": "object",
+      "name": "der Daumen aus Buchsbaum",
+      "text": "Den hat der Mann mit der einen Hand für sie geschnitzt. Die Kerbe, in die er den kleinen Finger zum Festhalten legte, passt genau auf ihren Ringfinger.",
+      "strength": 5,
+      "genus": "m"
+    },
+    {
+      "id": "liese",
+      "kind": "animal",
+      "name": "Katze Linke",
+      "text": "Schläft auf dem unverkauften Stapel links vom Fenster. Seit Suzanna den ersten linken Handschuh losgeworden ist, kriegt sie für jedes verkaufte Paar einen Schluck Milch.",
+      "strength": 4,
+      "genus": "f"
+    }
+  ],
+  "wealth": "poor",
+  "price": {
+    "takes": [
+      "coin",
+      "gift",
+      "favour"
+    ],
+    "insultedBy": [
+      "gossip"
+    ],
+    "favourite": "eine Spule blassrosa Knopflochseide für ein Paar Brauthandschuhe",
+    "favourAsk": "Frag im Wartesaal nach einem freien Bett für den Mann mit dem leeren Ärmel und lass dir den Wochenpreis aufschreiben."
+  }
+}
