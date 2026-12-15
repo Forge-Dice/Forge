@@ -1,0 +1,143 @@
+import { describe, expect, it } from "vitest";
+import { hagsend } from "../src/village/hagsend.ts";
+import { padVillage } from "../src/village/filler.ts";
+import { generateRun, type RunCase } from "../src/village/run.ts";
+import { defaultBank } from "../src/village/voice/bank-files.ts";
+import { generateEvidence } from "../src/village/evidence.ts";
+import { at, moonOn, phaseOf, runCalendar } from "../src/village/clock.ts";
+import { allTraces, decodeInvestigation, encodeInvestigation, placeOpen, replayInvestigation, startInvestigation, step, type Action } from "../src/village/investigation.ts";
+import { createWebHandler } from "../src/play/web.ts";
+
+const bank = defaultBank();
+const small = hagsend();
+const big = padVillage(hagsend(), 200, 7);
+const cases: RunCase[] = [
+  ...[1, 2, 3, 4, 5, 6].flatMap((seed) => [...generateRun(small, seed, { bank }).cases]),
+  ...[1, 2, 3, 4].flatMap((seed) => [...generateRun(big, seed, { bank }).cases]),
+];
+const lead = (c: RunCase) => c.cast.participants.find((p) => p.role === "culprit" && p.culpritRole === "direct_actor")!.id;
+
+describe("evidence", () => {
+  it("never points a trace at a single person and starts with at most two people", () => {
+    for (const c of cases) {
+      const e = generateEvidence(c.before, c.cast);
+      expect(e.report.known.length).toBeLessThanOrEqual(2);
+      for (const t of e.traces) expect(t.pointsTo.length).toBeGreaterThanOrEqual(2);
+      for (const t of e.traces) if (t.source.kind === "secret") expect(t.pointsTo).toContain(t.source.person);
+    }
+  });
+
+  it("holds the concept's checks in most cases: two chains, slow narrowing, decay, noise", () => {
+    const results = cases.map((c) => generateEvidence(c.before, c.cast));
+    const clean = results.filter((e) => e.problems.length === 0).length;
+    expect(clean / results.length).toBeGreaterThan(0.55);
+    for (const e of results) {
+      if (e.chains.length >= 2) expect(e.traces.some((t) => t.decaysAt !== null && t.decaysAt < at(3, 0))).toBe(true);
+      // Jede Täterspur passt auf den Täter (nur gelogene Deutungen lassen ihn weg).
+    }
+    for (const c of cases) {
+      const e = generateEvidence(c.before, c.cast);
+      for (const t of e.traces) if (t.source.kind === "crime") expect(t.pointsTo).toContain(lead(c));
+    }
+  });
+
+  it("is deterministic per cast", () => {
+    const c = cases[3]!;
+    expect(generateEvidence(c.before, c.cast)).toEqual(generateEvidence(c.before, c.cast));
+  });
+});
+
+describe("investigation", () => {
+  it("knows only the people of the report and refuses questions to strangers", () => {
+    const c = cases[0]!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    expect([...s.known]).toEqual([...s.evidence.report.known]);
+    const stranger = c.cast.participants.find((p) => !s.known.has(p.id) && p.role !== "victim")!;
+    const e = step(s, { kind: "ask", who: stranger.id, occasion: "whereabouts" });
+    expect(e.text).toContain("kennst du noch nicht");
+    expect(s.t).toBe(7 * 60);
+  });
+
+  it("brings people into the notebook through readers and answers", () => {
+    let grew = 0;
+    for (const c of cases.slice(0, 15)) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      const before = s.known.size;
+      for (const p of s.evidence.places) if (placeOpen(s, p) === null) step(s, { kind: "search", place: p.id });
+      for (const t of allTraces(s)) if (s.found.has(t.id) && t.readBy.length > 0 && !s.readings.has(t.id)) step(s, { kind: "read", trace: t.id, reader: t.readBy[0]! });
+      if (s.known.size > before) grew++;
+    }
+    expect(grew).toBeGreaterThan(10);
+  });
+
+  it("costs time per action, closes the tavern by day and lets footprints wash away", () => {
+    const c = cases.find((x) => generateEvidence(x.before, x.cast).traces.some((t) => t.decaysAt === at(1, 10)))!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    const tavern = s.evidence.places.find((p) => p.id === "taverne")!;
+    expect(placeOpen(s, tavern)).not.toBeNull();
+    step(s, { kind: "wait", until: "evening" });
+    expect(phaseOf(s.t)).toBe("evening");
+    expect(placeOpen(s, tavern)).toBeNull();
+    const rain = s.evidence.traces.find((t) => t.decaysAt === at(1, 10))!;
+    step(s, { kind: "search", place: rain.place });
+    expect(s.found.has(rain.id)).toBe(false);
+    const fresh = startInvestigation(c.before, c.cast, bank);
+    step(fresh, { kind: "search", place: rain.place });
+    expect(fresh.found.has(rain.id)).toBe(true);
+    expect(fresh.t).toBeGreaterThan(7 * 60);
+  });
+
+  it("warns the culprit when the player asks around him, and he runs out of patience at his deadline", () => {
+    const c = cases[1]!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    const deadline = s.deadline;
+    s.known.add(lead(c));
+    step(s, { kind: "ask", who: lead(c), occasion: "whereabouts" });
+    expect(s.heat).toBeGreaterThan(0);
+    step(s, { kind: "wait", until: "evening" });
+    step(s, { kind: "wait", until: "sleep" });
+    expect(s.deadline).toBeLessThan(deadline);
+    expect(s.moves.length + (s.ended ? 1 : 0)).toBeGreaterThan(0);
+    for (let i = 0; i < 6 && s.ended === null; i++) step(s, { kind: "wait", until: "sleep" });
+    expect(s.ended?.kind).toBe("fled");
+    expect(step(s, { kind: "search", place: "tatort" }).text).toContain("vorbei");
+  });
+
+  it("replays the same link to the same state", () => {
+    const c = cases[2]!;
+    const actions: Action[] = [{ kind: "search", place: "tatort" }, { kind: "wait", until: "evening" }, { kind: "search", place: "taverne" }, { kind: "wait", until: "sleep" }];
+    const raw = encodeInvestigation(actions);
+    expect(decodeInvestigation(raw)).toEqual(actions);
+    const a = replayInvestigation(c.before, c.cast, bank, actions);
+    const b = replayInvestigation(c.before, c.cast, bank, decodeInvestigation(raw));
+    expect(a.t).toBe(b.t);
+    expect([...a.found]).toEqual([...b.found]);
+    expect(decodeInvestigation("s:../x,r:s1:EVIL,a:edith-scrope:whereabouts,w:schlaf")).toEqual([{ kind: "ask", who: "villager:edith-scrope", occasion: "whereabouts" }, { kind: "wait", until: "sleep" }]);
+  });
+});
+
+describe("clock", () => {
+  it("spreads a run over about a month with one new moon in view", () => {
+    const cal = runCalendar(4, 5);
+    expect(cal.startDays[0]).toBe(0);
+    expect(cal.startDays[4]!).toBeGreaterThan(10);
+    const moons = Array.from({ length: 30 }, (_, d) => moonOn(cal.moonAge, d).phase);
+    expect(moons).toContain("new");
+    expect(phaseOf(at(1, 7))).toBe("morning");
+    expect(phaseOf(at(1, 23))).toBe("night");
+  });
+});
+
+describe("tester page", () => {
+  it("serves /dorf/ermittlung and links it from the run", async () => {
+    const handler = createWebHandler();
+    const page = await handler("GET", "/dorf/ermittlung?seed=3&fall=2", async () => null);
+    expect(page.status).toBe(200);
+    expect(page.body).toContain("Mondkalender");
+    expect(page.body).toContain("Durchsuchen");
+    const next = await handler("GET", "/dorf/ermittlung?seed=3&fall=2&log=s:tatort,w:abend", async () => null);
+    expect(next.body).toContain("Abend");
+    expect((await handler("GET", "/dorf/ermittlung?seed=3&fall=0", async () => null)).status).toBe(400);
+    expect((await handler("GET", "/dorf/run?seed=3", async () => null)).body).toContain("/dorf/ermittlung?seed=3");
+  });
+});

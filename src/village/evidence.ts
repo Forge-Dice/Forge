@@ -1,0 +1,553 @@
+import type { Cast } from "./casting.ts";
+import { at, START } from "./clock.ts";
+import { prng, type VillageState, type Villager } from "./register.ts";
+
+// Spuren (evidence) and Info-Dosierung, concept „Beweise und Info-Dosierung“. A case becomes hard
+// when the player knows little, every trace fits several people and the village makes real noise
+// with its own secrets. Rules:
+// - No trace points at exactly one person: every trace fits at least two suspects.
+// - Only the crossing of two independent chains narrows it to the culprit.
+// - Every secret of a participant that ran that night leaves real traces of its own (Nebenspuren).
+// - Traces decay: rain takes footprints the first morning, the body is washed on day two.
+// - Traces must be read: most say nothing until someone who knows (and may lie) reads them.
+// - Nothing is marked: the game never says which trace matters.
+// The player starts with the report only: what happened, where, and at most two people.
+
+export const TRACE_KINDS = ["physical", "statement", "document", "body", "supernatural"] as const;
+export type TraceKind = (typeof TRACE_KINDS)[number];
+export const KIND_DE: Readonly<Record<TraceKind, string>> = { physical: "Sachspur", statement: "Aussage", document: "Schriftstück", body: "Körperspur", supernatural: "Übernatürlich" };
+
+/** Where a trace lies. Homes are `home:<villager id>`. */
+export type PlaceId = "tatort" | "leiche" | "nachlass" | "taverne" | "schuldbuch" | "kirchenbuch" | "weg" | "totennacht";
+
+export type Place = {
+  readonly id: PlaceId;
+  readonly name: string;
+  /** Minutes a search here costs. */
+  readonly minutes: number;
+  /** Open only from/until these minutes and in these phases (empty: always). */
+  readonly from?: number;
+  readonly until?: number;
+  readonly phases?: readonly ("morning" | "day" | "evening" | "night")[];
+  readonly note: string;
+};
+
+export type TraceSource = { readonly kind: "crime" } | { readonly kind: "secret"; readonly person: string; readonly secretId: string } | { readonly kind: "forged"; readonly by: string };
+
+export type Trace = {
+  readonly id: string;
+  readonly kind: TraceKind;
+  readonly place: PlaceId;
+  /** What the investigator sees, without meaning. */
+  readonly text: string;
+  /** What it means once read ("Torf. Frisch gestochen."), without the names. */
+  readonly reading: string;
+  /** The feature the trace stands for (GM only). */
+  readonly feature: string;
+  /** Suspects of this case the trace fits; always at least two. */
+  readonly pointsTo: readonly string[];
+  readonly source: TraceSource;
+  /** Chain of a crime trace (A, B, …); traces of one chain share the feature. */
+  readonly chain: string | null;
+  /** Evidence weight for the accusation: 1 gossip … 3 material/document … 5 confession. */
+  readonly weight: number;
+  /** Gone from this minute on (null: never). */
+  readonly decaysAt: number | null;
+  readonly decayText: string | null;
+  /** Who can read it; empty: it speaks for itself. */
+  readonly readBy: readonly string[];
+  readonly forgeable: boolean;
+};
+
+export type Report = {
+  readonly text: string;
+  readonly place: string;
+  /** People the investigator knows at the start (at most two). */
+  readonly known: readonly string[];
+};
+
+export type CaseEvidence = {
+  readonly report: Report;
+  readonly places: readonly Place[];
+  readonly traces: readonly Trace[];
+  /** Possible culprits from the player's view: every non-victim participant. */
+  readonly suspects: readonly string[];
+  readonly chains: readonly { readonly id: string; readonly feature: string; readonly label: string; readonly fits: readonly string[] }[];
+  /** Generator checks that failed; empty when the case holds. */
+  readonly problems: readonly string[];
+  /** Open suspects after each trace, cheapest first (crime traces narrow, others do not). */
+  readonly openCurve: readonly number[];
+};
+
+// ---------------------------------------------------------------------------------------------
+// Merkmale (features): what a trace can say about a person. Each has variants in different kinds
+// and places; a chain uses one feature in two variants (one that decays, one that stays).
+
+type Variant = {
+  readonly kind: TraceKind;
+  readonly place: PlaceId;
+  readonly text: string;
+  readonly reading: string;
+  /** Trade pattern of people who can read it; "contact" for people with supernatural contact; null: speaks for itself. */
+  readonly readers: RegExp | "contact" | null;
+  readonly decays?: "rain" | "cleaned" | "washed";
+  readonly weight: number;
+  /** Only for crimes with a body. */
+  readonly needsBody?: boolean;
+};
+
+type Feature = {
+  readonly id: string;
+  readonly label: string;
+  readonly test: (v: Villager) => boolean;
+  readonly variants: readonly Variant[];
+};
+
+const gossip = (seen: string): Variant => ({
+  kind: "statement",
+  place: "taverne",
+  text: `Am Tresen erzählt einer, er habe in der Nacht ${seen} gesehen, „nicht weit von da, wo es passiert ist“.`,
+  reading: `Gerede. Aber es deckt sich mit dem, was man über ${seen} weiß.`,
+  readers: null,
+  weight: 1,
+});
+
+const FOOTPRINT_READERS = null;
+const BODY_READERS = /Toten|Bade|Wundarzt|Barbier|Leichen/;
+
+function factionFeature(id: string, name: string): Feature {
+  const v: Record<string, readonly Variant[]> = {
+    "faction:kirchspiel": [
+      { kind: "physical", place: "tatort", text: "Gelbe Wachstropfen auf den Dielen, in einer Linie zur Tür.", reading: "Bienenwachs aus der Sakristei. Das tragen nur Leute an den Schuhen, die in der Kirche ein und aus gehen.", readers: /Pfarrer|Küster|Leichenbitter|Balg|Kerzen/, decays: "cleaned", weight: 3 },
+      { kind: "document", place: "kirchenbuch", text: "Im Kirchenbuch fehlt eine Seite, sauber herausgeschnitten, frisch.", reading: "An den Schrank in der Sakristei kommt nur, wer zum Kirchspiel gehört.", readers: /Pfarrer|Leichenbitter|Küster|Balg/, weight: 3 },
+      gossip("jemanden im schwarzen Kirchenmantel"),
+    ],
+    "faction:muehle": [
+      { kind: "physical", place: "tatort", text: "Feiner weißer Staub in den Rillen der Türklinke.", reading: "Mehl, dreimal gesiebt. So fein mahlt nur die Wassermühle, und so tragen es nur die Leute von der Mühle herum.", readers: /Müller|Sack|Bäcker|Wirt/, decays: "cleaned", weight: 3 },
+      { kind: "document", place: "schuldbuch", text: "Im Schuldbuch der Mühle ist bei der Tatnacht ein Eintrag dick durchgestrichen.", reading: "Mühlentinte, die steht nur am Pult in der Mühle. Wer da streicht, gehört dazu.", readers: /Müller|Sack|Wirt/, weight: 3 },
+      gossip("jemanden mit Mehl an den Ärmeln"),
+    ],
+    "faction:moorleute": [
+      { kind: "physical", place: "tatort", text: "Schwarze, faserige Krümel auf der Schwelle, noch feucht.", reading: "Torf, frisch gestochen. Den trägt nur rein, wer am Moor lebt.", readers: /Torf|Aal|Bade|Moor/, decays: "cleaned", weight: 3 },
+      { kind: "physical", place: "weg", text: "Ein Fetzen Binsengeflecht hängt am Zaun, auf Schulterhöhe.", reading: "Binsen vom Moorrand. So flicken die Moorleute ihre Jacken.", readers: /Torf|Aal|Bade|Moor/, weight: 3 },
+      gossip("jemanden in Moorstiefeln"),
+    ],
+    "faction:bahnleute": [
+      { kind: "physical", place: "tatort", text: "Ein schmieriger schwarzer Fleck am Fensterrahmen.", reading: "Kohlenruß mit Achsfett. Das kriegt man nur vom alten Bahnhof an die Finger.", readers: /Bahn|Fundsachen|Gepäck|Totengräber/, decays: "cleaned", weight: 3 },
+      { kind: "document", place: "weg", text: "Im Graben liegt eine gelochte Fahrkarte, Hagsend – Kreisstadt.", reading: "Die Linie fährt seit Jahren nicht mehr. Solche Karten tragen nur noch die Bahnleute in den Taschen.", readers: /Bahn|Fundsachen|Gepäck/, weight: 3 },
+      gossip("jemanden in der alten Bahnerjacke"),
+    ],
+  };
+  return { id, label: `Lager ${name}`, test: (x) => x.faction === id, variants: v[id] ?? [gossip(`jemanden von den ${name}`)] };
+}
+
+const FEATURES_BASE: readonly Feature[] = [
+  {
+    id: "sex:f",
+    label: "eine Frau",
+    test: (v) => v.sex === "f",
+    variants: [
+      { kind: "physical", place: "tatort", text: "Ein schmaler Abdruck im Lehm vor der Tür, mit kleinem Absatz.", reading: "Ein Frauenschuh.", readers: FOOTPRINT_READERS, decays: "rain", weight: 2 },
+      { kind: "body", place: "leiche", text: "Würgemale am Hals, die Daumen dicht beieinander.", reading: "Kleine Hände. Eine Frau.", readers: BODY_READERS, decays: "washed", weight: 3, needsBody: true },
+      gossip("eine Frau, allein, ohne Laterne"),
+    ],
+  },
+  {
+    id: "sex:m",
+    label: "ein Mann",
+    test: (v) => v.sex === "m",
+    variants: [
+      { kind: "physical", place: "tatort", text: "Ein breiter Abdruck im Lehm, die Sohle genagelt.", reading: "Ein Männerstiefel.", readers: FOOTPRINT_READERS, decays: "rain", weight: 2 },
+      { kind: "body", place: "leiche", text: "Würgemale am Hals, die Daumen weit auseinander.", reading: "Große Hände. Ein Mann.", readers: BODY_READERS, decays: "washed", weight: 3, needsBody: true },
+      gossip("einen Mann, der den Hut tief trug"),
+    ],
+  },
+  {
+    id: "age:old",
+    label: "jemand Altes (60+)",
+    test: (v) => v.age >= 60,
+    variants: [
+      { kind: "physical", place: "tatort", text: "Neben den Schritten kleine runde Löcher im Lehm.", reading: "Ein Stock. Wer hier ging, hat alte Knie.", readers: FOOTPRINT_READERS, decays: "rain", weight: 2 },
+      { kind: "body", place: "leiche", text: "Der Schlag kam zögernd, mehrmals, als hätte die Kraft nicht gereicht.", reading: "Wer das war, hat keine junge Kraft mehr.", readers: BODY_READERS, decays: "washed", weight: 2, needsBody: true },
+      gossip("jemanden Altes, gebückt, das trotzdem schnell war"),
+    ],
+  },
+  {
+    id: "age:young",
+    label: "jemand Junges (unter 30)",
+    test: (v) => v.age < 30,
+    variants: [
+      { kind: "physical", place: "tatort", text: "Die Schritte im Lehm sind weit und kaum eingesunken.", reading: "Jung und leicht. Keine dreißig.", readers: FOOTPRINT_READERS, decays: "rain", weight: 2 },
+      { kind: "physical", place: "weg", text: "Über die Mauer am Weg ist jemand gesprungen, nicht geklettert.", reading: "Das macht keiner mit alten Knochen.", readers: null, weight: 2 },
+      gossip("jemand Junges, flink auf den Beinen"),
+    ],
+  },
+  {
+    id: "touch:supernatural",
+    label: "jemand mit Kontakt zur anderen Seite",
+    test: (v) => v.supernatural === "contact" || v.supernatural === "afflicted",
+    variants: [
+      { kind: "supernatural", place: "tatort", text: "Der Spiegel im Flur ist von innen beschlagen. Ein Fingerabdruck darauf trocknet nicht.", reading: "Da war jemand, der mit der anderen Seite redet. Gewöhnliche Leute hinterlassen so was nicht.", readers: "contact", decays: "cleaned", weight: 2 },
+      { kind: "supernatural", place: "weg", text: "Am Weg sind die Krähen tot, alle mit dem Kopf in dieselbe Richtung.", reading: "Wer so etwas hinter sich herzieht, hat einen Handel mit drüben.", readers: "contact", weight: 2 },
+      gossip("ein Licht, das nicht flackerte, wie es eine Lampe täte"),
+    ],
+  },
+];
+
+const homeFeature = (id: string, label: string, pattern: RegExp, text: string, reading: string): Feature => ({
+  id,
+  label,
+  test: (v) => pattern.test(v.home),
+  variants: [
+    { kind: "physical", place: "tatort", text, reading, readers: /Totengräber|Torf|Müller|Bahn|Wachtmeister|Wirt/, decays: "cleaned", weight: 2 },
+    { kind: "physical", place: "weg", text: `Am Weg noch einmal dasselbe: ${text.charAt(0).toLowerCase()}${text.slice(1)}`, reading, readers: /Totengräber|Torf|Müller|Bahn|Wachtmeister|Wirt/, weight: 2 },
+  ],
+});
+
+const MORE_FEATURES: readonly Feature[] = [
+  homeFeature("home:friedhof", "wohnt am Friedhof", /Friedhof|Leichenhalle|Kirche|Pfarrhaus/, "Gelblicher Lehm mit weißen Kalkkörnern unter dem Fenster.", "Kalk streut man auf die Gräber. Den Lehm schleppt nur rein, wer am Friedhof wohnt."),
+  homeFeature("home:moor", "wohnt am Moor", /Moor|Torf|Kahn/, "Grünlicher Schlamm, der nach Fäulnis riecht, in einer Ecke abgestreift.", "Moorschlamm vom Rand, nicht vom Weg. Den hat, wer draußen am Moor wohnt."),
+  homeFeature("home:muehle", "wohnt an der Mühle", /Mühle|Mühlgraben|Badestube|Taverne/, "Feine Spreu und ein nasser Abdruck mit Algen.", "Spreu und Grabenwasser. Das bringt mit, wer am Mühlgraben wohnt."),
+  homeFeature("home:bahnhof", "wohnt am Bahnhof", /Bahnhof|Gepäck|Lokschuppen|Wartehalle/, "Schwarzer Schotter, ein paar Körner, quer über den Boden.", "Gleisschotter. Den hat nur in den Schuhen, wer am alten Bahnhof wohnt."),
+  {
+    id: "age:middle",
+    label: "jemand zwischen 30 und 59",
+    test: (v) => v.age >= 30 && v.age < 60,
+    variants: [
+      { kind: "physical", place: "tatort", text: "Ein fester, gleichmäßiger Schritt im Lehm, tief eingesunken.", reading: "Kein Kind, kein Greis. Jemand in den besten Jahren.", readers: FOOTPRINT_READERS, decays: "rain", weight: 1 },
+      gossip("jemanden, weder jung noch alt, mit schwerem Schritt"),
+    ],
+  },
+  {
+    id: "capable:poison",
+    label: "jemand, der mit Gift umgehen kann",
+    test: (v) => v.capableOf.includes("poison"),
+    variants: [
+      { kind: "body", place: "leiche", text: "Die Lippen sind bläulich, und aus dem Mund riecht es süßlich.", reading: "Gift, und nicht von einem Anfänger dosiert.", readers: BODY_READERS, decays: "washed", weight: 3, needsBody: true },
+      { kind: "physical", place: "weg", text: "Im Gebüsch eine kleine braune Flasche, ausgespült, aber nicht gut genug.", reading: "Darin war etwas, das man nicht trinkt. Wer so etwas mischen kann, ist nicht jeder.", readers: /Bade|Wirt|Wundarzt|Kräuter|Apothek/, weight: 3 },
+    ],
+  },
+  {
+    id: "capable:curse",
+    label: "jemand, der Flüche wirken kann",
+    test: (v) => v.capableOf.includes("curse"),
+    variants: [
+      { kind: "supernatural", place: "tatort", text: "Unter der Schwelle ein Knoten aus Haar, mit rotem Faden umwickelt.", reading: "Ein Fluchknoten nach dem Körpergesetz. Den knüpft nur, wer weiß, wie es geht.", readers: "contact", decays: "cleaned", weight: 3 },
+      { kind: "supernatural", place: "weg", text: "Am Weg ein Zahn, in Wachs gedrückt.", reading: "Ein Fluchpfand. Das legt nur aus, wer das Handwerk kann.", readers: "contact", weight: 3 },
+    ],
+  },
+  {
+    id: "capable:theft",
+    label: "jemand mit geschickten Fingern",
+    test: (v) => v.capableOf.includes("theft"),
+    variants: [
+      { kind: "physical", place: "tatort", text: "Das Schloss ist nicht aufgebrochen, nur ein feiner Kratzer am Riegel.", reading: "Mit einem Draht geöffnet, von jemandem, der das nicht zum ersten Mal macht.", readers: /Schmied|Schloss|Wachtmeister|Fundsachen/, decays: "cleaned", weight: 2 },
+      gossip("jemanden, der sich an Türen auskennt, um die Häuser schleichen"),
+    ],
+  },
+  {
+    id: "capable:blackmail",
+    label: "jemand, der erpresst",
+    test: (v) => v.capableOf.includes("blackmail"),
+    variants: [
+      { kind: "document", place: "nachlass", text: "Ein Zettel in Druckbuchstaben: „Ich weiß es. Freitag. Allein.“", reading: "Erpressung, und kein Anfänger: kein Name, kein Betrag, nur der Tag.", readers: null, weight: 2 },
+      gossip("jemanden, der dem Opfer etwas ins Ohr geflüstert hat, bis es blass wurde"),
+    ],
+  },
+  {
+    id: "has:killed",
+    label: "jemand, der schon einmal getötet hat",
+    test: (v) => v.hasKilled,
+    variants: [
+      { kind: "body", place: "leiche", text: "Ein einziger Stoß, sauber, ohne Zögern.", reading: "Wer so trifft, hat es schon einmal getan.", readers: BODY_READERS, decays: "washed", weight: 3, needsBody: true },
+      gossip("jemanden mit Blut an den Händen, „und nicht zum ersten Mal“"),
+    ],
+  },
+];
+
+/** Motive features depend on the victims: who hated them, who owed them. */
+function motiveFeatures(victims: readonly Villager[]): Feature[] {
+  if (victims.length === 0) return [];
+  const ids = new Set(victims.map((v) => v.id as string));
+  const hatedVictim = (v: Villager) => v.feuds.some((f) => ids.has(f.with)) || v.bonds.some((b) => b.kind === "feud" && ids.has(b.to)) || victims.some((x) => x.feuds.some((f) => f.with === v.id));
+  const owesVictim = (v: Villager) => v.bonds.some((b) => (b.kind === "owes" || b.kind === "owed") && ids.has(b.to)) || victims.some((x) => x.bonds.some((b) => (b.kind === "owes" || b.kind === "owed") && b.to === v.id));
+  return [
+    {
+      id: "motive:feud",
+      label: "jemand, der mit dem Opfer verfeindet war",
+      test: hatedVictim,
+      variants: [
+        { kind: "document", place: "nachlass", text: "Bei den Sachen des Opfers ein Bündel Briefe, eine Hand voller Drohungen, keiner unterschrieben.", reading: "Wer so schreibt, hatte offene Rechnungen mit dem Opfer.", readers: null, weight: 2 },
+        gossip("jemanden, der mit dem Opfer im Streit lag, vor dessen Tür"),
+      ],
+    },
+    {
+      id: "motive:debt",
+      label: "jemand, der mit dem Opfer in Schuld stand",
+      test: owesVictim,
+      variants: [
+        { kind: "document", place: "schuldbuch", text: "Im Schuldbuch der Mühle steht der Name des Opfers neben anderen Namen, mit Beträgen.", reading: "Wer hier steht, hat dem Opfer etwas geschuldet oder es ihm.", readers: null, weight: 3 },
+        { kind: "document", place: "nachlass", text: "Bei den Sachen des Opfers ein Zettel mit Zahlen und Anfangsbuchstaben.", reading: "Eine Schuldenliste.", readers: null, weight: 2 },
+      ],
+    },
+  ];
+}
+
+function sectFeature(id: string, name: string, sign: string): Feature {
+  return {
+    id,
+    label: name,
+    test: (v) => v.sect === id,
+    variants: [
+      { kind: "supernatural", place: "tatort", text: `An der Innenseite der Tür: ${sign}`, reading: `Das Zeichen von ${name}. Wer es setzt, gehört dazu.`, readers: "contact", decays: "cleaned", weight: 2 },
+      { kind: "supernatural", place: "weg", text: `Am Wegkreuz, frisch: ${sign}`, reading: `Das Zeichen von ${name}. Sie markieren, wo sie waren.`, readers: "contact", weight: 2 },
+    ],
+  };
+}
+
+function featuresOf(village: VillageState, victims: readonly Villager[]): Feature[] {
+  return [
+    ...village.factions.map((f) => factionFeature(f.id, f.name)),
+    ...FEATURES_BASE,
+    ...MORE_FEATURES,
+    ...motiveFeatures(victims),
+    ...village.sects.map((s) => sectFeature(s.id, s.name, s.sign)),
+  ];
+}
+
+// ---------------------------------------------------------------------------------------------
+
+const MURDER_PLACES = ["am Bohlenweg hinter der Mühle", "auf dem Friedhof, zwischen den schiefen Steinen", "im alten Lokschuppen", "am Torfstich", "im Hof hinter der Taverne", "an der Schleuse des Mühlgrabens"];
+
+const DECAY: Readonly<Record<NonNullable<Variant["decays"]>, { at: number; text: string }>> = {
+  rain: { at: at(1, 10), text: "Der Regen am Vormittag hat die Abdrücke weggespült." },
+  cleaned: { at: at(1, 22), text: "Bis zum Abend ist dort aufgeräumt und geschrubbt worden." },
+  washed: { at: at(2, 8), text: "Die Totenwäscherin hat die Leiche gewaschen und aufgebahrt." },
+};
+
+const PLACE_BASE: Readonly<Record<PlaceId, Omit<Place, "id">>> = {
+  tatort: { name: "Tatort", minutes: 60, note: "Frisch nur am ersten Tag." },
+  leiche: { name: "Leichenhalle", minutes: 45, note: "Bis zur Waschung am zweiten Morgen." },
+  nachlass: { name: "Sachen des Opfers", minutes: 90, note: "Die Familie lässt nicht jeden ran." },
+  taverne: { name: "Taverne „Zum Ersoffenen Hund“", minutes: 60, phases: ["evening"], note: "Nur abends. Viel Gerede, viele Lügen." },
+  schuldbuch: { name: "Schuldbuch der Mühle", minutes: 120, note: "Hamish Crowle zeigt es nicht gern." },
+  kirchenbuch: { name: "Kirchenbuch in der Sakristei", minutes: 120, note: "Der Pfarrer hat den Schlüssel." },
+  weg: { name: "Wege um den Tatort", minutes: 90, note: "Weit, nass, schlecht beleuchtet." },
+  totennacht: { name: "Die Nacht bei der Leiche", minutes: 120, phases: ["night"], until: at(2, 6), note: "Tote sprechen eine Nacht lang, mit dem, der sie zuletzt berührt hat." },
+};
+
+/** Rough cost of getting a trace read: search time plus waiting for the place plus reading. */
+function costOf(t: Pick<Trace, "place" | "readBy">): number {
+  const p = PLACE_BASE[t.place];
+  const wait = t.place === "taverne" ? at(1, 18) - START : t.place === "totennacht" ? at(1, 22) - START : 0;
+  return p.minutes + wait + (t.readBy.length > 0 ? 60 : 0);
+}
+
+function readersOf(village: VillageState, r: Variant["readers"], exclude: ReadonlySet<string>): string[] {
+  if (r === null) return [];
+  return village.villagers
+    .filter((v) => v.status === "alive" && !exclude.has(v.id) && (r === "contact" ? v.supernatural === "contact" || v.supernatural === "afflicted" : r.test(v.trade)))
+    .map((v) => v.id);
+}
+
+export function generateEvidence(village: VillageState, cast: Cast): CaseEvidence {
+  const rng = prng(cast.seed ^ 0xe71d);
+  const byId = new Map(village.villagers.map((v) => [v.id as string, v]));
+  const get = (id: string) => byId.get(id)!;
+  const victims = cast.participants.filter((p) => p.role === "victim").map((p) => p.id as string);
+  const culprits = cast.participants.filter((p) => p.role === "culprit").map((p) => p.id as string);
+  const lead = cast.participants.find((p) => p.role === "culprit" && p.culpritRole === "direct_actor")?.id ?? culprits[0]!;
+  const suspects = cast.participants.filter((p) => p.role !== "victim").map((p) => p.id as string);
+  const hasBody = cast.crime === "murder";
+  const features = featuresOf(village, victims.map(get));
+  const fits = (f: Feature) => suspects.filter((id) => f.test(get(id)));
+  const problems: string[] = [];
+  const victimSet = new Set(victims);
+
+  // Zwei Ketten: Merkmale des Täters, die je auf mindestens zwei passen und sich nur im Täter kreuzen.
+  const usable = features.filter((f) => f.test(get(lead)) && fits(f).length >= 2 && f.variants.some((v) => hasBody || !v.needsBody));
+  type Pair = { a: Feature; b: Feature; cross: string[] };
+  const pairs: Pair[] = [];
+  for (let i = 0; i < usable.length; i++)
+    for (let j = 0; j < usable.length; j++) {
+      if (i === j) continue;
+      const a = usable[i]!;
+      const b = usable[j]!;
+      const cross = fits(a).filter((x) => fits(b).includes(x));
+      pairs.push({ a, b, cross });
+    }
+  // Beste Paarung: Kreuzung nur Täter, Kette A möglichst breit (für „drei Verdächtige nach drei Spuren“).
+  const score = (p: Pair) => (p.cross.every((x) => culprits.includes(x)) ? 100 : 0) - p.cross.length * 10 + (fits(p.a).length >= 3 ? 20 : 0) - (fits(p.a).every((x) => culprits.includes(x)) || fits(p.b).every((x) => culprits.includes(x)) ? 60 : 0) + Math.min(fits(p.a).length, 5) * 2 + Math.min(fits(p.b).length, 4) + rng();
+  pairs.sort((x, y) => score(y) - score(x));
+  let chosen: Feature[] = [];
+  if (pairs.length > 0) {
+    const best = pairs[0]!;
+    chosen = [best.a, best.b];
+    let cross = best.cross;
+    // Reicht die Kreuzung nicht, kommt eine dritte Kette dazu.
+    if (!cross.every((x) => culprits.includes(x))) {
+      const third = usable.filter((f) => f !== best.a && f !== best.b).map((f) => ({ f, c: cross.filter((x) => fits(f).includes(x)) })).sort((x, y) => x.c.length - y.c.length)[0];
+      if (third !== undefined && third.c.length < cross.length) {
+        chosen.push(third.f);
+        cross = third.c;
+      }
+    }
+    if (!cross.every((x) => culprits.includes(x))) problems.push(`Die Spuren grenzen den Täter nicht ein: übrig bleiben ${cross.map((x) => get(x).name).join(", ")}.`);
+  } else problems.push("Der Täter hat kein Merkmal, das er mit einem anderen Beteiligten teilt.");
+
+  const traces: Trace[] = [];
+  const add = (f: Feature, v: Variant, source: TraceSource, chain: string | null, pointsTo: readonly string[]) => {
+    const decay = v.decays !== undefined ? DECAY[v.decays] : null;
+    // Lesen kann jeder Kundige außer den Opfern und, bei Täterspuren, den Tätern selbst nicht ausgeschlossen: Täter lügen beim Lesen.
+    const readBy = readersOf(village, v.readers, victimSet);
+    if (v.readers !== null && readBy.length === 0) {
+      // Niemand im Dorf kann es deuten: dann spricht die Spur für sich.
+    }
+    traces.push({
+      id: `s${traces.length + 1}`,
+      kind: v.kind,
+      place: v.place,
+      text: v.text,
+      reading: v.reading,
+      feature: f.id,
+      pointsTo,
+      source,
+      chain,
+      weight: v.weight,
+      decaysAt: decay?.at ?? null,
+      decayText: decay?.text ?? null,
+      readBy,
+      forgeable: v.kind === "physical" || v.kind === "document",
+    });
+  };
+
+  // Kette A darf billig sein, ab Kette B nur Varianten abseits des Tatorts oder mit Deuter: sonst ist der Fall nach drei Spuren gelöst.
+  const chainIds = ["A", "B", "C"];
+  chosen.forEach((f, i) => {
+    const vs = f.variants.filter((v) => hasBody || !v.needsBody);
+    const fast = vs.filter((v) => v.decays !== undefined);
+    const stay = vs.filter((v) => v.decays === undefined);
+    const pick = <T,>(xs: readonly T[]) => xs[Math.floor(rng() * xs.length)];
+    const picked: Variant[] = [];
+    if (i === 0) {
+      const a = pick(fast) ?? pick(vs);
+      if (a !== undefined) picked.push(a);
+      const s = pick(stay.filter((v) => !picked.includes(v)));
+      if (s !== undefined) picked.push(s);
+    } else {
+      // Späte Ketten liegen abseits: Wege, Bücher, Nachlass, Taverne. Am Tatort wäre der Fall nach drei Spuren gelöst.
+      const far = vs.filter((v) => v.place !== "tatort" && v.place !== "leiche");
+      const pool = far.length > 0 ? far : vs;
+      const b = pick(pool.filter((v) => v.decays === undefined)) ?? pick(pool);
+      if (b !== undefined) picked.push(b);
+      const c = pick(pool.filter((v) => !picked.includes(v)));
+      if (c !== undefined) picked.push(c);
+    }
+    for (const v of picked) add(f, v, { kind: "crime" }, chainIds[i]!, fits(f));
+  });
+
+  // Nebenspuren: jedes Geheimnis eines Beteiligten, das in der Tatnacht lief, hinterlässt eigene echte Spuren.
+  const crimeCount = traces.length;
+  const chainFeatures = new Set(chosen.map((f) => f.id));
+  const secretHolders = suspects.filter((id) => !culprits.includes(id)).map(get).filter((v) => v.secrets.some((s) => !s.exposed && s.severity >= 2));
+  const shuffled = [...secretHolders].sort(() => rng() - 0.5);
+  let noise = 0;
+  for (let round = 0; round < 3 && noise < crimeCount; round++) {
+    for (const v of shuffled) {
+      if (noise >= crimeCount) break;
+      const secret = v.secrets.filter((s) => !s.exposed && s.severity >= 2)[round % v.secrets.length];
+      if (secret === undefined) continue;
+      const options = features
+        .filter((x) => !chainFeatures.has(x.id) && x.test(v) && fits(x).length >= 2)
+        .flatMap((f) => f.variants.filter((x) => (hasBody || !x.needsBody) && !traces.some((t) => t.text === x.text)).map((variant) => ({ f, variant })));
+      // Nebenspuren liegen bevorzugt am Tatort: billig gefunden, und sie führen woandershin.
+      const near = options.filter((x) => x.variant.place === "tatort");
+      const from = near.length > 0 && rng() < 0.7 ? near : options;
+      const o = from[Math.floor(rng() * from.length)];
+      if (o === undefined) continue;
+      const { f, variant } = o;
+      add(f, variant, { kind: "secret", person: v.id, secretId: secret.id }, null, fits(f));
+      noise++;
+    }
+  }
+
+  // Totennacht: bei Mord spricht der Tote eine Nacht lang, mit dem, der ihn zuletzt berührt hat.
+  if (hasBody && chosen.length > 1) {
+    const f = chosen[chosen.length - 1]!;
+    traces.push({
+      id: `s${traces.length + 1}`,
+      kind: "supernatural",
+      place: "totennacht",
+      text: `Gegen drei bewegt die Leiche die Lippen. „…${f.label}…“, mehr kommt nicht.`,
+      reading: `Der Tote meint: ${f.label}.`,
+      feature: f.id,
+      pointsTo: fits(f),
+      source: { kind: "crime" },
+      chain: chainIds[chosen.length - 1]!,
+      weight: 3,
+      decaysAt: at(2, 6),
+      decayText: "Die Totennacht ist vorbei.",
+      readBy: [],
+      forgeable: false,
+    });
+  }
+
+  // Meldung: was passiert ist, wo, wer es gefunden hat. Höchstens zwei Personen.
+  const victimNames = victims.map((id) => get(id).name).join(" und ");
+  const innocent = suspects.filter((id) => !culprits.includes(id));
+  const finder = innocent.map(get).sort((a, b) => (a.tier === "anchor" ? -1 : 0) - (b.tier === "anchor" ? -1 : 0))[0];
+  let report: Report;
+  if (cast.target !== null) {
+    const owner = get(cast.target.owner);
+    const what = cast.target.harm === "killed" ? "tot aufgefunden" : cast.target.harm === "stolen" ? "gestohlen" : "geschändet";
+    report = { text: `${owner.name} meldet: ${cast.target.heartpiece.name} wurde heute Nacht ${what}.`, place: owner.home, known: [owner.id] };
+  } else if (cast.crime === "murder") {
+    const place = MURDER_PLACES[Math.floor(rng() * MURDER_PLACES.length)]!;
+    report = { text: `${finder?.name ?? "Jemand"} hat heute früh ${victimNames} gefunden, tot, ${place}.`, place, known: [...(finder ? [finder.id] : []), ...victims].slice(0, 2) };
+  } else if (cast.crime === "disappearance") {
+    report = { text: `${victimNames} ist seit gestern Abend verschwunden. ${finder?.name ?? "Jemand"} hat es gemeldet.`, place: get(victims[0]!).home, known: finder ? [finder.id] : [] };
+  } else {
+    const v = get(victims[0]!);
+    const what = cast.crime === "theft" ? "bestohlen" : "verflucht";
+    report = { text: `${v.name} wurde heute Nacht ${what} und will, dass jemand dafür bezahlt.`, place: v.home, known: [v.id] };
+  }
+
+  const places: Place[] = [...new Set(traces.map((t) => t.place))]
+    .concat(["tatort", "taverne"].filter((p) => !traces.some((t) => t.place === p)) as PlaceId[])
+    .map((id) => ({ id, ...PLACE_BASE[id], ...(id === "tatort" ? { name: `Tatort: ${report.place}` } : {}) }));
+
+  const chains = chosen.map((f, i) => ({ id: chainIds[i]!, feature: f.id, label: f.label, fits: fits(f) }));
+  const openCurve = curve(traces, suspects);
+  problems.push(...checkEvidence({ report, traces, suspects, chains, culprits, openCurve }));
+  return { report, places, traces, suspects, chains, problems, openCurve };
+}
+
+/** Open suspects after each trace, cheapest first. Only crime traces narrow (noise is a dead end). */
+function curve(traces: readonly Trace[], suspects: readonly string[]): number[] {
+  let open = new Set(suspects);
+  const out: number[] = [];
+  for (const t of [...traces].sort((a, b) => costOf(a) - costOf(b))) {
+    if (t.source.kind === "crime") open = new Set([...open].filter((x) => t.pointsTo.includes(x)));
+    out.push(open.size);
+  }
+  return out;
+}
+
+/** Generator checks from the concept: few facts at the start, slow narrowing, decay, two chains. */
+function checkEvidence(e: { report: Report; traces: readonly Trace[]; suspects: readonly string[]; chains: CaseEvidence["chains"]; culprits: readonly string[]; openCurve: readonly number[] }): string[] {
+  const out: string[] = [];
+  if (e.report.known.length > 2) out.push(`Die Meldung nennt ${e.report.known.length} Personen, erlaubt sind zwei.`);
+  const minAfter3 = Math.min(e.suspects.length, 3);
+  if (e.openCurve.length >= 3 && e.openCurve[2]! < minAfter3) out.push(`Nach den drei billigsten Spuren sind nur noch ${e.openCurve[2]} Verdächtige offen, verlangt sind ${minAfter3}.`);
+  for (const t of e.traces) if (t.pointsTo.length < 2) out.push(`Spur ${t.id} zeigt auf nur eine Person.`);
+  for (const c of e.chains) if (c.fits.every((x) => e.culprits.includes(x))) out.push(`Kette ${c.id} allein verrät den Täter.`);
+  if (e.chains.length < 2) out.push("Es gibt keine zwei unabhängigen Spurketten.");
+  if (!e.traces.some((t) => t.decaysAt !== null && t.decaysAt < at(3, 0))) out.push("Keine Spur verfällt vor dem zweiten Tag.");
+  for (const c of e.chains) if (!e.traces.some((t) => t.chain === c.id && t.decaysAt === null)) out.push(`Kette ${c.id} hat keine Spur, die bleibt: wer trödelt, kann den Fall nicht mehr lösen.`);
+  const noise = e.traces.filter((t) => t.source.kind === "secret").length;
+  const crime = e.traces.filter((t) => t.source.kind === "crime" && t.place !== "totennacht").length;
+  if (noise < crime) out.push(`Nur ${noise} Nebenspuren auf ${crime} Täterspuren: das Dorf rauscht zu wenig.`);
+  return out;
+}
+
+export const placeCost = costOf;

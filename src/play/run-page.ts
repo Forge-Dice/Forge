@@ -70,7 +70,7 @@ export function renderRun(start: VillageState, run: Run, opts: { next: number; p
       return `<section class="card" id="fall-${c.index}"><h2>Fall ${c.index}: ${escape(what)}</h2>
 <p class="lead-ink">${MECHANISM[c.cast.mechanism]}${c.cast.fakeHaunting ? ", sieht aus wie ein Fluch" : ""}. Täter: ${escape(culprits.join(" und "))}. ${Math.round(c.cast.liarShare * 100)} % der Befragbaren lügen.</p>
 ${c.problems.length === 0 ? "" : `<ul class="findings">${c.problems.map((p) => `<li class="error">${escape(p)}</li>`).join("")}</ul>`}
-<p><a class="button" href="/dorf/verhoer?seed=${run.seed}&amp;fall=${c.index}${opts.padded ? "&amp;fuellen=1" : ""}">Diesen Fall verhören</a></p>
+<p><a class="button" href="/dorf/verhoer?seed=${run.seed}&amp;fall=${c.index}${opts.padded ? "&amp;fuellen=1" : ""}">Diesen Fall verhören</a> <a class="button" href="/dorf/ermittlung?seed=${run.seed}&amp;fall=${c.index}${opts.padded ? "&amp;fuellen=1" : ""}">Ermitteln (Spuren und Zeit)</a></p>
 <div class="grid">${c.reactions.map(reactionCard).join("")}</div></section>`;
     })
     .join("");
