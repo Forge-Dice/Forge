@@ -160,6 +160,65 @@ describe("trial", () => {
   });
 });
 
+describe("currency", () => {
+  it("sells gifts in the morning only, and money changes patience, not facts", () => {
+    const c = cases[0]!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    expect(step(s, { kind: "buy", gift: "gin" }).text).toContain("kaufst");
+    expect(s.purse).toBe(17);
+    expect(s.bag.get("gin")).toBe(1);
+    step(s, { kind: "wait", until: "evening" });
+    expect(step(s, { kind: "buy", gift: "gin" }).text).toContain("nur morgens");
+    const payer = [...s.known].find((id) => s.verhoer.reactions.has(id))!;
+    const before = s.verhoer.patience.get(payer)!;
+    const answers = s.verhoer.reactions.get(payer)!.answers;
+    step(s, { kind: "pay", who: payer, with: "gin" });
+    expect(s.verhoer.patience.get(payer)).not.toBe(before);
+    expect(s.verhoer.reactions.get(payer)!.answers).toBe(answers);
+  });
+
+  it("insults the priest with money", () => {
+    const c = cases.find((x) => x.cast.participants.some((p) => p.id === "villager:hosea-vantry"))!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    s.known.add("villager:hosea-vantry");
+    const before = s.verhoer.patience.get("villager:hosea-vantry")!;
+    step(s, { kind: "pay", who: "villager:hosea-vantry", with: "coin" });
+    expect(s.purse).toBe(20);
+    expect(s.verhoer.patience.get("villager:hosea-vantry")).toBe(Math.max(0, before - 3));
+  });
+
+  it("lets the culprit buy evidence against him, and nobody else", () => {
+    for (const c of cases.slice(0, 20)) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      for (const p of s.evidence.places) if (placeOpen(s, p) === null) step(s, { kind: "search", place: p.id });
+      const t = allTraces(s).find((x) => s.found.has(x.id) && x.source.kind === "crime");
+      if (t === undefined || s.ended !== null) continue;
+      const innocent = s.evidence.suspects.find((id) => !c.cast.participants.some((p) => p.id === id && p.role === "culprit"))!;
+      s.known.add(innocent);
+      s.known.add(lead(c));
+      const purse = s.purse;
+      step(s, { kind: "sell", trace: t.id, to: innocent });
+      expect(s.purse).toBe(purse);
+      step(s, { kind: "sell", trace: t.id, to: lead(c) });
+      expect(s.purse).toBeGreaterThan(purse);
+      expect(s.destroyed.has(t.id)).toBe(true);
+      return;
+    }
+    throw new Error("kein Fall mit gefundener Täterspur");
+  });
+
+  it("ends the case when the investigator takes the culprit's money, and encodes it all", () => {
+    const c = cases[0]!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    s.bribe = 12;
+    step(s, { kind: "bribe", accept: true });
+    expect(s.ended?.kind).toBe("deal");
+    expect(s.purse).toBe(32);
+    const actions: Action[] = [{ kind: "buy", gift: "mehl" }, { kind: "pay", who: "villager:nell-bunce", with: "gossip:3" }, { kind: "pay", who: "villager:nell-bunce", with: "coin" }, { kind: "sell", trace: "s4", to: "villager:hamish-crowle" }, { kind: "bribe", accept: false }];
+    expect(decodeInvestigation(encodeInvestigation(actions))).toEqual(actions);
+  });
+});
+
 describe("clock", () => {
   it("spreads a run over about a month with one new moon in view", () => {
     const cal = runCalendar(4, 5);
