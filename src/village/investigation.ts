@@ -5,6 +5,7 @@ import { act, decodeActions as decodeVerhoer, encodeActions as encodeVerhoer, st
 import { closeness } from "./reaction.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import type { Bank } from "./voice/blocks.ts";
+import { COURT_DE, hold, type Verdict } from "./trial.ts";
 
 // Ermittlung (investigation): one case as the player works it. It wraps the interrogation
 // (interrogation.ts) and adds what the concepts „Beweise und Info-Dosierung“ and „Zeit und
@@ -22,7 +23,9 @@ export type Action =
   | VerhoerAction
   | { readonly kind: "search"; readonly place: PlaceId }
   | { readonly kind: "read"; readonly trace: string; readonly reader: string }
-  | { readonly kind: "wait"; readonly until: "evening" | "sleep" };
+  | { readonly kind: "wait"; readonly until: "evening" | "sleep" }
+  | { readonly kind: "accuse"; readonly who: string; readonly church: boolean }
+  | { readonly kind: "drop" };
 
 export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[] };
 
@@ -30,7 +33,7 @@ export type Reading = { readonly reader: string; readonly text: string; readonly
 
 export type CulpritMove = { readonly t: number; readonly text: string };
 
-export type CaseEnd = { readonly t: number; readonly kind: "fled" | "struck"; readonly text: string };
+export type CaseEnd = { readonly t: number; readonly kind: "fled" | "verdict" | "dropped" | "mob"; readonly text: string; readonly verdict?: Verdict };
 
 export type InvestigationState = {
   readonly cast: Cast;
@@ -51,6 +54,9 @@ export type InvestigationState = {
   readonly dead: Set<string>;
   /** Warnings the culprit got since the last evening. */
   heat: number;
+  /** Fear in the village: every night without an accusation and every new victim raise it. */
+  fear: number;
+  readonly mobAt: number;
   /** The last evening that was already processed. */
   lastEvening: number;
   deadline: number;
@@ -94,6 +100,8 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     destroyed: new Set(),
     dead: new Set(),
     heat: 0,
+    fear: 0,
+    mobAt: 3 + Math.floor(prng(cast.seed ^ 0x30b)() * 3),
     lastEvening: -1,
     deadline,
     struckAgain: false,
@@ -141,6 +149,12 @@ function advance(s: InvestigationState, to: number, effects: string[]): void {
 
 /** In the evening the village talks about the day's questions, and a warned culprit acts. */
 function culpritEvening(s: InvestigationState, effects: string[]): void {
+  s.fear++;
+  if (s.fear >= s.mobAt) {
+    mob(s, effects);
+    return;
+  }
+  if (s.fear === s.mobAt - 1) effects.push("In der Taverne wird nicht mehr geflüstert. Sie wollen einen Namen, und zwar bald.");
   if (s.heat === 0) return;
   const lead = leadOf(s.cast);
   const v = person(s, lead);
@@ -180,6 +194,23 @@ function culpritEvening(s: InvestigationState, effects: string[]): void {
   }
 }
 
+/** The fear is too high: the village hangs whoever most gossip runs about. */
+function mob(s: InvestigationState, effects: string[]): void {
+  const counts = new Map<string, number>();
+  for (const r of s.verhoer.reactions.values()) {
+    const sus = r.answers.find((a) => a.occasion === "suspicion")?.about?.suspect;
+    if (sus !== undefined && !s.dead.has(sus) && s.cast.participants.some((p) => p.id === sus && p.role !== "victim")) counts.set(sus, (counts.get(sus) ?? 0) + 1);
+  }
+  const target = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
+  if (target === undefined) return;
+  const v = person(s, target);
+  s.dead.add(target);
+  const right = isCulprit(s, target);
+  s.ended = { t: s.t, kind: "mob", text: `Das Dorf richtet selbst. Ein Haufen mit Fackeln holt ${v.name} aus dem Haus und hängt ${v.sex === "f" ? "sie" : "ihn"} an der Mühlenwinde. Kein Honorar.` };
+  s.moves.push({ t: s.t, text: `Mob: ${v.name} (${right ? "der Täter" : "unschuldig"}).` });
+  effects.push(s.ended.text);
+}
+
 /** The culprit's time is up: a hard one strikes again once, then he is gone. */
 function culpritDeadline(s: InvestigationState, effects: string[]): void {
   const lead = leadOf(s.cast);
@@ -194,6 +225,7 @@ function culpritDeadline(s: InvestigationState, effects: string[]): void {
       effects.push(`${person(s, victim.id).name} wird tot aufgefunden. Wer etwas wusste, kann es jetzt nicht mehr sagen.`);
       s.moves.push({ t: s.t, text: `${v.name} tötet ${person(s, victim.id).name}, einen Mitwisser.` });
       s.deadline = s.t + 24 * 60;
+      s.fear += 2;
       return;
     }
   }
@@ -283,6 +315,27 @@ export function step(s: InvestigationState, action: Action): Entry {
     return done(r.text, action.who);
   }
   if (action.kind === "search") return done(search(s, action.place, effects));
+  if (action.kind === "drop") {
+    s.ended = { t: s.t, kind: "dropped", text: "Du klagst niemanden an. Kein Honorar, der Täter bleibt im Dorf, und dein Ruf sinkt bei allen Lagern." };
+    return done(s.ended.text);
+  }
+  if (action.kind === "accuse") {
+    if (!s.known.has(action.who) || !s.evidence.suspects.includes(action.who) || s.dead.has(action.who)) return done("(diese Person kannst du nicht anklagen)");
+    const v = hold(s, action.who, action.church);
+    // Der Kreisrichter braucht zwei Tage; wer schuldig ist und Zeit hat, flieht vorher.
+    if (v.court === "kreisrichter") {
+      const t = s.t + 2 * 24 * 60;
+      if (v.right && s.deadline < t) {
+        advance(s, t, effects);
+        const ended = s.ended as CaseEnd | null;
+        if (ended !== null) return done(`Du schickst nach dem Kreisrichter. ${ended.text}`);
+      } else advance(s, t, effects);
+    }
+    const text = `${person(s, action.who).name} vor ${COURT_DE[v.court].name}. ${v.story.join(" ")} Urteil: ${v.sentence}`;
+    s.ended = { t: s.t, kind: "verdict", text, verdict: v };
+    effects.push(...v.consequences);
+    return done(text, action.who);
+  }
   if (action.kind === "read") return done(read(s, action.trace, action.reader, effects), action.reader);
   if (action.until === "evening") {
     const ph = phaseOf(s.t);
@@ -309,6 +362,8 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "ask" || a.kind === "press") return encodeVerhoer([a]);
       if (a.kind === "search") return `s:${a.place}`;
       if (a.kind === "read") return `r:${a.trace}:${slug(a.reader)}`;
+      if (a.kind === "accuse") return `k:${slug(a.who)}${a.church ? ":kirche" : ""}`;
+      if (a.kind === "drop") return "x:aufgeben";
       return a.until === "evening" ? "w:abend" : "w:schlaf";
     })
     .join(",");
@@ -333,6 +388,12 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
       out.push({ kind: "read", trace: r[1]!, reader: `villager:${r[2]}` });
       continue;
     }
+    const k = /^k:([a-z0-9-]{1,64})(:kirche)?$/.exec(part);
+    if (k !== null) {
+      out.push({ kind: "accuse", who: `villager:${k[1]}`, church: k[2] !== undefined });
+      continue;
+    }
+    if (part === "x:aufgeben") out.push({ kind: "drop" });
     if (part === "w:abend") out.push({ kind: "wait", until: "evening" });
     if (part === "w:schlaf") out.push({ kind: "wait", until: "sleep" });
   }
