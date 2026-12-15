@@ -6,6 +6,7 @@ import { closeness } from "./reaction.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import type { Bank } from "./voice/blocks.ts";
 import { COURT_DE, hold, type Verdict } from "./trial.ts";
+import { CHECK_DE, judge, type CheckKind, type CheckResult } from "./checks.ts";
 import { ATTACK, bandOf, exposeEffect, MURDER, SECT_ENEMIES, WARNING } from "./sects.ts";
 import { EVIDENCE_PRICE, FEE, GIFTS, giftEffect, infoPrice, priceOf, SEEN, START_PURSE, wealthOf } from "./purse.ts";
 
@@ -38,10 +39,37 @@ export type Action =
   | { readonly kind: "expose"; readonly who: string; readonly sect: string }
   /** Do a favour for a sect to win back its favour (3 hours). */
   | { readonly kind: "appease"; readonly sect: string }
+  /** A check like in DnD, without dice: difficulty against what the situation gives. */
+  | { readonly kind: "check"; readonly who: string; readonly check: CheckKind }
   /** Answer the culprit's bribe. */
   | { readonly kind: "bribe"; readonly accept: boolean };
 
-export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[] };
+export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult };
+
+/** What one case of a run leaves for the next (Folgen über Fälle hinweg). */
+export type Carry = {
+  readonly purse: number;
+  /** Owed to the district judge; withheld from the next fees. */
+  readonly debt: number;
+  readonly favour: readonly (readonly [string, number])[];
+  readonly seenPayments: number;
+  readonly exposed: readonly string[];
+  /** People who hold a grudge against the investigator. */
+  readonly grudges: readonly string[];
+  /** Revenge for a verdict; `wait` is how many cases until it strikes (1: the next one). */
+  readonly avengers: readonly { readonly id: string; readonly wait: number }[];
+  /** People who know the investigator can be bought. */
+  readonly buyers: readonly string[];
+  readonly dead: readonly string[];
+  /** Wrong verdicts not yet surfaced; `wait` is how many cases until the judge's letter (1: the next one). */
+  readonly refunds: readonly { readonly name: string; readonly amount: number; readonly wait: number }[];
+  /** Lost standing with all factions (0 or negative). */
+  readonly standing: number;
+  /** The investigator is dead: the run is over. */
+  readonly over: string | null;
+};
+
+export const FRESH_CARRY: Carry = { purse: START_PURSE, debt: 0, favour: [], seenPayments: 0, exposed: [], grudges: [], avengers: [], buyers: [], dead: [], refunds: [], standing: 0, over: null };
 
 export type Reading = { readonly reader: string; readonly text: string; readonly names: readonly string[]; readonly lied: boolean };
 
@@ -83,6 +111,18 @@ export type InvestigationState = {
   readonly warned: Set<string>;
   readonly exposedMembers: Set<string>;
   wounded: boolean;
+  /** Tries per person and check ("id|kind"), and people the player paid in this case. */
+  readonly tries: Map<string, number>;
+  readonly paid: Set<string>;
+  readonly grudges: Set<string>;
+  readonly buyers: Set<string>;
+  debt: number;
+  standing: number;
+  readonly carry: Carry;
+  /** Revenge and refunds that wait for a later case. */
+  readonly pending: { refunds: { name: string; amount: number; wait: number }[]; avengers: { id: string; wait: number }[] };
+  /** What earlier cases of the run left behind, as shown at the start. */
+  readonly carried: string[];
   /** Fear in the village: every night without an accusation and every new victim raise it. */
   fear: number;
   readonly mobAt: number;
@@ -104,7 +144,7 @@ const HEAT_STEP = 6 * 60;
 
 const leadOf = (cast: Cast) => cast.participants.find((p) => p.role === "culprit" && p.culpritRole === "direct_actor")?.id ?? cast.participants.find((p) => p.role === "culprit")!.id;
 
-export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number } = {}): InvestigationState {
+export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry } = {}): InvestigationState {
   const evidence = generateEvidence(village, cast);
   const verhoer = startInterrogation(village, cast, bank);
   const lead = village.villagers.find((v) => v.id === leadOf(cast))!;
@@ -113,7 +153,7 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
   let deadline = DEADLINE[lead.temperament];
   // Ein wahnhafter Täter wartet auf Neumond, wenn er in den nächsten Tagen kommt.
   if (lead.temperament === "mad") for (let d = 1; d <= 5; d++) if (newMoonNight(moonAge, runDay, d)) { deadline = at(d + 1, 0, 14); break; }
-  return {
+  const s: InvestigationState = {
     cast,
     village,
     evidence,
@@ -140,6 +180,15 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     warned: new Set(),
     exposedMembers: new Set(),
     wounded: false,
+    tries: new Map(),
+    paid: new Set(),
+    grudges: new Set(opts.carry?.grudges ?? []),
+    buyers: new Set(opts.carry?.buyers ?? []),
+    debt: opts.carry?.debt ?? 0,
+    standing: opts.carry?.standing ?? 0,
+    carry: opts.carry ?? FRESH_CARRY,
+    pending: { refunds: [], avengers: [] },
+    carried: [],
     fear: 0,
     mobAt: 3 + Math.floor(prng(cast.seed ^ 0x30b)() * 3),
     lastEvening: -1,
@@ -150,6 +199,107 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     log: [],
     overlooked: 0,
     rng: prng(cast.seed ^ 0x1a7e),
+  };
+  if (opts.carry !== undefined) applyCarry(s, opts.carry);
+  return s;
+}
+
+/** Earlier cases of the run reach into this one: money, favour, the dead, grudges, a judge's letter. */
+function applyCarry(s: InvestigationState, c: Carry): void {
+  const name = (id: string) => s.village.villagers.find((v) => v.id === id)?.name ?? id;
+  s.purse = c.purse;
+  for (const [k, v] of c.favour) s.favour.set(k, v);
+  s.seenPayments = Math.floor(c.seenPayments / 2);
+  for (const id of c.exposed) s.exposedMembers.add(id);
+  if (c.over !== null) {
+    s.ended = { t: s.t, kind: "murdered", text: `Der Run ist vorbei: ${c.over}` };
+    return;
+  }
+  // Der Brief vom Kreisrichter: ein Fehlurteil ist aufgeflogen.
+  // Manchmal fliegt es gleich im nächsten Fall auf, manchmal erst im übernächsten.
+  for (const r of c.refunds) {
+    if (r.wait > 1) {
+      s.pending.refunds.push({ ...r, wait: r.wait - 1 });
+      continue;
+    }
+    const pay = Math.min(s.purse, r.amount);
+    s.purse -= pay;
+    s.debt += r.amount - pay;
+    s.standing -= 1;
+    s.carried.push(`Brief vom Kreisrichter: ${r.name} war unschuldig. Er verlangt das Honorar zurück, plus die Hälfte als Strafe: ${r.amount} Schilling.${pay < r.amount ? ` Du kannst nur ${pay} zahlen; ${r.amount - pay} stehen als Schuld, er behält die nächsten Honorare ein.` : ""} Im Dorf spricht es sich herum.`);
+  }
+  if (c.refunds.every((r) => r.wait > 1) && s.debt > 0) s.carried.push(`Du schuldest dem Kreisrichter noch ${s.debt} Schilling.`);
+  if (c.seenPayments > 0) s.carried.push(`Man erzählt sich noch, dass du für Aussagen zahlst (${s.seenPayments}× zählt das noch gegen dich).`);
+  // Wer tot ist, bleibt tot, auch wenn ihn dieser Fall braucht.
+  for (const id of c.dead) {
+    if (!s.cast.participants.some((p) => p.id === id)) continue;
+    s.dead.add(id);
+    s.verhoer.closed.add(id);
+    s.carried.push(`${name(id)} ist seit einem früheren Fall tot.`);
+  }
+  // Ruf bei den Lagern: jeder Verlust kostet jeden Beteiligten Geduld.
+  if (s.standing < 0) {
+    for (const [id, p] of s.verhoer.patience) s.verhoer.patience.set(id, Math.max(1, p + s.standing));
+    s.carried.push(`Dein Ruf ist angeschlagen (${s.standing}): alle haben weniger Geduld mit dir.`);
+  }
+  const striking = new Set<string>();
+  for (const a of c.avengers) {
+    if (a.wait > 1 || s.dead.has(a.id)) s.pending.avengers.push({ ...a, wait: Math.max(1, a.wait - 1) });
+    else striking.add(a.id);
+  }
+  // Rache, die jetzt fällig ist, trifft auch, wenn der Rächer nicht in diesem Fall steckt.
+  for (const id of striking) {
+    const v = person(s, id);
+    if (s.verhoer.reactions.has(id)) continue;
+    if ((v.temperament === "hard" || v.temperament === "mad") && !s.wounded) {
+      s.wounded = true;
+      s.carried.push(`Rache: ${v.name} hat dir aufgelauert. Du bist verletzt.`);
+    } else s.carried.push(`Rache: ${v.name} erzählt überall, was du getan hast.`), (s.standing -= 1);
+  }
+  for (const id of new Set([...c.grudges, ...striking])) {
+    if (!s.verhoer.reactions.has(id) || s.dead.has(id)) continue;
+    s.grudges.add(id);
+    s.verhoer.patience.set(id, 1);
+    const v = person(s, id);
+    const avenger = striking.has(id);
+    s.carried.push(`${v.name} hat dir ${avenger ? "das Urteil" : "den letzten Fall"} nicht vergessen und redet kaum mit dir.`);
+    if (avenger && (v.temperament === "hard" || v.temperament === "mad") && !s.wounded) {
+      s.wounded = true;
+      s.carried.push(`${v.name} hat dir in der ersten Nacht aufgelauert. Du bist verletzt.`);
+    }
+  }
+  for (const id of c.buyers) {
+    if (!s.cast.participants.some((p) => p.id === id) || s.dead.has(id)) continue;
+    s.seenPayments += 2;
+    s.carried.push(`${name(id)} weiß, dass du käuflich bist, und erzählt es jedem, der fragt.`);
+  }
+}
+
+/** One or two cases, fixed per case and person. */
+const delay = (s: InvestigationState, id: string) => (prng(s.cast.seed ^ [...id].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619), 2166136261))() < 0.6 ? 1 : 2);
+
+/** What this case leaves for the next one of the run. */
+export function carryOut(s: InvestigationState): Carry {
+  const v = s.ended?.verdict;
+  const dead = new Set([...s.carry.dead, ...s.dead]);
+  if (v !== undefined && v.convicted && /Galgen/.test(v.sentence)) dead.add(v.accused);
+  let standing = s.standing;
+  if (s.ended === null || s.ended.kind === "dropped" || s.ended.kind === "mob" || s.ended.kind === "fled" || (v !== undefined && !v.convicted)) standing -= 1;
+  const name = (id: string) => person(s, id).name;
+  return {
+    purse: s.purse,
+    debt: s.debt,
+    favour: [...s.favour],
+    seenPayments: s.seenPayments,
+    exposed: [...s.exposedMembers],
+    grudges: [...s.grudges],
+    // Rache und Rückforderung kommen im nächsten oder erst im übernächsten Fall.
+    avengers: [...s.pending.avengers, ...(v?.avengers ?? []).map((id) => ({ id, wait: delay(s, id) }))],
+    buyers: [...s.buyers],
+    dead: [...dead],
+    refunds: [...s.pending.refunds, ...(v !== undefined && v.convicted && !v.right ? [{ name: name(v.accused), amount: Math.round(FEE * 1.5), wait: delay(s, v.accused) }] : [])],
+    standing,
+    over: s.ended?.kind === "murdered" ? s.ended.text : s.carry.over,
   };
 }
 
@@ -403,6 +553,7 @@ function pay(s: InvestigationState, who: string, means: string, effects: string[
   if (!s.known.has(who) || !s.verhoer.reactions.has(who) || s.dead.has(who)) return "(diese Person kannst du nicht bezahlen)";
   if (s.verhoer.closed.has(who)) return "(für dich ist sie fertig, da hilft auch nichts mehr)";
   const v = person(s, who);
+  s.paid.add(who);
   const price = priceOf(v);
   const max = (s.verhoer.maxPatience.get(who) ?? 1) + 3;
   const change = (n: number) => {
@@ -453,6 +604,73 @@ function pay(s: InvestigationState, who: string, means: string, effects: string[
   return e.text;
 }
 
+function check(s: InvestigationState, who: string, kind: CheckKind, effects: string[], done: (text: string, who?: string) => Entry): Entry {
+  const r = s.verhoer.reactions.get(who);
+  if (!s.known.has(who) || r === undefined || s.dead.has(who)) return done("(diese Person kannst du nicht prüfen)");
+  if (s.verhoer.closed.has(who)) return done("(für dich ist sie fertig)", who);
+  const v = person(s, who);
+  const key = `${who}|${kind}`;
+  const tries = s.tries.get(key) ?? 0;
+  s.tries.set(key, tries + 1);
+  const ph = phaseOf(s.t);
+  const result = judge({
+    kind,
+    person: v,
+    feeling: r.feeling,
+    patienceLeft: s.verhoer.patience.get(who) ?? 0,
+    leverage: s.verhoer.leverage.filter((l) => l.against === who && !s.verhoer.usedLeverage.has(l.id)).length,
+    tracesNaming: [...s.readings].filter(([id, x]) => (x.reader === "" ? (allTraces(s).find((t) => t.id === id)?.pointsTo ?? []) : x.names).includes(who)).length,
+    secretExposed: [...s.verhoer.exposed].some((k) => k.startsWith(`${who}#`)),
+    paid: s.paid.has(who),
+    evening: ph === "evening",
+    night: ph === "night",
+    exhausted: exhausted(s),
+    wounded: s.wounded,
+    tries,
+    grudge: s.grudges.has(who),
+  });
+  advance(s, s.t + 30, effects);
+  const entry = (text: string): Entry => {
+    const e: Entry = { t: s.t, action: { kind: "check", who, check: kind }, who, text, effects, check: result };
+    s.log.push(e);
+    return e;
+  };
+  if (s.ended !== null) return entry("(zu spät)");
+  const head = `${CHECK_DE[kind]}: ${result.total} gegen ${result.difficulty}, ${result.success ? "gelingt" : "misslingt"}.`;
+  const asked = r.answers.filter((a) => s.verhoer.asked.has(`${who}|${a.occasion}`) && a.truthful !== null);
+  if (kind === "insight") {
+    if (!result.success) return entry(`${head} ${v.name} gibt dir nichts zu lesen.`);
+    const lies = asked.filter((a) => a.truthful === false);
+    if (asked.length === 0) return entry(`${head} Du hast sie noch nichts gefragt, was man lesen könnte.`);
+    return entry(`${head} ${lies.length === 0 ? "Was sie bisher gesagt hat, glaubt sie selbst." : `Gelogen hat sie bei: ${lies.map((a) => QUESTION_DE[a.occasion] ?? a.occasion).join(", ")}.`}`);
+  }
+  if (kind === "persuade") {
+    const max = (s.verhoer.maxPatience.get(who) ?? 1) + 3;
+    const left = s.verhoer.patience.get(who) ?? 0;
+    s.verhoer.patience.set(who, result.success ? Math.min(max, left + 3) : Math.max(0, left - 1));
+    if (!result.success && left - 1 <= 0) s.verhoer.closed.add(who);
+    return entry(`${head} ${result.success ? `${v.name} setzt sich wieder. „Na gut. Frag.“` : `${v.name} verschränkt die Arme.`}`);
+  }
+  // Einschüchtern
+  if (isCulprit(s, who)) s.heat++;
+  if (!result.success) {
+    s.verhoer.closed.add(who);
+    s.grudges.add(who);
+    effects.push(`${v.name} merkt sich das, über diesen Fall hinaus.`);
+    return entry(`${head} ${v.name} lacht dir ins Gesicht und schlägt die Tür zu.`);
+  }
+  s.verhoer.patience.set(who, Math.max(0, (s.verhoer.patience.get(who) ?? 0) - 1));
+  const lie = asked.find((a) => a.truthful === false && (a.occasion === "whereabouts" || a.occasion === "suspicion"));
+  if (lie === undefined) return entry(`${head} ${v.name} wiederholt zitternd, was ${v.sex === "f" ? "sie" : "er"} schon gesagt hat. Es klingt nach der Wahrheit.`);
+  const text = lie.occasion === "whereabouts" ? `${v.name} gibt zu, nicht dort gewesen zu sein, wo ${v.sex === "f" ? "sie" : "er"} gesagt hat.` : `${v.name} gibt zu, den Namen nur genannt zu haben, um jemanden reinzureiten.`;
+  const id = s.verhoer.leverage.length + 1;
+  s.verhoer.leverage.push({ id, against: who, from: who, kind: "lie", text, true: true });
+  effects.push(`Druckmittel gegen ${v.name}: ${text}`);
+  return entry(`${head} ${text}`);
+}
+
+const QUESTION_DE: Readonly<Record<string, string>> = { whereabouts: "Wo warst du?", about_victim: "Über das Opfer", suspicion: "Wer war es?", about_person: "Über jemanden", own_secret: "Was verbirgst du?" };
+
 function expose(s: InvestigationState, who: string, sectId: string, effects: string[]): string {
   const sect = s.village.sects.find((x) => x.id === sectId);
   if (sect === undefined || !s.known.has(who) || s.dead.has(who)) return "(so kannst du niemanden entlarven)";
@@ -482,6 +700,7 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
   if (isCulprit(s, to) && t.pointsTo.includes(to)) {
     const price = EVIDENCE_PRICE[wealthOf(v)];
     s.purse += price;
+    s.buyers.add(to);
     s.sold.add(traceId);
     s.readings.delete(traceId);
     s.destroyed.add(traceId);
@@ -529,6 +748,7 @@ export function step(s: InvestigationState, action: Action): Entry {
   }
   if (action.kind === "search") return done(search(s, action.place, effects));
   if (action.kind === "buy") return done(buy(s, action.gift, effects));
+  if (action.kind === "check") return check(s, action.who, action.check, effects, done);
   if (action.kind === "expose") return done(expose(s, action.who, action.sect, effects), action.who);
   if (action.kind === "appease") {
     const sect = s.village.sects.find((x) => x.id === action.sect);
@@ -548,6 +768,7 @@ export function step(s: InvestigationState, action: Action): Entry {
       return done("Du schiebst den Umschlag in den Ofen. Das Geld brennt schlecht.");
     }
     s.purse += s.bribe;
+    s.buyers.add(leadOf(s.cast));
     s.ended = { t: s.t, kind: "deal", text: `Du nimmst die ${s.bribe} Schilling. Der Täter bleibt im Dorf, und er weiß jetzt, dass du käuflich bist. Wer das erfährt, hat dich in der Hand.` };
     s.bribe = null;
     return done(s.ended.text);
@@ -571,8 +792,10 @@ export function step(s: InvestigationState, action: Action): Entry {
     const text = `${person(s, action.who).name} vor ${COURT_DE[v.court].name}. ${v.story.join(" ")} Urteil: ${v.sentence}`;
     s.ended = { t: s.t, kind: "verdict", text, verdict: v };
     if (v.convicted) {
-      s.purse += FEE;
-      effects.push(`Die Postkutsche bringt ${FEE} Schilling Honorar vom Kreisrichter.`);
+      const kept = Math.min(s.debt, FEE);
+      s.debt -= kept;
+      s.purse += FEE - kept;
+      effects.push(kept > 0 ? `Der Kreisrichter behält ${kept} Schilling vom Honorar ein (Schuld).${FEE - kept > 0 ? ` ${FEE - kept} kommen an.` : ""}` : `Die Postkutsche bringt ${FEE} Schilling Honorar vom Kreisrichter.`);
     }
     effects.push(...v.consequences);
     return done(text, action.who);
@@ -589,7 +812,7 @@ export function step(s: InvestigationState, action: Action): Entry {
   return done("Du schläfst. Hagsend nicht.");
 }
 
-export function replayInvestigation(village: VillageState, cast: Cast, bank: Bank, actions: readonly Action[], opts: { runDay?: number; moonAge?: number } = {}): InvestigationState {
+export function replayInvestigation(village: VillageState, cast: Cast, bank: Bank, actions: readonly Action[], opts: { runDay?: number; moonAge?: number; carry?: Carry } = {}): InvestigationState {
   const s = startInvestigation(village, cast, bank, opts);
   for (const a of actions) step(s, a);
   return s;
@@ -610,6 +833,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "sell") return `v:${a.trace}:${slug(a.to)}`;
       if (a.kind === "bribe") return a.accept ? "b:ja" : "b:nein";
       if (a.kind === "expose") return `e:${slug(a.who)}:${a.sect.replace(/^sect:/, "")}`;
+      if (a.kind === "check") return `c:${slug(a.who)}:${a.check}`;
       if (a.kind === "appease") return `g:${a.sect.replace(/^sect:/, "")}`;
       return a.until === "evening" ? "w:abend" : "w:schlaf";
     })
@@ -649,6 +873,8 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
     if (v !== null) out.push({ kind: "sell", trace: v[1]!, to: `villager:${v[2]}` });
     const e = /^e:([a-z0-9-]{1,64}):([a-z0-9_-]{1,64})$/.exec(part);
     if (e !== null) out.push({ kind: "expose", who: `villager:${e[1]}`, sect: `sect:${e[2]}` });
+    const ck = /^c:([a-z0-9-]{1,64}):(insight|intimidate|persuade)$/.exec(part);
+    if (ck !== null) out.push({ kind: "check", who: `villager:${ck[1]}`, check: ck[2] as CheckKind });
     const g = /^g:([a-z0-9_-]{1,64})$/.exec(part);
     if (g !== null) out.push({ kind: "appease", sect: `sect:${g[1]}` });
     if (part === "b:ja") out.push({ kind: "bribe", accept: true });

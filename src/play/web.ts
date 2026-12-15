@@ -36,7 +36,7 @@ import { generateRun } from "../village/run.ts";
 import { padVillage } from "../village/filler.ts";
 import { defaultBank } from "../village/voice/bank-files.ts";
 import { runCalendar } from "../village/clock.ts";
-import { decodeInvestigation, replayInvestigation } from "../village/investigation.ts";
+import { carryOut, decodeInvestigation, FRESH_CARRY, replayInvestigation, type Action as InvestigationAction, type Carry } from "../village/investigation.ts";
 import { renderInvestigation } from "./investigation-page.ts";
 import { renderVillage } from "./village-page.ts";
 import { hagsend } from "../village/hagsend.ts";
@@ -466,9 +466,18 @@ export function createWebHandler(
       const c = run.cases[Number(rawCase) - 1];
       if (c === undefined) return text(404, "Diesen Fall gibt es in diesem Run nicht.");
       const cal = runCalendar(seed, run.cases.length);
-      const actions = decodeInvestigation(url.searchParams.get("log") ?? "");
-      const state = replayInvestigation(c.before, c.cast, bank, actions, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge });
-      return html(renderInvestigation(state, { seed, caseIndex: c.index, cases: run.cases.length, padded, actions, title: caseTitle(c.before, c.cast) }));
+      // Die früheren Fälle des Runs werden nachgespielt; ihre Folgen kommen im nächsten an.
+      const logOf = (i: number) => decodeInvestigation(url.searchParams.get(`l${i}`) ?? (i === c.index ? (url.searchParams.get("log") ?? "") : ""));
+      let carry: Carry = FRESH_CARRY;
+      const earlier: InvestigationAction[][] = [];
+      for (const prev of run.cases.slice(0, c.index - 1)) {
+        const acts = logOf(prev.index);
+        earlier.push(acts);
+        carry = carryOut(replayInvestigation(prev.before, prev.cast, bank, acts, { runDay: cal.startDays[prev.index - 1] ?? 0, moonAge: cal.moonAge, carry }));
+      }
+      const actions = logOf(c.index);
+      const state = replayInvestigation(c.before, c.cast, bank, actions, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge, carry });
+      return html(renderInvestigation(state, { seed, caseIndex: c.index, cases: run.cases.length, padded, actions, earlier, title: caseTitle(c.before, c.cast) }));
     }
     if (method === "GET" && url.pathname === "/sprache") {
       // Only the app's own pages: never another host (a tab or newline after "/" is dropped by
