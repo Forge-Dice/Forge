@@ -25,10 +25,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:web
+      - run: npm run build:welt
       - name: Seite zusammenstellen
         run: |
           mkdir -p site
           cp dist/kriminalfaelle.html site/index.html
+          cp -r dist/welt site/welt
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

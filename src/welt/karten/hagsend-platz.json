@@ -1,0 +1,101 @@
+{
+  "id": "hagsend_platz",
+  "name": "Hagsend – Dorfplatz (Platzhalter)",
+  "hinweis": "Selbst gebaute Platzhalterkarte, keine Nebelakten-Karte. Nur zum Testen der Engine.",
+  "ambient": {
+    "night": 0.86,
+    "fog": 0.4
+  },
+  "rows": [
+    "RRRRRRRRRRRRggggggggggggggggggggggRRRRRRRRRRgggggg",
+    "RRRRRRRRRRRRggggggggYgggggggggggggRRRRRRRRRRggYggg",
+    "#WW##D##WW##gggggggggggggggggggggg##W#DD#W##gggggg",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,pppppp",
+    ",L........................................L,pggggg",
+    ",.........................................,,pgGgGg",
+    ",.......gggggg................gggggg......,,pggggg",
+    ",.......ggYggg.......QQQQ.....gggggg......,,pgGgGg",
+    ",.......gggggg.......Q~~Q.....ggggYg......,,pggggg",
+    ",....................QQQQ.................,,pgGgGg",
+    ",.........................................,,pggggg",
+    ",L......CV.........................VC.....L,pppppp",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,pggggg",
+    "RRRRRRRRRRggggggggggggggg=====gggggRRRRRRRRRgggggg",
+    "RRRRRRRRRRgggggg~~~~~~~~~~~~~~~~~~gRRRRRRRRRgggggg",
+    "##W#DD#W##gggg~~~~~~~~~~~~~~~~~~~~g##WW#D###ggYggg",
+    "gggggggggggggg~~~~~~~~~~~~~~~~~~~~ggggggggggpggggg",
+    "gggggYgggggggggg~~~~~~~~~~~~~~~~ggggggggggggpggggg"
+  ],
+  "spawns": {
+    "default": [
+      22,
+      10
+    ]
+  },
+  "einwohner": [
+    {
+      "id": "wirt",
+      "name": "Wirt",
+      "palette": {
+        "coat": "#7a4a30",
+        "skin": "#e0b894"
+      },
+      "tag": [
+        6,
+        4
+      ],
+      "nacht": [
+        5,
+        3
+      ]
+    },
+    {
+      "id": "kuesterin",
+      "name": "Küsterin",
+      "palette": {
+        "coat": "#3a3a4a",
+        "skin": "#d8b0a0"
+      },
+      "tag": [
+        38,
+        5
+      ],
+      "nacht": [
+        38,
+        3
+      ]
+    },
+    {
+      "id": "fischer",
+      "name": "Fischer",
+      "palette": {
+        "coat": "#4a5a4a",
+        "skin": "#c89878"
+      },
+      "tag": [
+        27,
+        12
+      ],
+      "nacht": [
+        40,
+        16
+      ]
+    },
+    {
+      "id": "totengraeber",
+      "name": "Totengräber",
+      "palette": {
+        "coat": "#2a2a2a",
+        "skin": "#c8b8a8"
+      },
+      "tag": [
+        45,
+        8
+      ],
+      "nacht": [
+        44,
+        3
+      ]
+    }
+  ]
+}
