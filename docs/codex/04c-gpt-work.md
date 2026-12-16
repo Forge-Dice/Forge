@@ -3,16 +3,6 @@
 Wie `04b-gpt-work.md`, nur mit diesen Personen und auf Zweig `codex/figuren-gpt2` von `origin/main`. Der Laptop ist offline; seine Signatursatz-Läufe werden beendet, sobald er wieder online ist. Personen, die beim Start schon eine Datei in `content/stimmen/figuren/` haben, überspringen.
 
 ## Slugs
-- dora-ackroyd
-- ada-ackroyd
-- ernest-ackroyd
-- emmie-ackroyd
-- basil-ainger
-- reynard-bettany
-- thomasin-bettany
-- bert-bickford
-- esther-bickford
-- amelia-bickford
 - cecily-blackett
 - edwin-blackett
 - dorcas-blackett
@@ -20,13 +10,6 @@ Wie `04b-gpt-work.md`, nur mit diesen Personen und auf Zweig `codex/figuren-gpt2
 - alice-blackett
 - douglas-blencowe
 - nell-bunce
-- james-gawber
-- ivy-gawber
-- oswin-gedge
-- kenelm-gorell
-- georgina-grimshaw
-- ivor-grimshaw
-- henrietta-grimshaw
 - horace-harbottle
 - kate-harbottle
 - lionel-harbottle
@@ -34,16 +17,6 @@ Wie `04b-gpt-work.md`, nur mit diesen Personen und auf Zweig `codex/figuren-gpt2
 - judith-haxby
 - luke-haxby
 - gilbert-haxby
-- cuthbert-marl
-- patience-melling
-- reginald-melling
-- nicholas-melling
-- matthew-mowbray
-- nathaniel-mowbray
-- marian-mowbray
-- ruth-mowbray
-- roland-mowbray
-- olive-mowbray
 - peter-mowbray
 - percival-musgrove
 - milly-needham
@@ -54,16 +27,6 @@ Wie `04b-gpt-work.md`, nur mit diesen Personen und auf Zweig `codex/figuren-gpt2
 - margaret-nettleby
 - pearl-nettleby
 - mary-newbold
-- william-sherratt
-- uriah-sherratt
-- temperance-sherratt
-- seth-sherratt
-- winnie-sherratt
-- jasper-snaith
-- wallace-sproat
-- selina-sproat
-- wilmot-sproat
-- sally-sproat
 - victor-stannard
 - sarah-sturges
 - watkin-sykes
