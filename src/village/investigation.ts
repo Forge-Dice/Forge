@@ -9,6 +9,7 @@ import { COURT_DE, hold, type Verdict } from "./trial.ts";
 import { CHECK_DE, judge, type CheckKind, type CheckResult } from "./checks.ts";
 import { ATTACK, bandOf, exposeEffect, MURDER, SECT_ENEMIES, WARNING } from "./sects.ts";
 import type { PathId } from "./paths.ts";
+import { FINALE_HAPPENS, FINALE_PREVENTED, FRAGMENTS, PLAN, plotPlace, type Plot } from "./plot.ts";
 import { EVIDENCE_PRICE, FEE, GIFTS, giftEffect, infoPrice, priceOf, SEEN, START_PURSE, wealthOf } from "./purse.ts";
 
 // Ermittlung (investigation): one case as the player works it. It wraps the interrogation
@@ -43,7 +44,9 @@ export type Action =
   /** A check like in DnD, without dice: difficulty against what the situation gives. */
   | { readonly kind: "check"; readonly who: string; readonly check: CheckKind }
   /** Answer the culprit's bribe. */
-  | { readonly kind: "bribe"; readonly accept: boolean };
+  | { readonly kind: "bribe"; readonly accept: boolean }
+  /** Report the run's mastermind to the district judge (Hauptakte). */
+  | { readonly kind: "plot"; readonly sect: string };
 
 export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult; /** The answer is one of the person's own signature lines. */ readonly ownVoice?: boolean };
 
@@ -68,6 +71,9 @@ export type Carry = {
   readonly standing: number;
   /** The investigator is dead: the run is over. */
   readonly over: string | null;
+  /** Hauptakte: cases (1-based) whose fragment was found, and the sect reported to the judge. */
+  readonly plotFound?: readonly number[];
+  readonly named?: string | null;
 };
 
 export const FRESH_CARRY: Carry = { purse: START_PURSE, debt: 0, favour: [], seenPayments: 0, exposed: [], grudges: [], avengers: [], buyers: [], dead: [], refunds: [], standing: 0, over: null };
@@ -140,6 +146,11 @@ export type InvestigationState = {
   readonly rng: () => number;
   /** The investigator's path (Nebelakten-Pfad), rank at the district court and rival, from the meta progression. */
   readonly path: PathId | null;
+  /** Hauptakte of the run, fragments found so far (case indices), the reported sect, and the finale. */
+  readonly plot: Plot | null;
+  plotFound: number[];
+  named: string | null;
+  finale: "prevented" | "happened" | null;
   /** A sect attack that iron turned (for the meta progression). */
   survivedAttack: boolean;
   readonly rank: number;
@@ -153,7 +164,7 @@ const HEAT_STEP = 6 * 60;
 
 const leadOf = (cast: Cast) => cast.participants.find((p) => p.role === "culprit" && p.culpritRole === "direct_actor")?.id ?? cast.participants.find((p) => p.role === "culprit")!.id;
 
-export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry; path?: PathId | null; rank?: number; rival?: string | null } = {}): InvestigationState {
+export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry; path?: PathId | null; rank?: number; rival?: string | null; plot?: Plot | null } = {}): InvestigationState {
   const evidence = generateEvidence(village, cast);
   const verhoer = startInterrogation(village, cast, bank);
   const lead = village.villagers.find((v) => v.id === leadOf(cast))!;
@@ -210,6 +221,10 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     overlooked: 0,
     rng: prng(cast.seed ^ 0x1a7e),
     path: opts.path ?? null,
+    plot: opts.plot ?? null,
+    plotFound: [...(opts.carry?.plotFound ?? [])],
+    named: opts.carry?.named ?? null,
+    finale: null,
     survivedAttack: false,
     rank: opts.rank ?? 0,
     rival: opts.rival ?? null,
@@ -346,6 +361,8 @@ export function carryOut(s: InvestigationState): Carry {
     refunds: [...s.pending.refunds, ...(v !== undefined && v.convicted && !v.right ? [{ name: name(v.accused), amount: Math.round(FEE * 1.5), wait: delay(s, v.accused) }] : [])],
     standing,
     over: s.ended?.kind === "murdered" ? s.ended.text : s.carry.over,
+    plotFound: [...s.plotFound],
+    named: s.named,
   };
 }
 
@@ -380,6 +397,7 @@ function advance(s: InvestigationState, to: number, effects: string[]): void {
     else {
       s.lastEvening = next;
       culpritEvening(s, effects);
+      if (s.ended === null) finale(s, effects);
       if (s.ended === null) rivalEvening(s, effects);
     }
   }
@@ -559,6 +577,36 @@ function culpritDeadline(s: InvestigationState, effects: string[]): void {
   effects.push(s.ended.text);
 }
 
+/** The Hauptakte fragment lying at this place in this case, if not found yet. */
+export function fragmentHere(s: InvestigationState, placeId: string): string | null {
+  const p = s.plot;
+  if (p === null || p.caseIndex >= p.cases || s.plotFound.includes(p.caseIndex)) return null;
+  if (plotPlace(s.evidence.places.map((x) => x.id), s.cast.seed) !== placeId) return null;
+  const list = FRAGMENTS[p.sect] ?? [];
+  return list[Math.min(list.length - 1, p.caseIndex - 1)] ?? null;
+}
+
+/** The finale of the Hauptakte, once in the last case: in its first evening, or when it ends earlier. */
+function finale(s: InvestigationState, effects: string[]): void {
+  const p = s.plot;
+  if (p === null || p.caseIndex !== p.cases || s.finale !== null || s.carry.over !== null) return;
+  const sectName = s.village.sects.find((x) => x.id === p.sect)?.name ?? p.sect;
+  if (s.named === p.sect) {
+    s.finale = "prevented";
+    s.favour.set(p.sect, Math.max(-6, (s.favour.get(p.sect) ?? 0) - 3));
+    for (const e of SECT_ENEMIES[p.sect] ?? []) s.favour.set(e, Math.min(5, (s.favour.get(e) ?? 0) + 1));
+    effects.push(`Finale der Hauptakte, ${sectName}: ${FINALE_PREVENTED[p.sect] ?? "verhindert."} ${sectName} vergisst dir das nicht.`);
+    s.moves.push({ t: s.t, text: `Finale verhindert (${sectName}).` });
+    return;
+  }
+  s.finale = "happened";
+  s.fear++;
+  const hurt = (p.sect === "sect:fahrgaeste" || p.sect === "sect:haarbund") && wound(s);
+  const wrong = s.named !== null ? ` Du hattest dem Kreisrichter ${s.village.sects.find((x) => x.id === s.named)?.name ?? "die Falschen"} gemeldet.` : "";
+  effects.push(`Finale der Hauptakte, ${sectName}: ${FINALE_HAPPENS[p.sect] ?? "Es geschieht."}${hurt ? " Du bist verletzt." : ""}${wrong} Der Plan: ${PLAN[p.sect] ?? ""}`);
+  s.moves.push({ t: s.t, text: `Finale geschehen (${sectName}).` });
+}
+
 export function searchMinutes(s: InvestigationState, p: Place): number {
   const m = s.path === "schluessel" ? Math.round((p.minutes * 2) / 3) : p.minutes;
   return s.wounded ? Math.round(m * 1.5) : m;
@@ -590,6 +638,11 @@ function search(s: InvestigationState, placeId: PlaceId, effects: string[]): str
     }
   }
   if (exhausted(s)) effects.push("Du bist übermüdet. Dir entgeht etwas, du weißt nur nicht was.");
+  const frag = fragmentHere(s, placeId);
+  if (frag !== null) {
+    s.plotFound.push(s.plot!.caseIndex);
+    effects.push(`Etwas, das nicht zu diesem Fall gehört (Hauptakte): ${frag}`);
+  }
   return lines.length === 0 ? "Nichts, was dir auffällt." : lines.join(" · ");
 }
 
@@ -814,6 +867,14 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
 }
 
 export function step(s: InvestigationState, action: Action): Entry {
+  const wasOpen = s.ended === null;
+  const e = stepCore(s, action);
+  // Endet der letzte Fall vor seinem ersten Abend, kommt das Finale gleich danach.
+  if (wasOpen && s.ended !== null) finale(s, e.effects as string[]);
+  return e;
+}
+
+function stepCore(s: InvestigationState, action: Action): Entry {
   const t0 = s.t;
   // Ein Gespräch dauert, solange man mit derselben Person redet; jede andere Handlung beendet es.
   const partner = action.kind === "ask" || action.kind === "press" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "read" ? action.reader : action.kind === "sell" ? s.talkingTo : null;
@@ -870,6 +931,17 @@ export function step(s: InvestigationState, action: Action): Entry {
   }
   if (action.kind === "pay") return done(pay(s, action.who, action.with, effects), action.who);
   if (action.kind === "sell") return done(sell(s, action.trace, action.to, effects), action.to);
+  if (action.kind === "plot") {
+    if (s.plot === null) return done("(in diesem Run gibt es keine Hauptakte)");
+    if (s.named !== null) return done(`(du hast dem Kreisrichter schon ${s.village.sects.find((x) => x.id === s.named)?.name ?? "jemanden"} gemeldet)`);
+    if (s.plotFound.length < 2) return done("(dafür hast du zu wenig in der Hand: mindestens zwei Bruchstücke der Hauptakte)");
+    const sect = s.village.sects.find((x) => x.id === action.sect);
+    if (sect === undefined) return done("(diese Sekte gibt es nicht)");
+    advance(s, s.t + 30, effects);
+    if (s.ended !== null) return done("(zu spät)");
+    s.named = sect.id;
+    return done(`Du schreibst dem Kreisrichter, wer hinter allem steckt: ${sect.name}. Der Brief geht mit der Postkutsche. Ob du recht hast, zeigt sich im letzten Fall, bei Neumond.`);
+  }
   if (action.kind === "bribe") {
     if (s.bribe === null) return done("(niemand hat dir etwas angeboten)");
     if (!action.accept) {
@@ -941,6 +1013,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "pay") return `z:${slug(a.who)}:${a.with.replace(":", "-")}`;
       if (a.kind === "sell") return `v:${a.trace}:${slug(a.to)}`;
       if (a.kind === "bribe") return a.accept ? "b:ja" : "b:nein";
+      if (a.kind === "plot") return `h:${a.sect.replace(/^sect:/, "")}`;
       if (a.kind === "expose") return `e:${slug(a.who)}:${a.sect.replace(/^sect:/, "")}`;
       if (a.kind === "check") return `c:${slug(a.who)}:${a.check}`;
       if (a.kind === "appease") return `g:${a.sect.replace(/^sect:/, "")}`;
@@ -990,6 +1063,8 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
     if (part === "b:nein") out.push({ kind: "bribe", accept: false });
     if (part === "w:abend") out.push({ kind: "wait", until: "evening" });
     if (part === "w:schlaf") out.push({ kind: "wait", until: "sleep" });
+    const h = /^h:([a-z]{1,30})$/.exec(part);
+    if (h !== null) out.push({ kind: "plot", sect: `sect:${h[1]}` });
   }
   return out;
 }

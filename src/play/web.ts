@@ -22,6 +22,7 @@ import {
   type Game,
 } from "./game.ts";
 import { parseRunMeta, runMetaQuery } from "../village/paths.ts";
+import { plotSectOf } from "../village/plot.ts";
 import { renderCaseList, renderGame, renderHelp, renderStart, renderAkte, type Feedback } from "./web-page.ts";
 import { PLAY_CASES, loadPlayPackage, loadSaveInLang, playCaseName, type PlayCaseName } from "./cases.ts";
 import { DEFAULT_LANG, MESSAGES, parseLang, type Lang } from "./messages.ts";
@@ -486,10 +487,10 @@ export function createWebHandler(
       for (const prev of run.cases.slice(0, c.index - 1)) {
         const acts = logOf(prev.index);
         earlier.push(acts);
-        carry = carryOut(replayInvestigation(prev.before, prev.cast, bank, acts, { runDay: cal.startDays[prev.index - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta }));
+        carry = carryOut(replayInvestigation(prev.before, prev.cast, bank, acts, { runDay: cal.startDays[prev.index - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta, plot: { sect: plotSectOf(seed), caseIndex: prev.index, cases: run.cases.length } }));
       }
       const actions = logOf(c.index);
-      const state = replayInvestigation(c.before, c.cast, bank, actions, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta });
+      const state = replayInvestigation(c.before, c.cast, bank, actions, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta, plot: { sect: plotSectOf(seed), caseIndex: c.index, cases: run.cases.length } });
       return html(renderInvestigation(state, { seed, caseIndex: c.index, cases: run.cases.length, padded, actions, earlier, title: caseTitle(c.before, c.cast), meta }));
     }
     if (method === "GET" && url.pathname === "/sprache") {

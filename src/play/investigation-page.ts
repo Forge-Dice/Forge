@@ -8,6 +8,7 @@ import { COURT_DE, courtOf } from "../village/trial.ts";
 import { GIFTS } from "../village/purse.ts";
 import { NO_META, PATHS, runMetaQuery, type RunMeta } from "../village/paths.ts";
 import { caseRecord, recordScript } from "../village/meta.ts";
+import { FINALE_HAPPENS, FINALE_PREVENTED, FRAGMENTS, PLAN, plotPlace } from "../village/plot.ts";
 import { BAND_DE, bandOf } from "../village/sects.ts";
 import { CHECK_DE, CHECK_WHAT, CHECKS } from "../village/checks.ts";
 
@@ -73,6 +74,8 @@ const STYLE = `
 .ermittlung .fresh{font-size:.65em;letter-spacing:.08em;text-transform:uppercase;background:#8a2b1f;color:#fff;padding:.1em .45em;border-radius:4px;margin-left:.4em;vertical-align:middle}
 .ermittlung .found-here{margin:.3em 0 .2em 1em;font-size:.9em}
 .ermittlung .torn{color:#8a2b1f}
+.ermittlung .plotnote{color:#5a3e8a;font-style:italic}
+.ermittlung .plot{border-left:4px solid #5a3e8a}
 .ermittlung .last{padding:.5em .8em;border-left:3px solid #8a2b1f;background:rgba(255,255,255,.45)}
 `;
 
@@ -137,7 +140,7 @@ ${s.rival !== null && s.ended === null ? `<p class="meta">Rivale im Dorf: ${esca
 ${s.carried.length > 0 ? `<p><b>Aus früheren Fällen:</b></p><ul>${s.carried.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}
 ${(() => {
     const e = s.log.at(-1);
-    if (e === undefined || s.ended !== null || !["wait", "buy", "bribe", "appease"].includes(e.action.kind)) return "";
+    if (e === undefined || s.ended !== null || !["wait", "buy", "bribe", "appease", "plot"].includes(e.action.kind)) return "";
     return `<p class="last">${escape(e.text)}${e.effects.map((f) => `<br><span class="muted">${escape(f)}</span>`).join("")}</p>`;
   })()}
 ${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${nextCaseLink()}` : ""}
@@ -151,7 +154,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
   const places = s.evidence.places
     .map((p) => {
       const closed = placeOpen(s, p);
-      const searched = s.log.filter((e) => e.action.kind === "search" && e.action.place === p.id).map((e) => `<p class="found-here">${time(e.t)}: ${escape(e.text)}</p>`).join("");
+      const searched = s.log.filter((e) => e.action.kind === "search" && e.action.place === p.id).map((e) => `<p class="found-here">${time(e.t)}: ${escape(e.text)}${e.effects.map((f) => `<br><span class="${f.startsWith("Etwas, das nicht") ? "plotnote" : "muted"}">${escape(f)}</span>`).join("")}</p>`).join("");
       return `<li><b>${escape(p.name)}</b> <span class="muted">(${searchMinutes(s, p)} Min., ${escape(p.note)})</span> ${closed === null ? btn({ kind: "search", place: p.id }, "Durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}${searched}</li>`;
     })
     .join("");
@@ -278,11 +281,27 @@ ${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}
       : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEV_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
 
   const what = (a: Action) =>
-    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.until === "evening" ? "Warten" : "Schlafen";
+    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.until === "evening" ? "Warten" : "Schlafen";
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`
       : `<ol class="log">${s.log.map((e) => `<li><span class="who">${time(e.t)} · ${escape(what(e.action))}${e.ownVoice === true ? ' · <span title="Signatursatz dieser Person">✦ eigene Stimme</span>' : ""}</span>${escape(e.text)}${e.check !== undefined ? `<p class="fx">Schwierigkeit ${e.check.difficulty} (${escape(e.check.difficultyWhy.map((f) => `${f.label} ${f.value}`).join(", "))}) · Anhaltspunkte ${e.check.total}${e.check.factors.length > 0 ? ` (${escape(e.check.factors.map((f) => `${f.label} ${f.value > 0 ? "+" : ""}${f.value}`).join(", "))})` : " (keine)"}</p>` : ""}${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`).join("")}</ol>`;
+
+  // Hauptakte: Bruchstücke aus diesem und früheren Fällen, melden, Finale.
+  const plotCard = (() => {
+    const p = s.plot;
+    if (p === null) return "";
+    const frags = (FRAGMENTS[p.sect] ?? []);
+    const found = [...s.plotFound].sort((a, b) => a - b);
+    const last = p.caseIndex === p.cases;
+    const list = found.length === 0 ? `<p class="muted">Noch nichts. In jedem Fall vor dem letzten liegt irgendwo ein Bruchstück, das nicht zum Fall gehört.</p>` : `<ul>${found.map((i) => `<li><b>Fall ${i}:</b> ${escape(frags[Math.min(frags.length - 1, i - 1)] ?? "")}</li>`).join("")}</ul>`;
+    const named = s.named !== null ? `<p>Gemeldet: <b>${escape(sectName(s.named))}</b>.${s.finale === null ? " Ob du recht hast, zeigt sich im letzten Fall bei Neumond." : ""}</p>` : "";
+    const fin = s.finale === "prevented" ? `<p><b>Finale verhindert.</b> ${escape(FINALE_PREVENTED[p.sect] ?? "")}</p>` : s.finale === "happened" ? `<p><b>Finale geschehen.</b> ${escape(FINALE_HAPPENS[p.sect] ?? "")}</p><p class="muted">Drahtzieher war ${escape(sectName(p.sect))}: ${escape(PLAN[p.sect] ?? "")}</p>` : "";
+    const can = s.ended === null && s.named === null && found.length >= 2 && s.finale === null;
+    const act = can ? `<details><summary>Dem Kreisrichter melden, wer dahintersteckt …</summary><p class="muted">Nur einmal pro Run. Richtig gemeldet, verhindern die Konstabler das Finale; falsch oder gar nicht, geschieht es.</p><div class="acts">${s.village.sects.map((x) => btn({ kind: "plot", sect: x.id }, x.name)).join("")}</div></details>` : s.named === null && s.finale === null ? `<p class="muted">Ab zwei Bruchstücken kannst du dem Kreisrichter melden, welche Sekte dahintersteckt.</p>` : "";
+    const warn = last && s.finale === null && s.ended === null ? `<p><b>Letzter Fall: heute Nacht ist es so weit.</b></p>` : "";
+    return `<section class="card plot"><h2>Hauptakte</h2><p class="muted">Etwas zieht sich durch alle Fälle dieses Runs. Eine der fünf Sekten hat einen Plan, und im letzten Fall ist das Finale.</p>${warn}${list}${named}${act}${fin}</section>`;
+  })();
 
   // Spielleitung.
   const culprits = s.cast.participants.filter((p) => p.role === "culprit").map((p) => name(p.id));
@@ -291,6 +310,7 @@ ${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}
   const runPage = `/dorf/run?seed=${o.seed}${o.padded ? "&fuellen=1" : ""}${runMetaQuery(o.meta ?? NO_META)}#fall-${o.caseIndex}`;
   const gm = `<details class="card gm"><summary>Spielleitung</summary>
 <p><a href="${escape(runPage)}">Run-Übersicht mit allen fünf Fällen (verrät die Täter)</a></p>
+${s.plot !== null ? `<p>Hauptakte: ${escape(sectName(s.plot.sect))}; Bruchstück dieses Falls: ${escape(s.plot.caseIndex < s.plot.cases ? (plotPlace(s.evidence.places.map((x) => x.id), s.cast.seed) ?? "keins") : "keins (Finale)")}.</p>` : ""}
 <p>Täter: ${escape(culprits.join(" und "))}. Frist des Täters: ${escape(clockText(s.deadline))}. Gewarnt seit dem letzten Abend: ${s.heat}×. Furcht im Dorf: ${s.fear}/${s.mobAt} (dann kommt der Mob). Sektengunst: ${escape(s.village.sects.map((x) => `${x.name} ${s.favour.get(x.id) ?? 0}`).join(", "))}.</p>
 ${s.ended?.verdict !== undefined ? `<p>Urteil ${s.ended.verdict.convicted ? "Schuldspruch" : "Freispruch"}, Angeklagter ${s.ended.verdict.right ? "war der Täter" : "war unschuldig"}.</p>` : ""}
 <p>Ketten: ${s.evidence.chains.map((c) => `${c.id} = ${escape(c.label)} (${escape(c.fits.map(name).join(", "))})`).join(" · ")}</p>
@@ -316,6 +336,7 @@ ${head}
 <section class="card"><h2>Spuren</h2><p class="muted">Eine Spur allein sagt wenig. Wer sich damit auskennt (Schmied beim Hufeisen, Apothekerin beim Gift), sagt dir, was sie bedeutet und auf wen sie passt. Das kostet eine Stunde, und wer den Täter deckt, erklärt sie dir falsch.</p>${traces}</section>
 <h2>Notizbuch</h2>
 <div class="grid">${people}</div>
+${plotCard}
 <section class="card"><h2>Deine Druckmittel</h2>${lev}</section>
 <section class="card"><h2>Sekten</h2><ul>${s.village.sects
     .map((x) => {
