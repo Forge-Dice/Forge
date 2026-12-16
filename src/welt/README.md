@@ -4,7 +4,20 @@ Begehbare Karte für Hagsend: Phaser 3 + Vite, eigene Seite neben dem Fall-Teste
 Getrennt vom Fallsystem (`src/village`, `src/play`); die Verbindung (Gespräche, Spuren, Orte der Fälle) kommt später.
 
 - `npm run welt`: lokal starten. `npm run build:welt`: nach `dist/welt` bauen.
-- URL-Parameter: `?zeit=400` (Startzeit in Sekunden, ab 300 ist Nacht), `?debug` (Kollisionen zeigen). Taste `N` spult vor.
+- URL-Parameter: `?zeit=400` (Startzeit in Sekunden, ab 300 ist Nacht), `?debug` (Kollisionen zeigen), `?ohneIntro`.
+- Tasten: E/Leertaste ansprechen, Türen davor nach oben laufen oder antippen, M ganze Karte, N vorspulen.
+
+## Dorfkonzept (`dorf/`)
+
+- `plan.js` baut aus dem Dorfregister (`content/dorf/hagsend/personen`) die ganze Karte: 9 Gebiete im 3x3-Raster
+  (Mühle, Kirchhof, Kloster / Umland, Kern, Bahnhof / Moor, Moorrand, Steinbruch), dazwischen Hauptwege.
+  Feste Wahrzeichen (Kirche, Taverne, Wachstube, Mühle, Bahnhof, Höfe ...), dazu jedes Wohnhaus aus dem Register
+  (Text vor dem Komma = ein Haus, Leute mit gleichem Haus wohnen zusammen). Wohnort -> Gebiet und Beruf -> Arbeitsort
+  über Regeln in `plan.js`.
+- Jedes Gebäude ist betretbar: `innenraum()` erzeugt den Raum nach Art (Taverne, Kirche, Wache, Werkstatt ...).
+- `tagesplan.js`: Morgen, Tag, Abend, Nacht je Person (Arbeit, Schule, Taverne/Kirche, daheim schlafen).
+- Start-Area: Kutschenhalt vor der Wachstube, dort wartet der Wachtmeister mit dem ersten Fall.
+- `bewohner.js` + Vite-Plugin `virtual:bewohner`: schlanke Liste der Bewohner für den Browser.
 
 ## Was aus Nebelakten stammt
 
@@ -18,12 +31,13 @@ Nur Engine-Code, keine Grafik und keine Karten (Seb 2026-12-16):
 | `engine/clock.js` | Tag/Nacht-Teil von Nebelakten `src/core/Clock.js` |
 | `engine/tiles.js` | Zeichensatz des Kartenformats wie in Nebelakten (`weltThemen.js`), auf eigene Kacheln abgebildet |
 | `engine/WeltSzene.js`, `engine/Einwohner.js` | neu geschrieben nach dem Muster von WorldScene/Roamers |
+| `dorf/*` | neu |
 | `engine/platzhalter.js` | neu: stilneutrale Platzhalter (Stil noch offen, evtl. kein Pixel) |
 
 ## Kartenformat
 
 JSON mit `rows` (Textraster, ein Zeichen = eine Kachel, Legende in `engine/tiles.js` `LEGENDE`), `spawns`,
-`ambient` (`night`, `fog`), optional `lights` und `einwohner` (`tag`/`nacht`: Kachel, an der die Person steht).
-`pruefeKarte()` prüft Zeilenlängen, Zeichen und Spawns; `tests/welt-karte.test.js` prüft alle Karten.
+`ambient` (`night`, `fog`). `pruefeKarte()` prüft Zeilenlängen, Zeichen und Spawns; `tests/welt-karte.test.js` prüft
+Dorfkarte, alle Innenräume, Erreichbarkeit jeder Tür und jedes Tagesplan-Orts.
 
 Grafik tauschen: nur `engine/platzhalter.js` ersetzen (Texturschlüssel `tiles`, Figurenblätter 4x4, `lampe`, `light`, `glow`, `fog_a`, `fog_b`).

@@ -1,51 +1,77 @@
-// Weltszene: Karte aus Textraster, Laufen (Tastatur, Gamepad, Tippen), Kamera, Laternen, Tag/Nacht-Licht, Nebel, Einwohner.
-// Aufbau nach dem Muster der Nebelakten-WorldScene, aber neu und schlank geschrieben; Lighting, lichtPlan und TapMove
+// Weltszene: eine Karte (draußen das ganze Dorf oder drinnen ein Gebäude), Laufen (Tastatur, Gamepad, Tippen), Kamera,
+// Laternen, Tag/Nacht-Licht, Nebel, Bewohner nach Tagesplan, Türen rein und raus.
+// Aufbau nach dem Muster der Nebelakten-WorldScene, neu und schlank geschrieben; Lighting, lichtPlan und TapMove
 // sind aus Nebelakten übernommen. Keine Grafik aus Nebelakten: alles kommt aus platzhalter.js.
 import Phaser from 'phaser';
 import { TILE, TILE_INDEX, SOLID_KEYS, TEX_SCALE, createTextures, createCharacterSheet } from './platzhalter.js';
 import { tileIndexFor, pruefeKarte } from './tiles.js';
 import { Lighting, DEPTH } from './Lighting.js';
 import { lichtLage } from './lichtPlan.js';
-import { isNightAt, uhrzeit } from './clock.js';
+import { isNightAt, uhrzeit, DAY_SECONDS } from './clock.js';
 import { TapMove } from './TapMove.js';
 import { Einwohner } from './Einwohner.js';
+import { innenraum } from '../dorf/plan.js';
+import { abschnitt } from '../dorf/tagesplan.js';
 
 export const VIEW_W = 480;
 export const VIEW_H = 270;
 const SPEED = 72;
 const DIRS = ['down', 'left', 'right', 'up'];
 
+/** Stunde (0-23) aus der Spielzeit: ein Spieltag (10 Minuten) beginnt um 06:00. */
+export function stundeAus(playTime) {
+  return Math.floor((6 + ((playTime % DAY_SECONDS) / DAY_SECONDS) * 24) % 24);
+}
+
 export class WeltSzene extends Phaser.Scene {
   constructor() { super('welt'); }
 
-  init({ karte, startZeit = 60, zeitFaktor = 1 }) {
-    this.mapDef = karte;
-    this.playTime = startZeit; // Sekunden Spielzeit
-    this.zeitFaktor = zeitFaktor;
-    // Schnittstellen, die TapMove erwartet
-    this.ui = { isBlocking: () => false };
+  /**
+   * welt: { dorf, plaene, wo, playTime, ui } (bleibt über Szenenwechsel), ort: 'aussen' oder Gebäude-Id,
+   * spawn: Kachel, an der der Spieler steht.
+   */
+  init({ welt, ort = 'aussen', spawn }) {
+    this.welt = welt;
+    this.ort = ort;
+    this.dorf = welt.dorf;
+    this.haus = ort === 'aussen' ? null : this.dorf.gebaeude.find((h) => h.id === ort);
+    this.innen = this.haus ? innenraum(this.haus) : null;
+    this.mapDef = this.innen ?? { id: 'hagsend', name: 'Hagsend', rows: this.dorf.rows, ambient: { night: 0.86, fog: 0.4 } };
+    this.spawnKachel = spawn ?? (this.innen ? this.innen.eingang : this.dorf.start);
+    this.ui = { isBlocking: () => welt.ui?.offen?.() ?? false, holdClicks: () => {} };
     this.state = { spiritVision: false };
     this.interactables = [];
-    this.facing = 'down';
+    this.facing = this.innen ? 'up' : 'down';
+    this.wechselt = false;
   }
 
+  get playTime() { return this.welt.playTime; }
   isNight() { return isNightAt(this.playTime); }
 
   create() {
-    const fehler = pruefeKarte(this.mapDef);
-    if (fehler.length) throw new Error(`Karte ${this.mapDef.id}: ${fehler.join('; ')}`);
+    const fehler = pruefeKarte({ rows: this.mapDef.rows });
+    if (fehler.length) throw new Error(`Karte ${this.mapDef.id}: ${fehler.slice(0, 5).join('; ')}`);
     createTextures(this);
     this.blockers = this.physics.add.staticGroup();
     this.buildMap();
     this.buildLights();
     this.buildPlayer();
-    this.einwohner = new Einwohner(this, this.mapDef.einwohner);
     this.buildAtmosphere();
-    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,N');
-    this.input.keyboard.on('keydown-N', () => { this.playTime += 150; }); // Testhilfe: eine halbe Phase vorspulen
+    this.buildTueren();
+    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,N,M,SPACE');
+    this.input.keyboard.on('keydown-N', () => { this.welt.playTime += 150; }); // Testhilfe: halbe Phase vorspulen
+    this.input.keyboard.on('keydown-M', () => this.uebersicht());
+    this.input.keyboard.on('keydown-E', () => this.sprechen());
+    this.input.keyboard.on('keydown-SPACE', () => this.sprechen());
     this.tap = new TapMove(this);
-    this.hud = this.add.text(4, 4, '', { fontFamily: 'monospace', fontSize: '10px', color: '#e8dcc0', backgroundColor: '#0009', padding: { x: 3, y: 2 } }).setScrollFactor(0).setDepth(3000);
-    this.grid = this.blockedGrid();
+    this.grid = this.tap.blockedGrid();
+    this.einwohner = new Einwohner(this, this.welt, this.ort, {
+      tueren: (anderer) => (this.innen ? this.innen.eingang : this.dorf.gebaeude.find((h) => h.id === anderer)?.vor ?? null),
+      plaetze: this.innen?.plaetze ?? [],
+    });
+    this.abschnitt = abschnitt(stundeAus(this.playTime));
+    this.einwohner.planen(this.abschnitt, true);
+    this.welt.ui?.ort?.(this.ortsName());
   }
 
   buildMap() {
@@ -74,11 +100,6 @@ export class WeltSzene extends Phaser.Scene {
 
   buildLights() {
     this.lighting = new Lighting(this, { width: VIEW_W, height: VIEW_H });
-    for (const l of this.mapDef.lights ?? []) {
-      const [tx, ty] = l.tile;
-      this.lighting.add({ x: tx * TILE + 8, y: ty * TILE + 8, radius: l.radius ?? 60, intensity: l.intensity ?? 0.6,
-        color: Number.parseInt((l.color ?? '#6a9ad0').slice(1), 16), glowAlpha: l.glow ?? 0.2, flicker: l.flicker ?? 0.06 });
-    }
     this.forEachTile(['L'], (tx, ty) => {
       const x = tx * TILE + 8;
       const y = ty * TILE + 15;
@@ -90,36 +111,113 @@ export class WeltSzene extends Phaser.Scene {
     this.forEachTile(['W'], (tx, ty) => {
       this.lighting.add({ x: tx * TILE + 8, y: ty * TILE + 10, radius: 30, intensity: 0.6, color: 0xffc070, glowAlpha: 0.18, flicker: 0.04, nacht: 1 });
     });
+    if (this.innen) {
+      const w = this.mapDef.rows[0].length;
+      const h = this.mapDef.rows.length;
+      for (const [fx, fy] of [[0.3, 0.4], [0.7, 0.4], [0.5, 0.75]]) {
+        this.lighting.add({ x: w * TILE * fx, y: h * TILE * fy, radius: 70, intensity: 0.9, color: 0xffb060, glowAlpha: 0.2, flicker: 0.08 });
+      }
+    }
   }
 
   buildPlayer() {
-    createCharacterSheet(this, 'spieler', { coat: '#6a5a48', skin: '#e0b894' });
+    createCharacterSheet(this, 'spieler', { coat: '#7a6040', skin: '#e0b894' });
     for (const [row, dir] of DIRS.entries()) {
-      this.anims.create({ key: `spieler-walk-${dir}`, frames: this.anims.generateFrameNumbers('spieler', { start: row * 4, end: row * 4 + 3 }), frameRate: 8, repeat: -1 });
+      if (!this.anims.exists(`spieler-walk-${dir}`)) this.anims.create({ key: `spieler-walk-${dir}`, frames: this.anims.generateFrameNumbers('spieler', { start: row * 4, end: row * 4 + 3 }), frameRate: 8, repeat: -1 });
     }
-    const [sx, sy] = this.mapDef.spawns?.default ?? [1, 1];
-    this.player = this.physics.add.sprite(sx * TILE + 8, sy * TILE + 15, 'spieler', 0).setOrigin(0.5, 1).setScale(TEX_SCALE);
+    const [sx, sy] = this.spawnKachel;
+    this.player = this.physics.add.sprite(sx * TILE + 8, sy * TILE + 15, 'spieler', DIRS.indexOf(this.facing) * 4).setOrigin(0.5, 1).setScale(TEX_SCALE);
     const R = 1 / TEX_SCALE;
     this.player.body.setSize(10 * R, 6 * R).setOffset(3 * R, 26 * R);
     this.player.setCollideWorldBounds(true);
     this.physics.add.collider(this.player, this.groundLayer);
     this.physics.add.collider(this.player, this.blockers);
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, this.mapW, this.mapH);
-    cam.startFollow(this.player, true, 0.15, 0.15);
+    cam.setBounds(0, 0, Math.max(this.mapW, VIEW_W), Math.max(this.mapH, VIEW_H));
+    if (this.mapW < VIEW_W || this.mapH < VIEW_H) cam.centerOn(this.mapW / 2, this.mapH / 2);
+    else cam.startFollow(this.player, true, 0.15, 0.15);
+    if (this.mapW < VIEW_W || this.mapH < VIEW_H) cam.setBounds((this.mapW - VIEW_W) / 2, (this.mapH - VIEW_H) / 2, VIEW_W, VIEW_H);
     cam.setBackgroundColor('#06070d');
     this.lighting.add({ follow: this.player, offsetX: 0, offsetY: -14, radius: 46, intensity: 0.6, color: 0xffc888, glowAlpha: 0.12, flicker: 0.06 });
   }
 
   buildAtmosphere() {
-    const fog = this.mapDef.ambient?.fog ?? 0.4;
+    const fog = this.innen ? 0 : this.mapDef.ambient?.fog ?? 0.4;
     this.fogA = this.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'fog_a').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog);
     this.fogB = this.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'fog_b').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog * 0.6);
   }
 
-  /** Raster der gesperrten Kacheln (Kachel-Kollision + Hindernisse) für Wegsuche der Einwohner. */
-  blockedGrid() {
-    return this.tap.blockedGrid();
+  /** Türen als antippbare Ziele: draußen jede Haustür, drinnen der Ausgang. */
+  buildTueren() {
+    const tueren = this.innen
+      ? [{ kachel: this.innen.ausgang, vor: this.innen.eingang, ziel: 'aussen', name: 'Hinaus' }]
+      : this.dorf.gebaeude.map((h) => ({ kachel: h.tuer, vor: h.vor, ziel: h.id, name: h.name }));
+    this.tuerListe = tueren;
+    for (const t of tueren) {
+      const [tx, ty] = t.kachel;
+      this.interactables.push({ kind: 'tuer', x: tx * TILE + 8, y: ty * TILE + (this.innen ? 4 : 14), reach: 16, active: true, tuer: t });
+    }
+  }
+
+  /** Betritt ein Gebäude oder geht hinaus. */
+  wechseln(t) {
+    if (this.wechselt) return;
+    this.wechselt = true;
+    const spawn = t.ziel === 'aussen' ? this.dorf.gebaeude.find((h) => h.id === this.ort).vor : null;
+    this.cameras.main.fadeOut(180, 6, 7, 13);
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart({ welt: this.welt, ort: t.ziel, spawn }));
+  }
+
+  ortsName() {
+    if (this.haus) return this.haus.name;
+    const tx = Math.floor(this.player.x / TILE);
+    const ty = Math.floor((this.player.y - 3) / TILE);
+    for (const g of Object.values(this.dorf.gebiete)) {
+      const [x0, y0, x1, y1] = g.rect;
+      if (tx >= x0 && tx < x1 && ty >= y0 && ty < y1) return g.name;
+    }
+    return 'Hauptweg';
+  }
+
+  /** Spricht die nächste Person an (E/Leertaste) oder nimmt die Tür, vor der man steht. */
+  sprechen(ziel) {
+    if (this.welt.ui?.offen?.()) { this.welt.ui.schliessen(); return; }
+    const p = this.player;
+    const it = ziel ?? this.interactables
+      .filter((i) => i.active && Phaser.Math.Distance.Between(p.x, p.y - 3, i.x, i.y) < i.reach + 6)
+      .sort((a, b) => Phaser.Math.Distance.Between(p.x, p.y, a.x, a.y) - Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y))[0];
+    if (!it) return;
+    if (it.kind === 'tuer') this.wechseln(it.tuer);
+    else this.welt.ui?.person?.(it.person, this.welt);
+  }
+
+  /** M: ganze Karte zeigen und zurück. */
+  uebersicht() {
+    const cam = this.cameras.main;
+    if (this.uebersichtAn) {
+      this.uebersichtAn = false;
+      cam.setZoom(1);
+      cam.setBounds(0, 0, this.mapW, this.mapH);
+      cam.startFollow(this.player, true, 0.15, 0.15);
+      this.fogA.setVisible(true);
+      this.fogB.setVisible(true);
+      this.gebietsNamen?.forEach((t) => t.destroy());
+      return;
+    }
+    if (this.innen) return;
+    this.uebersichtAn = true;
+    cam.stopFollow();
+    cam.removeBounds();
+    this.lighting.darkness.setVisible(false);
+    for (const l of this.lighting.lights) l.glow.setVisible(false);
+    this.fogA.setVisible(false);
+    this.fogB.setVisible(false);
+    cam.setZoom(Math.min(VIEW_W / this.mapW, VIEW_H / this.mapH));
+    cam.centerOn(this.mapW / 2, this.mapH / 2);
+    this.gebietsNamen = Object.values(this.dorf.gebiete).map((g) => {
+      const [x0, y0, x1, y1] = g.rect;
+      return this.add.text((x0 + x1) / 2 * TILE, (y0 + y1) / 2 * TILE, g.name, { fontFamily: 'Georgia, serif', fontSize: '120px', color: '#f0e0b0', stroke: '#000', strokeThickness: 16 }).setOrigin(0.5).setDepth(5000);
+    });
   }
 
   padDir() {
@@ -131,13 +229,18 @@ export class WeltSzene extends Phaser.Scene {
   }
 
   update(time, delta) {
-    this.playTime += (delta / 1000) * this.zeitFaktor;
+    this.welt.playTime += delta / 1000;
+    const blocked = this.wechselt || this.uebersichtAn || this.welt.ui?.offen?.();
     const k = this.keys;
-    let vx = (k.RIGHT.isDown || k.D.isDown ? 1 : 0) - (k.LEFT.isDown || k.A.isDown ? 1 : 0);
-    let vy = (k.DOWN.isDown || k.S.isDown ? 1 : 0) - (k.UP.isDown || k.W.isDown ? 1 : 0);
-    if (!vx && !vy) [vx, vy] = this.padDir();
-    if (vx || vy) this.tap.cancel();
-    else if (this.tap.active) [vx, vy] = this.tap.steer(delta) ?? [0, 0];
+    let vx = 0;
+    let vy = 0;
+    if (!blocked) {
+      vx = (k.RIGHT.isDown || k.D.isDown ? 1 : 0) - (k.LEFT.isDown || k.A.isDown ? 1 : 0);
+      vy = (k.DOWN.isDown || k.S.isDown ? 1 : 0) - (k.UP.isDown || k.W.isDown ? 1 : 0);
+      if (!vx && !vy) [vx, vy] = this.padDir();
+      if (vx || vy) this.tap.cancel();
+      else if (this.tap.active) [vx, vy] = this.tap.steer(delta) ?? [0, 0];
+    } else this.tap.cancel();
     const v = new Phaser.Math.Vector2(vx, vy).normalize().scale(SPEED);
     this.player.setVelocity(v.x, v.y);
     if (vx || vy) {
@@ -148,15 +251,31 @@ export class WeltSzene extends Phaser.Scene {
       this.player.setFrame(DIRS.indexOf(this.facing) * 4);
     }
     this.player.setDepth(100 + this.player.y);
-    this.pending = null; // Interaktionen (Gespräche, Spuren) kommen später aus dem Fallsystem
 
-    this.einwohner.update(delta, this.grid.grid, this.grid.w, this.grid.h, this.isNight(), this.player);
+    // Türen: draußen vor der Tür nach oben laufen, drinnen am Ausgang nach unten
+    const tx = Math.floor(this.player.x / TILE);
+    const ty = Math.floor((this.player.y - 3) / TILE);
+    if (!blocked) {
+      for (const t of this.tuerListe) {
+        if (t.vor[0] === tx && t.vor[1] === ty && ((!this.innen && vy < 0) || (this.innen && vy > 0))) { this.wechseln(t); break; }
+      }
+    }
+    // Tippen auf Person oder Tür: TapMove meldet pending='interact' mit focus
+    if (this.pending === 'interact') { this.pending = null; if (this.focus) this.sprechen(this.focus); }
+
+    const ab = abschnitt(stundeAus(this.playTime));
+    if (ab !== this.abschnitt) { this.abschnitt = ab; this.einwohner.planen(ab, false); }
+    this.einwohner.update(delta, this.grid.grid, this.grid.w, this.grid.h, this.player);
 
     const cam = this.cameras.main;
     this.fogA.setTilePosition(cam.scrollX * 0.9 + time * 0.006, cam.scrollY * 0.9 + time * 0.002);
     this.fogB.setTilePosition(cam.scrollX * 1.1 - time * 0.004, cam.scrollY * 1.1);
-    this.lighting.setLage(lichtLage({ nacht: this.mapDef.ambient?.night ?? 0.86, outdoor: true, playTime: this.playTime }));
-    this.lighting.update(time);
-    this.hud.setText(`${this.mapDef.name}  ·  ${uhrzeit(this.playTime)} ${this.isNight() ? 'Nacht' : 'Tag'}  ·  N = vorspulen`);
+    this.lighting.setLage(lichtLage({ nacht: this.mapDef.ambient?.night ?? 0.86, outdoor: !this.innen, playTime: this.playTime }));
+    if (!this.uebersichtAn) this.lighting.update(time);
+    if (time > (this.hudZeit ?? 0)) {
+      this.hudZeit = time + 250;
+      const da = this.einwohner.list.size;
+      this.welt.ui?.hud?.(`${this.ortsName()}  ·  ${uhrzeit(this.playTime)} (${ab})  ·  ${da} Leute hier`);
+    }
   }
 }

@@ -1,10 +1,14 @@
-// Einwohner mit Tagesablauf: tagsüber und nachts je ein Ort, dazwischen laufen sie per Wegsuche hin
-// und schlendern vor Ort. Nach dem Muster der Nebelakten-Roamers (src/world/Roamers.js), ohne Kampf, Furcht und Beute.
+// Bewohner in der Szene: jede Person folgt ihrem Tagesplan (dorf/tagesplan.js). Sichtbar ist nur, wer gerade am Ort
+// der Szene ist (draußen oder im Gebäude). Wer den Ort wechselt, läuft zur Tür und verschwindet; wer ankommt,
+// erscheint an der Tür und läuft zu seinem Platz. Wegsuche auf dem Kachelraster, gedrosselt auf wenige Wege pro Bild.
+// Nach dem Muster der Nebelakten-Roamers (src/world/Roamers.js), neu geschrieben, ohne Kampf, Furcht und Beute.
 import Phaser from 'phaser';
 import { TILE, TEX_SCALE, createCharacterSheet } from './platzhalter.js';
+import { aufenthalt } from '../dorf/tagesplan.js';
 
 const SPEED = 34;
 const DIRS = ['down', 'left', 'right', 'up'];
+const WEGE_PRO_BILD = 6;
 
 /** Breitensuche auf dem Kachelraster (8 Richtungen, keine Ecken schneiden). grid: 1 = zu. */
 export function wegsuche(grid, w, h, [sx, sy], [zx, zy]) {
@@ -25,7 +29,7 @@ export function wegsuche(grid, w, h, [sx, sy], [zx, zy]) {
         const ny = ty + oy;
         if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
         const j = ny * w + nx;
-        if (prev[j] !== -1 || grid[j]) continue;
+        if (prev[j] !== -1 || (grid[j] && j !== ziel)) continue;
         if (ox && oy && (grid[ty * w + nx] || grid[ny * w + tx])) continue;
         prev[j] = i;
         queue.push(j);
@@ -38,45 +42,124 @@ export function wegsuche(grid, w, h, [sx, sy], [zx, zy]) {
   return out.reverse();
 }
 
+const LAGER_FARBE = {
+  'faction:kirchspiel': '#3e3a52', 'faction:muehle': '#8a7a5a', 'faction:moorleute': '#4a5a3a', 'faction:bahnleute': '#5a3a32',
+};
+
+/** Ein gemeinsames Figurenblatt je Lager, Geschlecht und Alter (spart Speicher bei 200 Personen). */
+function blattFuer(scene, b) {
+  const alt = b.age < 14 ? 'k' : b.age >= 65 ? 'a' : 'e';
+  const key = `bew_${b.faction?.split(':')[1] ?? 'x'}_${b.sex}_${alt}`;
+  if (!scene.textures.exists(key)) {
+    const skin = alt === 'a' ? '#c8b0a0' : b.sex === 'f' ? '#e0bca0' : '#d0a888';
+    createCharacterSheet(scene, key, { coat: LAGER_FARBE[b.faction] ?? '#6a6a6a', skin });
+    for (const [row, dir] of DIRS.entries()) {
+      scene.anims.create({ key: `${key}-walk-${dir}`, frames: scene.anims.generateFrameNumbers(key, { start: row * 4, end: row * 4 + 3 }), frameRate: 6, repeat: -1 });
+    }
+  }
+  return key;
+}
+
 export class Einwohner {
-  /** defs: [{ id, name, palette, tag: [x, y], nacht: [x, y] }] aus der Karte. */
-  constructor(scene, defs) {
+  /**
+   * welt: { dorf, plaene: Map(id -> Tagesplan), wo: Map(id -> Ort) } (bleibt über Szenenwechsel erhalten)
+   * ort: 'aussen' oder Gebäude-Id dieser Szene; tueren: Ort -> Kachel, an der man diesen Ort betritt/verlässt;
+   * plaetze: freie Kacheln drinnen.
+   */
+  constructor(scene, welt, ort, { tueren, plaetze = [] }) {
     this.scene = scene;
-    this.list = [];
-    for (const d of defs ?? []) {
-      const key = `einw_${d.id}`;
-      createCharacterSheet(scene, key, d.palette);
-      for (const [row, dir] of DIRS.entries()) {
-        if (!scene.anims.exists(`${key}-walk-${dir}`)) scene.anims.create({ key: `${key}-walk-${dir}`, frames: scene.anims.generateFrameNumbers(key, { start: row * 4, end: row * 4 + 3 }), frameRate: 6, repeat: -1 });
+    this.welt = welt;
+    this.ort = ort;
+    this.tueren = tueren;
+    this.plaetze = plaetze;
+    this.list = new Map();
+    this.wegeQueue = [];
+  }
+
+  /** Kachel, an der jemand diesen Ort Richtung `ziel` verlässt (oder von dort kommend betritt). */
+  tuerFuer(anderer) {
+    return this.tueren(anderer);
+  }
+
+  platzFuer(id) {
+    if (!this.plaetze.length) return null;
+    return this.plaetze[Math.floor(Math.abs(hashId(id)) % this.plaetze.length)];
+  }
+
+  zielKachel(id, a) {
+    if (a.ort !== this.ort) return this.tuerFuer(a.ort);
+    return a.kachel ?? this.platzFuer(id);
+  }
+
+  spawn(b, kachel) {
+    const s = this.scene;
+    const key = blattFuer(s, b);
+    const [tx, ty] = kachel;
+    const spr = s.physics.add.sprite(tx * TILE + 8, ty * TILE + 15, key, 0).setOrigin(0.5, 1).setScale(TEX_SCALE * (b.age < 14 ? 0.8 : 1));
+    const R = 1 / TEX_SCALE;
+    spr.body.setSize(10 * R, 6 * R).setOffset(3 * R, 26 * R);
+    s.physics.add.collider(spr, s.groundLayer);
+    const e = { b, spr, key, path: [], pause: 0, ziel: null, geht: false };
+    this.list.set(b.id, e);
+    s.interactables.push({ kind: 'npc', get x() { return spr.x; }, get y() { return spr.y - 3; }, reach: 22, get active() { return spr.active; }, person: b });
+    return e;
+  }
+
+  /** Abschnittswechsel (und Start): Ziele neu setzen, Personen auftauchen oder gehen lassen. */
+  planen(ab, sofort) {
+    const { dorf, plaene, wo } = this.welt;
+    for (const b of dorf.bewohner) {
+      const a = aufenthalt(plaene.get(b.id), ab);
+      const e = this.list.get(b.id);
+      const war = wo.get(b.id);
+      if (sofort) {
+        wo.set(b.id, a.ort);
+        if (a.ort === this.ort) { const k = this.zielKachel(b.id, a); if (k) this.spawn(b, k); }
+        continue;
       }
-      const [tx, ty] = scene.isNight() ? d.nacht : d.tag;
-      const spr = scene.physics.add.sprite(tx * TILE + 8, ty * TILE + 15, key, 0).setOrigin(0.5, 1).setScale(TEX_SCALE);
-      const R = 1 / TEX_SCALE;
-      spr.body.setSize(10 * R, 6 * R).setOffset(3 * R, 26 * R);
-      scene.physics.add.collider(spr, scene.groundLayer);
-      const label = scene.add.text(spr.x, spr.y - 34, d.name, { fontFamily: 'monospace', fontSize: '8px', color: '#e8dcc0', backgroundColor: '#0008', padding: { x: 2, y: 1 } }).setOrigin(0.5, 1).setDepth(2400).setVisible(false);
-      this.list.push({ def: d, spr, key, label, path: [], pause: 0, phase: null });
+      if (a.ort === this.ort && !e) {
+        // kommt an: erscheint an der Tür, durch die es von seinem bisherigen Ort kommt
+        const von = war && war !== this.ort ? this.tuerFuer(war) : this.zielKachel(b.id, a);
+        if (!von) continue;
+        const ne = this.spawn(b, von);
+        ne.ziel = this.zielKachel(b.id, a);
+        this.wegeQueue.push(ne);
+      } else if (e) {
+        e.ziel = this.zielKachel(b.id, a);
+        e.geht = a.ort !== this.ort;
+        this.wegeQueue.push(e);
+      }
+      wo.set(b.id, a.ort);
     }
   }
 
-  update(delta, grid, w, h, night, player) {
-    for (const e of this.list) {
-      const phase = night ? 'nacht' : 'tag';
-      if (e.phase !== phase) { e.phase = phase; e.path = this.route(e, e.def[phase], grid, w, h); }
+  update(delta, grid, w, h, player) {
+    for (let i = 0; i < WEGE_PRO_BILD && this.wegeQueue.length; i++) {
+      const e = this.wegeQueue.shift();
+      if (e.spr.active && e.ziel) e.path = this.route(e, e.ziel, grid, w, h);
+    }
+    for (const e of this.list.values()) {
+      if (!e.spr.active) continue;
       if (!e.path.length) {
+        if (e.geht) { this.weg(e); continue; }
+        // vor Ort schlendern: drinnen und auf Plätzen draußen ab und zu ein paar Schritte
         e.pause -= delta;
-        if (e.pause <= 0) {
-          // vor Ort schlendern: eine freie Nachbarkachel im Umkreis von 2
-          const [hx, hy] = e.def[phase];
-          const z = [hx + Phaser.Math.Between(-2, 2), hy + Phaser.Math.Between(-2, 2)];
+        if (e.pause <= 0 && e.ziel) {
+          const [hx, hy] = e.ziel;
+          const z = [hx + Phaser.Math.Between(-1, 1), hy + Phaser.Math.Between(-1, 1)];
           e.path = z[0] >= 0 && z[1] >= 0 && z[0] < w && z[1] < h && !grid[z[1] * w + z[0]] ? this.route(e, z, grid, w, h) : [];
-          e.pause = Phaser.Math.Between(1500, 4000);
+          e.pause = Phaser.Math.Between(2500, 7000);
         }
       }
       this.step(e);
-      const near = Phaser.Math.Distance.Between(player.x, player.y, e.spr.x, e.spr.y) < 40;
-      e.label.setVisible(near).setPosition(e.spr.x, e.spr.y - 34);
     }
+  }
+
+  weg(e) {
+    e.spr.destroy();
+    this.list.delete(e.b.id);
+    const i = this.scene.interactables.findIndex((it) => it.person === e.b);
+    if (i >= 0) this.scene.interactables.splice(i, 1);
   }
 
   route(e, [zx, zy], grid, w, h) {
@@ -98,4 +181,10 @@ export class Einwohner {
     s.anims.play(`${e.key}-walk-${dir}`, true);
     s.setDepth(100 + s.y);
   }
+}
+
+function hashId(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return h;
 }
