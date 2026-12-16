@@ -28,7 +28,7 @@
 {"id":"greeting.indifference.any.00033","occasion":"greeting","feeling":"indifference","stance":"*","text":"Der Wind drückt mir die Tür immer auf. Tust du’s zur Abwechslung selber?"}
 {"id":"greeting.indifference.any.00034","occasion":"greeting","feeling":"indifference","stance":"*","text":"Zusammenfalten genügt, ich häng hier nichts für Gäste auf.","temperament":["cold"]}
 {"id":"greeting.indifference.any.00035","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ach du. War ich dran?"}
-{"id":"greeting.indifference.any.00036","occasion":"greeting","feeling":"indifference","stance":"*","text":"Es geht um {Opfer}, hat man mir gesagt. Geht’s noch um was, das mich betrifft?","victimKind":["human"]}
+{"id":"greeting.indifference.any.00036","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du fragst nach {Opfer}? Du kannst das Blatt auch auf den Wäschekorb legen, der läuft nicht weg.","victimKind":["human"]}
 {"id":"greeting.indifference.any.00037","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ich lass den Eintopf drauf, auch wenn du wegen {Opfer} hier bist.","victimKind":["human"],"tags":["food"]}
 {"id":"greeting.indifference.any.00038","occasion":"greeting","feeling":"indifference","stance":"*","text":"Der Name {Opfer} langt mir, {Anrede}. Den Vortrag kenn ich.","victimKind":["human"]}
 {"id":"greeting.indifference.any.00039","occasion":"greeting","feeling":"indifference","stance":"*","text":"Für ein Tier kommst du so weit? Na, du musst es wissen.","victimKind":["animal"]}
@@ -90,7 +90,7 @@
 {"id":"greeting.indifference.any.00095","occasion":"greeting","feeling":"indifference","stance":"*","text":"He, kommst du öfter vorbei?","tags":["child"]}
 {"id":"greeting.indifference.any.00096","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du bist mir zu früh. Sei’s drum.","tags":["old"]}
 {"id":"greeting.indifference.any.00097","occasion":"greeting","feeling":"indifference","stance":"*","text":"Nach Moor riechst du auch.","tags":["moor"]}
-{"id":"greeting.indifference.any.00098","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Bist nicht der erste Besuch."}
+{"id":"greeting.indifference.any.00098","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Nun ja, ich hatte eben die Tür zu."}
 {"id":"greeting.indifference.any.00099","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du kriegst ein Nicken, das muss langen.","temperament":["sly"]}
 {"id":"greeting.indifference.any.00100","occasion":"greeting","feeling":"indifference","stance":"*","text":"Lass die Tür, wie sie war."}
 {"id":"greeting.indifference.any.00101","occasion":"greeting","feeling":"indifference","stance":"*","text":"Aha. Entweder du willst was oder du hast die Tür verwechselt."}
@@ -208,3 +208,63 @@
 {"id":"greeting.indifference.any.00213","occasion":"greeting","feeling":"indifference","stance":"*","text":"Tritt ein. Soll ich dich anhimmeln oder reicht das?","tags":["flirt"]}
 {"id":"greeting.indifference.any.00214","occasion":"greeting","feeling":"indifference","stance":"*","text":"Morgen. Zum Flirten ist später noch Zeit.","tags":["flirt"]}
 {"id":"greeting.indifference.any.00215","occasion":"greeting","feeling":"indifference","stance":"*","text":"Komm näher, aus der Ferne gefällst du mir schon.","tags":["flirt"]}
+{"id":"greeting.indifference.any.00216","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du meinst sie, ja? Nur zu.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.indifference.any.00217","occasion":"greeting","feeling":"indifference","stance":"*","text":"Sie ist tot. Na, herein.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.indifference.any.00218","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Sie fehlt jetzt halt.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.indifference.any.00219","occasion":"greeting","feeling":"indifference","stance":"*","text":"Setz dich, wenn du ihretwegen da bist.","victimKind":["animal"],"victimForm":["f"],"tags":["sitting"]}
+{"id":"greeting.indifference.any.00220","occasion":"greeting","feeling":"indifference","stance":"*","text":"Was willst du denn über sie noch wissen?","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.indifference.any.00221","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wegen ihr steh ich jetzt nicht auf.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.indifference.any.00222","occasion":"greeting","feeling":"indifference","stance":"*","text":"Sie ist hin. Hast du noch einen anderen Grund zum Kommen?","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.indifference.any.00223","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ob ich sie kannte? Ja, so halb.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.indifference.any.00224","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ihr Name, na ja. Leg den Hut weg.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.indifference.any.00225","occasion":"greeting","feeling":"indifference","stance":"*","text":"Also doch sie. Ist noch was?","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.indifference.any.00226","occasion":"greeting","feeling":"indifference","stance":"*","text":"Er ist tot, ja. Morgen, {Anrede}.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.indifference.any.00227","occasion":"greeting","feeling":"indifference","stance":"*","text":"Frag nur, wenn’s um ihn geht.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.indifference.any.00228","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Was soll mit ihm sein?","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.indifference.any.00229","occasion":"greeting","feeling":"indifference","stance":"*","text":"Sein Name reicht. Ich weiß schon, was du willst.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.indifference.any.00230","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wegen ihm hergekommen? Hättest dir sparen können.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.indifference.any.00231","occasion":"greeting","feeling":"indifference","stance":"*","text":"Kommst du wegen seinem Tod? Tja.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.indifference.any.00232","occasion":"greeting","feeling":"indifference","stance":"*","text":"Er hat jetzt Ruh. Schön für ihn.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.indifference.any.00233","occasion":"greeting","feeling":"indifference","stance":"*","text":"Also er. Setz dich, wenn’s dauert.","victimKind":["animal"],"victimForm":["m"],"tags":["sitting"]}
+{"id":"greeting.indifference.any.00234","occasion":"greeting","feeling":"indifference","stance":"*","text":"Schon gehört von ihm. Was gibt’s sonst?","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.indifference.any.00235","occasion":"greeting","feeling":"indifference","stance":"*","text":"Er war ein Tier. Vom Rest erzählst du mir beim Tee.","victimKind":["animal"],"victimForm":["m"],"tags":["food"]}
+{"id":"greeting.indifference.any.00236","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Was soll mit ihm sein, außer dass es tot ist?","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.indifference.any.00237","occasion":"greeting","feeling":"indifference","stance":"*","text":"Es ist tot, ja. Tee ist noch da.","victimKind":["animal"],"victimForm":["n"],"tags":["food"]}
+{"id":"greeting.indifference.any.00238","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wenn du von ihm reden willst, kannst du stehen bleiben.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.indifference.any.00239","occasion":"greeting","feeling":"indifference","stance":"*","text":"Viel Aufhebens für ein Tier. Wie hieß es noch?","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.indifference.any.00240","occasion":"greeting","feeling":"indifference","stance":"*","text":"Es fehlt doch nicht schon wieder wer? Ach, du meinst das Tier.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.indifference.any.00241","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Ich hab es kaum von anderen Tieren unterscheiden können.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.indifference.any.00242","occasion":"greeting","feeling":"indifference","stance":"*","text":"Soll ich dir sein Futter zeigen? Das ist spannender.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.indifference.any.00243","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ach, sein Name. Fast schon vergessen.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.indifference.any.00244","occasion":"greeting","feeling":"indifference","stance":"*","text":"Es geht dir um das Vieh. Mir um mein Frühstück.","victimKind":["animal"],"victimForm":["n"],"tags":["food"]}
+{"id":"greeting.indifference.any.00245","occasion":"greeting","feeling":"indifference","stance":"*","text":"Guten Tag, dann sag mal, was du von ihm willst.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.indifference.any.00246","occasion":"greeting","feeling":"indifference","stance":"*","text":"Sie sind also dein Geschäft, ja?","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00247","occasion":"greeting","feeling":"indifference","stance":"*","text":"Zu mir wegen denen? Hast du Zeit übrig?","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00248","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Ich hab bei ihnen nicht mitgezählt.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00249","occasion":"greeting","feeling":"indifference","stance":"*","text":"Gut, red von ihnen. Ich hör halb zu.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00250","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wie viele sie waren, fragst du lieber woanders.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00251","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ich kenn die Tiere. Sie kennen mich nicht mehr.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00252","occasion":"greeting","feeling":"indifference","stance":"*","text":"Was, ihretwegen die Aufregung? Komm schon.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00253","occasion":"greeting","feeling":"indifference","stance":"*","text":"Sie sind fort, du bist da. Na gut.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00254","occasion":"greeting","feeling":"indifference","stance":"*","text":"Lass die Namen weg, ich verwechsle sie eh.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00255","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du bist noch am Zählen, was? Ich hab sie aufgegeben.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.indifference.any.00256","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du kommst wegen dem Tier von {Besitzer}? Wenn’s sein muss, red halt.","victimKind":["animal"]}
+{"id":"greeting.indifference.any.00257","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wegen dem Tier von {Besitzer}? Der Kaffee steht noch da.","victimKind":["animal"],"tags":["food"]}
+{"id":"greeting.indifference.any.00258","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ach, von {Besitzer} kommst du. Hier ist ein Hocker.","victimKind":["animal"]}
+{"id":"greeting.indifference.any.00259","occasion":"greeting","feeling":"indifference","stance":"*","text":"Lass {Besitzer} doch reden. Tritt ein!","victimKind":["animal"]}
+{"id":"greeting.indifference.any.00260","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer} und {Besitzer}. Ich seh schon, das dauert.","victimKind":["animal"]}
+{"id":"greeting.indifference.any.00261","occasion":"greeting","feeling":"indifference","stance":"*","text":"Bei {Besitzer} ist’s interessanter. Was willst du hier?","victimKind":["animal"]}
+{"id":"greeting.indifference.any.00262","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wenn du zu {Besitzer} willst, bist du falsch.","victimKind":["animal"]}
+{"id":"greeting.indifference.any.00263","occasion":"greeting","feeling":"indifference","stance":"*","text":"Meinetwegen grüß mich, meinetwegen {Besitzer}. Ist einerlei.","victimKind":["animal"]}
+{"id":"greeting.indifference.any.00264","occasion":"greeting","feeling":"indifference","stance":"*","text":"Besuch für {Besitzer}? Ich bin nicht zuständig.","victimKind":["animal"]}
+{"id":"greeting.indifference.any.00265","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du hast wohl auch vom Vieh bei {Besitzer} gehört.","victimKind":["animal"]}
+{"id":"greeting.indifference.any.00266","occasion":"greeting","feeling":"indifference","stance":"*","text":"Frag mich mal was Leichteres als Tiernamen.","victimKind":["animal"],"tags":["child"]}
+{"id":"greeting.indifference.any.00267","occasion":"greeting","feeling":"indifference","stance":"*","text":"Tote Tiere find ich langweilig. Kommst du wegen was anderm?","victimKind":["animal"],"tags":["child"]}
+{"id":"greeting.indifference.any.00268","occasion":"greeting","feeling":"indifference","stance":"*","text":"So ein Aufstand wegen Vieh auf meine alten Tage.","victimKind":["animal"],"tags":["old"]}
+{"id":"greeting.indifference.any.00269","occasion":"greeting","feeling":"indifference","stance":"*","text":"Komm rein, Junge. Wenn ein Tier stirbt, stirbt’s halt.","victimKind":["animal"],"tags":["old"]}
+{"id":"greeting.indifference.any.00270","occasion":"greeting","feeling":"indifference","stance":"*","text":"Vieh! Dafür stehst du mir im Weg?","temperament":["hard"],"victimKind":["animal"]}
+{"id":"greeting.indifference.any.00271","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ach, das Tier. Ja, komm nur.","temperament":["soft"],"victimKind":["animal"]}
+{"id":"greeting.indifference.any.00272","occasion":"greeting","feeling":"indifference","stance":"*","text":"Der Anlass deines Besuchs ist mir hinlänglich bekannt.","temperament":["cold"],"victimKind":["animal"]}
+{"id":"greeting.indifference.any.00273","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wegen dem Vieh so weit? War dir langweilig?","temperament":["sly"],"victimKind":["animal"]}
+{"id":"greeting.indifference.any.00274","occasion":"greeting","feeling":"indifference","stance":"*","text":"Die Tierseele grüßt zurück. Ich ess grad.","temperament":["mad"],"victimKind":["animal"]}
+{"id":"greeting.indifference.any.00275","occasion":"greeting","feeling":"indifference","stance":"*","text":"Tier oder kein Tier, nimm dir Brot.","victimKind":["animal"],"tags":["food"]}
