@@ -343,6 +343,27 @@ describe("consequences across cases", () => {
   });
 });
 
+describe("voices", () => {
+  it("lets the people speak with their own signature lines most of the time they have one", () => {
+    let own = 0;
+    let all = 0;
+    for (const c of cases.slice(0, 30)) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      for (const r of s.verhoer.reactions.values())
+        for (const a of r.answers) {
+          if (a.blockId === null) continue;
+          all++;
+          if (a.blockId.startsWith("figur.")) {
+            own++;
+            expect(a.blockId).toContain(r.villager.id.replace("villager:", ""));
+            expect(a.text).not.toMatch(/\{[A-Za-z]+\}/);
+          }
+        }
+    }
+    expect(own / all).toBeGreaterThan(0.35);
+  });
+});
+
 describe("clock", () => {
   it("spreads a run over about a month with one new moon in view", () => {
     const cal = runCalendar(4, 5);

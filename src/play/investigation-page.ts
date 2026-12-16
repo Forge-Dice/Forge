@@ -183,7 +183,7 @@ ${closed ? "" : `<div class="acts">${asks}${presses}</div>${checkActs(id)}${payA
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`
-      : `<ol class="log">${s.log.map((e) => `<li><span class="who">${time(e.t)} · ${escape(what(e.action))}</span>${escape(e.text)}${e.check !== undefined ? `<p class="fx">Schwierigkeit ${e.check.difficulty} (${escape(e.check.difficultyWhy.map((f) => `${f.label} ${f.value}`).join(", "))}) · Anhaltspunkte ${e.check.total}${e.check.factors.length > 0 ? ` (${escape(e.check.factors.map((f) => `${f.label} ${f.value > 0 ? "+" : ""}${f.value}`).join(", "))})` : " (keine)"}</p>` : ""}${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`).join("")}</ol>`;
+      : `<ol class="log">${s.log.map((e) => `<li><span class="who">${time(e.t)} · ${escape(what(e.action))}${e.ownVoice === true ? ' · <span title="Signatursatz dieser Person">✦ eigene Stimme</span>' : ""}</span>${escape(e.text)}${e.check !== undefined ? `<p class="fx">Schwierigkeit ${e.check.difficulty} (${escape(e.check.difficultyWhy.map((f) => `${f.label} ${f.value}`).join(", "))}) · Anhaltspunkte ${e.check.total}${e.check.factors.length > 0 ? ` (${escape(e.check.factors.map((f) => `${f.label} ${f.value > 0 ? "+" : ""}${f.value}`).join(", "))})` : " (keine)"}</p>` : ""}${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`).join("")}</ol>`;
 
   // Spielleitung.
   const culprits = s.cast.participants.filter((p) => p.role === "culprit").map((p) => name(p.id));
@@ -193,6 +193,11 @@ ${closed ? "" : `<div class="acts">${asks}${presses}</div>${checkActs(id)}${payA
 <p>Täter: ${escape(culprits.join(" und "))}. Frist des Täters: ${escape(clockText(s.deadline))}. Gewarnt seit dem letzten Abend: ${s.heat}×. Furcht im Dorf: ${s.fear}/${s.mobAt} (dann kommt der Mob). Sektengunst: ${escape(s.village.sects.map((x) => `${x.name} ${s.favour.get(x.id) ?? 0}`).join(", "))}.</p>
 ${s.ended?.verdict !== undefined ? `<p>Urteil ${s.ended.verdict.convicted ? "Schuldspruch" : "Freispruch"}, Angeklagter ${s.ended.verdict.right ? "war der Täter" : "war unschuldig"}.</p>` : ""}
 <p>Ketten: ${s.evidence.chains.map((c) => `${c.id} = ${escape(c.label)} (${escape(c.fits.map(name).join(", "))})`).join(" · ")}</p>
+<p>Stimmen: ${(() => {
+    const all = [...s.verhoer.reactions.values()].flatMap((r) => r.answers.filter((a) => a.blockId !== null));
+    const own = all.filter((a) => a.blockId!.startsWith("figur.")).length;
+    return `${own} von ${all.length} vorbereiteten Antworten sind Signatursätze der Personen (${all.length === 0 ? 0 : Math.round((own / all.length) * 100)} %), der Rest kommt aus der allgemeinen Textbank mit Stimmfilter.`;
+  })()}</p>
 <p>Offene Verdächtige nach jeder Spur, billigste zuerst: ${s.evidence.openCurve.join(" → ")} (von ${s.evidence.suspects.length})</p>
 ${s.evidence.problems.length > 0 ? `<p><b>Generator-Prüfung:</b></p><ul>${s.evidence.problems.map((p) => `<li>${escape(p)}</li>`).join("")}</ul>` : "<p>Generator-Prüfung: alles erfüllt.</p>"}
 <ul>${allTraces(s).map((t) => `<li>${t.id} ${escape(KIND_DE[t.kind])} @${t.place} (${escape(source(t))}, ${status(t)}${t.decaysAt !== null ? `, verfällt ${time(t.decaysAt)}` : ""}): passt auf ${escape(t.pointsTo.map(name).join(", "))}; Deuter: ${t.readBy.length === 0 ? "keiner nötig" : escape(t.readBy.slice(0, 5).map(name).join(", ")) + (t.readBy.length > 5 ? " …" : "")}</li>`).join("")}</ul>

@@ -84,19 +84,34 @@ function weightedPick(rng: () => number, items: readonly (readonly [Block, numbe
  */
 export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: Facts, used: Set<string>, rng: () => number): Block | null {
   const pool = bank.byOccasion.get(q.occasion) ?? [];
+  const near = [q.feeling, ...NEIGHBOURS[q.feeling]];
+  const take = (from: readonly Block[], feeling: Feeling) => {
+    const b = weightedPick(rng, from.map((x) => [x, x.weight * (x.feeling === feeling ? 3 : 1) * (x.stance === q.stance ? 2 : 1)] as const));
+    used.add(`${speaker.id}|${b.id}`);
+    return b;
+  };
+  // Erst die eigene Stimme: ein Signatursatz der Person zum selben oder einem benachbarten Gefühl,
+  // meistens vor einem allgemeinen Baustein. So klingt ein Verhör nach der Person, nicht nach der Bank.
+  const ownPool = pool.filter((b) => b.villager === speaker.id);
+  if (ownPool.length > 0 && rng() < OWN_VOICE) {
+    for (const feeling of near) {
+      const own = ownPool.filter((b) => fits(b, q, speaker, facts, feeling) && !used.has(`${speaker.id}|${b.id}`));
+      if (own.length > 0) return take(own, feeling);
+    }
+  }
   for (const allowUsed of [false, true]) {
-    for (const feeling of [q.feeling, ...NEIGHBOURS[q.feeling], ...FEELINGS.filter((f) => f !== q.feeling)]) {
+    for (const feeling of [...near, ...FEELINGS.filter((f) => f !== q.feeling && !NEIGHBOURS[q.feeling].includes(f))]) {
       const fitting = pool.filter((b) => fits(b, q, speaker, facts, feeling) && (allowUsed || !used.has(`${speaker.id}|${b.id}`)));
       if (fitting.length === 0) continue;
       const own = fitting.filter((b) => b.villager === speaker.id);
-      const from = own.length > 0 && rng() < 0.7 ? own : fitting;
-      const b = weightedPick(rng, from.map((x) => [x, x.weight * (x.feeling === feeling ? 3 : 1) * (x.stance === q.stance ? 2 : 1)] as const));
-      used.add(`${speaker.id}|${b.id}`);
-      return b;
+      return take(own.length > 0 && rng() < 0.7 ? own : fitting, feeling);
     }
   }
   return null;
 }
+
+/** How often a fitting signature line wins over the general bank. */
+export const OWN_VOICE = 0.9;
 
 /** Fills a block and puts the voice on it: address, word swaps, prefix or suffix, clean-up. */
 export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string): string {
