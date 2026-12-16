@@ -1,15 +1,6 @@
-// Dorfplan von Hagsend: aus dem Dorfregister (Wohnort und Beruf jeder Person) wird die begehbare Karte erzeugt.
-// Reine Logik ohne Phaser, deterministisch (gleiche Personen -> gleiche Karte), getestet in tests/welt-dorf.test.js.
-//
-// Konzept (Spielkonzepte-Dokument, Abschnitt Dorfkarte): 8 Gebiete vom Kern bis ins Moor. Auf der Karte liegen sie
-// als 3x3-Raster, getrennt von breiten Hauptwegen, damit jede Haustür über Straßen erreichbar ist:
-//
-//   Mühle      | Kirchhof | Kloster
-//   Umland     | Kern     | Bahnhof
-//   Moor       | Moorrand | Steinbruch (Teil des Umlands)
-//
-// Jedes Gebiet hat einen Straßenring und Häuserzeilen mit Straße davor. Wahrzeichen (Kirche, Taverne, Mühle ...)
-// stehen fest im Gebiet; jedes Wohnhaus aus dem Register wird ein eigenes Haus, Leute mit gleichem Haus wohnen zusammen.
+// Regeln für den Dorfplan: aus Wohnort-Text und Beruf eine erste Zuordnung (Gebiet, Gebäude, Arbeitsort), dazu die
+// Innenräume. Die Karte selbst baut karte.js aus dem Dorfkonzept (orte.json); konzeptAusRegeln (konzept.js) nutzt
+// diese Regeln für das Start-Konzept, das Codex dann ausbaut.
 
 /** Pseudozufall aus Text (deterministisch). */
 export function hashText(s, seed = 0) {
@@ -19,11 +10,6 @@ export function hashText(s, seed = 0) {
   return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
 }
 
-export const KARTE_W = 204;
-export const KARTE_H = 144;
-const SPALTEN = [[3, 64], [70, 134], [140, 200]];
-const ZEILEN = [[3, 44], [50, 94], [100, 140]];
-const WEG = 'p';
 
 /** Gebiete: Lage im Raster, Boden, Straße, Weg vom Kern (aus dem Konzept). */
 export const GEBIETE = {
@@ -142,170 +128,6 @@ const ARBEIT_REGELN = [
 export function arbeitFuerBeruf(trade) {
   for (const [re, ort] of ARBEIT_REGELN) if (re.test(trade)) return ort;
   return null;
-}
-
-// --- Karte ------------------------------------------------------------------
-
-const HAUS_H = 4; // Dach 3 Zeilen + Wand mit Tür
-const ZEILE_H = HAUS_H + 3; // plus Straße (2) und Abstand (1)
-
-function rechteck(rows, x0, y0, w, h, ch) {
-  for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (rows[y] && x >= 0 && x < KARTE_W) rows[y][x] = ch;
-}
-
-/** Häuser eines Gebiets in Zeilen packen. Gibt die platzierten Häuser zurück. */
-function packen(gebiet, rect, haeuser, rows, frei) {
-  const g = GEBIETE[gebiet];
-  const [x0, y0, x1, y1] = rect;
-  // Straßenring
-  rechteck(rows, x0, y0, x1 - x0, 2, g.strasse);
-  rechteck(rows, x0, y1 - 2, x1 - x0, 2, g.strasse);
-  rechteck(rows, x0, y0, 2, y1 - y0, g.strasse);
-  rechteck(rows, x1 - 2, y0, 2, y1 - y0, g.strasse);
-  const out = [];
-  const liste = [...haeuser];
-  // Häuserzeilen gleichmäßig über das Gebiet verteilen (statt alles oben zu stapeln)
-  const breite = x1 - x0 - 6;
-  const reihen = Math.max(1, Math.ceil(liste.reduce((s, h) => s + h.b + 2, 0) / (breite * 0.85)));
-  const platz = y1 - 2 - (y0 + 3) - HAUS_H - 2;
-  const schritt = Math.max(ZEILE_H, Math.floor(platz / Math.max(1, reihen - 1)));
-  for (let y = y0 + 3; y + HAUS_H + 2 <= y1 - 2 && liste.length; y += reihen > 1 ? Math.min(schritt, ZEILE_H * 2) : ZEILE_H) {
-    let x = x0 + 3;
-    // Straße vor der Häuserzeile, über die ganze Breite (verbindet beide Ringseiten)
-    rechteck(rows, x0 + 2, y + HAUS_H, x1 - x0 - 4, 2, g.strasse);
-    while (liste.length) {
-      const h = liste[0];
-      if (x + h.b > x1 - 3) break;
-      if (frei && !frei(x, y, h.b, HAUS_H)) { x += 2; continue; }
-      liste.shift();
-      out.push({ ...h, x, y, w: h.b, h: HAUS_H });
-      x += h.b + 2;
-    }
-  }
-  if (liste.length) throw new Error(`Gebiet ${gebiet}: ${liste.length} Häuser passen nicht (${liste.map((h) => h.id).join(', ')})`);
-  return out;
-}
-
-function hausZeichnen(rows, h) {
-  rechteck(rows, h.x, h.y, h.w, HAUS_H - 1, 'R');
-  const wy = h.y + HAUS_H - 1;
-  for (let x = h.x; x < h.x + h.w; x++) rows[wy][x] = (x - h.x) % 3 === 1 ? 'W' : '#';
-  h.tuer = [h.x + Math.floor(h.w / 2), wy];
-  rows[wy][h.tuer[0]] = 'D';
-  h.vor = [h.tuer[0], wy + 1]; // Kachel vor der Tür (auf der Straße)
-}
-
-/**
- * Baut den ganzen Dorfplan.
- * personen: [{ id, name, home, trade, age, faction, sex }]
- * Gibt { rows, gebaeude, bewohner, start, gebiete } zurück.
- */
-export function baueDorf(personen) {
-  const rows = Array.from({ length: KARTE_H }, () => Array(KARTE_W).fill('g'));
-  // Häuser sammeln: Wahrzeichen + jedes Wohnhaus aus dem Register
-  const gebaeude = new Map();
-  for (const w of WAHRZEICHEN) gebaeude.set(w.id, { id: w.id, name: w.name, gebiet: w.gebiet, b: w.b, art: w.art, bewohner: [] });
-  const bewohner = [];
-  for (const p of [...personen].sort((a, b) => a.id.localeCompare(b.id))) {
-    const g = gebaeudeFuerWohnort(p.home);
-    if (!gebaeude.has(g.id)) gebaeude.set(g.id, { id: g.id, name: g.name, gebiet: g.gebiet, b: 5 + Math.floor(hashText(g.id) * 3), art: 'wohnen', bewohner: [] });
-    gebaeude.get(g.id).bewohner.push(p.id);
-    bewohner.push({ ...p, haus: g.id, arbeit: arbeitFuerBeruf(p.trade) });
-  }
-  for (const h of gebaeude.values()) if (h.art === 'wohnen' && h.bewohner.length > 2) h.b = Math.max(h.b, 7);
-
-  // Boden je Gebiet, Hauptwege dazwischen
-  const rects = {};
-  for (const [id, g] of Object.entries(GEBIETE)) {
-    const [c, r] = g.zelle;
-    rects[id] = [SPALTEN[c][0], ZEILEN[r][0], SPALTEN[c][1], ZEILEN[r][1]];
-    const [x0, y0, x1, y1] = rects[id];
-    rechteck(rows, x0, y0, x1 - x0, y1 - y0, g.boden);
-  }
-  // Hauptwege: zwischen den Spalten und Zeilen, über die ganze Karte
-  for (const [, a] of SPALTEN.slice(0, 2).map((s, i) => [i, s])) rechteck(rows, a[1], 0, SPALTEN[0][0] + 3, KARTE_H, WEG);
-  for (const z of ZEILEN.slice(0, 2)) rechteck(rows, 0, z[1], KARTE_W, ZEILEN[1][0] - ZEILEN[0][1], WEG);
-  rechteck(rows, 0, 0, KARTE_W, 3, WEG);
-  rechteck(rows, 0, KARTE_H - 4, KARTE_W, 4, WEG);
-  rechteck(rows, 0, 0, 3, KARTE_H, WEG);
-  rechteck(rows, KARTE_W - 4, 0, 4, KARTE_H, WEG);
-
-  // Freie Flächen, die nicht bebaut werden: Marktplatz im Kern, Mühlbach, Gleise
-  const [kx0, ky0, kx1, ky1] = rects.kern;
-  const markt = [Math.floor((kx0 + kx1) / 2) - 9, Math.floor((ky0 + ky1) / 2) - 3, 18, 7];
-  const [mx0, my0, , my1] = rects.muehle;
-  const bach = [mx0 + 2, my0 + 2, 4, my1 - my0 - 4];
-  const ueberlappt = (r) => (x, y, w, h) => x + w + 1 <= r[0] || x - 1 >= r[0] + r[2] || y + h + 2 <= r[1] || y - 1 >= r[1] + r[3];
-
-  const platziert = [];
-  for (const id of Object.keys(GEBIETE)) {
-    const liste = [...gebaeude.values()].filter((h) => h.gebiet === id)
-      .sort((a, b) => (WAHRZEICHEN.findIndex((w) => w.id === a.id) + 1 || 999) - (WAHRZEICHEN.findIndex((w) => w.id === b.id) + 1 || 999) || a.id.localeCompare(b.id));
-    const frei = id === 'kern' ? ueberlappt(markt) : id === 'muehle' ? ueberlappt(bach) : null;
-    platziert.push(...packen(id, rects[id], liste, rows, frei));
-  }
-  for (const h of platziert) hausZeichnen(rows, h);
-
-  // Marktplatz mit Brunnen
-  rechteck(rows, ...markt, '.');
-  const bx = markt[0] + 7;
-  const by = markt[1] + 2;
-  rechteck(rows, bx, by, 4, 3, 'Q');
-  rechteck(rows, bx + 1, by + 1, 2, 1, '~');
-  // Mühlbach mit Brücken an Straßen
-  for (let y = bach[1]; y < bach[1] + bach[3]; y++) {
-    for (let x = bach[0]; x < bach[0] + bach[2]; x++) rows[y][x] = rows[y][x] === 'p' ? '=' : '~';
-  }
-
-  // Deko auf freien Bodenflächen (nie auf Straßen, nie direkt an Häusern): Gräber, Tümpel, Schutt, Zäune, Gleise
-  const istFrei = (x, y) => {
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      const c = rows[y + dy]?.[x + dx];
-      if (c === undefined || 'p.,RWD#Q~=P'.includes(c)) return false;
-    }
-    return true;
-  };
-  const deko = { kirchhof: ['G', 0.35], kloster: ['r', 0.12, '|', 0.08], moorrand: ['~', 0.18, 'Y', 0.03], umland: ['f', 0.05, 'Y', 0.02], steinbruch: ['r', 0.12, 'K', 0.06], muehle: ['Y', 0.03] };
-  for (const [id, regeln] of Object.entries(deko)) {
-    const [x0, y0, x1, y1] = rects[id];
-    for (let y = y0 + 2; y < y1 - 2; y++) for (let x = x0 + 2; x < x1 - 2; x++) {
-      if (rows[y][x] !== GEBIETE[id].boden || !istFrei(x, y)) continue;
-      const r = hashText(`${x},${y}`, 3);
-      let acc = 0;
-      for (let i = 0; i < regeln.length; i += 2) { acc += regeln[i + 1]; if (r < acc) { rows[y][x] = regeln[i]; break; } }
-    }
-  }
-  // Moor: offene Wasserfläche mit Bohlenwegen (die Straßen sind Planken), Inseln aus Gras
-  {
-    const [x0, y0, x1, y1] = rects.moor;
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-      const nahWeg = [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => 'PRWD#'.includes(rows[y + dy]?.[x + dx] ?? 'P'));
-      if (rows[y][x] === '~' && !nahWeg && hashText(`${x},${y}`, 9) < 0.3) rows[y][x] = 'g';
-    }
-  }
-  // Gleise am Bahnhof: Planken auf einer Linie unter dem Ring
-  {
-    const [x0, , x1, y1] = rects.bahnhof;
-    for (let x = x0 + 2; x < x1 - 2; x++) if (rows[y1 - 3][x] === '.') rows[y1 - 3][x] = 'P';
-  }
-  // Laternen: im Kern und am Bahnhof in der Lücke rechts neben jedem zweiten Haus (Straße davor bleibt frei)
-  platziert.filter((h) => h.gebiet === 'kern' || h.gebiet === 'bahnhof').forEach((h, i) => {
-    const x = h.x + h.w;
-    const y = h.y + HAUS_H - 1;
-    if (i % 2 === 0 && rows[y][x] === GEBIETE[h.gebiet].boden) rows[y][x] = 'L';
-  });
-
-  const gebaeudeListe = platziert.map(({ b, ...h }) => h);
-  const wache = gebaeudeListe.find((h) => h.id === 'wachstube');
-  // Start-Area: Kutschenhalt vor der Wachstube. Hier steigt der Ermittler aus und bekommt den ersten Fall.
-  const start = [wache.vor[0], wache.vor[1] + 1];
-  return {
-    rows: rows.map((r) => r.join('')),
-    gebaeude: gebaeudeListe,
-    bewohner,
-    start,
-    gebiete: Object.fromEntries(Object.entries(rects).map(([id, r]) => [id, { ...GEBIETE[id], rect: r }])),
-  };
 }
 
 // --- Innenräume ------------------------------------------------------------------

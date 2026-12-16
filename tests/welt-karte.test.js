@@ -6,12 +6,16 @@ vi.mock('phaser', () => ({ default: {} }));
 const { tileIndexFor, pruefeKarte, LEGENDE } = await import('../src/welt/engine/tiles.js');
 const { TILE_KEYS, SOLID_KEYS, TILE_INDEX } = await import('../src/welt/engine/platzhalter.js');
 const { wegsuche } = await import('../src/welt/engine/Einwohner.js');
-const { baueDorf, innenraum } = await import('../src/welt/dorf/plan.js');
+const { innenraum } = await import('../src/welt/dorf/plan.js');
+const { baueDorf } = await import('../src/welt/dorf/karte.js');
+const { pruefeKonzept, konzeptAusRegeln, FESTE_ORTE } = await import('../src/welt/dorf/konzept.js');
+const { readFileSync } = await import('node:fs');
 const { tagesplan, ABSCHNITTE } = await import('../src/welt/dorf/tagesplan.js');
 const { ladeBewohner } = await import('../src/welt/dorf/bewohner.js');
 
 const personen = ladeBewohner(fileURLToPath(new URL('../content/dorf/hagsend/personen', import.meta.url)));
-const dorf = baueDorf(personen);
+const orte = JSON.parse(readFileSync(new URL('../content/dorf/hagsend/orte.json', import.meta.url), 'utf8'));
+const dorf = baueDorf(personen, orte);
 const solid = new Set(SOLID_KEYS.map((k) => TILE_INDEX[k]));
 
 function raster(rows) {
@@ -81,7 +85,45 @@ describe('Dorfplan Hagsend', () => {
   });
 
   it('ist deterministisch', () => {
-    expect(baueDorf([...personen].reverse()).rows).toEqual(dorf.rows);
+    expect(baueDorf([...personen].reverse(), orte).rows).toEqual(dorf.rows);
+  });
+});
+
+describe('Dorfkonzept (orte.json)', () => {
+  it('orte.json und das Start-Konzept aus den Regeln sind fehlerfrei', () => {
+    expect(pruefeKonzept(orte, personen).fehler).toEqual([]);
+    expect(pruefeKonzept(konzeptAusRegeln(personen), personen).fehler).toEqual([]);
+  });
+
+  it('findet Fehler: fehlendes Zuhause, Fläche als Zuhause, unbekannte Ziele, fehlende feste Orte', () => {
+    const k = structuredClone(orte);
+    const [a, b, c] = personen.map((p) => p.id);
+    delete k.bewohner[a];
+    k.bewohner[b].zuhause = 'friedhof';
+    k.bewohner[c].tag.abend = 'gibtsnicht';
+    k.orte = k.orte.filter((o) => o.id !== 'lokschuppen');
+    const f = pruefeKonzept(k, personen).fehler.join('\n');
+    expect(f).toContain(`bewohner["${a}"]: fehlt`);
+    expect(f).toContain('ist eine Fläche');
+    expect(f).toContain('tag.abend Ort gibtsnicht');
+    expect(f).toContain('fester Ort "lokschuppen"');
+    expect(Object.keys(FESTE_ORTE)).toContain('wachstube');
+  });
+
+  it('ein größeres Dorf mit Hafen in der vierten Spalte passt auf die Karte, alles bleibt erreichbar', () => {
+    const k = structuredClone(orte);
+    k.gebiete.push({ id: 'hafen', name: 'Hafen', lage: [3, 1], boden: 'pflaster', weg: 'mittel', beschreibung: '' });
+    k.orte.push({ id: 'kai', name: 'Kai', gebiet: 'hafen', art: 'anleger', groesse: 3 }, { id: 'fischmarkt', name: 'Fischmarkt', gebiet: 'hafen', art: 'platz', groesse: 2 });
+    for (let i = 0; i < 16; i++) k.orte.push({ id: `laden-${i}`, name: `Laden ${i}`, gebiet: i % 2 ? 'kern' : 'hafen', art: i % 3 ? 'laden' : 'werkstatt', groesse: 2 });
+    k.bewohner[personen[0].id].tag.abend = 'kai';
+    expect(pruefeKonzept(k, personen).fehler).toEqual([]);
+    const d = baueDorf(personen, k);
+    expect(pruefeKarte({ rows: d.rows, spawns: { start: d.start } })).toEqual([]);
+    expect(d.flaechen.map((f) => f.id)).toContain('kai');
+    const { grid, w, h } = raster(d.rows);
+    for (const g of d.gebaeude) expect(wegsuche(grid, w, h, d.start, g.vor), g.id).not.toBeNull();
+    const plan = tagesplan(d, d.bewohner.find((b) => b.id === personen[0].id));
+    expect(wegsuche(grid, w, h, d.start, plan.abend.draussen)).not.toBeNull();
   });
 });
 

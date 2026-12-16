@@ -9,13 +9,14 @@ Getrennt vom Fallsystem (`src/village`, `src/play`); die Verbindung (Gespräche,
 
 ## Dorfkonzept (`dorf/`)
 
-- `plan.js` baut aus dem Dorfregister (`content/dorf/hagsend/personen`) die ganze Karte: 9 Gebiete im 3x3-Raster
-  (Mühle, Kirchhof, Kloster / Umland, Kern, Bahnhof / Moor, Moorrand, Steinbruch), dazwischen Hauptwege.
-  Feste Wahrzeichen (Kirche, Taverne, Wachstube, Mühle, Bahnhof, Höfe ...), dazu jedes Wohnhaus aus dem Register
-  (Text vor dem Komma = ein Haus, Leute mit gleichem Haus wohnen zusammen). Wohnort -> Gebiet und Beruf -> Arbeitsort
-  über Regeln in `plan.js`.
+- Inhalt: `content/dorf/hagsend/orte.json` (Format `docs/codex/ortsformat.md`, Codex-Auftrag `docs/codex/05-orte.md`):
+  Gebiete im Raster bis 4x3, Orte (Häuser nach Art und Größe, Flächen: Platz, Friedhof, Anleger, Feld, Torfstich),
+  für jede Person Zuhause, Arbeit und Tagesablauf. Prüfen: `npm run check:orte` (`dorf/pruefen.js`).
+- `konzept.js`: Format, Prüfung (`pruefeKonzept`), feste Orte für die Fälle, Start-Konzept aus Regeln (`konzeptAusRegeln`).
+- `karte.js` baut daraus die Karte: Straßenring je Gebiet, Flächen zuerst, dann Häuserzeilen; wird es zu eng, wachsen
+  alle Zellen. `plan.js` hält die Regeln (Wohnort -> Gebiet, Beruf -> Arbeit) für das Start-Konzept und die Innenräume.
 - Jedes Gebäude ist betretbar: `innenraum()` erzeugt den Raum nach Art (Taverne, Kirche, Wache, Werkstatt ...).
-- `tagesplan.js`: Morgen, Tag, Abend, Nacht je Person (Arbeit, Schule, Taverne/Kirche, daheim schlafen).
+- `tagesplan.js`: Morgen, Tag, Abend, Nacht je Person aus `orte.json` (Haus, Fläche oder draußen im Gebiet).
 - Start-Area: Kutschenhalt vor der Wachstube, dort wartet der Wachtmeister mit dem ersten Fall.
 - `faelle.js`: derselbe Run wie im Fall-Tester (`?seed=`, `?fall=`; ohne Seed wird gewürfelt). Fall-Logik unverändert aus
   `src/village` (Casting, Spuren); Tatort und jede Spur bekommen einen Ort auf der Karte (Mordfundorte, Wohnhäuser,

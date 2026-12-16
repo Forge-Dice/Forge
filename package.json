@@ -16,6 +16,7 @@
     "playtest": "node --experimental-transform-types --no-warnings src/play/playtest-cli.ts",
     "build:web": "node --experimental-transform-types --no-warnings src/play/standalone/build.ts",
     "check:dorf": "node --experimental-transform-types --no-warnings src/village/check-cli.ts dorf",
+    "check:orte": "node --experimental-transform-types --no-warnings src/welt/dorf/pruefen.js",
     "check:stimmen": "node --experimental-transform-types --no-warnings src/village/check-cli.ts stimmen",
     "welt": "vite --config src/welt/vite.config.js",
     "build:welt": "vite build --config src/welt/vite.config.js"

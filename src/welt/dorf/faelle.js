@@ -4,7 +4,7 @@ import { castCase } from '../../village/casting.ts';
 import { generateEvidence, KIND_DE } from '../../village/evidence.ts';
 import { afterCrime } from '../../village/run.ts';
 import { prng } from '../../village/register.ts';
-import { gebaeudeFuerWohnort, hashText } from './plan.js';
+import { hashText } from './plan.js';
 
 /**
  * Die Fälle eines Runs, genau wie generateRun in src/village/run.ts sie schnitzt (gleiche Zufallsfolge), nur ohne
@@ -42,14 +42,17 @@ export function faelleDesRuns(start, seed, total = 5, maxHeart = 2) {
   return cases;
 }
 
-/** Fundorte der Mordberichte (evidence.ts MURDER_PLACES) auf der Karte: draußen in einem Gebiet, nahe einem Gebäude, oder drinnen. */
+/**
+ * Fundorte der Mordberichte (evidence.ts MURDER_PLACES) auf der Karte: draußen nahe einem Ort (Gebäude: vor der Tür,
+ * Fläche: darauf) oder drinnen. Die Ids sind feste Orte (konzept.js FESTE_ORTE), die jedes orte.json haben muss.
+ */
 const MORD_ORTE = {
-  'am Bohlenweg hinter der Mühle': { gebiet: 'muehle', nahe: 'muehle', name: 'Bohlenweg hinter der Mühle' },
-  'auf dem Friedhof, zwischen den schiefen Steinen': { gebiet: 'kirchhof', nahe: 'leichenhalle', name: 'Friedhof' },
+  'am Bohlenweg hinter der Mühle': { nahe: 'muehle', name: 'Bohlenweg hinter der Mühle' },
+  'auf dem Friedhof, zwischen den schiefen Steinen': { nahe: 'friedhof', name: 'Friedhof' },
   'im alten Lokschuppen': { haus: 'lokschuppen', name: 'Alter Lokschuppen' },
-  'am Torfstich': { gebiet: 'moorrand', nahe: 'stichhaus', name: 'Torfstich' },
-  'im Hof hinter der Taverne': { gebiet: 'kern', nahe: 'taverne', name: 'Hof hinter der Taverne' },
-  'an der Schleuse des Mühlgrabens': { gebiet: 'muehle', nahe: 'schleusenhaus', name: 'Schleuse am Mühlgraben' },
+  'am Torfstich': { nahe: 'torfstich', name: 'Torfstich' },
+  'im Hof hinter der Taverne': { nahe: 'taverne', name: 'Hof hinter der Taverne' },
+  'an der Schleuse des Mühlgrabens': { nahe: 'schleusenhaus', name: 'Schleuse am Mühlgraben' },
 };
 
 /** Feste Orte der Spuren (evidence.ts PlaceId) -> Gebäude. */
@@ -80,17 +83,22 @@ export function fallAufKarte(dorf, fall) {
   const { cast, evidence, before } = fall;
   const byId = new Map(before.villagers.map((v) => [v.id, v]));
   const victims = cast.participants.filter((p) => p.role === 'victim').map((p) => byId.get(p.id));
-  const hausVon = (v) => gebaeudeFuerWohnort(v.home).id;
+  const zuhause = new Map(dorf.bewohner.map((b) => [b.id, b.haus]));
+  const hausVon = (v) => zuhause.get(v.id);
   const rep = evidence.report;
   let tatort;
   const mord = MORD_ORTE[rep.place];
   if (mord?.haus) tatort = { haus: mord.haus, name: mord.name };
   else if (mord) {
     const h = dorf.gebaeude.find((g) => g.id === mord.nahe);
-    tatort = { kachel: freieKachelNahe(dorf, [h.vor[0] + 3, h.vor[1] + 1], 1), name: mord.name, gebiet: mord.gebiet };
+    const f = dorf.flaechen.find((g) => g.id === mord.nahe);
+    const mitte = f ? [f.rect[0] + Math.floor(f.rect[2] / 2) + 1, f.rect[1] + Math.floor(f.rect[3] / 2)] : [h.vor[0] + 3, h.vor[1] + 1];
+    tatort = { kachel: freieKachelNahe(dorf, mitte, 1), name: mord.name, gebiet: (h ?? f).gebiet };
   } else {
-    const g = gebaeudeFuerWohnort(rep.place);
-    tatort = { haus: g.id, name: dorf.gebaeude.find((x) => x.id === g.id)?.name ?? rep.place };
+    // Sonst ist der Tatort das Zuhause der Person, deren Wohnort im Bericht steht
+    const v = before.villagers.find((x) => x.home === rep.place);
+    const id = (v && hausVon(v)) ?? 'wachstube';
+    tatort = { haus: id, name: dorf.gebaeude.find((x) => x.id === id)?.name ?? rep.place };
   }
   // Der Weg zum Tatort: draußen ein paar Schritte weiter, bei einem Haus vor dessen Tür
   const wegStart = tatort.kachel ?? dorf.gebaeude.find((g) => g.id === tatort.haus).vor;

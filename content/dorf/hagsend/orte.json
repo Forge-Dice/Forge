@@ -1,0 +1,3013 @@
+{
+  "gebiete": [
+    {
+      "id": "muehle",
+      "name": "Mühle",
+      "lage": [
+        0,
+        0
+      ],
+      "boden": "gras",
+      "weg": "kurz",
+      "beschreibung": ""
+    },
+    {
+      "id": "kirchhof",
+      "name": "Kirchhof",
+      "lage": [
+        1,
+        0
+      ],
+      "boden": "gras",
+      "weg": "kurz",
+      "beschreibung": ""
+    },
+    {
+      "id": "kloster",
+      "name": "Kloster",
+      "lage": [
+        2,
+        0
+      ],
+      "boden": "stein",
+      "weg": "lang",
+      "beschreibung": ""
+    },
+    {
+      "id": "umland",
+      "name": "Umland",
+      "lage": [
+        0,
+        1
+      ],
+      "boden": "gras",
+      "weg": "lang",
+      "beschreibung": ""
+    },
+    {
+      "id": "kern",
+      "name": "Kern",
+      "lage": [
+        1,
+        1
+      ],
+      "boden": "pflaster",
+      "weg": "0",
+      "beschreibung": ""
+    },
+    {
+      "id": "bahnhof",
+      "name": "Bahnhof",
+      "lage": [
+        2,
+        1
+      ],
+      "boden": "pflaster",
+      "weg": "kurz",
+      "beschreibung": ""
+    },
+    {
+      "id": "moor",
+      "name": "Moor",
+      "lage": [
+        0,
+        2
+      ],
+      "boden": "wasser",
+      "weg": "lang, nachts gefährlich",
+      "beschreibung": ""
+    },
+    {
+      "id": "moorrand",
+      "name": "Moorrand",
+      "lage": [
+        1,
+        2
+      ],
+      "boden": "moor",
+      "weg": "mittel",
+      "beschreibung": ""
+    },
+    {
+      "id": "steinbruch",
+      "name": "Steinbruch",
+      "lage": [
+        2,
+        2
+      ],
+      "boden": "stein",
+      "weg": "lang",
+      "beschreibung": ""
+    }
+  ],
+  "orte": [
+    {
+      "id": "wachstube",
+      "name": "Wachstube",
+      "gebiet": "kern",
+      "art": "wache",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "kirche",
+      "name": "Kirche",
+      "gebiet": "kern",
+      "art": "kirche",
+      "groesse": 3,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "taverne",
+      "name": "Taverne „Zum Ersoffenen Hund“",
+      "gebiet": "kern",
+      "art": "gasthaus",
+      "groesse": 3,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "pfarrhaus",
+      "name": "Pfarrhaus",
+      "gebiet": "kern",
+      "art": "wohnhaus",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "kuesterhaus",
+      "name": "Küsterhaus",
+      "gebiet": "kern",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "arzthaus",
+      "name": "Arzthaus am Markt",
+      "gebiet": "kern",
+      "art": "praxis",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "barbier",
+      "name": "Barbierstube am Markt",
+      "gebiet": "kern",
+      "art": "laden",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "eckladen",
+      "name": "Eckladen am Marktbrunnen",
+      "gebiet": "kern",
+      "art": "laden",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "post",
+      "name": "Alte Post",
+      "gebiet": "kern",
+      "art": "amt",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "schulhaus",
+      "name": "Schulhaus",
+      "gebiet": "kern",
+      "art": "schule",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "armenhaus",
+      "name": "Armenhaus",
+      "gebiet": "kern",
+      "art": "wohnhaus",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "bahnhof",
+      "name": "Bahnhof Hagsend",
+      "gebiet": "bahnhof",
+      "art": "bahnhof",
+      "groesse": 3,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "lokschuppen",
+      "name": "Lokschuppen",
+      "gebiet": "bahnhof",
+      "art": "werkstatt",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "gueterschuppen",
+      "name": "Güterschuppen",
+      "gebiet": "bahnhof",
+      "art": "lager",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "fuhrhof",
+      "name": "Fuhrhof an der Laderampe",
+      "gebiet": "bahnhof",
+      "art": "stall",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "atelier",
+      "name": "Glasdachatelier",
+      "gebiet": "bahnhof",
+      "art": "werkstatt",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "telegraf",
+      "name": "Telegrafenamt",
+      "gebiet": "bahnhof",
+      "art": "amt",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "muehle",
+      "name": "Wassermühle",
+      "gebiet": "muehle",
+      "art": "muehle",
+      "groesse": 3,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "backhaus",
+      "name": "Backhaus in der Mühlgasse",
+      "gebiet": "muehle",
+      "art": "backstube",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "brauhaus",
+      "name": "Brauhaus",
+      "gebiet": "muehle",
+      "art": "werkstatt",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "schmiede",
+      "name": "Schmiede an der Mühlbrücke",
+      "gebiet": "muehle",
+      "art": "werkstatt",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "fleischerei",
+      "name": "Fleischerei am Mühlplatz",
+      "gebiet": "muehle",
+      "art": "laden",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "badestube",
+      "name": "Badestube",
+      "gebiet": "muehle",
+      "art": "wohnhaus",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "schleusenhaus",
+      "name": "Schleusenhaus am Mühlendamm",
+      "gebiet": "muehle",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "leichenhalle",
+      "name": "Leichenhalle",
+      "gebiet": "kirchhof",
+      "art": "leichenhalle",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "torhaus",
+      "name": "Torhaus des Friedhofs",
+      "gebiet": "kirchhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "tischlerei",
+      "name": "Tischlerei gegenüber der Leichenhalle",
+      "gebiet": "kirchhof",
+      "art": "werkstatt",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "kloster",
+      "name": "Verfallenes Kloster",
+      "gebiet": "kloster",
+      "art": "ruine",
+      "groesse": 3,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "dornhof",
+      "name": "Dornhof",
+      "gebiet": "umland",
+      "art": "hof",
+      "groesse": 3,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "kreidehof",
+      "name": "Kreidehof",
+      "gebiet": "umland",
+      "art": "hof",
+      "groesse": 3,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "kesselhof",
+      "name": "Kesselhof",
+      "gebiet": "umland",
+      "art": "hof",
+      "groesse": 3,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "stichhaus",
+      "name": "Stichhaus am Torffeld",
+      "gebiet": "moorrand",
+      "art": "lager",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "meisterhaus",
+      "name": "Meisterhaus am Kran",
+      "gebiet": "steinbruch",
+      "art": "wohnhaus",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "wrack",
+      "name": "Unglücksstelle des Nachtzugs",
+      "gebiet": "moor",
+      "art": "wrack",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "markt",
+      "name": "Markt",
+      "gebiet": "kern",
+      "art": "platz",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": [
+        "morgen",
+        "tag"
+      ]
+    },
+    {
+      "id": "friedhof",
+      "name": "Friedhof",
+      "gebiet": "kirchhof",
+      "art": "friedhof",
+      "groesse": 3,
+      "beschreibung": "",
+      "details": [],
+      "offen": [
+        "morgen",
+        "tag",
+        "abend"
+      ]
+    },
+    {
+      "id": "schusterei",
+      "name": "Schusterei",
+      "gebiet": "kern",
+      "art": "werkstatt",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": [
+        "morgen",
+        "tag"
+      ]
+    },
+    {
+      "id": "kramladen",
+      "name": "Kramladen",
+      "gebiet": "kern",
+      "art": "laden",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": [
+        "morgen",
+        "tag"
+      ]
+    },
+    {
+      "id": "torfstich",
+      "name": "Torfstich",
+      "gebiet": "moorrand",
+      "art": "torfstich",
+      "groesse": 2,
+      "beschreibung": "",
+      "details": [],
+      "offen": [
+        "morgen",
+        "tag"
+      ]
+    },
+    {
+      "id": "warterhaus-am-ubergang-zur-muhle",
+      "name": "Wärterhaus am Übergang zur Mühle",
+      "gebiet": "muehle",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "abteil-im-blauen-wagen-am-prellbock",
+      "name": "Abteil im blauen Wagen am Prellbock",
+      "gebiet": "bahnhof",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "stube-im-ehemaligen-lazarett-der-bahn",
+      "name": "Stube im ehemaligen Lazarett der Bahn",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "radkammer-am-mullerweg",
+      "name": "Radkammer am Müllerweg",
+      "gebiet": "muehle",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "steinhauschen-unter-der-bahnbrucke",
+      "name": "Steinhäuschen unter der Bahnbrücke",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "schilfverschlag-am-letzten-telegrafenmast",
+      "name": "Schilfverschlag am letzten Telegrafenmast",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "bretterbude-hinter-der-bahnhofsuhr",
+      "name": "Bretterbude hinter der Bahnhofsuhr",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "binshutte-am-bahngraben",
+      "name": "Binshütte am Bahngraben",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "streckenarbeiterhaus-hinter-der-ersten-kurve",
+      "name": "Streckenarbeiterhaus hinter der ersten Kurve",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "eckladen-beim-ehemaligen-fahrkartenschalter",
+      "name": "Eckladen beim ehemaligen Fahrkartenschalter",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "verschlag-unter-der-darre-am-muhlhof",
+      "name": "Verschlag unter der Darre am Mühlhof",
+      "gebiet": "muehle",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "lehmkate-am-saumpfad-zum-torfstich",
+      "name": "Lehmkate am Saumpfad zum Torfstich",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "koje-hinter-der-waage-im-alten-zollschuppen",
+      "name": "Koje hinter der Waage im alten Zollschuppen",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "haus-mit-apfelbaum-am-friedhof",
+      "name": "Haus mit Apfelbaum am Friedhof",
+      "gebiet": "kirchhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "laternenkammer-am-stellwerk",
+      "name": "Laternenkammer am Stellwerk",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "schlag-im-wasserturm-der-bahn",
+      "name": "Schlag im Wasserturm der Bahn",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "giebelstube-am-kirchweg",
+      "name": "Giebelstube am Kirchweg",
+      "gebiet": "kern",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "gelbes-haus-auf-dem-alten-bahndamm",
+      "name": "Gelbes Haus auf dem alten Bahndamm",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "schwarzes-doppelhaus-am-binsensteg",
+      "name": "Schwarzes Doppelhaus am Binsensteg",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "hutte-mit-den-drei-hundelochern-am-moorweg",
+      "name": "Hütte mit den drei Hundelöchern am Moorweg",
+      "gebiet": "moorrand",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "hutte-auf-dem-versunkenen-bohlenweg",
+      "name": "Hütte auf dem versunkenen Bohlenweg",
+      "gebiet": "moorrand",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "pfahlstube-am-hechtloch",
+      "name": "Pfahlstube am Hechtloch",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "weidenhutte-am-bach-oberhalb-der-muhle",
+      "name": "Weidenhütte am Bach oberhalb der Mühle",
+      "gebiet": "muehle",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "haus-mit-dem-grunen-glasdach-am-moorrand",
+      "name": "Haus mit dem grünen Glasdach am Moorrand",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "kalkwei-e-hutte-am-weg-zum-steinbruch",
+      "name": "Kalkweiße Hütte am Weg zum Steinbruch",
+      "gebiet": "steinbruch",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "hutte-mit-dem-schiefen-brennofen-an-der-lehmgrube",
+      "name": "Hütte mit dem schiefen Brennofen an der Lehmgrube",
+      "gebiet": "moorrand",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "schilfhutte-neben-jaspers-anlegestelle",
+      "name": "Schilfhütte neben Jaspers Anlegestelle",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "lockhutte-im-schilf-unter-dem-bahndamm",
+      "name": "Lockhütte im Schilf unter dem Bahndamm",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "stall-hinter-der-hutte-am-moorweg",
+      "name": "Stall hinter der Hütte am Moorweg",
+      "gebiet": "moorrand",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "ausgedienter-lastkahn-am-uberschwemmten-torfstich",
+      "name": "Ausgedienter Lastkahn am überschwemmten Torfstich",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "eiskeller-am-hechtloch",
+      "name": "Eiskeller am Hechtloch",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "schlafbaracke-uber-der-nordwand-des-steinbruchs",
+      "name": "Schlafbaracke über der Nordwand des Steinbruchs",
+      "gebiet": "steinbruch",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "bienenhaus-an-der-klostermauer",
+      "name": "Bienenhaus an der Klostermauer",
+      "gebiet": "kloster",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "zelt-auf-der-trockenen-kuppe-hinter-der-lehmgrube",
+      "name": "Zelt auf der trockenen Kuppe hinter der Lehmgrube",
+      "gebiet": "moorrand",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "bahnwarterhauschen-am-torfweg",
+      "name": "Bahnwärterhäuschen am Torfweg",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "abgestellter-packwagen-am-weg-zum-steinbruch",
+      "name": "Abgestellter Packwagen am Weg zum Steinbruch",
+      "gebiet": "steinbruch",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "kahnwrack-am-flachen-ende-des-hechtlochs",
+      "name": "Kahnwrack am flachen Ende des Hechtlochs",
+      "gebiet": "moorrand",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "hutte-mit-den-gelben-laden-am-letzten-steg",
+      "name": "Hütte mit den gelben Läden am letzten Steg",
+      "gebiet": "moorrand",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "bretterbude-unter-dem-uberhang-des-steinbruchs",
+      "name": "Bretterbude unter dem Überhang des Steinbruchs",
+      "gebiet": "steinbruch",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "dorrhaus-am-kirchweg-zwischen-friedhof-und-muhle",
+      "name": "Dörrhaus am Kirchweg zwischen Friedhof und Mühle",
+      "gebiet": "kirchhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "kammer-uber-dem-kohlenlager-der-bruckenschmiede",
+      "name": "Kammer über dem Kohlenlager der Brückenschmiede",
+      "gebiet": "muehle",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "gesellenboden-uber-der-bruckenschmiede",
+      "name": "Gesellenboden über der Brückenschmiede",
+      "gebiet": "muehle",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "hutte-am-moorrand",
+      "name": "Hütte am Moorrand",
+      "gebiet": "moorrand",
+      "art": "huette",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "schlafnische-uber-der-darre-am-muhlgraben",
+      "name": "Schlafnische über der Darre am Mühlgraben",
+      "gebiet": "muehle",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "hauschen-beim-gasbehalter-hinter-der-wachstube",
+      "name": "Häuschen beim Gasbehälter hinter der Wachstube",
+      "gebiet": "kern",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "gelbes-haus-an-der-marktwaage",
+      "name": "Gelbes Haus an der Marktwaage",
+      "gebiet": "kern",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "waschkuche-beim-gasbehalter",
+      "name": "Waschküche beim Gasbehälter",
+      "gebiet": "kern",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "weidenhutte-am-ersten-bohlenweg",
+      "name": "Weidenhütte am ersten Bohlenweg",
+      "gebiet": "moorrand",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "alte-fahrkartendruckerei-am-bahnhof",
+      "name": "Alte Fahrkartendruckerei am Bahnhof",
+      "gebiet": "bahnhof",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    },
+    {
+      "id": "lohgrube-unterhalb-des-muhlenwehrs",
+      "name": "Lohgrube unterhalb des Mühlenwehrs",
+      "gebiet": "muehle",
+      "art": "wohnhaus",
+      "groesse": 1,
+      "beschreibung": "",
+      "details": [],
+      "offen": []
+    }
+  ],
+  "bewohner": {
+    "villager:abel-ackroyd": {
+      "zuhause": "warterhaus-am-ubergang-zur-muhle",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ada-ackroyd": {
+      "zuhause": "abteil-im-blauen-wagen-am-prellbock",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:agatha-clegg": {
+      "zuhause": "stube-im-ehemaligen-lazarett-der-bahn",
+      "arbeit": "arzthaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:alfie-chislett": {
+      "zuhause": "fuhrhof",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:alice-blackett": {
+      "zuhause": "telegraf",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ambrose-dymond": {
+      "zuhause": "fuhrhof",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:amelia-bickford": {
+      "zuhause": "bahnhof",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:annie-eldred": {
+      "zuhause": "lokschuppen",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:kern",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:archibald-duggleby": {
+      "zuhause": "radkammer-am-mullerweg",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:basil-ainger": {
+      "zuhause": "steinhauschen-unter-der-bahnbrucke",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:beatrice-ackroyd": {
+      "zuhause": "warterhaus-am-ubergang-zur-muhle",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ben-blackett": {
+      "zuhause": "schilfverschlag-am-letzten-telegrafenmast",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:kern",
+        "tag": "draussen:kern",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:bernard-chislett": {
+      "zuhause": "fuhrhof",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:bert-bickford": {
+      "zuhause": "bahnhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:kern",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:bess-dymond": {
+      "zuhause": "post",
+      "arbeit": "post",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:cecily-blackett": {
+      "zuhause": "telegraf",
+      "arbeit": "telegraf",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:charles-cripps": {
+      "zuhause": "bretterbude-hinter-der-bahnhofsuhr",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:charlotte-dacre": {
+      "zuhause": "binshutte-am-bahngraben",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:clara-dymond": {
+      "zuhause": "muehle",
+      "arbeit": "post",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:clement-ackroyd": {
+      "zuhause": "streckenarbeiterhaus-hinter-der-ersten-kurve",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:constance-chislett": {
+      "zuhause": "fuhrhof",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:cuthbert-marl": {
+      "zuhause": "leichenhalle",
+      "arbeit": "leichenhalle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:cyril-enderby": {
+      "zuhause": "eckladen-beim-ehemaligen-fahrkartenschalter",
+      "arbeit": "barbier",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:daniel-eldred": {
+      "zuhause": "verschlag-unter-der-darre-am-muhlhof",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:david-forster": {
+      "zuhause": "atelier",
+      "arbeit": "atelier",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:delia-butters": {
+      "zuhause": "gueterschuppen",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:kern",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:dinah-chislett": {
+      "zuhause": "lehmkate-am-saumpfad-zum-torfstich",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:dora-ackroyd": {
+      "zuhause": "streckenarbeiterhaus-hinter-der-ersten-kurve",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:dorcas-blackett": {
+      "zuhause": "pfarrhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:douglas-blencowe": {
+      "zuhause": "koje-hinter-der-waage-im-alten-zollschuppen",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:edgar-dymond": {
+      "zuhause": "post",
+      "arbeit": "post",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:edith-scrope": {
+      "zuhause": "haus-mit-apfelbaum-am-friedhof",
+      "arbeit": "leichenhalle",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:edmund-dacre": {
+      "zuhause": "laternenkammer-am-stellwerk",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:edwin-blackett": {
+      "zuhause": "telegraf",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:elijah-cripps": {
+      "zuhause": "gueterschuppen",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:eliza-eldred": {
+      "zuhause": "lokschuppen",
+      "arbeit": "eckladen",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ellen-forster": {
+      "zuhause": "atelier",
+      "arbeit": "atelier",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:elsie-firbank": {
+      "zuhause": "schlag-im-wasserturm-der-bahn",
+      "arbeit": "post",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:emmie-ackroyd": {
+      "zuhause": "streckenarbeiterhaus-hinter-der-ersten-kurve",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ernest-ackroyd": {
+      "zuhause": "streckenarbeiterhaus-hinter-der-ersten-kurve",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:umland",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:esther-bickford": {
+      "zuhause": "bahnhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "zuhause",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:euphemia-duckett": {
+      "zuhause": "bahnhof",
+      "arbeit": "eckladen",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ezekiel-rush": {
+      "zuhause": "bahnhof",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:fanny-forster": {
+      "zuhause": "atelier",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:felix-dymond": {
+      "zuhause": "post",
+      "arbeit": "post",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:florence-cripps": {
+      "zuhause": "giebelstube-am-kirchweg",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:francis-chislett": {
+      "zuhause": "fuhrhof",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:frank-eldred": {
+      "zuhause": "lokschuppen",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:kern",
+        "tag": "draussen:kern",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:frederick-forster": {
+      "zuhause": "atelier",
+      "arbeit": "atelier",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:georgina-grimshaw": {
+      "zuhause": "gelbes-haus-auf-dem-alten-bahndamm",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:gertrude-lunt": {
+      "zuhause": "schwarzes-doppelhaus-am-binsensteg",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:gideon-gawber": {
+      "zuhause": "stichhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:gilbert-haxby": {
+      "zuhause": "gueterschuppen",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:steinbruch",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:giles-latchford": {
+      "zuhause": "hutte-mit-den-drei-hundelochern-am-moorweg",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:godfrey-ingleby": {
+      "zuhause": "hutte-auf-dem-versunkenen-bohlenweg",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:grace-ibbot": {
+      "zuhause": "pfahlstube-am-hechtloch",
+      "arbeit": "eckladen",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:gwendolen-hodd": {
+      "zuhause": "weidenhutte-am-bach-oberhalb-der-muhle",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:hamish-crowle": {
+      "zuhause": "muehle",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:hannah-jopling": {
+      "zuhause": "haus-mit-dem-grunen-glasdach-am-moorrand",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:harold-haxby": {
+      "zuhause": "meisterhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:steinbruch",
+        "tag": "draussen:steinbruch",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:harriet-gawber": {
+      "zuhause": "stichhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:moorrand",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:henrietta-grimshaw": {
+      "zuhause": "gelbes-haus-auf-dem-alten-bahndamm",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:henry-gawber": {
+      "zuhause": "muehle",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:hester-haxby": {
+      "zuhause": "kalkwei-e-hutte-am-weg-zum-steinbruch",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:steinbruch",
+        "tag": "draussen:steinbruch",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:horace-harbottle": {
+      "zuhause": "hutte-mit-dem-schiefen-brennofen-an-der-lehmgrube",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:hosea-vantry": {
+      "zuhause": "pfarrhaus",
+      "arbeit": "kirche",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:hubert-kilvert": {
+      "zuhause": "kloster",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:isaac-ibbot": {
+      "zuhause": "schilfhutte-neben-jaspers-anlegestelle",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:moorrand",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:isabel-jopling": {
+      "zuhause": "haus-mit-dem-grunen-glasdach-am-moorrand",
+      "arbeit": "leichenhalle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ivor-grimshaw": {
+      "zuhause": "lockhutte-im-schilf-unter-dem-bahndamm",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ivy-gawber": {
+      "zuhause": "stichhaus",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:jack-latchford": {
+      "zuhause": "stall-hinter-der-hutte-am-moorweg",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:james-gawber": {
+      "zuhause": "stichhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:jane-kilvert": {
+      "zuhause": "kloster",
+      "arbeit": null,
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "zuhause",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:jasper-snaith": {
+      "zuhause": "ausgedienter-lastkahn-am-uberschwemmten-torfstich",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:jemima-latchford": {
+      "zuhause": "hutte-mit-den-drei-hundelochern-am-moorweg",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:john-ibbot": {
+      "zuhause": "eiskeller-am-hechtloch",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:moorrand",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:jonathan-laverick": {
+      "zuhause": "schlafbaracke-uber-der-nordwand-des-steinbruchs",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:steinbruch",
+        "tag": "draussen:steinbruch",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:joseph-lunt": {
+      "zuhause": "schwarzes-doppelhaus-am-binsensteg",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:moorrand",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:josephine-kershaw": {
+      "zuhause": "meisterhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:steinbruch",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:josiah-jopling": {
+      "zuhause": "haus-mit-dem-grunen-glasdach-am-moorrand",
+      "arbeit": "kirche",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:judith-haxby": {
+      "zuhause": "meisterhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:steinbruch",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:kate-harbottle": {
+      "zuhause": "hutte-mit-dem-schiefen-brennofen-an-der-lehmgrube",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:katherine-keeble": {
+      "zuhause": "bienenhaus-an-der-klostermauer",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:umland",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:kenelm-gorell": {
+      "zuhause": "zelt-auf-der-trockenen-kuppe-hinter-der-lehmgrube",
+      "arbeit": null,
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "zuhause",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:kezia-gawber": {
+      "zuhause": "bahnwarterhauschen-am-torfweg",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:kitty-ibbot": {
+      "zuhause": "pfahlstube-am-hechtloch",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:lavinia-jukes": {
+      "zuhause": "abgestellter-packwagen-am-weg-zum-steinbruch",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:kern",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:lawrence-jopling": {
+      "zuhause": "kahnwrack-am-flachen-ende-des-hechtlochs",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:moorrand",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:lemuel-ibbot": {
+      "zuhause": "pfahlstube-am-hechtloch",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:leonard-kilvert": {
+      "zuhause": "kloster",
+      "arbeit": "kloster",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:lettice-gawber": {
+      "zuhause": "stichhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:moorrand",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:levi-kibble": {
+      "zuhause": "hutte-mit-den-gelben-laden-am-letzten-steg",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:lionel-harbottle": {
+      "zuhause": "muehle",
+      "arbeit": null,
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:louisa-kilvert": {
+      "zuhause": "kloster",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:kern",
+        "tag": "draussen:kern",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:lucy-haxby": {
+      "zuhause": "meisterhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:kern",
+        "tag": "draussen:kern",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:luke-haxby": {
+      "zuhause": "bretterbude-unter-dem-uberhang-des-steinbruchs",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:steinbruch",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:lydia-jopling": {
+      "zuhause": "badestube",
+      "arbeit": "barbier",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:mabel-ormiston": {
+      "zuhause": "kesselhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:umland",
+        "tag": "draussen:umland",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:margaret-nettleby": {
+      "zuhause": "kreidehof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:umland",
+        "tag": "draussen:umland",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:marian-mowbray": {
+      "zuhause": "dornhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:umland",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:mark-ormiston": {
+      "zuhause": "kesselhof",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:martha-quick": {
+      "zuhause": "backhaus",
+      "arbeit": "backhaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:martin-prowse": {
+      "zuhause": "schleusenhaus",
+      "arbeit": "schleusenhaus",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:mary-newbold": {
+      "zuhause": "dorrhaus-am-kirchweg-zwischen-friedhof-und-muhle",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:umland",
+        "tag": "draussen:umland",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:matilda-parslow": {
+      "zuhause": "muehle",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:matthew-mowbray": {
+      "zuhause": "dornhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:umland",
+        "tag": "draussen:umland",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:mercy-heskett": {
+      "zuhause": "badestube",
+      "arbeit": "badestube",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:michael-parslow": {
+      "zuhause": "muehle",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:miles-prowse": {
+      "zuhause": "muehle",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:milly-needham": {
+      "zuhause": "muehle",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:umland",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:minnie-rawdon": {
+      "zuhause": "kammer-uber-dem-kohlenlager-der-bruckenschmiede",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:miriam-nettleby": {
+      "zuhause": "kreidehof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:umland",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:morris-pilbeam": {
+      "zuhause": "muehle",
+      "arbeit": null,
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:nancy-ormiston": {
+      "zuhause": "kesselhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:naomi-quick": {
+      "zuhause": "backhaus",
+      "arbeit": "backhaus",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:nathaniel-mowbray": {
+      "zuhause": "dornhof",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:nell-bunce": {
+      "zuhause": "pfarrhaus",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:newton-ormiston": {
+      "zuhause": "kesselhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:umland",
+        "tag": "draussen:umland",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:nicholas-melling": {
+      "zuhause": "fleischerei",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:noah-rawdon": {
+      "zuhause": "gesellenboden-uber-der-bruckenschmiede",
+      "arbeit": "fuhrhof",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:nora-nettleby": {
+      "zuhause": "kreidehof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:olive-mowbray": {
+      "zuhause": "dornhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:umland",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:oliver-nettleby": {
+      "zuhause": "kreidehof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:umland",
+        "tag": "draussen:umland",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:orpah-rudge": {
+      "zuhause": "brauhaus",
+      "arbeit": "brauhaus",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:osmond-ridout": {
+      "zuhause": "dornhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:oswin-gedge": {
+      "zuhause": "bahnhof",
+      "arbeit": "bahnhof",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:owen-prowse": {
+      "zuhause": "schleusenhaus",
+      "arbeit": "schleusenhaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:patience-melling": {
+      "zuhause": "fleischerei",
+      "arbeit": "fleischerei",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:pearl-nettleby": {
+      "zuhause": "kreidehof",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:percival-musgrove": {
+      "zuhause": "brauhaus",
+      "arbeit": "brauhaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:peregrine-rawdon": {
+      "zuhause": "schmiede",
+      "arbeit": "schmiede",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:peter-mowbray": {
+      "zuhause": "dornhof",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:philip-quick": {
+      "zuhause": "backhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "zuhause",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:phineas-nettleby": {
+      "zuhause": "kreidehof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:umland",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:phoebe-radlett": {
+      "zuhause": "dornhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:umland",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:polly-prowse": {
+      "zuhause": "muehle",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:priscilla-oldacre": {
+      "zuhause": "kreidehof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:umland",
+        "tag": "draussen:umland",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:prudence-crowle": {
+      "zuhause": "muehle",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:quentin-poynder": {
+      "zuhause": "dornhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:rachel-ormiston": {
+      "zuhause": "kesselhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:umland",
+        "tag": "draussen:umland",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ralph-quick": {
+      "zuhause": "backhaus",
+      "arbeit": "backhaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:rebecca-prowse": {
+      "zuhause": "schleusenhaus",
+      "arbeit": null,
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "zuhause",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:reginald-melling": {
+      "zuhause": "fleischerei",
+      "arbeit": "fleischerei",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:reuben-dunnage": {
+      "zuhause": "wachstube",
+      "arbeit": "wachstube",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:reynard-bettany": {
+      "zuhause": "hutte-am-moorrand",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:moorrand",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:rhoda-rudge": {
+      "zuhause": "schlafnische-uber-der-darre-am-muhlgraben",
+      "arbeit": "brauhaus",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:roland-mowbray": {
+      "zuhause": "dornhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:umland",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:rose-rawdon": {
+      "zuhause": "schmiede",
+      "arbeit": "schmiede",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ruth-mowbray": {
+      "zuhause": "dornhof",
+      "arbeit": "muehle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:sally-sproat": {
+      "zuhause": "taverne",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:umland",
+        "tag": "draussen:umland",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:sam-vickers": {
+      "zuhause": "hauschen-beim-gasbehalter-hinter-der-wachstube",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:kern",
+        "tag": "draussen:kern",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:sarah-sturges": {
+      "zuhause": "armenhaus",
+      "arbeit": "armenhaus",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:selina-sproat": {
+      "zuhause": "taverne",
+      "arbeit": "taverne",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "taverne"
+      }
+    },
+    "villager:selma-whitcombe": {
+      "zuhause": "pfarrhaus",
+      "arbeit": "kirche",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:septimus-pettifer": {
+      "zuhause": "torhaus",
+      "arbeit": "kirche",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:seth-sherratt": {
+      "zuhause": "tischlerei",
+      "arbeit": "leichenhalle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:sidney-yarrow": {
+      "zuhause": "barbier",
+      "arbeit": "tischlerei",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:silas-tredwell": {
+      "zuhause": "arzthaus",
+      "arbeit": "arzthaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:simon-upton": {
+      "zuhause": "kuesterhaus",
+      "arbeit": "kirche",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:solomon-wetherell": {
+      "zuhause": "eckladen",
+      "arbeit": "eckladen",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:sophy-upton": {
+      "zuhause": "kuesterhaus",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:stanley-wragge": {
+      "zuhause": "gelbes-haus-an-der-marktwaage",
+      "arbeit": "arzthaus",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:stephen-vickers": {
+      "zuhause": "waschkuche-beim-gasbehalter",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:kern",
+        "abend": "zuhause",
+        "nacht": "draussen:kern"
+      }
+    },
+    "villager:susan-wetherell": {
+      "zuhause": "eckladen",
+      "arbeit": "eckladen",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:susannah-tredwell": {
+      "zuhause": "arzthaus",
+      "arbeit": "arzthaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:suzanna-woolgar": {
+      "zuhause": "barbier",
+      "arbeit": "eckladen",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:sybil-twigg": {
+      "zuhause": "schulhaus",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:sylvia-upton": {
+      "zuhause": "kuesterhaus",
+      "arbeit": "kirche",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:tabitha-tredwell": {
+      "zuhause": "arzthaus",
+      "arbeit": "arzthaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:temperance-sherratt": {
+      "zuhause": "torhaus",
+      "arbeit": "leichenhalle",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:theodora-yeo": {
+      "zuhause": "weidenhutte-am-ersten-bohlenweg",
+      "arbeit": null,
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:theodore-twigg": {
+      "zuhause": "schulhaus",
+      "arbeit": "wachstube",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:theophilus-upton": {
+      "zuhause": "kuesterhaus",
+      "arbeit": "kirche",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:thomasin-bettany": {
+      "zuhause": "hutte-am-moorrand",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:moorrand",
+        "tag": "draussen:moorrand",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:tilly-yarrow": {
+      "zuhause": "barbier",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:titus-vickers": {
+      "zuhause": "hauschen-beim-gasbehalter-hinter-der-wachstube",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:kern",
+        "tag": "draussen:kern",
+        "abend": "kirche",
+        "nacht": "draussen:kern"
+      }
+    },
+    "villager:tobias-wetherell": {
+      "zuhause": "eckladen",
+      "arbeit": "wachstube",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:una-wetherell": {
+      "zuhause": "eckladen",
+      "arbeit": "eckladen",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:unity-toller": {
+      "zuhause": "armenhaus",
+      "arbeit": "armenhaus",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:uriah-sherratt": {
+      "zuhause": "torhaus",
+      "arbeit": "leichenhalle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:ursula-vickers": {
+      "zuhause": "hauschen-beim-gasbehalter-hinter-der-wachstube",
+      "arbeit": "kirche",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:vashti-underdown": {
+      "zuhause": "badestube",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:kern",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:vera-yarrow": {
+      "zuhause": "barbier",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:verity-tredwell": {
+      "zuhause": "arzthaus",
+      "arbeit": "arzthaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:victor-stannard": {
+      "zuhause": "alte-fahrkartendruckerei-am-bahnhof",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:victoria-woolgar": {
+      "zuhause": "barbier",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "markt",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:vincent-wetherell": {
+      "zuhause": "eckladen",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:kern",
+        "tag": "draussen:kern",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:violet-vickers": {
+      "zuhause": "waschkuche-beim-gasbehalter",
+      "arbeit": null,
+      "tag": {
+        "morgen": "draussen:kern",
+        "tag": "draussen:kern",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:wallace-sproat": {
+      "zuhause": "taverne",
+      "arbeit": "taverne",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:walter-tredwell": {
+      "zuhause": "arzthaus",
+      "arbeit": "arzthaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:warren-woolgar": {
+      "zuhause": "lohgrube-unterhalb-des-muhlenwehrs",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "zuhause",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:watkin-sykes": {
+      "zuhause": "wachstube",
+      "arbeit": "wachstube",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:wesley-wetherell": {
+      "zuhause": "eckladen",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "zuhause",
+        "tag": "schulhaus",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:wilfred-woolgar": {
+      "zuhause": "barbier",
+      "arbeit": "barbier",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:william-sherratt": {
+      "zuhause": "tischlerei",
+      "arbeit": "leichenhalle",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "kirche",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:wilmot-sproat": {
+      "zuhause": "taverne",
+      "arbeit": null,
+      "tag": {
+        "morgen": "markt",
+        "tag": "draussen:kern",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:winifred-gall": {
+      "zuhause": "taverne",
+      "arbeit": "taverne",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "taverne",
+        "nacht": "taverne"
+      }
+    },
+    "villager:winnie-sherratt": {
+      "zuhause": "torhaus",
+      "arbeit": "leichenhalle",
+      "tag": {
+        "morgen": "markt",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    },
+    "villager:zillah-twigg": {
+      "zuhause": "schulhaus",
+      "arbeit": "schulhaus",
+      "tag": {
+        "morgen": "arbeit",
+        "tag": "arbeit",
+        "abend": "zuhause",
+        "nacht": "zuhause"
+      }
+    }
+  }
+}
