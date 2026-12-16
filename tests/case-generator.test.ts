@@ -189,7 +189,7 @@ describe("Zufallsfall in the browser", () => {
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
     try {
-      expect(await (await fetch(`${base}/`)).text()).toContain('action="/zufall"');
+      expect(await (await fetch(`${base}/faelle`)).text()).toContain('action="/zufall"');
       const post = (seed: string) => fetch(`${base}/zufall`, { method: "POST", body: new URLSearchParams({ seed }), redirect: "manual" });
       const go = await post("42");
       expect(go.status).toBe(303);

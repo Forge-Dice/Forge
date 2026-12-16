@@ -108,7 +108,7 @@ describe("where the score shows", () => {
     const page = (await handle("GET", "/fall/lernfall", async () => null)).body;
     expect(page).toContain('<p class="score" data-score="100" data-stars="3" data-rank="Meisterdetektiv" data-slug="lernfall">');
     expect(page).toContain('localStorage.setItem(key, JSON.stringify(now))');
-    const home = (await handle("GET", "/", async () => null)).body;
+    const home = (await handle("GET", "/faelle", async () => null)).body;
     expect(home).toContain('<span class="best" data-best="lernfall" hidden></span>');
     expect(home).toContain('"kriminalfaelle.best." + el.dataset.best');
   });

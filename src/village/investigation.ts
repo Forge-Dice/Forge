@@ -114,6 +114,8 @@ export type InvestigationState = {
   /** Tries per person and check ("id|kind"), and people the player paid in this case. */
   readonly tries: Map<string, number>;
   readonly paid: Set<string>;
+  /** Whom the investigator is talking to right now (the last person he asked, pressed, paid or checked). */
+  talkingTo: string | null;
   readonly grudges: Set<string>;
   readonly buyers: Set<string>;
   debt: number;
@@ -182,6 +184,7 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     wounded: false,
     tries: new Map(),
     paid: new Set(),
+    talkingTo: null,
     grudges: new Set(opts.carry?.grudges ?? []),
     buyers: new Set(opts.carry?.buyers ?? []),
     debt: opts.carry?.debt ?? 0,
@@ -694,6 +697,8 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
   const t = allTraces(s).find((x) => x.id === traceId);
   if (t === undefined || !s.found.has(traceId) || s.sold.has(traceId)) return "(diese Spur hast du nicht)";
   if (!s.known.has(to) || s.dead.has(to)) return "(diese Person erreichst du nicht)";
+  // Verkaufen geht nur im Gespräch: erst reden, dann leise etwas anbieten.
+  if (s.talkingTo !== to) return `(du redest gerade nicht mit ${person(s, to).name}; verkaufen kannst du nur im Gespräch)`;
   const v = person(s, to);
   advance(s, s.t + 30, effects);
   if (s.ended !== null) return "(zu spät)";
@@ -716,6 +721,9 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
 
 export function step(s: InvestigationState, action: Action): Entry {
   const t0 = s.t;
+  // Ein Gespräch dauert, solange man mit derselben Person redet; jede andere Handlung beendet es.
+  const partner = action.kind === "ask" || action.kind === "press" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "sell" ? s.talkingTo : null;
+  if (action.kind !== "sell") s.talkingTo = partner !== null && s.known.has(partner) && s.verhoer.reactions.has(partner) && !s.dead.has(partner) ? partner : null;
   const effects: string[] = [];
   const done = (text: string, who?: string): Entry => {
     const e: Entry = { t: t0, action, ...(who !== undefined ? { who } : {}), text, effects };

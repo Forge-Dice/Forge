@@ -253,7 +253,7 @@ export function renderEditorHome(cards: readonly WorkspaceCard[], sources: reado
     .join("");
   return layout(
     H.pageTitle,
-    `<header class="masthead"><p class="kicker">${H.kicker}</p><h1>${H.heading}</h1><p class="lead">${escape(H.lead)}</p><p><a class="button ghost" href="/">${escape(H.back)}</a> ${langSwitch(MESSAGES[lang], "/editor")}</p></header>
+    `<header class="masthead"><p class="kicker">${H.kicker}</p><h1>${H.heading}</h1><p class="lead">${escape(H.lead)}</p><p><a class="button ghost" href="/faelle">${escape(H.back)}</a> ${langSwitch(MESSAGES[lang], "/editor")}</p></header>
 <main class="shelf">${noticeHtml(feedback)}
 <h2 class="shelf-title">${H.copies}</h2>${mine === "" ? `<p class="hint">${H.noCopies}</p>` : `<ul class="cases">${mine}</ul>`}
 <h2 class="shelf-title">${H.openCase}</h2><ul class="sources">${open}</ul>

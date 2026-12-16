@@ -198,8 +198,17 @@ describe("currency", () => {
       s.known.add(innocent);
       s.known.add(lead(c));
       const purse = s.purse;
+      s.talkingTo = lead(c);
       step(s, { kind: "sell", trace: t.id, to: innocent });
       expect(s.purse).toBe(purse);
+      s.talkingTo = innocent;
+      step(s, { kind: "sell", trace: t.id, to: lead(c) });
+      expect(s.purse).toBe(purse);
+      expect(s.destroyed.has(t.id)).toBe(false);
+      s.talkingTo = innocent;
+      step(s, { kind: "sell", trace: t.id, to: innocent });
+      expect(s.purse).toBe(purse);
+      s.talkingTo = lead(c);
       step(s, { kind: "sell", trace: t.id, to: lead(c) });
       expect(s.purse).toBeGreaterThan(purse);
       expect(s.destroyed.has(t.id)).toBe(true);

@@ -21,7 +21,7 @@ import {
   type Action,
   type Game,
 } from "./game.ts";
-import { renderCaseList, renderGame, renderHelp, type Feedback } from "./web-page.ts";
+import { renderCaseList, renderGame, renderHelp, renderStart, type Feedback } from "./web-page.ts";
 import { PLAY_CASES, loadPlayPackage, loadSaveInLang, playCaseName, type PlayCaseName } from "./cases.ts";
 import { DEFAULT_LANG, MESSAGES, parseLang, type Lang } from "./messages.ts";
 import { generateCase, generatedClockOrigin, generatedPackage } from "../authoring/case-generator.ts";
@@ -375,7 +375,8 @@ export function createWebHandler(
     } catch {
       return text(400, m.badRequest);
     }
-    if (method === "GET" && url.pathname === "/") {
+    if (method === "GET" && url.pathname === "/") return html(renderStart());
+    if (method === "GET" && url.pathname === "/faelle") {
       const cards = (Object.keys(PLAY_CASES) as PlayCaseName[]).map((name) => {
         const s = slot(name, lang);
         const { publicContent } = s.game.pkg;
@@ -413,7 +414,7 @@ export function createWebHandler(
         }
       }
       homeFeedback = { tone: "warn", title: m.noCaseFits, lines: [m.noCaseFitsLine] };
-      return text(200, "/");
+      return text(200, "/faelle");
     }
     if (method === "GET" && url.pathname === "/hilfe") return html(renderHelp(lang));
     if (method === "GET" && url.pathname === "/dorf") {
@@ -425,6 +426,13 @@ export function createWebHandler(
       const cast = castCase(village, seed);
       const next = (Math.imul(seed + 1, 2654435761) >>> 0) % 1_000_000;
       return html(renderVillage(village, checkVillage(village), cast.ok ? cast.cast : null, cast.ok ? null : cast.reason, seed, next));
+    }
+    if ((method === "GET" || method === "POST") && url.pathname === "/dorf/neu") {
+      // Ein neuer Run: mit dem Seed aus dem Formular der Startseite, sonst zufällig. Der Seed
+      // steht danach im Link und lässt sich teilen.
+      const typed = method === "POST" ? /^\d{1,9}$/.exec(new URLSearchParams((await readBody()) ?? "").get("seed")?.trim() ?? "")?.[0] : undefined;
+      const seed = typed !== undefined && Number(typed) > 0 ? Number(typed) : 1 + Math.floor(Math.random() * 999_999);
+      return { status: 303, headers: { location: `/dorf/run?seed=${seed}` }, body: "" };
     }
     if (method === "GET" && url.pathname === "/dorf/run") {
       // Five cases carved from the village by one seed; fuellen=1 pads with placeholders to 200.
@@ -483,7 +491,7 @@ export function createWebHandler(
       // Only the app's own pages: never another host (a tab or newline after "/" is dropped by
       // browsers, "/\t/evil" becomes "//evil"), and nothing writeHead would reject.
       const back = url.searchParams.get("zurueck") ?? "/";
-      const to = /^\/(hilfe|fall\/[a-z0-9-]+|editor(\/[a-z0-9][a-z0-9-]{0,63})?)?$/.test(back) ? back : "/";
+      const to = /^\/(hilfe|faelle|fall\/[a-z0-9-]+|editor(\/[a-z0-9][a-z0-9-]{0,63})?)?$/.test(back) ? back : "/";
       const chosen = parseLang(url.searchParams.get("l")) ?? DEFAULT_LANG;
       return { status: 303, headers: { location: to, "set-cookie": `${LANG_COOKIE}=${chosen}; Path=/; Max-Age=31536000; SameSite=Lax` }, body: "" };
     }

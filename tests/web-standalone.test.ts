@@ -69,7 +69,7 @@ describe("standalone browser build", () => {
       await both("POST", `${home}/load`, save.body);
       expect((await both("GET", home)).body).toContain("Spielstand geladen");
     }
-    expect((await both("GET", "/")).body).toContain("Aktionen");
+    expect((await both("GET", "/faelle")).body).toContain("Aktionen");
   }, 120_000);
 
   it("plays a Zufallsfall like the server and restores it from its save", async () => {
@@ -151,7 +151,7 @@ describe("standalone browser build", () => {
       expect(page).toContain(">Investigate</h2>");
     }
     // The bundle's case list also lists the random cases earlier tests opened there.
-    expect((await bundled("GET", "/", body(undefined), "sprache=en")).body).toContain("<h1>Detective Cases</h1>");
+    expect((await bundled("GET", "/faelle", body(undefined), "sprache=en")).body).toContain("<h1>Detective Cases</h1>");
   });
 
   it("loads an exported case file exactly like the server and refuses a tampered one", async () => {

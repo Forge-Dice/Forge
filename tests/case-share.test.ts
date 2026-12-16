@@ -85,7 +85,7 @@ describe("Eigenen Fall laden over HTTP", () => {
   it("the case list links to the import page; a loaded case is playable and listed", async () => {
     const web = createWebHandler();
     const none = async () => null;
-    expect((await web("GET", "/", none)).body).toContain('href="/eigener-fall"');
+    expect((await web("GET", "/faelle", none)).body).toContain('href="/eigener-fall"');
     expect((await web("GET", "/eigener-fall", none)).body).toContain('id="case-file"');
     const res = await web("POST", "/eigener-fall", async () => exportCaseFiles(geige));
     expect(res.status).toBe(200);

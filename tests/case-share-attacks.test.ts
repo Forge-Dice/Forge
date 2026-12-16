@@ -115,7 +115,7 @@ describe("HTML and script in case texts", () => {
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toContain("application/json");
     const { slug } = JSON.parse(res.body) as { slug: string };
-    const pages = [(await web("GET", `/fall/${slug}`, none)).body, (await web("GET", "/eigener-fall", none)).body, (await web("GET", "/", none)).body];
+    const pages = [(await web("GET", `/fall/${slug}`, none)).body, (await web("GET", "/eigener-fall", none)).body, (await web("GET", "/faelle", none)).body];
     for (const page of pages) {
       expect(page).not.toMatch(/<script>alert|<img src=x|<svg onload|onerror=alert\(2\)>/);
     }
