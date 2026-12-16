@@ -1,3 +1,4 @@
+import { akteScript, startScript } from "../village/meta.ts";
 import { rulesetAllows } from "../domain/case-package.ts";
 import { scoreOf, starsText } from "./score.ts";
 import { difficultyDots, type Difficulty } from "./difficulty.ts";
@@ -81,23 +82,47 @@ const START_STYLE = `
 .start .big{font-size:1.15em;padding:.7em 1.4em}
 .start .seed-form{justify-content:center}
 .start .more{text-align:center;opacity:.85;font-size:.95em}
+.start section{max-width:52em;margin:1.4em auto}
+.start .paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:.6em}
+.start .path{display:block;padding:.6em .8em;border:1px solid rgba(28,24,20,.25);border-radius:8px;background:rgba(255,255,255,.45);cursor:pointer;line-height:1.35}
+.start .path input{margin-right:.4em}
+.start .path span{display:block;font-size:.88em;margin-top:.2em}
+.start .path em{display:block;font-size:.8em;margin-top:.3em;opacity:.8}
+.start .path.locked{opacity:.55;cursor:default}
+.start .path:has(input:checked){outline:2px solid #8a2b1f;background:#fff8e8}
+.start .run{border-left:3px solid #8a2b1f;padding:.2em .9em;margin:.8em 0}
+.start .run h3{margin:.2em 0}
 `;
 
 export function renderStart(): string {
+  const hidden = `<input type="hidden" name="pfad" value="laterne"><input type="hidden" name="rang" value="0"><input type="hidden" name="rivale" value="">`;
   return layout(
     "Hagsend: Ermittlungen",
-    `<header class="masthead">${SIGIL}<p class="kicker">Pfadgänger im Dienst des Kreisrichters</p><h1>Hagsend</h1><p class="place">Ein Moordorf, zweihundert Seelen, fünf Fälle</p><p class="lead">Jeder Run schneidet fünf Fälle aus demselben Dorf: andere Opfer, andere Täter, dieselben Leute. Was du in einem Fall anrichtest, holt dich ein oder zwei Fälle später ein.</p>
-<p><a class="button big" href="/dorf/neu">Neuen Run starten <span aria-hidden="true">→</span></a></p>
-<form method="post" action="/dorf/neu" class="seed-form"><label for="seed">Oder einen bestimmten Seed</label><input id="seed" name="seed" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="z. B. 4711" autocomplete="off"><button type="submit">Diesen Run öffnen</button></form></header>
-<main class="start"><section class="how"><h2>So läuft ein Fall</h2><ol>
-<li>Auf der Run-Seite einen Fall wählen und <b>Ermitteln</b> drücken.</li>
-<li>Orte durchsuchen, Spuren lesen lassen, Leute befragen. Jede Handlung kostet Zeit, und der Täter handelt jeden Abend.</li>
+    `<header class="masthead">${SIGIL}<p class="kicker">Pfadgänger im Dienst des Kreisrichters</p><h1>Hagsend</h1><p class="place">Ein Moordorf, zweihundert Seelen, fünf Fälle</p><p class="lead">Die Bahn fährt nicht mehr, also bringt dich die Postkutsche, mit kleiner Börse, einem Bestallungsschreiben des Kreisrichters und deinem Pfad aus der alten Welt. Jeder Run schneidet fünf Fälle aus demselben Dorf: andere Opfer, andere Täter, dieselben Leute. Was du anrichtest, holt dich ein oder zwei Fälle später ein.</p>
+<form method="post" action="/dorf/neu">${hidden}<p><button type="submit" class="primary big">Neuen Run starten <span aria-hidden="true">→</span></button></p><p class="muted"><span id="pfad-name">Pfad der Laterne</span> · wählbar unten</p></form>
+<form method="post" action="/dorf/neu" class="seed-form">${hidden}<label for="seed">Oder einen bestimmten Seed</label><input id="seed" name="seed" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="z. B. 4711" autocomplete="off"><button type="submit">Diesen Run öffnen</button></form></header>
+<main class="start">
+<div id="meta-panel"><p class="card muted">Lade deinen Stand …</p></div>
+<section class="card how"><h2>So läuft ein Fall</h2><ol>
+<li>Du kommst an, liest den Bericht und hast zwei, drei Namen. Mehr nicht.</li>
+<li>Orte durchsuchen, Spuren von jemandem vom Fach erklären lassen, Leute ansprechen und befragen. Jede Handlung kostet Zeit, und der Täter handelt jeden Abend.</li>
 <li>Bezahlen, drohen, überreden; eine Spur verkaufen geht nur mitten im Gespräch mit der Person.</li>
-<li>Anklagen, wenn du dir sicher bist. Wer falsch verurteilt wird, stirbt vielleicht.</li>
+<li>Anklagen, wenn du dir sicher bist. Wer falsch verurteilt wird, stirbt vielleicht. Danach geht es mit allen Folgen in den nächsten Fall.</li>
 </ol></section>
-<p class="more"><a href="/dorf">Dorfregister</a> · <a href="/faelle">Alte Fallsammlung</a></p></main>`,
+<p class="card more"><a href="/akte">Hagsend-Akte und Lexikon</a> · <a href="/dorf">Dorfregister</a> · <a href="/faelle">Alte Fallsammlung</a></p></main>
+${startScript()}`,
     "start-page",
     START_STYLE,
+  );
+}
+
+/** Hagsend-Akte: cards of everyone met in earlier runs, sect signs, courts, paths (from the browser's store). */
+export function renderAkte(): string {
+  return layout(
+    "Hagsend-Akte",
+    `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Startseite</a><div class="case-title"><p class="kicker">Über alle Runs</p><h1>Hagsend-Akte</h1></div></header>
+<main class="manual village"><div id="akte"><p class="muted">Lade die Akte …</p></div></main>
+${akteScript()}`,
   );
 }
 

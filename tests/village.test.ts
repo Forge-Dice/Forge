@@ -186,10 +186,11 @@ describe("Dorf page", () => {
 
   it("starts runs from the start page: a random seed, or the typed one", async () => {
     const home = (await get("/")).body;
-    expect(home).toContain('href="/dorf/neu"');
+    expect(home).toContain('action="/dorf/neu"');
+    expect(home).toContain('href="/akte"');
     expect(home).toContain('href="/faelle"');
-    expect((await get("/dorf/neu")).headers.location).toMatch(/^\/dorf\/run\?seed=\d+$/);
-    expect((await app("POST", "/dorf/neu", async () => "seed=4711")).headers.location).toBe("/dorf/run?seed=4711");
-    expect((await app("POST", "/dorf/neu", async () => "seed=evil")).headers.location).toMatch(/^\/dorf\/run\?seed=\d+$/);
+    expect((await get("/dorf/neu")).headers.location).toMatch(/^\/dorf\/ermittlung\?seed=\d+&fall=1$/);
+    expect((await app("POST", "/dorf/neu", async () => "seed=4711&pfad=faden&rang=2&rivale=1")).headers.location).toBe("/dorf/ermittlung?seed=4711&fall=1&pfad=faden&rang=2&rivale=1");
+    expect((await app("POST", "/dorf/neu", async () => "seed=evil&pfad=evil&rang=9")).headers.location).toMatch(/^\/dorf\/ermittlung\?seed=\d+&fall=1$/);
   });
 });

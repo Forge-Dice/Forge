@@ -1,11 +1,13 @@
 import { clockText, moonOn, phaseOf, PHASE_DE } from "../village/clock.ts";
 import { KIND_DE, type Trace } from "../village/evidence.ts";
 import { QUESTIONS } from "../village/interrogation.ts";
-import { allTraces, encodeInvestigation, exhausted, placeOpen, type Action, type InvestigationState } from "../village/investigation.ts";
+import { allTraces, encodeInvestigation, exhausted, placeOpen, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import type { Occasion } from "../village/voice/blocks.ts";
 import { escape, layout } from "./web-page.ts";
 import { COURT_DE, courtOf } from "../village/trial.ts";
-import { GIFTS, infoPrice } from "../village/purse.ts";
+import { GIFTS } from "../village/purse.ts";
+import { NO_META, PATHS, runMetaQuery, type RunMeta } from "../village/paths.ts";
+import { caseRecord, recordScript } from "../village/meta.ts";
 import { BAND_DE, bandOf } from "../village/sects.ts";
 import { CHECK_DE, CHECK_WHAT, CHECKS } from "../village/checks.ts";
 
@@ -70,6 +72,7 @@ const STYLE = `
 .ermittlung .trace .reading{margin:.3em 0 0;padding:.4em .6em;background:rgba(28,24,20,.05);border-radius:6px;font-style:italic}
 .ermittlung .fresh{font-size:.65em;letter-spacing:.08em;text-transform:uppercase;background:#8a2b1f;color:#fff;padding:.1em .45em;border-radius:4px;margin-left:.4em;vertical-align:middle}
 .ermittlung .found-here{margin:.3em 0 .2em 1em;font-size:.9em}
+.ermittlung .torn{color:#8a2b1f}
 .ermittlung .last{padding:.5em .8em;border-left:3px solid #8a2b1f;background:rgba(255,255,255,.45)}
 `;
 
@@ -82,6 +85,7 @@ export type InvestigationPageOptions = {
   /** Action lists of the earlier cases of the run, in order (case 1 first). */
   readonly earlier: readonly (readonly Action[])[];
   readonly title: string;
+  readonly meta?: RunMeta;
 };
 
 function href(o: InvestigationPageOptions, actions: readonly Action[], caseIndex = o.caseIndex): string {
@@ -95,7 +99,7 @@ function href(o: InvestigationPageOptions, actions: readonly Action[], caseIndex
     if (i === caseIndex - 1 && caseIndex !== o.caseIndex) break;
     if (a !== undefined && a.length > 0) q.set(`l${i + 1}`, encodeInvestigation(a));
   }
-  return `/dorf/ermittlung?${q.toString()}`;
+  return `/dorf/ermittlung?${q.toString()}${runMetaQuery(o.meta ?? NO_META)}`;
 }
 
 const time = (t: number) => {
@@ -126,6 +130,9 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
   }).join("");
   const head = `<section class="card"><p class="clock"><b>${escape(clockText(s.t))}</b>${exhausted(s) ? " · <b>übermüdet</b>" : ""}${s.wounded ? " · <b>verletzt</b> (Suchen dauert länger)" : ""}</p>
 <p>Mondkalender, Tag 1 bis 7: <span class="moon">${moon}</span> <span class="muted">(● Neumond: Nachtzug um 0:14)</span></p>
+${s.path !== null ? `<p class="meta">${escape(PATHS.find((x) => x.id === s.path)!.title)}: ${escape(PATHS.find((x) => x.id === s.path)!.does)}</p>` : ""}
+${s.path === "uhr" && s.ended === null ? `<p><b>Die Uhr:</b> Du ahnst, dass der Täter bis etwa ${escape(clockText(s.deadline))} stillhält. Jede Warnung in der Taverne zieht die Frist vor.</p>` : ""}
+${s.rival !== null && s.ended === null ? `<p class="meta">Rivale im Dorf: ${escape(s.rival)}. Wer bis zum zweiten Abend keinen Namen hat, dem nimmt er den Fall ab.</p>` : ""}
 <p class="lead-ink">${escape(s.evidence.report.text)}</p>
 ${s.carried.length > 0 ? `<p><b>Aus früheren Fällen:</b></p><ul>${s.carried.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}
 ${(() => {
@@ -145,7 +152,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     .map((p) => {
       const closed = placeOpen(s, p);
       const searched = s.log.filter((e) => e.action.kind === "search" && e.action.place === p.id).map((e) => `<p class="found-here">${time(e.t)}: ${escape(e.text)}</p>`).join("");
-      return `<li><b>${escape(p.name)}</b> <span class="muted">(${p.minutes} Min., ${escape(p.note)})</span> ${closed === null ? btn({ kind: "search", place: p.id }, "Durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}${searched}</li>`;
+      return `<li><b>${escape(p.name)}</b> <span class="muted">(${searchMinutes(s, p)} Min., ${escape(p.note)})</span> ${closed === null ? btn({ kind: "search", place: p.id }, "Durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}${searched}</li>`;
     })
     .join("");
 
@@ -170,7 +177,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     const v = byId.get(id)!;
     const gifts = GIFTS.filter((g) => (s.bag.get(g.id) ?? 0) > 0).map((g) => btn({ kind: "pay", who: id, with: g.id }, `Geben: ${g.name}`));
     const gossip = s.verhoer.leverage.filter((l) => l.against !== id && !s.verhoer.usedLeverage.has(l.id)).map((l) => btn({ kind: "pay", who: id, with: `gossip:${l.id}` }, `Gerede #${l.id} erzählen`));
-    return `<div class="acts">${btn({ kind: "pay", who: id, with: "coin" }, `Bezahlen (${infoPrice(v)} Schilling)`)}${btn({ kind: "pay", who: id, with: "favour" }, "Gefallen tun (2 Std.)")}${gifts.join("")}${gossip.join("")}</div>`;
+    return `<div class="acts">${btn({ kind: "pay", who: id, with: "coin" }, `Bezahlen (${priceFor(s, v)} Schilling)`)}${btn({ kind: "pay", who: id, with: "favour" }, "Gefallen tun (2 Std.)")}${gifts.join("")}${gossip.join("")}</div>`;
   };
 
   // Anklage: vor dem Gericht des Lagers des Angeklagten, oder auf Verlangen in der Kirche.
@@ -207,6 +214,12 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
       });
     return lines.length === 0 ? "" : `<ol class="talk">${lines.join("")}</ol>`;
   };
+  // Im Gespräch eine gefundene Spur zeigen: wer sich damit auskennt, erklärt sie gleich.
+  const showActs = (id: string) => {
+    const can = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id) && !s.readings.has(t.id) && t.readBy.includes(id));
+    if (can.length === 0) return "";
+    return `<h4>Spur zeigen (${s.path === "faden" ? 30 : 60} Min.)</h4><div class="acts">${can.map((t) => btn({ kind: "read", trace: t.id, reader: id }, t.text.length > 70 ? `${t.text.slice(0, 67)}…` : t.text)).join("")}</div>`;
+  };
   const people = [...s.known]
     .map((id) => {
       const v = byId.get(id)!;
@@ -232,7 +245,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
         .map((l) => btn({ kind: "press", who: id, leverage: l.id }, `${LEV_DE[l.kind]} #${l.id} vorhalten`, false))
         .join("");
       return `<section class="${cls}" id="${anchor}">${headLine}${bubbles(id)}
-${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}</div>${presses === "" ? "" : `<h4>Druck machen</h4><div class="acts">${presses}</div>`}<h4>Proben</h4>${checkActs(id)}<h4>Bezahlen</h4>${payActs(id)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
+${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}</div>${presses === "" ? "" : `<h4>Druck machen</h4><div class="acts">${presses}</div>`}${showActs(id)}<h4>Proben</h4>${checkActs(id)}<h4>Bezahlen</h4>${payActs(id)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
     })
     .join("");
 
@@ -246,7 +259,8 @@ ${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}
     let body: string;
     if (reading !== undefined) {
       const by = reading.reader === "" ? "" : ` <span class="muted">(erklärt von ${escape(name(reading.reader))}; wer den Täter deckt, kann lügen)</span>`;
-      body = `<p class="reading">${escape(reading.text)}${reading.names.length > 0 ? ` Genannt: ${escape(reading.names.map(name).join(", "))}.` : ""}${by}</p>`;
+      const torn = s.path === "faden" && reading.lied ? ' <b class="torn">Der Faden reißt: diese Erklärung passt nicht zu dem, was die Spur zeigt.</b>' : "";
+      body = `<p class="reading">${escape(reading.text)}${reading.names.length > 0 ? ` Genannt: ${escape(reading.names.map(name).join(", "))}.` : ""}${by}${torn}</p>`;
     } else {
       const known = t.readBy.filter((id) => s.known.has(id));
       const others = t.readBy.filter((id) => !s.known.has(id));
@@ -274,7 +288,9 @@ ${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}
   const culprits = s.cast.participants.filter((p) => p.role === "culprit").map((p) => name(p.id));
   const status = (t: Trace) => (s.destroyed.has(t.id) ? "vernichtet" : s.found.has(t.id) ? "gefunden" : t.decaysAt !== null && s.t >= t.decaysAt ? "verfallen" : "liegt");
   const source = (t: Trace) => (t.source.kind === "crime" ? `Tat, Kette ${t.chain}` : t.source.kind === "secret" ? `Nebenspur: Geheimnis „${t.source.secretId}“ von ${name(t.source.person)}` : `gefälscht von ${name(t.source.by)}`);
+  const runPage = `/dorf/run?seed=${o.seed}${o.padded ? "&fuellen=1" : ""}${runMetaQuery(o.meta ?? NO_META)}#fall-${o.caseIndex}`;
   const gm = `<details class="card gm"><summary>Spielleitung</summary>
+<p><a href="${escape(runPage)}">Run-Übersicht mit allen fünf Fällen (verrät die Täter)</a></p>
 <p>Täter: ${escape(culprits.join(" und "))}. Frist des Täters: ${escape(clockText(s.deadline))}. Gewarnt seit dem letzten Abend: ${s.heat}×. Furcht im Dorf: ${s.fear}/${s.mobAt} (dann kommt der Mob). Sektengunst: ${escape(s.village.sects.map((x) => `${x.name} ${s.favour.get(x.id) ?? 0}`).join(", "))}.</p>
 ${s.ended?.verdict !== undefined ? `<p>Urteil ${s.ended.verdict.convicted ? "Schuldspruch" : "Freispruch"}, Angeklagter ${s.ended.verdict.right ? "war der Täter" : "war unschuldig"}.</p>` : ""}
 <p>Ketten: ${s.evidence.chains.map((c) => `${c.id} = ${escape(c.label)} (${escape(c.fits.map(name).join(", "))})`).join(" · ")}</p>
@@ -290,10 +306,9 @@ ${s.moves.length > 0 ? `<p>Züge des Täters:</p><ul>${s.moves.map((m) => `<li>$
 </details>`;
 
   const caseLinks = Array.from({ length: o.cases }, (_, i) => (i + 1 === o.caseIndex ? `<b>Fall ${i + 1}</b>` : `<a href="${href(o, [], i + 1)}">Fall ${i + 1}</a>`)).join(" · ");
-  const back = `/dorf/run?seed=${o.seed}${o.padded ? "&fuellen=1" : ""}#fall-${o.caseIndex}`;
   return layout(
     `Ermittlung · Fall ${o.caseIndex} · Run ${o.seed}`,
-    `<header class="topbar"><a class="home" href="${back}"><span aria-hidden="true">←</span> Run ${o.seed}</a><div class="case-title"><p class="kicker">Ermittlung · Run ${o.seed} · Fall ${o.caseIndex} · ${escape(PHASE_DE[phaseOf(s.t)])}</p><h1>${escape(o.title)}</h1></div></header>
+    `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Startseite</a><div class="case-title"><p class="kicker">Ermittlung · Run ${o.seed} · Fall ${o.caseIndex} · ${escape(PHASE_DE[phaseOf(s.t)])}</p><h1>${escape(o.title)}</h1></div></header>
 <main class="manual village ermittlung">
 <section class="card"><p>${caseLinks} · <a href="${href(o, [])}">Von vorn</a></p></section>
 ${head}
@@ -310,7 +325,7 @@ ${head}
     .join("")}</ul><p class="muted">Wer ein Mitglied entlarvt, macht sich die Sekte zum Feind und ihre Feinde zu Freunden. Vor einem Mord kommt immer eine Warnung.</p></section>
 <details class="card"><summary><b>Verlauf</b> <span class="muted">(alle Handlungen der Reihe nach)</span></summary>${log}</details>
 ${gm}
-</main>`,
+</main>${s.ended !== null ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
     "",
     STYLE,
   );

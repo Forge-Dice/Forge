@@ -8,6 +8,7 @@ import type { Bank } from "./voice/blocks.ts";
 import { COURT_DE, hold, type Verdict } from "./trial.ts";
 import { CHECK_DE, judge, type CheckKind, type CheckResult } from "./checks.ts";
 import { ATTACK, bandOf, exposeEffect, MURDER, SECT_ENEMIES, WARNING } from "./sects.ts";
+import type { PathId } from "./paths.ts";
 import { EVIDENCE_PRICE, FEE, GIFTS, giftEffect, infoPrice, priceOf, SEEN, START_PURSE, wealthOf } from "./purse.ts";
 
 // Ermittlung (investigation): one case as the player works it. It wraps the interrogation
@@ -75,7 +76,7 @@ export type Reading = { readonly reader: string; readonly text: string; readonly
 
 export type CulpritMove = { readonly t: number; readonly text: string };
 
-export type CaseEnd = { readonly t: number; readonly kind: "fled" | "verdict" | "dropped" | "mob" | "deal" | "murdered"; readonly text: string; readonly verdict?: Verdict };
+export type CaseEnd = { readonly t: number; readonly kind: "fled" | "verdict" | "dropped" | "mob" | "deal" | "murdered" | "rival"; readonly text: string; readonly verdict?: Verdict; /** The rival hanged this innocent person. */ readonly rivalHanged?: string };
 
 export type InvestigationState = {
   readonly cast: Cast;
@@ -137,6 +138,12 @@ export type InvestigationState = {
   readonly log: Entry[];
   overlooked: number;
   readonly rng: () => number;
+  /** The investigator's path (Nebelakten-Pfad), rank at the district court and rival, from the meta progression. */
+  readonly path: PathId | null;
+  /** A sect attack that iron turned (for the meta progression). */
+  survivedAttack: boolean;
+  readonly rank: number;
+  readonly rival: string | null;
 };
 
 /** Hours from the start of the case until the culprit is gone, by temperament (the player never sees it). */
@@ -146,7 +153,7 @@ const HEAT_STEP = 6 * 60;
 
 const leadOf = (cast: Cast) => cast.participants.find((p) => p.role === "culprit" && p.culpritRole === "direct_actor")?.id ?? cast.participants.find((p) => p.role === "culprit")!.id;
 
-export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry } = {}): InvestigationState {
+export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry; path?: PathId | null; rank?: number; rival?: string | null } = {}): InvestigationState {
   const evidence = generateEvidence(village, cast);
   const verhoer = startInterrogation(village, cast, bank);
   const lead = village.villagers.find((v) => v.id === leadOf(cast))!;
@@ -202,9 +209,46 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     log: [],
     overlooked: 0,
     rng: prng(cast.seed ^ 0x1a7e),
+    path: opts.path ?? null,
+    survivedAttack: false,
+    rank: opts.rank ?? 0,
+    rival: opts.rival ?? null,
   };
   if (opts.carry !== undefined) applyCarry(s, opts.carry);
+  applyMeta(s, opts.carry === undefined || opts.carry === FRESH_CARRY);
   return s;
+}
+
+/** Path and rank at the start of a case. Start gifts only come with the first case of a run. */
+function applyMeta(s: InvestigationState, firstCase: boolean): void {
+  if (s.ended !== null) return;
+  if (firstCase) {
+    const gifts = ["kerzen", "tabak", "gin"].slice(0, s.rank);
+    for (const g of gifts) s.bag.set(g, (s.bag.get(g) ?? 0) + 1);
+  }
+  if (s.rank >= 2) {
+    const lead = person(s, leadOf(s.cast));
+    const faction = s.village.factions.find((f) => f.id === lead.faction)?.name ?? "einem Lager";
+    s.carried.push(`Brief des Kreisrichters: „Man hört, die Sache hat mit ${faction} zu tun. Sehen Sie dort genauer hin.“`);
+  }
+  if (s.rank >= 3) for (const [id, p] of s.verhoer.patience) s.verhoer.patience.set(id, p + 1);
+  if (s.path === "moor") {
+    for (const [id, p] of s.verhoer.patience) if (person(s, id).faction === "faction:moorleute") s.verhoer.patience.set(id, p + 2);
+    if (firstCase) s.favour.set("sect:schlammgemeinde", (s.favour.get("sect:schlammgemeinde") ?? 0) + 2);
+  }
+}
+
+/** A wound, unless the path of iron turns it. */
+function wound(s: InvestigationState): boolean {
+  if (s.path === "eisen" || s.wounded) return false;
+  s.wounded = true;
+  return true;
+}
+
+/** What one piece of information costs this investigator. */
+export function priceFor(s: InvestigationState, v: Villager): number {
+  const p = infoPrice(v);
+  return s.path === "maske" ? Math.max(1, Math.round((p * 2) / 3)) : s.path === "waage" ? Math.max(1, p - 2) : p;
 }
 
 /** Earlier cases of the run reach into this one: money, favour, the dead, grudges, a judge's letter. */
@@ -255,8 +299,7 @@ function applyCarry(s: InvestigationState, c: Carry): void {
     const v = person(s, id);
     if (s.verhoer.reactions.has(id)) continue;
     if ((v.temperament === "hard" || v.temperament === "mad") && !s.wounded) {
-      s.wounded = true;
-      s.carried.push(`Rache: ${v.name} hat dir aufgelauert. Du bist verletzt.`);
+      s.carried.push(wound(s) ? `Rache: ${v.name} hat dir aufgelauert. Du bist verletzt.` : `Rache: ${v.name} hat dir aufgelauert. Du hast dich gewehrt, ohne einen Kratzer.`);
     } else s.carried.push(`Rache: ${v.name} erzählt überall, was du getan hast.`), (s.standing -= 1);
   }
   for (const id of new Set([...c.grudges, ...striking])) {
@@ -267,8 +310,7 @@ function applyCarry(s: InvestigationState, c: Carry): void {
     const avenger = striking.has(id);
     s.carried.push(`${v.name} hat dir ${avenger ? "das Urteil" : "den letzten Fall"} nicht vergessen und redet kaum mit dir.`);
     if (avenger && (v.temperament === "hard" || v.temperament === "mad") && !s.wounded) {
-      s.wounded = true;
-      s.carried.push(`${v.name} hat dir in der ersten Nacht aufgelauert. Du bist verletzt.`);
+      s.carried.push(wound(s) ? `${v.name} hat dir in der ersten Nacht aufgelauert. Du bist verletzt.` : `${v.name} hat dir in der ersten Nacht aufgelauert. Eisen hält.`);
     }
   }
   for (const id of c.buyers) {
@@ -286,8 +328,9 @@ export function carryOut(s: InvestigationState): Carry {
   const v = s.ended?.verdict;
   const dead = new Set([...s.carry.dead, ...s.dead]);
   if (v !== undefined && v.convicted && /Galgen/.test(v.sentence)) dead.add(v.accused);
+  if (s.ended?.rivalHanged !== undefined) dead.add(s.ended.rivalHanged);
   let standing = s.standing;
-  if (s.ended === null || s.ended.kind === "dropped" || s.ended.kind === "mob" || s.ended.kind === "fled" || (v !== undefined && !v.convicted)) standing -= 1;
+  if (s.ended === null || s.ended.kind === "dropped" || s.ended.kind === "mob" || s.ended.kind === "fled" || s.ended.kind === "rival" || (v !== undefined && !v.convicted)) standing -= 1;
   const name = (id: string) => person(s, id).name;
   return {
     purse: s.purse,
@@ -313,7 +356,9 @@ export const exhausted = (s: InvestigationState) => s.t - s.awakeSince > AWAKE_L
 
 /** Whether a place can be searched now, and if not, why. */
 export function placeOpen(s: InvestigationState, p: Place): string | null {
-  if (p.phases !== undefined && !p.phases.includes(phaseOf(s.t))) return `nur ${p.phases.map((x) => ({ morning: "morgens", day: "tagsüber", evening: "abends", night: "nachts" })[x]).join(" oder ")}`;
+  const echo = s.path === "echo" && p.id === "totennacht";
+  if (echo) return p.until !== undefined && s.t >= p.until + 24 * 60 ? "vorbei" : null;
+  if (s.path !== "schluessel" && p.phases !== undefined && !p.phases.includes(phaseOf(s.t))) return `nur ${p.phases.map((x) => ({ morning: "morgens", day: "tagsüber", evening: "abends", night: "nachts" })[x]).join(" oder ")}`;
   if (p.until !== undefined && s.t >= p.until) return "vorbei";
   return null;
 }
@@ -335,9 +380,37 @@ function advance(s: InvestigationState, to: number, effects: string[]): void {
     else {
       s.lastEvening = next;
       culpritEvening(s, effects);
+      if (s.ended === null) rivalEvening(s, effects);
     }
   }
   if (s.ended === null) s.t = to;
+}
+
+/**
+ * The rival (from the second run on) is faster and less careful: on the second evening of a case
+ * still open, he accuses someone himself. Sometimes he is right. The first evening he only warns.
+ */
+function rivalEvening(s: InvestigationState, effects: string[]): void {
+  if (s.rival === null) return;
+  const day = Math.floor(s.t / 1440);
+  if (day === 0) {
+    effects.push(`${s.rival}, der andere Pfadgänger des Kreisgerichts, sitzt in der Taverne und schreibt eifrig. Morgen Abend will er einen Namen nach der Kreisstadt melden.`);
+    return;
+  }
+  const alive = s.evidence.suspects.filter((id) => !s.dead.has(id));
+  if (alive.length === 0) return;
+  const culprits = alive.filter((id) => isCulprit(s, id));
+  const innocents = alive.filter((id) => !isCulprit(s, id));
+  const right = culprits.length > 0 && (innocents.length === 0 || s.rng() < 0.4);
+  const pool = right ? culprits : innocents;
+  const who = pool[Math.floor(s.rng() * pool.length)]!;
+  const v = person(s, who);
+  const text = right
+    ? `${s.rival} war schneller: Er klagt ${v.name} an, und ${v.sex === "f" ? "sie" : "er"} war es. Das Honorar geht an ihn, sein Name steht im Bericht.`
+    : `${s.rival} war schneller: Er klagt ${v.name} an, das Gericht folgt ihm, und ${v.name} hängt bei Sonnenaufgang. Unschuldig. Der Täter bleibt im Dorf, und der Kreisrichter liest nur den Namen des Rivalen.`;
+  s.ended = { t: s.t, kind: "rival", text, ...(right ? {} : { rivalHanged: who }) };
+  s.moves.push({ t: s.t, text: `Der Rivale klagt ${v.name} an (${right ? "richtig" : "falsch"}).` });
+  effects.push(text);
 }
 
 /** In the evening the village talks about the day's questions, and a warned culprit acts. */
@@ -426,9 +499,14 @@ function sectsEvening(s: InvestigationState, effects: string[]): void {
       continue;
     }
     if (band === "very_low" && !s.wounded) {
-      s.wounded = true;
-      effects.push(ATTACK[sect.id] ?? "Ein Anschlag. Du bist verletzt.");
-      s.moves.push({ t: s.t, text: `${sect.name} verletzt dich.` });
+      if (wound(s)) {
+        effects.push(ATTACK[sect.id] ?? "Ein Anschlag. Du bist verletzt.");
+        s.moves.push({ t: s.t, text: `${sect.name} verletzt dich.` });
+      } else {
+        s.survivedAttack = true;
+        effects.push(`${ATTACK[sect.id] ?? "Ein Anschlag."} Aber Eisen hält: du kommst ohne Wunde davon.`);
+        s.moves.push({ t: s.t, text: `${sect.name} greift dich an, ohne Erfolg.` });
+      }
     } else if (band === "bottom") {
       s.ended = { t: s.t, kind: "murdered", text: `${MURDER[sect.id] ?? "Du stirbst."} Der Run ist vorbei.` };
       s.moves.push({ t: s.t, text: `${sect.name} ermordet dich.` });
@@ -481,12 +559,17 @@ function culpritDeadline(s: InvestigationState, effects: string[]): void {
   effects.push(s.ended.text);
 }
 
+export function searchMinutes(s: InvestigationState, p: Place): number {
+  const m = s.path === "schluessel" ? Math.round((p.minutes * 2) / 3) : p.minutes;
+  return s.wounded ? Math.round(m * 1.5) : m;
+}
+
 function search(s: InvestigationState, placeId: PlaceId, effects: string[]): string {
   const p = s.evidence.places.find((x) => x.id === placeId);
   if (p === undefined) return "(diesen Ort gibt es in diesem Fall nicht)";
   const closed = placeOpen(s, p);
   if (closed !== null) return `(${p.name}: ${closed})`;
-  advance(s, s.t + (s.wounded ? Math.round(p.minutes * 1.5) : p.minutes), effects);
+  advance(s, s.t + searchMinutes(s, p), effects);
   if (s.ended !== null) return "(zu spät)";
   const here = allTraces(s).filter((t) => t.place === placeId && !s.found.has(t.id));
   const lines: string[] = [];
@@ -501,6 +584,10 @@ function search(s: InvestigationState, placeId: PlaceId, effects: string[]): str
     s.found.set(t.id, s.t);
     lines.push(`${t.text}${t.readBy.length === 0 ? ` (${t.reading})` : ""}`);
     if (t.readBy.length === 0) s.readings.set(t.id, { reader: "", text: t.reading, names: [], lied: false });
+    else if (s.path === "kessel" && (t.kind === "body" || t.kind === "supernatural")) {
+      s.readings.set(t.id, { reader: "", text: `${t.reading} (Das liest du selbst: Kessel.)`, names: [...t.pointsTo], lied: false });
+      learn(s, t.pointsTo, effects);
+    }
   }
   if (exhausted(s)) effects.push("Du bist übermüdet. Dir entgeht etwas, du weißt nur nicht was.");
   return lines.length === 0 ? "Nichts, was dir auffällt." : lines.join(" · ");
@@ -511,7 +598,7 @@ function read(s: InvestigationState, traceId: string, readerId: string, effects:
   if (t === undefined || !s.found.has(traceId)) return "(diese Spur hast du nicht)";
   if (!t.readBy.includes(readerId)) return "(davon versteht diese Person nichts)";
   if (s.dead.has(readerId) || person(s, readerId).status !== "alive") return "(diese Person kann nichts mehr sagen)";
-  advance(s, s.t + MINUTES.read, effects);
+  advance(s, s.t + (s.path === "faden" ? 30 : MINUTES.read), effects);
   if (s.ended !== null) return "(zu spät)";
   const reader = person(s, readerId);
   const lead = leadOf(s.cast);
@@ -571,7 +658,7 @@ function pay(s: InvestigationState, who: string, means: string, effects: string[
       return `${v.name} sieht auf die Münzen und dann auf dich. „Steck das weg, bevor es jemand sieht.“`;
     }
     if (!price.takes.includes("coin")) return `${v.name} nimmt kein Geld.`;
-    const cost = infoPrice(v);
+    const cost = priceFor(s, v);
     if (s.purse < cost) return `(${v.name} will ${cost} Schilling, du hast ${s.purse})`;
     s.purse -= cost;
     advance(s, s.t + 15, effects);
@@ -607,6 +694,12 @@ function pay(s: InvestigationState, who: string, means: string, effects: string[
   return e.text;
 }
 
+const PATH_BONUS: Readonly<Record<string, { label: string } & Partial<Record<CheckKind, number>>>> = {
+  laterne: { label: "Laterne", insight: 3 },
+  maske: { label: "Maske", persuade: 3 },
+  eisen: { label: "Eisen", intimidate: 2 },
+};
+
 function check(s: InvestigationState, who: string, kind: CheckKind, effects: string[], done: (text: string, who?: string) => Entry): Entry {
   const r = s.verhoer.reactions.get(who);
   if (!s.known.has(who) || r === undefined || s.dead.has(who)) return done("(diese Person kannst du nicht prüfen)");
@@ -631,6 +724,7 @@ function check(s: InvestigationState, who: string, kind: CheckKind, effects: str
     wounded: s.wounded,
     tries,
     grudge: s.grudges.has(who),
+    ...(PATH_BONUS[s.path ?? ""]?.[kind] !== undefined ? { bonus: { label: `Pfad: ${PATH_BONUS[s.path!]!.label}`, value: PATH_BONUS[s.path!]![kind]! } } : {}),
   });
   advance(s, s.t + 30, effects);
   const entry = (text: string): Entry => {
@@ -703,7 +797,7 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
   advance(s, s.t + 30, effects);
   if (s.ended !== null) return "(zu spät)";
   if (isCulprit(s, to) && t.pointsTo.includes(to)) {
-    const price = EVIDENCE_PRICE[wealthOf(v)];
+    const price = Math.round(EVIDENCE_PRICE[wealthOf(v)] * (s.path === "waage" ? 1.5 : 1));
     s.purse += price;
     s.buyers.add(to);
     s.sold.add(traceId);
@@ -722,7 +816,7 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
 export function step(s: InvestigationState, action: Action): Entry {
   const t0 = s.t;
   // Ein Gespräch dauert, solange man mit derselben Person redet; jede andere Handlung beendet es.
-  const partner = action.kind === "ask" || action.kind === "press" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "sell" ? s.talkingTo : null;
+  const partner = action.kind === "ask" || action.kind === "press" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "read" ? action.reader : action.kind === "sell" ? s.talkingTo : null;
   if (action.kind !== "sell") s.talkingTo = partner !== null && s.known.has(partner) && s.verhoer.reactions.has(partner) && !s.dead.has(partner) ? partner : null;
   const effects: string[] = [];
   const done = (text: string, who?: string): Entry => {
@@ -827,7 +921,7 @@ export function step(s: InvestigationState, action: Action): Entry {
   return done("Du schläfst. Hagsend nicht.");
 }
 
-export function replayInvestigation(village: VillageState, cast: Cast, bank: Bank, actions: readonly Action[], opts: { runDay?: number; moonAge?: number; carry?: Carry } = {}): InvestigationState {
+export function replayInvestigation(village: VillageState, cast: Cast, bank: Bank, actions: readonly Action[], opts: Parameters<typeof startInvestigation>[3] = {}): InvestigationState {
   const s = startInvestigation(village, cast, bank, opts);
   for (const a of actions) step(s, a);
   return s;

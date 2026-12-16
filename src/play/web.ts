@@ -21,7 +21,8 @@ import {
   type Action,
   type Game,
 } from "./game.ts";
-import { renderCaseList, renderGame, renderHelp, renderStart, type Feedback } from "./web-page.ts";
+import { parseRunMeta, runMetaQuery } from "../village/paths.ts";
+import { renderCaseList, renderGame, renderHelp, renderStart, renderAkte, type Feedback } from "./web-page.ts";
 import { PLAY_CASES, loadPlayPackage, loadSaveInLang, playCaseName, type PlayCaseName } from "./cases.ts";
 import { DEFAULT_LANG, MESSAGES, parseLang, type Lang } from "./messages.ts";
 import { generateCase, generatedClockOrigin, generatedPackage } from "../authoring/case-generator.ts";
@@ -376,6 +377,7 @@ export function createWebHandler(
       return text(400, m.badRequest);
     }
     if (method === "GET" && url.pathname === "/") return html(renderStart());
+    if (method === "GET" && url.pathname === "/akte") return html(renderAkte());
     if (method === "GET" && url.pathname === "/faelle") {
       const cards = (Object.keys(PLAY_CASES) as PlayCaseName[]).map((name) => {
         const s = slot(name, lang);
@@ -430,9 +432,11 @@ export function createWebHandler(
     if ((method === "GET" || method === "POST") && url.pathname === "/dorf/neu") {
       // Ein neuer Run: mit dem Seed aus dem Formular der Startseite, sonst zufällig. Der Seed
       // steht danach im Link und lässt sich teilen.
-      const typed = method === "POST" ? /^\d{1,9}$/.exec(new URLSearchParams((await readBody()) ?? "").get("seed")?.trim() ?? "")?.[0] : undefined;
+      // Der Run beginnt gleich mit Fall 1 (die Run-Übersicht verrät Täter, sie ist für die Spielleitung).
+      const form = method === "POST" ? new URLSearchParams((await readBody()) ?? "") : url.searchParams;
+      const typed = /^\d{1,9}$/.exec(form.get("seed")?.trim() ?? "")?.[0];
       const seed = typed !== undefined && Number(typed) > 0 ? Number(typed) : 1 + Math.floor(Math.random() * 999_999);
-      return { status: 303, headers: { location: `/dorf/run?seed=${seed}` }, body: "" };
+      return { status: 303, headers: { location: `/dorf/ermittlung?seed=${seed}&fall=1${runMetaQuery(parseRunMeta(form))}` }, body: "" };
     }
     if (method === "GET" && url.pathname === "/dorf/run") {
       // Five cases carved from the village by one seed; fuellen=1 pads with placeholders to 200.
@@ -443,7 +447,7 @@ export function createWebHandler(
       const village = padded ? padVillage(hagsend(), 200, 7) : hagsend();
       const run = generateRun(village, seed, { bank: defaultBank() });
       const next = (Math.imul(seed + 1, 2654435761) >>> 0) % 1_000_000;
-      return html(renderRun(village, run, { next, padded }));
+      return html(renderRun(village, run, { next, padded, meta: runMetaQuery(parseRunMeta(url.searchParams)) }));
     }
     if (method === "GET" && url.pathname === "/dorf/verhoer") {
       // Question the people of one case of a run; the action list in the link is replayed.
@@ -474,6 +478,7 @@ export function createWebHandler(
       const c = run.cases[Number(rawCase) - 1];
       if (c === undefined) return text(404, "Diesen Fall gibt es in diesem Run nicht.");
       const cal = runCalendar(seed, run.cases.length);
+      const meta = parseRunMeta(url.searchParams);
       // Die früheren Fälle des Runs werden nachgespielt; ihre Folgen kommen im nächsten an.
       const logOf = (i: number) => decodeInvestigation(url.searchParams.get(`l${i}`) ?? (i === c.index ? (url.searchParams.get("log") ?? "") : ""));
       let carry: Carry = FRESH_CARRY;
@@ -481,11 +486,11 @@ export function createWebHandler(
       for (const prev of run.cases.slice(0, c.index - 1)) {
         const acts = logOf(prev.index);
         earlier.push(acts);
-        carry = carryOut(replayInvestigation(prev.before, prev.cast, bank, acts, { runDay: cal.startDays[prev.index - 1] ?? 0, moonAge: cal.moonAge, carry }));
+        carry = carryOut(replayInvestigation(prev.before, prev.cast, bank, acts, { runDay: cal.startDays[prev.index - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta }));
       }
       const actions = logOf(c.index);
-      const state = replayInvestigation(c.before, c.cast, bank, actions, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge, carry });
-      return html(renderInvestigation(state, { seed, caseIndex: c.index, cases: run.cases.length, padded, actions, earlier, title: caseTitle(c.before, c.cast) }));
+      const state = replayInvestigation(c.before, c.cast, bank, actions, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta });
+      return html(renderInvestigation(state, { seed, caseIndex: c.index, cases: run.cases.length, padded, actions, earlier, title: caseTitle(c.before, c.cast), meta }));
     }
     if (method === "GET" && url.pathname === "/sprache") {
       // Only the app's own pages: never another host (a tab or newline after "/" is dropped by
