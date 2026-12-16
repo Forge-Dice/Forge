@@ -285,7 +285,7 @@
 {"id":"about_victim.grief.refuse.00088","occasion":"about_victim","feeling":"grief","stance":"refuse","text":"Nicht von sowas, bitte.","tags":["child"]}
 {"id":"about_victim.grief.refuse.00089","occasion":"about_victim","feeling":"grief","stance":"refuse","text":"Komm mit der Frage im Sommer wieder.","temperament":["soft"]}
 {"id":"about_victim.grief.refuse.00090","occasion":"about_victim","feeling":"grief","stance":"refuse","text":"{Opfer}? Lass mich erst schlafen."}
-{"id":"about_victim.grief.refuse.00091","occasion":"about_victim","feeling":"grief","stance":"refuse","text":"Was {Opfer} mir bedeutet, geht dich nichts an.","victimKind":["human"]}
+{"id":"about_victim.grief.refuse.00091","occasion":"about_victim","feeling":"grief","stance":"refuse","text":"Was {Opfer} mir bedeutet, geht dich nichts an.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.grief.refuse.00092","occasion":"about_victim","feeling":"grief","stance":"refuse","text":"Ich möcht nicht aufzählen, was daran schön war.","victimKind":["object"]}
 {"id":"about_victim.grief.refuse.00093","occasion":"about_victim","feeling":"grief","stance":"refuse","text":"Das muss {Besitzer} erzählen, ich schaff’s nicht.","victimKind":["animal","place","object"]}
 {"id":"about_victim.grief.refuse.00094","occasion":"about_victim","feeling":"grief","stance":"refuse","text":"Frag mich lieber nach einem stillen Gebet.","tags":["religious"]}
@@ -348,3 +348,223 @@
 {"id":"about_victim.grief.lie.00096","occasion":"about_victim","feeling":"grief","stance":"lie","text":"{Opfer}? Ich hab nichts damit zu schaffen. Ach."}
 {"id":"about_victim.grief.lie.00097","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Nein, ich bereu nicht einen Gedanken. Verstanden?","temperament":["hard"]}
 {"id":"about_victim.grief.lie.00098","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Wenn ich doch wenigstens etwas gewusst hätte. Nichts.","temperament":["soft"]}
+{"id":"about_victim.grief.deflect.00044","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"{Opfer}? Wie hat’s {Verdaechtiger} aufgenommen?"}
+{"id":"about_victim.grief.deflect.00045","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Wer kümmert sich jetzt um {Verdaechtiger}?","temperament":["soft"]}
+{"id":"about_victim.grief.deflect.00046","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Zeig mir erst, dass du trauern kannst.","temperament":["hard"]}
+{"id":"about_victim.grief.deflect.00047","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Was war dir {Opfer} denn wert?","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.grief.deflect.00048","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Frag {Verdaechtiger}, wie sich so ein Verlust anfühlt.","victimKind":["object"]}
+{"id":"about_victim.grief.deflect.00049","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Hast du schon mal ein Tier begraben?","victimKind":["animal"]}
+{"id":"about_victim.grief.deflect.00050","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Wie weint sich’s dort, {Anrede}?","victimKind":["place"]}
+{"id":"about_victim.grief.deflect.00051","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Sieh zu, wie’s {Besitzer} jetzt geht, bitte.","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.deflect.00052","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Meinen Schmerz kennst du. Und den von {Verdaechtiger}?","temperament":["cold"]}
+{"id":"about_victim.grief.deflect.00053","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Musst du auch immer weinen dabei?","tags":["child"]}
+{"id":"about_victim.grief.deflect.00054","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Hat {Verdaechtiger} schon eine Kerze angezündet?","tags":["religious"]}
+{"id":"about_victim.grief.deflect.00055","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Liest du {Verdaechtiger} auch so was Trauriges vor?"}
+{"id":"about_victim.grief.deflect.00056","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Hat {Opfer} dir auch so viel bedeutet?","temperament":["soft"],"victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.grief.deflect.00057","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"{Opfer}? Wie würdest du jetzt noch reden?"}
+{"id":"about_victim.grief.deflect.00058","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Mit {Verdaechtiger} kannst du um die Wette jammern!","temperament":["hard"]}
+{"id":"about_victim.grief.deflect.00059","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Wem weinst du so lang nach?","tags":["old"]}
+{"id":"about_victim.grief.deflect.00060","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Und wie kriegst du {Verdaechtiger} zum Schlucken?","temperament":["sly"]}
+{"id":"about_victim.grief.deflect.00061","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Was würd dir von deinem Kram fehlen?","victimKind":["object"]}
+{"id":"about_victim.grief.deflect.00062","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Was fühlst du, wenn du dort stehst?","victimKind":["place"]}
+{"id":"about_victim.grief.deflect.00063","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Sieh zu, wie {Verdaechtiger} damit fertigwird.","victimKind":["animal"]}
+{"id":"about_victim.grief.deflect.00064","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Wird auch über {Verdaechtiger} so herzlos geredet?","tags":["gossip"]}
+{"id":"about_victim.grief.deflect.00065","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Hör {Verdaechtiger} erst fertig an, ja?","temperament":["soft"]}
+{"id":"about_victim.grief.deflect.00066","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Frag {Besitzer}. Und nimm ein Tuch mit.","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.deflect.00067","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Mit welchem Wort würdest du denn anfangen?"}
+{"id":"about_victim.grief.deflect.00068","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Kriegst du {Verdaechtiger} wieder froh?","temperament":["soft"]}
+{"id":"about_victim.grief.deflect.00069","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Hast du noch ein Stück Taschentuch für {Verdaechtiger}?","tags":["child"]}
+{"id":"about_victim.grief.deflect.00070","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"{Opfer}? An wen erinnert dich das, {Anrede}?"}
+{"id":"about_victim.grief.deflect.00071","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Was tätest du für {Opfer} noch?","victimKind":["human"]}
+{"id":"about_victim.grief.deflect.00072","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Legst du ein gutes Wort oben ein?","tags":["religious"]}
+{"id":"about_victim.grief.deflect.00073","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Was steht bei {Verdaechtiger} unter „Kummer“?","temperament":["cold"]}
+{"id":"about_victim.grief.deflect.00074","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Geh mit deinem langen Gesicht zu {Verdaechtiger}.","temperament":["hard"]}
+{"id":"about_victim.grief.deflect.00075","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Wie viel Trost findest du im Glas?","tags":["drink"]}
+{"id":"about_victim.grief.deflect.00076","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Hast du schon so viel verloren wie ich?","tags":["old"]}
+{"id":"about_victim.grief.deflect.00077","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Kennst du auch so einen traurigen Fleck?","victimKind":["place"]}
+{"id":"about_victim.grief.deflect.00078","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Schätz du mal, was kein Geld ersetzt.","victimKind":["object"],"tags":["money"]}
+{"id":"about_victim.grief.deflect.00079","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Hast du je um Vieh geheult?","victimKind":["animal"]}
+{"id":"about_victim.grief.deflect.00080","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Magst du {Verdaechtiger} was über {Opfer} erzählen?","victimKind":["human"]}
+{"id":"about_victim.grief.deflect.00081","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Tut’s dir auch so leid, wie du sagst?","temperament":["sly"]}
+{"id":"about_victim.grief.deflect.00082","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Kann {Verdaechtiger} das besser sagen als ich?","temperament":["soft"]}
+{"id":"about_victim.grief.deflect.00083","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"{Opfer}? Hat {Verdaechtiger} schon davon gesprochen?"}
+{"id":"about_victim.grief.deflect.00084","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Weißt du noch einen tröstlichen Psalm?","tags":["religious"]}
+{"id":"about_victim.grief.deflect.00085","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Wirst du mir {Verdaechtiger} herschicken? Bitte.","tags":["old"]}
+{"id":"about_victim.grief.deflect.00086","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Erzähl mir, wie {Verdaechtiger} drüber spricht.","tags":["gossip"]}
+{"id":"about_victim.grief.deflect.00087","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Was sagst du jemand, der nicht schlafen kann?"}
+{"id":"about_victim.grief.deflect.00088","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Bring das Elend mal {Verdaechtiger} bei!","temperament":["hard"]}
+{"id":"about_victim.grief.deflect.00089","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Möchtest du {Verdaechtiger} nicht schonen?","temperament":["soft"]}
+{"id":"about_victim.grief.deflect.00090","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Wenn du mit {Besitzer} redest, sei sanft.","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.deflect.00091","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"War dir {Opfer} auch vertraut?","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.grief.deflect.00092","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Geht’s {Verdaechtiger} nur mit Gin besser?","tags":["drink"]}
+{"id":"about_victim.grief.deflect.00093","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"{Opfer}? Warum zittern deine Lippen nicht?"}
+{"id":"about_victim.grief.deflect.00094","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Und du, hättest du noch Worte?","temperament":["soft"]}
+{"id":"about_victim.grief.deflect.00095","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Würdest du mit {Verdaechtiger} ein Vaterunser reden?","tags":["religious"]}
+{"id":"about_victim.grief.deflect.00096","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Wo ist dein Bedauern, {Anrede}?","temperament":["cold"]}
+{"id":"about_victim.grief.deflect.00097","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Kann {Verdaechtiger} mich nachher abholen?","tags":["child"]}
+{"id":"about_victim.grief.deflect.00098","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Du fragst. Was fehlt dir denn daran?"}
+{"id":"about_victim.grief.feign.00044","occasion":"about_victim","feeling":"grief","stance":"feign","text":"{Opfer}? Ich kann den Namen kaum lesen."}
+{"id":"about_victim.grief.feign.00045","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Woran soll mich das erinnern?","temperament":["soft"]}
+{"id":"about_victim.grief.feign.00046","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Sollt ich {Opfer} doch gekannt haben?","victimKind":["human"]}
+{"id":"about_victim.grief.feign.00047","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Verzeih, was war’s für ein Tier?","victimKind":["animal"]}
+{"id":"about_victim.grief.feign.00048","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wie sah das gute Stück denn aus?","victimKind":["object"]}
+{"id":"about_victim.grief.feign.00049","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wo liegt der Ort? Ist so lang her.","victimKind":["place"]}
+{"id":"about_victim.grief.feign.00050","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wer hat da eigentlich was verloren?","temperament":["cold"]}
+{"id":"about_victim.grief.feign.00051","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Warum wein ich, wenn ich’s gar nicht weiß?","tags":["child"]}
+{"id":"about_victim.grief.feign.00052","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Für wen soll ich denn beten?","victimKind":["human"],"tags":["religious"]}
+{"id":"about_victim.grief.feign.00053","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Mir ist ja der Name schon fremd.","tags":["old"]}
+{"id":"about_victim.grief.feign.00054","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Warum hör ich davon erst, wenn alle schon weinen?","tags":["gossip"]}
+{"id":"about_victim.grief.feign.00055","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Hab ich da was nicht verstanden?","temperament":["soft"]}
+{"id":"about_victim.grief.feign.00056","occasion":"about_victim","feeling":"grief","stance":"feign","text":"An {Opfer} kann ich mich kaum … ach.","victimKind":["human"]}
+{"id":"about_victim.grief.feign.00057","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Sag mir, was fehlt {Besitzer} denn jetzt?","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.feign.00058","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ich seh nur noch die Umrisse. Was war’s?","victimKind":["object"]}
+{"id":"about_victim.grief.feign.00059","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Hat sich da was zugetragen? Ach, du liebe Zeit.","victimKind":["place"]}
+{"id":"about_victim.grief.feign.00060","occasion":"about_victim","feeling":"grief","stance":"feign","text":"War das Tier denn lieb?","victimKind":["animal"]}
+{"id":"about_victim.grief.feign.00061","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ich würd ja mittrauern, wenn ich wüsste, warum."}
+{"id":"about_victim.grief.feign.00062","occasion":"about_victim","feeling":"grief","stance":"feign","text":"{Opfer}? Noch mal, und sag’s ganz sacht."}
+{"id":"about_victim.grief.feign.00063","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wie soll ich das noch wissen vor lauter Flennen!","temperament":["hard"]}
+{"id":"about_victim.grief.feign.00064","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Zu viel Trost getrunken, worum ging’s?","tags":["drink"]}
+{"id":"about_victim.grief.feign.00065","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wer hat denn jetzt den Kummer?","temperament":["soft"]}
+{"id":"about_victim.grief.feign.00066","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Für Bedauern fehlt mir jede Kenntnis.","temperament":["cold"]}
+{"id":"about_victim.grief.feign.00067","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Verzeih, kennst du {Opfer} denn gut?","victimKind":["human"]}
+{"id":"about_victim.grief.feign.00068","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wie war die Fürbitte noch?","tags":["religious"]}
+{"id":"about_victim.grief.feign.00069","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Was ist denn überhaupt geschehen?","tags":["old"]}
+{"id":"about_victim.grief.feign.00070","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ich kenn nur die traurigen Geschichten. Welche meinst du?","tags":["child"]}
+{"id":"about_victim.grief.feign.00071","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Was hat mich denn jetzt so getroffen?"}
+{"id":"about_victim.grief.feign.00072","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ist das was, woran ich mich erinnern sollte?","temperament":["soft"]}
+{"id":"about_victim.grief.feign.00073","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Frag noch mal. Mir ist der Name entwischt.","temperament":["soft"]}
+{"id":"about_victim.grief.feign.00074","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ach, {Besitzer} … und was war’s noch?","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.feign.00075","occasion":"about_victim","feeling":"grief","stance":"feign","text":"{Opfer}? Ganz dunkel. Lass mich nachdenken."}
+{"id":"about_victim.grief.feign.00076","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ich hab’s ja noch nicht mal begriffen!","temperament":["hard"]}
+{"id":"about_victim.grief.feign.00077","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wie sah’s dort aus, ehe … ich mein …","victimKind":["place"]}
+{"id":"about_victim.grief.feign.00078","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Hieß das Tierchen denn so?","victimKind":["animal"]}
+{"id":"about_victim.grief.feign.00079","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Sieht man so was sonst wo, {Anrede}?","victimKind":["object"]}
+{"id":"about_victim.grief.feign.00080","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ich weiß da so wenig. So wenig.","temperament":["soft"]}
+{"id":"about_victim.grief.feign.00081","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Soll ich für {Opfer} was fühlen? Ich versteh nicht.","victimKind":["human"]}
+{"id":"about_victim.grief.feign.00082","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Hätt ich besser hingehört, als alle geseufzt haben.","temperament":["sly"]}
+{"id":"about_victim.grief.feign.00083","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Mein Gedächtnis weint sich leer."}
+{"id":"about_victim.grief.feign.00084","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Du bist so still. Hab ich was überhört?","tags":["child"]}
+{"id":"about_victim.grief.feign.00085","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Hat mir Gott den Namen genommen?","tags":["religious"]}
+{"id":"about_victim.grief.feign.00086","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Man vergisst viel. Grad die lieben Dinge.","tags":["old"]}
+{"id":"about_victim.grief.feign.00087","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Heißt’s denn schon, worum getrauert wird?","tags":["gossip"]}
+{"id":"about_victim.grief.feign.00088","occasion":"about_victim","feeling":"grief","stance":"feign","text":"{Opfer}? Hat mir den Namen mal wer gesagt?"}
+{"id":"about_victim.grief.feign.00089","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ich weiß nur, dass ich’s nicht verstehen kann.","temperament":["soft"]}
+{"id":"about_victim.grief.feign.00090","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wie kann ich ein Tier so vergessen?","victimKind":["animal"]}
+{"id":"about_victim.grief.feign.00091","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Was ist noch mal dran gewesen? Entschuldige.","victimKind":["object"]}
+{"id":"about_victim.grief.feign.00092","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Könnt ich dort schon geweint haben?","victimKind":["place"]}
+{"id":"about_victim.grief.feign.00093","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Die Sache ist mir fremd. Zu meinem Leidwesen.","temperament":["cold"]}
+{"id":"about_victim.grief.feign.00094","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Was war mir {Opfer}? Ich such noch danach.","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.grief.feign.00095","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Um {Besitzer} geht’s, stimmt’s? Ach du liebe Zeit.","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.feign.00096","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ich weiß grad noch, dass es wehtut!","temperament":["hard"]}
+{"id":"about_victim.grief.feign.00097","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ich hab die traurige Stelle verpasst.","tags":["child"]}
+{"id":"about_victim.grief.feign.00098","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Nur das Schlucken weiß ich noch."}
+{"id":"about_victim.grief.truth.00044","occasion":"about_victim","feeling":"grief","stance":"truth","text":"{Opfer}? Mir fehlt schon der Klang."}
+{"id":"about_victim.grief.truth.00045","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Bei {Opfer} war mir wie am eigenen Herd.","temperament":["soft"],"victimKind":["human"]}
+{"id":"about_victim.grief.truth.00046","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Für {Opfer} war mir der Weg nie zu weit.","victimKind":["human"]}
+{"id":"about_victim.grief.truth.00047","occasion":"about_victim","feeling":"grief","stance":"truth","text":"An so einem Tier hängt der ganze Tag.","victimKind":["animal"]}
+{"id":"about_victim.grief.truth.00048","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Da greift man noch wochenlang ins Leere.","victimKind":["object"]}
+{"id":"about_victim.grief.truth.00049","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Mir war dort immer ein bisschen besser.","victimKind":["place"]}
+{"id":"about_victim.grief.truth.00050","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich möcht jetzt nicht {Besitzer} sein.","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.truth.00051","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Hat mich härter getroffen, als mir lieb ist.","temperament":["hard"]}
+{"id":"about_victim.grief.truth.00052","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Mir hat’s beim Einschlafen so wehgetan, hier.","tags":["child"]}
+{"id":"about_victim.grief.truth.00053","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Mir wird so oft was lieb. Und dann …","tags":["old"]}
+{"id":"about_victim.grief.truth.00054","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Es trifft mich. Das überrascht mich.","temperament":["cold"]}
+{"id":"about_victim.grief.truth.00055","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich weiß noch, wie’s am Anfang war.","temperament":["soft"]}
+{"id":"about_victim.grief.truth.00056","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Gegen {Opfer} konnt ich schlecht böse bleiben.","victimKind":["human"]}
+{"id":"about_victim.grief.truth.00057","occasion":"about_victim","feeling":"grief","stance":"truth","text":"So ein kleines Leben macht viel Platz, wenn’s aufhört.","victimKind":["animal"]}
+{"id":"about_victim.grief.truth.00058","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Kein Geld der Welt macht das wieder vertraut.","victimKind":["object"],"tags":["money"]}
+{"id":"about_victim.grief.truth.00059","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Da hätt ich gern mal wieder gesessen.","victimKind":["place"]}
+{"id":"about_victim.grief.truth.00060","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich hab eine Kerze mehr auf der Rechnung.","tags":["religious"]}
+{"id":"about_victim.grief.truth.00061","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Mein Brot liegt seitdem unangerührt.","tags":["food"]}
+{"id":"about_victim.grief.truth.00062","occasion":"about_victim","feeling":"grief","stance":"truth","text":"{Opfer} … ich seufz schon wieder."}
+{"id":"about_victim.grief.truth.00063","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Von {Opfer} hab ich mehr gehalten als von mir.","victimKind":["human"]}
+{"id":"about_victim.grief.truth.00064","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Das war mir viel. Ist es noch.","temperament":["soft"]}
+{"id":"about_victim.grief.truth.00065","occasion":"about_victim","feeling":"grief","stance":"truth","text":"An so was gewöhnt man sich nie.","tags":["old"]}
+{"id":"about_victim.grief.truth.00066","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ja, ich hab {Opfer} gerngehabt. Und?","temperament":["hard"],"victimKind":["human"]}
+{"id":"about_victim.grief.truth.00067","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Was das einem fehlen muss.","victimKind":["object"]}
+{"id":"about_victim.grief.truth.00068","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Da könnt ich jetzt die Erde streicheln.","victimKind":["place"]}
+{"id":"about_victim.grief.truth.00069","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ein Tier fragt nicht, wie viel du hast.","victimKind":["animal"]}
+{"id":"about_victim.grief.truth.00070","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Was weh tut, ist das Gewöhnliche.","temperament":["soft"]}
+{"id":"about_victim.grief.truth.00071","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich mag gar nicht hören, was alle sagen.","tags":["gossip"]}
+{"id":"about_victim.grief.truth.00072","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Viel wert, auch mir. Gewesen, mein ich.","temperament":["cold"]}
+{"id":"about_victim.grief.truth.00073","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Bei {Besitzer} wär ich heut gern ein bisschen nützlich.","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.truth.00074","occasion":"about_victim","feeling":"grief","stance":"truth","text":"{Opfer}? Da fehlen mir noch Worte."}
+{"id":"about_victim.grief.truth.00075","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich hab das Schönste dran aufgemalt.","tags":["child"]}
+{"id":"about_victim.grief.truth.00076","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Wenn Beten hilft, hab ich heut viel getan.","tags":["religious"]}
+{"id":"about_victim.grief.truth.00077","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich denk an {Opfer}, sobald der Kessel pfeift.","victimKind":["human"]}
+{"id":"about_victim.grief.truth.00078","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Man wächst an seine paar Sachen an.","victimKind":["object"]}
+{"id":"about_victim.grief.truth.00079","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Alles Leben an dem dünnen Faden. Ach.","victimKind":["animal"]}
+{"id":"about_victim.grief.truth.00080","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Für mich war das da fast daheim.","victimKind":["place"]}
+{"id":"about_victim.grief.truth.00081","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich weiß, ich hätt mehr drauf geben sollen.","temperament":["soft"]}
+{"id":"about_victim.grief.truth.00082","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich geb’s zu, es hat mich umgehauen.","temperament":["hard"]}
+{"id":"about_victim.grief.truth.00083","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Mein Tee schmeckt immer noch nach Salz.","tags":["food"]}
+{"id":"about_victim.grief.truth.00084","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Schon so viele Winter hab ich’s gekannt.","tags":["old"]}
+{"id":"about_victim.grief.truth.00085","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich geb sonst nichts zu, aber das fehlt mir.","temperament":["sly"]}
+{"id":"about_victim.grief.truth.00086","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Mir war nie wohl, wenn’s {Opfer} schlecht ging.","victimKind":["human"]}
+{"id":"about_victim.grief.truth.00087","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Der Kummer wird bleiben. Die Augen trocknen.","temperament":["cold"]}
+{"id":"about_victim.grief.truth.00088","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich denk die ganze Zeit an {Besitzer}.","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.truth.00089","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Erst hab ich bloß dagestanden. Wie blöd.","temperament":["soft"]}
+{"id":"about_victim.grief.truth.00090","occasion":"about_victim","feeling":"grief","stance":"truth","text":"{Opfer}? Ich muss immerzu dran denken."}
+{"id":"about_victim.grief.truth.00091","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich hab {Opfer} nie gesagt, wie gern …","victimKind":["human"]}
+{"id":"about_victim.grief.truth.00092","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Die Hand langt schneller hin, als man denkt.","victimKind":["object"]}
+{"id":"about_victim.grief.truth.00093","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Für ein Vieh heul ich am lautesten.","victimKind":["animal"]}
+{"id":"about_victim.grief.truth.00094","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Man hat nur so wenige gute Orte.","victimKind":["place"]}
+{"id":"about_victim.grief.truth.00095","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Darum bitt ich beim Anzünden um ein Wunder.","tags":["religious"]}
+{"id":"about_victim.grief.truth.00096","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich hab mein Tuch schon ganz vollgeweint.","tags":["child"]}
+{"id":"about_victim.grief.truth.00097","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Mir ist elend deswegen. Mehr nicht.","temperament":["hard"]}
+{"id":"about_victim.grief.truth.00098","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Es fehlt einfach was. Hier drin.","temperament":["soft"]}
+{"id":"about_victim.grief.evade.00044","occasion":"about_victim","feeling":"grief","stance":"evade","text":"{Opfer}? Ich muss den Docht noch kürzen."}
+{"id":"about_victim.grief.evade.00045","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Möchtest du die Lampe runterdrehen?","temperament":["soft"]}
+{"id":"about_victim.grief.evade.00046","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Bei {Opfer} fällt mir mein schwarzer Rock ein.","victimKind":["human"]}
+{"id":"about_victim.grief.evade.00047","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Tiere … ich muss noch Wasser hinstellen.","victimKind":["animal"]}
+{"id":"about_victim.grief.evade.00048","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Die Wege sind heut lang, findest du?","victimKind":["place"]}
+{"id":"about_victim.grief.evade.00049","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Gegenstände, ja. Wo hab ich mein Taschentuch?","victimKind":["object"]}
+{"id":"about_victim.grief.evade.00050","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ich muss noch um eine Kerze bitten.","tags":["religious"]}
+{"id":"about_victim.grief.evade.00051","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Kennst du was gegen geschwollene Lider?","temperament":["cold"]}
+{"id":"about_victim.grief.evade.00052","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Die Schleife geht mir immer wieder auf, siehst du?","tags":["child"]}
+{"id":"about_victim.grief.evade.00053","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wisch mir nicht im Gesicht rum!","temperament":["hard"]}
+{"id":"about_victim.grief.evade.00054","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Seit wann sind die Winter so lang?","tags":["old"]}
+{"id":"about_victim.grief.evade.00055","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ich weiß nicht, was ich heut anziehen soll."}
+{"id":"about_victim.grief.evade.00056","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Hast du von den Veilchen was übrig?","temperament":["soft"]}
+{"id":"about_victim.grief.evade.00057","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Selbst der Torf ist dieses Jahr zu nass.","tags":["moor"]}
+{"id":"about_victim.grief.evade.00058","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Du, soll ich den Tisch schon abräumen?","tags":["food"]}
+{"id":"about_victim.grief.evade.00059","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Was kostet Trost jetzt im Dutzend?","temperament":["sly"],"tags":["money"]}
+{"id":"about_victim.grief.evade.00060","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Bei {Besitzer} muss ich an den langen Winter denken.","victimKind":["animal","place","object"]}
+{"id":"about_victim.grief.evade.00061","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ist noch ein Fingerbreit in der Flasche?","tags":["drink"]}
+{"id":"about_victim.grief.evade.00062","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ich kann den Knopf nicht zumachen.","temperament":["soft"]}
+{"id":"about_victim.grief.evade.00063","occasion":"about_victim","feeling":"grief","stance":"evade","text":"{Opfer} … was hat man denn früher dagegen getan?"}
+{"id":"about_victim.grief.evade.00064","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Das Vaterunser geht mir heute schlecht von den Lippen.","tags":["religious"]}
+{"id":"about_victim.grief.evade.00065","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ich seh mich schon wieder allein beim Feuer."}
+{"id":"about_victim.grief.evade.00066","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wegen {Opfer} … du musst doch auch nach Hause.","victimKind":["human"]}
+{"id":"about_victim.grief.evade.00067","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wird immer so getuschelt, wenn einer weint?","tags":["gossip"]}
+{"id":"about_victim.grief.evade.00068","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Meine Nase wird wund vom Putzen.","tags":["child"]}
+{"id":"about_victim.grief.evade.00069","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Man sollte die Trauerkleider billiger machen.","temperament":["cold"],"tags":["money"]}
+{"id":"about_victim.grief.evade.00070","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Heut bleiben die Läden besser zu."}
+{"id":"about_victim.grief.evade.00071","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Mein Kissen trocknet auf der Leine.","temperament":["soft"]}
+{"id":"about_victim.grief.evade.00072","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Du brauchst keinen Priester zu holen!","temperament":["hard"]}
+{"id":"about_victim.grief.evade.00073","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Von den Wegen redet jeder. Mich friert.","victimKind":["place"]}
+{"id":"about_victim.grief.evade.00074","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wieso müssen Tiere überhaupt sterben?","victimKind":["animal"]}
+{"id":"about_victim.grief.evade.00075","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Was würd ich für ein frisches Tuch geben.","victimKind":["object"]}
+{"id":"about_victim.grief.evade.00076","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Mutter hat immer das Gesicht abgewaschen danach.","tags":["old"]}
+{"id":"about_victim.grief.evade.00077","occasion":"about_victim","feeling":"grief","stance":"evade","text":"{Opfer}? Gibst du mir den Kamm?"}
+{"id":"about_victim.grief.evade.00078","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wie kriegt man Appetit zurück?","tags":["food"]}
+{"id":"about_victim.grief.evade.00079","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Heut hat der Wind so was Einsames.","temperament":["soft"]}
+{"id":"about_victim.grief.evade.00080","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wie war noch mal der Psalm von den Wassern?","tags":["religious"]}
+{"id":"about_victim.grief.evade.00081","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Im Glas siehst du die roten Augen nicht.","tags":["drink"]}
+{"id":"about_victim.grief.evade.00082","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Heut wär mir Zahnweh fast lieber.","tags":["old"]}
+{"id":"about_victim.grief.evade.00083","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wo geht die Sonne hin, wenn alle weinen?","tags":["child"]}
+{"id":"about_victim.grief.evade.00084","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wie viel sind mir die Trauernden schuldig?","temperament":["sly"]}
+{"id":"about_victim.grief.evade.00085","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Lass den Vorhang hängen, tut sonst weh!","temperament":["hard"]}
+{"id":"about_victim.grief.evade.00086","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Sollen wir die Blumen zählen?","temperament":["cold"]}
+{"id":"about_victim.grief.evade.00087","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Der Regen hört auch nie auf."}
+{"id":"about_victim.grief.evade.00088","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Lass mich dir lieber was Heißes machen.","temperament":["soft"]}
+{"id":"about_victim.grief.evade.00089","occasion":"about_victim","feeling":"grief","stance":"evade","text":"{Opfer}? Was beißt denn so in der Luft?"}
+{"id":"about_victim.grief.evade.00090","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Singen hat mir früher geholfen.","tags":["religious"]}
+{"id":"about_victim.grief.evade.00091","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Hält der Kuchen noch bis morgen?","tags":["food"]}
+{"id":"about_victim.grief.evade.00092","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ein bisschen Futter … ach, hast du eigentlich schon gegessen?","victimKind":["animal"]}
+{"id":"about_victim.grief.evade.00093","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ach, {Opfer}! Wer flickt mir das hier?","victimKind":["human"]}
+{"id":"about_victim.grief.evade.00094","occasion":"about_victim","feeling":"grief","stance":"evade","text":"So viel hat man nie, wie man verliert.","victimKind":["object"]}
+{"id":"about_victim.grief.evade.00095","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Lies mir noch mal das mit dem Garten vor.","tags":["child"]}
+{"id":"about_victim.grief.evade.00096","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wenn dir erst mal das Augenlicht nachlässt …","tags":["old"]}
+{"id":"about_victim.grief.evade.00097","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ich mag nicht, dass die Leute mir nachsehen.","tags":["gossip"]}
+{"id":"about_victim.grief.evade.00098","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Wieso bleibt einem beim Weinen die Luft weg?"}
