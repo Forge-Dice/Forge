@@ -84,6 +84,7 @@ export async function buildStandalone(): Promise<string> {
 <style>
 html, body { margin: 0; height: 100%; background: #1c1814; }
 iframe { display: block; width: 100%; height: 100%; border: 0; }
+[hidden] { display: none !important; }
 .boot { display: grid; place-items: center; height: 100%; color: #e9dcc3; font: 18px "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; letter-spacing: .02em; }
 </style>
 </head>

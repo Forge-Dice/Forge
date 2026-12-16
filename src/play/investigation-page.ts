@@ -49,7 +49,31 @@ const STYLE = `
 .ermittlung .person.talking{outline:2px solid #8a2b1f;outline-offset:2px}
 .ermittlung .badge{font-size:.6em;letter-spacing:.08em;text-transform:uppercase;color:#8a2b1f;vertical-align:middle}
 .ermittlung .sell summary{cursor:pointer}
-.ermittlung .grid .person.talking{grid-column:1/-1}
+.ermittlung.desk3{max-width:1800px;margin:0 auto;padding:18px 22px 48px;display:grid;grid-template-columns:minmax(300px,1fr) minmax(440px,1.45fr) minmax(320px,1.05fr);gap:20px;align-items:start}
+.ermittlung .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ermittlung .col > h2{margin:0;color:var(--paper);font:700 22px var(--display);font-variant:small-caps;letter-spacing:.12em;text-align:center}
+.ermittlung .acts{gap:6px}
+.ermittlung .acts .button{padding:5px 11px;font-size:13.5px;min-height:0;line-height:1.3}
+.ermittlung .col-lage .card,.ermittlung .col-akte .card{padding:16px 18px}
+.ermittlung .help summary{cursor:pointer;font-size:.9em}
+.ermittlung .people{display:flex;flex-direction:column;gap:14px}
+.ermittlung .people .person:not(.talking){padding-top:14px;padding-bottom:12px}
+.ermittlung .people .person:not(.talking) h3{font-size:18px}
+.ermittlung .people .person.talking{box-shadow:var(--shadow),inset 0 4px 0 #8a2b1f}
+.ermittlung .card{margin:0}
+.ermittlung .places{padding-left:1.1em}
+.ermittlung .places li{margin:.35em 0}
+.ermittlung .places .button{padding:4px 10px;font-size:13.5px;min-height:0}
+@media (min-width:1180px){
+  .ermittlung .col-lage,.ermittlung .col-akte{position:sticky;top:72px;max-height:calc(100vh - 84px);overflow-y:auto;scrollbar-width:thin;padding-right:4px}
+}
+@media (max-width:1179px){
+  .ermittlung.desk3{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+  .ermittlung .col-akte{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .ermittlung.desk3{grid-template-columns:minmax(0,1fr);padding:12px 10px 36px}
+}
 .ermittlung .talk{list-style:none;padding:0;margin:.8em 0;display:flex;flex-direction:column;gap:.55em}
 .ermittlung .talk li{max-width:85%;padding:.55em .8em;border-radius:12px;line-height:1.45}
 .ermittlung .talk .me{align-self:flex-end;background:rgba(138,43,31,.08);border:1px solid rgba(138,43,31,.35);border-bottom-right-radius:3px}
@@ -82,6 +106,10 @@ const STYLE = `
 .ermittlung .plot{border-left:4px solid #5a3e8a}
 .ermittlung .last{padding:.5em .8em;border-left:3px solid #8a2b1f;background:rgba(255,255,255,.45)}
 `;
+
+// Die Seitenspalten scrollen für sich (Desktop). Beim Neuaufbau nach einer Handlung bleiben sie,
+// wo sie waren: die Stände liegen beim Fenster der Hülle (Einzeldatei) oder gehen verloren (Server).
+const COL_SCROLL = `<script>(function(){var m=document.querySelector("main.desk3");if(!m)return;var box;try{box=window.top;box.__kfCols=box.__kfCols||{};}catch(e){return;}var k=m.dataset.key;var st=box.__kfCols[k]||{};document.querySelectorAll(".col-lage,.col-akte").forEach(function(c){var v=st[c.className];if(v)c.scrollTop=v;c.addEventListener("scroll",function(){st[c.className]=c.scrollTop;box.__kfCols={};box.__kfCols[k]=st;},{passive:true});});})();</script>`;
 
 export type InvestigationPageOptions = {
   readonly seed: number;
@@ -159,7 +187,7 @@ ${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${ne
 ${s.bribe !== null && s.ended === null ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="acts">${btn({ kind: "bribe", accept: true }, "Annehmen (der Fall ist dann vorbei)", false)}${btn({ kind: "bribe", accept: false }, "Verbrennen")}</div>` : ""}
 ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><div class="acts">${GIFTS.map((g) => btn({ kind: "buy", gift: g.id }, `${g.name} (${g.price})`)).join("")}</div>` : ""}
 <div class="acts">${phaseOf(s.t) !== "evening" ? btn({ kind: "wait", until: "evening" }, "Warten bis Abend") : ""}${btn({ kind: "wait", until: "sleep" }, "Schlafen bis 6 Uhr")}${btn({ kind: "drop" }, "Niemanden anklagen")}</div>
-<p class="muted">Jede Handlung kostet Zeit: Frage 30 Min., Druck 45, Suchen 45 bis 120, Spur erklären lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person. Proben (Durchschauen, Einschüchtern, Überreden) würfeln nicht: Sie gelingen, wenn die Lage genug hergibt.</p></section>`;
+<details class="help"><summary class="muted">Wie die Zeit läuft</summary><p class="muted">Jede Handlung kostet Zeit: Frage 30 Min., Druck 45, Suchen 45 bis 120, Spur erklären lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person. Proben (Durchschauen, Einschüchtern, Überreden) würfeln nicht: Sie gelingen, wenn die Lage genug hergibt.</p></details></section>`;
 
   // Orte.
   const places = s.evidence.places
@@ -235,6 +263,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     return `<h4>Spur zeigen (${s.path === "faden" ? 30 - 5 * power(s) : 60} Min.)</h4><div class="acts">${can.map((t) => btn({ kind: "read", trace: t.id, reader: id }, t.text.length > 70 ? `${t.text.slice(0, 67)}…` : t.text)).join("")}</div>`;
   };
   const people = [...s.known]
+    .sort((x, y) => (x === s.talkingTo ? -1 : y === s.talkingTo ? 1 : 0))
     .map((id) => {
       const v = byId.get(id)!;
       const r = s.verhoer.reactions.get(id);
@@ -340,24 +369,29 @@ ${s.moves.length > 0 ? `<p>Züge des Täters:</p><ul>${s.moves.map((m) => `<li>$
   return layout(
     `Ermittlung · Fall ${o.caseIndex} · Run ${o.seed}`,
     `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Startseite</a><div class="case-title"><p class="kicker">Ermittlung · Run ${o.seed} · Fall ${o.caseIndex} · ${escape(PHASE_DE[phaseOf(s.t)])}</p><h1>${escape(o.title)}</h1></div></header>
-<main class="manual village ermittlung">
-<section class="card"><p>${caseLinks} · <a href="${href(o, [])}">Von vorn</a></p></section>
-${head}
-<section class="card"><h2>Orte</h2><ul>${places}</ul></section>
-<section class="card"><h2>Spuren</h2><p class="muted">Eine Spur allein sagt wenig. Wer sich damit auskennt (Schmied beim Hufeisen, Apothekerin beim Gift), sagt dir, was sie bedeutet und auf wen sie passt. Das kostet eine Stunde, und wer den Täter deckt, erklärt sie dir falsch.</p>${traces}</section>
-<h2>Notizbuch</h2>
-<div class="grid">${people}</div>
+<main class="village ermittlung desk3" data-key="${o.seed}:${o.caseIndex}">
+<div class="col col-lage">
+${head.replace('<section class="card">', `<section class="card"><p class="meta">${caseLinks} · <a href="${href(o, [])}">Von vorn</a></p>`)}
+<section class="card"><h2>Orte</h2><ul class="places">${places}</ul></section>
 ${plotCard}
-<section class="card"><h2>Deine Druckmittel</h2>${lev}</section>
 <section class="card"><h2>Sekten</h2><ul>${s.village.sects
     .map((x) => {
       const f = s.favour.get(x.id) ?? 0;
       return `<li><b>${escape(x.name)}</b>: ${escape(BAND_DE[bandOf(f)])}${s.sectsKnown.has(x.id) ? ` · ihr Zeichen: ${escape(x.sign)}` : ""}${f < 0 && s.ended === null ? ` ${btn({ kind: "appease", sect: x.id }, "Gefallen tun (3 Std.)")}` : ""}</li>`;
     })
     .join("")}</ul><p class="muted">Wer ein Mitglied entlarvt, macht sich die Sekte zum Feind und ihre Feinde zu Freunden. Vor einem Mord kommt immer eine Warnung.</p></section>
+</div>
+<div class="col col-talk">
+<h2>Notizbuch</h2>
+<div class="people">${people}</div>
+</div>
+<div class="col col-akte">
+<section class="card"><h2>Spuren</h2><p class="muted">Eine Spur allein sagt wenig. Wer sich damit auskennt (Schmied beim Hufeisen, Apothekerin beim Gift), sagt dir, was sie bedeutet und auf wen sie passt. Das kostet eine Stunde, und wer den Täter deckt, erklärt sie dir falsch.</p>${traces}</section>
+<section class="card"><h2>Deine Druckmittel</h2>${lev}</section>
 <details class="card"><summary><b>Verlauf</b> <span class="muted">(alle Handlungen der Reihe nach)</span></summary>${log}</details>
 ${gm}
-</main>${s.ended !== null ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
+</div>
+</main>${COL_SCROLL}${s.ended !== null ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
     "",
     STYLE,
   );
