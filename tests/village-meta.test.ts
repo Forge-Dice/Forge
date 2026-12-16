@@ -114,6 +114,20 @@ describe("meta progression", () => {
     expect(rich.carried.some((x) => x.includes("Brief des Kreisrichters"))).toBe(true);
   });
 
+  it("lifts the sequence when the investigator acts along the path, and carries it to the next case", () => {
+    const run = generateRun(village, 31, { bank });
+    const [c1, c2] = run.cases;
+    const s = startInvestigation(c1!.before, c1!.cast, bank, { path: "faden" });
+    expect(s.seq).toBe(9);
+    for (const p of s.evidence.places) if (placeOpen(s, p) === null) step(s, { kind: "search", place: p.id });
+    const readable = allTraces(s).filter((t) => s.found.has(t.id) && !s.readings.has(t.id) && t.readBy.length > 0);
+    for (const t of readable.slice(0, 3)) step(s, { kind: "read", trace: t.id, reader: t.readBy[0]! });
+    if (readable.length >= 3 && s.ended === null) expect(s.seq).toBe(8);
+    const next = startInvestigation(c2!.before, c2!.cast, bank, { path: "faden", carry: carryOut(s) });
+    expect(next.seq).toBe(s.seq);
+    expect(next.digest).toBe(s.digest);
+  });
+
   it("lets the rival take an open case on the second evening", () => {
     const run = generateRun(village, 8, { bank });
     const c = run.cases[0]!;

@@ -30,6 +30,9 @@ export const PATHS: readonly PathInfo[] = [
   { id: "uhr", name: "Uhr", title: "Pfad der Uhr", does: "Du ahnst, bis wann der Täter stillhält: seine Frist steht bei der Uhr.", unlock: "Einen Fall noch am ersten Tag richtig gelöst" },
 ];
 
+/** Shown under the paths: every sequence step makes the path's effect stronger. */
+export const SEQUENCE_NOTE = "Jeder Run beginnt auf Sequenz 9. Wer nach seinem Pfad handelt, verdaut den Trank und steigt auf 8 (3 Punkte) und 7 (7 Punkte): die Fähigkeit wird mit jeder Stufe stärker.";
+
 export const START_PATHS: readonly PathId[] = ["laterne", "faden", "echo"];
 
 export const parsePath = (raw: string | null): PathId | null => (PATH_IDS as readonly string[]).includes(raw ?? "") ? (raw as PathId) : null;
