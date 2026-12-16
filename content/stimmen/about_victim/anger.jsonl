@@ -315,7 +315,7 @@
 {"id":"about_victim.anger.lie.00063","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Ich hab mich immer rausgehalten, verflucht!","temperament":["sly"],"tags":["occult"]}
 {"id":"about_victim.anger.lie.00064","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Ich hege keinen Groll gegen {Opfer}. Nicht im Geringsten.","temperament":["cold"],"victimKind":["human"]}
 {"id":"about_victim.anger.lie.00065","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Nie hat mich das berührt, krieg’s in den Schädel!","temperament":["hard"]}
-{"id":"about_victim.anger.lie.00066","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Heilig war mir {Opfer}, beim Teufel!","victimKind":["human"],"tags":["religious"]}
+{"id":"about_victim.anger.lie.00066","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Heilig war mir {Opfer}, beim Teufel!","victimKind":["human"],"tags":["religious"],"victimForm":["m","f"]}
 {"id":"about_victim.anger.lie.00067","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Nie hab ich was davon angerührt, ich schwör doppelt!","victimKind":["animal","object"],"tags":["child"]}
 {"id":"about_victim.anger.lie.00068","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Jeden Winkel kenn ich, besser als du!","victimKind":["place"]}
 {"id":"about_victim.anger.lie.00069","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Von mir aus hätt man das längst wegwerfen können!","victimKind":["object"]}
@@ -348,3 +348,223 @@
 {"id":"about_victim.anger.lie.00096","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Von {Opfer}? So gut wie nichts. Unverschämtheit!","temperament":["cold"],"victimKind":["human"]}
 {"id":"about_victim.anger.lie.00097","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Nie was davon gewusst, bei Himmel und Hölle!","tags":["religious"]}
 {"id":"about_victim.anger.lie.00098","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Das war mir immer schon scheißegal!","tags":["crude"]}
+{"id":"about_victim.anger.deflect.00044","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"{Opfer}? Warum knöpfst du dir {Verdaechtiger} nicht vor?"}
+{"id":"about_victim.anger.deflect.00045","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Nimm {Verdaechtiger} ins Gebet, verdammt!","temperament":["hard"],"tags":["crude","religious"]}
+{"id":"about_victim.anger.deflect.00046","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Was hast du denn für {Opfer} getan?","victimKind":["human"]}
+{"id":"about_victim.anger.deflect.00047","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Schau dir den Ort gefälligst selber an!","victimKind":["place"]}
+{"id":"about_victim.anger.deflect.00048","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Kümmerst du dich jetzt auf einmal um Tiere?","victimKind":["animal"]}
+{"id":"about_victim.anger.deflect.00049","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Frag {Verdaechtiger}, wo der Wert daran sein soll!","victimKind":["object"]}
+{"id":"about_victim.anger.deflect.00050","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Schau {Besitzer} ins Gesicht, wenn du kannst!","victimKind":["animal","place","object"]}
+{"id":"about_victim.anger.deflect.00051","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Was ist mit deiner Verantwortung?","temperament":["cold"]}
+{"id":"about_victim.anger.deflect.00052","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Warum trittst du bei {Verdaechtiger} in jeden Scheiß!","tags":["crude"]}
+{"id":"about_victim.anger.deflect.00053","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Und was glaubt {Verdaechtiger}, wer du bist?","tags":["child"]}
+{"id":"about_victim.anger.deflect.00054","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Hol {Verdaechtiger} vor den Richterstuhl!","tags":["religious"]}
+{"id":"about_victim.anger.deflect.00055","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Frag {Verdaechtiger}! Ich bin nicht dein Sprachrohr!","temperament":["hard"]}
+{"id":"about_victim.anger.deflect.00056","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Und was weißt du? Raus damit!"}
+{"id":"about_victim.anger.deflect.00057","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Hör auf, {Verdaechtiger} den Klatsch abzukaufen!","tags":["gossip"]}
+{"id":"about_victim.anger.deflect.00058","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Warum muss ich sagen, was {Verdaechtiger} meint?","temperament":["soft"]}
+{"id":"about_victim.anger.deflect.00059","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"{Opfer}? Traust du dich nicht zu {Verdaechtiger}?"}
+{"id":"about_victim.anger.deflect.00060","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Wer bist du, so über {Opfer} zu reden?","victimKind":["human"]}
+{"id":"about_victim.anger.deflect.00061","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Was leistet {Verdaechtiger} eigentlich für die Gemeinde?","tags":["old"]}
+{"id":"about_victim.anger.deflect.00062","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Lass {Verdaechtiger} Farbe bekennen.","temperament":["cold"]}
+{"id":"about_victim.anger.deflect.00063","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Dein eigener Dreck interessiert mich mehr!","temperament":["hard"],"tags":["crude"]}
+{"id":"about_victim.anger.deflect.00064","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Wie oft warst du denn dort, he?","victimKind":["place"]}
+{"id":"about_victim.anger.deflect.00065","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Hält {Verdaechtiger} dich so kurz?","temperament":["sly"]}
+{"id":"about_victim.anger.deflect.00066","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Ich will deine Schätzung hören, los!","victimKind":["object"]}
+{"id":"about_victim.anger.deflect.00067","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Was weißt du schon von Vieh!","victimKind":["animal"]}
+{"id":"about_victim.anger.deflect.00068","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Verlang von {Besitzer} mal so eine Antwort!","victimKind":["animal","place","object"]}
+{"id":"about_victim.anger.deflect.00069","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Was flüsterst du {Verdaechtiger} eigentlich zu?","tags":["gossip"]}
+{"id":"about_victim.anger.deflect.00070","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Jetzt spuckst du aus, was du weißt!","temperament":["hard"]}
+{"id":"about_victim.anger.deflect.00071","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Geh und lies {Verdaechtiger} die Leviten!","tags":["religious"]}
+{"id":"about_victim.anger.deflect.00072","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Du hast überhaupt nicht lieb gefragt!","tags":["child"]}
+{"id":"about_victim.anger.deflect.00073","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Deine Meinung zu {Verdaechtiger} fehlt mir noch.","temperament":["cold"]}
+{"id":"about_victim.anger.deflect.00074","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"{Opfer}? Warum fehlt {Verdaechtiger} in deinem Buch?"}
+{"id":"about_victim.anger.deflect.00075","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Wie wär’s, du bezahlst {Verdaechtiger} fürs Petzen!","temperament":["sly"],"tags":["money"]}
+{"id":"about_victim.anger.deflect.00076","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Reiß {Verdaechtiger} mal aus der Gemütlichkeit!"}
+{"id":"about_victim.anger.deflect.00077","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Warum soll ich dir {Opfer} erklären? Frag {Verdaechtiger}!","victimKind":["human"]}
+{"id":"about_victim.anger.deflect.00078","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Schau in den Spiegel, da hast du Arbeit!","temperament":["hard"]}
+{"id":"about_victim.anger.deflect.00079","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Geh {Verdaechtiger} auf den Sack!","tags":["crude"]}
+{"id":"about_victim.anger.deflect.00080","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Hast du {Verdaechtiger} das auch so rotzfrech hingeworfen?","tags":["old","crude"]}
+{"id":"about_victim.anger.deflect.00081","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Du gibst mir erst deinen Bericht.","temperament":["cold"]}
+{"id":"about_victim.anger.deflect.00082","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Wann gesteht {Verdaechtiger} endlich mal was?","tags":["religious"]}
+{"id":"about_victim.anger.deflect.00083","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Geh {Verdaechtiger} nach, wenn du den Weg findest!","victimKind":["place"]}
+{"id":"about_victim.anger.deflect.00084","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Warum ist dir das jetzt so wichtig?","temperament":["soft"]}
+{"id":"about_victim.anger.deflect.00085","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"{Opfer}? Lass das {Verdaechtiger} mal hören!"}
+{"id":"about_victim.anger.deflect.00086","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Was ist deine verfluchte Meinung dazu?","temperament":["hard"],"tags":["occult"]}
+{"id":"about_victim.anger.deflect.00087","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Wer horcht {Verdaechtiger} aus? Du bestimmt nicht!","tags":["gossip"]}
+{"id":"about_victim.anger.deflect.00088","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Mach {Besitzer} die Hölle heiß, los!","victimKind":["animal","place","object"],"tags":["religious"]}
+{"id":"about_victim.anger.deflect.00089","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Frag {Verdaechtiger}, was das Zeug taugt!","victimKind":["object"]}
+{"id":"about_victim.anger.deflect.00090","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Du würdest doch kein Tier durchbringen!","victimKind":["animal"]}
+{"id":"about_victim.anger.deflect.00091","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Hat dich {Verdaechtiger} zum Laufburschen gemacht?","temperament":["sly"]}
+{"id":"about_victim.anger.deflect.00092","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Schämst du dich denn kein bisschen?","temperament":["hard"]}
+{"id":"about_victim.anger.deflect.00093","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Sag {Verdaechtiger}, ich will das auch wissen!","tags":["child"]}
+{"id":"about_victim.anger.deflect.00094","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Du hast {Verdaechtiger} immer noch nicht befragt?","temperament":["cold"]}
+{"id":"about_victim.anger.deflect.00095","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"{Opfer}? Erklär mir erst, was du versteckst!"}
+{"id":"about_victim.anger.deflect.00096","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Mit {Verdaechtiger} kannst du über fremde Leute herziehen!","tags":["gossip"]}
+{"id":"about_victim.anger.deflect.00097","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Was {Verdaechtiger} dazu sagt, will ich verdammt noch mal wissen!","tags":["crude"]}
+{"id":"about_victim.anger.deflect.00098","occasion":"about_victim","feeling":"anger","stance":"deflect","text":"Was scheust du dich, {Verdaechtiger} nach {Opfer} zu fragen?","victimKind":["human"]}
+{"id":"about_victim.anger.feign.00044","occasion":"about_victim","feeling":"anger","stance":"feign","text":"{Opfer}? Sprich deutlicher, verdammt!","tags":["crude"]}
+{"id":"about_victim.anger.feign.00045","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was soll das denn schon wieder sein!","temperament":["hard"]}
+{"id":"about_victim.anger.feign.00046","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Wer zum Teufel ist eigentlich {Opfer}?","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.anger.feign.00047","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Seh ich aus wie ein Viehdoktor?","victimKind":["animal"]}
+{"id":"about_victim.anger.feign.00048","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was soll ich mit dem Ding anfangen?","victimKind":["object"]}
+{"id":"about_victim.anger.feign.00049","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Soll ich wissen, wo jeder Dreckfleck liegt?","victimKind":["place"]}
+{"id":"about_victim.anger.feign.00050","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Nie gehört. Muss man den Unsinn kennen?","temperament":["cold"]}
+{"id":"about_victim.anger.feign.00051","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Das blöde Wort hast du doch erfunden!","tags":["child"]}
+{"id":"about_victim.anger.feign.00052","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Soll ich alles wissen außer dem Jüngsten Tag?","tags":["religious"]}
+{"id":"about_victim.anger.feign.00053","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Weiß jetzt jedes Waschweib mehr als ich?","tags":["gossip"]}
+{"id":"about_victim.anger.feign.00054","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Wer merkt sich denn so einen Dreck!","tags":["crude"]}
+{"id":"about_victim.anger.feign.00055","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was will {Besitzer} schon wieder von mir?","victimKind":["animal","place","object"]}
+{"id":"about_victim.anger.feign.00056","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Welches faule Ei meinst du jetzt?","temperament":["hard"],"tags":["food"]}
+{"id":"about_victim.anger.feign.00057","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Wie soll ich wissen, was du meinst!","temperament":["soft"]}
+{"id":"about_victim.anger.feign.00058","occasion":"about_victim","feeling":"anger","stance":"feign","text":"{Opfer}? Wird das eine neue Schikane?"}
+{"id":"about_victim.anger.feign.00059","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was hab ich denn mit {Opfer} zu schaffen?","victimKind":["human"]}
+{"id":"about_victim.anger.feign.00060","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Mir nennt keiner alle Viecher beim Namen!","victimKind":["animal"]}
+{"id":"about_victim.anger.feign.00061","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Wie kommst du auf den Ort? Wo überhaupt?","victimKind":["place"]}
+{"id":"about_victim.anger.feign.00062","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was ist das für ein Krempel, he?","victimKind":["object"]}
+{"id":"about_victim.anger.feign.00063","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Mir geht schon die Brille hoch. Was soll’s sein?","tags":["old"]}
+{"id":"about_victim.anger.feign.00064","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Ich hab nicht zugehört, na und?","tags":["child"]}
+{"id":"about_victim.anger.feign.00065","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Erklär dich endlich. Ich versteh kein Wort.","temperament":["cold"]}
+{"id":"about_victim.anger.feign.00066","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Du redest, als müsste ich’s wissen!","temperament":["hard"]}
+{"id":"about_victim.anger.feign.00067","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was faselst du für einen Scheiß zusammen?","tags":["crude"]}
+{"id":"about_victim.anger.feign.00068","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Wie oft hab ich {Opfer} überhaupt gesehen, he?","victimKind":["human"]}
+{"id":"about_victim.anger.feign.00069","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Himmel, du nennst das eine Erklärung?","tags":["religious"]}
+{"id":"about_victim.anger.feign.00070","occasion":"about_victim","feeling":"anger","stance":"feign","text":"{Opfer}? Ist das ein Fluch oder was?","tags":["occult"]}
+{"id":"about_victim.anger.feign.00071","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was weiß ich von dem Viehzeugs!","victimKind":["animal"]}
+{"id":"about_victim.anger.feign.00072","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Keiner sagt mir was, und jetzt soll ich …","temperament":["soft"]}
+{"id":"about_victim.anger.feign.00073","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Soll ich daraus schlau werden? Mit welchen Ohren?","temperament":["sly"]}
+{"id":"about_victim.anger.feign.00074","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Woher denn? Ich sitz nicht dauernd beim Tratsch!","tags":["gossip"]}
+{"id":"about_victim.anger.feign.00075","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was für ein Ding denn, zum Henker!","victimKind":["object"]}
+{"id":"about_victim.anger.feign.00076","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Den Weg dahin soll ich kennen? Wieso!","victimKind":["place"]}
+{"id":"about_victim.anger.feign.00077","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Du verwechselst Kenntnis mit Geduld. Beides fehlt.","temperament":["cold"]}
+{"id":"about_victim.anger.feign.00078","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Worüber beklagt sich {Besitzer} jetzt schon wieder?","victimKind":["animal","place","object"]}
+{"id":"about_victim.anger.feign.00079","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Kenn ich den ganzen Misthaufen hier?","temperament":["hard"]}
+{"id":"about_victim.anger.feign.00080","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Vergessen, Mensch! Vergessen darf man wohl!","tags":["old"]}
+{"id":"about_victim.anger.feign.00081","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Wieso wisst ihr immer alles und ich nie?","tags":["child"]}
+{"id":"about_victim.anger.feign.00082","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was, an {Opfer} soll ich mich erinnern?","victimKind":["human"]}
+{"id":"about_victim.anger.feign.00083","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Hab ich da wieder beim Essen was verpasst?","tags":["food"]}
+{"id":"about_victim.anger.feign.00084","occasion":"about_victim","feeling":"anger","stance":"feign","text":"{Opfer}? Was redest du auf einmal für Zeug?"}
+{"id":"about_victim.anger.feign.00085","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Weiß ich’s? Seh ich aus wie ein Prophet?","tags":["religious"]}
+{"id":"about_victim.anger.feign.00086","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Ich kapier den ganzen Dreck nicht!","tags":["crude"]}
+{"id":"about_victim.anger.feign.00087","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Das soll hier jeder kennen? Lächerlich!"}
+{"id":"about_victim.anger.feign.00088","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Hier hat ja jeder Mistplatz einen Namen! Welcher?","victimKind":["place"]}
+{"id":"about_victim.anger.feign.00089","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Wie soll ich die Tiere auseinanderhalten, he?","victimKind":["animal"]}
+{"id":"about_victim.anger.feign.00090","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Soll ich’s riechen, was daran besonders ist?","victimKind":["object"]}
+{"id":"about_victim.anger.feign.00091","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was hat der Name zu bedeuten, los!","temperament":["hard"]}
+{"id":"about_victim.anger.feign.00092","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Ist das eine Fangfrage? Noch eine?","temperament":["sly"]}
+{"id":"about_victim.anger.feign.00093","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Worauf spielst du an? Ich warte.","temperament":["cold"]}
+{"id":"about_victim.anger.feign.00094","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Wessen Brot ess ich, dass ich {Opfer} kennen soll?","victimKind":["human"],"tags":["food"]}
+{"id":"about_victim.anger.feign.00095","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Was hab ich mit dem Eigentum von {Besitzer} zu tun!","victimKind":["animal","place","object"]}
+{"id":"about_victim.anger.feign.00096","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Steht das im Dorfklatsch? Dann kenn ich’s nicht!","tags":["gossip"]}
+{"id":"about_victim.anger.feign.00097","occasion":"about_victim","feeling":"anger","stance":"feign","text":"Sag das mit normalen Worten!","tags":["child"]}
+{"id":"about_victim.anger.feign.00098","occasion":"about_victim","feeling":"anger","stance":"feign","text":"{Opfer}? Das soll mir jetzt was sagen!"}
+{"id":"about_victim.anger.truth.00044","occasion":"about_victim","feeling":"anger","stance":"truth","text":"{Opfer}? Komm mir nicht mit Trost!"}
+{"id":"about_victim.anger.truth.00045","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Auf {Opfer} hab ich große Stücke gehalten, verdammt!","temperament":["hard"],"victimKind":["human"],"tags":["crude"]}
+{"id":"about_victim.anger.truth.00046","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Da steckt doch Arbeit drin, Mensch!","victimKind":["object"]}
+{"id":"about_victim.anger.truth.00047","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Nicht mal so ein Fleck ist sicher!","victimKind":["place"]}
+{"id":"about_victim.anger.truth.00048","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Am Tier vergreift man sich nicht!","victimKind":["animal"]}
+{"id":"about_victim.anger.truth.00049","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Was muss {Besitzer} sich noch bieten lassen?","victimKind":["animal","place","object"]}
+{"id":"about_victim.anger.truth.00050","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Das Empörende ist die Selbstverständlichkeit hier.","temperament":["cold"]}
+{"id":"about_victim.anger.truth.00051","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Das soll einer seinem Schöpfer erklären!","tags":["religious"]}
+{"id":"about_victim.anger.truth.00052","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Ich find das gemein, richtig fies!","tags":["child"]}
+{"id":"about_victim.anger.truth.00053","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Mich packt’s jedes Mal, wenn ich’s hör!","temperament":["hard"]}
+{"id":"about_victim.anger.truth.00054","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Und dann zerreißt sich alles das Maul!","tags":["crude","gossip"]}
+{"id":"about_victim.anger.truth.00055","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Ich lass mir {Opfer} nicht schlechtmachen!","victimKind":["human"]}
+{"id":"about_victim.anger.truth.00056","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Was da an Herzblut dranhängt, du Ochse!","victimKind":["object"]}
+{"id":"about_victim.anger.truth.00057","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Glaubst du, Tiere haben kein Recht?","victimKind":["animal"]}
+{"id":"about_victim.anger.truth.00058","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Da hat der Mensch noch Anstand zu haben!","victimKind":["place"]}
+{"id":"about_victim.anger.truth.00059","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Es war mir lieb, reicht dir das jetzt?","temperament":["soft"]}
+{"id":"about_victim.anger.truth.00060","occasion":"about_victim","feeling":"anger","stance":"truth","text":"So was tut man nicht! Zu keiner Zeit!","tags":["old"]}
+{"id":"about_victim.anger.truth.00061","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Wer das kleinredet, hat Scheiße im Kopf!","tags":["crude"]}
+{"id":"about_victim.anger.truth.00062","occasion":"about_victim","feeling":"anger","stance":"truth","text":"{Opfer}? Mir kocht die Galle hoch."}
+{"id":"about_victim.anger.truth.00063","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Das ist der Punkt, an dem ich hässlich werde.","temperament":["cold"]}
+{"id":"about_victim.anger.truth.00064","occasion":"about_victim","feeling":"anger","stance":"truth","text":"An {Opfer} mochte ich längst nicht alles. Aber das!","victimKind":["human"]}
+{"id":"about_victim.anger.truth.00065","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Was wissen die andern, was mir dran lag!","temperament":["hard"]}
+{"id":"about_victim.anger.truth.00066","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Sogar mir langt’s! Frag dich mal, wie’s {Besitzer} geht!","victimKind":["animal","place","object"]}
+{"id":"about_victim.anger.truth.00067","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Manchmal wünsch ich mir ein Amt. Bei sowas!","temperament":["sly"]}
+{"id":"about_victim.anger.truth.00068","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Von wegen wertlos! Wehe, noch so ein Wort!","victimKind":["object"],"tags":["threat"]}
+{"id":"about_victim.anger.truth.00069","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Gehört verdammt viel dazu, so einen Ort zu verderben!","victimKind":["place"],"tags":["crude"]}
+{"id":"about_victim.anger.truth.00070","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Schon wenn ich jetzt ein Tier seh, knirschen mir die Zähne!","victimKind":["animal"]}
+{"id":"about_victim.anger.truth.00071","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Meine Achtung vor {Opfer} lass ich mir nicht nehmen!","victimKind":["human"]}
+{"id":"about_victim.anger.truth.00072","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Geredet wird genug! Ich hab’s satt!","tags":["gossip"]}
+{"id":"about_victim.anger.truth.00073","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Seit ich’s weiß, beiß ich Löffel krumm!","tags":["food"]}
+{"id":"about_victim.anger.truth.00074","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Da muss die Wache ran, und zwar flink!","temperament":["hard"]}
+{"id":"about_victim.anger.truth.00075","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Über sowas kann ich nicht leise reden!","temperament":["soft"]}
+{"id":"about_victim.anger.truth.00076","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Wenn ich dran denk, tret ich Steine weg!","tags":["child"]}
+{"id":"about_victim.anger.truth.00077","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Mir war {Opfer} heilig genug!","victimKind":["human"],"tags":["religious"],"victimForm":["m","f"]}
+{"id":"about_victim.anger.truth.00078","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Das Maß ist voll, seit ich davon weiß.","temperament":["cold"]}
+{"id":"about_victim.anger.truth.00079","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Selbst am Vieh muss man sich vergreifen!","victimKind":["animal"]}
+{"id":"about_victim.anger.truth.00080","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Erst schwatzen sie von Eigentum, dann das!","victimKind":["object"]}
+{"id":"about_victim.anger.truth.00081","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Ich mochte da sein. Was soll jetzt werden!","victimKind":["place"]}
+{"id":"about_victim.anger.truth.00082","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Sogar im Bett ball ich die Fäuste!","temperament":["hard"]}
+{"id":"about_victim.anger.truth.00083","occasion":"about_victim","feeling":"anger","stance":"truth","text":"{Opfer}? Mir dreht sich alles um vor Ärger!"}
+{"id":"about_victim.anger.truth.00084","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Meine alten Beine zittern noch davon!","tags":["old"]}
+{"id":"about_victim.anger.truth.00085","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Ich hätt was tun sollen, zum Teufel!","temperament":["soft"]}
+{"id":"about_victim.anger.truth.00086","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Es geht mir dreckig damit, wenn du’s wissen willst!","tags":["crude"]}
+{"id":"about_victim.anger.truth.00087","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Was mit {Opfer} ist, geht mich sehr wohl was an!","victimKind":["human"]}
+{"id":"about_victim.anger.truth.00088","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Ich steh zu {Besitzer}! Hast du gehört?","victimKind":["animal","place","object"]}
+{"id":"about_victim.anger.truth.00089","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Ich würd den halben Ort zusammenbrüllen deswegen!","temperament":["hard"]}
+{"id":"about_victim.anger.truth.00090","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Ich rechne da mit einem Strafgericht!","tags":["religious"]}
+{"id":"about_victim.anger.truth.00091","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Ich kann {Opfer} leiden. Ist das verboten?","victimKind":["human"]}
+{"id":"about_victim.anger.truth.00092","occasion":"about_victim","feeling":"anger","stance":"truth","text":"„Bloß ein Tier“ will ich nie mehr hören!","victimKind":["animal"]}
+{"id":"about_victim.anger.truth.00093","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Wer hat Respekt vor fremdem Gut? Keiner!","victimKind":["object"]}
+{"id":"about_victim.anger.truth.00094","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Für mich war das der letzte ruhige Fleck!","victimKind":["place"]}
+{"id":"about_victim.anger.truth.00095","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Ich werd mir merken, wer jetzt grinst.","temperament":["cold"],"tags":["laugh"]}
+{"id":"about_victim.anger.truth.00096","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Man redet schon zu viel darüber, verdammt!","tags":["crude","gossip"]}
+{"id":"about_victim.anger.truth.00097","occasion":"about_victim","feeling":"anger","stance":"truth","text":"Das gehört verboten, zweimal verboten!","tags":["child"]}
+{"id":"about_victim.anger.truth.00098","occasion":"about_victim","feeling":"anger","stance":"truth","text":"{Opfer}? Mach endlich was gegen diese Schweinerei!"}
+{"id":"about_victim.anger.evade.00044","occasion":"about_victim","feeling":"anger","stance":"evade","text":"{Opfer}? Was stapfst du mir da rein!"}
+{"id":"about_victim.anger.evade.00045","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Zieh die dreckigen Stiefel aus!","temperament":["hard"]}
+{"id":"about_victim.anger.evade.00046","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Viecher! Hast du die Fliegen gezählt hier?","victimKind":["animal"]}
+{"id":"about_victim.anger.evade.00047","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Die Wege gehören geflickt, verdammt noch mal!","victimKind":["place"],"tags":["crude"]}
+{"id":"about_victim.anger.evade.00048","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Wo ist mein verdammtes Werkzeug schon wieder!","victimKind":["object"],"tags":["crude"]}
+{"id":"about_victim.anger.evade.00049","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Von {Opfer} reden! Und wer zahlt die Pacht?","victimKind":["human"],"tags":["money"]}
+{"id":"about_victim.anger.evade.00050","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Ich hab noch nicht mal Pause gehabt!","tags":["child"]}
+{"id":"about_victim.anger.evade.00051","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Wie lang beten die da eigentlich!","tags":["religious"]}
+{"id":"about_victim.anger.evade.00052","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Du bist mir entschieden zu laut.","temperament":["cold"]}
+{"id":"about_victim.anger.evade.00053","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Wer hat uns jetzt schon wieder vor die Tür geschissen?","tags":["crude"]}
+{"id":"about_victim.anger.evade.00054","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Lauter Gichtwetter, und du hältst mich auf!","tags":["old"]}
+{"id":"about_victim.anger.evade.00055","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Schau dir den kaputten Rand an!"}
+{"id":"about_victim.anger.evade.00056","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Lass mich doch endlich den Faden finden!","temperament":["soft"]}
+{"id":"about_victim.anger.evade.00057","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Der Ofen geht mir aus, Mensch!","temperament":["hard"]}
+{"id":"about_victim.anger.evade.00058","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Wer hat mir das Bier warm hingestellt?","tags":["drink"]}
+{"id":"about_victim.anger.evade.00059","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Willst du den Lehm in der Tasche mitnehmen?","temperament":["sly"]}
+{"id":"about_victim.anger.evade.00060","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Wer hat wieder am Käse genagt!","tags":["food"]}
+{"id":"about_victim.anger.evade.00061","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Warum glotzen die Weiber alle hierher?","tags":["gossip"]}
+{"id":"about_victim.anger.evade.00062","occasion":"about_victim","feeling":"anger","stance":"evade","text":"{Opfer}? Nimm den Stift aus dem Mund!"}
+{"id":"about_victim.anger.evade.00063","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Du bist gar nicht dran mit Reden!","tags":["child"]}
+{"id":"about_victim.anger.evade.00064","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Dein Betragen bei Tisch ist kläglich.","temperament":["cold"]}
+{"id":"about_victim.anger.evade.00065","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Nichts als nasser Torf im Haus!","tags":["moor"]}
+{"id":"about_victim.anger.evade.00066","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Zu {Opfer}? Was ist mit dem Licht hier?","victimKind":["human"]}
+{"id":"about_victim.anger.evade.00067","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Bei {Besitzer} denk ich an den Mietzins. Schweinerei!","victimKind":["animal","place","object"],"tags":["money"]}
+{"id":"about_victim.anger.evade.00068","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Wer knallt die Kirchentür immer so zu?","tags":["religious"]}
+{"id":"about_victim.anger.evade.00069","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Deine Mantelschöße in meiner Wäsche!"}
+{"id":"about_victim.anger.evade.00070","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Hör auf, mir die Bude vollzufurzen!","tags":["crude"]}
+{"id":"about_victim.anger.evade.00071","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Die Bank ist zum Sitzen, nicht zum Trampeln!","temperament":["hard"]}
+{"id":"about_victim.anger.evade.00072","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Ich hab noch eine Rechnung mit den Großen offen!","tags":["child"]}
+{"id":"about_victim.anger.evade.00073","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Deine Manieren kannst du von Grund auf erneuern.","temperament":["cold"]}
+{"id":"about_victim.anger.evade.00074","occasion":"about_victim","feeling":"anger","stance":"evade","text":"{Opfer}? Schaff mir die Gaffer vom Hals!"}
+{"id":"about_victim.anger.evade.00075","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Die Jugend macht ja nur noch Lärm!","tags":["old"]}
+{"id":"about_victim.anger.evade.00076","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Ich kann so nicht mal meine Naht fertig machen!","temperament":["soft"]}
+{"id":"about_victim.anger.evade.00077","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Apropos Dinge, wo ist meine Bürste!","victimKind":["object"]}
+{"id":"about_victim.anger.evade.00078","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Ich seh schon mehr Dreck als Pflaster hier!","victimKind":["place"],"tags":["crude"]}
+{"id":"about_victim.anger.evade.00079","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Was mich die verdammten Flöhe jucken!","victimKind":["animal"],"tags":["crude"]}
+{"id":"about_victim.anger.evade.00080","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Von wegen Fragen, was soll der Durchzug!","temperament":["hard"]}
+{"id":"about_victim.anger.evade.00081","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Willst du mir die gute Butter verderben?","tags":["food"]}
+{"id":"about_victim.anger.evade.00082","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Jeder Schluck Gin wird teurer!","tags":["drink"]}
+{"id":"about_victim.anger.evade.00083","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Hast du nie vom Briefgeheimnis gehört?","tags":["gossip"]}
+{"id":"about_victim.anger.evade.00084","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Ich brauch die Hand noch zum Arbeiten!"}
+{"id":"about_victim.anger.evade.00085","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Die Uhr gehört da nicht hin.","temperament":["cold"]}
+{"id":"about_victim.anger.evade.00086","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Geh vom Fenster weg oder ich schmeiß dich raus!","tags":["threat"]}
+{"id":"about_victim.anger.evade.00087","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Ich soll immer das Wasser schleppen!","tags":["child"]}
+{"id":"about_victim.anger.evade.00088","occasion":"about_victim","feeling":"anger","stance":"evade","text":"{Opfer}? Spinnst du, das brennt mir an!"}
+{"id":"about_victim.anger.evade.00089","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Wie viel sollen wir der Kirche noch geben?","tags":["religious"]}
+{"id":"about_victim.anger.evade.00090","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Jetzt sieh dir mal die Schlamperei an!","temperament":["hard"]}
+{"id":"about_victim.anger.evade.00091","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Willst du noch meinen Sonntag verpfuschen?","temperament":["sly"]}
+{"id":"about_victim.anger.evade.00092","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Muss hier denn alles leer liegen?","temperament":["soft"]}
+{"id":"about_victim.anger.evade.00093","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Meine Augen vertragen den ganzen Qualm nicht!","tags":["old"]}
+{"id":"about_victim.anger.evade.00094","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Für Moorwasser zahl ich keine Abgabe!","tags":["money","moor","occult"]}
+{"id":"about_victim.anger.evade.00095","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Hört das Scheppern in diesem Scheißhaus nie auf!","tags":["crude"]}
+{"id":"about_victim.anger.evade.00096","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Weg mit der Asche!"}
+{"id":"about_victim.anger.evade.00097","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Ich hör die Tratschschnäbel schon rufen!","tags":["gossip"]}
+{"id":"about_victim.anger.evade.00098","occasion":"about_victim","feeling":"anger","stance":"evade","text":"Hast du mal meinen Lohn gesehen, du Pfeife?","temperament":["hard"],"tags":["money"]}
