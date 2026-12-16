@@ -1,4 +1,5 @@
 import { COURT_DE } from "./trial.ts";
+import { PLAN } from "./plot.ts";
 import type { InvestigationState } from "./investigation.ts";
 import { PATHS, RANKS, RIVALS, START_PATHS } from "./paths.ts";
 
@@ -42,6 +43,11 @@ export type CaseRecord = {
   readonly text: string;
   /** Link to the next case of the run with all earlier action lists (null after the last case or death). */
   readonly next: string | null;
+  /** Hauptakte: fragments found so far in the run, the finale (last case only) and, once over, the mastermind and plan. */
+  readonly fragments?: number;
+  readonly finale?: "prevented" | "happened" | null;
+  readonly plotSect?: string | null;
+  readonly plan?: string | null;
 };
 
 /** What one finished case leaves for the meta progression. */
@@ -98,6 +104,10 @@ export function caseRecord(s: InvestigationState, info: { seed: number; caseInde
     runOver: s.ended?.kind === "murdered",
     text: s.ended?.text ?? "",
     next: s.ended?.kind === "murdered" ? null : info.next,
+    fragments: s.plotFound.length,
+    finale: s.finale,
+    plotSect: s.finale !== null && s.plot !== null ? (s.village.sects.find((x) => x.id === s.plot!.sect)?.name ?? null) : null,
+    plan: s.finale !== null && s.plot !== null ? (PLAN[s.plot.sect] ?? null) : null,
   };
 }
 
@@ -138,6 +148,7 @@ function derive(store,data){
       if(r.kind==="fled"||r.kind==="mob"||r.kind==="deal")p-=1;
       if(r.kind==="murdered")p-=2;
       if(r.kind==="rival")p-=1;
+      if(r.finale==="prevented")p+=3;if(r.finale==="happened")p-=1;
       tot.gifts+=r.gifts;tot.reads+=r.reads;tot.searches+=r.searches;tot.sold+=r.sold;
       if(r.deal)tot.deal=true;if(r.survivedAttack)tot.attack=true;
       if(r.court==="moor")tot.moor=true;if(r.right&&r.day===1)tot.fast=true;
@@ -155,17 +166,18 @@ function derive(store,data){
   var unlocked=data.start.slice();
   var cond={maske:tot.gifts>=5,kessel:tot.reads>=8,eisen:tot.attack,schluessel:tot.searches>=15,waage:tot.sold>0||tot.deal,moor:tot.moor,uhr:tot.fast};
   Object.keys(cond).forEach(function(k){if(cond[k])unlocked.push(k);});
-  var cards={},signs={},courts={};
+  var cards={},signs={},courts={},plots={};
   recs.forEach(function(r){
     r.met.forEach(function(m){var c=cards[m.id]||(cards[m.id]={id:m.id,name:m.name,trade:m.trade,faction:m.faction,runs:{},secrets:[],signs:[],roles:[]});c.runs[r.seed]=1;});
     r.secrets.forEach(function(s){var c=cards[s.id];if(c&&c.secrets.indexOf(s.text)<0)c.secrets.push(s.text);});
     r.signs.forEach(function(s){signs[s.sect]=s.sign;if(s.who){var c=Object.keys(cards).map(function(k){return cards[k];}).filter(function(x){return x.name===s.who;})[0];if(c&&c.signs.indexOf(s.sect)<0)c.signs.push(s.sect);}});
     r.culprits.forEach(function(x){var c=cards[x.id];var t="Täter: "+r.title;if(c&&c.roles.indexOf(t)<0)c.roles.push(t);});
     if(r.court)courts[r.courtName]=r.courtCounts;
+    if(r.plotSect)plots[r.plotSect]=r.plan;
   });
   var rival=list.length>=1?data.rivals[list[0].seed%data.rivals.length]:null;
   var rivalIndex=rival===null?null:data.rivals.indexOf(rival);
-  return {runs:list,points:points,rank:rank,unlocked:unlocked,cond:cond,tot:tot,cards:cards,signs:signs,courts:courts,rival:rival,rivalIndex:rivalIndex};
+  return {runs:list,points:points,rank:rank,unlocked:unlocked,cond:cond,tot:tot,cards:cards,signs:signs,courts:courts,plots:plots,rival:rival,rivalIndex:rivalIndex};
 }
 var KIND={verdict:"Urteil",fled:"Täter geflohen",dropped:"aufgegeben",mob:"der Mob hat gerichtet",deal:"Geld vom Täter genommen",murdered:"tot",rival:"vom Rivalen abgenommen",open:"offen"};
 function caseLine(r){
@@ -175,7 +187,7 @@ function caseLine(r){
 function panel(m,data){
   var rk=data.ranks[m.rank],next=data.ranks[m.rank+1];
   var h="<section class='card meta-rank'><h2>Dein Stand beim Kreisgericht</h2><p><b>"+esc(rk.name)+"</b> · "+m.points+" Punkte"+(next?" · nächster Rang ab "+next.min+" ("+esc(next.name)+")":"")+"</p><p class='muted'>Zum Start bekommst du: "+esc(rk.gives)+". Geld bleibt nie zwischen Runs.</p>";
-  h+="<p class='muted'>Punkte: richtig gelöst +2, ganzer Run überstanden +2, Unschuldiger gehenkt −3, Täter entwischt, Mob oder Bestechung −1, vom Rivalen abgenommen −1, tot −2.</p></section>";
+  h+="<p class='muted'>Punkte: richtig gelöst +2, Finale der Hauptakte verhindert +3 (geschehen −1), ganzer Run überstanden +2, Unschuldiger gehenkt −3, Täter entwischt, Mob oder Bestechung −1, vom Rivalen abgenommen −1, tot −2.</p></section>";
   h+="<section class='card meta-paths'><h2>Dein Pfad für den nächsten Run</h2><div class='paths'>";
   data.paths.forEach(function(p,i){
     var open=m.unlocked.indexOf(p.id)>=0;
@@ -189,6 +201,9 @@ function panel(m,data){
   m.runs.slice().reverse().forEach(function(run){
     var path=data.paths.filter(function(p){return p.id===run.path;})[0];
     h+="<article class='run'><h3>Run "+run.seed+(path?" · "+esc(path.title):"")+(run.done?"":" · läuft")+" · "+(run.points>=0?"+":"")+run.points+"</h3><ul>"+run.cases.map(function(r){return "<li>"+caseLine(r)+"</li>";}).join("")+"</ul>";
+    var fin=run.cases.filter(function(r){return r.finale;})[0];
+    if(fin)h+="<p><b>Hauptakte: "+(fin.finale==="prevented"?"Finale verhindert":"Finale geschehen")+"</b> ("+esc(fin.plotSect)+")</p>";
+    else if(!run.done){var fr=run.last.fragments||0;h+="<p class='muted'>Hauptakte: "+fr+" Bruchstück"+(fr===1?"":"e")+" gefunden.</p>";}
     if(!run.done&&run.last.next)h+="<p><a class='button' href='"+esc(run.last.next)+"'>Weiter mit Fall "+(run.last.case+1)+"</a></p>";
     h+="</article>";
   });
@@ -207,6 +222,8 @@ function akte(m,data){
   }).join("")+"</div></section>";
   var sg=Object.keys(m.signs);
   h+="<section class='card'><h2>Lexikon: Zeichen der Sekten</h2>"+(sg.length?"<ul>"+sg.map(function(k){return "<li><b>"+esc(k)+"</b>: "+esc(m.signs[k])+"</li>";}).join("")+"</ul>":"<p class='muted'>Noch kein Zeichen erkannt. Manche Leute tragen eins, wenn man sie zum ersten Mal anspricht.</p>")+"</section>";
+  var pl=Object.keys(m.plots||{});
+  h+="<section class='card'><h2>Lexikon: Hauptakten</h2>"+(pl.length?"<ul>"+pl.map(function(k){return "<li><b>"+esc(k)+"</b>: "+esc(m.plots[k])+"</li>";}).join("")+"</ul>":"<p class='muted'>Noch kein Finale erlebt. Jede Sekte hat ihren eigenen Plan.</p>")+"</section>";
   var ct=Object.keys(m.courts);
   h+="<section class='card'><h2>Lexikon: Gerichte</h2>"+(ct.length?"<ul>"+ct.map(function(k){return "<li><b>"+esc(k)+"</b>: "+esc(m.courts[k])+"</li>";}).join("")+"</ul>":"<p class='muted'>Noch vor keinem Gericht gestanden.</p>")+"</section>";
   h+="<section class='card'><h2>Pfade</h2><ul>"+data.paths.map(function(p){var o=m.unlocked.indexOf(p.id)>=0;return "<li><b>"+esc(p.name)+"</b> "+(o?"(offen)":"(gesperrt: "+esc(p.unlock)+")")+": "+esc(p.does)+"</li>";}).join("")+"</ul></section>";

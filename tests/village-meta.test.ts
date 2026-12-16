@@ -7,6 +7,7 @@ import { allTraces, carryOut, FRESH_CARRY, placeOpen, startInvestigation, step, 
 import { caseRecord, META_CLIENT, META_DATA, type CaseRecord } from "../src/village/meta.ts";
 import { parseRunMeta, runMetaQuery, type PathId } from "../src/village/paths.ts";
 import { createWebHandler } from "../src/play/web.ts";
+import { PLOT_SECTS, plotSectOf } from "../src/village/plot.ts";
 
 const bank = defaultBank();
 const village = hagsend();
@@ -29,13 +30,18 @@ function play(s: InvestigationState): void {
   step(s, who === undefined ? { kind: "drop" } : { kind: "accuse", who, church: false });
 }
 
-function playRun(seed: number, path: PathId | null, rival: string | null): CaseRecord[] {
+function playRun(seed: number, path: PathId | null, rival: string | null, name: "right" | "wrong" | "none" = "none"): CaseRecord[] {
   const run = generateRun(village, seed, { bank });
   const cal = runCalendar(seed, run.cases.length);
   let carry: Carry = FRESH_CARRY;
   const out: CaseRecord[] = [];
   for (const c of run.cases) {
-    const s = startInvestigation(c.before, c.cast, bank, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge, carry, path, rank: 2, rival });
+    const s = startInvestigation(c.before, c.cast, bank, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge, carry, path, rank: 2, rival, plot: { sect: plotSectOf(seed), caseIndex: c.index, cases: run.cases.length } });
+    if (c.index === run.cases.length - 1 && name !== "none") {
+      // Im vorletzten Fall: erst alles absuchen (dort liegt das vierte Bruchstück), dann melden.
+      for (const p of s.evidence.places) if (s.ended === null && placeOpen(s, p) === null) step(s, { kind: "search", place: p.id });
+      step(s, { kind: "plot", sect: name === "right" ? plotSectOf(seed) : PLOT_SECTS.find((x) => x !== plotSectOf(seed))! });
+    }
     play(s);
     out.push(caseRecord(s, { seed, caseIndex: c.index, cases: run.cases.length, title: `Fall ${c.index}`, next: null }));
     if (s.ended?.kind === "murdered") break;
@@ -65,6 +71,26 @@ describe("meta progression", () => {
     expect(panel).toContain("Run 11");
     expect(client.akte(m, META_DATA)).toContain("Karteikarten");
     expect(client.derive({ records: {} }, META_DATA).rival).toBeNull();
+  });
+
+  it("lays one Hauptakte fragment per case and ends the last case with the finale", () => {
+    let prevented = 0;
+    let happened = 0;
+    for (const seed of [21, 22, 23, 24]) {
+      for (const name of ["right", "wrong"] as const) {
+        const recs = playRun(seed, null, null, name);
+        const last = recs[recs.length - 1]!;
+        if (last.case !== 5 || last.runOver) continue;
+        expect(last.fragments!).toBeGreaterThanOrEqual(2);
+        if (recs[3]!.fragments! >= 2) expect(last.finale).toBe(name === "right" ? "prevented" : "happened");
+        if (last.finale === "prevented") prevented++;
+        if (last.finale === "happened") happened++;
+        expect(last.plan).not.toBeNull();
+        for (const r of recs.slice(0, -1)) expect(r.finale ?? null).toBeNull();
+      }
+    }
+    expect(prevented).toBeGreaterThan(0);
+    expect(happened).toBeGreaterThan(0);
   });
 
   it("gives every path its own effect in a case", () => {
