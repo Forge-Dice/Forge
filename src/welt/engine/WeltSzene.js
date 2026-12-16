@@ -58,6 +58,7 @@ export class WeltSzene extends Phaser.Scene {
     this.buildPlayer();
     this.buildAtmosphere();
     this.buildTueren();
+    this.buildFall();
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,N,M,SPACE');
     this.input.keyboard.on('keydown-N', () => { this.welt.playTime += 150; }); // Testhilfe: halbe Phase vorspulen
     this.input.keyboard.on('keydown-M', () => this.uebersicht());
@@ -159,6 +160,59 @@ export class WeltSzene extends Phaser.Scene {
     }
   }
 
+  /** Platz drinnen für ein Fall-Ding (Spur, Leiche, Tatort), fest je Kennung. */
+  platzDrinnen(key) {
+    const p = this.innen.plaetze;
+    let h = 0;
+    for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
+    return p[Math.abs(h) % p.length];
+  }
+
+  /** Tatort, Leiche und Spuren des laufenden Falls, soweit sie an diesem Ort liegen. */
+  buildFall() {
+    const fall = this.welt.fall;
+    if (!fall) return;
+    const hier = (ort) => (this.innen ? ort.haus === this.ort : !!ort.kachel);
+    const mitte = (k) => [k[0] * TILE + 8, k[1] * TILE + 8];
+    const t = fall.tatort;
+    // Tatort: roter Ring am Boden; liegt er in einem Haus, markiert draußen ein roter Ring die Tür
+    let tk = null;
+    if (hier(t)) tk = t.kachel ?? this.platzDrinnen('tatort');
+    else if (!this.innen && t.haus) tk = this.dorf.gebaeude.find((g) => g.id === t.haus)?.vor;
+    if (tk) {
+      const [x, y] = mitte(tk);
+      const ring = this.add.graphics().setDepth(60);
+      ring.lineStyle(2, 0xc03020, 0.9).strokeEllipse(x, y + 4, 28, 12);
+      this.tweens.add({ targets: ring, alpha: 0.35, duration: 900, yoyo: true, repeat: -1 });
+      this.add.text(x, y - 26, `Tatort: ${t.name}`, { fontFamily: 'Georgia, serif', fontSize: '9px', color: '#ffb0a0', backgroundColor: '#000a', padding: { x: 3, y: 1 } }).setOrigin(0.5).setDepth(2450);
+    }
+    // Leiche
+    for (const l of fall.leiche) {
+      if (!hier(l.ort)) continue;
+      const k = l.ort.kachel ?? this.platzDrinnen(`leiche:${l.id}`);
+      const [x, y] = mitte(k);
+      createCharacterSheet(this, 'leiche', { coat: '#4a4a52', skin: '#a8a8a0' });
+      const spr = this.add.sprite(x, y + 2, 'leiche', 0).setScale(TEX_SCALE).setAngle(90).setDepth(90).setTint(0xb0b0b0);
+      this.interactables.push({ kind: 'leiche', x, y, reach: 20, active: true, leiche: l, spr });
+    }
+    // Spuren: ein schwaches Glitzern, gefundene bleiben matt sichtbar
+    for (const sp of fall.spuren) {
+      if (!hier(sp.ort)) continue;
+      const k = sp.ort.kachel ?? this.platzDrinnen(`spur:${sp.id}`);
+      const [x, y] = mitte(k);
+      const g = this.add.graphics().setDepth(95);
+      const zeichne = (gefunden) => {
+        g.clear();
+        const c = gefunden ? 0x8a9aa8 : 0xfff2c8;
+        g.fillStyle(c, gefunden ? 0.5 : 0.95).fillRect(x - 0.5, y - 4, 1, 8).fillRect(x - 4, y - 0.5, 8, 1);
+        g.fillStyle(c, 0.5).fillRect(x - 1.5, y - 1.5, 3, 3);
+      };
+      zeichne(this.welt.gefunden.has(sp.id));
+      if (!this.welt.gefunden.has(sp.id)) this.tweens.add({ targets: g, alpha: 0.3, duration: 700 + (x % 300), yoyo: true, repeat: -1 });
+      this.interactables.push({ kind: 'spur', x, y, reach: 16, active: true, spur: sp, zeichne, g });
+    }
+  }
+
   /** Betritt ein Gebäude oder geht hinaus. */
   wechseln(t) {
     if (this.wechselt) return;
@@ -188,6 +242,10 @@ export class WeltSzene extends Phaser.Scene {
       .sort((a, b) => Phaser.Math.Distance.Between(p.x, p.y, a.x, a.y) - Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y))[0];
     if (!it) return;
     if (it.kind === 'tuer') this.wechseln(it.tuer);
+    else if (it.kind === 'spur') {
+      if (!this.welt.gefunden.has(it.spur.id)) { this.welt.gefunden.add(it.spur.id); this.tweens.killTweensOf(it.g); it.g.setAlpha(1); it.zeichne(true); }
+      this.welt.ui?.spur?.(it.spur, this.welt.gefunden.size);
+    } else if (it.kind === 'leiche') this.welt.ui?.leiche?.(it.leiche);
     else this.welt.ui?.person?.(it.person, this.welt);
   }
 
@@ -275,7 +333,9 @@ export class WeltSzene extends Phaser.Scene {
     if (time > (this.hudZeit ?? 0)) {
       this.hudZeit = time + 250;
       const da = this.einwohner.list.size;
-      this.welt.ui?.hud?.(`${this.ortsName()}  ·  ${uhrzeit(this.playTime)} (${ab})  ·  ${da} Leute hier`);
+      const f = this.welt.fall;
+      const fallText = f ? `  ·  Fall ${f.index} · Spuren ${this.welt.gefunden.size}/${f.spuren.length}` : '';
+      this.welt.ui?.hud?.(`${this.ortsName()}  ·  ${uhrzeit(this.playTime)} (${ab})  ·  ${da} Leute hier${fallText}`);
     }
   }
 }

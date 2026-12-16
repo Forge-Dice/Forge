@@ -84,3 +84,36 @@ describe('Dorfplan Hagsend', () => {
     expect(baueDorf([...personen].reverse()).rows).toEqual(dorf.rows);
   });
 });
+
+describe('Fälle in der Welt', async () => {
+  const { hagsend } = await import('../src/village/hagsend.ts');
+  const { generateRun } = await import('../src/village/run.ts');
+  const { defaultBank } = await import('../src/village/voice/bank-files.ts');
+  const { faelleDesRuns, fallAufKarte, nichtMehrDa } = await import('../src/welt/dorf/faelle.js');
+  const village = hagsend();
+  const { grid, w, h } = raster(dorf.rows);
+  const ids = new Set(dorf.gebaeude.map((g) => g.id));
+
+  it('liefert dieselben Fälle wie der Fall-Tester (generateRun)', () => {
+    for (const seed of [1, 4242]) {
+      const run = generateRun(village, seed, { bank: defaultBank() });
+      const faelle = faelleDesRuns(village, seed);
+      expect(faelle.map((f) => f.cast.caseId + f.cast.seed)).toEqual(run.cases.map((c) => c.cast.caseId + c.cast.seed));
+    }
+  });
+
+  it('Tatort und jede Spur liegen an einem echten Ort der Karte', () => {
+    for (const seed of [1, 7, 99, 31337]) {
+      for (const f of faelleDesRuns(village, seed)) {
+        const k = fallAufKarte(dorf, f);
+        const pruefe = (ort, was) => {
+          if (ort.haus) expect(ids.has(ort.haus), `${seed}/${f.index} ${was} ${ort.haus}`).toBe(true);
+          else expect(wegsuche(grid, w, h, dorf.start, ort.kachel), `${seed}/${f.index} ${was}`).not.toBeNull();
+        };
+        pruefe(k.tatort, 'Tatort');
+        for (const s of k.spuren) pruefe(s.ort, s.id);
+        for (const l of k.leiche) expect(nichtMehrDa(f).has(l.id)).toBe(true);
+      }
+    }
+  });
+});

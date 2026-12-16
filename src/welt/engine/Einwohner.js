@@ -108,7 +108,7 @@ export class Einwohner {
   /** Abschnittswechsel (und Start): Ziele neu setzen, Personen auftauchen oder gehen lassen. */
   planen(ab, sofort) {
     const { dorf, plaene, wo } = this.welt;
-    for (const b of dorf.bewohner) {
+    for (const b of this.welt.aktive ?? dorf.bewohner) {
       const a = aufenthalt(plaene.get(b.id), ab);
       const e = this.list.get(b.id);
       const war = wo.get(b.id);

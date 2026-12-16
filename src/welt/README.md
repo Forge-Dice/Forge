@@ -17,7 +17,11 @@ Getrennt vom Fallsystem (`src/village`, `src/play`); die Verbindung (Gespräche,
 - Jedes Gebäude ist betretbar: `innenraum()` erzeugt den Raum nach Art (Taverne, Kirche, Wache, Werkstatt ...).
 - `tagesplan.js`: Morgen, Tag, Abend, Nacht je Person (Arbeit, Schule, Taverne/Kirche, daheim schlafen).
 - Start-Area: Kutschenhalt vor der Wachstube, dort wartet der Wachtmeister mit dem ersten Fall.
-- `bewohner.js` + Vite-Plugin `virtual:bewohner`: schlanke Liste der Bewohner für den Browser.
+- `faelle.js`: derselbe Run wie im Fall-Tester (`?seed=`, `?fall=`; ohne Seed wird gewürfelt). Fall-Logik unverändert aus
+  `src/village` (Casting, Spuren); Tatort und jede Spur bekommen einen Ort auf der Karte (Mordfundorte, Wohnhäuser,
+  Taverne, Mühle/Schuldbuch, Kirche/Kirchenbuch, Leichenhalle/Totennacht, Weg zum Tatort). Tote und Verschwundene
+  laufen nicht mehr herum; die Leiche liegt am Tatort. Der Wachtmeister gibt den Fall, mit Link zum Tester.
+- Vite-Plugin `virtual:hagsend`: das Dorfregister wie `src/village/hagsend.ts` es lädt.
 
 ## Was aus Nebelakten stammt
 
