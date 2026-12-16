@@ -16,14 +16,18 @@
     "playtest": "node --experimental-transform-types --no-warnings src/play/playtest-cli.ts",
     "build:web": "node --experimental-transform-types --no-warnings src/play/standalone/build.ts",
     "check:dorf": "node --experimental-transform-types --no-warnings src/village/check-cli.ts dorf",
-    "check:stimmen": "node --experimental-transform-types --no-warnings src/village/check-cli.ts stimmen"
+    "check:stimmen": "node --experimental-transform-types --no-warnings src/village/check-cli.ts stimmen",
+    "welt": "vite --config src/welt/vite.config.js",
+    "build:welt": "vite build --config src/welt/vite.config.js"
   },
   "dependencies": {
     "zod": "4.6.5"
   },
   "devDependencies": {
     "@types/node": "22.20.5",
+    "phaser": "^3.90.0",
     "typescript": "7.0.2",
+    "vite": "^8.3.2",
     "vitest": "5.0.3"
   }
 }
