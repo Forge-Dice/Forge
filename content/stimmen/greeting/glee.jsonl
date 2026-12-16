@@ -29,7 +29,7 @@
 {"id":"greeting.glee.any.00034","occasion":"greeting","feeling":"glee","stance":"*","text":"Wenn du mit so viel Ernst reinkommst, werd ich ja gleich wieder vergnügt!"}
 {"id":"greeting.glee.any.00035","occasion":"greeting","feeling":"glee","stance":"*","text":"Hübsche Augen hast du, wenn du dich ärgerst. Ich hoff, du hast viel vor heut.","tags":["flirt"]}
 {"id":"greeting.glee.any.00036","occasion":"greeting","feeling":"glee","stance":"*","text":"Es geht um {Opfer}, ja? Da wirst du dir aber ein paar feine Geschichten anhören!","victimKind":["human"]}
-{"id":"greeting.glee.any.00037","occasion":"greeting","feeling":"glee","stance":"*","text":"Ich hätte beinah beim Namen {Opfer} schon losgeprustet. Bitte, fang noch mal an.","victimKind":["human"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00037","occasion":"greeting","feeling":"glee","stance":"*","text":"Wie feierlich du das aussprichst, „{Opfer}“! Ich hätte beinahe losgeprustet.","victimKind":["human"],"tags":["laugh"]}
 {"id":"greeting.glee.any.00038","occasion":"greeting","feeling":"glee","stance":"*","text":"Schreib mal {Opfer} ganz groß übers Blatt und trag’s offen vor dir her. Das gäb einen Spaß!","victimKind":["human"]}
 {"id":"greeting.glee.any.00039","occasion":"greeting","feeling":"glee","stance":"*","text":"Dass du mal wegen einem Tier bei mir anklopfst! Du musst mir erlauben, den Tag anzustreichen.","victimKind":["animal"]}
 {"id":"greeting.glee.any.00040","occasion":"greeting","feeling":"glee","stance":"*","text":"Jetzt ist das Vieh so wichtig wie ein Herr im Frack. Was für ein Fest für die Flöhe!","temperament":["sly"],"victimKind":["animal"]}
@@ -208,3 +208,63 @@
 {"id":"greeting.glee.any.00213","occasion":"greeting","feeling":"glee","stance":"*","text":"Klopfst du bei allen so verlegen?","tags":["flirt"]}
 {"id":"greeting.glee.any.00214","occasion":"greeting","feeling":"glee","stance":"*","text":"Tanz herein, wenn dir die Füße noch gehorchen!","tags":["flirt"]}
 {"id":"greeting.glee.any.00215","occasion":"greeting","feeling":"glee","stance":"*","text":"Na, Herzklopfen vom Laufen, ja?","tags":["flirt"]}
+{"id":"greeting.glee.any.00216","occasion":"greeting","feeling":"glee","stance":"*","text":"Na, hat sie dich doch hergekriegt!","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.glee.any.00217","occasion":"greeting","feeling":"glee","stance":"*","text":"Du hättest ihr einen Besuch abstatten sollen, da war noch mehr los!","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.glee.any.00218","occasion":"greeting","feeling":"glee","stance":"*","text":"Sie hat dir Beine gemacht, was?","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.glee.any.00219","occasion":"greeting","feeling":"glee","stance":"*","text":"{Opfer}? Ja, an ihr hast du jetzt zu kauen!","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.glee.any.00220","occasion":"greeting","feeling":"glee","stance":"*","text":"Nicht lachen, um sie ist mehr Geschrei als um dich!","victimKind":["animal"],"victimForm":["f"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00221","occasion":"greeting","feeling":"glee","stance":"*","text":"Schön, dass du ihr zuliebe den Kragen gestärkt hast!","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.glee.any.00222","occasion":"greeting","feeling":"glee","stance":"*","text":"Wär sie noch hier, hättest du wohl schwerlich gegrüßt!","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.glee.any.00223","occasion":"greeting","feeling":"glee","stance":"*","text":"Wegen ihr so eilig? Na, sieh mal an!","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.glee.any.00224","occasion":"greeting","feeling":"glee","stance":"*","text":"Du schaust drein, als hätt sie dich höchstpersönlich bestellt!","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.glee.any.00225","occasion":"greeting","feeling":"glee","stance":"*","text":"Erzähl, wie viele Stiefel laufen sich für sie schief?","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.glee.any.00226","occasion":"greeting","feeling":"glee","stance":"*","text":"Er wäre stolz auf den Besuch! Hahaha!","victimKind":["animal"],"victimForm":["m"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00227","occasion":"greeting","feeling":"glee","stance":"*","text":"Na, jetzt macht man ihm die Aufwartung! Wie vornehm!","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.glee.any.00228","occasion":"greeting","feeling":"glee","stance":"*","text":"Sieh an, wegen ihm trägst du den guten Hut!","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.glee.any.00229","occasion":"greeting","feeling":"glee","stance":"*","text":"{Opfer}? Klein angefangen und jetzt hat er einen eigenen Ermittler!","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.glee.any.00230","occasion":"greeting","feeling":"glee","stance":"*","text":"Wenn ich dich so wegen ihm rennen seh, muss ich lachen. Komm rein!","victimKind":["animal"],"victimForm":["m"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00231","occasion":"greeting","feeling":"glee","stance":"*","text":"Platz da für den hohen Besuch! Er hätte gelacht!","victimKind":["animal"],"victimForm":["m"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00232","occasion":"greeting","feeling":"glee","stance":"*","text":"Wär er hier, kämst du gar nicht erst zu Wort!","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.glee.any.00233","occasion":"greeting","feeling":"glee","stance":"*","text":"Ausgerechnet er muss dir den Tag verderben, fein!","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.glee.any.00234","occasion":"greeting","feeling":"glee","stance":"*","text":"Er hat’s gut getroffen mit dir! Du mit ihm weniger!","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.glee.any.00235","occasion":"greeting","feeling":"glee","stance":"*","text":"Setz dich, ich stell mir grad vor, wie er dich mustert!","victimKind":["animal"],"victimForm":["m"],"tags":["sitting"]}
+{"id":"greeting.glee.any.00236","occasion":"greeting","feeling":"glee","stance":"*","text":"{Opfer}? Hab ich mir’s doch gedacht! Es lässt euch keine Ruhe!","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.glee.any.00237","occasion":"greeting","feeling":"glee","stance":"*","text":"So ein Tier gibt Arbeit, was? Es geht schon los!","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.glee.any.00238","occasion":"greeting","feeling":"glee","stance":"*","text":"Übst du etwa den ernsten Blick für das Tier? Es hätte dir was gehustet!","victimKind":["animal"],"victimForm":["n"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00239","occasion":"greeting","feeling":"glee","stance":"*","text":"Du kommst wegen ihm? Ach, was für ein Spaß für die Leute!","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.glee.any.00240","occasion":"greeting","feeling":"glee","stance":"*","text":"Welch ein Empfang für ein Tier! Ob es dir auch den Hut gezogen hätte?","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.glee.any.00241","occasion":"greeting","feeling":"glee","stance":"*","text":"Hast du seinen Namen richtig gelernt? Ich lass dich vorsagen!","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.glee.any.00242","occasion":"greeting","feeling":"glee","stance":"*","text":"Na, gibt’s was zu verdienen an ihm oder musst du umsonst laufen?","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.glee.any.00243","occasion":"greeting","feeling":"glee","stance":"*","text":"Es war wohl wichtiger als du, dem Besuch nach!","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.glee.any.00244","occasion":"greeting","feeling":"glee","stance":"*","text":"Es hätte dir gleich angemerkt, wie wenig du von Vieh verstehst!","victimKind":["animal"],"victimForm":["n"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00245","occasion":"greeting","feeling":"glee","stance":"*","text":"Was für ein Aufwand! Es hat euch alle übertrumpft!","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.glee.any.00246","occasion":"greeting","feeling":"glee","stance":"*","text":"Komm doch! Sie wüssten deine Miene zu würdigen.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.glee.any.00247","occasion":"greeting","feeling":"glee","stance":"*","text":"Sie würden sich vor Vergnügen verschlucken über dich!","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.glee.any.00248","occasion":"greeting","feeling":"glee","stance":"*","text":"{Opfer}? Was wirst du für sie noch laufen!","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.glee.any.00249","occasion":"greeting","feeling":"glee","stance":"*","text":"Komm, ich zähle sie dir auf. Du schreibst, das wird lustig!","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.glee.any.00250","occasion":"greeting","feeling":"glee","stance":"*","text":"Wenn du sie gekannt hättest, würdest du jetzt nicht so einfältig gucken!","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.glee.any.00251","occasion":"greeting","feeling":"glee","stance":"*","text":"So viel Besuch haben sie nie gekriegt! Ha!","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.glee.any.00252","occasion":"greeting","feeling":"glee","stance":"*","text":"Sie bringen sogar die hohen Tiere her, sieh einer an!","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.glee.any.00253","occasion":"greeting","feeling":"glee","stance":"*","text":"Na, wie gefällt dir der Auftrag, sie zu zählen?","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.glee.any.00254","occasion":"greeting","feeling":"glee","stance":"*","text":"Denen hätte man deinen Hut zeigen sollen! Haha!","victimKind":["animal"],"victimForm":["pl"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00255","occasion":"greeting","feeling":"glee","stance":"*","text":"Sie kriegen mehr Beachtung als du je haben wirst. Grüß dich!","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.glee.any.00256","occasion":"greeting","feeling":"glee","stance":"*","text":"Haha, {Besitzer} hat dich wohl auf Trab gebracht!","victimKind":["animal"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00257","occasion":"greeting","feeling":"glee","stance":"*","text":"Da wird {Besitzer} aber staunen, was du für ein Gesicht machst!","victimKind":["animal"]}
+{"id":"greeting.glee.any.00258","occasion":"greeting","feeling":"glee","stance":"*","text":"Setz dich zu mir. Ob {Besitzer} auch schon so schön gafft?","victimKind":["animal"],"tags":["sitting"]}
+{"id":"greeting.glee.any.00259","occasion":"greeting","feeling":"glee","stance":"*","text":"Hihi, du hast mit {Besitzer} noch was vor dir!","victimKind":["animal"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00260","occasion":"greeting","feeling":"glee","stance":"*","text":"{Opfer}? Na, {Besitzer} hätte dich vorwarnen können!","victimKind":["animal"]}
+{"id":"greeting.glee.any.00261","occasion":"greeting","feeling":"glee","stance":"*","text":"Tja, die Sorgen von {Besitzer} laufen jetzt auf deinen Beinen!","victimKind":["animal"]}
+{"id":"greeting.glee.any.00262","occasion":"greeting","feeling":"glee","stance":"*","text":"Hast du vor {Besitzer} auch erst den Kragen geradegezogen?","victimKind":["animal"]}
+{"id":"greeting.glee.any.00263","occasion":"greeting","feeling":"glee","stance":"*","text":"Was sagt {Besitzer} zu dem ganzen Theater? Ich liebe es!","victimKind":["animal"]}
+{"id":"greeting.glee.any.00264","occasion":"greeting","feeling":"glee","stance":"*","text":"Dein Beileid heb dir für {Besitzer} auf. Ich grins noch ein bisschen.","victimKind":["animal"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00265","occasion":"greeting","feeling":"glee","stance":"*","text":"Ach, du kommst wegen dem Vieh von {Besitzer}. Das wird Arbeit!","victimKind":["animal"]}
+{"id":"greeting.glee.any.00266","occasion":"greeting","feeling":"glee","stance":"*","text":"Hihi, ein Tier kriegt so feinen Besuch!","victimKind":["animal"],"tags":["child","laugh"]}
+{"id":"greeting.glee.any.00267","occasion":"greeting","feeling":"glee","stance":"*","text":"Hihi, musst du dich jetzt auch vor den Tieren höflich verbeugen?","victimKind":["animal"],"tags":["child","laugh"]}
+{"id":"greeting.glee.any.00268","occasion":"greeting","feeling":"glee","stance":"*","text":"So feierlich grüßt mich altes Vieh sonst keiner!","victimKind":["animal"],"tags":["old"]}
+{"id":"greeting.glee.any.00269","occasion":"greeting","feeling":"glee","stance":"*","text":"Ich leb lang genug, um euch noch fürs Vieh rennen zu sehen!","victimKind":["animal"],"tags":["old"]}
+{"id":"greeting.glee.any.00270","occasion":"greeting","feeling":"glee","stance":"*","text":"Na, schmeckt die Arbeit mit dem lieben Vieh?","temperament":["hard"],"victimKind":["animal"]}
+{"id":"greeting.glee.any.00271","occasion":"greeting","feeling":"glee","stance":"*","text":"Komm rein, ich will dich „Tier“ sagen hören, ohne die Nase zu rümpfen.","temperament":["soft"],"victimKind":["animal"]}
+{"id":"greeting.glee.any.00272","occasion":"greeting","feeling":"glee","stance":"*","text":"Es amüsiert mich, dass man für ein Tier gleich dich bemüht.","temperament":["cold"],"victimKind":["animal"],"tags":["laugh"]}
+{"id":"greeting.glee.any.00273","occasion":"greeting","feeling":"glee","stance":"*","text":"Du hast dich doch nicht extra für das Vieh so rausgeputzt?","temperament":["sly"],"victimKind":["animal"]}
+{"id":"greeting.glee.any.00274","occasion":"greeting","feeling":"glee","stance":"*","text":"Der Kuckuck ruft dich zum Viehzählen. Hör, er verschluckt sich!","temperament":["mad"],"victimKind":["animal"]}
+{"id":"greeting.glee.any.00275","occasion":"greeting","feeling":"glee","stance":"*","text":"Die Leute wetten schon, ob du dir fürs Tier den Hut abnimmst!","victimKind":["animal"],"tags":["gossip"]}

@@ -30,7 +30,7 @@
 {"id":"greeting.grief.any.00035","occasion":"greeting","feeling":"grief","stance":"*","text":"Eine Weile lang hätt ich für nichts aufgemacht. Heute ging’s wieder."}
 {"id":"greeting.grief.any.00036","occasion":"greeting","feeling":"grief","stance":"*","text":"Es geht um {Opfer}, ja? Die Leute halten den Hut jetzt alle so vor den Bauch.","victimKind":["human"]}
 {"id":"greeting.grief.any.00037","occasion":"greeting","feeling":"grief","stance":"*","text":"Hast du eine Frage zu {Opfer}, die ich auch mit Nicken beantworten könnte?","temperament":["soft"],"victimKind":["human"]}
-{"id":"greeting.grief.any.00038","occasion":"greeting","feeling":"grief","stance":"*","text":"Von {Opfer} möcht ich gern mal wieder was hören, das mir keinen Stich gibt.","victimKind":["human"]}
+{"id":"greeting.grief.any.00038","occasion":"greeting","feeling":"grief","stance":"*","text":"Der Name auf deinem Blatt ist doch {Opfer}, ja? Ich bring ihn kaum über die Lippen.","victimKind":["human"]}
 {"id":"greeting.grief.any.00039","occasion":"greeting","feeling":"grief","stance":"*","text":"Auch wegen einem Tier kannst du ruhig den Hut ziehen. Ich heul um so eins wie um die Leute.","victimKind":["animal"]}
 {"id":"greeting.grief.any.00040","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich bin froh, dass du wegen dem Tier kommst. Die wenigsten verstehen die Stille danach.","temperament":["soft"],"victimKind":["animal"]}
 {"id":"greeting.grief.any.00041","occasion":"greeting","feeling":"grief","stance":"*","text":"Frag mich wegen dem Stück, aber sag nicht „bloß“. Mir steckt’s bis hier.","victimKind":["object"]}
@@ -208,3 +208,63 @@
 {"id":"greeting.grief.any.00213","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, komm her mit deiner warmen Hand.","tags":["flirt"]}
 {"id":"greeting.grief.any.00214","occasion":"greeting","feeling":"grief","stance":"*","text":"Sonst mach ich mich hübsch für solchen Besuch.","tags":["flirt"]}
 {"id":"greeting.grief.any.00215","occasion":"greeting","feeling":"grief","stance":"*","text":"Bitte, bleib noch, auch nach Dienstschluss.","tags":["flirt"]}
+{"id":"greeting.grief.any.00216","occasion":"greeting","feeling":"grief","stance":"*","text":"Du suchst mich? Wegen ihr, ja?","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00217","occasion":"greeting","feeling":"grief","stance":"*","text":"Sie fehlt sogar beim Grüßen. Komm.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00218","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer} war’s, ja. Verzeih die Stimme.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00219","occasion":"greeting","feeling":"grief","stance":"*","text":"Ob du mir ein gutes Wort für sie bringst?","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00220","occasion":"greeting","feeling":"grief","stance":"*","text":"Tritt leise auf. Ich denk grad an sie.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00221","occasion":"greeting","feeling":"grief","stance":"*","text":"Du kommst wegen ihrem Tod? Ich brauch erst ein Tuch.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00222","occasion":"greeting","feeling":"grief","stance":"*","text":"Ja, ich hab sie gekannt. Gut gekannt.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00223","occasion":"greeting","feeling":"grief","stance":"*","text":"Wenn du von ihr sprichst, wein ich gleich wieder.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00224","occasion":"greeting","feeling":"grief","stance":"*","text":"Sie kommt nicht mehr. Ach, grüß dich.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00225","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer}? Die Arme. Setz den Hut wieder auf.","victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00226","occasion":"greeting","feeling":"grief","stance":"*","text":"Er kommt mir immer in den Sinn, wenn einer klopft.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.grief.any.00227","occasion":"greeting","feeling":"grief","stance":"*","text":"Du willst hören, wie er war? Ach.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.grief.any.00228","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer} ist tot. Komm schon herein.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.grief.any.00229","occasion":"greeting","feeling":"grief","stance":"*","text":"Mach die Tür zu, ich will nicht vor allen Leuten um ihn heulen.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.grief.any.00230","occasion":"greeting","feeling":"grief","stance":"*","text":"Warte nur, ich krieg seinen Namen schlecht heraus.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.grief.any.00231","occasion":"greeting","feeling":"grief","stance":"*","text":"Wie leer es ohne ihn geworden ist, was? Komm nur.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.grief.any.00232","occasion":"greeting","feeling":"grief","stance":"*","text":"Er hätte von dir was zu fressen verlangt. Ach.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.grief.any.00233","occasion":"greeting","feeling":"grief","stance":"*","text":"Hättest ihn mal lebendig kennen sollen!","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.grief.any.00234","occasion":"greeting","feeling":"grief","stance":"*","text":"Dein Beileid gilt ihm? Setz dich zu mir.","victimKind":["animal"],"victimForm":["m"],"tags":["sitting"]}
+{"id":"greeting.grief.any.00235","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer}? Ja, der fehlt uns jetzt.","victimKind":["animal"],"victimForm":["m"]}
+{"id":"greeting.grief.any.00236","occasion":"greeting","feeling":"grief","stance":"*","text":"Komm her. So ein liebes Tier war’s.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00237","occasion":"greeting","feeling":"grief","stance":"*","text":"Es ist nicht bloß ein Tier gewesen. Verstehst du?","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00238","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer} ist hin. Ja, guten Tag.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00239","occasion":"greeting","feeling":"grief","stance":"*","text":"Weißt du schon, dass es tot ist?","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00240","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, ich hoffe, es ist friedlich gegangen. Komm erst rein.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00241","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, noch wer, dem es ans Herz gewachsen ist?","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00242","occasion":"greeting","feeling":"grief","stance":"*","text":"Wenn’s nach mir ginge, wär es noch da. Komm rein.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00243","occasion":"greeting","feeling":"grief","stance":"*","text":"Siehst du, wie mir beim Namen schon das Kinn zittert? Es fehlt.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00244","occasion":"greeting","feeling":"grief","stance":"*","text":"Mit ihm ist viel Freude weg. Bitte leise.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00245","occasion":"greeting","feeling":"grief","stance":"*","text":"Man kann um so ein Tier doch auch weinen, oder?","victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00246","occasion":"greeting","feeling":"grief","stance":"*","text":"Wegen der Tiere, ja? Ich seh sie noch vor mir.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00247","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, {Anrede}. Sie fehlen. Alle.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00248","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer} … fang mit ihren Namen an, bitte.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00249","occasion":"greeting","feeling":"grief","stance":"*","text":"Du bist wegen ihnen da. Ich hab’s mir schon gedacht. Ach.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00250","occasion":"greeting","feeling":"grief","stance":"*","text":"Willst du wissen, was sie zu fressen kriegten? Ach je.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00251","occasion":"greeting","feeling":"grief","stance":"*","text":"Die armen Dinger. Sie haben keinem was getan.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00252","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich hoff, du hast was Nettes über sie gehört.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00253","occasion":"greeting","feeling":"grief","stance":"*","text":"Setz dich. Wegen ihnen kann ich heute nicht stehen.","victimKind":["animal"],"victimForm":["pl"],"tags":["sitting"]}
+{"id":"greeting.grief.any.00254","occasion":"greeting","feeling":"grief","stance":"*","text":"Wenn ich sie dir aufzähle, hältst du mir das Tuch?","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00255","occasion":"greeting","feeling":"grief","stance":"*","text":"Sie sind tot, {Anrede}. Ich hätt dich gern mit was Besserem begrüßt.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00256","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, du meinst das Tier von {Besitzer}.","victimKind":["animal"]}
+{"id":"greeting.grief.any.00257","occasion":"greeting","feeling":"grief","stance":"*","text":"Hat {Besitzer} schon Trost gefunden? Komm erst mal rein.","victimKind":["animal"]}
+{"id":"greeting.grief.any.00258","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer} … bei {Besitzer} ist’s jetzt wohl still.","victimKind":["animal"]}
+{"id":"greeting.grief.any.00259","occasion":"greeting","feeling":"grief","stance":"*","text":"Hast du ein freundliches Wort für {Besitzer} übrig?","victimKind":["animal"]}
+{"id":"greeting.grief.any.00260","occasion":"greeting","feeling":"grief","stance":"*","text":"Kommst du von {Besitzer}? Warte, ich krieg schon wieder nasse Augen.","victimKind":["animal"]}
+{"id":"greeting.grief.any.00261","occasion":"greeting","feeling":"grief","stance":"*","text":"Grüß mir {Besitzer}, wenn ich’s selber nicht übers Herz bring.","victimKind":["animal"]}
+{"id":"greeting.grief.any.00262","occasion":"greeting","feeling":"grief","stance":"*","text":"Komm. Wir sollten was für {Besitzer} tun.","victimKind":["animal"]}
+{"id":"greeting.grief.any.00263","occasion":"greeting","feeling":"grief","stance":"*","text":"Was wär {Besitzer} jetzt lieber, Besuch oder Ruhe?","victimKind":["animal"]}
+{"id":"greeting.grief.any.00264","occasion":"greeting","feeling":"grief","stance":"*","text":"Bist du für {Besitzer} da? Ach, das tut mir gut.","victimKind":["animal"]}
+{"id":"greeting.grief.any.00265","occasion":"greeting","feeling":"grief","stance":"*","text":"Mir tut {Besitzer} so leid. Nimmst du einen Tee?","victimKind":["animal"],"tags":["food"]}
+{"id":"greeting.grief.any.00266","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich mag nicht über tote Tiere reden. Hallo.","victimKind":["animal"],"tags":["child"]}
+{"id":"greeting.grief.any.00267","occasion":"greeting","feeling":"grief","stance":"*","text":"Kommst du wegen dem armen Tier? Ich muss schniefen.","victimKind":["animal"],"tags":["child"]}
+{"id":"greeting.grief.any.00268","occasion":"greeting","feeling":"grief","stance":"*","text":"Der Tod kennt keinen Unterschied, Tier oder alter Mensch. Setz dich.","victimKind":["animal"],"tags":["old","sitting"]}
+{"id":"greeting.grief.any.00269","occasion":"greeting","feeling":"grief","stance":"*","text":"Auf die alten Tage noch Tränen um ein Vieh. Ja, herein.","victimKind":["animal"],"tags":["old"]}
+{"id":"greeting.grief.any.00270","occasion":"greeting","feeling":"grief","stance":"*","text":"Von wegen „bloß Vieh“. Mach den Hut runter!","temperament":["hard"],"victimKind":["animal"]}
+{"id":"greeting.grief.any.00271","occasion":"greeting","feeling":"grief","stance":"*","text":"Bitte, {Anrede}, geh heut behutsam mit dem Namen von dem Tier um.","temperament":["soft"],"victimKind":["animal"]}
+{"id":"greeting.grief.any.00272","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich trauere um ein Tier. Du kannst dein Erstaunen für dich behalten.","temperament":["cold"],"victimKind":["animal"]}
+{"id":"greeting.grief.any.00273","occasion":"greeting","feeling":"grief","stance":"*","text":"Tröstet man bei dir auch Leute, die um Tiere weinen?","temperament":["sly"],"victimKind":["animal"]}
+{"id":"greeting.grief.any.00274","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, mein Schatten hat auf ein lebendiges Tier gewartet. Komm rein.","temperament":["mad"],"victimKind":["animal"]}
+{"id":"greeting.grief.any.00275","occasion":"greeting","feeling":"grief","stance":"*","text":"Wenn du zum Beten kommst, ja. Auch für ein Tier.","victimKind":["animal"],"tags":["religious"]}
