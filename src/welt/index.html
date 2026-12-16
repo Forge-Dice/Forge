@@ -9,6 +9,8 @@
     #spiel { position: fixed; inset: 0; }
     #hud { position: fixed; left: 8px; top: 6px; z-index: 5; font: 13px monospace; background: #000a; padding: 3px 7px; border-radius: 3px; }
     #zurueck { position: fixed; right: 8px; top: 6px; z-index: 5; color: #e8c070; font-size: 13px; }
+    #ortstext { position: fixed; left: 8px; top: 30px; z-index: 5; max-width: min(460px, 80vw); font-size: 13px; line-height: 1.35; background: #000b; padding: 5px 9px; border-radius: 3px; color: #d8ccb0; }
+    #ortstext b { color: #f0d890; }
     #tafel { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; width: min(560px, 92vw); background: #14121ae8; border: 1px solid #6a5a40; border-radius: 6px; padding: 10px 16px; box-shadow: 0 6px 24px #000a; }
     #tafel h2 { margin: 4px 0 6px; font-size: 20px; color: #f0d890; }
     #tafel p { margin: 6px 0; line-height: 1.4; }
@@ -19,6 +21,7 @@
 </head>
 <body>
   <div id="hud"></div>
+  <div id="ortstext" hidden></div>
   <a id="zurueck" href="../">← Zum Fall-Tester</a>
   <div id="spiel"></div>
   <div id="tafel" hidden></div>

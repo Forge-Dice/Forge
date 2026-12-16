@@ -72,7 +72,7 @@ export class WeltSzene extends Phaser.Scene {
     });
     this.abschnitt = abschnitt(stundeAus(this.playTime));
     this.einwohner.planen(this.abschnitt, true);
-    this.welt.ui?.ort?.(this.ortsName());
+    this.welt.ui?.ort?.(this.ortsName(), this.haus);
   }
 
   buildMap() {
@@ -226,6 +226,10 @@ export class WeltSzene extends Phaser.Scene {
     if (this.haus) return this.haus.name;
     const tx = Math.floor(this.player.x / TILE);
     const ty = Math.floor((this.player.y - 3) / TILE);
+    for (const f of this.dorf.flaechen ?? []) {
+      const [x0, y0, w, h] = f.rect;
+      if (tx >= x0 && tx < x0 + w && ty >= y0 && ty < y0 + h) return f.name;
+    }
     for (const g of Object.values(this.dorf.gebiete)) {
       const [x0, y0, x1, y1] = g.rect;
       if (tx >= x0 && tx < x1 && ty >= y0 && ty < y1) return g.name;

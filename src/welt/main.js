@@ -3,14 +3,15 @@ import Phaser from 'phaser';
 import hagsendInput from 'virtual:hagsend';
 import { parseVillage } from '../village/register.ts';
 import { WeltSzene, VIEW_W, VIEW_H } from './engine/WeltSzene.js';
-import { baueDorf } from './dorf/plan.js';
+import orte from '../../content/dorf/hagsend/orte.json';
+import { baueDorf } from './dorf/karte.js';
 import { tagesplan } from './dorf/tagesplan.js';
 import { faelleDesRuns, fallAufKarte, nichtMehrDa } from './dorf/faelle.js';
 
 const params = new URLSearchParams(location.search);
 const village = parseVillage(hagsendInput);
 const bewohnerListe = village.villagers.map((v) => ({ id: v.id, name: v.name, home: v.home, trade: v.trade, age: v.age, sex: v.sex, faction: v.faction }));
-const dorf = baueDorf(bewohnerListe);
+const dorf = baueDorf(bewohnerListe, orte);
 const plaene = new Map(dorf.bewohner.map((b) => [b.id, tagesplan(dorf, b)]));
 
 // Run und Fall: derselbe Seed wie im Fall-Tester liefert dieselben Fälle. Ohne Seed wird einer gewürfelt und in die Adresse geschrieben.
@@ -31,11 +32,20 @@ const LAGER = { 'faction:kirchspiel': 'Kirchspiel', 'faction:muehle': 'Mühle', 
 
 const hud = document.getElementById('hud');
 const tafel = document.getElementById('tafel');
+const ortsText = document.getElementById('ortstext');
 const ui = {
   offen: () => !tafel.hidden,
   schliessen: () => { tafel.hidden = true; },
   hud: (t) => { hud.textContent = t; },
-  ort: () => {},
+  ort(name, haus) {
+    // Beim Betreten: Beschreibung des Orts aus orte.json kurz einblenden
+    clearTimeout(ortsText.timer);
+    ortsText.hidden = !haus?.beschreibung;
+    if (haus?.beschreibung) {
+      ortsText.innerHTML = `<b>${esc(name)}</b> ${esc(haus.beschreibung)}`;
+      ortsText.timer = setTimeout(() => { ortsText.hidden = true; }, 9000);
+    }
+  },
   person(b) {
     const haus = dorf.gebaeude.find((h) => h.id === b.haus);
     const erster = b.trade === 'Wachtmeister' && fall

@@ -9,9 +9,12 @@ Codex schreibt den Inhalt (Personen und Textbausteine), das Repo prüft ihn. Rei
 | 02 | [Personen](02-personen.md) | eine volle Personendatei pro Eintrag in der Liste | `codex/personen` |
 | 03 | [Textbausteine](03-textbausteine.md) | die gemeinsame Bank, Ziel weit über 100.000 Zeilen | `codex/stimmen` |
 | 04 | [Signatursätze](04-signatursaetze.md) | 15 bis 25 eigene Sätze pro Person | `codex/figuren` |
+| 05 | [Orte](05-orte.md) | `orte.json`: Gebiete, Läden, Werkstätten, Hafen, jedes Zuhause, Tagesablauf aller 200 | `codex/orte` |
 
 03 kann parallel zu 01 und 02 laufen. 04 braucht die fertigen Personen.
 
 Jeder Auftrag ist so geschrieben, dass man ihn Codex wörtlich geben kann: „Führe docs/codex/0X-….md aus.“
 
-Gemeinsame Grundlagen: [regeln.md](regeln.md), [personenformat.md](personenformat.md), [bausteinformat.md](bausteinformat.md).
+05 braucht die fertigen Personen, kann parallel zu 03 und 04 laufen.
+
+Gemeinsame Grundlagen: [regeln.md](regeln.md), [personenformat.md](personenformat.md), [bausteinformat.md](bausteinformat.md), [ortsformat.md](ortsformat.md).
