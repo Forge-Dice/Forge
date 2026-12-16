@@ -8,7 +8,7 @@
 {"id":"greeting.greed.any.00013","occasion":"greeting","feeling":"greed","stance":"*","text":"Hände her, mit den Handflächen nach oben! Ich will sehen, was du mitbringst.","temperament":["hard"],"tags":["money"]}
 {"id":"greeting.greed.any.00014","occasion":"greeting","feeling":"greed","stance":"*","text":"Begrüßt man sich bei euch mit Worten oder schon mit dem Handgeld?","tags":["money"]}
 {"id":"greeting.greed.any.00015","occasion":"greeting","feeling":"greed","stance":"*","text":"Dein Hut ist so groß, der muss ja voll Sachen sein. Krieg ich eine?","tags":["child"]}
-{"id":"greeting.greed.any.00016","occasion":"greeting","feeling":"greed","stance":"*","text":"Gott zum Gruß, den Zehnten kannst du gleich bei mir lassen.","tags":["religious","money"]}
+{"id":"greeting.greed.any.00016","occasion":"greeting","feeling":"greed","stance":"*","text":"Der Herr zum Gruß, den Zehnten kannst du gleich bei mir lassen.","tags":["religious","money"]}
 {"id":"greeting.greed.any.00017","occasion":"greeting","feeling":"greed","stance":"*","text":"Nenn mich nicht ehrwürdig, zahl mir lieber ein bisschen was zur Rente dazu.","tags":["old","money"]}
 {"id":"greeting.greed.any.00018","occasion":"greeting","feeling":"greed","stance":"*","text":"Hätt ich doch nur halb so viele Geldbeutel wie dein Mantel Taschen hat! Das verspricht allerhand!","tags":["money"]}
 {"id":"greeting.greed.any.00019","occasion":"greeting","feeling":"greed","stance":"*","text":"Wenn du eintrittst, bestell gleich mit für mich. Das Verbuchen kannst du hinterher besorgen.","tags":["money","drink"]}
@@ -45,7 +45,7 @@
 {"id":"greeting.greed.any.00050","occasion":"greeting","feeling":"greed","stance":"*","text":"Hast du mir was mitgebracht, {Anrede}?","tags":["child"]}
 {"id":"greeting.greed.any.00051","occasion":"greeting","feeling":"greed","stance":"*","text":"Willkommen. Mein Hut liegt für Spenden bereit.","tags":["old","money"]}
 {"id":"greeting.greed.any.00052","occasion":"greeting","feeling":"greed","stance":"*","text":"Nimm den Stuhl, der kostet weniger.","tags":["money","sitting"]}
-{"id":"greeting.greed.any.00053","occasion":"greeting","feeling":"greed","stance":"*","text":"Gott segne die Münzen, die du mir bringst!","tags":["religious","money"]}
+{"id":"greeting.greed.any.00053","occasion":"greeting","feeling":"greed","stance":"*","text":"Herr, segne die Münzen, die du mir bringst!","tags":["religious","money"]}
 {"id":"greeting.greed.any.00054","occasion":"greeting","feeling":"greed","stance":"*","text":"Suppe, Auskunft oder beides zum Sonderpreis?","tags":["money","food"]}
 {"id":"greeting.greed.any.00055","occasion":"greeting","feeling":"greed","stance":"*","text":"Du willst also den Tratsch kaufen?","tags":["gossip","money"]}
 {"id":"greeting.greed.any.00056","occasion":"greeting","feeling":"greed","stance":"*","text":"{Opfer}? Das wird dich kosten.","tags":["money"]}
@@ -66,7 +66,7 @@
 {"id":"greeting.greed.any.00071","occasion":"greeting","feeling":"greed","stance":"*","text":"Tierlieb und zahlungsfähig, {Anrede}?","victimKind":["animal"],"tags":["money"]}
 {"id":"greeting.greed.any.00072","occasion":"greeting","feeling":"greed","stance":"*","text":"Ich seh schon, du bist was wert.","temperament":["sly"],"tags":["money"]}
 {"id":"greeting.greed.any.00073","occasion":"greeting","feeling":"greed","stance":"*","text":"Willkommen. Nenne mir deinen Höchstsatz.","temperament":["cold"],"tags":["money"]}
-{"id":"greeting.greed.any.00074","occasion":"greeting","feeling":"greed","stance":"*","text":"Hättest du ’nen Groschen Begrüßungsgeld für mich?","temperament":["soft"],"tags":["money"]}
+{"id":"greeting.greed.any.00074","occasion":"greeting","feeling":"greed","stance":"*","text":"Hättest du ’nen Penny Begrüßungsgeld für mich?","temperament":["soft"],"tags":["money"]}
 {"id":"greeting.greed.any.00075","occasion":"greeting","feeling":"greed","stance":"*","text":"Kuchen gefällig? Dann wird aufgerundet.","tags":["money","food"]}
 {"id":"greeting.greed.any.00076","occasion":"greeting","feeling":"greed","stance":"*","text":"Setz dich zum Zählen, hier ist Platz.","tags":["money","sitting"]}
 {"id":"greeting.greed.any.00077","occasion":"greeting","feeling":"greed","stance":"*","text":"Für Dorfklatsch hast du gewiss was eingesteckt, hm?","tags":["gossip","money"]}
@@ -148,3 +148,63 @@
 {"id":"greeting.greed.any.00153","occasion":"greeting","feeling":"greed","stance":"*","text":"Wer den Ort für {Besitzer} wieder herrichtet, sollt ein gutes Werk bezahlt kriegen. Gut, dass du kommst!","victimKind":["place"],"tags":["religious","money"]}
 {"id":"greeting.greed.any.00154","occasion":"greeting","feeling":"greed","stance":"*","text":"Hallo, du musst mir sagen, was ein ganzer Platz kostet! Ich hätt gern selber einen.","victimKind":["place"],"tags":["child","money"]}
 {"id":"greeting.greed.any.00155","occasion":"greeting","feeling":"greed","stance":"*","text":"Ich grüß dich schon von Weitem, sonst kommst du ohne mich zu der Stelle und mir entgeht das Beste.","temperament":["sly"],"victimKind":["place"],"tags":["money"]}
+{"id":"greeting.greed.any.00156","occasion":"greeting","feeling":"greed","stance":"*","text":"Was zahlt {Besitzer} für sie? Erst das!","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00157","occasion":"greeting","feeling":"greed","stance":"*","text":"Willst du ihn vergolden lassen? Nur zu!","temperament":["hard"],"victimKind":["animal"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00158","occasion":"greeting","feeling":"greed","stance":"*","text":"Ah, was bringt so ein totes Tier?","temperament":["hard"],"victimKind":["animal"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00159","occasion":"greeting","feeling":"greed","stance":"*","text":"Du willst sie? Erst den Finderlohn nennen!","temperament":["hard"],"victimKind":["object"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00160","occasion":"greeting","feeling":"greed","stance":"*","text":"Na, wie viel ist er dir wert?","temperament":["hard"],"victimKind":["object"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00161","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm mit Geld, wenn du’s wiederwillst!","temperament":["hard"],"victimKind":["object"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00162","occasion":"greeting","feeling":"greed","stance":"*","text":"Du suchst sie alle? Das wird teuer!","temperament":["hard"],"victimKind":["object"],"victimForm":["pl"],"tags":["money"]}
+{"id":"greeting.greed.any.00163","occasion":"greeting","feeling":"greed","stance":"*","text":"Rein! Wer zahlt für ihre Reinigung?","temperament":["hard"],"victimKind":["place"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00164","occasion":"greeting","feeling":"greed","stance":"*","text":"Du willst zu ihm? Nur gegen Eintritt!","temperament":["hard"],"victimKind":["place"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00165","occasion":"greeting","feeling":"greed","stance":"*","text":"Wer’s sehen will, löhnt. Auch du!","temperament":["hard"],"victimKind":["place"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00166","occasion":"greeting","feeling":"greed","stance":"*","text":"Grüß dich. War sie versichert?","temperament":["soft"],"victimKind":["animal"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00167","occasion":"greeting","feeling":"greed","stance":"*","text":"Ach, hallo. Was würdest du jetzt noch für ihn geben?","temperament":["soft"],"victimKind":["animal"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00168","occasion":"greeting","feeling":"greed","stance":"*","text":"Du kommst wegen dem armen Tier? Wer ersetzt es?","temperament":["soft"],"victimKind":["animal"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00169","occasion":"greeting","feeling":"greed","stance":"*","text":"Kommst du den Preis für sie aussetzen?","temperament":["soft"],"victimKind":["object"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00170","occasion":"greeting","feeling":"greed","stance":"*","text":"Ein schöner Besuch. Ist schon was auf ihn ausgesetzt?","temperament":["soft"],"victimKind":["object"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00171","occasion":"greeting","feeling":"greed","stance":"*","text":"Du bist’s! Sag, wie viel könnt man wohl fürs Finden kriegen?","temperament":["soft"],"victimKind":["object"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00172","occasion":"greeting","feeling":"greed","stance":"*","text":"Na, darf ich sie dir gegen Lohn suchen helfen?","temperament":["soft"],"victimKind":["object"],"victimForm":["pl"],"tags":["money"]}
+{"id":"greeting.greed.any.00173","occasion":"greeting","feeling":"greed","stance":"*","text":"Grüß dich. Gibt’s was fürs Kümmern um sie?","temperament":["soft"],"victimKind":["place"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00174","occasion":"greeting","feeling":"greed","stance":"*","text":"Für seine Pflege hätt ich Zeit. Was bringt’s?","temperament":["soft"],"victimKind":["place"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00175","occasion":"greeting","feeling":"greed","stance":"*","text":"Wär’s dir eine Kleinigkeit wert, wenn ich’s herrichte?","temperament":["soft"],"victimKind":["place"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00176","occasion":"greeting","feeling":"greed","stance":"*","text":"Willkommen. Ihr Wert zu Lebzeiten, bitte.","temperament":["cold"],"victimKind":["animal"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00177","occasion":"greeting","feeling":"greed","stance":"*","text":"Vorab, wer trägt die Kosten für ihn?","temperament":["cold"],"victimKind":["animal"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00178","occasion":"greeting","feeling":"greed","stance":"*","text":"Dein Besuch gilt dem Tier. Meiner Rechnung auch?","temperament":["cold"],"victimKind":["animal"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00179","occasion":"greeting","feeling":"greed","stance":"*","text":"Ich setze ihre Wiederbeschaffung hoch an. Dein Angebot?","temperament":["cold"],"victimKind":["object"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00180","occasion":"greeting","feeling":"greed","stance":"*","text":"Bevor du fragst, wie schätzt man ihn ein?","temperament":["cold"],"victimKind":["object"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00181","occasion":"greeting","feeling":"greed","stance":"*","text":"Ein Wort vorab. Bezahlt {Besitzer} für Ersatz?","temperament":["cold"],"victimKind":["object"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00182","occasion":"greeting","feeling":"greed","stance":"*","text":"Du suchst sie. Gilt Einzelpreis?","temperament":["cold"],"victimKind":["object"],"victimForm":["pl"],"tags":["money"]}
+{"id":"greeting.greed.any.00183","occasion":"greeting","feeling":"greed","stance":"*","text":"Du willst ihre Lage? Das kostet.","temperament":["cold"],"victimKind":["place"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00184","occasion":"greeting","feeling":"greed","stance":"*","text":"Zu ihm geleite ich dich zum Tagessatz.","temperament":["cold"],"victimKind":["place"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00185","occasion":"greeting","feeling":"greed","stance":"*","text":"Dort ist Arbeit für uns beide. Halbpart?","temperament":["cold"],"victimKind":["place"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00186","occasion":"greeting","feeling":"greed","stance":"*","text":"Wer verdiente bisher an ihr? Gruß übrigens.","temperament":["sly"],"victimKind":["animal"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00187","occasion":"greeting","feeling":"greed","stance":"*","text":"Ach, du kommst seinetwegen? Mit Spesengeld?","temperament":["sly"],"victimKind":["animal"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00188","occasion":"greeting","feeling":"greed","stance":"*","text":"Du mit Geld, ich mit Mitleid fürs Vieh. Abgemacht?","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00189","occasion":"greeting","feeling":"greed","stance":"*","text":"Warst du zuerst bei {Besitzer}? Was bringt sie ein?","temperament":["sly"],"victimKind":["object"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00190","occasion":"greeting","feeling":"greed","stance":"*","text":"Willkommen. Zahlt man für ihn auch in Teilen?","temperament":["sly"],"victimKind":["object"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00191","occasion":"greeting","feeling":"greed","stance":"*","text":"Ah, du suchst es und ich bekomm die Prämie?","temperament":["sly"],"victimKind":["object"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00192","occasion":"greeting","feeling":"greed","stance":"*","text":"Na, was bietet {Besitzer} pro Stück?","temperament":["sly"],"victimKind":["object"],"victimForm":["pl"],"tags":["money"]}
+{"id":"greeting.greed.any.00193","occasion":"greeting","feeling":"greed","stance":"*","text":"Wie schön! Übernimmst du die Kosten für sie?","temperament":["sly"],"victimKind":["place"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00194","occasion":"greeting","feeling":"greed","stance":"*","text":"Grüß dich. Hat sein Unglück auch eine gute Seite?","temperament":["sly"],"victimKind":["place"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00195","occasion":"greeting","feeling":"greed","stance":"*","text":"Na, würd’s dir dort sauber besser gefallen? Kostet dich ’ne Kleinigkeit.","temperament":["sly"],"victimKind":["place"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00196","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm, ich verkauf dir ihre Stimme!","temperament":["mad"],"victimKind":["animal"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00197","occasion":"greeting","feeling":"greed","stance":"*","text":"Pst, sein Atem war Gold! Wer erstattet mir das?","temperament":["mad"],"victimKind":["animal"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00198","occasion":"greeting","feeling":"greed","stance":"*","text":"Willkommen. Eine Münze für seine Überfahrt!","temperament":["mad"],"victimKind":["animal"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00199","occasion":"greeting","feeling":"greed","stance":"*","text":"Jetzt bist du da! Sie will ausgelöst werden!","temperament":["mad"],"victimKind":["object"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00200","occasion":"greeting","feeling":"greed","stance":"*","text":"Du riechst nach Geld. Hast du ihn verwandelt?","temperament":["mad"],"victimKind":["object"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00201","occasion":"greeting","feeling":"greed","stance":"*","text":"Willst du’s im Traum ersteigern?","temperament":["mad"],"victimKind":["object"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00202","occasion":"greeting","feeling":"greed","stance":"*","text":"Sie haben mir deinen Beutel versprochen. Herzlich willkommen!","temperament":["mad"],"victimKind":["object"],"victimForm":["pl"],"tags":["money"]}
+{"id":"greeting.greed.any.00203","occasion":"greeting","feeling":"greed","stance":"*","text":"Du kommst! Sie soll Schillinge tragen, wenn sie wieder rein ist!","temperament":["mad"],"victimKind":["place"],"victimForm":["f"],"tags":["money"]}
+{"id":"greeting.greed.any.00204","occasion":"greeting","feeling":"greed","stance":"*","text":"Grüß ihn und sammel mir das Silber unterm Mond!","temperament":["mad"],"victimKind":["place"],"victimForm":["m"],"tags":["money"]}
+{"id":"greeting.greed.any.00205","occasion":"greeting","feeling":"greed","stance":"*","text":"Du suchst das Gold dort auch?","temperament":["mad"],"victimKind":["place"],"victimForm":["n"],"tags":["money"]}
+{"id":"greeting.greed.any.00206","occasion":"greeting","feeling":"greed","stance":"*","text":"Tritt ein, mein Schatz. Wie wörtlich darf ich das nehmen?","tags":["flirt","money"]}
+{"id":"greeting.greed.any.00207","occasion":"greeting","feeling":"greed","stance":"*","text":"Ach, ein Lächeln so kostbar wie deine Uhr?","tags":["flirt","money"]}
+{"id":"greeting.greed.any.00208","occasion":"greeting","feeling":"greed","stance":"*","text":"Willkommen! Handkuss frei, der Rest kostet.","tags":["flirt","money"]}
+{"id":"greeting.greed.any.00209","occasion":"greeting","feeling":"greed","stance":"*","text":"Na, schöne Augen oder goldene Knöpfe? Beides!","tags":["flirt","money"]}
+{"id":"greeting.greed.any.00210","occasion":"greeting","feeling":"greed","stance":"*","text":"Guten Tag, darf ich mich in dein Vermögen verlieben?","tags":["flirt","money"]}
+{"id":"greeting.greed.any.00211","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm ins Licht, du klingst nach einer guten Partie!","tags":["flirt","money"]}
+{"id":"greeting.greed.any.00212","occasion":"greeting","feeling":"greed","stance":"*","text":"Grüß dich, du verführerisches Stück Wohlstand!","tags":["flirt","money"]}
+{"id":"greeting.greed.any.00213","occasion":"greeting","feeling":"greed","stance":"*","text":"Willst du mir den Hof machen? Der braucht ein Dach!","tags":["flirt","money"]}
+{"id":"greeting.greed.any.00214","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm und sag „Geld“ mit deinen schönen Lippen!","tags":["flirt","money"]}
+{"id":"greeting.greed.any.00215","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm her. So viel Gold um so einen hübschen Hals!","tags":["flirt","money"]}
