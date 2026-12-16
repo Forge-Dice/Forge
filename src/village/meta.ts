@@ -191,10 +191,10 @@ function panel(m,data){
   var rk=data.ranks[m.rank],next=data.ranks[m.rank+1];
   var h="<section class='card meta-rank'><h2>Dein Stand beim Kreisgericht</h2><p><b>"+esc(rk.name)+"</b> · "+m.points+" Punkte"+(next?" · nächster Rang ab "+next.min+" ("+esc(next.name)+")":"")+"</p><p class='muted'>Zum Start bekommst du: "+esc(rk.gives)+". Geld bleibt nie zwischen Runs.</p>";
   h+="<p class='muted'>Punkte: richtig gelöst +2, Finale der Hauptakte verhindert +3 (geschehen −1), ganzer Run überstanden +2, Unschuldiger gehenkt −3, Täter entwischt, Mob oder Bestechung −1, vom Rivalen abgenommen −1, tot −2.</p></section>";
-  h+="<section class='card meta-paths'><h2>Dein Pfad für den nächsten Run</h2><div class='paths'>";
+  h+="<section class='card meta-paths'><h2>Pfade</h2><p>Du kommst ohne Pfad nach Hagsend. Erst nach ein paar Fällen findet dich der Nebel aus deiner alten Welt: ein Paket mit Formeln. Dann wählst du, welchen Trank du trinkst. Offen sind diese Formeln:</p><div class='paths'>";
   data.paths.forEach(function(p,i){
     var open=m.unlocked.indexOf(p.id)>=0;
-    h+="<label class='path"+(open?"":" locked")+"'><input type='radio' name='pfad-wahl' value='"+p.id+"'"+(open?"":" disabled")+(open&&p.id===m.pick?" checked":"")+"><b>"+esc(p.name)+"</b><span>"+esc(p.does)+"</span>"+(open?"":"<em>Gesperrt. Freischalten: "+esc(p.unlock)+"</em>")+"</label>";
+    h+="<div class='path"+(open?"":" locked")+"'><b>"+esc(p.title)+"</b><span>"+esc(p.does)+"</span>"+(open?"":"<em>Gesperrt. Freischalten: "+esc(p.unlock)+"</em>")+"</div>";
   });
   h+="</div><p class='muted'>"+esc(data.seqNote)+"</p></section>";
   if(m.rival){h+="<section class='card meta-rival'><h2>Rivale</h2><p><b>"+esc(m.rival)+"</b>, Pfadgänger wie du, ermittelt ab jetzt mit. Wer bis zum zweiten Abend keinen Namen hat, dem nimmt er den Fall ab, oft falsch."+(m.tot.rivalWins>0?" Er war dir schon "+m.tot.rivalWins+"× zuvor und erinnert sich daran.":"")+"</p></section>";}
@@ -202,8 +202,9 @@ function panel(m,data){
   h+="<section class='card meta-chronik'><h2>Chronik</h2>";
   if(m.runs.length===0)h+="<p class='muted'>Noch leer. Jeder Fall, den du abschließt, landet hier wie eine Zeitungsmeldung.</p>";
   m.runs.slice().reverse().forEach(function(run){
-    var path=data.paths.filter(function(p){return p.id===run.path;})[0];
-    h+="<article class='run'><h3>Run "+run.seed+(path?" · "+esc(path.title):"")+(run.done?"":" · läuft")+(run.last.seq&&run.last.seq<9?" · Sequenz "+run.last.seq:"")+" · "+(run.points>=0?"+":"")+run.points+"</h3><ul>"+run.cases.map(function(r){return "<li>"+caseLine(r)+"</li>";}).join("")+"</ul>";
+    var lastPath=run.cases.map(function(r){return r.path;}).filter(Boolean).pop();
+    var path=data.paths.filter(function(p){return p.id===lastPath;})[0];
+    h+="<article class='run'><h3>Run "+run.seed+(path?" · "+esc(path.title):" · ohne Pfad")+(run.done?"":" · läuft")+(run.last.seq&&run.last.seq<9?" · Sequenz "+run.last.seq:"")+" · "+(run.points>=0?"+":"")+run.points+"</h3><ul>"+run.cases.map(function(r){return "<li>"+caseLine(r)+"</li>";}).join("")+"</ul>";
     var fin=run.cases.filter(function(r){return r.finale;})[0];
     if(fin)h+="<p><b>Hauptakte: "+(fin.finale==="prevented"?"Finale verhindert":"Finale geschehen")+"</b> ("+esc(fin.plotSect)+")</p>";
     else if(!run.done){var fr=run.last.fragments||0;h+="<p class='muted'>Hauptakte: "+fr+" Bruchstück"+(fr===1?"":"e")+" gefunden.</p>";}
@@ -238,12 +239,10 @@ function loadMeta(data){var st=null;try{st=JSON.parse(localStorage.getItem(data.
 /** Start page script: fills the meta panel and the hidden fields of the start form. */
 export function startScript(): string {
   return `<script>(function(){var data=${json(META_DATA)};${META_CLIENT}
-var m=loadMeta(data);var pick=null;try{pick=localStorage.getItem(data.key+".pfad");}catch(e){}
-if(m.unlocked.indexOf(pick)<0)pick=m.unlocked[0];m.pick=pick;
+var m=loadMeta(data);
 var el=document.getElementById("meta-panel");if(el)el.innerHTML=panel(m,data);
-function sync(){document.querySelectorAll("input[name=pfad]").forEach(function(i){i.value=m.pick;});document.querySelectorAll("input[name=rang]").forEach(function(i){i.value=String(Math.min(3,m.rank));});document.querySelectorAll("input[name=rivale]").forEach(function(i){i.value=m.rivalIndex===null?"":String(m.rivalIndex);});var n=document.getElementById("pfad-name");var p=data.paths.filter(function(x){return x.id===m.pick;})[0];if(n&&p)n.textContent=p.title;}
-document.addEventListener("change",function(e){var t=e.target;if(t&&t.name==="pfad-wahl"){m.pick=t.value;try{localStorage.setItem(data.key+".pfad",t.value);}catch(x){}sync();}});
-sync();})();</script>`;
+var extra=m.unlocked.filter(function(id){return data.start.indexOf(id)<0;}).join(".");
+document.querySelectorAll("input[name=offen]").forEach(function(i){i.value=extra;});document.querySelectorAll("input[name=rang]").forEach(function(i){i.value=String(Math.min(3,m.rank));});document.querySelectorAll("input[name=rivale]").forEach(function(i){i.value=m.rivalIndex===null?"":String(m.rivalIndex);});})();</script>`;
 }
 
 /** Akte page script: renders cards and lexicon. */

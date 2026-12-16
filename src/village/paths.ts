@@ -51,20 +51,25 @@ export const rankOf = (points: number): number => RANKS.reduce((r, x, i) => (poi
 export const RIVALS = ["Silas Fenwick", "Cordula Marsh", "Ignaz Vellacott", "Henrietta Sloane", "Barnaby Crane"] as const;
 
 /** What the meta progression hands to one run: path, rank and rival travel in every link. */
-export type RunMeta = { readonly path: PathId | null; readonly rank: number; readonly rival: string | null };
-export const NO_META: RunMeta = { path: null, rank: 0, rival: null };
+/** A run starts without a path; `open` lists the paths unlocked beyond the three start paths. */
+export type RunMeta = { readonly open: readonly PathId[]; readonly rank: number; readonly rival: string | null };
+export const NO_META: RunMeta = { open: [], rank: 0, rival: null };
+
+/** From this case on, the formulas arrive and the investigator can drink a first potion. */
+export const PATH_FROM_CASE = 3;
 
 export function parseRunMeta(q: URLSearchParams): RunMeta {
   const rank = /^[0-3]$/.test(q.get("rang") ?? "") ? Number(q.get("rang")) : 0;
   const rawRival = q.get("rivale");
   const rival = rawRival !== null && /^[0-9]$/.test(rawRival) ? (RIVALS[Number(rawRival)] ?? null) : null;
-  return { path: parsePath(q.get("pfad")), rank, rival };
+  const open = (q.get("offen") ?? "").split(".").map(parsePath).filter((x): x is PathId => x !== null && !START_PATHS.includes(x));
+  return { open: [...new Set(open)], rank, rival };
 }
 
 /** The meta as query parameters, for links (starts with "&" or is empty). */
 export function runMetaQuery(m: RunMeta): string {
   const q = new URLSearchParams();
-  if (m.path !== null) q.set("pfad", m.path);
+  if (m.open.length > 0) q.set("offen", m.open.join("."));
   if (m.rank > 0) q.set("rang", String(m.rank));
   if (m.rival !== null) q.set("rivale", String(RIVALS.indexOf(m.rival as (typeof RIVALS)[number])));
   const s = q.toString();
