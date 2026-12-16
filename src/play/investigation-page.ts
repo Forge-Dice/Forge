@@ -138,7 +138,7 @@ ${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${ne
 ${s.bribe !== null && s.ended === null ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="acts">${btn({ kind: "bribe", accept: true }, "Annehmen (der Fall ist dann vorbei)", false)}${btn({ kind: "bribe", accept: false }, "Verbrennen")}</div>` : ""}
 ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><div class="acts">${GIFTS.map((g) => btn({ kind: "buy", gift: g.id }, `${g.name} (${g.price})`)).join("")}</div>` : ""}
 <div class="acts">${phaseOf(s.t) !== "evening" ? btn({ kind: "wait", until: "evening" }, "Warten bis Abend") : ""}${btn({ kind: "wait", until: "sleep" }, "Schlafen bis 6 Uhr")}${btn({ kind: "drop" }, "Niemanden anklagen")}</div>
-<p class="muted">Jede Handlung kostet Zeit: Frage 30 Min., Druck 45, Suchen 45 bis 120, Deuten lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person. Proben (Durchschauen, Einschüchtern, Überreden) würfeln nicht: Sie gelingen, wenn die Lage genug hergibt.</p></section>`;
+<p class="muted">Jede Handlung kostet Zeit: Frage 30 Min., Druck 45, Suchen 45 bis 120, Spur erklären lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person. Proben (Durchschauen, Einschüchtern, Überreden) würfeln nicht: Sie gelingen, wenn die Lage genug hergibt.</p></section>`;
 
   // Orte.
   const places = s.evidence.places
@@ -202,7 +202,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
           const mine = a.kind === "ask" ? (a.occasion === "about_victim" ? `Was weißt du über ${victimName}?` : (SAY_DE[a.occasion] ?? a.occasion)) : `Man erzählt sich etwas über dich: ${s.verhoer.leverage.find((l) => l.id === a.leverage)?.text ?? `#${a.leverage}`}`;
           return `<li class="me"><span class="speaker">Du · ${time(e.t)}</span>${escape(mine)}</li><li class="them${e.ownVoice === true ? " own" : ""}"><span class="speaker">${who}</span>${escape(e.text)}${notes(e)}</li>`;
         }
-        const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du lässt eine Spur deuten." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
+        const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du fragst, was eine Spur bedeutet." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
         return `<li class="story">${escape(story)} ${escape(e.text)}${notes(e)}${why(e)}</li>`;
       });
     return lines.length === 0 ? "" : `<ol class="talk">${lines.join("")}</ol>`;
@@ -245,13 +245,13 @@ ${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}
     const reading = s.readings.get(t.id);
     let body: string;
     if (reading !== undefined) {
-      const by = reading.reader === "" ? "" : ` <span class="muted">(gedeutet von ${escape(name(reading.reader))})</span>`;
+      const by = reading.reader === "" ? "" : ` <span class="muted">(erklärt von ${escape(name(reading.reader))}; wer den Täter deckt, kann lügen)</span>`;
       body = `<p class="reading">${escape(reading.text)}${reading.names.length > 0 ? ` Genannt: ${escape(reading.names.map(name).join(", "))}.` : ""}${by}</p>`;
     } else {
       const known = t.readBy.filter((id) => s.known.has(id));
       const others = t.readBy.filter((id) => !s.known.has(id));
       const readers = [...known, ...others].slice(0, 6);
-      body = `<div class="acts">${readers.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `Deuten: ${name(id)}`)).join("")}${t.readBy.length > readers.length ? `<span class="muted">… und ${t.readBy.length - readers.length} weitere</span>` : ""}</div>`;
+      body = `<p class="meta">Was heißt das? Frag jemanden vom Fach (1 Std.):</p><div class="acts">${readers.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `${name(id)} fragen (${byId.get(id)?.trade ?? "kennt sich aus"})`)).join("")}${t.readBy.length > readers.length ? `<span class="muted">… und ${t.readBy.length - readers.length} weitere</span>` : ""}</div>`;
     }
     return `<div class="trace k-${t.kind}${fresh.has(t.id) ? " new" : ""}"><span class="k"><span class="ico" aria-hidden="true">${KIND_ICON[t.kind]}</span>${escape(KIND_DE[t.kind])} · ${escape(s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place)} · ${time(s.found.get(t.id)!)}${fresh.has(t.id) ? '<span class="fresh">neu</span>' : ""}</span><p class="txt">${escape(t.text)}</p>${body}</div>`;
   };
@@ -264,7 +264,7 @@ ${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}
       : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEV_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
 
   const what = (a: Action) =>
-    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} deutet ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.until === "evening" ? "Warten" : "Schlafen";
+    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.until === "evening" ? "Warten" : "Schlafen";
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`
@@ -298,7 +298,7 @@ ${s.moves.length > 0 ? `<p>Züge des Täters:</p><ul>${s.moves.map((m) => `<li>$
 <section class="card"><p>${caseLinks} · <a href="${href(o, [])}">Von vorn</a></p></section>
 ${head}
 <section class="card"><h2>Orte</h2><ul>${places}</ul></section>
-<section class="card"><h2>Spuren</h2>${traces}</section>
+<section class="card"><h2>Spuren</h2><p class="muted">Eine Spur allein sagt wenig. Wer sich damit auskennt (Schmied beim Hufeisen, Apothekerin beim Gift), sagt dir, was sie bedeutet und auf wen sie passt. Das kostet eine Stunde, und wer den Täter deckt, erklärt sie dir falsch.</p>${traces}</section>
 <h2>Notizbuch</h2>
 <div class="grid">${people}</div>
 <section class="card"><h2>Deine Druckmittel</h2>${lev}</section>
