@@ -59,7 +59,7 @@ describe("wished difficulty", () => {
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
     const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
     try {
-      expect(await (await fetch(`${base}/`)).text()).toContain('name="stufe"');
+      expect(await (await fetch(`${base}/faelle`)).text()).toContain('name="stufe"');
       const post = (body: Record<string, string>) => fetch(`${base}/zufall`, { method: "POST", body: new URLSearchParams(body), redirect: "manual" });
       expect((await post({ seed: "4", stufe: "2" })).headers.get("location")).toBe("/fall/zufall-4-stufe-2");
       expect((await post({ seed: "4", stufe: "" })).headers.get("location")).toBe("/fall/zufall-4");

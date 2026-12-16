@@ -53,7 +53,7 @@ describe("Die Vereinskasse (lernfall)", () => {
   });
 
   it("start page: first card, marked for beginners and recommended", async () => {
-    const page = (await createWebHandler({ lernfall: pkg })("GET", "/", async () => null)).body;
+    const page = (await createWebHandler({ lernfall: pkg })("GET", "/faelle", async () => null)).body;
     expect(page.indexOf("Die Vereinskasse")).toBeLessThan(page.indexOf("Die leere Vitrine"));
     expect(page).toContain('<a href="/fall/lernfall">Die Vereinskasse</a>');
     expect(page).toContain(">Zum Einstieg</span>");

@@ -62,7 +62,7 @@ export function renderImport(mine: readonly ImportedCard[]): string {
       : `<section class="card"><h2>Geladene Fälle</h2><ul>${mine.map((c) => `<li><a href="/fall/${escape(c.slug)}">${escape(c.title)}</a></li>`).join("")}</ul></section>`;
   return layout(
     "Eigenen Fall laden",
-    `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Alle Fälle</a><div class="case-title"><p class="kicker">Fall-Datei</p><h1>Eigenen Fall laden</h1></div></header>
+    `<header class="topbar"><a class="home" href="/faelle"><span aria-hidden="true">←</span> Alle Fälle</a><div class="case-title"><p class="kicker">Fall-Datei</p><h1>Eigenen Fall laden</h1></div></header>
 <main id="laden" class="manual">
 <section class="card"><h2>Fall-Datei wählen</h2><p class="lead-ink">Eine Datei aus dem Fall-Editor („Exportieren“). Sie wird vollständig geprüft: Prüfsummen, jede Datei mit dem echten Parser und ob jeder Lösungsweg aufgeht. Erst dann ist der Fall spielbar.</p>
 <label class="drop" for="case-file"><strong>Datei auswählen</strong><br><span class="muted">.kriminalfall.json</span><input id="case-file" type="file" accept=".json,application/json"></label>

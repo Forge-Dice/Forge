@@ -82,7 +82,7 @@ export function renderVillage(village: VillageState, report: VillageReport, cast
   const finding = (f: VillageReport["findings"][number]) => `<li class="${f.severity}">${f.who === null ? "" : `<strong>${escape(f.who)}</strong>: `}${escape(f.text)}</li>`;
   return layout(
     `Dorfregister ${village.name}`,
-    `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Alle Fälle</a><div class="case-title"><p class="kicker">Dorfregister</p><h1>${escape(village.name)}</h1></div></header>
+    `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Startseite</a><div class="case-title"><p class="kicker">Dorfregister</p><h1>${escape(village.name)}</h1></div></header>
 <main class="manual village">
 <section class="card"><h2>Das Dorf</h2><p class="lead-ink">${escape(village.description)}</p>
 <p>${s.people} Personen (${s.anchors} Anker, ${s.core} Kernfiguren, ${s.generated} generiert), ${s.alive} am Leben, ${s.women} Frauen und ${s.men} Männer. ${s.capableOfMurder} mögliche Mörder, ${s.haveKilled} haben schon getötet, ${s.supernaturalContact} mit übernatürlichem Kontakt.</p></section>

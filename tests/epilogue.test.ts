@@ -95,7 +95,7 @@ describe("epilogue in the web front end", () => {
       const page = async () => (await fetch(base)).text();
       const html = await page();
       expect(html).not.toContain(first);
-      expect(await (await fetch(base.replace(/\/fall\/.*/, "/"))).text()).not.toContain(first);
+      expect(await (await fetch(base.replace(/\/fall\/.*/, "/faelle"))).text()).not.toContain(first);
       /** Submits the action form whose button reads exactly `text` (tags stripped). */
       const press = async (current: string, text: string) => {
         const form = [...current.matchAll(/<form method="post" action="\/fall\/[a-z]+\/act"[^>]*>(.*?)<\/form>/g)]

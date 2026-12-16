@@ -153,7 +153,7 @@ describe("editor over HTTP", () => {
   beforeEach(() => post("/editor/open", { source: "fixtures/geige" }));
 
   it("the start page and the case list link to the editor; opening copies the case", async () => {
-    expect(await (await fetch(`${base}/`)).text()).toContain('href="/editor"');
+    expect(await (await fetch(`${base}/faelle`)).text()).toContain('href="/editor"');
     const home = await (await fetch(`${base}/editor`)).text();
     expect(home).toContain("Fall-Editor");
     expect(home).toContain('value="fixtures/geige"');

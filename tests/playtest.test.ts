@@ -148,7 +148,7 @@ describe("where the rating shows", () => {
   });
 
   it("web case picker shows every case's difficulty", async () => {
-    const out = await createWebHandler(Object.fromEntries(pkgs))("GET", "/", async () => null);
+    const out = await createWebHandler(Object.fromEntries(pkgs))("GET", "/faelle", async () => null);
     for (const c of Object.values(PLAY_CASES)) {
       expect(out.body).toContain(`title="Schwierigkeit ${c.difficulty} von 5"`);
     }

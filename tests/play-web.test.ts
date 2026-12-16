@@ -68,7 +68,7 @@ async function click(label: string, path = V): Promise<string> {
 
 describe("play:web", () => {
   it("the start page offers every case", async () => {
-    const html = await page("/");
+    const html = await page("/faelle");
     expect(html).toContain('href="/fall/vitrine"');
     expect(html).toContain('href="/fall/brieffoeffner"');
     expect(html).toContain("Die leere Vitrine");
@@ -161,7 +161,7 @@ describe("play:web", () => {
     const html = await click("Ben", "/fall/brieffoeffner");
     expect(html).toContain("Ben war es.");
     expect(await page()).toBe(vitrineBefore);
-    expect(await page("/")).toContain("Gelöst");
+    expect(await page("/faelle")).toContain("Gelöst");
     expect((await fetch(`${base}/fall/nope`)).status).toBe(404);
   });
 
@@ -189,12 +189,12 @@ describe("play:web", () => {
     await fetch(`${base}${Z}/new`, { method: "POST", redirect: "manual" });
     expect(await (await fetch(`${base}/laden`, { method: "POST", body: saved })).text()).toBe(Z);
     expect(await page(Z)).toContain("1 Aktionen wiederhergestellt.");
-    expect(await page("/")).toContain('href="/fall/zufall-4242"');
+    expect(await page("/faelle")).toContain('href="/fall/zufall-4242"');
 
     const vitrineSave = await (await fetch(`${base}${V}/save`)).text();
     expect(await (await fetch(`${base}/laden`, { method: "POST", body: vitrineSave })).text()).toBe(V);
     expect(await page()).toContain("Spielstand geladen");
-    expect(await (await fetch(`${base}/laden`, { method: "POST", body: "{}" })).text()).toBe("/");
-    expect(await page("/")).toContain("Diese Datei passt zu keinem Fall.");
+    expect(await (await fetch(`${base}/laden`, { method: "POST", body: "{}" })).text()).toBe("/faelle");
+    expect(await page("/faelle")).toContain("Diese Datei passt zu keinem Fall.");
   });
 });

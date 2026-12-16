@@ -215,7 +215,7 @@ describe("language switch in the web app", () => {
     expect(english.text).toContain('<html lang="en">');
     expect(english.text).toContain("<h1>The Empty Display Case</h1>");
     expect(english.text).toContain("1 action<");
-    const list = await request(app, "GET", "/", "sprache=en");
+    const list = await request(app, "GET", "/faelle", "sprache=en");
     expect(list.text).toContain("<h1>Detective Cases</h1>");
     expect((await request(app, "GET", "/hilfe", "sprache=en")).text).toContain("<h1>How to investigate</h1>");
     expect((await request(app, "GET", "/fall/vitrine", "sprache=de")).text).toContain("1 Aktionen");

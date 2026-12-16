@@ -34,6 +34,9 @@ const STYLE = `
 .ermittlung .trace{margin:.6em 0}
 .ermittlung .trace .k{font-size:.8em;opacity:.7;text-transform:uppercase;letter-spacing:.05em}
 .ermittlung .clock{font-size:1.15em}
+.ermittlung .person.talking{outline:2px solid #8a2b1f;outline-offset:2px}
+.ermittlung .badge{font-size:.6em;letter-spacing:.08em;text-transform:uppercase;color:#8a2b1f;vertical-align:middle}
+.ermittlung .sell summary{cursor:pointer}
 `;
 
 export type InvestigationPageOptions = {
@@ -106,6 +109,13 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     })
     .join("");
 
+  // Verkaufen nur im laufenden Gespräch: eine gefundene Spur leise anbieten.
+  const sellActs = (id: string) => {
+    if (s.talkingTo !== id || s.ended !== null) return "";
+    const offer = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));
+    if (offer.length === 0) return `<p class="meta">Im Gespräch. Hättest du eine Spur, könntest du sie ${escape(byId.get(id)!.name)} jetzt leise anbieten.</p>`;
+    return `<details class="sell"><summary>Im Gespräch: eine Spur leise anbieten …</summary><p class="muted">Wert hat sie nur für den, dem sie schadet. Wer nicht betroffen ist, lacht dich aus.</p><div class="acts">${offer.map((t) => btn({ kind: "sell", trace: t.id, to: id }, t.text.length > 60 ? `${t.text.slice(0, 57)}…` : t.text)).join("")}</div></details>`;
+  };
   const checkActs = (id: string) => `<div class="acts">${CHECKS.map((k) => `<a class="button" title="${escape(CHECK_WHAT[k])}" href="${more({ kind: "check", who: id, check: k })}">${escape(CHECK_DE[k])}</a>`).join("")}</div>`;
   const sectName = (id: string) => s.village.sects.find((x) => x.id === id)?.name ?? id;
   const sectActs = (id: string) => {
@@ -145,10 +155,10 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
         .map((l) => btn({ kind: "press", who: id, leverage: l.id }, `Druck: ${LEV_DE[l.kind]} #${l.id}`, false))
         .join("");
       const status = s.dead.has(id) ? "tot" : r === undefined ? (s.cast.participants.some((p) => p.id === id && p.role === "victim") ? "Opfer" : "nicht befragbar") : s.verhoer.confessed.has(id) ? "hat gestanden" : closed ? "redet nicht mehr" : `Geduld ${left}/${max}`;
-      return `<section class="card person${closed ? " closed" : ""}"><h3>${escape(v.name)}</h3>
+      return `<section class="card person${closed ? " closed" : ""}${s.talkingTo === id ? " talking" : ""}" id="p-${id.replace("villager:", "")}"><h3>${escape(v.name)}${s.talkingTo === id ? ' <span class="badge">im Gespräch</span>' : ""}</h3>
 <p class="meta">${escape(v.trade)} · ${v.sex === "f" ? "Frau" : "Mann"}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)}</p>
 <p class="meta">${escape(status)}</p>
-${closed ? "" : `<div class="acts">${asks}${presses}</div>${checkActs(id)}${payActs(id)}`}${sectActs(id)}${accuseActs(id)}</section>`;
+${closed ? "" : `<div class="acts">${asks}${presses}</div>${checkActs(id)}${payActs(id)}${sellActs(id)}`}${sectActs(id)}${accuseActs(id)}</section>`;
     })
     .join("");
 
@@ -165,9 +175,6 @@ ${closed ? "" : `<div class="acts">${asks}${presses}</div>${checkActs(id)}${payA
       const readers = [...known, ...others].slice(0, 6);
       body = `<div class="acts">${readers.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `Deuten: ${name(id)}`)).join("")}${t.readBy.length > readers.length ? `<span class="muted">… und ${t.readBy.length - readers.length} weitere</span>` : ""}</div>`;
     }
-    const buyers = [...s.known].filter((id) => s.evidence.suspects.includes(id) && !s.dead.has(id) && !s.sold.has(t.id));
-    const sellActs = buyers.length === 0 || s.ended !== null ? "" : `<details><summary class="muted">Verkaufen an …</summary><div class="acts">${buyers.map((id) => btn({ kind: "sell", trace: t.id, to: id }, name(id))).join("")}</div></details>`;
-    body += sellActs;
     return `<div class="trace"><span class="k">${escape(KIND_DE[t.kind])} · ${escape(s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place)} · ${time(s.found.get(t.id)!)}</span><p>${escape(t.text)}</p>${body}</div>`;
   };
   const found = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));

@@ -73,6 +73,34 @@ const DIE = `<svg class="die" viewBox="0 0 48 48" aria-hidden="true" focusable="
 
 const SIGIL = `<svg class="sigil" viewBox="0 0 120 120" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="60" cy="66" r="46"/><circle cx="60" cy="66" r="40" stroke-dasharray="1 5.2"/><path d="M38 102c4-30 40-30 44 0" opacity=".5"/><path class="eye" d="M36 66c8-10 16-14 24-14s16 4 24 14c-8 10-16 14-24 14s-16-4-24-14z"/><circle class="eye" cx="60" cy="66" r="6" fill="currentColor"/><path d="M90 30a14 14 0 1 0 8 25a11 11 0 1 1-8-25z" fill="currentColor" stroke="none" opacity=".85"/><rect x="56" y="34" width="8" height="12" rx="1"/><path d="M60 34v-3"/><path class="flame" d="M60 14c5 6 6 10 3 14-1 2-5 2-6 0-3-4-2-8 3-14z" fill="#ffd27a" stroke="#ffb347" stroke-width="1"/><path d="M14 66h6M100 66h6M60 112v6" /></svg>`;
 
+// Start page: the Hagsend runs. One button starts a run with a random seed, the form starts
+// the run of a chosen seed (same seed, same five cases). The old case list lives at /faelle.
+const START_STYLE = `
+.start .how{max-width:38em;margin:1.2em auto;line-height:1.5}
+.start .how li{margin:.35em 0}
+.start .big{font-size:1.15em;padding:.7em 1.4em}
+.start .seed-form{justify-content:center}
+.start .more{text-align:center;opacity:.85;font-size:.95em}
+`;
+
+export function renderStart(): string {
+  return layout(
+    "Hagsend: Ermittlungen",
+    `<header class="masthead">${SIGIL}<p class="kicker">Pfadgänger im Dienst des Kreisrichters</p><h1>Hagsend</h1><p class="place">Ein Moordorf, zweihundert Seelen, fünf Fälle</p><p class="lead">Jeder Run schneidet fünf Fälle aus demselben Dorf: andere Opfer, andere Täter, dieselben Leute. Was du in einem Fall anrichtest, holt dich ein oder zwei Fälle später ein.</p>
+<p><a class="button big" href="/dorf/neu">Neuen Run starten <span aria-hidden="true">→</span></a></p>
+<form method="post" action="/dorf/neu" class="seed-form"><label for="seed">Oder einen bestimmten Seed</label><input id="seed" name="seed" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="z. B. 4711" autocomplete="off"><button type="submit">Diesen Run öffnen</button></form></header>
+<main class="start"><section class="how"><h2>So läuft ein Fall</h2><ol>
+<li>Auf der Run-Seite einen Fall wählen und <b>Ermitteln</b> drücken.</li>
+<li>Orte durchsuchen, Spuren lesen lassen, Leute befragen. Jede Handlung kostet Zeit, und der Täter handelt jeden Abend.</li>
+<li>Bezahlen, drohen, überreden; eine Spur verkaufen geht nur mitten im Gespräch mit der Person.</li>
+<li>Anklagen, wenn du dir sicher bist. Wer falsch verurteilt wird, stirbt vielleicht.</li>
+</ol></section>
+<p class="more"><a href="/dorf">Dorfregister</a> · <a href="/faelle">Alte Fallsammlung</a></p></main>`,
+    "start-page",
+    START_STYLE,
+  );
+}
+
 export function renderCaseList(cases: readonly CaseCard[], editorLink = false, extras: CaseListExtras = {}, lang: Lang = DEFAULT_LANG): string {
   const m = MESSAGES[lang].web;
   const recent = extras.recent ?? [];
@@ -88,7 +116,7 @@ export function renderCaseList(cases: readonly CaseCard[], editorLink = false, e
   return layout(
     m.casesTitle,
     `<a class="skip" href="#faelle">${m.skipCases}</a>
-<header class="masthead">${SIGIL}<p class="kicker">${m.office}</p><h1>${m.appTitle}</h1><p class="place">${lang === "en" ? "Hagsend, on the edge of the moor" : "Hagsend, am Rand des Moors"}</p><p class="lead">${escape(m.lead)}</p><p class="lead">${m.newHere(`<a href="/fall/lernfall">${escape(m.learnTitle)}</a>`)}</p><p><a class="button ghost" href="/hilfe">${m.howTo} <span aria-hidden="true">→</span></a>${editorLink ? ` <a class="button ghost" href="/editor">${m.editor}</a>` : ""} <a class="button ghost" href="/dorf">Dorf Hagsend</a> ${langSwitch(MESSAGES[lang], "/")}</p></header>
+<header class="masthead">${SIGIL}<p class="kicker">${m.office}</p><h1>${m.appTitle}</h1><p class="place">${lang === "en" ? "Hagsend, on the edge of the moor" : "Hagsend, am Rand des Moors"}</p><p class="lead">${escape(m.lead)}</p><p class="lead">${m.newHere(`<a href="/fall/lernfall">${escape(m.learnTitle)}</a>`)}</p><p><a class="button" href="/">Zur Startseite: Runs in Hagsend <span aria-hidden="true">→</span></a></p><p><a class="button ghost" href="/hilfe">${m.howTo} <span aria-hidden="true">→</span></a>${editorLink ? ` <a class="button ghost" href="/editor">${m.editor}</a>` : ""} <a class="button ghost" href="/dorf">Dorf Hagsend</a> ${langSwitch(MESSAGES[lang], "/faelle")}</p></header>
 <main id="faelle" class="shelf"><h2 class="visually-hidden">${m.openFiles}</h2><ul class="cases">${cards}</ul>
 <div class="tools">
 <section class="random-case dice-box" aria-labelledby="zufall"><div class="tool-head">${DIE}<div><p class="kicker">${m.randomKicker}</p><h2 id="zufall">${m.randomTitle}</h2></div></div><p>${escape(m.randomText)}</p><form method="post" action="/zufall" class="seed-form"><label for="seed">Seed</label><input id="seed" name="seed" inputmode="numeric" pattern="[0-9]{0,9}" maxlength="9" placeholder="${escape(m.seedPlaceholder)}" autocomplete="off"><button type="button" class="roll" data-roll>${lang === "en" ? "Roll" : "Würfeln"}</button><label for="stufe">${m.levelLabel}</label><select id="stufe" name="stufe"><option value="">${m.anyLevel}</option>${[1, 2, 3, 4, 5].map((d) => `<option value="${d}">${d} ${MESSAGES[lang].difficulty[d]}</option>`).join("")}</select><button type="submit" class="primary">${m.openRandom}</button></form><p class="hint">${escape(m.levelHint)}</p>${
@@ -272,7 +300,7 @@ ${scoreBlock(game, slug)}
 <p>${m.took(steps, tries)}</p>
 ${evidence.length === 0 ? "" : `<h3>${m.yourEvidence}</h3><ul class="chips">${evidence.map((e) => `<li>${escape(e)}</li>`).join("")}</ul>`}
 <details class="rules"><summary>${m.whatDecided}</summary><ul>${publicContent.publicRules.map((r) => `<li>${escape(r.text)}</li>`).join("")}</ul></details>
-<div class="actions end-actions"><form method="post" action="/fall/${slug}/new"><button type="submit" class="primary">${m.playAgain}</button></form><a class="button" href="/">${m.otherCase}</a></div>
+<div class="actions end-actions"><form method="post" action="/fall/${slug}/new"><button type="submit" class="primary">${m.playAgain}</button></form><a class="button" href="/faelle">${m.otherCase}</a></div>
 </section></div>`;
 }
 
@@ -311,7 +339,7 @@ export function renderGame(game: Game, slug: string, feedback: Feedback | null, 
       ];
   const accuse = accusations(game);
   const body = `<a class="skip" href="#spiel">${m.skipGame}</a>
-<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> ${m.allCases}</a><div class="case-title"><p class="kicker">${m.caseFile}</p><h1>${escape(publicContent.title)}</h1></div>${langSwitch(all, `/fall/${slug}`)}<a class="help-link" href="/hilfe" aria-keyshortcuts="?"><span aria-hidden="true">?</span><span class="help-text"> ${m.help}</span></a><span class="badge${
+<header class="topbar"><a class="home" href="/faelle"><span aria-hidden="true">←</span> ${m.allCases}</a><div class="case-title"><p class="kicker">${m.caseFile}</p><h1>${escape(publicContent.title)}</h1></div>${langSwitch(all, `/fall/${slug}`)}<a class="help-link" href="/hilfe" aria-keyshortcuts="?"><span aria-hidden="true">?</span><span class="help-text"> ${m.help}</span></a><span class="badge${
     solved ? " solved" : ""
   }">${solved ? m.solvedBadge : `${m.actions(steps)}<span class="badge-more"> · ${m.evidenceCount(known(game, "evidence").length)}</span>`}</span></header>
 <nav class="tabs" aria-label="${m.caseAreas}"><ul>${nav.map(([id, label, key]) => `<li><a href="#${id}" data-key="${key}" aria-keyshortcuts="${key}">${label}<kbd aria-hidden="true">${key}</kbd></a></li>`).join("")}</ul></nav>
@@ -440,7 +468,7 @@ export function renderHelp(lang: Lang = DEFAULT_LANG): string {
   return layout(
     m.help,
     `<a class="skip" href="#hilfe">${m.skipHelp}</a>
-<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> ${m.allCases}</a><div class="case-title"><p class="kicker">${m.manual}</p><h1>${m.howTo}</h1></div>${langSwitch(all, "/hilfe")}</header>
+<header class="topbar"><a class="home" href="/faelle"><span aria-hidden="true">←</span> ${m.allCases}</a><div class="case-title"><p class="kicker">${m.manual}</p><h1>${m.howTo}</h1></div>${langSwitch(all, "/hilfe")}</header>
 <main id="hilfe" class="manual">
 <section class="card"><h2>${m.aboutTitle}</h2><p class="lead-ink">${escape(m.about)}</p></section>
 <section class="card"><h2>${m.fourSteps}</h2><ol class="overview">${overview}</ol></section>
@@ -448,7 +476,7 @@ export function renderHelp(lang: Lang = DEFAULT_LANG): string {
 <section class="card"><h2>${m.signsTitle}</h2><dl class="legend">${legend.map(([sign, text]) => `<div><dt>${sign}</dt><dd>${escape(text)}</dd></div>`).join("")}</dl></section>
 <section class="card"><h2>${m.saveState}</h2><p>${escape(m.saveText)}</p></section>
 <section class="card"><h2>${m.keyboard}</h2><dl class="keymap">${keys.map(([k, t]) => `<div><dt><kbd>${escape(k)}</kbd></dt><dd>${escape(t)}</dd></div>`).join("")}</dl><p class="muted">${m.keyboardNote}</p></section>
-<p class="manual-foot"><a class="button primary-link" href="/">${m.toCases}</a></p>
+<p class="manual-foot"><a class="button primary-link" href="/faelle">${m.toCases}</a></p>
 </main>`,
     "",
     "",

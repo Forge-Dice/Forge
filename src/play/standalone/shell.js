@@ -110,7 +110,14 @@
   // Runs inside each page before its own script: navigation and the save upload go to the shell.
   const PAGE_SHIM = `<script>window.kfVisit = (u) => parent.kfGo("GET", u); window.fetch = (u, o) => parent.kfFetch(String(u), o || {}); window.focus();<\/script>`;
 
+  // Auf derselben Seite (nur ein neuer Schritt im Link) bleibt man an derselben Stelle stehen.
+  let keepScroll = null;
+  const pathOf = (u) => String(u).split(/[?#]/)[0];
   async function go(method, url, body) {
+    const current = /^#(\/[^#]*)$/.exec(location.hash)?.[1] ?? "/";
+    // Nur wenn der neue Link den alten fortsetzt (eine Aktion mehr), nicht bei „Von vorn“ oder einem anderen Fall.
+    const continues = pathOf(url) === pathOf(current) && String(url).length > current.length && String(url).startsWith(current.split("&l")[0].split("&log")[0]);
+    keepScroll = method === "GET" && continues && !frame.hidden ? (frame.contentWindow?.scrollY ?? 0) : null;
     let res = await withIndicator(request(method, url, body));
     for (let hops = 0; res.status === 303 && hops < 5; hops++) {
       url = res.headers.location;
@@ -119,7 +126,7 @@
     if (res.headers["content-disposition"]) return download(res);
     const html = res.headers["content-type"]?.startsWith("text/html")
       ? res.body
-      : `<!doctype html><meta charset="utf-8"><body style="font:18px system-ui;background:#1c1814;color:#f5eedf;padding:40px"><p>${res.status}: ${esc(res.body)}</p><p><a style="color:#c99a4b" href="/">Zu den Fällen</a></p>`;
+      : `<!doctype html><meta charset="utf-8"><body style="font:18px system-ui;background:#1c1814;color:#f5eedf;padding:40px"><p>${res.status}: ${esc(res.body)}</p><p><a style="color:#c99a4b" href="/">Zur Startseite</a></p>`;
     try { history.replaceState(null, "", `#${url}`); } catch {}
     frame.srcdoc = html.replace(/<head>|<body[^>]*>/, (tag) => tag + PAGE_SHIM);
   }
@@ -149,6 +156,8 @@
     doc.querySelector(".save h2")?.insertAdjacentHTML("afterend", `<p class="muted">Dein Stand wird automatisch in diesem Browser gespeichert.</p>`);
     frame.hidden = false;
     boot.hidden = true;
+    if (keepScroll !== null) doc.defaultView?.scrollTo(0, keepScroll);
+    keepScroll = null;
   });
 
   (async () => {
@@ -181,7 +190,7 @@
     }
     // A download address (…/save) renders no page, so the shell would never leave its boot screen.
     const hashed = /^#(\/[^#]*)$/.exec(location.hash)?.[1] ?? "/";
-    const start = /^\/fall\/[^/?]+\/save(\?|$)/.test(hashed) ? "/" : hashed;
+    const start = /^\/fall\/[^/?]+\/save(\?|$)/.test(hashed) ? "/faelle" : hashed;
     await go("GET", start);
   })().catch((err) => {
     boot.textContent = `Die Fälle konnten nicht geladen werden: ${err && err.message ? err.message : err}`;

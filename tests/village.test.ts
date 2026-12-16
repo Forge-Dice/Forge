@@ -183,4 +183,13 @@ describe("Dorf page", () => {
     expect((await get("/dorf?seed=abc")).status).toBe(400);
     expect((await get("/")).body).toContain('href="/dorf"');
   });
+
+  it("starts runs from the start page: a random seed, or the typed one", async () => {
+    const home = (await get("/")).body;
+    expect(home).toContain('href="/dorf/neu"');
+    expect(home).toContain('href="/faelle"');
+    expect((await get("/dorf/neu")).headers.location).toMatch(/^\/dorf\/run\?seed=\d+$/);
+    expect((await app("POST", "/dorf/neu", async () => "seed=4711")).headers.location).toBe("/dorf/run?seed=4711");
+    expect((await app("POST", "/dorf/neu", async () => "seed=evil")).headers.location).toMatch(/^\/dorf\/run\?seed=\d+$/);
+  });
 });

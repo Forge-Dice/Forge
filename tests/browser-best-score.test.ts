@@ -63,10 +63,10 @@ describe.skipIf(playwright === null)("best score in the browser", () => {
     browser = await playwright!.chromium.launch(existsSync(CHROMIUM) ? { executablePath: CHROMIUM } : {});
     server = createServer(createWebApp());
     await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
-    serverUrl = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+    serverUrl = `http://127.0.0.1:${(server.address() as { port: number }).port}/faelle`;
     const dir = mkdtempSync(join(tmpdir(), "kf-best-"));
     writeFileSync(join(dir, "kriminalfaelle.html"), await buildStandalone());
-    fileUrl = `file://${join(dir, "kriminalfaelle.html")}`;
+    fileUrl = `file://${join(dir, "kriminalfaelle.html")}#/faelle`;
   }, 180_000);
 
   afterAll(async () => {
