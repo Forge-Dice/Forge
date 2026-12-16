@@ -315,7 +315,7 @@
 {"id":"about_victim.indifference.lie.00063","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"Ich hab nie freiwillig drüber geredet, nicht mal beim Ale.","tags":["gossip","drink"]}
 {"id":"about_victim.indifference.lie.00064","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"Mein ganzes Leben nicht einmal dran gedacht.","tags":["child"]}
 {"id":"about_victim.indifference.lie.00065","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"Für so was hab ich nie Zeit gehabt.","temperament":["hard"]}
-{"id":"about_victim.indifference.lie.00066","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"{Opfer}? War mir einmal wichtig. Sehr sogar. Egal."}
+{"id":"about_victim.indifference.lie.00066","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"{Opfer}? War mir einmal sehr wichtig. Heute nicht mehr."}
 {"id":"about_victim.indifference.lie.00067","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"In meinem Leben hab ich den Namen nie gehört.","tags":["old"]}
 {"id":"about_victim.indifference.lie.00068","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"Ich hab {Opfer} immer gemocht. Na und?","victimKind":["human"]}
 {"id":"about_victim.indifference.lie.00069","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"Meine Auskunft ist vollständig. Nichts.","temperament":["cold"]}
@@ -348,3 +348,223 @@
 {"id":"about_victim.indifference.lie.00096","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"Auf mein Seelenheil, das ist mir neu.","tags":["religious"]}
 {"id":"about_victim.indifference.lie.00097","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"Nie auch nur bei einem Glas erwähnt.","tags":["drink"]}
 {"id":"about_victim.indifference.lie.00098","occasion":"about_victim","feeling":"indifference","stance":"lie","text":"Ich kenn jede Geschichte. Keine lohnt sich.","tags":["gossip"]}
+{"id":"about_victim.indifference.deflect.00044","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"{Opfer}? Was sagst denn du dazu?"}
+{"id":"about_victim.indifference.deflect.00045","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Lass {Verdaechtiger} antworten. Gern ausführlich.","temperament":["cold"]}
+{"id":"about_victim.indifference.deflect.00046","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Red mit {Verdaechtiger} über {Opfer}, wenn du magst.","victimKind":["human"]}
+{"id":"about_victim.indifference.deflect.00047","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Frag {Verdaechtiger} nach solchem Kram.","victimKind":["object"]}
+{"id":"about_victim.indifference.deflect.00048","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Du kennst dich mit Vieh aus, oder?","victimKind":["animal"]}
+{"id":"about_victim.indifference.deflect.00049","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Du weißt ja selber, wo das ist.","victimKind":["place"]}
+{"id":"about_victim.indifference.deflect.00050","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Kümmer dich um {Besitzer}. Ich hab zu tun.","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.deflect.00051","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Dein Urteil tut’s auch.","temperament":["hard"]}
+{"id":"about_victim.indifference.deflect.00052","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Überlass ich dir und {Verdaechtiger}.","temperament":["soft"]}
+{"id":"about_victim.indifference.deflect.00053","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Mir zu viel Gerede, geh zu {Verdaechtiger}.","tags":["old","gossip"]}
+{"id":"about_victim.indifference.deflect.00054","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Lass {Verdaechtiger} was sagen, ist mir lieber.","tags":["child"]}
+{"id":"about_victim.indifference.deflect.00055","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Tratsch mit {Verdaechtiger}, wenn du willst.","tags":["gossip"]}
+{"id":"about_victim.indifference.deflect.00056","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Hältst du dich für klüger als {Verdaechtiger}?","temperament":["sly"]}
+{"id":"about_victim.indifference.deflect.00057","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"{Opfer}? Schreib die Meinung von {Verdaechtiger} ab."}
+{"id":"about_victim.indifference.deflect.00058","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Wie fändest du denn so was?"}
+{"id":"about_victim.indifference.deflect.00059","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Lies {Verdaechtiger} was dazu vor, von mir aus.","tags":["religious"]}
+{"id":"about_victim.indifference.deflect.00060","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Du bist besser im Erklären.","tags":["child"]}
+{"id":"about_victim.indifference.deflect.00061","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Ich hab’s nicht eilig. Frag {Verdaechtiger}.","temperament":["cold"]}
+{"id":"about_victim.indifference.deflect.00062","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Du trinkst doch auch, was denkst du?","tags":["drink"]}
+{"id":"about_victim.indifference.deflect.00063","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Du erzählst, ich kau weiter.","tags":["food"]}
+{"id":"about_victim.indifference.deflect.00064","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Hol dir deinen Spruch bei {Verdaechtiger}.","temperament":["hard"]}
+{"id":"about_victim.indifference.deflect.00065","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Würd dir die Antwort von {Verdaechtiger} helfen?","temperament":["soft"]}
+{"id":"about_victim.indifference.deflect.00066","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Über {Besitzer} läuft das, glaub ich.","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.deflect.00067","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Frag {Verdaechtiger}, ob’s den Weg lohnt.","victimKind":["place"]}
+{"id":"about_victim.indifference.deflect.00068","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Frag, wer bei euch fürs Vieh sorgt.","victimKind":["animal"]}
+{"id":"about_victim.indifference.deflect.00069","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Hättest du so ein Ding gern? Ich nicht.","victimKind":["object"]}
+{"id":"about_victim.indifference.deflect.00070","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Was {Opfer} angeht, hör dir {Verdaechtiger} an.","victimKind":["human"]}
+{"id":"about_victim.indifference.deflect.00071","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Leg du dir was Passendes zurecht.","temperament":["sly"]}
+{"id":"about_victim.indifference.deflect.00072","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"{Opfer}? Was ist mit {Verdaechtiger} neuerdings?"}
+{"id":"about_victim.indifference.deflect.00073","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Sag du’s mir, ich hör halb zu.","tags":["old"]}
+{"id":"about_victim.indifference.deflect.00074","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Welchen Standpunkt vertritt {Verdaechtiger}?","temperament":["cold"]}
+{"id":"about_victim.indifference.deflect.00075","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Kehre du erst mal vor deiner Tür.","temperament":["hard"]}
+{"id":"about_victim.indifference.deflect.00076","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Wo steht {Verdaechtiger} beim Getuschel, vorn oder hinten?","tags":["gossip"]}
+{"id":"about_victim.indifference.deflect.00077","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Du siehst ja, was dich interessiert."}
+{"id":"about_victim.indifference.deflect.00078","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Vielleicht hört dir {Verdaechtiger} länger zu.","temperament":["soft"]}
+{"id":"about_victim.indifference.deflect.00079","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Fragst du {Verdaechtiger} was Leichteres?","tags":["child"]}
+{"id":"about_victim.indifference.deflect.00080","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Leg’s {Verdaechtiger} ans Herz, wenn’s hilft.","tags":["religious"]}
+{"id":"about_victim.indifference.deflect.00081","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"{Opfer}? Na, was weißt du denn?"}
+{"id":"about_victim.indifference.deflect.00082","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Was hast du sonst bei {Verdaechtiger} erfahren?","temperament":["sly"]}
+{"id":"about_victim.indifference.deflect.00083","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Schenk {Verdaechtiger} was ein, dann hörst du’s.","tags":["drink"]}
+{"id":"about_victim.indifference.deflect.00084","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Deine Ansicht wird schon genügen.","temperament":["cold"]}
+{"id":"about_victim.indifference.deflect.00085","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Wie sieht’s bei {Verdaechtiger} aus mit der Lust zu reden?","tags":["old"]}
+{"id":"about_victim.indifference.deflect.00086","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Das soll {Verdaechtiger} entscheiden.","temperament":["hard"]}
+{"id":"about_victim.indifference.deflect.00087","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Von welcher Ecke hast du deine Geschichte?","tags":["gossip"]}
+{"id":"about_victim.indifference.deflect.00088","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Was meint {Besitzer}? Nimm das.","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.deflect.00089","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Wer außer {Verdaechtiger} redet noch über {Opfer}?","victimKind":["human"]}
+{"id":"about_victim.indifference.deflect.00090","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Schau selber hin, wenn du da vorbeikommst.","victimKind":["place"]}
+{"id":"about_victim.indifference.deflect.00091","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Hält {Verdaechtiger} Tiere? Frag da.","victimKind":["animal"]}
+{"id":"about_victim.indifference.deflect.00092","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Du kannst so was doch schätzen?","victimKind":["object"]}
+{"id":"about_victim.indifference.deflect.00093","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Richte die Frage an die Wache oder {Verdaechtiger}.","temperament":["cold"]}
+{"id":"about_victim.indifference.deflect.00094","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Ich frag lieber dich. Weißt du’s?","tags":["child"]}
+{"id":"about_victim.indifference.deflect.00095","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Bist du bei {Verdaechtiger} schon weitergekommen?","temperament":["soft"]}
+{"id":"about_victim.indifference.deflect.00096","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"{Opfer}? Lass uns hören, was du meinst."}
+{"id":"about_victim.indifference.deflect.00097","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Schreib, was {Verdaechtiger} dir erzählt. Kürzer geht’s nicht.","temperament":["sly"]}
+{"id":"about_victim.indifference.deflect.00098","occasion":"about_victim","feeling":"indifference","stance":"deflect","text":"Kommst du ohne {Verdaechtiger} nicht zurecht?"}
+{"id":"about_victim.indifference.feign.00044","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"{Opfer}? Ist das von Belang?"}
+{"id":"about_victim.indifference.feign.00045","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Dazu fehlt mir das Wissen.","temperament":["cold"]}
+{"id":"about_victim.indifference.feign.00046","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Sollte mir {Opfer} was sagen? Aha.","victimKind":["human"]}
+{"id":"about_victim.indifference.feign.00047","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Was ist denn das für ein Kram?","victimKind":["object"]}
+{"id":"about_victim.indifference.feign.00048","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"An Vieh versteh ich wenig.","victimKind":["animal"]}
+{"id":"about_victim.indifference.feign.00049","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wo mag das sein? Einerlei.","victimKind":["place"]}
+{"id":"about_victim.indifference.feign.00050","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Was hat {Besitzer} damit zu schaffen?","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.feign.00051","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Entschuldige, ich hab nur halb hingehört.","temperament":["soft"]}
+{"id":"about_victim.indifference.feign.00052","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Was weiß denn ich davon?","temperament":["hard"]}
+{"id":"about_victim.indifference.feign.00053","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wie schreibt man das? Ach, egal.","tags":["child"]}
+{"id":"about_victim.indifference.feign.00054","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Mir wird’s schon noch einfallen. Oder nicht.","tags":["old"]}
+{"id":"about_victim.indifference.feign.00055","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Was sollte ich jetzt verstanden haben?"}
+{"id":"about_victim.indifference.feign.00056","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wird davon geredet? Mir neu.","tags":["gossip"]}
+{"id":"about_victim.indifference.feign.00057","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Der Name weckt nichts.","temperament":["cold"]}
+{"id":"about_victim.indifference.feign.00058","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"War das beim letzten Glas schon Thema?","tags":["drink"]}
+{"id":"about_victim.indifference.feign.00059","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"So heißt doch ein Gebäck, oder?","tags":["food"]}
+{"id":"about_victim.indifference.feign.00060","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Hätt ich mir das irgendwo anstreichen sollen?","temperament":["sly"]}
+{"id":"about_victim.indifference.feign.00061","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Liest man darüber in der Bibel?","tags":["religious"]}
+{"id":"about_victim.indifference.feign.00062","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Hast du mir das schon erzählt gehabt?","temperament":["soft"]}
+{"id":"about_victim.indifference.feign.00063","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"{Opfer}? Augenblick. Nein, kommt nichts."}
+{"id":"about_victim.indifference.feign.00064","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wo steht’s? Ach, ich kann’s nicht lesen.","tags":["child"]}
+{"id":"about_victim.indifference.feign.00065","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Ich hab den Anfang wohl verpasst."}
+{"id":"about_victim.indifference.feign.00066","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"So ein Ding sieht man öfter, oder?","victimKind":["object"]}
+{"id":"about_victim.indifference.feign.00067","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Kommt man da mit dem Karren hin?","victimKind":["place"]}
+{"id":"about_victim.indifference.feign.00068","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Was macht man mit so einem Tier?","victimKind":["animal"]}
+{"id":"about_victim.indifference.feign.00069","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Von wem? Von {Besitzer}? Schön.","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.feign.00070","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wegen {Opfer}? Erinner mich mal kurz.","victimKind":["human"]}
+{"id":"about_victim.indifference.feign.00071","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Noch nie vernommen. Was gibt’s sonst?","temperament":["cold"]}
+{"id":"about_victim.indifference.feign.00072","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Worum geht der Zirkus eigentlich?","temperament":["hard"]}
+{"id":"about_victim.indifference.feign.00073","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Hab ich da wieder was verschlafen?","tags":["old"]}
+{"id":"about_victim.indifference.feign.00074","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"{Opfer}? Wie bitte? Ach, mach weiter."}
+{"id":"about_victim.indifference.feign.00075","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wer weiß von was, sagst du?","temperament":["sly"]}
+{"id":"about_victim.indifference.feign.00076","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Gibt’s das auch sauer eingelegt?","tags":["food"]}
+{"id":"about_victim.indifference.feign.00077","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Hab mir noch kein Bild gemacht.","temperament":["soft"]}
+{"id":"about_victim.indifference.feign.00078","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Ich krieg so wenig mit vom Geschwätz.","tags":["gossip"]}
+{"id":"about_victim.indifference.feign.00079","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Zu nüchtern für Rätsel. Wie heißt das?","tags":["drink"]}
+{"id":"about_victim.indifference.feign.00080","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"So genau weiß ich das nicht mehr.","temperament":["cold"]}
+{"id":"about_victim.indifference.feign.00081","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Muss man das am Sonntag kennen?","tags":["religious"]}
+{"id":"about_victim.indifference.feign.00082","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Hab ich das schon mal gefragt?","tags":["child"]}
+{"id":"about_victim.indifference.feign.00083","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"{Opfer}? Ist das so eine wichtige Sache?"}
+{"id":"about_victim.indifference.feign.00084","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wurde da was gesagt, als ich weggeguckt hab?","temperament":["hard"]}
+{"id":"about_victim.indifference.feign.00085","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Das sind wieder die neuen Sachen, was?","tags":["old"]}
+{"id":"about_victim.indifference.feign.00086","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Verzeih, ich hörte dem Regen zu.","temperament":["soft"]}
+{"id":"about_victim.indifference.feign.00087","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wenn ich’s gewusst hab, ist’s fort."}
+{"id":"about_victim.indifference.feign.00088","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wem soll ich {Opfer} denn zuordnen? Der Wache?","victimKind":["human"]}
+{"id":"about_victim.indifference.feign.00089","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Was für Vieh? Na, wird sich zeigen.","victimKind":["animal"]}
+{"id":"about_victim.indifference.feign.00090","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Kann das Ding was Interessantes?","victimKind":["object"]}
+{"id":"about_victim.indifference.feign.00091","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Wie hieß der Ort gleich noch mal?","victimKind":["place"]}
+{"id":"about_victim.indifference.feign.00092","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Davon hat {Besitzer} was gewusst? Na gut.","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.feign.00093","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Schon wieder ein Name ohne Gesicht.","temperament":["cold"],"victimKind":["human"]}
+{"id":"about_victim.indifference.feign.00094","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Ist das ein Name, {Anrede}?","tags":["child"]}
+{"id":"about_victim.indifference.feign.00095","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Kann sein, dass ich was davon weiß. Was war’s gleich?","temperament":["soft"]}
+{"id":"about_victim.indifference.feign.00096","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Hast du das nicht selber ausgedacht?","temperament":["sly"]}
+{"id":"about_victim.indifference.feign.00097","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"{Opfer}? Hör ich grad zum ersten Mal."}
+{"id":"about_victim.indifference.feign.00098","occasion":"about_victim","feeling":"indifference","stance":"feign","text":"Noch mal langsam, ich hab nicht aufgepasst."}
+{"id":"about_victim.indifference.truth.00044","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"{Opfer}? Ist mir einerlei."}
+{"id":"about_victim.indifference.truth.00045","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich hab zu {Opfer} keine besondere Meinung.","temperament":["cold"],"victimKind":["human"]}
+{"id":"about_victim.indifference.truth.00046","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Nun ja, ein Tier eben.","victimKind":["animal"]}
+{"id":"about_victim.indifference.truth.00047","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Andere Flecken sind mir lieber.","victimKind":["place"]}
+{"id":"about_victim.indifference.truth.00048","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Man gewöhnt sich an fehlende Dinge.","victimKind":["object"]}
+{"id":"about_victim.indifference.truth.00049","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Betrifft {Besitzer}. Ich denk selten dran.","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.truth.00050","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Von mir kriegst du ein Achselzucken.","temperament":["hard"]}
+{"id":"about_victim.indifference.truth.00051","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Mir wird eben vieles gleich.","tags":["old"]}
+{"id":"about_victim.indifference.truth.00052","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ist nicht so spannend wie ein Käfer.","tags":["child"]}
+{"id":"about_victim.indifference.truth.00053","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Mir ist eigentlich gar nichts dabei.","temperament":["soft"]}
+{"id":"about_victim.indifference.truth.00054","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Die Leute reden. Hören auch wieder auf.","tags":["gossip"]}
+{"id":"about_victim.indifference.truth.00055","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich denk kaum je an {Opfer}.","victimKind":["human"]}
+{"id":"about_victim.indifference.truth.00056","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Mit Vieh hab ich nicht viel im Sinn.","victimKind":["animal"]}
+{"id":"about_victim.indifference.truth.00057","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich hätt wenig Verwendung dafür.","victimKind":["object"]}
+{"id":"about_victim.indifference.truth.00058","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich brauch den Ort nicht.","victimKind":["place"]}
+{"id":"about_victim.indifference.truth.00059","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Für mich zählt der Verlust kaum.","temperament":["cold"]}
+{"id":"about_victim.indifference.truth.00060","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Hübsche Geschichte, wenn man Zeit hat.","temperament":["sly"]}
+{"id":"about_victim.indifference.truth.00061","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Mein Frühstück schmeckt wie sonst.","tags":["food"]}
+{"id":"about_victim.indifference.truth.00062","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"{Opfer}? Hab schon wieder anderes im Kopf."}
+{"id":"about_victim.indifference.truth.00063","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ein Gebet, dann geht’s weiter.","tags":["religious"]}
+{"id":"about_victim.indifference.truth.00064","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Einerlei, wenn man lang genug hier ist.","tags":["old"]}
+{"id":"about_victim.indifference.truth.00065","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Mir fällt wenig Besonderes ein.","temperament":["soft"]}
+{"id":"about_victim.indifference.truth.00066","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"An {Opfer} mochte ich mal was, mal nicht.","temperament":["hard"],"victimKind":["human"]}
+{"id":"about_victim.indifference.truth.00067","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Gehört zu {Besitzer}, mehr hab ich dazu nicht.","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.truth.00068","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich seh nichts Hübsches dran.","victimKind":["object"]}
+{"id":"about_victim.indifference.truth.00069","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ein Fleck auf der Karte.","victimKind":["place"]}
+{"id":"about_victim.indifference.truth.00070","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich bleib bei den Leuten.","victimKind":["animal"]}
+{"id":"about_victim.indifference.truth.00071","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Nichts davon berührt mich persönlich.","temperament":["cold"]}
+{"id":"about_victim.indifference.truth.00072","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Passiert halt manchmal.","tags":["child"]}
+{"id":"about_victim.indifference.truth.00073","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"{Opfer}? Meinetwegen. Was gibt’s sonst?"}
+{"id":"about_victim.indifference.truth.00074","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich weiß, es klingt nicht nett. Mir fehlt nichts.","temperament":["soft"]}
+{"id":"about_victim.indifference.truth.00075","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Kein Grund zum Trinken. Keiner dagegen.","tags":["drink"]}
+{"id":"about_victim.indifference.truth.00076","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Brauch ich nicht, die Aufregung.","temperament":["hard"]}
+{"id":"about_victim.indifference.truth.00077","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Wie’s mich trifft? Gar nicht."}
+{"id":"about_victim.indifference.truth.00078","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich hab mit {Opfer} nie viel anfangen können.","victimKind":["human"]}
+{"id":"about_victim.indifference.truth.00079","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Eins mehr oder weniger, hm?","victimKind":["object"]}
+{"id":"about_victim.indifference.truth.00080","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich komm da auch so kaum vorbei.","victimKind":["place"]}
+{"id":"about_victim.indifference.truth.00081","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Was soll an einem Tier schon sein?","victimKind":["animal"]}
+{"id":"about_victim.indifference.truth.00082","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Meine Beurteilung würde nichts ändern.","temperament":["cold"]}
+{"id":"about_victim.indifference.truth.00083","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Zum Klatschen reicht’s wohl eine Woche.","tags":["gossip"]}
+{"id":"about_victim.indifference.truth.00084","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Mir kann’s nur recht sein. Oder auch nicht.","temperament":["sly"]}
+{"id":"about_victim.indifference.truth.00085","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Gab’s schon vor mir und gibt’s weiter.","tags":["old"]}
+{"id":"about_victim.indifference.truth.00086","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Du, ich fühl da wirklich nicht viel.","temperament":["soft"]}
+{"id":"about_victim.indifference.truth.00087","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Mich stört jetzt eher der Hunger.","tags":["food"]}
+{"id":"about_victim.indifference.truth.00088","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"{Opfer}? Kaum je ein Gedanke dran."}
+{"id":"about_victim.indifference.truth.00089","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Nicht mein Umgang, würd ich sagen.","victimKind":["human"]}
+{"id":"about_victim.indifference.truth.00090","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich häng an keinem Fleck, auch an dem nicht.","victimKind":["place"]}
+{"id":"about_victim.indifference.truth.00091","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Sachen kommen abhanden, ist halt so.","victimKind":["object"]}
+{"id":"about_victim.indifference.truth.00092","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Tiere lieb ich nicht, hass ich nicht.","victimKind":["animal"]}
+{"id":"about_victim.indifference.truth.00093","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Das muss {Besitzer} beurteilen. Mich juckt’s wenig.","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.truth.00094","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich hab Arbeit, das zählt mehr.","temperament":["hard"]}
+{"id":"about_victim.indifference.truth.00095","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Völlig ohne Belang für mich.","temperament":["cold"]}
+{"id":"about_victim.indifference.truth.00096","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ein Glas drauf? Auch gut.","tags":["drink"]}
+{"id":"about_victim.indifference.truth.00097","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Mir ist bloß ein bisschen langweilig dabei.","tags":["child"]}
+{"id":"about_victim.indifference.truth.00098","occasion":"about_victim","feeling":"indifference","stance":"truth","text":"Ich gewöhn mich schnell an sowas."}
+{"id":"about_victim.indifference.evade.00044","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"{Opfer}? Gleich gibt’s Regen, merk ich."}
+{"id":"about_victim.indifference.evade.00045","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Deine Handschrift kippt nach links.","temperament":["cold"]}
+{"id":"about_victim.indifference.evade.00046","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Wart, ich mach den Fleck weg.","temperament":["soft"]}
+{"id":"about_victim.indifference.evade.00047","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Die Straßen brauchen wieder Kies.","victimKind":["place"]}
+{"id":"about_victim.indifference.evade.00048","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Zeug und Sachen, ja. Handwerk gelernt?","victimKind":["object"]}
+{"id":"about_victim.indifference.evade.00049","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Es zieht mich eigentlich zu den Tauben.","victimKind":["animal"]}
+{"id":"about_victim.indifference.evade.00050","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Bei {Opfer} denk ich an die neue Postgebühr.","victimKind":["human"],"tags":["money"]}
+{"id":"about_victim.indifference.evade.00051","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Guck mal, der Käfer rollt sich ein.","tags":["child"]}
+{"id":"about_victim.indifference.evade.00052","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Mir knackt’s immer beim Gähnen.","tags":["old"]}
+{"id":"about_victim.indifference.evade.00053","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Essig hilft bei der Farbe.","tags":["food"]}
+{"id":"about_victim.indifference.evade.00054","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Ist heut Chorprobe?","tags":["religious"]}
+{"id":"about_victim.indifference.evade.00055","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Diese Woche wird’s nichts mit der Wäsche."}
+{"id":"about_victim.indifference.evade.00056","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Und wenn wir einfach Karten spielen?","temperament":["sly"]}
+{"id":"about_victim.indifference.evade.00057","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Heißt’s nicht, der Wirt will anbauen?","tags":["gossip"]}
+{"id":"about_victim.indifference.evade.00058","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Gib mir mal den Putzlappen da.","temperament":["hard"]}
+{"id":"about_victim.indifference.evade.00059","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Schnaps aus Kartoffeln schmeckt mir besser.","tags":["food","drink"]}
+{"id":"about_victim.indifference.evade.00060","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"{Opfer}? Lass uns erst die Uhr richten."}
+{"id":"about_victim.indifference.evade.00061","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Du hast da einen Faden am Ärmel.","temperament":["soft"]}
+{"id":"about_victim.indifference.evade.00062","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Torf riecht sogar durch den Sack durch.","tags":["moor"]}
+{"id":"about_victim.indifference.evade.00063","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Recht kühl für die Jahreszeit.","temperament":["cold"]}
+{"id":"about_victim.indifference.evade.00064","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Kannst du die Zunge rollen?","tags":["child"]}
+{"id":"about_victim.indifference.evade.00065","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Was ist mit der alten Brotkruste?","tags":["food"]}
+{"id":"about_victim.indifference.evade.00066","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Bei {Besitzer} muss ich immer an Schirme denken.","victimKind":["animal","place","object"]}
+{"id":"about_victim.indifference.evade.00067","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Heut schlaf ich mal vor dem Ofen.","tags":["old"]}
+{"id":"about_victim.indifference.evade.00068","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Ich deck das gleich mal zu.","temperament":["soft"]}
+{"id":"about_victim.indifference.evade.00069","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"{Opfer}? Der Boden müsste gescheuert werden."}
+{"id":"about_victim.indifference.evade.00070","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Es wird schon wieder früher dunkel.","temperament":["cold"]}
+{"id":"about_victim.indifference.evade.00071","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Was wär denn dein nächstes Thema?","temperament":["sly"]}
+{"id":"about_victim.indifference.evade.00072","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Ich muss den Brei noch rühren.","tags":["food"]}
+{"id":"about_victim.indifference.evade.00073","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Was gibt’s denn Neues vom Küster?","tags":["gossip"]}
+{"id":"about_victim.indifference.evade.00074","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Lass die Lampe leuchten. Ist hübscher.","temperament":["hard"]}
+{"id":"about_victim.indifference.evade.00075","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Im Topf schwimmt eine Fliege.","tags":["child"]}
+{"id":"about_victim.indifference.evade.00076","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Halb Wasser, das meiste Bier heutzutage.","tags":["drink"]}
+{"id":"about_victim.indifference.evade.00077","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Von {Opfer}? Bist du mit deinem Schneider zufrieden?","victimKind":["human"]}
+{"id":"about_victim.indifference.evade.00078","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Auf welchem Weg bist du denn hergekommen?","victimKind":["place"]}
+{"id":"about_victim.indifference.evade.00079","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Weißt du, wann die Eier billiger werden?","victimKind":["animal"],"tags":["money","food"]}
+{"id":"about_victim.indifference.evade.00080","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Mein Hut hat auch schon bessere Tage gesehen.","victimKind":["object"]}
+{"id":"about_victim.indifference.evade.00081","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Die Farbe trocknet langsam.","temperament":["cold"]}
+{"id":"about_victim.indifference.evade.00082","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Moorhühner sind schlauer, als man denkt.","tags":["moor"]}
+{"id":"about_victim.indifference.evade.00083","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Der Sonntag soll schön werden."}
+{"id":"about_victim.indifference.evade.00084","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Sollen wir die Vorhänge mal waschen?","temperament":["soft"]}
+{"id":"about_victim.indifference.evade.00085","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Riecht hier so komisch, findest du?","tags":["child"]}
+{"id":"about_victim.indifference.evade.00086","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"{Opfer}? Ich hab schon länger keine Post gehabt."}
+{"id":"about_victim.indifference.evade.00087","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Meine Brille braucht neue Gläser.","tags":["old"]}
+{"id":"about_victim.indifference.evade.00088","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Ich hätt Appetit auf was Saures.","tags":["food"]}
+{"id":"about_victim.indifference.evade.00089","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Womit verbringst du deine freien Tage?","temperament":["sly"]}
+{"id":"about_victim.indifference.evade.00090","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Wie hält man so ein Buch trocken?"}
+{"id":"about_victim.indifference.evade.00091","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Etwas Öl täte dem Scharnier gut.","temperament":["cold"]}
+{"id":"about_victim.indifference.evade.00092","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Der Nagel da muss raus.","temperament":["hard"]}
+{"id":"about_victim.indifference.evade.00093","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Die Glocke wird auch immer stumpfer.","tags":["religious"]}
+{"id":"about_victim.indifference.evade.00094","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Möchtest du die Sonne im Rücken haben?","temperament":["soft"]}
+{"id":"about_victim.indifference.evade.00095","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"{Opfer}? Ja, so. Riecht’s schon nach Regen?"}
+{"id":"about_victim.indifference.evade.00096","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Warum trifft sich der Rat so oft?","tags":["gossip"]}
+{"id":"about_victim.indifference.evade.00097","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Ich hab heut im Wasser Kreise gemacht.","tags":["child"]}
+{"id":"about_victim.indifference.evade.00098","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Die Kiste wackelt schon wieder."}
