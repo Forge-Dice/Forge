@@ -44,6 +44,8 @@ export type CheckInput = {
   readonly tries: number;
   /** The person holds a grudge from an earlier case of the run. */
   readonly grudge: boolean;
+  /** A bonus from the investigator's path. */
+  readonly bonus?: Factor;
 };
 
 export type CheckResult = { readonly difficulty: number; readonly difficultyWhy: readonly Factor[]; readonly factors: readonly Factor[]; readonly total: number; readonly success: boolean };
@@ -70,6 +72,7 @@ export function judge(c: CheckInput): CheckResult {
   if (c.feeling === "grief") add("Sie trauert", c.kind === "persuade" ? 1 : c.kind === "intimidate" ? -1 : 0);
   if (c.feeling === "madness") add("Wahn", c.kind === "insight" ? -1 : 0);
   if (c.patienceLeft <= 1) add(c.kind === "intimidate" ? "Ihre Nerven liegen blank" : "Sie will dich loswerden", c.kind === "intimidate" ? 1 : -1);
+  if (c.bonus !== undefined) add(c.bonus.label, c.bonus.value);
   add("Schon einmal versucht", -c.tries);
   const total = f.reduce((a, x) => a + x.value, 0);
   return { difficulty, difficultyWhy, factors: f, total, success: total >= difficulty };

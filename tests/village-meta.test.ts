@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+import { hagsend } from "../src/village/hagsend.ts";
+import { generateRun } from "../src/village/run.ts";
+import { defaultBank } from "../src/village/voice/bank-files.ts";
+import { runCalendar } from "../src/village/clock.ts";
+import { allTraces, carryOut, FRESH_CARRY, placeOpen, startInvestigation, step, type Carry, type InvestigationState } from "../src/village/investigation.ts";
+import { caseRecord, META_CLIENT, META_DATA, type CaseRecord } from "../src/village/meta.ts";
+import { parseRunMeta, runMetaQuery, type PathId } from "../src/village/paths.ts";
+import { createWebHandler } from "../src/play/web.ts";
+
+const bank = defaultBank();
+const village = hagsend();
+
+/** A plain bot: search what is open, have every trace explained, ask everyone, accuse the most named. */
+function play(s: InvestigationState): void {
+  for (let round = 0; round < 3 && s.ended === null; round++) {
+    for (const p of s.evidence.places) if (s.ended === null && placeOpen(s, p) === null && !s.log.some((e) => e.action.kind === "search" && e.action.place === p.id)) step(s, { kind: "search", place: p.id });
+    for (const t of allTraces(s)) if (s.ended === null && s.found.has(t.id) && !s.readings.has(t.id) && t.readBy[0] !== undefined) step(s, { kind: "read", trace: t.id, reader: t.readBy[0] });
+    for (const id of [...s.known]) {
+      if (s.ended !== null || !s.verhoer.reactions.has(id) || s.verhoer.asked.has(`${id}|suspicion`)) continue;
+      step(s, { kind: "ask", who: id, occasion: "greeting" });
+      step(s, { kind: "ask", who: id, occasion: "suspicion" });
+    }
+  }
+  if (s.ended !== null) return;
+  const score = new Map<string, number>();
+  for (const [id, r] of s.readings) for (const n of r.reader === "" ? (allTraces(s).find((t) => t.id === id)?.pointsTo ?? []) : r.names) score.set(n, (score.get(n) ?? 0) + 1);
+  const who = [...score].filter(([id]) => s.evidence.suspects.includes(id) && s.known.has(id) && !s.dead.has(id)).sort((a, b) => b[1] - a[1])[0]?.[0];
+  step(s, who === undefined ? { kind: "drop" } : { kind: "accuse", who, church: false });
+}
+
+function playRun(seed: number, path: PathId | null, rival: string | null): CaseRecord[] {
+  const run = generateRun(village, seed, { bank });
+  const cal = runCalendar(seed, run.cases.length);
+  let carry: Carry = FRESH_CARRY;
+  const out: CaseRecord[] = [];
+  for (const c of run.cases) {
+    const s = startInvestigation(c.before, c.cast, bank, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge, carry, path, rank: 2, rival });
+    play(s);
+    out.push(caseRecord(s, { seed, caseIndex: c.index, cases: run.cases.length, title: `Fall ${c.index}`, next: null }));
+    if (s.ended?.kind === "murdered") break;
+    carry = carryOut(s);
+  }
+  return out;
+}
+
+const client = new Function(`${META_CLIENT}; return { derive, panel, akte };`)() as {
+  derive: (store: unknown, data: unknown) => { runs: { done: boolean }[]; rank: number; points: number; unlocked: string[]; cards: Record<string, { secrets: string[] }>; rival: string | null; pick?: string };
+  panel: (m: unknown, data: unknown) => string;
+  akte: (m: unknown, data: unknown) => string;
+};
+
+describe("meta progression", () => {
+  it("records whole runs and derives rank, cards, unlocks and the rival in the browser code", () => {
+    const records: Record<string, CaseRecord & { at: number }> = {};
+    let at = 1;
+    for (const seed of [11, 12]) for (const r of playRun(seed, seed === 11 ? "faden" : "laterne", null)) records[`${r.seed}:${r.case}`] = { ...r, at: at++ };
+    const m = client.derive({ records }, META_DATA);
+    expect(m.runs.length).toBe(2);
+    expect(Object.keys(m.cards).length).toBeGreaterThan(5);
+    expect(m.unlocked).toEqual(expect.arrayContaining(["laterne", "faden", "echo"]));
+    expect(m.rival).not.toBeNull();
+    const panel = client.panel({ ...m, pick: "faden" }, META_DATA);
+    expect(panel).toContain("Chronik");
+    expect(panel).toContain("Run 11");
+    expect(client.akte(m, META_DATA)).toContain("Karteikarten");
+    expect(client.derive({ records: {} }, META_DATA).rival).toBeNull();
+  });
+
+  it("gives every path its own effect in a case", () => {
+    const run = generateRun(village, 5, { bank });
+    const c = run.cases[0]!;
+    const base = startInvestigation(c.before, c.cast, bank);
+    const place = base.evidence.places.find((p) => p.id === "tatort")!;
+    const fast = startInvestigation(c.before, c.cast, bank, { path: "schluessel" });
+    step(base, { kind: "search", place: place.id });
+    step(fast, { kind: "search", place: place.id });
+    expect(fast.t).toBeLessThan(base.t);
+    const t = allTraces(base).find((x) => base.found.has(x.id) && x.readBy.length > 0)!;
+    const faden = startInvestigation(c.before, c.cast, bank, { path: "faden" });
+    step(faden, { kind: "search", place: place.id });
+    const t0 = faden.t;
+    step(faden, { kind: "read", trace: t.id, reader: t.readBy[0]! });
+    expect(faden.t - t0).toBe(30);
+    const rich = startInvestigation(c.before, c.cast, bank, { rank: 3 });
+    expect(rich.bag.get("kerzen")).toBe(1);
+    expect(rich.bag.get("gin")).toBe(1);
+    expect(rich.carried.some((x) => x.includes("Brief des Kreisrichters"))).toBe(true);
+  });
+
+  it("lets the rival take an open case on the second evening", () => {
+    const run = generateRun(village, 8, { bank });
+    const c = run.cases[0]!;
+    const s = startInvestigation(c.before, c.cast, bank, { rival: "Silas Fenwick" });
+    step(s, { kind: "wait", until: "sleep" });
+    step(s, { kind: "wait", until: "sleep" });
+    expect(s.ended).not.toBeNull();
+  });
+
+  it("carries path, rank and rival through the links", async () => {
+    const q = runMetaQuery(parseRunMeta(new URLSearchParams("pfad=uhr&rang=1&rivale=2")));
+    expect(q).toBe("&pfad=uhr&rang=1&rivale=2");
+    const page = (await createWebHandler()("GET", `/dorf/ermittlung?seed=3&fall=1${q}`, async () => null)).body;
+    expect(page).toContain("Pfad der Uhr");
+    expect(page).toContain("pfad=uhr");
+    expect(page).toContain("Ignaz Vellacott");
+  });
+});
