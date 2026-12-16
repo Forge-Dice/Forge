@@ -44,7 +44,7 @@ export type Action =
   /** Answer the culprit's bribe. */
   | { readonly kind: "bribe"; readonly accept: boolean };
 
-export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult };
+export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult; /** The answer is one of the person's own signature lines. */ readonly ownVoice?: boolean };
 
 /** What one case of a run leaves for the next (Folgen über Fälle hinweg). */
 export type Carry = {
@@ -744,7 +744,13 @@ export function step(s: InvestigationState, action: Action): Entry {
     const v = person(s, lead);
     if (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3) s.heat++;
     advance(s, s.t + (action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
-    return done(r.text, action.who);
+    const e = done(r.text, action.who);
+    if (ans?.blockId?.startsWith("figur.") === true && !s.verhoer.closed.has(action.who)) {
+      const own: Entry = { ...e, ownVoice: true };
+      s.log[s.log.length - 1] = own;
+      return own;
+    }
+    return e;
   }
   if (action.kind === "search") return done(search(s, action.place, effects));
   if (action.kind === "buy") return done(buy(s, action.gift, effects));

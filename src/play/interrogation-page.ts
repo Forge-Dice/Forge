@@ -85,6 +85,7 @@ ${closed ? "" : `<div class="acts">${asks}${presses}</div>`}</section>`;
           .join("")}</ol>`;
   const gm = `<details class="card gm"><summary>Spielleitung</summary>
 <p>Täter: ${escape(culprits(s.cast).map(name).join(" und "))}.</p>
+<p>Signatursätze: ${[...s.reactions.values()].flatMap((r) => r.answers).filter((a) => a.blockId?.startsWith("figur.") === true).length} von ${[...s.reactions.values()].flatMap((r) => r.answers).filter((a) => a.blockId !== null).length} vorbereiteten Antworten.</p>
 <ul>${[...s.reactions.values()].map((r) => `<li>${escape(r.villager.name)}: unter Druck ${RESPONSE_DE[r.villager.pressureResponse]}</li>`).join("")}</ul>
 ${s.leverage.length === 0 ? "" : `<p>Druckmittel: ${s.leverage.map((l) => `#${l.id} ${l.true ? "stimmt" : "falsch"}`).join(", ")}</p>`}</details>`;
   const caseLinks = Array.from({ length: o.cases }, (_, i) => (i + 1 === o.caseIndex ? `<b>Fall ${i + 1}</b>` : `<a href="${href(o, [], i + 1)}">Fall ${i + 1}</a>`)).join(" · ");
