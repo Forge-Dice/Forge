@@ -74,6 +74,9 @@ export type Carry = {
   /** Hauptakte: cases (1-based) whose fragment was found, and the sect reported to the judge. */
   readonly plotFound?: readonly number[];
   readonly named?: string | null;
+  /** Path sequence (9 at the start, down to 7) and digestion points of the run. */
+  readonly seq?: number;
+  readonly digest?: number;
 };
 
 export const FRESH_CARRY: Carry = { purse: START_PURSE, debt: 0, favour: [], seenPayments: 0, exposed: [], grudges: [], avengers: [], buyers: [], dead: [], refunds: [], standing: 0, over: null };
@@ -151,6 +154,9 @@ export type InvestigationState = {
   plotFound: number[];
   named: string | null;
   finale: "prevented" | "happened" | null;
+  /** Sequence of the path (9 → 7) and digestion points; each step strengthens the path. */
+  seq: number;
+  digest: number;
   /** A sect attack that iron turned (for the meta progression). */
   survivedAttack: boolean;
   readonly rank: number;
@@ -225,6 +231,8 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     plotFound: [...(opts.carry?.plotFound ?? [])],
     named: opts.carry?.named ?? null,
     finale: null,
+    seq: opts.carry?.seq ?? 9,
+    digest: opts.carry?.digest ?? 0,
     survivedAttack: false,
     rank: opts.rank ?? 0,
     rival: opts.rival ?? null,
@@ -248,7 +256,7 @@ function applyMeta(s: InvestigationState, firstCase: boolean): void {
   }
   if (s.rank >= 3) for (const [id, p] of s.verhoer.patience) s.verhoer.patience.set(id, p + 1);
   if (s.path === "moor") {
-    for (const [id, p] of s.verhoer.patience) if (person(s, id).faction === "faction:moorleute") s.verhoer.patience.set(id, p + 2);
+    for (const [id, p] of s.verhoer.patience) if (person(s, id).faction === "faction:moorleute") s.verhoer.patience.set(id, p + 2 + power(s));
     if (firstCase) s.favour.set("sect:schlammgemeinde", (s.favour.get("sect:schlammgemeinde") ?? 0) + 2);
   }
 }
@@ -260,10 +268,28 @@ function wound(s: InvestigationState): boolean {
   return true;
 }
 
+/** Digestion points needed for sequence 8 and 7. */
+export const DIGEST_AT = { 8: 3, 7: 7 } as const;
+
+/** How far the path has grown: 0 at sequence 9, 2 at sequence 7. */
+export const power = (s: InvestigationState): number => 9 - s.seq;
+
+/** Acting along the path digests the potion; enough of it lifts the sequence. */
+function digest(s: InvestigationState, effects: string[], n = 1): void {
+  if (s.path === null || s.seq <= 7) return;
+  s.digest += n;
+  const next = s.seq - 1;
+  const need = DIGEST_AT[next as 8 | 7];
+  if (s.digest >= need) {
+    s.seq = next;
+    effects.push(`Der Trank ist verdaut: Sequenz ${next}. Dein Pfad wird stärker.`);
+  } else effects.push(`Das passt zu deinem Pfad: der Trank setzt sich (${s.digest}/${need}).`);
+}
+
 /** What one piece of information costs this investigator. */
 export function priceFor(s: InvestigationState, v: Villager): number {
   const p = infoPrice(v);
-  return s.path === "maske" ? Math.max(1, Math.round((p * 2) / 3)) : s.path === "waage" ? Math.max(1, p - 2) : p;
+  return s.path === "maske" ? Math.max(1, Math.round(p * (2 - power(s) * 0.4) / 3)) : s.path === "waage" ? Math.max(1, p - 2 - power(s)) : p;
 }
 
 /** Earlier cases of the run reach into this one: money, favour, the dead, grudges, a judge's letter. */
@@ -363,6 +389,8 @@ export function carryOut(s: InvestigationState): Carry {
     over: s.ended?.kind === "murdered" ? s.ended.text : s.carry.over,
     plotFound: [...s.plotFound],
     named: s.named,
+    seq: s.seq,
+    digest: s.digest,
   };
 }
 
@@ -374,7 +402,7 @@ export const exhausted = (s: InvestigationState) => s.t - s.awakeSince > AWAKE_L
 /** Whether a place can be searched now, and if not, why. */
 export function placeOpen(s: InvestigationState, p: Place): string | null {
   const echo = s.path === "echo" && p.id === "totennacht";
-  if (echo) return p.until !== undefined && s.t >= p.until + 24 * 60 ? "vorbei" : null;
+  if (echo) return p.until !== undefined && s.t >= p.until + (1 + power(s)) * 24 * 60 ? "vorbei" : null;
   if (s.path !== "schluessel" && p.phases !== undefined && !p.phases.includes(phaseOf(s.t))) return `nur ${p.phases.map((x) => ({ morning: "morgens", day: "tagsüber", evening: "abends", night: "nachts" })[x]).join(" oder ")}`;
   if (p.until !== undefined && s.t >= p.until) return "vorbei";
   return null;
@@ -522,6 +550,7 @@ function sectsEvening(s: InvestigationState, effects: string[]): void {
         s.moves.push({ t: s.t, text: `${sect.name} verletzt dich.` });
       } else {
         s.survivedAttack = true;
+        digest(s, effects, 2);
         effects.push(`${ATTACK[sect.id] ?? "Ein Anschlag."} Aber Eisen hält: du kommst ohne Wunde davon.`);
         s.moves.push({ t: s.t, text: `${sect.name} greift dich an, ohne Erfolg.` });
       }
@@ -608,7 +637,7 @@ function finale(s: InvestigationState, effects: string[]): void {
 }
 
 export function searchMinutes(s: InvestigationState, p: Place): number {
-  const m = s.path === "schluessel" ? Math.round((p.minutes * 2) / 3) : p.minutes;
+  const m = s.path === "schluessel" ? Math.round(p.minutes * (2 - power(s) * 0.3) / 3) : s.path === "echo" && p.id === "totennacht" ? Math.round(p.minutes / (1 + power(s) * 0.5)) : p.minutes;
   return s.wounded ? Math.round(m * 1.5) : m;
 }
 
@@ -632,12 +661,14 @@ function search(s: InvestigationState, placeId: PlaceId, effects: string[]): str
     s.found.set(t.id, s.t);
     lines.push(`${t.text}${t.readBy.length === 0 ? ` (${t.reading})` : ""}`);
     if (t.readBy.length === 0) s.readings.set(t.id, { reader: "", text: t.reading, names: [], lied: false });
-    else if (s.path === "kessel" && (t.kind === "body" || t.kind === "supernatural")) {
+    else if (s.path === "kessel" && (t.kind === "body" || t.kind === "supernatural" || (power(s) >= 2 && t.kind === "physical"))) {
+      digest(s, effects);
       s.readings.set(t.id, { reader: "", text: `${t.reading} (Das liest du selbst: Kessel.)`, names: [...t.pointsTo], lied: false });
       learn(s, t.pointsTo, effects);
     }
   }
   if (exhausted(s)) effects.push("Du bist übermüdet. Dir entgeht etwas, du weißt nur nicht was.");
+  if ((s.path === "schluessel" && lines.length > 0) || (s.path === "echo" && (placeId === "totennacht" || placeId === "leiche"))) digest(s, effects);
   const frag = fragmentHere(s, placeId);
   if (frag !== null) {
     s.plotFound.push(s.plot!.caseIndex);
@@ -651,7 +682,8 @@ function read(s: InvestigationState, traceId: string, readerId: string, effects:
   if (t === undefined || !s.found.has(traceId)) return "(diese Spur hast du nicht)";
   if (!t.readBy.includes(readerId)) return "(davon versteht diese Person nichts)";
   if (s.dead.has(readerId) || person(s, readerId).status !== "alive") return "(diese Person kann nichts mehr sagen)";
-  advance(s, s.t + (s.path === "faden" ? 30 : MINUTES.read), effects);
+  advance(s, s.t + (s.path === "faden" ? 30 - 5 * power(s) : MINUTES.read), effects);
+  if (s.path === "faden") digest(s, effects);
   if (s.ended !== null) return "(zu spät)";
   const reader = person(s, readerId);
   const lead = leadOf(s.cast);
@@ -717,6 +749,7 @@ function pay(s: InvestigationState, who: string, means: string, effects: string[
     advance(s, s.t + 15, effects);
     seen(s, effects);
     change(3);
+    if (s.path === "waage") digest(s, effects);
     // Geld kauft Worte, nicht Wahrheit: wer ein schweres Geheimnis schützt, nimmt das Geld und lügt weiter.
     const heavy = v.secrets.some((x) => !x.exposed && x.severity >= 4);
     return `${v.name} nimmt ${cost} Schilling.${heavy ? " „Frag.“ Ob die Antworten mehr wert sind als vorher, sagt dir keiner." : " „Frag.“"}`;
@@ -726,6 +759,7 @@ function pay(s: InvestigationState, who: string, means: string, effects: string[
     advance(s, s.t + 120, effects);
     if (s.ended !== null) return "(zu spät)";
     change(3);
+    if (s.path === "maske") digest(s, effects);
     return `Du erledigst, was ${v.name} verlangt: ${price.favourAsk}`;
   }
   if (means.startsWith("gossip:")) {
@@ -777,7 +811,7 @@ function check(s: InvestigationState, who: string, kind: CheckKind, effects: str
     wounded: s.wounded,
     tries,
     grudge: s.grudges.has(who),
-    ...(PATH_BONUS[s.path ?? ""]?.[kind] !== undefined ? { bonus: { label: `Pfad: ${PATH_BONUS[s.path!]!.label}`, value: PATH_BONUS[s.path!]![kind]! } } : {}),
+    ...(PATH_BONUS[s.path ?? ""]?.[kind] !== undefined ? { bonus: { label: `Pfad: ${PATH_BONUS[s.path!]!.label}, Sequenz ${s.seq}`, value: PATH_BONUS[s.path!]![kind]! + power(s) } } : {}),
   });
   advance(s, s.t + 30, effects);
   const entry = (text: string): Entry => {
@@ -787,6 +821,7 @@ function check(s: InvestigationState, who: string, kind: CheckKind, effects: str
   };
   if (s.ended !== null) return entry("(zu spät)");
   const head = `${CHECK_DE[kind]}: ${result.total} gegen ${result.difficulty}, ${result.success ? "gelingt" : "misslingt"}.`;
+  if (result.success && PATH_BONUS[s.path ?? ""]?.[kind] !== undefined) digest(s, effects);
   const asked = r.answers.filter((a) => s.verhoer.asked.has(`${who}|${a.occasion}`) && a.truthful !== null);
   if (kind === "insight") {
     if (!result.success) return entry(`${head} ${v.name} gibt dir nichts zu lesen.`);
@@ -850,7 +885,8 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
   advance(s, s.t + 30, effects);
   if (s.ended !== null) return "(zu spät)";
   if (isCulprit(s, to) && t.pointsTo.includes(to)) {
-    const price = Math.round(EVIDENCE_PRICE[wealthOf(v)] * (s.path === "waage" ? 1.5 : 1));
+    const price = Math.round(EVIDENCE_PRICE[wealthOf(v)] * (s.path === "waage" ? 1.5 + 0.25 * power(s) : 1));
+    if (s.path === "waage") digest(s, effects, 2);
     s.purse += price;
     s.buyers.add(to);
     s.sold.add(traceId);
@@ -906,6 +942,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     const lead = leadOf(s.cast);
     const v = person(s, lead);
     const greeting = action.kind === "ask" && action.occasion === "greeting";
+    if (greeting && first && s.path === "moor" && met.faction === "faction:moorleute") digest(s, effects);
     if (!greeting && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
     advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
     const e = done(r.text, action.who);
@@ -972,6 +1009,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     }
     const text = `${person(s, action.who).name} vor ${COURT_DE[v.court].name}. ${v.story.join(" ")} Urteil: ${v.sentence}`;
     s.ended = { t: s.t, kind: "verdict", text, verdict: v };
+    if (s.path === "uhr" && v.convicted && v.right && s.t < s.deadline) digest(s, effects, 2);
     if (v.convicted) {
       const kept = Math.min(s.debt, FEE);
       s.debt -= kept;

@@ -1,7 +1,7 @@
 import { COURT_DE } from "./trial.ts";
 import { PLAN } from "./plot.ts";
 import type { InvestigationState } from "./investigation.ts";
-import { PATHS, RANKS, RIVALS, START_PATHS } from "./paths.ts";
+import { PATHS, RANKS, RIVALS, SEQUENCE_NOTE, START_PATHS } from "./paths.ts";
 
 // Meta-Progression über mehrere Runs. Was zwischen Runs bleibt (Hagsend-Akte, Lexikon, Pfade,
 // Rang, Rivale, Chronik), liegt im Browser (localStorage). Der Server bleibt zustandslos: am Ende
@@ -48,6 +48,7 @@ export type CaseRecord = {
   readonly finale?: "prevented" | "happened" | null;
   readonly plotSect?: string | null;
   readonly plan?: string | null;
+  readonly seq?: number;
 };
 
 /** What one finished case leaves for the meta progression. */
@@ -105,6 +106,7 @@ export function caseRecord(s: InvestigationState, info: { seed: number; caseInde
     text: s.ended?.text ?? "",
     next: s.ended?.kind === "murdered" ? null : info.next,
     fragments: s.plotFound.length,
+    seq: s.seq,
     finale: s.finale,
     plotSect: s.finale !== null && s.plot !== null ? (s.village.sects.find((x) => x.id === s.plot!.sect)?.name ?? null) : null,
     plan: s.finale !== null && s.plot !== null ? (PLAN[s.plot.sect] ?? null) : null,
@@ -116,6 +118,7 @@ export const META_DATA = {
   key: META_KEY,
   paths: PATHS,
   start: START_PATHS,
+  seqNote: SEQUENCE_NOTE,
   ranks: RANKS,
   rivals: RIVALS,
 };
@@ -193,14 +196,14 @@ function panel(m,data){
     var open=m.unlocked.indexOf(p.id)>=0;
     h+="<label class='path"+(open?"":" locked")+"'><input type='radio' name='pfad-wahl' value='"+p.id+"'"+(open?"":" disabled")+(open&&p.id===m.pick?" checked":"")+"><b>"+esc(p.name)+"</b><span>"+esc(p.does)+"</span>"+(open?"":"<em>Gesperrt. Freischalten: "+esc(p.unlock)+"</em>")+"</label>";
   });
-  h+="</div></section>";
+  h+="</div><p class='muted'>"+esc(data.seqNote)+"</p></section>";
   if(m.rival){h+="<section class='card meta-rival'><h2>Rivale</h2><p><b>"+esc(m.rival)+"</b>, Pfadgänger wie du, ermittelt ab jetzt mit. Wer bis zum zweiten Abend keinen Namen hat, dem nimmt er den Fall ab, oft falsch."+(m.tot.rivalWins>0?" Er war dir schon "+m.tot.rivalWins+"× zuvor und erinnert sich daran.":"")+"</p></section>";}
   else h+="<section class='card meta-rival'><h2>Rivale</h2><p class='muted'>Noch keiner. Ab deinem zweiten Run schickt das Kreisgericht einen zweiten Pfadgänger.</p></section>";
   h+="<section class='card meta-chronik'><h2>Chronik</h2>";
   if(m.runs.length===0)h+="<p class='muted'>Noch leer. Jeder Fall, den du abschließt, landet hier wie eine Zeitungsmeldung.</p>";
   m.runs.slice().reverse().forEach(function(run){
     var path=data.paths.filter(function(p){return p.id===run.path;})[0];
-    h+="<article class='run'><h3>Run "+run.seed+(path?" · "+esc(path.title):"")+(run.done?"":" · läuft")+" · "+(run.points>=0?"+":"")+run.points+"</h3><ul>"+run.cases.map(function(r){return "<li>"+caseLine(r)+"</li>";}).join("")+"</ul>";
+    h+="<article class='run'><h3>Run "+run.seed+(path?" · "+esc(path.title):"")+(run.done?"":" · läuft")+(run.last.seq&&run.last.seq<9?" · Sequenz "+run.last.seq:"")+" · "+(run.points>=0?"+":"")+run.points+"</h3><ul>"+run.cases.map(function(r){return "<li>"+caseLine(r)+"</li>";}).join("")+"</ul>";
     var fin=run.cases.filter(function(r){return r.finale;})[0];
     if(fin)h+="<p><b>Hauptakte: "+(fin.finale==="prevented"?"Finale verhindert":"Finale geschehen")+"</b> ("+esc(fin.plotSect)+")</p>";
     else if(!run.done){var fr=run.last.fragments||0;h+="<p class='muted'>Hauptakte: "+fr+" Bruchstück"+(fr===1?"":"e")+" gefunden.</p>";}

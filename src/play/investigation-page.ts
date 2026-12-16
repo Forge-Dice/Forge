@@ -1,7 +1,7 @@
 import { clockText, moonOn, phaseOf, PHASE_DE } from "../village/clock.ts";
 import { KIND_DE, type Trace } from "../village/evidence.ts";
 import { QUESTIONS } from "../village/interrogation.ts";
-import { allTraces, encodeInvestigation, exhausted, placeOpen, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
+import { allTraces, DIGEST_AT, encodeInvestigation, exhausted, placeOpen, power, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import type { Occasion } from "../village/voice/blocks.ts";
 import { escape, layout } from "./web-page.ts";
 import { COURT_DE, courtOf } from "../village/trial.ts";
@@ -133,8 +133,8 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
   }).join("");
   const head = `<section class="card"><p class="clock"><b>${escape(clockText(s.t))}</b>${exhausted(s) ? " · <b>übermüdet</b>" : ""}${s.wounded ? " · <b>verletzt</b> (Suchen dauert länger)" : ""}</p>
 <p>Mondkalender, Tag 1 bis 7: <span class="moon">${moon}</span> <span class="muted">(● Neumond: Nachtzug um 0:14)</span></p>
-${s.path !== null ? `<p class="meta">${escape(PATHS.find((x) => x.id === s.path)!.title)}: ${escape(PATHS.find((x) => x.id === s.path)!.does)}</p>` : ""}
-${s.path === "uhr" && s.ended === null ? `<p><b>Die Uhr:</b> Du ahnst, dass der Täter bis etwa ${escape(clockText(s.deadline))} stillhält. Jede Warnung in der Taverne zieht die Frist vor.</p>` : ""}
+${s.path !== null ? `<p class="meta"><b>Sequenz ${s.seq}</b>${s.seq > 7 ? ` · verdaut ${s.digest}/${DIGEST_AT[(s.seq - 1) as 8 | 7]} (pfadgerechtes Handeln verdaut den Trank)` : " · höchste Stufe in diesem Run"} · ${escape(PATHS.find((x) => x.id === s.path)!.title)}: ${escape(PATHS.find((x) => x.id === s.path)!.does)}</p>` : ""}
+${s.path === "uhr" && s.ended === null ? `<p><b>Die Uhr:</b> Du ahnst, dass der Täter bis etwa ${escape(clockText(s.deadline))} stillhält. Jede Warnung in der Taverne zieht die Frist vor.${power(s) >= 1 ? ` Heute hat er ${s.heat === 0 ? "noch nichts" : `${s.heat}× etwas`} von deinen Fragen gehört.` : ""}</p>` : ""}
 ${s.rival !== null && s.ended === null ? `<p class="meta">Rivale im Dorf: ${escape(s.rival)}. Wer bis zum zweiten Abend keinen Namen hat, dem nimmt er den Fall ab.</p>` : ""}
 <p class="lead-ink">${escape(s.evidence.report.text)}</p>
 ${s.carried.length > 0 ? `<p><b>Aus früheren Fällen:</b></p><ul>${s.carried.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}
@@ -155,7 +155,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     .map((p) => {
       const closed = placeOpen(s, p);
       const searched = s.log.filter((e) => e.action.kind === "search" && e.action.place === p.id).map((e) => `<p class="found-here">${time(e.t)}: ${escape(e.text)}${e.effects.map((f) => `<br><span class="${f.startsWith("Etwas, das nicht") ? "plotnote" : "muted"}">${escape(f)}</span>`).join("")}</p>`).join("");
-      return `<li><b>${escape(p.name)}</b> <span class="muted">(${searchMinutes(s, p)} Min., ${escape(p.note)})</span> ${closed === null ? btn({ kind: "search", place: p.id }, "Durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}${searched}</li>`;
+      return `<li><b>${escape(p.name)}</b> <span class="muted">(${searchMinutes(s, p)} Min., ${escape(p.note)})</span> ${closed === null ? btn({ kind: "search", place: p.id }, searched === "" ? "Durchsuchen" : "Nochmal durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}${searched}</li>`;
     })
     .join("");
 
@@ -221,7 +221,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
   const showActs = (id: string) => {
     const can = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id) && !s.readings.has(t.id) && t.readBy.includes(id));
     if (can.length === 0) return "";
-    return `<h4>Spur zeigen (${s.path === "faden" ? 30 : 60} Min.)</h4><div class="acts">${can.map((t) => btn({ kind: "read", trace: t.id, reader: id }, t.text.length > 70 ? `${t.text.slice(0, 67)}…` : t.text)).join("")}</div>`;
+    return `<h4>Spur zeigen (${s.path === "faden" ? 30 - 5 * power(s) : 60} Min.)</h4><div class="acts">${can.map((t) => btn({ kind: "read", trace: t.id, reader: id }, t.text.length > 70 ? `${t.text.slice(0, 67)}…` : t.text)).join("")}</div>`;
   };
   const people = [...s.known]
     .map((id) => {
