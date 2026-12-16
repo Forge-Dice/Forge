@@ -96,8 +96,9 @@ describe("interrogation", () => {
   });
 
   it("drops malformed actions from a link", () => {
-    expect(decodeActions("a:edith-scrope:whereabouts,x:y:z,a:edith-scrope:greeting,p:hosea-vantry:2,p:Evil:1")).toEqual([
+    expect(decodeActions("a:edith-scrope:whereabouts,x:y:z,a:edith-scrope:out_of_patience,a:edith-scrope:greeting,p:hosea-vantry:2,p:Evil:1")).toEqual([
       { kind: "ask", who: "villager:edith-scrope", occasion: "whereabouts" },
+      { kind: "ask", who: "villager:edith-scrope", occasion: "greeting" },
       { kind: "press", who: "villager:hosea-vantry", leverage: 2 },
     ]);
   });

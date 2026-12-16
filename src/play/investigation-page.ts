@@ -19,6 +19,15 @@ const QUESTION_DE: Readonly<Partial<Record<Occasion, string>>> = {
   about_person: "Über jemanden",
   own_secret: "Was verbirgst du?",
 };
+const SAY_DE: Readonly<Partial<Record<Occasion, string>>> = {
+  greeting: "Guten Tag. Ich komme im Auftrag des Kreisrichters.",
+  whereabouts: "Wo warst du, als es passiert ist?",
+  about_victim: "Was weißt du über das Opfer?",
+  suspicion: "Wer war es deiner Meinung nach?",
+  about_person: "Und die anderen? Wer hat hier was zu verbergen?",
+  own_secret: "Was verschweigst du mir?",
+};
+const KIND_ICON = { physical: "◆", statement: "❝", document: "✉", body: "✝", supernatural: "☾" } as const;
 const LEV_DE = { accusation: "Beschuldigung", secret: "Geheimnis", alibi: "Alibi hält nicht", lie: "Lüge" } as const;
 
 const STYLE = `
@@ -37,6 +46,31 @@ const STYLE = `
 .ermittlung .person.talking{outline:2px solid #8a2b1f;outline-offset:2px}
 .ermittlung .badge{font-size:.6em;letter-spacing:.08em;text-transform:uppercase;color:#8a2b1f;vertical-align:middle}
 .ermittlung .sell summary{cursor:pointer}
+.ermittlung .grid .person.talking{grid-column:1/-1}
+.ermittlung .talk{list-style:none;padding:0;margin:.8em 0;display:flex;flex-direction:column;gap:.55em}
+.ermittlung .talk li{max-width:85%;padding:.55em .8em;border-radius:12px;line-height:1.45}
+.ermittlung .talk .me{align-self:flex-end;background:rgba(138,43,31,.08);border:1px solid rgba(138,43,31,.35);border-bottom-right-radius:3px}
+.ermittlung .talk .them{align-self:flex-start;background:rgba(255,255,255,.55);border:1px solid rgba(28,24,20,.22);border-bottom-left-radius:3px}
+.ermittlung .talk .them.own{border-color:rgba(138,43,31,.55)}
+.ermittlung .talk .story{align-self:center;max-width:95%;font-style:italic;opacity:.85;text-align:center;background:none;padding:.2em .5em}
+.ermittlung .talk .speaker{display:block;font-size:.75em;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:.15em}
+.ermittlung .talk .note{display:block;font-size:.85em;margin-top:.35em;padding-top:.3em;border-top:1px dashed rgba(28,24,20,.25);opacity:.9}
+.ermittlung .talk details.why{font-size:.8em;opacity:.7;margin-top:.3em}
+.ermittlung .talk-acts h4{margin:.8em 0 .2em;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.ermittlung .traces{display:grid;gap:.7em}
+.ermittlung .trace{margin:0;padding:.7em .9em;border-left:4px solid #c99a4b;background:rgba(255,255,255,.45);border-radius:0 8px 8px 0}
+.ermittlung .trace.k-physical{border-left-color:#a8742a}
+.ermittlung .trace.k-statement{border-left-color:#3f6c9a}
+.ermittlung .trace.k-document{border-left-color:#6b6440}
+.ermittlung .trace.k-body{border-left-color:#b3261e}
+.ermittlung .trace.k-supernatural{border-left-color:#6a4aa8}
+.ermittlung .trace .txt{font-size:1.05em;margin:.25em 0}
+.ermittlung .trace .ico{font-size:1.1em;margin-right:.35em}
+.ermittlung .trace.new{box-shadow:0 0 0 2px #8a2b1f}
+.ermittlung .trace .reading{margin:.3em 0 0;padding:.4em .6em;background:rgba(28,24,20,.05);border-radius:6px;font-style:italic}
+.ermittlung .fresh{font-size:.65em;letter-spacing:.08em;text-transform:uppercase;background:#8a2b1f;color:#fff;padding:.1em .45em;border-radius:4px;margin-left:.4em;vertical-align:middle}
+.ermittlung .found-here{margin:.3em 0 .2em 1em;font-size:.9em}
+.ermittlung .last{padding:.5em .8em;border-left:3px solid #8a2b1f;background:rgba(255,255,255,.45)}
 `;
 
 export type InvestigationPageOptions = {
@@ -94,6 +128,11 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
 <p>Mondkalender, Tag 1 bis 7: <span class="moon">${moon}</span> <span class="muted">(● Neumond: Nachtzug um 0:14)</span></p>
 <p class="lead-ink">${escape(s.evidence.report.text)}</p>
 ${s.carried.length > 0 ? `<p><b>Aus früheren Fällen:</b></p><ul>${s.carried.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}
+${(() => {
+    const e = s.log.at(-1);
+    if (e === undefined || s.ended !== null || !["wait", "buy", "bribe", "appease"].includes(e.action.kind)) return "";
+    return `<p class="last">${escape(e.text)}${e.effects.map((f) => `<br><span class="muted">${escape(f)}</span>`).join("")}</p>`;
+  })()}
 ${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${nextCaseLink()}` : ""}
 <p>Börse: <b>${s.purse} Schilling</b>${s.debt > 0 ? ` · Schulden beim Kreisrichter: ${s.debt}` : ""}${[...s.bag].filter(([, n]) => n > 0).length > 0 ? ` · In der Tasche: ${escape([...s.bag].filter(([, n]) => n > 0).map(([g, n]) => `${n}× ${GIFTS.find((x) => x.id === g)?.name ?? g}`).join(", "))}` : ""}</p>
 ${s.bribe !== null && s.ended === null ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="acts">${btn({ kind: "bribe", accept: true }, "Annehmen (der Fall ist dann vorbei)", false)}${btn({ kind: "bribe", accept: false }, "Verbrennen")}</div>` : ""}
@@ -105,7 +144,8 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
   const places = s.evidence.places
     .map((p) => {
       const closed = placeOpen(s, p);
-      return `<li><b>${escape(p.name)}</b> <span class="muted">(${p.minutes} Min., ${escape(p.note)})</span> ${closed === null ? btn({ kind: "search", place: p.id }, "Durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}</li>`;
+      const searched = s.log.filter((e) => e.action.kind === "search" && e.action.place === p.id).map((e) => `<p class="found-here">${time(e.t)}: ${escape(e.text)}</p>`).join("");
+      return `<li><b>${escape(p.name)}</b> <span class="muted">(${p.minutes} Min., ${escape(p.note)})</span> ${closed === null ? btn({ kind: "search", place: p.id }, "Durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}${searched}</li>`;
     })
     .join("");
 
@@ -140,7 +180,33 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     return `<p class="meta">Gericht: ${escape(COURT_DE[court].name)}</p><div class="acts">${btn({ kind: "accuse", who: id, church: false }, "Anklagen", false)}${court !== "kirche" ? btn({ kind: "accuse", who: id, church: true }, "In der Kirche anklagen (kostet Ruf)", false) : ""}</div>`;
   };
 
-  // Notizbuch: Personen.
+  // Notizbuch: Personen. Wer gerade im Gespräch ist, bekommt die ganze Breite, das Gespräch als
+  // Dialog und alle Handlungen; die anderen Karten bleiben knapp: ansprechen, entlarven, anklagen.
+  const victimName = (() => {
+    const v = s.cast.participants.find((p) => p.role === "victim");
+    return v === undefined ? "das Opfer" : name(v.id);
+  })();
+  const greeted = (id: string) => s.verhoer.asked.has(`${id}|greeting`) || [...s.verhoer.asked].some((k) => k.startsWith(`${id}|`));
+  const why = (e: (typeof s.log)[number]) =>
+    e.check === undefined
+      ? ""
+      : `<details class="why"><summary>Aufschlüsselung</summary>Schwierigkeit ${e.check.difficulty} (${escape(e.check.difficultyWhy.map((f) => `${f.label} ${f.value}`).join(", "))}) · Anhaltspunkte ${e.check.total}${e.check.factors.length > 0 ? ` (${escape(e.check.factors.map((f) => `${f.label} ${f.value > 0 ? "+" : ""}${f.value}`).join(", "))})` : " (keine)"}</details>`;
+  const notes = (e: (typeof s.log)[number]) => e.effects.map((f) => `<span class="note">${escape(f)}</span>`).join("");
+  const bubbles = (id: string) => {
+    const who = escape(name(id));
+    const lines = s.log
+      .filter((e) => e.who === id || (e.action.kind === "read" && e.action.reader === id))
+      .map((e) => {
+        const a = e.action;
+        if (a.kind === "ask" || a.kind === "press") {
+          const mine = a.kind === "ask" ? (a.occasion === "about_victim" ? `Was weißt du über ${victimName}?` : (SAY_DE[a.occasion] ?? a.occasion)) : `Man erzählt sich etwas über dich: ${s.verhoer.leverage.find((l) => l.id === a.leverage)?.text ?? `#${a.leverage}`}`;
+          return `<li class="me"><span class="speaker">Du · ${time(e.t)}</span>${escape(mine)}</li><li class="them${e.ownVoice === true ? " own" : ""}"><span class="speaker">${who}</span>${escape(e.text)}${notes(e)}</li>`;
+        }
+        const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du lässt eine Spur deuten." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
+        return `<li class="story">${escape(story)} ${escape(e.text)}${notes(e)}${why(e)}</li>`;
+      });
+    return lines.length === 0 ? "" : `<ol class="talk">${lines.join("")}</ol>`;
+  };
   const people = [...s.known]
     .map((id) => {
       const v = byId.get(id)!;
@@ -149,36 +215,48 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
       const closed = dead || s.verhoer.closed.has(id);
       const left = s.verhoer.patience.get(id) ?? 0;
       const max = s.verhoer.maxPatience.get(id) ?? 1;
+      const talking = s.talkingTo === id && s.ended === null;
+      const status = s.dead.has(id) ? "tot" : r === undefined ? (s.cast.participants.some((p) => p.id === id && p.role === "victim") ? "Opfer" : "nicht befragbar") : s.verhoer.confessed.has(id) ? "hat gestanden" : closed ? "redet nicht mehr" : `Geduld ${left}/${max}`;
+      const headLine = `<h3>${escape(v.name)}${talking ? ' <span class="badge">im Gespräch</span>' : ""}</h3>
+<p class="meta">${escape(v.trade)} · ${v.sex === "f" ? "Frau" : "Mann"}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)} · ${escape(status)}</p>`;
+      const cls = `card person${closed ? " closed" : ""}${talking ? " talking" : ""}`;
+      const anchor = `p-${id.replace("villager:", "")}`;
+      if (!talking) {
+        const start = closed || s.ended !== null ? "" : `<div class="acts">${btn({ kind: "ask", who: id, occasion: "greeting" }, greeted(id) ? "Weiterreden" : "Ansprechen", false)}</div>`;
+        const past = bubbles(id);
+        return `<section class="${cls}" id="${anchor}">${headLine}${start}${past === "" ? "" : `<details><summary class="muted">Bisheriges Gespräch</summary>${past}</details>`}${sectActs(id)}${accuseActs(id)}</section>`;
+      }
       const asks = QUESTIONS.map((q) => btn({ kind: "ask", who: id, occasion: q }, `${QUESTION_DE[q] ?? q}${s.verhoer.asked.has(`${id}|${q}`) ? " (nochmal)" : ""}`)).join("");
       const presses = s.verhoer.leverage
         .filter((l) => l.against === id && !s.verhoer.usedLeverage.has(l.id))
-        .map((l) => btn({ kind: "press", who: id, leverage: l.id }, `Druck: ${LEV_DE[l.kind]} #${l.id}`, false))
+        .map((l) => btn({ kind: "press", who: id, leverage: l.id }, `${LEV_DE[l.kind]} #${l.id} vorhalten`, false))
         .join("");
-      const status = s.dead.has(id) ? "tot" : r === undefined ? (s.cast.participants.some((p) => p.id === id && p.role === "victim") ? "Opfer" : "nicht befragbar") : s.verhoer.confessed.has(id) ? "hat gestanden" : closed ? "redet nicht mehr" : `Geduld ${left}/${max}`;
-      return `<section class="card person${closed ? " closed" : ""}${s.talkingTo === id ? " talking" : ""}" id="p-${id.replace("villager:", "")}"><h3>${escape(v.name)}${s.talkingTo === id ? ' <span class="badge">im Gespräch</span>' : ""}</h3>
-<p class="meta">${escape(v.trade)} · ${v.sex === "f" ? "Frau" : "Mann"}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)}</p>
-<p class="meta">${escape(status)}</p>
-${closed ? "" : `<div class="acts">${asks}${presses}</div>${checkActs(id)}${payActs(id)}${sellActs(id)}`}${sectActs(id)}${accuseActs(id)}</section>`;
+      return `<section class="${cls}" id="${anchor}">${headLine}${bubbles(id)}
+${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}</div>${presses === "" ? "" : `<h4>Druck machen</h4><div class="acts">${presses}</div>`}<h4>Proben</h4>${checkActs(id)}<h4>Bezahlen</h4>${payActs(id)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
     })
     .join("");
 
-  // Spuren.
+  // Spuren. Was die letzte Handlung gefunden oder deuten lassen hat, ist als neu markiert.
+  const last = s.log.at(-1);
+  const fresh = new Set<string>(
+    last === undefined ? [] : last.action.kind === "search" ? [...s.found].filter(([, t]) => t >= last.t).map(([id]) => id) : last.action.kind === "read" ? [last.action.trace] : [],
+  );
   const traceItem = (t: Trace) => {
     const reading = s.readings.get(t.id);
     let body: string;
     if (reading !== undefined) {
       const by = reading.reader === "" ? "" : ` <span class="muted">(gedeutet von ${escape(name(reading.reader))})</span>`;
-      body = `<p>${escape(reading.text)}${reading.names.length > 0 ? ` Genannt: ${escape(reading.names.map(name).join(", "))}.` : ""}${by}</p>`;
+      body = `<p class="reading">${escape(reading.text)}${reading.names.length > 0 ? ` Genannt: ${escape(reading.names.map(name).join(", "))}.` : ""}${by}</p>`;
     } else {
       const known = t.readBy.filter((id) => s.known.has(id));
       const others = t.readBy.filter((id) => !s.known.has(id));
       const readers = [...known, ...others].slice(0, 6);
       body = `<div class="acts">${readers.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `Deuten: ${name(id)}`)).join("")}${t.readBy.length > readers.length ? `<span class="muted">… und ${t.readBy.length - readers.length} weitere</span>` : ""}</div>`;
     }
-    return `<div class="trace"><span class="k">${escape(KIND_DE[t.kind])} · ${escape(s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place)} · ${time(s.found.get(t.id)!)}</span><p>${escape(t.text)}</p>${body}</div>`;
+    return `<div class="trace k-${t.kind}${fresh.has(t.id) ? " new" : ""}"><span class="k"><span class="ico" aria-hidden="true">${KIND_ICON[t.kind]}</span>${escape(KIND_DE[t.kind])} · ${escape(s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place)} · ${time(s.found.get(t.id)!)}${fresh.has(t.id) ? '<span class="fresh">neu</span>' : ""}</span><p class="txt">${escape(t.text)}</p>${body}</div>`;
   };
   const found = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));
-  const traces = found.length === 0 ? `<p class="muted">Noch nichts gefunden. Der Tatort ist nur heute frisch.</p>` : found.map(traceItem).join("");
+  const traces = found.length === 0 ? `<p class="muted">Noch nichts gefunden. Der Tatort ist nur heute frisch.</p>` : `<div class="traces">${found.map(traceItem).join("")}</div>`;
 
   const lev =
     s.verhoer.leverage.length === 0
@@ -230,7 +308,7 @@ ${head}
       return `<li><b>${escape(x.name)}</b>: ${escape(BAND_DE[bandOf(f)])}${s.sectsKnown.has(x.id) ? ` · ihr Zeichen: ${escape(x.sign)}` : ""}${f < 0 && s.ended === null ? ` ${btn({ kind: "appease", sect: x.id }, "Gefallen tun (3 Std.)")}` : ""}</li>`;
     })
     .join("")}</ul><p class="muted">Wer ein Mitglied entlarvt, macht sich die Sekte zum Feind und ihre Feinde zu Freunden. Vor einem Mord kommt immer eine Warnung.</p></section>
-<section class="card"><h2>Verlauf</h2>${log}</section>
+<details class="card"><summary><b>Verlauf</b> <span class="muted">(alle Handlungen der Reihe nach)</span></summary>${log}</details>
 ${gm}
 </main>`,
     "",
