@@ -89,17 +89,17 @@ const START_STYLE = `
 .start .path span{display:block;font-size:.88em;margin-top:.2em}
 .start .path em{display:block;font-size:.8em;margin-top:.3em;opacity:.8}
 .start .path.locked{opacity:.55;cursor:default}
-.start .path:has(input:checked){outline:2px solid #8a2b1f;background:#fff8e8}
+
 .start .run{border-left:3px solid #8a2b1f;padding:.2em .9em;margin:.8em 0}
 .start .run h3{margin:.2em 0}
 `;
 
 export function renderStart(): string {
-  const hidden = `<input type="hidden" name="pfad" value="laterne"><input type="hidden" name="rang" value="0"><input type="hidden" name="rivale" value="">`;
+  const hidden = `<input type="hidden" name="offen" value=""><input type="hidden" name="rang" value="0"><input type="hidden" name="rivale" value="">`;
   return layout(
     "Hagsend: Ermittlungen",
-    `<header class="masthead">${SIGIL}<p class="kicker">Pfadgänger im Dienst des Kreisrichters</p><h1>Hagsend</h1><p class="place">Ein Moordorf, zweihundert Seelen, fünf Fälle</p><p class="lead">Die Bahn fährt nicht mehr, also bringt dich die Postkutsche, mit kleiner Börse, einem Bestallungsschreiben des Kreisrichters und deinem Pfad aus der alten Welt. Jeder Run schneidet fünf Fälle aus demselben Dorf: andere Opfer, andere Täter, dieselben Leute. Was du anrichtest, holt dich ein oder zwei Fälle später ein.</p>
-<form method="post" action="/dorf/neu">${hidden}<p><button type="submit" class="primary big">Neuen Run starten <span aria-hidden="true">→</span></button></p><p class="muted"><span id="pfad-name">Pfad der Laterne</span> · wählbar unten</p></form>
+    `<header class="masthead">${SIGIL}<p class="kicker">Pfadgänger im Dienst des Kreisrichters</p><h1>Hagsend</h1><p class="place">Ein Moordorf, zweihundert Seelen, fünf Fälle</p><p class="lead">Die Bahn fährt nicht mehr, also bringt dich die Postkutsche, mit kleiner Börse und einem Bestallungsschreiben des Kreisrichters. Aus deiner alten Welt hast du nur Erinnerungen mitgebracht, noch keinen Trank. Jeder Run schneidet fünf Fälle aus demselben Dorf: andere Opfer, andere Täter, dieselben Leute. Was du anrichtest, holt dich ein oder zwei Fälle später ein.</p>
+<form method="post" action="/dorf/neu">${hidden}<p><button type="submit" class="primary big">Neuen Run starten <span aria-hidden="true">→</span></button></p><p class="muted">Du kommst ohne Pfad. Der kommt später.</p></form>
 <form method="post" action="/dorf/neu" class="seed-form">${hidden}<label for="seed">Oder einen bestimmten Seed</label><input id="seed" name="seed" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="z. B. 4711" autocomplete="off"><button type="submit">Diesen Run öffnen</button></form></header>
 <main class="start">
 <div id="meta-panel"><p class="card muted">Lade deinen Stand …</p></div>

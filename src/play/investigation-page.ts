@@ -1,7 +1,7 @@
 import { clockText, moonOn, phaseOf, PHASE_DE } from "../village/clock.ts";
 import { KIND_DE, type Trace } from "../village/evidence.ts";
 import { QUESTIONS } from "../village/interrogation.ts";
-import { allTraces, DIGEST_AT, encodeInvestigation, exhausted, placeOpen, power, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
+import { allTraces, DIGEST_AT, encodeInvestigation, exhausted, formulasHere, placeOpen, power, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import type { Occasion } from "../village/voice/blocks.ts";
 import { escape, layout } from "./web-page.ts";
 import { COURT_DE, courtOf } from "../village/trial.ts";
@@ -74,6 +74,10 @@ const STYLE = `
 .ermittlung .fresh{font-size:.65em;letter-spacing:.08em;text-transform:uppercase;background:#8a2b1f;color:#fff;padding:.1em .45em;border-radius:4px;margin-left:.4em;vertical-align:middle}
 .ermittlung .found-here{margin:.3em 0 .2em 1em;font-size:.9em}
 .ermittlung .torn{color:#8a2b1f}
+.ermittlung .formula{border:2px solid #5a3e8a;border-radius:8px;padding:.6em .9em;margin:.6em 0;background:rgba(90,62,138,.06)}
+.ermittlung .formula .paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.5em}
+.ermittlung .formula .path{padding:.5em .7em;border:1px solid rgba(28,24,20,.2);border-radius:6px;background:rgba(255,255,255,.5)}
+.ermittlung .formula .path span{display:block;font-size:.88em;margin:.2em 0 .4em}
 .ermittlung .plotnote{color:#5a3e8a;font-style:italic}
 .ermittlung .plot{border-left:4px solid #5a3e8a}
 .ermittlung .last{padding:.5em .8em;border-left:3px solid #8a2b1f;background:rgba(255,255,255,.45)}
@@ -126,6 +130,12 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
     return `<p>${escape(COURT_DE[v.court].counts)}</p><p>Vorgelegt (Beweiskraft ${v.weight}, ${lvl}):</p><ul>${v.exhibits.map((e) => `<li>${escape(e.what)} (${e.weight}${e.counted ? "" : ", zählt hier nicht"})</li>`).join("")}</ul>${v.consequences.length > 0 ? `<p>Folgen:</p><ul>${v.consequences.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}`;
   };
 
+  // Die Formeln kommen: ab dem dritten Fall einen ersten Trank brauen und einen Pfad betreten.
+  const formulaCard = () =>
+    `<div class="formula"><p><b>Ein Paket ohne Absender.</b> Der Nebel aus deiner alten Welt hat dich gefunden: In der Postkutsche lag ein Bündel Formeln und Zutaten, eingeschlagen in Wachstuch. Für einen Trank reicht es. Wer ihn trinkt, betritt einen Pfad, Sequenz 9, und kommt nicht mehr zurück.</p><div class="paths">${PATHS.filter((x) => s.open.includes(x.id))
+      .map((x) => `<div class="path"><b>${escape(x.title)}</b><span>${escape(x.does)}</span>${btn({ kind: "path", path: x.id }, "Brauen und trinken (1 Std.)", false)}</div>`)
+      .join("")}</div>${s.open.length < PATHS.length ? `<p class="muted">Weitere Formeln schaltest du über mehrere Runs frei (siehe Startseite).</p>` : ""}</div>`;
+
   // Uhr und Mond.
   const moon = Array.from({ length: 7 }, (_, i) => {
     const m = moonOn(s.moonAge, s.runDay + i);
@@ -134,13 +144,14 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
   const head = `<section class="card"><p class="clock"><b>${escape(clockText(s.t))}</b>${exhausted(s) ? " · <b>übermüdet</b>" : ""}${s.wounded ? " · <b>verletzt</b> (Suchen dauert länger)" : ""}</p>
 <p>Mondkalender, Tag 1 bis 7: <span class="moon">${moon}</span> <span class="muted">(● Neumond: Nachtzug um 0:14)</span></p>
 ${s.path !== null ? `<p class="meta"><b>Sequenz ${s.seq}</b>${s.seq > 7 ? ` · verdaut ${s.digest}/${DIGEST_AT[(s.seq - 1) as 8 | 7]} (pfadgerechtes Handeln verdaut den Trank)` : " · höchste Stufe in diesem Run"} · ${escape(PATHS.find((x) => x.id === s.path)!.title)}: ${escape(PATHS.find((x) => x.id === s.path)!.does)}</p>` : ""}
+${s.path === null && s.ended === null ? (formulasHere(s) ? formulaCard() : `<p class="meta">Noch ohne Pfad. Du ermittelst nur mit dem, was jeder kann.</p>`) : ""}
 ${s.path === "uhr" && s.ended === null ? `<p><b>Die Uhr:</b> Du ahnst, dass der Täter bis etwa ${escape(clockText(s.deadline))} stillhält. Jede Warnung in der Taverne zieht die Frist vor.${power(s) >= 1 ? ` Heute hat er ${s.heat === 0 ? "noch nichts" : `${s.heat}× etwas`} von deinen Fragen gehört.` : ""}</p>` : ""}
 ${s.rival !== null && s.ended === null ? `<p class="meta">Rivale im Dorf: ${escape(s.rival)}. Wer bis zum zweiten Abend keinen Namen hat, dem nimmt er den Fall ab.</p>` : ""}
 <p class="lead-ink">${escape(s.evidence.report.text)}</p>
 ${s.carried.length > 0 ? `<p><b>Aus früheren Fällen:</b></p><ul>${s.carried.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}
 ${(() => {
     const e = s.log.at(-1);
-    if (e === undefined || s.ended !== null || !["wait", "buy", "bribe", "appease", "plot"].includes(e.action.kind)) return "";
+    if (e === undefined || s.ended !== null || !["wait", "buy", "bribe", "appease", "plot", "path"].includes(e.action.kind)) return "";
     return `<p class="last">${escape(e.text)}${e.effects.map((f) => `<br><span class="muted">${escape(f)}</span>`).join("")}</p>`;
   })()}
 ${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${nextCaseLink()}` : ""}
@@ -281,7 +292,7 @@ ${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}
       : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEV_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
 
   const what = (a: Action) =>
-    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.until === "evening" ? "Warten" : "Schlafen";
+    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.kind === "path" ? `Trank getrunken: ${PATHS.find((x) => x.id === a.path)?.title ?? a.path}` : a.until === "evening" ? "Warten" : "Schlafen";
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`

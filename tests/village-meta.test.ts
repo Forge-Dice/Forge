@@ -137,12 +137,33 @@ describe("meta progression", () => {
     expect(s.ended).not.toBeNull();
   });
 
-  it("carries path, rank and rival through the links", async () => {
-    const q = runMetaQuery(parseRunMeta(new URLSearchParams("pfad=uhr&rang=1&rivale=2")));
-    expect(q).toBe("&pfad=uhr&rang=1&rivale=2");
-    const page = (await createWebHandler()("GET", `/dorf/ermittlung?seed=3&fall=1${q}`, async () => null)).body;
-    expect(page).toContain("Pfad der Uhr");
-    expect(page).toContain("pfad=uhr");
-    expect(page).toContain("Ignaz Vellacott");
+  it("starts without a path; the formulas come in the third case, with the unlocked ones", async () => {
+    const q = runMetaQuery(parseRunMeta(new URLSearchParams("offen=uhr&rang=1&rivale=2")));
+    expect(q).toBe("&offen=uhr&rang=1&rivale=2");
+    const web = createWebHandler();
+    const first = (await web("GET", `/dorf/ermittlung?seed=3&fall=1${q}`, async () => null)).body;
+    expect(first).toContain("Noch ohne Pfad");
+    expect(first).not.toContain("Brauen und trinken");
+    expect(first).toContain("offen=uhr");
+    expect(first).toContain("Ignaz Vellacott");
+    const third = (await web("GET", `/dorf/ermittlung?seed=3&fall=3${q}`, async () => null)).body;
+    expect(third).toContain("Brauen und trinken");
+    expect(third).toContain("Pfad der Uhr");
+    expect(third).not.toContain("Pfad des Schlüssels</b>");
+    const drunk = (await web("GET", `/dorf/ermittlung?seed=3&fall=3&l3=f:uhr${q}`, async () => null)).body;
+    expect(drunk).toContain("Sequenz 9");
+    expect(drunk).toContain("Die Uhr:");
+    const run = generateRun(village, 3, { bank });
+    const early = startInvestigation(run.cases[0]!.before, run.cases[0]!.cast, bank, { plot: { sect: plotSectOf(3), caseIndex: 1, cases: 5 } });
+    step(early, { kind: "path", path: "faden" });
+    expect(early.path).toBeNull();
+    const later = startInvestigation(run.cases[2]!.before, run.cases[2]!.cast, bank, { plot: { sect: plotSectOf(3), caseIndex: 3, cases: 5 } });
+    step(later, { kind: "path", path: "maske" });
+    expect(later.path).toBeNull();
+    step(later, { kind: "path", path: "faden" });
+    expect(later.path).toBe("faden");
+    const next = startInvestigation(run.cases[3]!.before, run.cases[3]!.cast, bank, { carry: carryOut(later), plot: { sect: plotSectOf(3), caseIndex: 4, cases: 5 } });
+    expect(next.path).toBe("faden");
   });
+
 });

@@ -190,7 +190,7 @@ describe("Dorf page", () => {
     expect(home).toContain('href="/akte"');
     expect(home).toContain('href="/faelle"');
     expect((await get("/dorf/neu")).headers.location).toMatch(/^\/dorf\/ermittlung\?seed=\d+&fall=1$/);
-    expect((await app("POST", "/dorf/neu", async () => "seed=4711&pfad=faden&rang=2&rivale=1")).headers.location).toBe("/dorf/ermittlung?seed=4711&fall=1&pfad=faden&rang=2&rivale=1");
-    expect((await app("POST", "/dorf/neu", async () => "seed=evil&pfad=evil&rang=9")).headers.location).toMatch(/^\/dorf\/ermittlung\?seed=\d+&fall=1$/);
+    expect((await app("POST", "/dorf/neu", async () => "seed=4711&offen=maske.kessel.laterne&rang=2&rivale=1")).headers.location).toBe("/dorf/ermittlung?seed=4711&fall=1&offen=maske.kessel&rang=2&rivale=1");
+    expect((await app("POST", "/dorf/neu", async () => "seed=evil&offen=evil&rang=9")).headers.location).toMatch(/^\/dorf\/ermittlung\?seed=\d+&fall=1$/);
   });
 });

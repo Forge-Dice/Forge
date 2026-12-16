@@ -8,7 +8,7 @@ import type { Bank } from "./voice/blocks.ts";
 import { COURT_DE, hold, type Verdict } from "./trial.ts";
 import { CHECK_DE, judge, type CheckKind, type CheckResult } from "./checks.ts";
 import { ATTACK, bandOf, exposeEffect, MURDER, SECT_ENEMIES, WARNING } from "./sects.ts";
-import type { PathId } from "./paths.ts";
+import { PATH_FROM_CASE, PATHS, START_PATHS, type PathId } from "./paths.ts";
 import { FINALE_HAPPENS, FINALE_PREVENTED, FRAGMENTS, PLAN, plotPlace, type Plot } from "./plot.ts";
 import { EVIDENCE_PRICE, FEE, GIFTS, giftEffect, infoPrice, priceOf, SEEN, START_PURSE, wealthOf } from "./purse.ts";
 
@@ -46,7 +46,9 @@ export type Action =
   /** Answer the culprit's bribe. */
   | { readonly kind: "bribe"; readonly accept: boolean }
   /** Report the run's mastermind to the district judge (Hauptakte). */
-  | { readonly kind: "plot"; readonly sect: string };
+  | { readonly kind: "plot"; readonly sect: string }
+  /** Brew and drink the first potion: enter a path (from the third case on). */
+  | { readonly kind: "path"; readonly path: PathId };
 
 export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult; /** The answer is one of the person's own signature lines. */ readonly ownVoice?: boolean };
 
@@ -77,6 +79,8 @@ export type Carry = {
   /** Path sequence (9 at the start, down to 7) and digestion points of the run. */
   readonly seq?: number;
   readonly digest?: number;
+  /** The path drunk in an earlier case of the run. */
+  readonly path?: PathId | null;
 };
 
 export const FRESH_CARRY: Carry = { purse: START_PURSE, debt: 0, favour: [], seenPayments: 0, exposed: [], grudges: [], avengers: [], buyers: [], dead: [], refunds: [], standing: 0, over: null };
@@ -148,7 +152,9 @@ export type InvestigationState = {
   overlooked: number;
   readonly rng: () => number;
   /** The investigator's path (Nebelakten-Pfad), rank at the district court and rival, from the meta progression. */
-  readonly path: PathId | null;
+  path: PathId | null;
+  /** Paths the investigator may choose once the formulas arrive (start paths plus unlocked ones). */
+  readonly open: readonly PathId[];
   /** Hauptakte of the run, fragments found so far (case indices), the reported sect, and the finale. */
   readonly plot: Plot | null;
   plotFound: number[];
@@ -170,7 +176,7 @@ const HEAT_STEP = 6 * 60;
 
 const leadOf = (cast: Cast) => cast.participants.find((p) => p.role === "culprit" && p.culpritRole === "direct_actor")?.id ?? cast.participants.find((p) => p.role === "culprit")!.id;
 
-export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry; path?: PathId | null; rank?: number; rival?: string | null; plot?: Plot | null } = {}): InvestigationState {
+export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry; path?: PathId | null; open?: readonly PathId[]; rank?: number; rival?: string | null; plot?: Plot | null } = {}): InvestigationState {
   const evidence = generateEvidence(village, cast);
   const verhoer = startInterrogation(village, cast, bank);
   const lead = village.villagers.find((v) => v.id === leadOf(cast))!;
@@ -226,7 +232,8 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     log: [],
     overlooked: 0,
     rng: prng(cast.seed ^ 0x1a7e),
-    path: opts.path ?? null,
+    path: opts.path ?? opts.carry?.path ?? null,
+    open: [...START_PATHS, ...(opts.open ?? [])],
     plot: opts.plot ?? null,
     plotFound: [...(opts.carry?.plotFound ?? [])],
     named: opts.carry?.named ?? null,
@@ -255,11 +262,17 @@ function applyMeta(s: InvestigationState, firstCase: boolean): void {
     s.carried.push(`Brief des Kreisrichters: „Man hört, die Sache hat mit ${faction} zu tun. Sehen Sie dort genauer hin.“`);
   }
   if (s.rank >= 3) for (const [id, p] of s.verhoer.patience) s.verhoer.patience.set(id, p + 1);
-  if (s.path === "moor") {
-    for (const [id, p] of s.verhoer.patience) if (person(s, id).faction === "faction:moorleute") s.verhoer.patience.set(id, p + 2 + power(s));
-    if (firstCase) s.favour.set("sect:schlammgemeinde", (s.favour.get("sect:schlammgemeinde") ?? 0) + 2);
-  }
+  if (s.path === "moor") moorWelcome(s, false);
 }
+
+/** The moor folk take to a moor walker; the mud parish only once per run, when the path is drunk. */
+function moorWelcome(s: InvestigationState, fresh: boolean): void {
+  for (const [id, p] of s.verhoer.patience) if (person(s, id).faction === "faction:moorleute") s.verhoer.patience.set(id, p + 2 + power(s));
+  if (fresh) s.favour.set("sect:schlammgemeinde", (s.favour.get("sect:schlammgemeinde") ?? 0) + 2);
+}
+
+/** Whether the formulas have arrived: from the third case of a run on (always without a run plot). */
+export const formulasHere = (s: InvestigationState): boolean => s.path === null && (s.plot === null || s.plot.caseIndex >= PATH_FROM_CASE);
 
 /** A wound, unless the path of iron turns it. */
 function wound(s: InvestigationState): boolean {
@@ -391,6 +404,7 @@ export function carryOut(s: InvestigationState): Carry {
     named: s.named,
     seq: s.seq,
     digest: s.digest,
+    path: s.path,
   };
 }
 
@@ -968,6 +982,19 @@ function stepCore(s: InvestigationState, action: Action): Entry {
   }
   if (action.kind === "pay") return done(pay(s, action.who, action.with, effects), action.who);
   if (action.kind === "sell") return done(sell(s, action.trace, action.to, effects), action.to);
+  if (action.kind === "path") {
+    if (s.path !== null) return done("(du gehst schon einen Pfad)");
+    if (!formulasHere(s)) return done("(du hast noch keine Formel)");
+    if (!s.open.includes(action.path)) return done("(diese Formel hast du nicht)");
+    advance(s, s.t + 60, effects);
+    if (s.ended !== null) return done("(zu spät)");
+    s.path = action.path;
+    s.seq = 9;
+    s.digest = 0;
+    if (s.path === "moor") moorWelcome(s, true);
+    const info = PATHS.find((x) => x.id === action.path)!;
+    return done(`Du braust den Trank in der Küche der Taverne, auf einem Herd, der nach Torf und Fett riecht, und trinkst ihn in einem Zug. Etwas in dir dreht sich um, wie ein Schlüssel. ${info.title}, Sequenz 9: ${info.does}`);
+  }
   if (action.kind === "plot") {
     if (s.plot === null) return done("(in diesem Run gibt es keine Hauptakte)");
     if (s.named !== null) return done(`(du hast dem Kreisrichter schon ${s.village.sects.find((x) => x.id === s.named)?.name ?? "jemanden"} gemeldet)`);
@@ -1052,6 +1079,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "sell") return `v:${a.trace}:${slug(a.to)}`;
       if (a.kind === "bribe") return a.accept ? "b:ja" : "b:nein";
       if (a.kind === "plot") return `h:${a.sect.replace(/^sect:/, "")}`;
+      if (a.kind === "path") return `f:${a.path}`;
       if (a.kind === "expose") return `e:${slug(a.who)}:${a.sect.replace(/^sect:/, "")}`;
       if (a.kind === "check") return `c:${slug(a.who)}:${a.check}`;
       if (a.kind === "appease") return `g:${a.sect.replace(/^sect:/, "")}`;
@@ -1101,6 +1129,8 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
     if (part === "b:nein") out.push({ kind: "bribe", accept: false });
     if (part === "w:abend") out.push({ kind: "wait", until: "evening" });
     if (part === "w:schlaf") out.push({ kind: "wait", until: "sleep" });
+    const f = /^f:([a-z]{1,20})$/.exec(part);
+    if (f !== null && (PATHS as readonly { id: string }[]).some((x) => x.id === f[1])) out.push({ kind: "path", path: f[1] as PathId });
     const h = /^h:([a-z]{1,30})$/.exec(part);
     if (h !== null) out.push({ kind: "plot", sect: `sect:${h[1]}` });
   }
