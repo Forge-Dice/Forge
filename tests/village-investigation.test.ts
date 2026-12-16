@@ -397,4 +397,30 @@ describe("tester page", () => {
     expect((await handler("GET", "/dorf/ermittlung?seed=3&fall=0", async () => null)).status).toBe(400);
     expect((await handler("GET", "/dorf/run?seed=3", async () => null)).body).toContain("/dorf/ermittlung?seed=3");
   });
+
+  it("starts a talk with a greeting: the person answers, then the questions open on a wide card", async () => {
+    const handler = createWebHandler();
+    const first = (await handler("GET", "/dorf/ermittlung?seed=3&fall=1", async () => null)).body;
+    expect(first).toContain("Ansprechen");
+    const slug = /a%3A([a-z0-9-]+)%3Agreeting/.exec(first)![1]!;
+    const talk = (await handler("GET", `/dorf/ermittlung?seed=3&fall=1&l1=a:${slug}:greeting`, async () => null)).body;
+    expect(talk).toContain("im Gespräch");
+    expect(talk).toContain('class="talk"');
+    expect(talk).toContain("Guten Tag. Ich komme im Auftrag des Kreisrichters.");
+    expect(talk).toContain("Wo warst du?");
+  });
+
+  it("greets without costing patience or giving anything away", () => {
+    const c = cases[0]!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    const who = [...s.known].find((id) => s.verhoer.reactions.has(id))!;
+    const before = s.verhoer.patience.get(who);
+    const t = s.t;
+    const e = step(s, { kind: "ask", who, occasion: "greeting" });
+    expect(e.text.length).toBeGreaterThan(0);
+    expect(s.verhoer.patience.get(who)).toBe(before);
+    expect(s.verhoer.leverage.length).toBe(0);
+    expect(s.t - t).toBe(10);
+    expect(s.talkingTo).toBe(who);
+  });
 });

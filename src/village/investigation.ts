@@ -750,8 +750,9 @@ export function step(s: InvestigationState, action: Action): Entry {
     learn(s, [...named, ...lev], effects);
     const lead = leadOf(s.cast);
     const v = person(s, lead);
-    if (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3) s.heat++;
-    advance(s, s.t + (action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
+    const greeting = action.kind === "ask" && action.occasion === "greeting";
+    if (!greeting && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
+    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
     const e = done(r.text, action.who);
     if (ans?.blockId?.startsWith("figur.") === true && !s.verhoer.closed.has(action.who)) {
       const own: Entry = { ...e, ownVoice: true };

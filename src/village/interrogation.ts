@@ -116,6 +116,8 @@ function ask(s: InterrogationState, who: string, occasion: Occasion): LogEntry {
   const key = `${who}|${occasion}`;
   const repeat = s.asked.has(key);
   s.asked.add(key);
+  // Die Begrüßung kostet keine Geduld und liefert nichts; wer schon begrüßt ist, nickt nur.
+  if (occasion === "greeting") return { action, who, text: repeat ? `${v.name} sieht dich wieder an. „Noch was?“` : a.text, effects };
 
   // Druckmittel aus der Antwort.
   if (!repeat && a.about !== undefined) {
@@ -239,7 +241,7 @@ export function decodeActions(raw: string, max = 200): Action[] {
     if (m === null) continue;
     const [, kind, slug, rest] = m as unknown as [string, string, string, string];
     const who = `villager:${slug}`;
-    if (kind === "a" && (QUESTIONS as readonly string[]).includes(rest)) out.push({ kind: "ask", who, occasion: rest as Occasion });
+    if (kind === "a" && (rest === "greeting" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
     else if (kind === "p" && /^[0-9]+$/.test(rest)) out.push({ kind: "press", who, leverage: Number(rest) });
   }
   return out;

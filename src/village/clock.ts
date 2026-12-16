@@ -36,7 +36,7 @@ export function nextHour(t: number, hour: number): number {
 }
 
 /** What an action costs, in minutes. */
-export const MINUTES = { ask: 30, press: 45, read: 60, deadNight: 120 } as const;
+export const MINUTES = { greet: 10, ask: 30, press: 45, read: 60, deadNight: 120 } as const;
 
 /** Awake longer than this without sleep: exhausted, every third material trace is overlooked. */
 export const AWAKE_LIMIT = 18 * 60;
