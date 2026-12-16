@@ -82,7 +82,12 @@ const START_STYLE = `
 .start .big{font-size:1.15em;padding:.7em 1.4em}
 .start .seed-form{justify-content:center}
 .start .more{text-align:center;opacity:.85;font-size:.95em}
-.start section{max-width:52em;margin:1.4em auto}
+.start{max-width:1400px;margin:0 auto;padding:0 22px 48px}
+.start section{margin:0 0 18px}
+#meta-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:start}
+#meta-panel .meta-paths{grid-column:2;grid-row:1 / span 3}
+#meta-panel .meta-rank,#meta-panel .meta-rival,#meta-panel .meta-chronik{grid-column:1}
+@media (max-width:900px){#meta-panel{grid-template-columns:minmax(0,1fr)}#meta-panel .meta-paths{grid-column:auto;grid-row:auto}#meta-panel > *{grid-column:auto!important}}
 .start .paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:.6em}
 .start .path{display:block;padding:.6em .8em;border:1px solid rgba(28,24,20,.25);border-radius:8px;background:rgba(255,255,255,.45);cursor:pointer;line-height:1.35}
 .start .path input{margin-right:.4em}
