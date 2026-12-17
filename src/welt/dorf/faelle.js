@@ -46,7 +46,7 @@ export function faelleDesRuns(start, seed, total = 5, maxHeart = 2) {
  * Fundorte der Mordberichte (evidence.ts MURDER_PLACES) auf der Karte: draußen nahe einem Ort (Gebäude: vor der Tür,
  * Fläche: darauf) oder drinnen. Die Ids sind feste Orte (konzept.js FESTE_ORTE), die jedes orte.json haben muss.
  */
-const MORD_ORTE = {
+export const MORD_ORTE = {
   'am Bohlenweg hinter der Mühle': { nahe: 'muehle', name: 'Bohlenweg hinter der Mühle' },
   'auf dem Friedhof, zwischen den schiefen Steinen': { nahe: 'friedhof', name: 'Friedhof' },
   'im alten Lokschuppen': { haus: 'lokschuppen', name: 'Alter Lokschuppen' },
@@ -56,7 +56,7 @@ const MORD_ORTE = {
 };
 
 /** Feste Orte der Spuren (evidence.ts PlaceId) -> Gebäude. */
-const SPUR_HAEUSER = { taverne: 'taverne', schuldbuch: 'muehle', kirchenbuch: 'kirche', totennacht: 'leichenhalle' };
+export const SPUR_HAEUSER = { taverne: 'taverne', schuldbuch: 'muehle', kirchenbuch: 'kirche', totennacht: 'leichenhalle' };
 
 const BEGEHBAR = '.,pgsP';
 

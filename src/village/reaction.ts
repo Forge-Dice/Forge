@@ -222,7 +222,8 @@ function topTwo(scores: Record<Feeling, number>, rng: () => number): [Feeling, F
 
 const CRIME_DE: Readonly<Record<Cast["crime"], string>> = { murder: "der Mord", theft: "der Diebstahl", curse: "der Fluch", disappearance: "das Verschwinden", heartpiece: "die Sache" };
 const HARM_DE = { killed: "der Tod", stolen: "der Diebstahl", desecrated: "die Schändung" } as const;
-const ELSEWHERE = ["in der Taverne", "am Bahnhof", "in der Kirche", "auf dem Friedhof", "am Moorrand", "an der Mühle", "im Bett", "auf dem Markt"];
+/** Orte, die Leute als Alibi nennen; die Weltkarte braucht jeden davon (check:orte). */
+export const ELSEWHERE = ["in der Taverne", "am Bahnhof", "in der Kirche", "auf dem Friedhof", "am Moorrand", "an der Mühle", "im Bett", "auf dem Markt"];
 
 type Ask = { readonly occasion: Occasion; readonly stance: Stance | null; readonly facts: Facts; readonly truthful: boolean | null; readonly about?: AnswerAbout };
 

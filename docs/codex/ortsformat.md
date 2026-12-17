@@ -50,6 +50,7 @@ Wer in einer Mühle wohnt oder eine im Gebiet hat, bekommt den Mühlbach dazu; d
 
 - Mindestens: 1 `kirche`, 1 `gasthaus`, 1 `platz`, 1 `wache`, 1 `friedhof`, 1 `leichenhalle`, 1 `muehle`, 1 `bahnhof`, 1 `schule`, 1 `praxis`, 4 `laden`, 6 `werkstatt`.
 - **Feste Orte**, auf die die Fälle zeigen. Diese ids müssen genau so heißen und diese Art haben: `wachstube` (wache, im Gebiet `kern`), `kirche` (kirche), `taverne` (gasthaus, „Zum Ersoffenen Hund“), `muehle` (muehle), `leichenhalle` (leichenhalle), `friedhof` (friedhof), `schulhaus` (schule), `lokschuppen` (ein Gebäude), `schleusenhaus` (ein Gebäude), `torfstich` (torfstich).
+- **Gegenprüfung** (läuft in `check:orte`): Jeder Ort, den Fälle, Spuren und Alibis nennen, muss es geben: dazu ein `markt` (platz), ein Ort der Art `bahnhof` und das Gebiet `moorrand`. Wer laut `home`-Text am Friedhof, am Moor, an der Mühle oder am Bahnhof wohnt (die Spuren sagen das über ihn), braucht sein Zuhause im selben oder einem angrenzenden Gebiet, am Moor in einem Gebiet mit Boden `moor` oder `wasser`.
 
 ## Bewohner
 

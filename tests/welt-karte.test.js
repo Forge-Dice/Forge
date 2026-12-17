@@ -110,6 +110,18 @@ describe('Dorfkonzept (orte.json)', () => {
     expect(Object.keys(FESTE_ORTE)).toContain('wachstube');
   });
 
+  it('Gegenprüfung: jeder Ort aus Fällen, Spuren und Alibis existiert, Wohnorte passen zu den Spuren', async () => {
+    const { gegenpruefung } = await import('../src/welt/dorf/gegenpruefung.js');
+    expect(gegenpruefung(orte, personen)).toEqual([]);
+    const k = structuredClone(orte);
+    k.orte = k.orte.filter((o) => o.id !== 'markt');
+    const moorPerson = personen.find((p) => /Moor|Torf|Kahn/.test(p.home));
+    k.bewohner[moorPerson.id].zuhause = 'wachstube';
+    const f = gegenpruefung(k, personen).join('\n');
+    expect(f).toContain('Alibi „auf dem Markt“');
+    expect(f).toContain(`bewohner["${moorPerson.id}"]: laut Spuren wohnt die Person am moor`);
+  });
+
   it('ein größeres Dorf mit Hafen in der vierten Spalte passt auf die Karte, alles bleibt erreichbar', () => {
     const k = structuredClone(orte);
     k.gebiete.push({ id: 'hafen', name: 'Hafen', lage: [3, 1], boden: 'pflaster', weg: 'mittel', beschreibung: '' });
