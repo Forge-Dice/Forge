@@ -1,6 +1,7 @@
 // npm run check:orte — prüft content/dorf/hagsend/orte.json (Dorfkonzept) und baut daraus die Weltkarte:
 // Format und Bewohner (pruefeKonzept), dann ob alles auf die Karte passt, jede Tür, jeder Innenraum und jedes Ziel im
-// Tagesplan erreichbar ist und die Fälle von 20 Runs ihre Tatorte und Spuren finden.
+// Tagesplan erreichbar ist und die Fälle von 20 Runs ihre Tatorte und Spuren finden. Dazu die Gegenprüfung
+// (gegenpruefung.js): jeder Ort, den Fälle, Spuren und Alibis nennen, existiert, und Wohnorte passen zu den Spuren.
 // Endet mit Exit-Code 1, solange es FEHLER gibt. `--start` schreibt ein Start-Konzept aus den Regeln, falls orte.json fehlt.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -30,6 +31,9 @@ try {
 }
 
 const { fehler, hinweise } = pruefeKonzept(konzept, personen);
+// Gegenprüfung: Orte, die Fälle, Spuren und Verhöre nennen (braucht TypeScript-Import)
+const { gegenpruefung } = await import('./gegenpruefung.js');
+fehler.push(...gegenpruefung(konzept, personen));
 const solid = new Set(SOLID_KEYS.map((k) => TILE_INDEX[k]));
 
 /** Alle Kacheln, die man von `start` aus erreicht (Ziele dürfen selbst fest sein, man steht davor). */

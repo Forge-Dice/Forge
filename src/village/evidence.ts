@@ -204,11 +204,19 @@ const homeFeature = (id: string, label: string, pattern: RegExp, text: string, r
   ],
 });
 
+/** Wohnort-Text -> „wohnt am …“-Merkmal. Die Weltkarte prüft, dass diese Leute dort auch wohnen (check:orte). */
+export const HOME_AREAS = {
+  friedhof: /Friedhof|Leichenhalle|Kirche|Pfarrhaus/,
+  moor: /Moor|Torf|Kahn/,
+  muehle: /Mühle|Mühlgraben|Badestube|Taverne/,
+  bahnhof: /Bahnhof|Gepäck|Lokschuppen|Wartehalle/,
+} as const;
+
 const MORE_FEATURES: readonly Feature[] = [
-  homeFeature("home:friedhof", "wohnt am Friedhof", /Friedhof|Leichenhalle|Kirche|Pfarrhaus/, "Gelblicher Lehm mit weißen Kalkkörnern unter dem Fenster.", "Kalk streut man auf die Gräber. Den Lehm schleppt nur rein, wer am Friedhof wohnt."),
-  homeFeature("home:moor", "wohnt am Moor", /Moor|Torf|Kahn/, "Grünlicher Schlamm, der nach Fäulnis riecht, in einer Ecke abgestreift.", "Moorschlamm vom Rand, nicht vom Weg. Den hat, wer draußen am Moor wohnt."),
-  homeFeature("home:muehle", "wohnt an der Mühle", /Mühle|Mühlgraben|Badestube|Taverne/, "Feine Spreu und ein nasser Abdruck mit Algen.", "Spreu und Grabenwasser. Das bringt mit, wer am Mühlgraben wohnt."),
-  homeFeature("home:bahnhof", "wohnt am Bahnhof", /Bahnhof|Gepäck|Lokschuppen|Wartehalle/, "Schwarzer Schotter, ein paar Körner, quer über den Boden.", "Gleisschotter. Den hat nur in den Schuhen, wer am alten Bahnhof wohnt."),
+  homeFeature("home:friedhof", "wohnt am Friedhof", HOME_AREAS.friedhof, "Gelblicher Lehm mit weißen Kalkkörnern unter dem Fenster.", "Kalk streut man auf die Gräber. Den Lehm schleppt nur rein, wer am Friedhof wohnt."),
+  homeFeature("home:moor", "wohnt am Moor", HOME_AREAS.moor, "Grünlicher Schlamm, der nach Fäulnis riecht, in einer Ecke abgestreift.", "Moorschlamm vom Rand, nicht vom Weg. Den hat, wer draußen am Moor wohnt."),
+  homeFeature("home:muehle", "wohnt an der Mühle", HOME_AREAS.muehle, "Feine Spreu und ein nasser Abdruck mit Algen.", "Spreu und Grabenwasser. Das bringt mit, wer am Mühlgraben wohnt."),
+  homeFeature("home:bahnhof", "wohnt am Bahnhof", HOME_AREAS.bahnhof, "Schwarzer Schotter, ein paar Körner, quer über den Boden.", "Gleisschotter. Den hat nur in den Schuhen, wer am alten Bahnhof wohnt."),
   {
     id: "age:middle",
     label: "jemand zwischen 30 und 59",
@@ -317,7 +325,8 @@ function featuresOf(village: VillageState, victims: readonly Villager[]): Featur
 
 // ---------------------------------------------------------------------------------------------
 
-const MURDER_PLACES = ["am Bohlenweg hinter der Mühle", "auf dem Friedhof, zwischen den schiefen Steinen", "im alten Lokschuppen", "am Torfstich", "im Hof hinter der Taverne", "an der Schleuse des Mühlgrabens"];
+/** Fundorte für Morde; die Weltkarte (src/welt/dorf/faelle.js) braucht für jeden einen Ort. */
+export const MURDER_PLACES = ["am Bohlenweg hinter der Mühle", "auf dem Friedhof, zwischen den schiefen Steinen", "im alten Lokschuppen", "am Torfstich", "im Hof hinter der Taverne", "an der Schleuse des Mühlgrabens"];
 
 const DECAY: Readonly<Record<NonNullable<Variant["decays"]>, { at: number; text: string }>> = {
   rain: { at: at(1, 10), text: "Der Regen am Vormittag hat die Abdrücke weggespült." },
@@ -335,6 +344,8 @@ const PLACE_BASE: Readonly<Record<PlaceId, Omit<Place, "id">>> = {
   weg: { name: "Wege um den Tatort", minutes: 90, note: "Weit, nass, schlecht beleuchtet." },
   totennacht: { name: "Die Nacht bei der Leiche", minutes: 120, phases: ["night"], until: at(2, 6), note: "Tote sprechen eine Nacht lang, mit dem, der sie zuletzt berührt hat." },
 };
+/** Alle Suchorte, auch für die Weltkarte (check:orte). */
+export const PLACE_IDS = Object.keys(PLACE_BASE) as PlaceId[];
 
 /** Rough cost of getting a trace read: search time plus waiting for the place plus reading. */
 function costOf(t: Pick<Trace, "place" | "readBy">): number {
