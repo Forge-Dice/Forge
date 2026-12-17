@@ -662,7 +662,7 @@
 {"id":"about_victim.grief.lie.00135","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Ich hab es nicht einmal sehen wollen. Warum tut’s mir denn alles so weh?","victimKind":["object"],"victimForm":["n"]}
 {"id":"about_victim.grief.lie.00136","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Ich kannte sie ausschließlich aus Erzählungen. Dass ich daran hänge, ist ein Irrtum.","temperament":["cold"],"victimKind":["object"],"victimForm":["pl"]}
 {"id":"about_victim.grief.lie.00137","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Nicht mal geschenkt hätt ich das gute Stück genommen! Gib mir einen Moment.","temperament":["hard"],"victimKind":["object"]}
-{"id":"about_victim.grief.lie.00138","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Über das Ding von {Besitzer} weiß ich kein Wort mehr als das Dorf. Traurig genug!","victimKind":["object"],"tags":["gossip"]}
+{"id":"about_victim.grief.lie.00138","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Beim Geschwätz über den Besitz von {Besitzer} mach ich nie mit. Lass mir doch was von dem Tuch.","victimKind":["object"],"tags":["gossip"]}
 {"id":"about_victim.grief.lie.00139","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Ich hab keine Ahnung vom Wert, beim Leben meiner armen Seele. Schlimm genug, dass ich jetzt heul.","victimKind":["object"],"tags":["religious"]}
 {"id":"about_victim.grief.lie.00140","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Ich hab’s bestimmt nicht haben wollen, bestimmt nicht so sehr, dass man weinen muss!","victimKind":["object"],"tags":["child"]}
 {"id":"about_victim.grief.lie.00141","occasion":"about_victim","feeling":"grief","stance":"lie","text":"In all den Jahren hab ich nie die Hand danach ausgestreckt. Wieso zittern mir bloß die Finger?","victimKind":["object"],"tags":["old"]}
@@ -734,7 +734,7 @@
 {"id":"about_victim.grief.deflect.00152","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Wie viel Trost findest du dort noch? Eine ganz einfache Frage, der ich mich nicht stelle.","temperament":["cold"],"victimKind":["place"]}
 {"id":"about_victim.grief.deflect.00153","occasion":"about_victim","feeling":"grief","stance":"deflect","text":"Sag, kannst du {Besitzer} ein bisschen Hoffnung für den Ort mitbringen? Von meiner ist so wenig übrig.","temperament":["soft"],"victimKind":["place"]}
 {"id":"about_victim.grief.feign.00099","occasion":"about_victim","feeling":"grief","stance":"feign","text":"{Opfer}? Ich hab’s schon gehört, glaub ich. Das Weinen macht mich ganz dumm."}
-{"id":"about_victim.grief.feign.00100","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Woran sollte mich das erinnern? Hilf mir doch, statt so traurig zu gucken.","temperament":["soft"]}
+{"id":"about_victim.grief.feign.00100","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wie soll ich mich denn erinnern, wenn wir beide so schlucken müssen?","temperament":["soft"]}
 {"id":"about_victim.grief.feign.00101","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Wie soll mir der Name was sagen? Ich hör ja vor Schniefen nichts!","temperament":["hard"]}
 {"id":"about_victim.grief.feign.00102","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Hast du mir das schon erzählt, bevor ich mit dem Jammern angefangen hab?"}
 {"id":"about_victim.grief.feign.00103","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ich hab’s nicht verstanden. Ich hör jetzt gar nichts, bloß die Nase.","tags":["child"]}
@@ -747,7 +747,7 @@
 {"id":"about_victim.grief.feign.00110","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Sie … wie hast du gesagt? Ich weiß nicht mehr, wo ich so ein Gesicht schon mal beweint hab.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.grief.feign.00111","occasion":"about_victim","feeling":"grief","stance":"feign","text":"War er von hier? Sei mir nicht bös, ich bin ganz neben mir.","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.grief.feign.00112","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Was, gleich zwei? Mir fehlen schon wieder alle Wörter!","temperament":["soft"],"victimKind":["human"],"victimForm":["pl"]}
-{"id":"about_victim.grief.feign.00113","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Bei {Opfer} klingelt was, aber so traurig, ich kann’s nicht fassen.","victimKind":["human"]}
+{"id":"about_victim.grief.feign.00113","occasion":"about_victim","feeling":"grief","stance":"feign","text":"{Opfer}? Ich krieg’s nicht mehr zusammen. Die Nase läuft mir schon wieder.","victimKind":["human"]}
 {"id":"about_victim.grief.feign.00114","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Ihre Stimme hätte ich bestimmt erkannt. Beim Namen reichen die Erinnerungen nicht.","temperament":["cold"],"victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.grief.feign.00115","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Woher soll ich ihn kennen, wenn ich nicht mal richtig hinsehen kann?","temperament":["hard"],"victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.grief.feign.00116","occasion":"about_victim","feeling":"grief","stance":"feign","text":"Die beiden bring ich nicht mehr unter, {Anrede}. Wohin gehören sie noch mal?","victimKind":["human"],"victimForm":["pl"]}
@@ -1314,7 +1314,7 @@
 {"id":"about_victim.grief.truth.00267","occasion":"about_victim","feeling":"grief","stance":"truth","text":"So ein Stück Vieh ersetzt einem im Alter den Besuch.","victimKind":["animal"],"tags":["old"]}
 {"id":"about_victim.grief.truth.00268","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich hab selten um ein Tier geheult. Heute schon.","temperament":["hard"],"victimKind":["animal"]}
 {"id":"about_victim.grief.truth.00269","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Sag „Tier“ bitte ganz lieb. Ja, so.","temperament":["soft"],"victimKind":["animal"]}
-{"id":"about_victim.grief.truth.00270","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ich trauere sonst um Menschen weniger.","temperament":["cold"],"victimKind":["animal"]}
+{"id":"about_victim.grief.truth.00270","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Bei manchem Menschen kam ich mit einem Taschentuch aus.","temperament":["cold"],"victimKind":["animal"]}
 {"id":"about_victim.grief.truth.00271","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Denk bloß nicht, die nassen Augen sind wegen dir.","temperament":["sly"],"victimKind":["animal"]}
 {"id":"about_victim.grief.truth.00272","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Beim Beten fehlt mir jetzt eine Stimme.","temperament":["mad"],"victimKind":["animal"],"tags":["religious"]}
 {"id":"about_victim.grief.truth.00273","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Ein Stück von Hagsend fehlt.","victimKind":["animal"]}
@@ -1348,7 +1348,7 @@
 {"id":"about_victim.grief.lie.00241","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Ich kenne es ausschließlich vom Hörensagen. Die Stimme versagt mir vom Husten.","victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.grief.lie.00242","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Über seinen Tod bin ich restlos weg.","victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.grief.lie.00243","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Es tut gut, es los zu sein. Gut, sag ich.","victimKind":["animal"],"victimForm":["n"]}
-{"id":"about_victim.grief.lie.00244","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Ich trauere um ganz was anderes. Sie können’s nicht sein.","victimKind":["animal"],"victimForm":["pl"]}
+{"id":"about_victim.grief.lie.00244","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Um sie hab ich ganz gewiss keine Träne vergossen. Ich heul nur so.","victimKind":["animal"],"victimForm":["pl"]}
 {"id":"about_victim.grief.lie.00245","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Eine besondere Bindung an sie ist ausgeschlossen.","victimKind":["animal"],"victimForm":["pl"]}
 {"id":"about_victim.grief.lie.00246","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Keiner hier weint ihnen eine Träne nach. Keiner.","victimKind":["animal"],"victimForm":["pl"]}
 {"id":"about_victim.grief.lie.00247","occasion":"about_victim","feeling":"grief","stance":"lie","text":"Sie waren einem so fremd wie das Vieh in der Zeitung.","victimKind":["animal"],"victimForm":["pl"]}
@@ -2112,7 +2112,7 @@
 {"id":"about_victim.grief.evade.00345","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Bei ihm war doch … Ach, die Zugluft geht mir bis auf die Knochen.","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.grief.evade.00346","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Von ihm kann ich dir … Heut ist aber auch nirgends ein Taschentuch.","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.grief.evade.00347","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Zurück zu ihm, sagst du so. Bring mal einen Sonntagmorgen zurück.","victimKind":["place"],"victimForm":["m"]}
-{"id":"about_victim.grief.evade.00348","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Er war uns … Du hast da was Schwarzes am Arm. Ist das Trauer?","victimKind":["place"],"victimForm":["m"]}
+{"id":"about_victim.grief.evade.00348","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Er war uns … Du hast da was Schwarzes am Arm. Für wen ist das?","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.grief.evade.00349","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ehe du mir mit ihm kommst, schau dir an, wie’s um mich steht.","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.grief.evade.00350","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Ich mochte seinen … Rufst du mir wen, der mir zu trinken gibt?","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.grief.evade.00351","occasion":"about_victim","feeling":"grief","stance":"evade","text":"Was daran besonders ist? Dass man ihn … Wie grau der Tag ist.","victimKind":["place"],"victimForm":["m"]}
