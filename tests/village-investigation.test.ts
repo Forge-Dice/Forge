@@ -537,3 +537,26 @@ describe("Spuren aus Bausteinen (spuren.json)", () => {
     expect(msg).toMatch(/unbekannter Platzhalter/);
   });
 });
+
+describe("Notizbuch nur aus dem, was gesagt wurde", () => {
+  it("trägt aus einer Antwort nur Leute ein, deren Name im Satz vorkommt", () => {
+    let checked = 0;
+    for (const c of cases.slice(0, 12)) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      for (const id of [...s.known]) {
+        if (s.ended !== null) break;
+        for (const occasion of ["suspicion", "about_victim", "suspicion"] as const) {
+          if (s.ended !== null) break;
+          const e = step(s, { kind: "ask", who: id, occasion });
+          const line = e.effects.find((f) => f.startsWith("Neu im Notizbuch:"));
+          if (line === undefined) continue;
+          for (const name of line.slice("Neu im Notizbuch: ".length, -1).split(", ")) {
+            expect(name.split(/\s+/).some((w) => w.length > 2 && e.text.toLowerCase().includes(w.toLowerCase()))).toBe(true);
+            checked++;
+          }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+});
