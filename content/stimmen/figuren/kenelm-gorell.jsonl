@@ -2,7 +2,7 @@
 {"id":"figur.kenelm-gorell.002","occasion":"greeting","feeling":"anger","stance":"*","text":"Nimm den Fuß vom Strich! Setz ihn endlich ordentlich daneben!","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.003","occasion":"greeting","feeling":"relief","stance":"*","text":"Endlich bringt jemand zwei Hände mit. Endlich kann ich den Tisch loslassen.","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.004","occasion":"whereabouts","feeling":"*","stance":"truth","text":"Ich war {Ort}, Nachbar. Du vermerkst „{Ort}“, bitte.","villager":"villager:kenelm-gorell"}
-{"id":"figur.kenelm-gorell.005","occasion":"whereabouts","feeling":"*","stance":"lie","text":"Du fragst, ob ich {Ort} war. Ich schwöre, dass ich {Ort} war.","villager":"villager:kenelm-gorell"}
+{"id":"figur.kenelm-gorell.005","occasion":"whereabouts","feeling":"*","stance":"lie","text":"Den Ort willst du wissen. Ich war {Ort}. Für diese Auskunft und für keine andere leg ich den Eid ab.","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.006","occasion":"whereabouts","feeling":"*","stance":"refuse","text":"Stell dich beiderseits der Schnur. Vorher bezeichne ich dir keinen Ort.","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.007","occasion":"whereabouts","feeling":"*","stance":"evade","text":"Für deine Karte genügt ein Punkt. Für meine fehlt noch die Gegenpartei.","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.008","occasion":"own_secret","feeling":"*","stance":"refuse","text":"Du bekommst Einsicht bis zur Falte. Ich behalte den Rest für mich.","villager":"villager:kenelm-gorell"}
@@ -24,5 +24,5 @@
 {"id":"figur.kenelm-gorell.024","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Für {Opfer} nähme ich den Hut ab. Zum Abnehmen fehlt mir eine freie Hand.","villager":"villager:kenelm-gorell","victimKind":["human"]}
 {"id":"figur.kenelm-gorell.025","occasion":"about_victim","feeling":"indifference","stance":"evade","text":"Du sagst „{Opfer}“ und wartest. Ich sage „{Opfer}“ und messe.","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.026","occasion":"about_victim","feeling":"fear","stance":"refuse","text":"Kein Wort zu „{Opfer}“, Nachbar. Siehst du meine Finger zittern?","villager":"villager:kenelm-gorell"}
-{"id":"figur.kenelm-gorell.027","occasion":"about_person","feeling":"greed","stance":"truth","text":"Für {Person} berechne ich den Hinweg. Für dich berechne ich den Rückweg.","villager":"villager:kenelm-gorell","tags":["money"]}
-{"id":"figur.kenelm-gorell.028","occasion":"about_person","feeling":"madness","stance":"truth","text":"Wenn ich {Person} anpeile, sehe ich doppelt. Dabei steht {Person} diesseits und jenseits zugleich.","villager":"villager:kenelm-gorell"}
+{"id":"figur.kenelm-gorell.027","occasion":"about_person","feeling":"greed","stance":"truth","text":"{Person} und ich sind quitt. Für {Person} berechne ich den Hinweg. Für dich berechne ich den Rückweg.","villager":"villager:kenelm-gorell","tags":["money"],"toward":"neutral"}
+{"id":"figur.kenelm-gorell.028","occasion":"about_person","feeling":"madness","stance":"truth","text":"Auf {Person} ist kein Verlass. Wenn ich genau hinseh, steht {Person} diesseits und jenseits zugleich.","villager":"villager:kenelm-gorell","toward":"cold"}

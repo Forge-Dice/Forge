@@ -163,7 +163,7 @@
 {"id":"about_victim.relief.truth.00006","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Bis eben hat mir die Sache so den Schlaf verdorben, wie ich’s dir gar nicht sagen kann."}
 {"id":"about_victim.relief.truth.00007","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Mit dir kann ich drüber reden. Du schaust nicht gleich weg!"}
 {"id":"about_victim.relief.truth.00008","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Da liegt mir viel dran, {Anrede}. Wie gut, dass wir uns beim Tee drauf einlassen können.","tags":["food"]}
-{"id":"about_victim.relief.truth.00009","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Endlich sagst du’s, {Tat}! Ich halt viel davon, dass man’s beim Namen nennt."}
+{"id":"about_victim.relief.truth.00009","occasion":"about_victim","feeling":"relief","stance":"evade","text":"Endlich sagst du’s, {Tat}! Ich halt viel davon, dass man’s beim Namen nennt."}
 {"id":"about_victim.relief.truth.00010","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Gegen das Getuschel ist mir deine ehrliche Frage geradezu lieb. Man hat so viel Schlimmes gesagt!","tags":["gossip"]}
 {"id":"about_victim.relief.truth.00011","occasion":"about_victim","feeling":"relief","stance":"truth","text":"War mir wichtig. Ist’s immer noch und ich darf’s jetzt sogar sagen!"}
 {"id":"about_victim.relief.truth.00012","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Ich hab’s erst nicht über die Lippen gebracht, {Opfer}. Jetzt geht’s schon leichter."}
@@ -458,7 +458,7 @@
 {"id":"about_victim.relief.feign.00096","occasion":"about_victim","feeling":"relief","stance":"feign","text":"Ein Vergessen ohne Kopfweh. Endlich!","tags":["old"]}
 {"id":"about_victim.relief.feign.00097","occasion":"about_victim","feeling":"relief","stance":"feign","text":"{Opfer}? Oh, dann hab ich dich ganz falsch verstanden!"}
 {"id":"about_victim.relief.feign.00098","occasion":"about_victim","feeling":"relief","stance":"feign","text":"Mir ist so leicht. Ich kenn das nämlich gar nicht.","temperament":["soft"]}
-{"id":"about_victim.relief.truth.00044","occasion":"about_victim","feeling":"relief","stance":"truth","text":"{Opfer}? Mir tut leid, wie gut mir das tut."}
+{"id":"about_victim.relief.truth.00044","occasion":"about_victim","feeling":"relief","stance":"truth","text":"{Opfer}? Mir hat weniger dran gelegen, als ich dachte. Ich kann wieder durchatmen. Fast tut mir’s leid."}
 {"id":"about_victim.relief.truth.00045","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Ich hab mir um {Opfer} noch Schlimmeres ausgemalt.","temperament":["soft"],"victimKind":["human"]}
 {"id":"about_victim.relief.truth.00046","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Um {Opfer} hab ich lange genug gebangt.","victimKind":["human"]}
 {"id":"about_victim.relief.truth.00047","occasion":"about_victim","feeling":"relief","stance":"truth","text":"So einen Ort kann man wieder herrichten.","victimKind":["place"]}
@@ -466,7 +466,7 @@
 {"id":"about_victim.relief.truth.00049","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Immerhin kann ein Stück den Weg zurückfinden.","victimKind":["object"]}
 {"id":"about_victim.relief.truth.00050","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Es hätt {Besitzer} noch ganz anders treffen können.","victimKind":["animal","place","object"]}
 {"id":"about_victim.relief.truth.00051","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Die Ungewissheit war schlimmer als das.","temperament":["cold"]}
-{"id":"about_victim.relief.truth.00052","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Zum Glück kommt das jetzt ans Licht.","tags":["religious"]}
+{"id":"about_victim.relief.truth.00052","occasion":"about_victim","feeling":"relief","stance":"evade","text":"Zum Glück kommt das jetzt ans Licht.","tags":["religious"]}
 {"id":"about_victim.relief.truth.00053","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Ich muss nicht mehr dauernd dran denken.","tags":["child"]}
 {"id":"about_victim.relief.truth.00054","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Die Sache ist endlich raus. War höchste Zeit.","temperament":["hard"]}
 {"id":"about_victim.relief.truth.00055","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Ich dachte schon, mir bleibt das Herz stehen.","temperament":["soft"]}
@@ -795,7 +795,7 @@
 {"id":"about_victim.relief.truth.00103","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Ich danke dem Herrn, dass wir wenigstens eine Frage haben, die man beantworten kann.","tags":["religious"]}
 {"id":"about_victim.relief.truth.00104","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Dein Besuch macht mir bewusst, wie lange ich mir eine Klärung schon wünsche.","temperament":["cold"]}
 {"id":"about_victim.relief.truth.00105","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Jetzt ist’s draußen. Guck mal, die Butter bleibt ja doch auf dem Brot, wenn die Hand nicht wackelt!","tags":["child","food"]}
-{"id":"about_victim.relief.truth.00106","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Die Leute können endlich fragen anstatt nur zu tuscheln. Dann hört das Gerate vielleicht auf!","tags":["gossip"]}
+{"id":"about_victim.relief.truth.00106","occasion":"about_victim","feeling":"relief","stance":"evade","text":"Die Leute können endlich fragen anstatt nur zu tuscheln. Dann hört das Gerate vielleicht auf!","tags":["gossip"]}
 {"id":"about_victim.relief.truth.00107","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Meinem alten Herzen war die Ungewissheit nicht gut bekommen. Jetzt schlägt’s wieder wie’s soll.","tags":["old"]}
 {"id":"about_victim.relief.truth.00108","occasion":"about_victim","feeling":"relief","stance":"truth","text":"{Opfer}? Endlich kann ich wieder dran denken, ohne gleich nach dem Riechsalz zu suchen.","temperament":["soft"]}
 {"id":"about_victim.relief.truth.00109","occasion":"about_victim","feeling":"relief","stance":"truth","text":"Wenn mir einer sagt, er hätte Schlimmeres erwartet, geb ich’s zu. Ich auch!","temperament":["sly"]}
