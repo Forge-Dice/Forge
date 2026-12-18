@@ -1,6 +1,6 @@
 // Grundbank: kleine Startmenge, damit die Engine immer etwas findet. Die Masse schreibt Codex (docs/codex/textbausteine.md).
 {"id": "basis.greeting.any.001", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Was willst du, {Anrede}? Ich hab zu tun."}
-{"id": "basis.greeting.any.002", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Du schon wieder. Oder einer, der aussieht wie du. Ihr Fremden seht alle gleich nass aus."}
+{"id":"basis.greeting.any.002","occasion":"greeting","feeling":"*","stance":"*","text":"Du willst was wissen? Dann stell dich ins Trockene. Bei dem Regen sieht ein Fremder aus wie der andere."}
 {"id": "basis.greeting.any.003", "occasion": "greeting", "feeling": "*", "stance": "*", "text": "Mach die Tür zu, {Anrede}. Der Nebel kommt sonst mit rein und hört zu."}
 {"id": "basis.greeting.grief.001", "occasion": "greeting", "feeling": "grief", "stance": "*", "text": "Wenn du wegen {Opfer} kommst, sag es schnell. Ich hab heute schon genug geheult.", "victimKind": ["human"]}
 {"id": "basis.greeting.grief.002", "occasion": "greeting", "feeling": "grief", "stance": "*", "text": "Ich hab die Kerze für {Opfer} noch nicht ausgemacht. Red leise.", "victimKind": ["human"]}
@@ -12,7 +12,7 @@
 {"id": "basis.greeting.fear.002", "occasion": "greeting", "feeling": "fear", "stance": "*", "text": "Ich weiß nichts, und das sag ich dir gleich, bevor du fragst."}
 {"id": "basis.greeting.indifference.001", "occasion": "greeting", "feeling": "indifference", "stance": "*", "text": "{Opfer}? Ja, hab’s gehört. Und?"}
 {"id": "basis.greeting.indifference.002", "occasion": "greeting", "feeling": "indifference", "stance": "*", "text": "Frag, was du fragen musst. Mein Feuer geht sonst aus."}
-{"id": "basis.greeting.madness.001", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Du riechst nach Moor, {Anrede}. Er hat dich schon gekostet.", "tags": ["occult"]}
+{"id":"basis.greeting.madness.001","occasion":"greeting","feeling":"madness","stance":"*","text":"Du riechst nach Moor, {Anrede}. Hat es dich schon gekostet?","tags":["occult"]}
 {"id": "basis.greeting.madness.002", "occasion": "greeting", "feeling": "madness", "stance": "*", "text": "Drei Krähen auf dem Dach heute früh. Ich wusste, dass einer kommt.", "tags": ["occult"]}
 {"id": "basis.greeting.greed.001", "occasion": "greeting", "feeling": "greed", "stance": "*", "text": "Setz dich. Fragen kosten nichts. Antworten schon.", "tags": ["sitting", "money"]}
 {"id": "basis.greeting.relief.001", "occasion": "greeting", "feeling": "relief", "stance": "*", "text": "Ich hab heute zum ersten Mal seit Jahren durchgeschlafen. Frag mich nicht, warum."}
