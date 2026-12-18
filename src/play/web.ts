@@ -38,7 +38,8 @@ import { generateRun } from "../village/run.ts";
 import { padVillage } from "../village/filler.ts";
 import { defaultBank } from "../village/voice/bank-files.ts";
 import { runCalendar } from "../village/clock.ts";
-import { carryOut, decodeInvestigation, FRESH_CARRY, replayInvestigation, type Action as InvestigationAction, type Carry } from "../village/investigation.ts";
+import { carryOut, decodeInvestigation, FRESH_CARRY, startInvestigation, type Action as InvestigationAction, type Carry, type InvestigationState } from "../village/investigation.ts";
+import { replayDesk } from "../village/akte.ts";
 import { renderInvestigation } from "./investigation-page.ts";
 import { renderVillage } from "./village-page.ts";
 import { hagsend } from "../village/hagsend.ts";
@@ -484,14 +485,21 @@ export function createWebHandler(
       const logOf = (i: number) => decodeInvestigation(url.searchParams.get(`l${i}`) ?? (i === c.index ? (url.searchParams.get("log") ?? "") : ""));
       let carry: Carry = FRESH_CARRY;
       const earlier: InvestigationAction[][] = [];
+      // Jeder Fall wird mit dem vorigen nachgespielt: Dessen Akte lässt sich wieder aufschlagen (akte.ts).
+      let prevState: InvestigationState | null = null;
+      const caseOpts = (i: number) => ({ runDay: cal.startDays[i - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta, plot: { sect: plotSectOf(seed), caseIndex: i, cases: run.cases.length } });
       for (const prev of run.cases.slice(0, c.index - 1)) {
         const acts = logOf(prev.index);
         earlier.push(acts);
-        carry = carryOut(replayInvestigation(prev.before, prev.cast, bank, acts, { runDay: cal.startDays[prev.index - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta, plot: { sect: plotSectOf(seed), caseIndex: prev.index, cases: run.cases.length } }));
+        const desk = replayDesk(startInvestigation(prev.before, prev.cast, bank, caseOpts(prev.index)), prevState, acts);
+        carry = carryOut(desk.current);
+        prevState = desk.current;
       }
       const actions = logOf(c.index);
-      const state = replayInvestigation(c.before, c.cast, bank, actions, { runDay: cal.startDays[c.index - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta, plot: { sect: plotSectOf(seed), caseIndex: c.index, cases: run.cases.length } });
-      return html(renderInvestigation(state, { seed, caseIndex: c.index, cases: run.cases.length, padded, actions, earlier, title: caseTitle(c.before, c.cast), meta }));
+      const desk = replayDesk(startInvestigation(c.before, c.cast, bank, caseOpts(c.index)), prevState, actions);
+      const prevCase = run.cases[c.index - 2];
+      const file = desk.old !== null && prevCase !== undefined ? { index: prevCase.index, title: caseTitle(prevCase.before, prevCase.cast), state: desk.old, focus: desk.focus, news: desk.news } : undefined;
+      return html(renderInvestigation(desk.current, { seed, caseIndex: c.index, cases: run.cases.length, padded, actions, earlier, title: caseTitle(c.before, c.cast), meta, ...(file !== undefined ? { file } : {}) }));
     }
     if (method === "GET" && url.pathname === "/sprache") {
       // Only the app's own pages: never another host (a tab or newline after "/" is dropped by
