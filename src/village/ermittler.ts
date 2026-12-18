@@ -33,6 +33,8 @@ const LinesSchema = z.strictObject({
   fragen: z.strictObject({ whereabouts: byRegister, about_victim: byRegister, suspicion: byRegister, about_person: byRegister, about_person_offen: byRegister, own_secret: byRegister, heartpiece_lost: byRegister }),
   nachfragen: lines,
   gegenfrage: z.strictObject({ ehrlich: lines, bestimmt: lines, abwinken: lines }),
+  /** What the person says when the investigator answered their counter-question and they still will not answer. */
+  gegenfrageBleibtZu: lines,
   druck: lines,
   einwuerfe: z.record(z.enum(REMARK_TONES), z.strictObject({ label: z.string(), saetze: lines, gut: lines, egal: lines, schlecht: lines })),
 });

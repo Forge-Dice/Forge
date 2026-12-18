@@ -284,10 +284,14 @@ function reply(s: InterrogationState, who: string, how: ReplyHow): LogEntry {
     effects.push(`Deine ehrliche Antwort stimmt ${v.name} milder.`);
   }
   const rng = momentRng(s, "antwort", who, how);
-  const answer = rephrase(s.ctx, v, a, rng, to);
+  // Wer trotzdem nicht antwortet, sagt das klar und als Antwort auf deinen Satz. Vorher kam hier ein
+  // zweiter Ausweich-Baustein, der an nichts anschloss („Kannst du kurz halten? Mir war sein Gruß genug.“, Seb 2026-12-18).
+  const answer: Answer =
+    to === "evade"
+      ? { ...a, stance: "evade", truthful: null, blockId: "ermittler.bleibt-zu", text: inVoice(pickLine(investigatorLines().gegenfrageBleibtZu, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack") }
+      : rephrase(s.ctx, v, a, rng, to);
   // Ein kurzes Einlenken vorweg, damit man hört, dass die Person auf deine Antwort reagiert.
-  // Wer trotzdem ausweicht, lenkt nicht ein: dann passt nur ein abwehrender Auftakt.
-  const said = { ...answer, text: `${transition(s, who, answer.stance === "evade" ? "abwehren" : "einlenken", rng)} ${answer.text}` };
+  const said = answer.stance === "evade" ? answer : { ...answer, text: `${transition(s, who, "einlenken", rng)} ${answer.text}` };
   if (said.stance === "truth") {
     s.given.set(pend.key, said);
     leverageFrom(s, who, a.occasion, said, effects);

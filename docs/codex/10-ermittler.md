@@ -22,6 +22,7 @@ Eine JSON-Datei. Lies sie zuerst ganz, die vorhandenen Zeilen sind der Maßstab.
 | `fragen.<frage>.<tonlage>` | Die Frage in dieser Tonlage. `{Opfer}` bei `about_victim`, `{Person}` bei `about_person` muss vorkommen. `kurz` = nur die Frage, ohne Vorrede. | **10** |
 | `nachfragen` | Kurzer Satz vor der wiederholten Frage | **25** |
 | `gegenfrage.ehrlich`, `.bestimmt`, `.abwinken` | Antwort des Ermittlers auf eine Gegenfrage. Muss auf **jede** Gegenfrage passen. | **12** |
+| `gegenfrageBleibtZu` | Satz der Person, wenn der Ermittler auf ihre Gegenfrage geantwortet hat und sie trotzdem nichts sagt. Muss auf jede Antwort des Ermittlers passen. | **20** |
 | `druck` | Satz, bevor er ein Druckmittel vorhält. Danach folgt der Inhalt als eigener Satz. | **12** |
 | `einwuerfe.<ton>.saetze` | Was der Ermittler einwirft | **15** |
 | `einwuerfe.<ton>.gut`, `.egal`, `.schlecht` | Ein Satz der Person darauf. `{Anrede}` ist erlaubt, höchstens in jeder vierten Zeile. | **15** (egal: 8) |
