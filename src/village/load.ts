@@ -64,8 +64,8 @@ export function readVillageDir(dir: URL): { input: VillageInput | null; issues: 
     }
     villagers.push(person);
   }
-  // Weitere Formulierungen für Spuren (freiwillig): spuren.json, eine Liste.
-  let traceTexts: unknown[] = [];
+  // Bausteine für Spurtexte (freiwillig): spuren.json, ein Objekt (siehe TracePartsSchema).
+  let traceParts: unknown = undefined;
   let spuren: string | null = null;
   try {
     spuren = readFileSync(new URL("spuren.json", dir), "utf8");
@@ -75,16 +75,16 @@ export function readVillageDir(dir: URL): { input: VillageInput | null; issues: 
   if (spuren !== null) {
     try {
       const raw = JSON.parse(spuren) as unknown;
-      if (Array.isArray(raw)) traceTexts = raw;
-      else issues.push({ file: "spuren.json", text: "Die Datei muss eine Liste sein." });
+      if (typeof raw === "object" && raw !== null && !Array.isArray(raw)) traceParts = raw;
+      else issues.push({ file: "spuren.json", text: "Die Datei muss ein Objekt sein (spuren, stellen, zustaende, rahmen)." });
     } catch (e) {
       issues.push({ file: "spuren.json", text: `kein gültiges JSON: ${(e as Error).message}` });
     }
   }
-  const input = { ...dorf, villagers, history: [], traceTexts } as unknown as VillageInput;
+  const input = { ...dorf, villagers, history: [], ...(traceParts !== undefined ? { traceParts } : {}) } as unknown as VillageInput;
   const whole = VillageStateSchema.safeParse(input);
   if (!whole.success) {
-    for (const x of whole.error.issues.filter((i) => i.path[0] !== "villagers")) issues.push({ file: x.path[0] === "traceTexts" ? "spuren.json" : "dorf.json", text: `${x.path.join(".")}: ${x.message}` });
+    for (const x of whole.error.issues.filter((i) => i.path[0] !== "villagers")) issues.push({ file: x.path[0] === "traceParts" ? "spuren.json" : "dorf.json", text: `${x.path.join(".")}: ${x.message}` });
   }
   return { input, issues };
 }

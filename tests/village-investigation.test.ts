@@ -503,24 +503,37 @@ describe("Neue Leute finden (Überarbeitung 2026-12-18)", () => {
   });
 });
 
-describe("Spuren in anderen Worten (spuren.json)", () => {
-  it("nimmt für dieselbe Spur auch Fassungen aus spuren.json und prüft die Einträge", async () => {
-    const { generateEvidence, checkTraceTexts } = await import("../src/village/evidence.ts");
+describe("Spuren aus Bausteinen (spuren.json)", () => {
+  it("setzt Spurtexte aus Ding, Stelle, Zustand und Rahmen zusammen und prüft die Bausteine", async () => {
+    const { generateEvidence, checkTraceTexts, traceVariety } = await import("../src/village/evidence.ts");
     let used = 0;
     for (const c of cases.slice(0, 10)) {
       const base = generateEvidence(c.before, c.cast);
       const t = base.traces.find((x) => x.source.kind === "crime");
       if (t === undefined) continue;
-      const extra = [1, 2, 3, 4, 5, 6].map((i) => ({ feature: t.feature, place: t.place, text: `Probe ${i}: eine andere Fassung dieser Spur.`, reading: `Deutung ${i}.` }));
-      const village = { ...c.before, traceTexts: extra };
+      const parts = {
+        spuren: [{ feature: t.feature, place: t.place, dinge: ["ein Ding A", "ein Ding B", "ein Ding C"], deutungen: ["Deutung A.", "Deutung B."] }],
+        stellen: { [t.place]: ["an Stelle eins", "an Stelle zwei"] },
+        zustaende: { [t.kind]: ["frisch", "halb verwischt"] },
+        rahmen: { [t.kind]: ["{Stelle} liegt {Ding}, {Zustand}.", "Man sieht {Ding}."] },
+      };
+      const village = { ...c.before, traceParts: parts };
       expect(checkTraceTexts(village)).toEqual([]);
+      expect(traceVariety(village, t.feature, t.place, t.kind)).toBe(3 * 2 * 2 + 3);
       const again = generateEvidence(village, c.cast).traces.find((x) => x.id === t.id)!;
       expect(again.feature).toBe(t.feature);
-      expect([t.text, ...extra.map((e) => e.text)]).toContain(again.text);
-      if (again.text !== t.text) used++;
+      expect(again.text).toMatch(/Ding [ABC]/);
+      expect(again.text).not.toMatch(/[{}]/);
+      expect(["Deutung A.", "Deutung B."]).toContain(again.reading);
+      used++;
     }
     expect(used).toBeGreaterThan(0);
-    const bad = { ...cases[0]!.before, traceTexts: [{ feature: "gibt:es:nicht", place: "tatort", text: "Ein Text, den es nicht gibt.", reading: "Eine Deutung." }] };
-    expect(checkTraceTexts(bad).join(" ")).toMatch(/keine Spur/);
+    const v = cases[0]!.before;
+    const bad = { ...v, traceParts: { spuren: [{ feature: "gibt:es:nicht", place: "tatort", dinge: ["x"], deutungen: [] }], stellen: { nirgends: ["da"] }, zustaende: {}, rahmen: { physical: ["ohne Ding", "{Ding} {Wetter}"] } } };
+    const msg = checkTraceTexts(bad).join(" ");
+    expect(msg).toMatch(/keine Spur/);
+    expect(msg).toMatch(/unbekannter Ort/);
+    expect(msg).toMatch(/ohne \{Ding\}/);
+    expect(msg).toMatch(/unbekannter Platzhalter/);
   });
 });

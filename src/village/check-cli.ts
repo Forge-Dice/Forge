@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { checkVillage } from "./check.ts";
-import { checkTraceTexts, traceSlots } from "./evidence.ts";
+import { checkTraceTexts, traceSamples, traceSlots, traceVariety } from "./evidence.ts";
 import { readVillageDir } from "./load.ts";
 import { HAGSEND_DIR } from "./hagsend.ts";
 import { parseVillage } from "./register.ts";
@@ -33,14 +33,23 @@ function dorf(): number {
   // --spuren: alle Spuren, die spuren.json neu formulieren darf, mit der eingebauten Fassung.
   if (args.includes("--spuren")) {
     const slots = traceSlots(village);
+    let open = 0;
     for (const s of slots) {
-      const n = village.traceTexts.filter((t) => t.feature === s.feature && t.place === s.place).length;
-      console.log(`${s.feature} · ${s.place} (${s.kind}, ${s.label}) · ${n} weitere Fassungen
+      const n = traceVariety(village, s.feature, s.place, s.kind);
+      if (n === 0) open++;
+      console.log(`${s.feature} · ${s.place} (${s.kind}, ${s.label}) · ${n === 0 ? "nur eingebaut" : `${n} Fassungen`}
   Text: ${s.text}
   Deutung: ${s.reading}`);
+      if (n > 0 && args.includes("--beispiele")) for (const x of traceSamples(village, s, 5)) console.log(`  Beispiel: ${x}`);
     }
+    const p = village.traceParts;
+    const places = [...new Set(slots.map((s) => s.place))];
+    const kinds = [...new Set(slots.map((s) => s.kind))];
     console.log(`
-${slots.length} Spuren, ${village.traceTexts.length} weitere Fassungen in spuren.json`);
+${slots.length} Spuren, ${open} noch ohne Bausteine.
+Stellen: ${places.map((x) => `${x} ${p.stellen[x]?.length ?? 0}`).join(", ")}
+Zustände: ${kinds.map((x) => `${x} ${p.zustaende[x]?.length ?? 0}`).join(", ")}
+Rahmen: ${kinds.map((x) => `${x} ${p.rahmen[x]?.length ?? 0}`).join(", ")}`);
     return 0;
   }
   const raw = checkVillage(village);

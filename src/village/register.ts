@@ -190,17 +190,21 @@ export const CaseOutcomeSchema = z.strictObject({
 });
 
 /**
- * Another wording for one kind of trace (content/dorf/hagsend/spuren.json): same feature, same place,
- * other text, so the same clue does not read the same in every run. `feature` and `place` must name
- * a trace the case engine knows (npm run check:dorf).
+ * Trace texts from parts (content/dorf/hagsend/spuren.json), so the same clue reads differently in
+ * every run. Per trace (feature + place): the things that carry the clue (`dinge`, nominative noun
+ * phrases, or for gossip an accusative "jemanden, der …") and what an expert reads from it
+ * (`deutungen`). Shared: where in a place something lies (`stellen`), its state per trace kind
+ * (`zustaende`), and sentence frames per kind (`rahmen`) with {Ding}, {Stelle}, {Zustand}.
+ * 6 Dinge × 15 Stellen × 15 Zustände × 15 Rahmen are already 20 000 texts for one trace.
  */
-export const TraceTextSchema = z.strictObject({
-  feature: z.string().min(1),
-  place: z.string().min(1),
-  text: z.string().min(5).max(320),
-  reading: z.string().min(5).max(320),
+const Phrase = z.string().min(2).max(240);
+export const TracePartsSchema = z.strictObject({
+  spuren: z.array(z.strictObject({ feature: z.string().min(1), place: z.string().min(1), dinge: z.array(Phrase).default([]), deutungen: z.array(Phrase).default([]) })).default([]),
+  stellen: z.record(z.string(), z.array(Phrase)).default({}),
+  zustaende: z.record(z.string(), z.array(Phrase)).default({}),
+  rahmen: z.record(z.string(), z.array(Phrase)).default({}),
 });
-export type TraceText = z.output<typeof TraceTextSchema>;
+export type TraceParts = z.output<typeof TracePartsSchema>;
 
 export const VillageStateSchema = z.strictObject({
   name: Text,
@@ -211,8 +215,8 @@ export const VillageStateSchema = z.strictObject({
   sects: z.array(SectSchema).default([]),
   laws: z.array(LawSchema),
   history: z.array(CaseOutcomeSchema),
-  /** Extra wordings for traces, see TraceTextSchema. */
-  traceTexts: z.array(TraceTextSchema).default([]),
+  /** Parts for trace texts, see TracePartsSchema. */
+  traceParts: TracePartsSchema.default({ spuren: [], stellen: {}, zustaende: {}, rahmen: {} }),
 });
 
 export type Secret = z.output<typeof SecretSchema>;
