@@ -29,6 +29,7 @@ const SAY_DE: Readonly<Partial<Record<Occasion, string>>> = {
   suspicion: "Wer war es deiner Meinung nach?",
   about_person: "Und die anderen? Wer hat hier was zu verbergen?",
   own_secret: "Was verschweigst du mir?",
+  heartpiece_lost: "Was ist passiert?",
 };
 const KIND_ICON = { physical: "◆", statement: "❝", document: "✉", body: "✝", supernatural: "☾" } as const;
 const LEV_DE = { accusation: "Beschuldigung", secret: "Geheimnis", alibi: "Alibi hält nicht", lie: "Lüge" } as const;
@@ -283,7 +284,11 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
         return `<section class="${cls}" id="${anchor}">${headLine}${start}${past === "" ? "" : `<details><summary class="muted">Bisheriges Gespräch</summary>${past}</details>`}${sectActs(id)}${accuseActs(id)}</section>`;
       }
       const again = (key: string) => (s.verhoer.asked.has(key) ? " (nachhaken)" : "");
-      const asks = QUESTIONS.filter((q) => q !== "about_person").map((q) => btn({ kind: "ask", who: id, occasion: q }, `${QUESTION_DE[q] ?? q}${again(`${id}|${q}`)}`)).join("");
+      // Das Opfer fragt man nicht nach dem Opfer, sondern was passiert ist (falls es dazu etwas sagt).
+      const isVictim = s.cast.participants.some((p) => p.id === id && p.role === "victim");
+      const lost = isVictim && r?.answers.some((x) => x.occasion === "heartpiece_lost") === true;
+      const qs: Occasion[] = QUESTIONS.filter((q) => q !== "about_person").flatMap((q) => (q === "about_victim" && isVictim ? (lost ? ["heartpiece_lost" as const] : []) : [q]));
+      const asks = qs.map((q) => btn({ kind: "ask", who: id, occasion: q }, `${q === "heartpiece_lost" ? "Was ist passiert?" : (QUESTION_DE[q] ?? q)}${again(`${id}|${q}`)}`)).join("");
       // „Was hältst du von …?“ über jede bekannte Person des Falls, nicht nur über die, die sie selbst nennen würde.
       const targets = aboutTargets(s.verhoer, id).filter((t) => s.known.has(t));
       const abouts = targets.map((t) => btn({ kind: "ask", who: id, occasion: "about_person", about: t }, `${name(t)}${again(`${id}|about_person|${t}`)}`)).join("");

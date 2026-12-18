@@ -146,8 +146,11 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
   return null;
 }
 
-/** How often a fitting signature line wins over the general bank. */
-export const OWN_VOICE = 0.9;
+/**
+ * How often a fitting signature line wins over the general bank. Was 0.9; with only one or two
+ * lines per question that made a person say the same sentence in every run (Seb 2026-12-18).
+ */
+export const OWN_VOICE = 0.5;
 
 /** Fills a block and puts the voice on it: address, word swaps, prefix or suffix, clean-up. */
 export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string): string {

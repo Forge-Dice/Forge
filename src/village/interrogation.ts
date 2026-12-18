@@ -36,9 +36,9 @@ export const REPLIES = ["ehrlich", "bestimmt", "abwinken"] as const;
 export type ReplyHow = (typeof REPLIES)[number];
 /** What the investigator says, and what the button promises. */
 export const REPLY_DE: Readonly<Record<ReplyHow, { readonly label: string; readonly say: string }>> = {
-  ehrlich: { label: "Ehrlich antworten (+1 Geduld)", say: "Du antwortest ehrlich auf die Gegenfrage." },
+  ehrlich: { label: "Ehrlich antworten (+1 Geduld)", say: "Ich frag, weil ich wissen will, was passiert ist. Mehr steckt nicht dahinter." },
   bestimmt: { label: "„Ich stelle hier die Fragen.“ (−1 Geduld)", say: "Ich stelle hier die Fragen." },
-  abwinken: { label: "Abwinken", say: "Du gehst nicht darauf ein." },
+  abwinken: { label: "Abwinken", say: "Lassen wir das." },
 };
 
 /**
@@ -200,6 +200,9 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
 }
 
+const GIVE_IN_EHRLICH = ["Na schön.", "Hm. Wenn das so ist.", "Gut. Dann sag ich’s dir."] as const;
+const GIVE_IN_BESTIMMT = ["Schon gut, schon gut.", "Wie du meinst.", "Ja, ja."] as const;
+
 /** Whether the person's last line is a counter-question the investigator can answer. */
 export function canReply(s: InterrogationState, who: string): boolean {
   return s.pending.has(who) && !s.closed.has(who);
@@ -227,7 +230,11 @@ function reply(s: InterrogationState, who: string, how: ReplyHow): LogEntry {
     s.patience.set(who, Math.min(max, (s.patience.get(who) ?? 0) + 1));
     effects.push(`Deine ehrliche Antwort stimmt ${v.name} milder.`);
   }
-  const said = rephrase(s.ctx, v, a, momentRng(s, "antwort", who, how), to);
+  const rng = momentRng(s, "antwort", who, how);
+  const answer = rephrase(s.ctx, v, a, rng, to);
+  // Ein kurzes Einlenken vorweg, damit man hört, dass die Person auf deine Antwort reagiert.
+  const lead = (how === "ehrlich" ? GIVE_IN_EHRLICH : GIVE_IN_BESTIMMT)[Math.floor(rng() * 3)]!;
+  const said = { ...answer, text: `${lead} ${answer.text}` };
   if (said.stance === "truth") {
     s.given.set(pend.key, said);
     leverageFrom(s, who, a.occasion, said, effects);
@@ -367,7 +374,7 @@ export function decodeActions(raw: string, max = 200): Action[] {
     const [, kind, slug, rest, about] = m as unknown as [string, string, string, string, string | undefined];
     const who = `villager:${slug}`;
     if (kind === "a" && about !== undefined && rest === "about_person") out.push({ kind: "ask", who, occasion: "about_person", about: `villager:${about}` });
-    else if (kind === "a" && about === undefined && (rest === "greeting" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
+    else if (kind === "a" && about === undefined && (rest === "greeting" || rest === "heartpiece_lost" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
     else if (kind === "p" && /^[0-9]+$/.test(rest)) out.push({ kind: "press", who, leverage: Number(rest) });
     else if (kind === "q" && about === undefined && (REPLIES as readonly string[]).includes(rest)) out.push({ kind: "reply", who, how: rest as ReplyHow });
   }

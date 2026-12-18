@@ -3,6 +3,7 @@ import { at, AWAKE_LIMIT, clockText, MINUTES, newMoonNight, nextHour, phaseOf, S
 import { generateEvidence, type CaseEvidence, type Place, type PlaceId, type Trace } from "./evidence.ts";
 import { act, decodeActions as decodeVerhoer, encodeActions as encodeVerhoer, startInterrogation, type Action as VerhoerAction, type InterrogationState } from "./interrogation.ts";
 import { closeness } from "./reaction.ts";
+import { nameAs } from "./voice/voice.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import type { Bank } from "./voice/blocks.ts";
 import { COURT_DE, hold, type Verdict } from "./trial.ts";
@@ -429,6 +430,14 @@ export function placeOpen(s: InvestigationState, p: Place): string | null {
 
 /** How many people of the case someone mentions the first time you talk to them. */
 export const MENTIONS = 2;
+
+/** How the person passes the names on, said in their own words after the greeting. */
+const MENTION_LINES: readonly ((names: string, many: boolean) => string)[] = [
+  (n, many) => (many ? `„Red mal mit ${n}. Die wissen mehr, als sie sagen.“` : `„Red mal mit ${n}. Da kommt mehr raus als bei mir.“`),
+  (n) => `„Wenn du schon fragst: Frag auch ${n}.“`,
+  (n, many) => `„${n}, ${many ? "die waren" : "war"} auch nicht weit weg. Nur damit du’s weißt.“`,
+  (n) => `„Geh zu ${n}, bevor du wieder zu mir kommst.“`,
+];
 
 function learn(s: InvestigationState, ids: readonly string[], effects: string[]): void {
   const fresh = [...new Set(ids)].filter((id) => !s.known.has(id) && s.cast.participants.some((p) => p.id === id));
@@ -999,6 +1008,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
       const sign = s.village.sects.find((x) => x.id === met.sect)?.sign ?? "";
       effects.push(`Dir fällt etwas auf: ${sign.charAt(0).toLowerCase()}${sign.slice(1)}`);
     }
+    let mentionLine = "";
     // Wer zum ersten Mal mit dir redet, erwähnt zwei Leute aus dem Fall, mit denen er zu tun hat.
     // So führt jedes Gespräch zu neuen Leuten, und man fährt sich nicht fest (Seb 2026-12-18).
     if (action.kind === "ask" && action.occasion === "greeting" && first) {
@@ -1008,7 +1018,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
         .sort((a, b) => Math.abs(closeness(met, b)) - Math.abs(closeness(met, a)) || a.id.localeCompare(b.id))
         .slice(0, MENTIONS);
       if (mention.length > 0) {
-        effects.push(`${met.name} erwähnt dabei ${mention.map((x) => x.name).join(" und ")}.`);
+        mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(mention.map((x) => nameAs(met, x.name)).join(" und "), mention.length > 1);
         learn(s, mention.map((x) => x.id), effects);
       }
     }
@@ -1023,7 +1033,8 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     if (greeting && first && s.path === "moor" && met.faction === "faction:moorleute") digest(s, effects);
     if (!greeting && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
     advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
-    const e0 = done(r.text, action.who);
+    // Die Erwähnung sagt die Person selbst, im Anschluss an ihre Begrüßung.
+    const e0 = done(mentionLine === "" ? r.text : `${r.text} ${mentionLine}`, action.who);
     const e: Entry = r.closing !== undefined ? { ...e0, closing: r.closing } : e0;
     if (e !== e0) s.log[s.log.length - 1] = e;
     if (ans?.blockId?.startsWith("figur.") === true && !s.verhoer.closed.has(action.who)) {
