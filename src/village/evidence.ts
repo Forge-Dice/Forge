@@ -537,7 +537,10 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
   } else problems.push("Der Täter hat kein Merkmal, das er mit einem anderen Beteiligten teilt.");
 
   const traces: Trace[] = [];
+  // Which built-in variants are laid already: the text may be composed from parts, so compare variants, not texts.
+  const laid = new Set<Variant>();
   const add = (f: Feature, v: Variant, source: TraceSource, chain: string | null, pointsTo: readonly string[]) => {
+    laid.add(v);
     const decay = v.decays !== undefined ? DECAY[v.decays] : null;
     // Lesen kann jeder Kundige außer den Opfern und, bei Täterspuren, den Tätern selbst nicht ausgeschlossen: Täter lügen beim Lesen.
     const readBy = readersOf(village, v.readers, victimSet, (cast.seed ^ 0x2ead) + traces.length * 7919);
@@ -602,7 +605,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       if (secret === undefined) continue;
       const options = features
         .filter((x) => !chainFeatures.has(x.id) && x.test(v) && fits(x).length >= 2)
-        .flatMap((f) => f.variants.filter((x) => (hasBody || !x.needsBody) && !traces.some((t) => t.text === x.text)).map((variant) => ({ f, variant })));
+        .flatMap((f) => f.variants.filter((x) => (hasBody || !x.needsBody) && !laid.has(x)).map((variant) => ({ f, variant })));
       // Nebenspuren liegen bevorzugt am Tatort: billig gefunden, und sie führen woandershin.
       const near = options.filter((x) => x.variant.place === "tatort");
       const from = near.length > 0 && rng() < 0.7 ? near : options;
