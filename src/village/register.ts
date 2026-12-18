@@ -189,6 +189,19 @@ export const CaseOutcomeSchema = z.strictObject({
   changes: z.array(Text),
 });
 
+/**
+ * Another wording for one kind of trace (content/dorf/hagsend/spuren.json): same feature, same place,
+ * other text, so the same clue does not read the same in every run. `feature` and `place` must name
+ * a trace the case engine knows (npm run check:dorf).
+ */
+export const TraceTextSchema = z.strictObject({
+  feature: z.string().min(1),
+  place: z.string().min(1),
+  text: z.string().min(5).max(320),
+  reading: z.string().min(5).max(320),
+});
+export type TraceText = z.output<typeof TraceTextSchema>;
+
 export const VillageStateSchema = z.strictObject({
   name: Text,
   description: Text,
@@ -198,6 +211,8 @@ export const VillageStateSchema = z.strictObject({
   sects: z.array(SectSchema).default([]),
   laws: z.array(LawSchema),
   history: z.array(CaseOutcomeSchema),
+  /** Extra wordings for traces, see TraceTextSchema. */
+  traceTexts: z.array(TraceTextSchema).default([]),
 });
 
 export type Secret = z.output<typeof SecretSchema>;

@@ -19,6 +19,8 @@ export const OCCASIONS = [
   "out_of_patience", // Geduld ist aufgebraucht
   "secret_exposed", // das eigene Geheimnis ist aufgeflogen
   "heartpiece_lost", // das eigene Herzstück ist getötet, gestohlen oder geschändet
+  "nachhaken", // Auftakt, wenn der Ermittler dieselbe Frage noch einmal stellt und die Person dabei bleibt („Hab ich doch gesagt.“)
+  "einlenken", // Auftakt, wenn die Person nachgibt: nach Nachhaken oder nach deiner Antwort auf ihre Gegenfrage („Na schön.“)
 ] as const;
 export type Occasion = (typeof OCCASIONS)[number];
 

@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { checkVillage } from "./check.ts";
+import { checkTraceTexts, traceSlots } from "./evidence.ts";
 import { readVillageDir } from "./load.ts";
 import { HAGSEND_DIR } from "./hagsend.ts";
 import { parseVillage } from "./register.ts";
@@ -29,6 +30,19 @@ function dorf(): number {
     return 1;
   }
   const village = parseVillage(input);
+  // --spuren: alle Spuren, die spuren.json neu formulieren darf, mit der eingebauten Fassung.
+  if (args.includes("--spuren")) {
+    const slots = traceSlots(village);
+    for (const s of slots) {
+      const n = village.traceTexts.filter((t) => t.feature === s.feature && t.place === s.place).length;
+      console.log(`${s.feature} · ${s.place} (${s.kind}, ${s.label}) · ${n} weitere Fassungen
+  Text: ${s.text}
+  Deutung: ${s.reading}`);
+    }
+    console.log(`
+${slots.length} Spuren, ${village.traceTexts.length} weitere Fassungen in spuren.json`);
+    return 0;
+  }
   const raw = checkVillage(village);
   // --offen: parallel runs write different parts of liste.json at the same time. A reference to a
   // person that is in liste.json but not written yet is then only a hint, not an error.
@@ -40,7 +54,7 @@ function dorf(): number {
       return target !== undefined && open.has(target) ? { ...f, severity: "warning" as const, code: "OPEN_PERSON", text: `${f.text} (steht in liste.json, wird parallel geschrieben)` } : f;
     }),
   };
-  const extra = [...takenNames(village.villagers), ...rosterIssues(dir, village.villagers)];
+  const extra = [...takenNames(village.villagers), ...rosterIssues(dir, village.villagers), ...checkTraceTexts(village).map((t) => `FEHLER  ${t}`)];
   for (const f of extra) console.log(f);
   const extraErrors = extra.filter((l) => l.startsWith("FEHLER")).length;
   for (const f of report.findings) console.log(`${f.severity === "error" ? "FEHLER " : "Hinweis"} ${f.code}${f.who === null ? "" : ` (${f.who})`}: ${f.text}`);

@@ -186,7 +186,10 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   let said = a;
   if (repeat) {
     const giveIn = canGiveIn(s.ctx, who, a);
-    said = rephrase(s.ctx, v, a, momentRng(s, "nochmal", key), giveIn ? "truth" : undefined);
+    const rng = momentRng(s, "nochmal", key);
+    said = rephrase(s.ctx, v, a, rng, giveIn ? "truth" : undefined);
+    // Ein Auftakt verbindet die zweite Antwort mit der ersten: „Hab ich doch gesagt.“ oder „Na schön.“
+    said = { ...said, text: `${transition(s, who, giveIn && said.stance === "truth" ? "einlenken" : "nachhaken", rng)} ${said.text}` };
     if (giveIn && said.stance === "truth") {
       s.given.set(key, said);
       effects.push(`${v.name} gibt nach und antwortet doch.`);
@@ -200,8 +203,22 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
 }
 
-const GIVE_IN_EHRLICH = ["Na schön.", "Hm. Wenn das so ist.", "Gut. Dann sag ich’s dir."] as const;
-const GIVE_IN_BESTIMMT = ["Schon gut, schon gut.", "Wie du meinst.", "Ja, ja."] as const;
+/** Built-in openers while the bank has no lines for these moments yet (content/stimmen/nachhaken, einlenken). */
+const FALLBACK: Readonly<Record<"nachhaken" | "einlenken", readonly string[]>> = {
+  nachhaken: ["Hab ich doch gesagt.", "Noch mal, für dich:", "Das wird nicht anders, wenn du’s zweimal fragst.", "Wie gesagt."],
+  einlenken: ["Na schön.", "Hm. Wenn das so ist.", "Gut. Dann sag ich’s dir.", "Schon gut, schon gut."],
+};
+
+/** An opener in the person's voice that ties the answer to what came before. */
+function transition(s: InterrogationState, who: string, kind: "nachhaken" | "einlenken", rng: () => number): string {
+  const r = s.reactions.get(who);
+  if (r !== undefined) {
+    const line = say(s.ctx, r.villager, kind, null, r.feeling, r.base, victimOf(s.village, s.cast), rng);
+    if (line.blockId !== null) return line.text;
+  }
+  const list = FALLBACK[kind];
+  return list[Math.floor(rng() * list.length)]!;
+}
 
 /** Whether the person's last line is a counter-question the investigator can answer. */
 export function canReply(s: InterrogationState, who: string): boolean {
@@ -233,8 +250,7 @@ function reply(s: InterrogationState, who: string, how: ReplyHow): LogEntry {
   const rng = momentRng(s, "antwort", who, how);
   const answer = rephrase(s.ctx, v, a, rng, to);
   // Ein kurzes Einlenken vorweg, damit man hört, dass die Person auf deine Antwort reagiert.
-  const lead = (how === "ehrlich" ? GIVE_IN_EHRLICH : GIVE_IN_BESTIMMT)[Math.floor(rng() * 3)]!;
-  const said = { ...answer, text: `${lead} ${answer.text}` };
+  const said = { ...answer, text: `${transition(s, who, "einlenken", rng)} ${answer.text}` };
   if (said.stance === "truth") {
     s.given.set(pend.key, said);
     leverageFrom(s, who, a.occasion, said, effects);

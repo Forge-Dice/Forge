@@ -4,7 +4,7 @@ import { padVillage } from "../src/village/filler.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
 import { aboutTargets, act, canReply, COST, decodeActions, encodeActions, QUESTIONS, replay, startInterrogation, type Action, type InterrogationState } from "../src/village/interrogation.ts";
-import { formalAddress } from "../src/village/voice/voice.ts";
+import { formalAddress, tidy } from "../src/village/voice/voice.ts";
 import { canGiveIn } from "../src/village/reaction.ts";
 import { createWebHandler } from "../src/play/web.ts";
 
@@ -259,5 +259,25 @@ describe("Antworten passen zur Frage (Überarbeitung 2026-12-18)", () => {
       const s = fresh(c);
       for (const r of s.reactions.values()) for (const a of r.answers) if (a.blockId?.startsWith("figur.")) expect(formalAddress(a.text, true)).toBe(false);
     }
+  });
+});
+
+describe("Übergänge im Gespräch", () => {
+  it("Nachhaken beginnt mit einem Auftakt, der an die erste Antwort anschließt", () => {
+    const openers = [...bank.blocks].filter((b) => b.occasion === "nachhaken" || b.occasion === "einlenken").map((b) => tidy(b.text).slice(0, 6));
+    expect(openers.length).toBeGreaterThan(0);
+    let checked = 0;
+    for (const c of cases.slice(0, 5)) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 99);
+        act(s, { kind: "ask", who, occasion: "whereabouts" });
+        const again = act(s, { kind: "ask", who, occasion: "whereabouts" });
+        if (again.answer?.blockId === "standardluege") continue;
+        expect(openers.some((o) => again.text.includes(o))).toBe(true);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(5);
   });
 });

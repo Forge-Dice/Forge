@@ -371,6 +371,39 @@ function readersOf(village: VillageState, r: Variant["readers"], exclude: Readon
   return picked;
 }
 
+/** One wording of a trace: the built-in one or one from spuren.json for the same feature and place. */
+function wordingOf(village: VillageState, feature: string, v: Variant, seed: number): { text: string; reading: string } {
+  const extra = village.traceTexts.filter((t) => t.feature === feature && t.place === v.place);
+  if (extra.length === 0) return v;
+  let h = seed >>> 0;
+  for (const c of `${feature}|${v.place}|${v.text}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const all = [{ text: v.text, reading: v.reading }, ...extra];
+  return all[Math.floor(prng(h >>> 0)() * all.length)]!;
+}
+
+/** Every trace the engine can lay, as feature + place, with the built-in wording (for spuren.json and its check). */
+export function traceSlots(village: VillageState): { feature: string; label: string; place: PlaceId; kind: TraceKind; text: string; reading: string }[] {
+  const victims = village.villagers.slice(0, 1);
+  const out = new Map<string, { feature: string; label: string; place: PlaceId; kind: TraceKind; text: string; reading: string }>();
+  for (const f of featuresOf(village, victims)) for (const v of f.variants) out.set(`${f.id}|${v.place}`, { feature: f.id, label: f.label, place: v.place, kind: v.kind, text: v.text, reading: v.reading });
+  return [...out.values()];
+}
+
+/** Problems in spuren.json: unknown feature or place, a text that is just the built-in one. */
+export function checkTraceTexts(village: VillageState): string[] {
+  const slots = traceSlots(village);
+  const keys = new Set(slots.map((s) => `${s.feature}|${s.place}`));
+  const seen = new Set<string>();
+  const out: string[] = [];
+  village.traceTexts.forEach((t, i) => {
+    if (!keys.has(`${t.feature}|${t.place}`)) out.push(`spuren.json[${i}]: keine Spur „${t.feature}“ am Ort „${t.place}“ (npm run check:dorf -- --spuren listet alle).`);
+    const n = t.text.trim().toLowerCase();
+    if (seen.has(n) || slots.some((s) => s.text.trim().toLowerCase() === n)) out.push(`spuren.json[${i}]: Text gibt es schon.`);
+    seen.add(n);
+  });
+  return out;
+}
+
 export function generateEvidence(village: VillageState, cast: Cast): CaseEvidence {
   const rng = prng(cast.seed ^ 0xe71d);
   const byId = new Map(village.villagers.map((v) => [v.id as string, v]));
@@ -424,12 +457,14 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
     if (v.readers !== null && readBy.length === 0) {
       // Niemand im Dorf kann es deuten: dann spricht die Spur für sich.
     }
+    // Dieselbe Spur in anderen Worten (spuren.json): eigener Zufall, damit der Rest des Falls gleich bleibt.
+    const wording = wordingOf(village, f.id, v, cast.seed);
     traces.push({
       id: `s${traces.length + 1}`,
       kind: v.kind,
       place: v.place,
-      text: v.text,
-      reading: v.reading,
+      text: wording.text,
+      reading: wording.reading,
       feature: f.id,
       pointsTo,
       source,
