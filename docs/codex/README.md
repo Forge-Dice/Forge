@@ -10,6 +10,7 @@ Codex schreibt den Inhalt (Personen und Textbausteine), das Repo prüft ihn. Rei
 | 03 | [Textbausteine](03-textbausteine.md) | die gemeinsame Bank, Ziel weit über 100.000 Zeilen | `codex/stimmen` |
 | 04 | [Signatursätze](04-signatursaetze.md) | 15 bis 25 eigene Sätze pro Person | `codex/figuren` |
 | 07 | [Gesprächsfluss](07-gespraechsfluss.md) | Spur-Bausteine (`spuren.json`: Dinge, Stellen, Zustände, Rahmen), Auftakt-Sätze fürs Nachhaken und Einlenken | `codex/gespraechsfluss` |
+| 09 | [Neue Spuren](09-neue-spuren.md) | Bausteine für die 54 neuen Spurarten (Berufe, Gerüche, Tiere, Nähe zum Opfer), erst nach 07 | `codex/neue-spuren` |
 | 08 | [Klartext](08-klartext.md) | abstrakte und angedeutete Antworten in Klartext, Vor- und Nachsätze der Personen | `codex/klartext` |
 | 06 | [Textprüfung](06-textpruefung.md) | Verhöre durchspielen, unpassende Antworten reparieren (Sie→du, `toward`, Haltungen), Bericht | `codex/textpruefung` |
 | 05 | [Orte](05-orte.md) | `orte.json`: Gebiete, Läden, Werkstätten, Hafen, jedes Zuhause, Tagesablauf aller 200 | `codex/orte` |
