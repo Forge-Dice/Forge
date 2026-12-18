@@ -322,7 +322,14 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   const ally = village.villagers.find((x) => x.status === "alive" && x.id !== v.id && closeness(v, x) >= 3);
   const enemy = others.find((o) => closeness(v, o) <= -3 && !culprits.includes(o)) ?? others.find((o) => closeness(v, o) < 0);
   const knowsCulpritSecret = culprits.find((c) => c.id !== v.id && c.secrets.some((s) => s.knownBy.includes(v.id)));
-  const pickOther = () => others.filter((o) => !culprits.includes(o) || !isCulprit)[Math.floor(rng() * Math.max(1, others.length))];
+  // Index on the filtered list: with several culprits the old index on all others could miss (Auftrag 06).
+  const pickOther = () => {
+    const pool = others.filter((o) => !culprits.includes(o) || !isCulprit);
+    return pool[Math.floor(rng() * pool.length)];
+  };
+  // Family by first name: "Ich war bei Nettleby" from a Nettleby reads like his own house.
+  const lastName = (n: string) => n.split(/\s+/).at(-1);
+  const callName = (x: Villager) => (lastName(x.name) === lastName(v.name) ? x.name.split(/\s+/)[0]! : nameAs(v, x.name));
 
   const facts = (occasion: Occasion, stance: Stance): { f: Facts; about: AnswerAbout } => {
     const f: Facts = { ...base };
@@ -331,10 +338,10 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       if (stance === "lie") {
         const covered = culprits.find((c) => c.id !== v.id && closeness(v, c) > 0);
         const witness = covered ?? ally;
-        f.Ort = covered !== undefined ? `bei ${nameAs(v, covered.name)}` : ELSEWHERE[Math.floor(rng() * ELSEWHERE.length)]!;
+        f.Ort = covered !== undefined ? `bei ${callName(covered)}` : ELSEWHERE[Math.floor(rng() * ELSEWHERE.length)]!;
         about.place = covered !== undefined ? `with:${covered.id}` : f.Ort;
         if (witness !== undefined) {
-          f.Zeuge = nameAs(v, witness.name);
+          f.Zeuge = callName(witness);
           about.witness = witness.id;
         }
       } else {
