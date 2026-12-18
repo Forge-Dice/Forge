@@ -2403,11 +2403,11 @@
       "feature": "trade:nacht",
       "place": "taverne",
       "dinge": [
-        "jemanden mit einem Stundenbuch für die Nachtwache unter dem Arm",
+        "jemanden beim Anzünden einer zweiten Kerze am Stumpf der ersten",
         "eine Gestalt mit einer fast ausgebrannten Blendlaterne",
         "jemanden mit einer frischen Kerze vor der offenen Blendlaterne",
         "eine Gestalt mit Taschenuhr im Licht einer abgeblendeten Laterne",
-        "jemanden mit brennender Laterne bei der Wachablösung",
+        "jemanden im Mondlicht auf einem vom Tau glänzenden Pfad",
         "jemanden beim Nachfüllen einer Öllampe im Mondschein",
         "eine Gestalt mit einem Stück Brot im Schein der eigenen Laterne",
         "jemanden mit einer Laterne auf der zweiten Runde seit Einbruch der Dunkelheit"
@@ -2523,6 +2523,216 @@
         "Der Betrag ist beglichen. Da hatte jemand mehr zur Hand als den Lohn für einen Tag.",
         "Frag nach, wer das bezahlt hat. Der Geldbeutel muss gut gefüllt gewesen sein.",
         "So viel Geld auf einmal hat nur, wer etwas beiseitelegen kann."
+      ]
+    },
+    {
+      "feature": "wealth:better",
+      "place": "taverne",
+      "dinge": [
+        "jemanden in einem neuen Mantel mit breitem Samtkragen",
+        "eine Gestalt mit silbernen Schnallen an blanken Stiefeln",
+        "jemanden mit einer Perlennadel im seidenen Halstuch",
+        "eine Person in feinen Lederhandschuhen mit einer silbernen Uhr",
+        "jemanden unter einem Schirm aus Seide mit geschnitztem Elfenbeingriff",
+        "jemanden im guten Sonntagsrock mit zwei Reihen silberner Knöpfe",
+        "eine Gestalt mit einem Umhang aus schwerem, pelzbesetztem Tuch",
+        "jemanden mit einem goldenen Siegelring am kleinen Finger"
+      ],
+      "deutungen": [
+        "Nach dem, was da erzählt wird, hat der Mensch Geld für schöne Dinge.",
+        "Wer so ausgeht, muss beim Krämer wohl selten anschreiben lassen.",
+        "Falls die Geschichte stimmt, hatte da jemand ein paar Schillinge übrig.",
+        "So etwas trägt man in den Häusern, wo nach der Miete noch Geld bleibt.",
+        "Das klingt nach jemandem, der sich hin und wieder etwas leisten kann."
+      ]
+    },
+    {
+      "feature": "has:pet",
+      "place": "tatort",
+      "dinge": [
+        "eine Reihe kleiner Pfotenabdrücke genau in den Tritten eines Menschen",
+        "eine schmale Tierfährte mit einem Bogen um jeden zweiten Schuhabdruck",
+        "ein Kranz winziger Krallenspuren um zwei Stiefelabdrücke",
+        "ein schmaler Schuhabdruck mit einer Pfotenspur zu jeder Seite",
+        "eine Reihe kleiner Hufspuren dicht neben den Tritten eines Menschen",
+        "eine Doppelfährte aus Schuh- und Pfotenabdrücken mit einem scharfen Knick",
+        "ein Gewirr von Tierspuren zwischen den Abdrücken zweier Stiefel",
+        "eine zierliche Tierfährte in kurzen Sprüngen von einem Stiefelabdruck zum nächsten"
+      ],
+      "deutungen": [
+        "Ein Tier hat sich dicht bei einem Menschen gehalten. Die beiden kennen einander gut.",
+        "So nah lässt man ein Tier an sich heran, wenn es zu einem gehört.",
+        "Das Tier ist seinem Menschen wohl keinen Augenblick von der Seite gewichen. Die hängen aneinander.",
+        "Die Spuren gehören zusammen. Wohl jemand mit einem Tier, das ihm lieb ist.",
+        "So dicht bei seinem Menschen bleibt ein Tier, wenn die beiden unzertrennlich sind."
+      ]
+    },
+    {
+      "feature": "has:pet",
+      "place": "weg",
+      "dinge": [
+        "ein Säckchen Tierfutter mit einem rot gestickten Herzen",
+        "eine kleine Bürste voller Tierhaare mit einem Kosenamen am Griff",
+        "eine herausgerissene Manteltasche mit weichem Polster und Büscheln von Tierhaar",
+        "ein winziger Futternapf mit der eingeritzten Widmung „Meinem Liebling“",
+        "eine Schachtel mit Luftlöchern und winzigen Krallenspuren im weichen Polster",
+        "ein weiches Tuch mit einem Kranz aus gestickten Rosen um einen Pfotenabdruck",
+        "ein Tütchen Tierfutter mit der Aufschrift „Für meinen besten Freund“",
+        "ein kleiner Beutel mit einem Büschel Tierhaar an einem Seidenband"
+      ],
+      "deutungen": [
+        "Jemand macht sich viel Mühe um ein Tier. Das wird ihm lieb und teuer sein.",
+        "So viel Sorgfalt verrät, wie sehr da jemand an seinem Tier hängt.",
+        "Das sieht aus, als zählte bei jemandem das Tier mit zur Familie.",
+        "Wer das bei sich trägt, hat ein Tier ins Herz geschlossen.",
+        "Wer das mitnimmt, hat ein Tier, um das er sich kümmert wie um einen guten Freund."
+      ]
+    },
+    {
+      "feature": "has:pet",
+      "place": "taverne",
+      "dinge": [
+        "jemanden mit einem Tier eng an der Brust",
+        "eine Gestalt mit einem kleinen Tier in beiden schützend gewölbten Händen",
+        "jemanden mit einem Tier dicht auf den Fersen",
+        "eine Person beim Füttern eines zahmen Tiers aus der hohlen Hand",
+        "jemanden mit einem Tier in der offenen Manteltasche",
+        "jemanden mit einem in einen Schal gewickelten Tier im Arm",
+        "eine gebückte Gestalt beim Streicheln eines zutraulichen Tiers",
+        "jemanden beim Teilen des Abendbrots mit einem Tier"
+      ],
+      "deutungen": [
+        "Das Tier gehört wohl zu dem Menschen. Die beiden hängen aneinander.",
+        "Wenn man dem Gerede traut, war da jemand mit seinem Liebling unterwegs.",
+        "Das klingt nach einem Menschen, der sein Tier selbst nachts bei sich haben will.",
+        "Wer das Tier wiedererkennt, weiß bestimmt auch, wer es so gern hat.",
+        "Die Geschichte passt zu jemandem, der sich von seinem Tier nur ungern trennt."
+      ]
+    },
+    {
+      "feature": "motive:close",
+      "place": "tatort",
+      "dinge": [
+        "ein zweiter Hausschlüssel des Opfers am Band mit der Stickerei „Komm jederzeit“",
+        "ein Paar Teetassen mit dem Kosenamen des Opfers auf der kleineren",
+        "eine Fotografie vom Opfer in enger Umarmung mit einem Gast",
+        "ein Taschentuch des Opfers mit zwei verschlungenen Monogrammen",
+        "eine Pastete im Tuch des Opfers mit dem Zettel „Dein Stück wie immer ohne Zwiebeln“",
+        "ein Paar Holzlöffel mit dem eingeritzten Gruß des Opfers „Für uns zwei“",
+        "ein Medaillon mit dem Bild des Opfers und der Widmung „Uns zwei trennt keiner“",
+        "eine kleine Teedose mit dem Lieblingskraut des Opfers und der Aufschrift „Für uns beide“"
+      ],
+      "deutungen": [
+        "Das Opfer hat hier wohl jemanden getroffen, der ihm nahestand.",
+        "Die beiden kannten einander gut. Vor diesem Besuch hatte das Opfer wohl keine Angst.",
+        "Da war jemand aus dem engsten Kreis des Opfers zu Besuch.",
+        "Das sieht nach einem Treffen unter Vertrauten aus. Finde heraus, wem das Opfer so getraut hat.",
+        "Frag nach den Leuten, die beim Opfer nie anzuklopfen brauchten."
+      ]
+    },
+    {
+      "feature": "motive:close",
+      "place": "nachlass",
+      "dinge": [
+        "ein Brief ans Opfer mit der Anrede „Du lieber Dickschädel“",
+        "eine Einladung ans Opfer mit dem Zusatz „Dein Platz am Herd bleibt deiner“",
+        "ein Zettel fürs Opfer mit dem Versprechen „Wenn du wieder schlecht träumst, weck mich“",
+        "eine Geburtstagskarte fürs Opfer voller alter Kosenamen",
+        "ein Briefchen ans Opfer mit den Worten „Ich halt zu dir, auch wenn das ganze Dorf spuckt“",
+        "eine Nachricht ans Opfer auf Brotpapier „Ich schlaf erst ein, wenn du daheim bist“",
+        "ein Blatt mit dem Lieblingslied des Opfers und der Bitte „Sing die zweite Strophe für mich mit“",
+        "ein Brief ans Opfer mit der Bitte „Verzeih mir, ohne dich schmeckt mir kein Bissen“"
+      ],
+      "deutungen": [
+        "Wer das geschrieben hat, stand dem Opfer nahe.",
+        "Der Ton verrät es schon. Da schrieb jemand aus dem engsten Kreis des Opfers.",
+        "So schreibt man einem Menschen, an dem man hängt. Dem Opfer war diese Hand sicher vertraut.",
+        "Zwischen den beiden muss es sehr herzlich zugegangen sein. So nah standen dem Opfer nur wenige hier.",
+        "Das Opfer hatte hier im Dorf jemanden, dem es sehr viel bedeutete."
+      ]
+    },
+    {
+      "feature": "motive:close",
+      "place": "taverne",
+      "dinge": [
+        "jemanden Arm in Arm mit dem Opfer",
+        "eine Gestalt beim vertrauten Plaudern mit dem Opfer auf einer Bank",
+        "jemanden mit dem Kopf an der Schulter des Opfers",
+        "einen vertrauten Gast vom Sonntagstisch des Opfers",
+        "jemanden beim Teilen einer heißen Pastete mit dem Opfer",
+        "eine Gestalt mit dem Arm um die Schultern des Opfers",
+        "jemanden beim Trösten des weinenden Opfers",
+        "jemanden Hand in Hand mit dem Opfer"
+      ],
+      "deutungen": [
+        "Wenn das stimmt, war jemand in der Nähe, den das Opfer gut kannte und gernhatte.",
+        "In der Schankstube ist die Rede von einem Menschen, der dem Opfer nahestand.",
+        "Das Opfer und die Person aus der Erzählung waren offenbar eng miteinander vertraut.",
+        "Frag nach den Menschen, denen das Opfer sein letztes Stück Brot gegeben hätte. Einer davon soll dort gewesen sein.",
+        "Geht man dem Gerede nach, führt es geradewegs zu den Vertrauten des Opfers."
+      ]
+    },
+    {
+      "feature": "motive:complicity",
+      "place": "nachlass",
+      "dinge": [
+        "eine Liste des Opfers mit Decknamen und Ergänzungen von fremder Hand",
+        "ein Zettel mit dem Vorschlag des Opfers „Du hältst Wache“ und einem fremden „Einverstanden“",
+        "eine Wegskizze des Opfers mit dem Zusatz „Wir kommen getrennt“ in fremder Schrift",
+        "ein Brief ans Opfer mit der Bitte „Lern unsere Lüge diesmal auswendig“",
+        "eine Abrechnung des Opfers über zwei Anteile mit dem Titel „Was die Wache nicht fand“",
+        "ein Zettel fürs Opfer mit den Worten „Auf deinen Pfiff lösch ich das Licht“",
+        "eine Warnung ans Opfer vor der Wache mit dem Nachsatz „Verbrenn auch meinen Teil“",
+        "ein Blatt mit den Klopfzeichen des Opfers und den Antworten von fremder Hand"
+      ],
+      "deutungen": [
+        "Das Opfer hat mit jemandem gemeinsame Sache gemacht. Zeugen konnten die beiden dabei kaum brauchen.",
+        "Die beiden hatten etwas ausgeheckt, von dem das Dorf nichts erfahren sollte.",
+        "Das Opfer hatte einen Mitwisser, der selbst mit drinsteckte.",
+        "Hier hat sich das Opfer heimlich mit jemandem abgesprochen.",
+        "Frag nach der Person, die mit dem Opfer unter einer Decke steckte."
+      ]
+    },
+    {
+      "feature": "motive:complicity",
+      "place": "weg",
+      "dinge": [
+        "eine leere Dose mit dem Siegel des Opfers und einem fremden Zeichen am doppelten Boden",
+        "ein ausgehöhlter Torfsoden mit einem Zettel des Opfers „Hab deinen Anteil woanders versteckt“",
+        "ein leerer Wachstuchbeutel mit der Anweisung des Opfers „Gut verstecken, bis wir teilen“",
+        "ein hohler Stock mit der Nachricht ans Opfer „Hab alles geholt wie verabredet“",
+        "eine Schachtel mit zwei leeren Geheimfächern und der Aufschrift des Opfers „Deins und meins“",
+        "ein aufgetrennter Beutel mit dem Zettel des Opfers „Nimm die Hälfte und vergrab den Rest“",
+        "ein hohler Ziegel mit dem Zettel fürs Opfer „Beim nächsten Mal versteckst du es“",
+        "eine leere Holzschatulle mit zwei Schlüssellöchern und der Notiz des Opfers „Nur zu zweit öffnen“"
+      ],
+      "deutungen": [
+        "Das Opfer und noch jemand haben hier etwas beiseitegeschafft. Was drin war, ist fort.",
+        "Das Opfer hat hier mit jemandem ein Versteck geteilt. Viel zu holen ist da nicht mehr.",
+        "Das Versteck ist leer. Wer mit dem Opfer gemeinsame Sache machte, weiß wohl, wo der Inhalt geblieben ist.",
+        "Mit dem Opfer war noch jemand im Bunde. Die zwei haben sich viel Mühe gegeben, etwas zu verstecken.",
+        "Jemand hat das Versteck geräumt. Die Spur führt zu einem Mitwisser des Opfers."
+      ]
+    },
+    {
+      "feature": "motive:complicity",
+      "place": "taverne",
+      "dinge": [
+        "jemanden beim heimlichen Tausch von Briefen mit dem Opfer",
+        "eine Gestalt beim Schmierestehen für das Opfer",
+        "jemanden mit dem Opfer beim Aufbrechen einer Geldkassette",
+        "jemanden beim Verbrennen von Papieren zusammen mit dem Opfer",
+        "jemanden beim heimlichen Teilen von Münzen mit dem Opfer",
+        "jemanden beim heimlichen Austausch von Handzeichen mit dem Opfer",
+        "eine Gestalt beim Vergraben einer Kiste zusammen mit dem Opfer",
+        "eine Gestalt im Flüstergespräch mit dem Opfer über einem fremden Brief"
+      ],
+      "deutungen": [
+        "Wenn man dem Gerede glaubt, hatten die beiden heimlich etwas miteinander vor.",
+        "Da will jemand einen Mitwisser des Opfers gesehen haben. Frag nach, solange noch Bier da ist.",
+        "Das klingt nach einer heimlichen Abmachung mit dem Opfer.",
+        "Dem Geschwätz nach war jemand dort, der die Pläne des Opfers kannte und mitmachte.",
+        "Die beiden steckten wohl unter einer Decke. So erzählt man es sich jedenfalls beim Bier."
       ]
     }
   ]
