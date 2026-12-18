@@ -1264,6 +1264,321 @@
         "Ein Griff hat gereicht. Wer so zupackt, weiß wohl schon, wann ein Mensch aufhört, sich zu wehren.",
         "Die Hand hat nicht gezögert. So fasst jemand zu, der schon einmal getötet hat."
       ]
+    },
+    {
+      "feature": "has:killed",
+      "place": "taverne",
+      "dinge": [
+        "jemanden mit einem alten Totschlag auf dem Gewissen",
+        "jemanden mit dem Ruf eines Mörders aus alten Tagen",
+        "jemanden mit dem Blut eines früheren Opfers an den Händen",
+        "eine Gestalt mit einem alten Mord auf dem Buckel",
+        "jemanden mit einem Menschenleben auf dem Kerbholz",
+        "jemanden aus dem Dorf mit einem Toten auf der Rechnung",
+        "eine seit einem alten Totschlag im Dorf verrufene Gestalt",
+        "eine für einen alten Mord berüchtigte Person aus Hagsend"
+      ],
+      "deutungen": [
+        "Der Mord von damals mag Wirtshausgeschwätz sein. Trotzdem lohnt sich die Frage, wer hier schon einmal getötet hat.",
+        "Im Dorf hat man wohl einen früheren Toten noch gut im Gedächtnis. Die gesuchte Person soll ihn auf dem Gewissen haben.",
+        "Wenn man dem Gerede traut, wäre das für jemanden schon das zweite Grab.",
+        "Alte Geschichten leben lang beim Bier. In dieser hat die gesuchte Person schon einmal einen Menschen umgebracht.",
+        "Das Gerücht weist auf jemanden, der schon Blut an den Händen hatte, ehe hier etwas geschah."
+      ]
+    },
+    {
+      "feature": "motive:feud",
+      "place": "nachlass",
+      "dinge": [
+        "ein Brief an das Opfer mit dem Wunsch nach einem langen, teuren Begräbnis",
+        "eine Bitte um Versöhnung mit der Antwort „Lieber die Pest“ quer über dem Text",
+        "ein Bogen voller Schmähverse auf das Opfer in einer einzigen Handschrift",
+        "eine Absage an das Opfer mit dem Nachsatz „Auch am Grab geb ich dir die Hand nicht“",
+        "ein Schreiben an das Opfer mit einem schwarzen Kreuz für jedes Jahr des Streits",
+        "ein Brief ans Opfer voller Flüche bis unter die Unterschrift",
+        "eine an das Opfer zurückgeschickte Entschuldigung mit den Worten „Das verzeih ich dir nie“",
+        "eine Karte fürs Opfer mit dem Spruch „Dein letzter Tag wird mein Feiertag“"
+      ],
+      "deutungen": [
+        "Das Opfer hatte sich jemanden zum Feind gemacht. Aus so einem Streit wird selten wieder ein Gruß auf der Straße.",
+        "Hier hatte jemand einen richtigen Hass auf das Opfer. Ein Grund, der Sache nachzugehen.",
+        "Da gönnte jemand dem Opfer das Schwarze unterm Nagel nicht. So ein Hass kann ein Motiv sein.",
+        "Auf der anderen Seite dieses Streits steht jemand, dem das Unglück des Opfers sehr gelegen kam.",
+        "Der Groll gegen das Opfer saß tief genug, um als Motiv zu taugen."
+      ]
+    },
+    {
+      "feature": "motive:feud",
+      "place": "taverne",
+      "dinge": [
+        "jemanden aus dem Dorf im Dauerstreit mit dem Opfer",
+        "eine Person aus Hagsend im erbitterten Streit mit dem Opfer",
+        "jemanden mit einem alten Groll gegen das Opfer",
+        "jemanden mit einer jahrelangen Fehde gegen das Opfer",
+        "jemanden mit mehr als einer offenen Rechnung aus dem Streit mit dem Opfer",
+        "jemanden mit einem gut gepflegten Hass auf das Opfer",
+        "jemanden aus dem Dorf mit einer alten Feindschaft zum Opfer",
+        "eine im Dorf für den Zank mit dem Opfer bekannte Gestalt"
+      ],
+      "deutungen": [
+        "Geht man dem Gerede nach, landet man bei einem alten Feind des Opfers.",
+        "Das Opfer und die gesuchte Person konnten einander offenbar nicht ausstehen. Das wäre immerhin ein Motiv.",
+        "Wer mit dem Opfer im Streit lag, kommt auch ohne das Gerede infrage. Jetzt will jemand so eine Person gesehen haben.",
+        "In der Schankstube kennt man den Zwist. Frag nach der anderen Seite, wenn die Krüge leer sind.",
+        "Die Spur führt zu jemandem, der mit dem Opfer noch ein Hühnchen zu rupfen hatte."
+      ]
+    },
+    {
+      "feature": "motive:debt",
+      "place": "schuldbuch",
+      "dinge": [
+        "ein Übertrag mit zwei Kürzeln über die offenen Zinsen aus einem Darlehen des Opfers",
+        "eine Aufstellung offener Raten mit dem Namen des Opfers und einem fremden Handzeichen",
+        "ein Vermerk über ein Darlehen mit dem Handzeichen des Opfers neben einem anderen",
+        "eine Zeile mit den Initialen des Opfers und einer zweiten Person unter „noch schuldig“",
+        "eine Pfandnotiz mit den Anfangsbuchstaben des Opfers und dem ausstehenden Restbetrag",
+        "ein Nachtrag zur Stundung einer Schuld mit dem Kreuz des Opfers neben einem zweiten",
+        "eine Abrechnung über drei offene Schilling zwischen dem Opfer und einer zweiten Person",
+        "ein Eintrag über geliehenes Geld mit dem Namen des Opfers und einer zweiten Unterschrift"
+      ],
+      "deutungen": [
+        "Die Mühle hat eine offene Schuld zwischen dem Opfer und jemandem im Dorf verzeichnet. Wer wem etwas schuldete, ist noch zu klären.",
+        "In diesen Spalten stehen Leute, die über Schulden aneinander gebunden sind. Hier ist das Opfer eine der beiden Seiten.",
+        "In der Mühle führte man Buch darüber, wer noch zahlen musste. Das Opfer hatte mit einer solchen Rechnung zu tun.",
+        "Die Rechnung zwischen dem Opfer und einer zweiten Person war noch offen. Das kann für beide Seiten Ärger bedeuten.",
+        "Hier ging es um Geld, das noch den Besitzer wechseln sollte. Eine der beiden Parteien war das Opfer."
+      ]
+    },
+    {
+      "feature": "motive:debt",
+      "place": "nachlass",
+      "dinge": [
+        "ein Schuldschein mit zwei Handzeichen und einem leeren Feld für die Tilgung",
+        "eine Mahnung über die letzte Rate eines längst fälligen Darlehens",
+        "ein Pfandzettel mit aufgelaufenen Zinsen für drei Monate",
+        "eine Abschrift der versäumten Zahlungen aus einem Schuldbrief",
+        "ein Streifen Packpapier mit zwei Kürzeln und der Rechnung „geliehen, zurück, fehlt“",
+        "eine Vereinbarung über die Rückzahlung einer Schuld in sechs Wochenraten",
+        "ein Blatt mit zwei Unterschriften und der Bitte um Zahlungsaufschub bis zum nächsten Zahltag",
+        "eine Liste der offenen Beträge nach Abzug der letzten Rate"
+      ],
+      "deutungen": [
+        "Beim Opfer ist eine offene Schuld belegt. Es lohnt sich, die andere Seite der Rechnung zu suchen.",
+        "Zwischen dem Opfer und jemand anderem stand Geld. Wer zahlen und wer kassieren sollte, bleibt zu prüfen.",
+        "Das Opfer hatte mit einer Schuld zu tun, die noch nicht getilgt war. Solche Geschäfte enden hier gern im Streit.",
+        "Jemand hatte mit dem Opfer noch etwas abzurechnen, auf den Penny genau.",
+        "Das führt zu einer Person, die beim Opfer in der Kreide stand oder umgekehrt."
+      ]
+    },
+    {
+      "feature": "sect:schlammgemeinde",
+      "place": "tatort",
+      "dinge": [
+        "ein Gebetbuch mit einem Krümel Torf zwischen den Fürbitten",
+        "ein Stück schwarzes Hutband mit einem Torfbröckchen in der Schleife",
+        "ein Büchlein mit Tischgebeten und einem ins Amen gedrückten Krümel Torf",
+        "ein Filzhut mit einem Torfkrümel unter der Schnalle des Hutbands",
+        "ein Torfbrösel im Falz eines abgegriffenen Gebetbuchs",
+        "eine Rosette vom Hutband mit einem eingenähten Krümel Torf",
+        "ein Krümel schwarzer Torf im Gebetbuch beim Segen für die Ernte",
+        "ein schmales Hutband mit einem Stückchen Torf im Saum"
+      ],
+      "deutungen": [
+        "Die Schlammgemeinde trägt den Torf zum Gebet bei sich. Das ist ihr Zeichen.",
+        "Wer den Torf so sorgfältig aufhebt, gehört wohl zur Schlammgemeinde.",
+        "Ein bisschen Moor für unterwegs. Daran erkennen die Leute der Schlammgemeinde einander.",
+        "So tragen die Mitglieder der Schlammgemeinde ihren Gott mit sich herum.",
+        "Den Torf hebt man hier fürs Feuer auf. Nur die Schlammgemeinde verwahrt ihn auf diese Art."
+      ]
+    },
+    {
+      "feature": "sect:schlammgemeinde",
+      "place": "weg",
+      "dinge": [
+        "ein Rest von einem Hutband mit Torfkrümel im Knoten",
+        "ein Reisegebetbuch mit einem Bröckchen Torf als Lesezeichen",
+        "ein schmales Band vom Sonntagshut mit einem Torfkrümel im Umschlag",
+        "ein Torfkrümel im Gebetbuch zwischen Taufe und Begräbnis",
+        "ein Hut mit einem Körnchen Torf in der Naht des Hutbands",
+        "ein Gebetbuch im Ledereinband mit einem Torfbrösel hinter der Schließe",
+        "ein abgerissenes Hutband mit einem Krümel Torf unter der Ziernaht",
+        "ein kleines Gebetbuch mit einem Stückchen Torf beim Nachtgebet"
+      ],
+      "deutungen": [
+        "Hier ist jemand von der Schlammgemeinde vorbeigekommen. Das Stückchen Moor ist ihr Erkennungszeichen.",
+        "Auf dem Weg darf man mit einem Mitglied der Schlammgemeinde rechnen. So verwahrt sonst niemand den Torf.",
+        "Die Schlammgemeinde nimmt einen Krümel Torf mit, wohin sie auch geht. Hier blieb einer zurück.",
+        "Vom Schuh fiele der Torf jedem. So verpackt weist er auf die Schlammgemeinde.",
+        "Diese kleine Gabe fürs Moor verrät den Weg eines Menschen aus der Schlammgemeinde."
+      ]
+    },
+    {
+      "feature": "sect:fahrgaeste",
+      "place": "tatort",
+      "dinge": [
+        "eine Fahrkarte dritter Klasse mit Zangenloch und leerem Datumsfeld",
+        "ein Fahrschein ohne Tagesstempel mit einem halbmondförmigen Loch",
+        "eine gelochte Rückfahrkarte mit freiem Platz für Tag und Monat",
+        "eine Bahnkarte mit zwei runden Löchern und keiner Spur von einem Datum",
+        "ein Fahrschein mit einem Stern aus der Lochzange und blanker Datumsspalte",
+        "eine undatierte Fahrkarte mit einem schräg gestanzten Schlitz",
+        "ein gelochter Fahrschein auf blauem Karton ohne Reisetag",
+        "eine Bahnfahrkarte mit leerem Datumsfeld und einem Zangenbiss durch den Fahrpreis"
+      ],
+      "deutungen": [
+        "Die Fahrgäste lassen den Tag offen. Sie warten auf den Nachtzug.",
+        "Entwertet und doch für jeden Tag gut. So sieht das Zeichen der Fahrgäste aus.",
+        "Im alten Bahndienst hätte das Ärger gegeben. Bei den Fahrgästen ist es das Erkennungszeichen.",
+        "Die Fahrgäste brauchen kein Datum, sie rechnen nach dem Mond. Hier war jemand aus ihrem Kreis.",
+        "So eine Karte löst man für den Zug mit den einunddreißig Toten. Das deutet auf die Fahrgäste."
+      ]
+    },
+    {
+      "feature": "sect:fahrgaeste",
+      "place": "weg",
+      "dinge": [
+        "eine Fahrkarte mit einem Loch durch die Klasse und ohne Datumsaufdruck",
+        "ein undatierter Fahrschein mit einer dreieckigen Lochung",
+        "eine gelochte Bahnkarte mit einem leeren Rechteck für den Reisetag",
+        "ein Fahrschein ohne Datum mit drei kleinen Löchern quer durch die Nummer",
+        "eine Fahrkarte für die einfache Fahrt mit Zangenloch und ohne Datum",
+        "eine durchlochte Bahnfahrkarte mit freiem Feld für den Tagesstempel",
+        "ein Fahrschein mit gestanztem Loch in der Ecke und leerer Datumszeile",
+        "eine Fahrkarte aus brauner Pappe mit rundem Loch und ohne Datumsstempel"
+      ],
+      "deutungen": [
+        "Am Weg das Zeichen der Fahrgäste. Einer von ihnen kam hier vorbei.",
+        "Für so eine Fahrt steht kein Tag im Fahrplan. Wer die Karte bei sich hatte, gehört wohl zu den Fahrgästen.",
+        "Die Fahrgäste gehen mit gelöster Karte zum Bahnsteig. Den Tag lassen sie sich nie eintragen.",
+        "Die Zange hat ihren Dienst getan, der Datumsstempel durfte ruhen. Daran erkennt man die Fahrgäste.",
+        "Eine Karte für die nächste mondlose Nacht, wann immer die kommt. Diese Spur gehört den Fahrgästen."
+      ]
+    },
+    {
+      "feature": "sect:haarbund",
+      "place": "tatort",
+      "dinge": [
+        "ein geflochtenes Band fürs Handgelenk aus fremdem Haar",
+        "ein enger Flechtreif aus fremden Haaren in der Form eines Handgelenks",
+        "ein handgelenkweiter Zopf aus dem Haar eines anderen Menschen",
+        "eine geflochtene Schlaufe fürs Handgelenk mit einem fremden roten Haar",
+        "ein aus fremdem Haar geflochtenes Armband am abgerissenen Hemdsbund",
+        "ein schmaler Zopf aus fremdem Haar in der Rundung eines Handgelenks",
+        "ein Geflecht aus fremden Haaren mit einem Verschluss fürs Handgelenk",
+        "eine Manschette mit einem Zopf aus fremdem Haar an der Innenseite des Handgelenks"
+      ],
+      "deutungen": [
+        "Am Handgelenk trägt der Haarbund ein Stück von dem Menschen, den er lenken will.",
+        "So flicht nur der Haarbund. Wer das getragen hat, gehört dazu.",
+        "Ein fremdes Haar genügt dem Haarbund schon, um nach einem Menschen zu greifen. Das hier ist sein Zeichen.",
+        "Daran erkennen sich die Mitglieder des Haarbunds, auch wenn sie einander noch nie begegnet sind.",
+        "Das Werk des Haarbunds. Das Haar stammt gerade von dem Menschen, den man in der Hand haben will."
+      ]
+    },
+    {
+      "feature": "sect:haarbund",
+      "place": "weg",
+      "dinge": [
+        "ein aus fremden Haaren geflochtenes Band mit einer Schlinge fürs Handgelenk",
+        "ein Zöpfchen aus fremdem Haar mit einer Schlaufe ums Handgelenk",
+        "eine aus drei Strähnen fremden Haars geflochtene Schlaufe fürs Handgelenk",
+        "ein Geflecht fürs Handgelenk mit einem langen Haar von einem fremden Kopf",
+        "ein rund geflochtenes Armband aus fremdem Haar mit blanker Stelle am Puls",
+        "eine Spange für ein Handgelenk mit eingeflochtenem fremdem Haar",
+        "ein handgelenkweiter Flechtring aus vier Strähnen fremden Haars",
+        "ein verknotetes Flechtband fürs Handgelenk aus dem Haar eines anderen Menschen"
+      ],
+      "deutungen": [
+        "Hier hat jemand vom Haarbund sein Zeichen verloren. Das Haar selbst stammt von jemand anderem.",
+        "So ein Band trägt man im Haarbund. Auf diesem Weg war jemand aus seinen Reihen unterwegs.",
+        "Wer hier entlangging, trägt fremdes Haar am Puls. Das ist der Brauch des Haarbunds.",
+        "Das Geflecht verrät ein Mitglied des Haarbunds. Nach der Haarfarbe sollte man dabei besser nicht gehen.",
+        "Der Weg führt auf die Spur des Haarbunds. Die holen sich das Material für ihre Zeichen von fremden Köpfen."
+      ]
+    },
+    {
+      "feature": "sect:waage",
+      "place": "tatort",
+      "dinge": [
+        "ein linker Rockärmel mit einem alten Mehlfleck zwischen den Knöpfen",
+        "eine Manschette vom linken Ärmel mit einem nie ausgewaschenen Fleck aus Mehl",
+        "ein linker Hemdsärmel mit einem seit Jahren verkrusteten Mehlfleck",
+        "ein Futterstück vom linken Ärmel mit einem alten Mehlfleck in Daumenbreite",
+        "eine Jacke mit einem hart gewordenen Mehlfleck am linken Ärmel",
+        "ein nie ausgewaschener Mehlfleck auf dem linken Ärmel eines Kittels",
+        "ein abgetrennter linker Ärmel mit einem Mehlfleck aus vielen alten Schichten",
+        "eine Stulpe vom linken Mantelärmel mit einem steinalten Mehlfleck"
+      ],
+      "deutungen": [
+        "Der Gewichtsbund lässt den Mehlfleck links im Stoff. Wer ihn trägt, gehört zu den Eingeweihten.",
+        "Von der Arbeit hätte man das Mehl längst ausgewaschen. Der Gewichtsbund behält es am linken Ärmel.",
+        "Das ist das Zeichen des Gewichtsbunds. Dort wiegt man sogar die Schuld in Mehl auf.",
+        "Die Leute vom Gewichtsbund sparen beim Waschen genau diese eine Stelle aus.",
+        "Links ein alter Rest Mehl. Damit gibt man sich im Gewichtsbund zu erkennen."
+      ]
+    },
+    {
+      "feature": "sect:waage",
+      "place": "weg",
+      "dinge": [
+        "ein linker Jackenärmel mit einer alten Mehlkruste am Ellenbogen",
+        "ein Stück vom linken Ärmel mit einem nie ausgewaschenen Fleck Roggenmehl",
+        "eine Manschette vom linken Hemdsärmel mit einem vergilbten Mehlfleck",
+        "ein Flicken vom linken Ärmel mit fest ins Gewebe geriebenem altem Mehl",
+        "eine Knopfleiste vom linken Ärmel mit einem längst verhärteten Mehlfleck",
+        "ein linker Ärmel aus grauer Wolle mit einem uralten Fleck von Weizenmehl",
+        "ein Arbeitsrock mit einem nie entfernten Mehlfleck am linken Ärmelbund",
+        "ein linker Hemdsärmel mit einem Riss mitten durch einen alten Mehlfleck"
+      ],
+      "deutungen": [
+        "Auch abseits der Mühle erkennt man den Gewichtsbund am linken Ärmel. Hier ist jemand von ihnen entlanggegangen.",
+        "Der Fleck hat schon allerhand Wäschen überstanden. Darauf achten die Leute vom Gewichtsbund.",
+        "Links und so alt, das passt zum Gewichtsbund. Ein Mitglied hat hier seine Spur gelassen.",
+        "Beim Gewichtsbund lässt man den Fleck zur Erkennung stehen. Das bringt uns auf den Weg eines Mitglieds.",
+        "Am linken Ärmel trägt der Gewichtsbund sein Zeichen mit durchs Dorf. Diesmal blieb es hier."
+      ]
+    },
+    {
+      "feature": "sect:witwenwache",
+      "place": "tatort",
+      "dinge": [
+        "eine Schürzentasche mit einem Lorbeerblatt unter der Klappe",
+        "eine schwarze Schürze mit einem Lorbeerblatt in der rechten Tasche",
+        "ein Blatt vom Lorbeer in der Tasche einer groben Küchenschürze",
+        "eine abgetrennte Schürzentasche mit einem Lorbeerblatt tief im Zipfel",
+        "eine Leinenschürze mit einem einzelnen Blatt Lorbeer in der Brusttasche",
+        "ein Lorbeerblatt im Futter einer blau gestreiften Schürzentasche",
+        "eine aufgesetzte Tasche von einer Schürze mit einem Blatt Lorbeer darin",
+        "eine Arbeitsschürze mit einem Lorbeerblatt in der kleinen Tasche fürs Wechselgeld"
+      ],
+      "deutungen": [
+        "Ein Blatt für die Suppe und eins für die Tasche. Letzteres ist das Zeichen der Witwenwache.",
+        "Die Witwenwache hält den Lorbeer für die letzte Mahlzeit bereit. Daran erkennen sich die Frauen.",
+        "In der Tasche hat das Blatt seinen festen Platz bei der Witwenwache. Eine von ihnen war wohl hier.",
+        "So trägt die Witwenwache ihr Zeichen. In der Küche darf man das für eine Zutat halten.",
+        "Das Blatt weist auf eine Frau aus der Witwenwache. Die kochen schon für den Leichenschmaus, wenn der Mann noch mitisst."
+      ]
+    },
+    {
+      "feature": "sect:witwenwache",
+      "place": "weg",
+      "dinge": [
+        "eine Tasche von einer geflickten Schürze mit einem Lorbeerblatt in der unteren Ecke",
+        "ein Lorbeerblatt im Saum der Tasche einer weißen Schürze",
+        "eine Schürze aus Sackleinwand mit einem Blatt Lorbeer in der Vordertasche",
+        "ein Stück Schürze samt Tasche und dem Lorbeerblatt darin",
+        "eine kleine Schürzentasche mit einem gefalteten Blatt vom Lorbeer",
+        "eine geblümte Schürze mit einem Lorbeerblatt in der Tasche für die Wäscheklammern",
+        "ein Blatt Lorbeer in der aufgerissenen Tasche einer Halbschürze",
+        "eine abgenutzte Schürze mit einem Lorbeerblatt in der linken Tasche"
+      ],
+      "deutungen": [
+        "Hier kam wohl eine Frau aus der Witwenwache vorbei. Das Blatt ist ihr Zeichen.",
+        "Mit dem Lorbeer in der Schürze gibt sich die Witwenwache zu erkennen, auch unterwegs.",
+        "Die Frauen der Witwenwache nehmen ein Blatt mit, wenn sie aus dem Haus gehen. Hier hat eine von ihnen ihres verloren.",
+        "Was sonst im Suppentopf schwimmt, verrät hier den Weg eines Mitglieds der Witwenwache.",
+        "Das Blatt in der Tasche weist auf die Witwenwache. Eine der Frauen hat hier ihr Zeichen verloren."
+      ]
     }
   ]
 }
