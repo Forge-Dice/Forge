@@ -152,6 +152,9 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
  */
 export const OWN_VOICE = 0.5;
 
+/** Upper bound for a speaker's prefix/suffix chance. */
+export const AFFIX_MAX = 0.15;
+
 /** Fills a block and puts the voice on it: address, word swaps, prefix or suffix, clean-up. */
 export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string): string {
   const address = speaker.voiceRules.address.replaceAll("{Nachname}", investigatorSurname);
@@ -160,7 +163,9 @@ export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () =
   t = t.replace(/\{([A-Za-z]+)\}/g, (_, p: string) => (p === "Anrede" ? address : (facts[p as Placeholder] ?? "")));
   for (const r of speaker.voiceRules.replace) t = t.split(r.from).join(r.to);
   // Signatursätze sind schon in der Stimme geschrieben und bekommen keine Zusätze.
-  if (b.villager === undefined && rng() < speaker.voiceRules.affixChance) {
+  // Not behind a question (it has to stay the last thing said), and at most every sixth line: a tic
+  // glued onto every fourth answer made talks read random (Seb 2026-12-18).
+  if (b.villager === undefined && !/\?\s*$/.test(t) && rng() < Math.min(speaker.voiceRules.affixChance, AFFIX_MAX)) {
     const { prefixes, suffixes } = speaker.voiceRules;
     const usePrefix = prefixes.length > 0 && (suffixes.length === 0 || rng() < 0.5);
     if (usePrefix) t = `${prefixes[Math.floor(rng() * prefixes.length)]} ${t}`;
