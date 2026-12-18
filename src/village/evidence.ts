@@ -194,13 +194,13 @@ const FEATURES_BASE: readonly Feature[] = [
   },
 ];
 
-const homeFeature = (id: string, label: string, pattern: RegExp, text: string, reading: string): Feature => ({
+const homeFeature = (id: string, label: string, pattern: RegExp, text: string, reading: string, readers: RegExp): Feature => ({
   id,
   label,
   test: (v) => pattern.test(v.home),
   variants: [
-    { kind: "physical", place: "tatort", text, reading, readers: /Totengräber|Torf|Müller|Bahn|Wachtmeister|Wirt/, decays: "cleaned", weight: 2 },
-    { kind: "physical", place: "weg", text: `Am Weg noch einmal dasselbe: ${text.charAt(0).toLowerCase()}${text.slice(1)}`, reading, readers: /Totengräber|Torf|Müller|Bahn|Wachtmeister|Wirt/, weight: 2 },
+    { kind: "physical", place: "tatort", text, reading, readers, decays: "cleaned", weight: 2 },
+    { kind: "physical", place: "weg", text: `Am Weg noch einmal dasselbe: ${text.charAt(0).toLowerCase()}${text.slice(1)}`, reading, readers, weight: 2 },
   ],
 });
 
@@ -213,10 +213,10 @@ export const HOME_AREAS = {
 } as const;
 
 const MORE_FEATURES: readonly Feature[] = [
-  homeFeature("home:friedhof", "wohnt am Friedhof", HOME_AREAS.friedhof, "Gelblicher Lehm mit weißen Kalkkörnern unter dem Fenster.", "Kalk streut man auf die Gräber. Den Lehm schleppt nur rein, wer am Friedhof wohnt."),
-  homeFeature("home:moor", "wohnt am Moor", HOME_AREAS.moor, "Grünlicher Schlamm, der nach Fäulnis riecht, in einer Ecke abgestreift.", "Moorschlamm vom Rand, nicht vom Weg. Den hat, wer draußen am Moor wohnt."),
-  homeFeature("home:muehle", "wohnt an der Mühle", HOME_AREAS.muehle, "Feine Spreu und ein nasser Abdruck mit Algen.", "Spreu und Grabenwasser. Das bringt mit, wer am Mühlgraben wohnt."),
-  homeFeature("home:bahnhof", "wohnt am Bahnhof", HOME_AREAS.bahnhof, "Schwarzer Schotter, ein paar Körner, quer über den Boden.", "Gleisschotter. Den hat nur in den Schuhen, wer am alten Bahnhof wohnt."),
+  homeFeature("home:friedhof", "wohnt am Friedhof", HOME_AREAS.friedhof, "Gelblicher Lehm mit weißen Kalkkörnern unter dem Fenster.", "Kalk streut man auf die Gräber. Den Lehm schleppt nur rein, wer am Friedhof wohnt.", /Totengräber|Küster|Leichen/),
+  homeFeature("home:moor", "wohnt am Moor", HOME_AREAS.moor, "Grünlicher Schlamm, der nach Fäulnis riecht, in einer Ecke abgestreift.", "Moorschlamm vom Rand, nicht vom Weg. Den hat, wer draußen am Moor wohnt.", /Torf|Aal|Moor/),
+  homeFeature("home:muehle", "wohnt an der Mühle", HOME_AREAS.muehle, "Feine Spreu und ein nasser Abdruck mit Algen.", "Spreu und Grabenwasser. Das bringt mit, wer am Mühlgraben wohnt.", /Müller|Sack/),
+  homeFeature("home:bahnhof", "wohnt am Bahnhof", HOME_AREAS.bahnhof, "Schwarzer Schotter, ein paar Körner, quer über den Boden.", "Gleisschotter. Den hat nur in den Schuhen, wer am alten Bahnhof wohnt.", /Bahn|Fundsachen|Gepäck/),
   {
     id: "age:middle",
     label: "jemand zwischen 30 und 59",
@@ -354,11 +354,21 @@ function costOf(t: Pick<Trace, "place" | "readBy">): number {
   return p.minutes + wait + (t.readBy.length > 0 ? 60 : 0);
 }
 
-function readersOf(village: VillageState, r: Variant["readers"], exclude: ReadonlySet<string>): string[] {
+/** Höchstens so viele Leute bietet eine Spur zum Deuten an. Mehr wirkt beliebig: vom Fach sind im Dorf nur wenige. */
+export const MAX_READERS = 3;
+
+function readersOf(village: VillageState, r: Variant["readers"], exclude: ReadonlySet<string>, seed: number): string[] {
   if (r === null) return [];
-  return village.villagers
+  const all = village.villagers
     .filter((v) => v.status === "alive" && !exclude.has(v.id) && (r === "contact" ? v.supernatural === "contact" || v.supernatural === "afflicted" : r.test(v.trade)))
-    .map((v) => v.id);
+    .map((v) => v.id as string);
+  if (all.length <= MAX_READERS) return all;
+  // Eigener Zufall pro Spur, damit der Rest des Falls bei gleichem Seed gleich bleibt.
+  const rng = prng(seed);
+  const pool = [...all];
+  const picked: string[] = [];
+  while (picked.length < MAX_READERS) picked.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]!);
+  return picked;
 }
 
 export function generateEvidence(village: VillageState, cast: Cast): CaseEvidence {
@@ -410,7 +420,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
   const add = (f: Feature, v: Variant, source: TraceSource, chain: string | null, pointsTo: readonly string[]) => {
     const decay = v.decays !== undefined ? DECAY[v.decays] : null;
     // Lesen kann jeder Kundige außer den Opfern und, bei Täterspuren, den Tätern selbst nicht ausgeschlossen: Täter lügen beim Lesen.
-    const readBy = readersOf(village, v.readers, victimSet);
+    const readBy = readersOf(village, v.readers, victimSet, (cast.seed ^ 0x2ead) + traces.length * 7919);
     if (v.readers !== null && readBy.length === 0) {
       // Niemand im Dorf kann es deuten: dann spricht die Spur für sich.
     }
