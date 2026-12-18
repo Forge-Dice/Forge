@@ -424,3 +424,26 @@ describe("tester page", () => {
     expect(s.talkingTo).toBe(who);
   });
 });
+
+describe("Spur deuten (Überarbeitung 2026-12-18)", () => {
+  it("zählt den Deuter nicht selbst unter „Da fallen mir ein“, sondern sagt es offen", () => {
+    let checked = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      const t = allTraces(s).find((x) => x.readBy.some((r) => x.pointsTo.includes(r)));
+      if (t === undefined) continue;
+      const reader = t.readBy.find((r) => t.pointsTo.includes(r))!;
+      if (c.before.villagers.find((v) => v.id === reader)?.status !== "alive") continue;
+      s.found.set(t.id, s.t);
+      s.known.add(reader);
+      const e = step(s, { kind: "read", trace: t.id, reader });
+      if (e.text.startsWith("(")) continue;
+      const name = c.before.villagers.find((v) => v.id === reader)!.name;
+      const list = /Da fallen mir ein: ([^.]*)\./.exec(e.text)?.[1] ?? "";
+      expect(list).not.toContain(name);
+      if (s.readings.get(t.id)?.names.includes(reader)) expect(e.text).toMatch(/ich selbst|mich selbst/);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+});

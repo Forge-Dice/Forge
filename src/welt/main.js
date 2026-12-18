@@ -73,11 +73,12 @@ const ui = {
 /** Gespräch auf der Tafel: Verlauf als Sprechblasen, darunter Fragen, „Was hältst du von …?“ und Druckmittel. */
 function zeigeGespraech(b, kopf) {
   const st = reden.stand(b.id);
-  const blasen = st.verlauf.slice(-6).map((z) => `<li class="du">${esc(z.frage)}</li><li class="sie${z.eigen ? ' eigen' : ''}">${esc(z.text)}${z.notizen.map((n) => `<span class="notiz">${esc(n)}</span>`).join('')}</li>`).join('');
+  const blasen = st.verlauf.slice(-6).map((z) => `<li class="du">${esc(z.frage)}</li><li class="sie${z.eigen ? ' eigen' : ''}">${esc(z.text)}${z.abschied ? `</li><li class="sie">${esc(z.abschied)}` : ''}${z.notizen.map((n) => `<span class="notiz">${esc(n)}</span>`).join('')}</li>`).join('');
   const knopf = (data, label, nochmal) => `<button type="button" ${data}>${esc(label)}${nochmal ? ' (nachhaken)' : ''}</button>`;
   let unten = '';
   if (st.befragbar && !st.geschlossen) {
     unten = `<p class="klein">Geduld ${st.geduld[0]}/${st.geduld[1]}${st.gestanden ? ' · hat gestanden' : ''}</p>
+      ${st.antworten.length ? `<p class="klein">Auf die Gegenfrage antworten</p><div class="knoepfe">${st.antworten.map((a) => knopf(`data-antwort="${a.how}"`, a.label, false)).join('')}</div>` : ''}
       <div class="knoepfe">${st.fragen.map((f) => knopf(`data-frage="${f.occasion}"`, f.label, f.nochmal)).join('')}</div>
       ${st.ueber.length ? `<p class="klein">Was hältst du von …?</p><div class="knoepfe">${st.ueber.map((u) => knopf(`data-ueber="${esc(u.about)}"`, u.label, u.nochmal)).join('')}</div>` : ''}
       ${st.druck.length ? `<p class="klein">Druck machen</p><div class="knoepfe">${st.druck.map((d) => knopf(`data-druck="${d.id}" title="${esc(d.text)}"`, d.label, false)).join('')}</div>` : ''}`;
@@ -92,6 +93,7 @@ function zeigeGespraech(b, kopf) {
     if (k.dataset.frage) reden.fragen(b.id, k.dataset.frage);
     else if (k.dataset.ueber) reden.fragen(b.id, 'about_person', k.dataset.ueber);
     else if (k.dataset.druck) reden.druck(b.id, Number(k.dataset.druck));
+    else if (k.dataset.antwort) reden.antworten(b.id, k.dataset.antwort);
     zeigeGespraech(b, kopf);
   };
 }

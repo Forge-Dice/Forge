@@ -1,5 +1,5 @@
 import type { Cast } from "../village/casting.ts";
-import { encodeActions, QUESTIONS, type Action, type InterrogationState } from "../village/interrogation.ts";
+import { encodeActions, fullText, QUESTIONS, type Action, type InterrogationState } from "../village/interrogation.ts";
 import type { Occasion } from "../village/voice/blocks.ts";
 import { escape, layout } from "./web-page.ts";
 
@@ -79,8 +79,8 @@ ${closed ? "" : `<div class="acts">${asks}${presses}</div>`}</section>`;
       ? `<p class="muted">Noch nichts gefragt.</p>`
       : `<ol class="log">${s.log
           .map((e) => {
-            const what = e.action.kind === "ask" ? (QUESTION_DE[e.action.occasion] ?? e.action.occasion) : `Druck mit #${e.action.leverage}`;
-            return `<li><span class="who">${escape(name(e.who))} · ${escape(what)}</span>„${escape(e.text)}“${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`;
+            const what = e.action.kind === "ask" ? (QUESTION_DE[e.action.occasion] ?? e.action.occasion) : e.action.kind === "press" ? `Druck mit #${e.action.leverage}` : `Gegenfrage: ${e.action.how}`;
+            return `<li><span class="who">${escape(name(e.who))} · ${escape(what)}</span>„${escape(fullText(e))}“${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`;
           })
           .join("")}</ol>`;
   const gm = `<details class="card gm"><summary>Spielleitung</summary>

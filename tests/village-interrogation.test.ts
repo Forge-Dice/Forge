@@ -3,7 +3,9 @@ import { hagsend } from "../src/village/hagsend.ts";
 import { padVillage } from "../src/village/filler.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
-import { act, COST, decodeActions, encodeActions, QUESTIONS, replay, startInterrogation, type Action, type InterrogationState } from "../src/village/interrogation.ts";
+import { aboutTargets, act, canReply, COST, decodeActions, encodeActions, QUESTIONS, replay, startInterrogation, type Action, type InterrogationState } from "../src/village/interrogation.ts";
+import { formalAddress } from "../src/village/voice/voice.ts";
+import { canGiveIn } from "../src/village/reaction.ts";
 import { createWebHandler } from "../src/play/web.ts";
 
 const bank = defaultBank();
@@ -129,7 +131,8 @@ describe("Textbank im Verhör", () => {
         if (a === undefined || a.blockId === "standardluege") continue;
         const first = act(s, { kind: "ask", who, occasion: a.occasion });
         const second = act(s, { kind: "ask", who, occasion: a.occasion });
-        expect(second.answer?.stance).toBe(first.answer?.stance);
+        // Wer nur ausgewichen ist, gibt beim Nachhaken nach; sonst bleibt die Haltung.
+        if (!second.effects.some((f) => f.includes("gibt nach"))) expect(second.answer?.stance).toBe(first.answer?.stance);
         expect(second.answer?.facts).toEqual(first.answer?.facts);
         total++;
         if (second.text !== first.text) changed++;
@@ -166,5 +169,95 @@ describe("Textbank im Verhör", () => {
     expect(encodeActions(actions)).toBe("a:edith-scrope:about_person:nell-bunce,a:edith-scrope:about_person");
     expect(decodeActions(encodeActions(actions))).toEqual(actions);
     expect(decodeActions("a:edith-scrope:whereabouts:nell-bunce")).toEqual([]);
+  });
+});
+
+describe("Antworten passen zur Frage (Überarbeitung 2026-12-18)", () => {
+  const ask = (s: InterrogationState, who: string, occasion: Action extends infer A ? (A extends { kind: "ask"; occasion: infer O } ? O : never) : never, about?: string) =>
+    act(s, about === undefined ? { kind: "ask", who, occasion } : { kind: "ask", who, occasion, about });
+
+  it("„Was hältst du von X?“ bringt meistens eine echte Aussage über X", () => {
+    let real = 0;
+    let all = 0;
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 99);
+        for (const t of aboutTargets(s, who)) {
+          const a = ask(s, who, "about_person", t).answer;
+          if (a === undefined) continue;
+          all++;
+          if (a.stance === "truth" || a.stance === "lie") real++;
+          expect(a.text).toContain(a.facts?.Person ?? "");
+        }
+      }
+    }
+    expect(all).toBeGreaterThan(100);
+    expect(real / all).toBeGreaterThan(0.75);
+  });
+
+  it("klebt den Abschiedssatz nicht an die Antwort", () => {
+    const s = fresh(cases[0]!);
+    const [who] = [...s.reactions.keys()];
+    s.patience.set(who!, 1);
+    const e = ask(s, who!, "whereabouts");
+    expect(e.closing).toBeDefined();
+    expect(e.text).not.toContain(e.closing!);
+    expect(e.text).not.toContain(" … ");
+  });
+
+  it("Nachhaken bricht Ausweichen bei Leuten, die nichts zu verbergen haben", () => {
+    let broke = 0;
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 99);
+        for (const occasion of ["whereabouts", "about_victim"] as const) {
+          const first = ask(s, who, occasion).answer;
+          if (first?.stance === undefined || first.stance === null || !["evade", "refuse", "deflect", "feign"].includes(first.stance)) continue;
+          if (!canGiveIn(s.ctx, who, first)) continue;
+          const again = ask(s, who, occasion);
+          expect(again.answer?.stance).toBe("truth");
+          expect(again.effects.join(" ")).toMatch(/gibt nach/);
+          broke++;
+        }
+      }
+    }
+    expect(broke).toBeGreaterThan(0);
+  });
+
+  it("lässt auf eine Gegenfrage antworten: ehrlich gibt Geduld, die Gegenfrage ist eine Frage", () => {
+    let replied = 0;
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 3);
+        for (const occasion of ["whereabouts", "about_victim", "own_secret"] as const) {
+          const e = ask(s, who, occasion);
+          if (!canReply(s, who)) continue;
+          expect(e.answer?.stance).toBe("deflect");
+          expect(e.text).toMatch(/\?/);
+          const before = s.patience.get(who)!;
+          const r = act(s, { kind: "reply", who, how: "ehrlich" });
+          expect(s.patience.get(who)).toBe(Math.min(s.maxPatience.get(who)!, before + 1));
+          expect(r.answer?.stance).not.toBe("deflect");
+          expect(canReply(s, who)).toBe(false);
+          // Zweimal antworten geht nicht.
+          expect(act(s, { kind: "reply", who, how: "ehrlich" }).text).toMatch(/keine Gegenfrage/);
+          replied++;
+        }
+      }
+    }
+    expect(replied).toBeGreaterThan(0);
+    const actions: Action[] = [{ kind: "reply", who: "villager:edith-scrope", how: "bestimmt" }];
+    expect(encodeActions(actions)).toBe("q:edith-scrope:bestimmt");
+    expect(decodeActions("q:edith-scrope:bestimmt,q:edith-scrope:quatsch")).toEqual(actions);
+  });
+
+  it("mischt kein Sie in ein Gespräch, in dem der Ermittler du sagt", () => {
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const r of s.reactions.values()) for (const a of r.answers) if (a.blockId?.startsWith("figur.")) expect(formalAddress(a.text, true)).toBe(false);
+    }
   });
 });

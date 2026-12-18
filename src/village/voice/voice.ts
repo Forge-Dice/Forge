@@ -1,5 +1,5 @@
 import type { Genus, Villager } from "../register.ts";
-import { FEELINGS, placeholdersOf, type Bank, type Block, type Feeling, type Occasion, type Placeholder, type VictimKind } from "./blocks.ts";
+import { FEELINGS, placeholdersOf, QUESTION_OCCASIONS, type Bank, type Block, type Feeling, type Occasion, type Placeholder, type Toward, type VictimKind } from "./blocks.ts";
 
 // Stimmfilter (voice filter): picks a text block that fits the moment and the speaker, fills it
 // with the released facts and puts the speaker's voice on it. Deterministic for a given rng.
@@ -16,6 +16,10 @@ export type BlockQuery = {
   readonly victimForm: Genus | null;
   /** The secret this moment is about (exposed or asked about), if any. */
   readonly secret?: string | undefined;
+  /** about_person: how the speaker means to speak of the person. */
+  readonly toward?: Toward | undefined;
+  /** Only lines that end in a question (a counter-question the investigator can answer). */
+  readonly question?: boolean | undefined;
 };
 
 /** If no block fits a feeling, the engine tries these neighbours before giving up. */
@@ -52,9 +56,27 @@ export function timeAs(speaker: Villager, minutes: number): string {
   return `kurz vor ${next}`;
 }
 
+const QUESTIONS: readonly string[] = QUESTION_OCCASIONS;
+
+/**
+ * Whether a line addresses the investigator with „Sie“. The investigator says „du“ to everyone and
+ * the bank answers in kind, so such a line would switch between Sie and du in one talk.
+ * Only forms mid-sentence count (at the start of a sentence „Sie“ and „Ihnen“ may mean she or them).
+ */
+export function formalAddress(text: string, signature = false): boolean {
+  // Signatursätze reden fast nie über eine „sie“ am Satzanfang; dort zählt jedes „Sie“ und „Ihnen“.
+  if (signature && /(^|[.!?…:„"]\s*)(Sie|Ihnen)\s+\p{Ll}/u.test(text)) return true;
+  return /[^.!?…:„"\s]\s+(Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)\b/.test(text);
+}
+
 function fits(b: Block, q: BlockQuery, speaker: Villager, facts: Facts, feeling: Feeling): boolean {
   if (b.feeling !== "*" && b.feeling !== feeling) return false;
   if (b.stance !== "*" && b.stance !== q.stance) return false;
+  // Ein Satz für jede Haltung weicht in Wahrheit aus: auf eine Frage zählt er nie als Wahrheit oder Lüge.
+  if (b.stance === "*" && QUESTIONS.includes(q.occasion) && (q.stance === "truth" || q.stance === "lie")) return false;
+  if (b.toward !== undefined && q.toward !== undefined && b.toward !== q.toward) return false;
+  if (formalAddress(b.text, b.villager !== undefined)) return false;
+  if (q.question === true && !/\?[“”"»!]*\s*$/.test(b.text)) return false;
   if (b.villager !== undefined && b.villager !== speaker.id) return false;
   if (b.temperament !== undefined && !b.temperament.includes(speaker.temperament)) return false;
   if (b.victimKind !== undefined && !b.victimKind.includes(q.victimKind)) return false;
@@ -86,8 +108,9 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
   const near = [q.feeling, ...NEIGHBOURS[q.feeling]];
   const cell = (feeling: Feeling) => bank.byCell.get(`${q.occasion}|${feeling}`) ?? [];
   const take = (from: readonly Block[], feeling: Feeling) => {
-    const b = weightedPick(rng, from.map((x) => [x, x.weight * (x.feeling === feeling ? 3 : 1) * (x.stance === q.stance ? 2 : 1)] as const));
+    const b = weightedPick(rng, from.map((x) => [x, x.weight * (x.feeling === feeling ? 3 : 1) * (x.stance === q.stance ? 2 : 1) * (q.toward !== undefined && x.toward === q.toward ? 3 : 1)] as const));
     used.add(`${speaker.id}|${b.id}`);
+    used.add(`*|${b.id}`);
     return b;
   };
   // Erst die eigene Stimme: ein Signatursatz der Person zum selben oder einem benachbarten Gefühl,
@@ -101,7 +124,8 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
   }
   for (const allowUsed of [false, true]) {
     for (const feeling of [...near, ...FEELINGS.filter((f) => f !== q.feeling && !NEIGHBOURS[q.feeling].includes(f))]) {
-      const fitting = cell(feeling).filter((b) => fits(b, q, speaker, facts, feeling) && (allowUsed || !used.has(`${speaker.id}|${b.id}`)));
+      // Erst Sätze, die in diesem Fall noch niemand gesagt hat: zwei Leute sollen nicht dieselbe Formel benutzen.
+      const fitting = cell(feeling).filter((b) => fits(b, q, speaker, facts, feeling) && (allowUsed || (!used.has(`${speaker.id}|${b.id}`) && !used.has(`*|${b.id}`))));
       if (fitting.length === 0) continue;
       const own = fitting.filter((b) => b.villager === speaker.id);
       return take(own.length > 0 && rng() < 0.7 ? own : fitting, feeling);

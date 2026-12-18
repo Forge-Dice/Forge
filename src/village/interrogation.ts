@@ -1,6 +1,6 @@
 import type { Cast } from "./casting.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
-import { opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
+import { canGiveIn, opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
 import type { Bank, Occasion } from "./voice/blocks.ts";
 import { nameAs } from "./voice/voice.ts";
 
@@ -26,10 +26,32 @@ export type Leverage = {
 };
 
 /** `about`: for about_person, whom the question is about (missing = whoever the person names on their own). */
-export type Action = { readonly kind: "ask"; readonly who: string; readonly occasion: Occasion; readonly about?: string } | { readonly kind: "press"; readonly who: string; readonly leverage: number };
+export type Action =
+  | { readonly kind: "ask"; readonly who: string; readonly occasion: Occasion; readonly about?: string }
+  | { readonly kind: "press"; readonly who: string; readonly leverage: number }
+  /** Answer the person's counter-question: honestly, firmly ("Ich stelle hier die Fragen") or wave it off. */
+  | { readonly kind: "reply"; readonly who: string; readonly how: ReplyHow };
 
-/** `answer`: the answer that was given, with the block it was said in (asking again picks a new one). */
-export type LogEntry = { readonly action: Action; readonly who: string; readonly text: string; readonly effects: readonly string[]; readonly answer?: Answer };
+export const REPLIES = ["ehrlich", "bestimmt", "abwinken"] as const;
+export type ReplyHow = (typeof REPLIES)[number];
+/** What the investigator says, and what the button promises. */
+export const REPLY_DE: Readonly<Record<ReplyHow, { readonly label: string; readonly say: string }>> = {
+  ehrlich: { label: "Ehrlich antworten (+1 Geduld)", say: "Du antwortest ehrlich auf die Gegenfrage." },
+  bestimmt: { label: "„Ich stelle hier die Fragen.“ (−1 Geduld)", say: "Ich stelle hier die Fragen." },
+  abwinken: { label: "Abwinken", say: "Du gehst nicht darauf ein." },
+};
+
+/**
+ * `answer`: the answer that was given, with the block it was said in (asking again picks a new one).
+ * `closing`: the line the person ends the conversation with when patience runs out; a line of its
+ * own, never glued to the answer.
+ */
+export type LogEntry = { readonly action: Action; readonly who: string; readonly text: string; readonly effects: readonly string[]; readonly answer?: Answer; readonly closing?: string };
+
+/** Answer and closing line as one text, for views that show a talk as plain lines. */
+export function fullText(e: { readonly text: string; readonly closing?: string | undefined }): string {
+  return e.closing === undefined ? e.text : `${e.text} ${e.closing}`;
+}
 
 export type InterrogationState = {
   readonly cast: Cast;
@@ -46,6 +68,10 @@ export type InterrogationState = {
   readonly log: LogEntry[];
   /** Answers to "Was hältst du von X?" about people the person would not name on their own, `who|about`. */
   readonly opinions: Map<string, Answer>;
+  /** The latest answer per question key once a person gave in on asking again (Nachhaken). */
+  readonly given: Map<string, Answer>;
+  /** Per person: their last answer was a counter-question the investigator can still reply to. */
+  readonly pending: Map<string, { readonly key: string; readonly answer: Answer }>;
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -80,6 +106,8 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     confessed: new Set(),
     log: [],
     opinions: new Map(),
+    given: new Map(),
+    pending: new Map(),
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -108,7 +136,7 @@ function spend(s: InterrogationState, who: string, cost: number, effects: string
 }
 
 function answerOf(s: InterrogationState, who: string, occasion: Occasion): Answer | undefined {
-  return s.reactions.get(who)?.answers.find((a) => a.occasion === occasion);
+  return s.given.get(`${who}|${occasion}`) ?? s.reactions.get(who)?.answers.find((a) => a.occasion === occasion);
 }
 
 /** Small deterministic stream for one moment, so new lines do not shift the dice of later pressure. */
@@ -150,25 +178,88 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   // Die Begrüßung kostet keine Geduld und liefert nichts; wer schon begrüßt ist, nickt nur.
   if (occasion === "greeting") return { action, who, text: repeat ? `${v.name} sieht dich wieder an. „Noch was?“` : a.text, effects, answer: a };
 
+  if (repeat) a = s.given.get(key) ?? a;
   // Druckmittel aus der Antwort.
-  if (!repeat && a.about !== undefined) {
-    const about = a.about;
-    if (occasion === "suspicion" && about.suspect !== undefined && a.stance !== "evade" && a.stance !== "refuse" && a.stance !== "feign") {
-      addLeverage(s, { against: about.suspect, from: who, kind: "accusation", text: `${v.name} beschuldigt ${person(s, about.suspect).name}.`, true: isCulprit(s, about.suspect) }, effects);
+  if (!repeat) leverageFrom(s, who, occasion, a, effects);
+  // Nachhaken: dieselbe Aussage, andere Worte aus der Textbank. Wer nur ausgewichen ist und nichts
+  // zu verbergen hat, gibt nach und sagt jetzt, was er weiß.
+  let said = a;
+  if (repeat) {
+    const giveIn = canGiveIn(s.ctx, who, a);
+    said = rephrase(s.ctx, v, a, momentRng(s, "nochmal", key), giveIn ? "truth" : undefined);
+    if (giveIn && said.stance === "truth") {
+      s.given.set(key, said);
+      effects.push(`${v.name} gibt nach und antwortet doch.`);
+      leverageFrom(s, who, occasion, said, effects);
     }
-    if (occasion === "about_person" && about.person !== undefined && a.stance === "truth") {
-      const target = person(s, about.person);
-      const secret = target.secrets.find((x) => !x.exposed && !s.exposed.has(`${target.id}#${x.id}`) && (x.knownBy as readonly string[]).includes(who));
-      if (secret !== undefined) {
-        addLeverage(s, { against: target.id, from: who, kind: "secret", text: `${v.name} deutet an, was ${target.name} verbirgt: ${secret.text}`, true: true, secretId: secret.id }, effects);
-      }
-    }
-    if (occasion === "whereabouts") checkAlibis(s, effects);
+  } else if (a.stance !== null && DODGE_NOTE[a.stance] !== undefined) {
+    effects.push(`${v.name} ${DODGE_NOTE[a.stance]}${canGiveIn(s.ctx, who, a) ? " Nachhaken lohnt sich vielleicht." : ""}`);
   }
-  // Nachhaken: dieselbe Aussage, andere Worte aus der Textbank.
-  const said = repeat ? rephrase(s.ctx, v, a, momentRng(s, "nochmal", key)) : a;
   const closing = spend(s, who, repeat ? COST.repeat : COST.ask, effects);
-  return { action, who, text: closing === null ? said.text : `${said.text} … ${closing}`, effects, answer: said };
+  if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
+  return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
+}
+
+/** Whether the person's last line is a counter-question the investigator can answer. */
+export function canReply(s: InterrogationState, who: string): boolean {
+  return s.pending.has(who) && !s.closed.has(who);
+}
+
+/**
+ * Answer a counter-question. Honestly: the person warms up (+1 patience) and answers, or at least
+ * says something if they have a reason to hide it. Firmly: costs patience, but forces a statement,
+ * which from someone with something to hide is a lie. Waving it off changes nothing.
+ */
+function reply(s: InterrogationState, who: string, how: ReplyHow): LogEntry {
+  const action: Action = { kind: "reply", who, how };
+  const v = person(s, who);
+  const effects: string[] = [];
+  const pend = s.pending.get(who);
+  if (s.closed.has(who)) return { action, who, text: "(schweigt)", effects: [`${v.name} redet nicht mehr mit dir.`] };
+  if (pend === undefined) return { action, who, text: "(da ist keine Gegenfrage offen)", effects };
+  s.pending.delete(who);
+  if (how === "abwinken") return { action, who, text: `${v.name} lässt die Frage fallen.`, effects };
+  const a = pend.answer;
+  const honest = canGiveIn(s.ctx, who, a);
+  const to = honest ? "truth" : how === "bestimmt" && (a.occasion === "about_person" || a.occasion === "about_victim" || a.occasion === "own_secret") ? "lie" : "evade";
+  if (how === "ehrlich") {
+    const max = s.maxPatience.get(who) ?? 1;
+    s.patience.set(who, Math.min(max, (s.patience.get(who) ?? 0) + 1));
+    effects.push(`Deine ehrliche Antwort stimmt ${v.name} milder.`);
+  }
+  const said = rephrase(s.ctx, v, a, momentRng(s, "antwort", who, how), to);
+  if (said.stance === "truth") {
+    s.given.set(pend.key, said);
+    leverageFrom(s, who, a.occasion, said, effects);
+  } else if (said.stance === "evade") effects.push(`${v.name} weicht trotzdem aus.`);
+  const closing = how === "bestimmt" ? spend(s, who, COST.press, effects) : null;
+  return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
+}
+
+/** What the player sees when someone does not answer the question; a lie is never marked. */
+const DODGE_NOTE: Partial<Record<string, string>> = {
+  evade: "weicht der Frage aus.",
+  refuse: "will dazu nichts sagen.",
+  deflect: "dreht die Frage um, statt zu antworten.",
+  feign: "stellt sich unwissend.",
+};
+
+/** Leverage from what one answer says: an accusation, a hinted secret, an alibi that does not hold. */
+function leverageFrom(s: InterrogationState, who: string, occasion: Occasion, a: Answer, effects: string[]): void {
+  if (a.about === undefined) return;
+  const v = person(s, who);
+  const about = a.about;
+  if (occasion === "suspicion" && about.suspect !== undefined && a.stance !== "evade" && a.stance !== "refuse" && a.stance !== "feign") {
+    addLeverage(s, { against: about.suspect, from: who, kind: "accusation", text: `${v.name} beschuldigt ${person(s, about.suspect).name}.`, true: isCulprit(s, about.suspect) }, effects);
+  }
+  if (occasion === "about_person" && about.person !== undefined && a.stance === "truth") {
+    const target = person(s, about.person);
+    const secret = target.secrets.find((x) => !x.exposed && !s.exposed.has(`${target.id}#${x.id}`) && (x.knownBy as readonly string[]).includes(who));
+    if (secret !== undefined) {
+      addLeverage(s, { against: target.id, from: who, kind: "secret", text: `${v.name} deutet an, was ${target.name} verbirgt: ${secret.text}`, true: true, secretId: secret.id }, effects);
+    }
+  }
+  if (occasion === "whereabouts") checkAlibis(s, effects);
 }
 
 /** An alibi breaks when the named witness says something else about the same evening. */
@@ -205,7 +296,7 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
     effects.push(`Das Druckmittel war falsch. ${person(s, lev.from).name} hat dir etwas aufgebunden.`);
     addLeverage(s, { against: lev.from, from: who, kind: "lie", text: `${person(s, lev.from).name} hat ${v.name} falsch beschuldigt.`, true: true }, effects);
     const closing = spend(s, who, COST.wrongPress, effects);
-    return { action, who, text: closing === null ? line : `${line} … ${closing}`, effects };
+    return { action, who, text: line, effects, ...(closing !== null ? { closing } : {}) };
   }
 
   const response = v.pressureResponse;
@@ -242,11 +333,12 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
     if (culprit) effects.push("Wer flieht, hat etwas zu verbergen.");
   }
   const closing = s.closed.has(who) ? null : spend(s, who, COST.press, effects);
-  return { action, who, text: closing === null ? text : `${text} … ${closing}`, effects };
+  return { action, who, text, effects, ...(closing !== null ? { closing } : {}) };
 }
 
 export function act(s: InterrogationState, action: Action): LogEntry {
-  const entry = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about) : press(s, action.who, action.leverage);
+  if (action.kind !== "reply") s.pending.delete(action.who);
+  const entry = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about) : action.kind === "press" ? press(s, action.who, action.leverage) : reply(s, action.who, action.how);
   s.log.push(entry);
   return entry;
 }
@@ -259,24 +351,25 @@ export function replay(village: VillageState, cast: Cast, bank: Bank, actions: r
 }
 
 /**
- * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>` and `p:<slug>:<leverage>` (the villager
+ * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>`, `p:<slug>:<leverage>` and `q:<slug>:<reply>` (the villager
  * id without `villager:`), joined by commas. Unknown or malformed parts are dropped.
  */
 export function encodeActions(actions: readonly Action[]): string {
   const slug = (id: string) => id.replace(/^villager:/, "");
-  return actions.map((a) => (a.kind === "ask" ? `a:${slug(a.who)}:${a.occasion}${a.about !== undefined ? `:${slug(a.about)}` : ""}` : `p:${slug(a.who)}:${a.leverage}`)).join(",");
+  return actions.map((a) => (a.kind === "ask" ? `a:${slug(a.who)}:${a.occasion}${a.about !== undefined ? `:${slug(a.about)}` : ""}` : a.kind === "press" ? `p:${slug(a.who)}:${a.leverage}` : `q:${slug(a.who)}:${a.how}`)).join(",");
 }
 
 export function decodeActions(raw: string, max = 200): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    const m = /^([ap]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
+    const m = /^([apq]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
     if (m === null) continue;
     const [, kind, slug, rest, about] = m as unknown as [string, string, string, string, string | undefined];
     const who = `villager:${slug}`;
     if (kind === "a" && about !== undefined && rest === "about_person") out.push({ kind: "ask", who, occasion: "about_person", about: `villager:${about}` });
     else if (kind === "a" && about === undefined && (rest === "greeting" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
     else if (kind === "p" && /^[0-9]+$/.test(rest)) out.push({ kind: "press", who, leverage: Number(rest) });
+    else if (kind === "q" && about === undefined && (REPLIES as readonly string[]).includes(rest)) out.push({ kind: "reply", who, how: rest as ReplyHow });
   }
   return out;
 }

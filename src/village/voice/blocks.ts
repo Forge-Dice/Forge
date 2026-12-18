@@ -50,6 +50,10 @@ export const STANCE_DE: Readonly<Record<Stance, string>> = {
   feign: "Unwissen vortäuschen",
 };
 
+/** about_person: how the line speaks of the person. warm = mag die Person, cold = mag sie nicht, neutral = weder noch. */
+export const TOWARDS = ["warm", "cold", "neutral"] as const;
+export type Toward = (typeof TOWARDS)[number];
+
 export const VICTIM_KINDS = ["human", "animal", "object", "place"] as const;
 export type VictimKind = (typeof VICTIM_KINDS)[number];
 
@@ -114,6 +118,8 @@ export const BlockSchema = z.strictObject({
   secret: z.string().regex(/^[a-z0-9][a-z0-9_-]{0,63}$/).optional(),
   /** Signature line (Signatursatz): only this villager says it, and prefers it over the shared bank. */
   villager: z.string().regex(/^villager:[a-z0-9][a-z0-9_-]{0,63}$/).optional(),
+  /** about_person only: whether the line speaks warmly, coldly or neutrally of {Person}; missing = fits any. */
+  toward: z.enum(TOWARDS).optional(),
   /** Relative weight when several blocks fit; default 1. */
   weight: z.number().positive().max(10).default(1),
 });
