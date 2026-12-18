@@ -1,4 +1,4 @@
-# Auftrag 09: Der Ermittler redet mit (GPT Work)
+# Auftrag 10: Der Ermittler redet mit (GPT Work)
 
 Seb will, dass der Ermittler nicht mehr trocken eine Frage nach der anderen abliest. Die Engine kann das seit diesem Stand:
 

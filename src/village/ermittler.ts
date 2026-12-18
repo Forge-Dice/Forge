@@ -10,7 +10,7 @@ import { tidy } from "./voice/voice.ts";
 // hängt an der Person: an ihrem Temperament und an dem, was sie gerade fühlt. Die Leute sind in
 // jedem Run dieselben, also lernt man sie kennen.
 //
-// Die Texte stehen in content/stimmen/ermittler/zeilen.json (GPT Work erweitert sie, Auftrag 09).
+// Die Texte stehen in content/stimmen/ermittler/zeilen.json (GPT Work erweitert sie, Auftrag 10).
 
 export const OPEN_TONES = ["amtlich", "freundlich", "mitfuehlend", "locker", "schroff"] as const;
 export type OpenTone = (typeof OPEN_TONES)[number];
