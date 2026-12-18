@@ -116,3 +116,55 @@ describe("interrogation", () => {
     expect((await handler("GET", "/dorf/run?seed=3", async () => null)).body).toContain("/dorf/verhoer?seed=3");
   });
 });
+
+describe("Textbank im Verhör", () => {
+  it("Nachhaken sagt dasselbe mit anderen Worten", () => {
+    let changed = 0;
+    let total = 0;
+    for (const c of cases.slice(0, 10)) {
+      const s = fresh(c);
+      for (const [who, r] of s.reactions) {
+        s.patience.set(who, 99);
+        const a = r.answers.find((x) => x.occasion === "about_victim" || x.occasion === "whereabouts");
+        if (a === undefined || a.blockId === "standardluege") continue;
+        const first = act(s, { kind: "ask", who, occasion: a.occasion });
+        const second = act(s, { kind: "ask", who, occasion: a.occasion });
+        expect(second.answer?.stance).toBe(first.answer?.stance);
+        expect(second.answer?.facts).toEqual(first.answer?.facts);
+        total++;
+        if (second.text !== first.text) changed++;
+      }
+    }
+    expect(total).toBeGreaterThan(20);
+    expect(changed / total).toBeGreaterThan(0.9);
+  });
+
+  it("fragt jede Person nach jeder anderen Person des Falls", () => {
+    const c = cases.find((x) => x.cast.participants.filter((p) => p.role !== "victim").length >= 4)!;
+    const s = fresh(c);
+    const [who] = [...s.reactions.keys()].filter((id) => c.cast.participants.find((p) => p.id === id)?.role !== "victim");
+    s.patience.set(who!, 99);
+    const others = c.cast.participants.filter((p) => p.id !== who && p.role !== "victim").map((p) => p.id);
+    const texts = new Set<string>();
+    for (const t of others) {
+      const e = act(s, { kind: "ask", who: who!, occasion: "about_person", about: t });
+      expect(e.answer?.about?.person).toBe(t);
+      expect(e.text).not.toMatch(/kein Baustein/);
+      texts.add(e.text);
+    }
+    expect(texts.size).toBe(others.length);
+    // Das zweite Mal über dieselbe Person ist Nachhaken, nicht eine neue Frage.
+    const before = s.patience.get(who!)!;
+    act(s, { kind: "ask", who: who!, occasion: "about_person", about: others[0]! });
+    expect(s.patience.get(who!)).toBe(before - COST.repeat);
+    // Über sich selbst oder das Opfer gibt es nichts.
+    expect(act(s, { kind: "ask", who: who!, occasion: "about_person", about: who! }).text).toMatch(/nichts sagen/);
+  });
+
+  it("schreibt die Frage nach einer bestimmten Person in den Link", () => {
+    const actions: Action[] = [{ kind: "ask", who: "villager:edith-scrope", occasion: "about_person", about: "villager:nell-bunce" }, { kind: "ask", who: "villager:edith-scrope", occasion: "about_person" }];
+    expect(encodeActions(actions)).toBe("a:edith-scrope:about_person:nell-bunce,a:edith-scrope:about_person");
+    expect(decodeActions(encodeActions(actions))).toEqual(actions);
+    expect(decodeActions("a:edith-scrope:whereabouts:nell-bunce")).toEqual([]);
+  });
+});

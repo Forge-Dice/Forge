@@ -949,7 +949,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
       effects.push(`Dir fällt etwas auf: ${sign.charAt(0).toLowerCase()}${sign.slice(1)}`);
     }
     // Wen die Antwort nennt, steht danach im Notizbuch.
-    const ans = action.kind === "ask" ? s.verhoer.reactions.get(action.who)?.answers.find((a) => a.occasion === action.occasion) : undefined;
+    const ans = action.kind === "ask" ? r.answer : undefined;
     const named = [ans?.about?.suspect, ans?.about?.person, ans?.about?.witness].filter((x): x is string => x !== undefined);
     const lev = s.verhoer.leverage.filter((l) => r.effects.some((f) => f.includes(l.text))).flatMap((l) => [l.against, l.from]);
     learn(s, [...named, ...lev], effects);

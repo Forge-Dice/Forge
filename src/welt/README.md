@@ -1,7 +1,7 @@
 # Weltkarte (Hagsend)
 
 Begehbare Karte für Hagsend: Phaser 3 + Vite, eigene Seite neben dem Fall-Tester (Pages: `/welt/`).
-Getrennt vom Fallsystem (`src/village`, `src/play`); die Verbindung (Gespräche, Spuren, Orte der Fälle) kommt später.
+Fall-Logik, Verhör und Textbank kommen unverändert aus `src/village`; die Karte zeigt Fälle, Spuren und Gespräche.
 
 - `npm run welt`: lokal starten. `npm run build:welt`: nach `dist/welt` bauen.
 - URL-Parameter: `?zeit=400` (Startzeit in Sekunden, ab 300 ist Nacht), `?debug` (Kollisionen zeigen), `?ohneIntro`.
@@ -23,6 +23,11 @@ Getrennt vom Fallsystem (`src/village`, `src/play`); die Verbindung (Gespräche,
   Taverne, Mühle/Schuldbuch, Kirche/Kirchenbuch, Leichenhalle/Totennacht, Weg zum Tatort). Tote und Verschwundene
   laufen nicht mehr herum; die Leiche liegt am Tatort. Der Wachtmeister gibt den Fall, mit Link zum Tester.
 - Vite-Plugin `virtual:hagsend`: das Dorfregister wie `src/village/hagsend.ts` es lädt.
+- `gespraech.js`: Ansprechen öffnet ein Gespräch. Wer zum Fall gehört, wird mit der Verhör-Engine des Fall-Testers befragt
+  (dieselben Antworten, Geduld, Nachhaken mit neuen Worten, „Was hältst du von …?“ über bekannte Namen, Druckmittel).
+  Alle anderen grüßen mit einem Satz aus der Textbank, jedes Mal einem anderen. Die Textbank (`content/stimmen`) liegt als
+  `stimmen.json` neben der Seite (Vite-Plugin `stimmen`, ~29 MB, gzip ~4,7 MB) und wird beim ersten Ansprechen geladen.
+- Konsole/Tests: `window.__hagsend` (`ui`, `fall`, `dorf`).
 
 ## Was aus Nebelakten stammt
 
