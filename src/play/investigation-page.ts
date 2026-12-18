@@ -312,8 +312,8 @@ ${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}
     } else {
       const known = t.readBy.filter((id) => s.known.has(id));
       const others = t.readBy.filter((id) => !s.known.has(id));
-      const readers = [...known, ...others].slice(0, 6);
-      body = `<p class="meta">Was heißt das? Frag jemanden vom Fach (1 Std.):</p><div class="acts">${readers.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `${name(id)} fragen (${byId.get(id)?.trade ?? "kennt sich aus"})`)).join("")}${t.readBy.length > readers.length ? `<span class="muted">… und ${t.readBy.length - readers.length} weitere</span>` : ""}</div>`;
+      const readers = [...known, ...others];
+      body = `<p class="meta">Was heißt das? Frag jemanden vom Fach (1 Std.):</p><div class="acts">${readers.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `${name(id)} fragen (${byId.get(id)?.trade ?? "kennt sich aus"})`)).join("")}</div>`;
     }
     return `<div class="trace k-${t.kind}${fresh.has(t.id) ? " new" : ""}"><span class="k"><span class="ico" aria-hidden="true">${KIND_ICON[t.kind]}</span>${escape(KIND_DE[t.kind])} · ${escape(s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place)} · ${time(s.found.get(t.id)!)}${fresh.has(t.id) ? '<span class="fresh">neu</span>' : ""}</span><p class="txt">${escape(t.text)}</p>${body}</div>`;
   };
