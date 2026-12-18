@@ -8,18 +8,25 @@ import { reopenable, replayDesk } from "../src/village/akte.ts";
 import { caseRecord } from "../src/village/meta.ts";
 import { createWebHandler } from "../src/play/web.ts";
 
-// Seed 9 (kleines Dorf): Der Rivale hängt im ersten Fall Susannah Tredwell, der Täter ist Lawrence Jopling.
+// Seed 23: beide ersten Fälle sind überschaubar (Rivale am zweiten Abend); im ersten hängt er einen Unschuldigen.
 const bank = defaultBank();
-const seed = 9;
+const seed = 23;
 const run = generateRun(hagsend(), seed, { bank });
 const cal = runCalendar(seed, run.cases.length);
 const opts = (i: number) => ({ runDay: cal.startDays[i - 1] ?? 0, moonAge: cal.moonAge, rival: "Silas Fenwick" });
 const sleep3: Action[] = [{ kind: "wait", until: "sleep" }, { kind: "wait", until: "sleep" }, { kind: "wait", until: "sleep" }];
+// Herumfragen, bis alle Beteiligten (auch der Täter) im Notizbuch stehen.
+const scouts: Action[] = Array.from({ length: 10 }, () => ({ kind: "scout" as const }));
 const caseOne = () => replayInvestigation(run.cases[0]!.before, run.cases[0]!.cast, bank, sleep3, opts(1));
 const lead = run.cases[0]!.cast.participants.find((p) => p.role === "culprit" && p.culpritRole === "direct_actor")!.id;
 const caseTwo = (prev: ReturnType<typeof caseOne>) => startInvestigation(run.cases[1]!.before, run.cases[1]!.cast, bank, { ...opts(2), carry: carryOut(prev) });
 
 describe("alte Akte nach Fehlurteil des Rivalen", () => {
+  it("seed 23 has two simple cases, so the rival comes on the second evening", () => {
+    expect(caseOne().rivalEvening).toBe(1);
+    expect(caseTwo(caseOne()).rivalEvening).toBe(1);
+  });
+
   it("the rival's innocent is dead in the next case, and the file can be taken up again", () => {
     const one = caseOne();
     expect(one.ended?.kind).toBe("rival");
@@ -49,7 +56,7 @@ describe("alte Akte nach Fehlurteil des Rivalen", () => {
   it("convicting the real culprit sets the verdict right and travels on", () => {
     const one = caseOne();
     const hanged = one.ended!.rivalHanged!;
-    const desk = replayDesk(caseTwo(one), one, [{ kind: "file", open: true }, { kind: "scout" }, { kind: "scout" }, { kind: "scout" }, { kind: "accuse", who: lead, church: false }]);
+    const desk = replayDesk(caseTwo(one), one, [{ kind: "file", open: true }, ...scouts, { kind: "accuse", who: lead, church: false }]);
     const old = desk.old!;
     expect(old.ended?.verdict?.right).toBe(true);
     expect(old.log.at(-1)!.effects.join(" ")).toContain("hebt das Urteil");
@@ -63,7 +70,7 @@ describe("alte Akte nach Fehlurteil des Rivalen", () => {
     expect(rec.innocentDied).toBe(true);
     expect(rec.right).toBe(true);
     // Die alte Akte lässt sich danach nicht noch einmal öffnen.
-    const again = replayDesk(caseTwo(caseOne()), caseOne(), [{ kind: "file", open: true }, { kind: "scout" }, { kind: "scout" }, { kind: "scout" }, { kind: "accuse", who: lead, church: false }, { kind: "file", open: true }]);
+    const again = replayDesk(caseTwo(caseOne()), caseOne(), [{ kind: "file", open: true }, ...scouts, { kind: "accuse", who: lead, church: false }, { kind: "file", open: true }]);
     expect(again.focus).toBe("current");
   });
 
