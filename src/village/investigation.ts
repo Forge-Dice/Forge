@@ -50,7 +50,7 @@ export type Action =
   /** Brew and drink the first potion: enter a path (from the third case on). */
   | { readonly kind: "path"; readonly path: PathId };
 
-export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult; /** The answer is one of the person's own signature lines. */ readonly ownVoice?: boolean };
+export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult; /** The answer is one of the person's own signature lines. */ readonly ownVoice?: boolean; /** The line the person ends the talk with (patience gone), shown on its own. */ readonly closing?: string };
 
 /** What one case of a run leaves for the next (Folgen über Fälle hinweg). */
 export type Carry = {
@@ -716,8 +716,12 @@ function read(s: InvestigationState, traceId: string, readerId: string, effects:
   if (t.feature.startsWith("sect:")) s.sectsKnown.add(t.feature);
   if (names.some((id) => isCulprit(s, id))) s.heat++; // wer herumfragt, wessen Spur das ist, warnt ihn
   learn(s, names, effects);
-  const who = names.map((id) => person(s, id).name);
-  return `${text}${who.length > 0 ? ` „Da fallen mir ein: ${who.join(", ")}.“` : ""}`;
+  // Wer selbst zu den Genannten gehört, sagt das offen, statt sich in der Liste mitzuzählen.
+  const self = names.includes(readerId);
+  const who = names.filter((id) => id !== readerId).map((id) => person(s, id).name);
+  const list = who.length > 0 ? `Da fallen mir ein: ${who.join(", ")}.` : "";
+  const own = self ? (who.length > 0 ? " Und ich selbst, das sag ich dir lieber gleich." : "Das trifft auf mich selbst zu, das sag ich dir lieber gleich.") : "";
+  return `${text}${list !== "" || own !== "" ? ` „${list}${own}“` : ""}`;
 }
 
 function seen(s: InvestigationState, effects: string[]): void {
@@ -927,7 +931,7 @@ export function step(s: InvestigationState, action: Action): Entry {
 function stepCore(s: InvestigationState, action: Action): Entry {
   const t0 = s.t;
   // Ein Gespräch dauert, solange man mit derselben Person redet; jede andere Handlung beendet es.
-  const partner = action.kind === "ask" || action.kind === "press" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "read" ? action.reader : action.kind === "sell" ? s.talkingTo : null;
+  const partner = action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "read" ? action.reader : action.kind === "sell" ? s.talkingTo : null;
   if (action.kind !== "sell") s.talkingTo = partner !== null && s.known.has(partner) && s.verhoer.reactions.has(partner) && !s.dead.has(partner) ? partner : null;
   const effects: string[] = [];
   const done = (text: string, who?: string): Entry => {
@@ -936,7 +940,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     return e;
   };
   if (s.ended !== null) return done("(der Fall ist vorbei)");
-  if (action.kind === "ask" || action.kind === "press") {
+  if (action.kind === "ask" || action.kind === "press" || action.kind === "reply") {
     if (!s.known.has(action.who)) return done("(diese Person kennst du noch nicht)");
     if (s.dead.has(action.who)) return done("(tot)", action.who);
     const first = ![...s.verhoer.asked].some((k) => k.startsWith(`${action.who}|`));
@@ -949,7 +953,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
       effects.push(`Dir fällt etwas auf: ${sign.charAt(0).toLowerCase()}${sign.slice(1)}`);
     }
     // Wen die Antwort nennt, steht danach im Notizbuch.
-    const ans = action.kind === "ask" ? r.answer : undefined;
+    const ans = action.kind === "ask" || action.kind === "reply" ? r.answer : undefined;
     const named = [ans?.about?.suspect, ans?.about?.person, ans?.about?.witness].filter((x): x is string => x !== undefined);
     const lev = s.verhoer.leverage.filter((l) => r.effects.some((f) => f.includes(l.text))).flatMap((l) => [l.against, l.from]);
     learn(s, [...named, ...lev], effects);
@@ -958,8 +962,10 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     const greeting = action.kind === "ask" && action.occasion === "greeting";
     if (greeting && first && s.path === "moor" && met.faction === "faction:moorleute") digest(s, effects);
     if (!greeting && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
-    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
-    const e = done(r.text, action.who);
+    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
+    const e0 = done(r.text, action.who);
+    const e: Entry = r.closing !== undefined ? { ...e0, closing: r.closing } : e0;
+    if (e !== e0) s.log[s.log.length - 1] = e;
     if (ans?.blockId?.startsWith("figur.") === true && !s.verhoer.closed.has(action.who)) {
       const own: Entry = { ...e, ownVoice: true };
       s.log[s.log.length - 1] = own;
@@ -1069,7 +1075,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
   const slug = (id: string) => id.replace(/^villager:/, "");
   return actions
     .map((a) => {
-      if (a.kind === "ask" || a.kind === "press") return encodeVerhoer([a]);
+      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply") return encodeVerhoer([a]);
       if (a.kind === "search") return `s:${a.place}`;
       if (a.kind === "read") return `r:${a.trace}:${slug(a.reader)}`;
       if (a.kind === "accuse") return `k:${slug(a.who)}${a.church ? ":kirche" : ""}`;
@@ -1093,7 +1099,7 @@ const PLACES: readonly PlaceId[] = ["tatort", "leiche", "nachlass", "taverne", "
 export function decodeInvestigation(raw: string, max = 300): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    if (/^[ap]:/.test(part)) {
+    if (/^[apq]:/.test(part)) {
       out.push(...decodeVerhoer(part, 1));
       continue;
     }

@@ -44,6 +44,14 @@ Beispiel:
 
 **Haltungen:** `truth` (sagt die Wahrheit), `lie` (lügt, als Behauptung formuliert), `evade` (weicht aus), `refuse` (verweigert), `deflect` (dreht um, lenkt auf jemand anderen oder auf den Ermittler), `feign` (tut unwissend).
 
+**Was eine Antwort sein muss (seit 2026-12-18):**
+
+- Eine Antwort beantwortet die Frage. Auf „Was hältst du von {Person}?“ sagt `truth` und `lie` etwas über {Person}: mag ich, mag ich nicht, trau ich nicht, ist fleißig. Ein Satz, der nur {Person} nennt und dann über etwas anderes redet, ist `evade`.
+- `deflect` bei allen Fragen außer `suspicion` ist eine **Gegenfrage** und endet mit „?“. Der Ermittler kann darauf antworten (ehrlich, bestimmt oder abwinken). Bei `suspicion` lenkt `deflect` auf {Verdaechtiger}.
+- Ein Signatursatz mit Haltung `*` zu einer Frage zählt im Spiel nur als Ausweichen, nie als Wahrheit oder Lüge. Echte Antworten bekommen ihre Haltung.
+- **Alle duzen den Ermittler.** Der Ermittler duzt jeden, also antwortet jeder mit „du“. Sätze mit „Sie“, „Ihnen“, „Ihr“ als Anrede werden im Spiel übersprungen (Prüfung: `FORMAL_ADDRESS`).
+- `toward` (nur `about_person`, freiwillig): `warm` (die sprechende Person mag {Person}), `cold` (mag sie nicht), `neutral`. Das Spiel wählt nach der echten Beziehung; bei einer Lüge dreht es um. Ohne `toward` passt der Satz zu jeder Beziehung, deshalb gilt: ein Satz ohne `toward` darf keine klare Zu- oder Abneigung zeigen.
+
 **Reaktionen** bei `pressured`: `confess`, `lie_again`, `rage`, `break_down`, `attack`, `flee`.
 
 ## Gefühle (`feeling`)

@@ -1,6 +1,6 @@
 import type { Cast, Participant } from "./casting.ts";
 import { genusOf, prng, type BondKind, type Genus, type VillageState, type Villager } from "./register.ts";
-import { type Bank, type Feeling, type Occasion, type Stance, type VictimKind } from "./voice/blocks.ts";
+import { type Bank, type Feeling, type Occasion, type Stance, type Toward, type VictimKind } from "./voice/blocks.ts";
 import { nameAs, pickBlock, renderBlock, timeAs, type Facts } from "./voice/voice.ts";
 
 // Reaktion (reaction): how one villager meets one case. Step 1 ("Was") works out what the person
@@ -33,6 +33,8 @@ export type Answer = {
   readonly about?: AnswerAbout | undefined;
   /** The facts the line was filled with; asking again says the same thing in other words. */
   readonly facts?: Facts | undefined;
+  /** about_person: whether the line speaks warmly or coldly of the person (a lie turns it round). */
+  readonly toward?: Toward | undefined;
 };
 
 export type AnswerAbout = { readonly suspect?: string; readonly person?: string; readonly witness?: string; readonly place?: string };
@@ -229,27 +231,58 @@ const HARM_DE = { killed: "der Tod", stolen: "der Diebstahl", desecrated: "die S
 /** Orte, die Leute als Alibi nennen; die Weltkarte braucht jeden davon (check:orte). */
 export const ELSEWHERE = ["in der Taverne", "am Bahnhof", "in der Kirche", "auf dem Friedhof", "am Moorrand", "an der Mühle", "im Bett", "auf dem Markt"];
 
-type Ask = { readonly occasion: Occasion; readonly stance: Stance | null; readonly facts: Facts; readonly truthful: boolean | null; readonly about?: AnswerAbout };
+type Ask = { readonly occasion: Occasion; readonly stance: Stance | null; readonly facts: Facts; readonly truthful: boolean | null; readonly about?: AnswerAbout; readonly toward?: Toward | undefined };
 
-function chooseStance(v: Villager, p: Participant, occasion: Occasion, feeling: Feeling, rng: () => number): Stance {
+function chooseStance(v: Villager, p: Participant, occasion: Occasion, feeling: Feeling, rng: () => number, target?: Villager, culprits: readonly Villager[] = []): Stance {
   const motive = p.lie?.motive ?? null;
   if (p.role === "culprit") {
     if (occasion === "whereabouts" || occasion === "own_secret") return "lie";
     if (occasion === "suspicion") return "deflect";
     if (occasion === "about_victim") return feeling === "glee" ? "truth" : rng() < 0.5 ? "feign" : "evade";
+    // Über einen Mittäter redet ein Täter schön.
+    if (occasion === "about_person" && target !== undefined && culprits.some((c) => c.id === target.id)) return "lie";
   }
   if (motive === "cover" && occasion === "whereabouts") return "lie";
   if (motive === "cover" && occasion === "suspicion") return "deflect";
+  // Wer jemanden deckt, lobt ihn, wenn man nach ihm fragt.
+  if (motive === "cover" && occasion === "about_person" && target !== undefined && culprits.some((c) => c.id === target.id) && closeness(v, target) > 0) return "lie";
   if (motive === "frame" && occasion === "suspicion") return "lie";
   if (motive === "own_secret" && occasion === "own_secret") return "lie";
   if (motive === "own_secret" && occasion === "whereabouts" && rng() < 0.5) return "lie";
+  // Ein paar Gegenfragen bleiben (Seb mag sie): der Ermittler kann darauf antworten (interrogation.ts, reply).
+  if (occasion !== "suspicion" && rng() < (DEFLECT_CHANCE[feeling] ?? 0.04)) return "deflect";
   if (occasion === "own_secret") return rng() < 0.6 ? "refuse" : "evade";
   const r = rng();
-  if (feeling === "fear" && r < 0.5) return "evade";
-  if (feeling === "anger" && r < 0.35) return "refuse";
-  if (feeling === "indifference" && r < 0.3) return "feign";
-  if (feeling === "madness" && r < 0.35) return "deflect";
+  if (occasion === "suspicion") {
+    if (feeling === "fear" && r < 0.5) return "evade";
+    if (feeling === "anger" && r < 0.35) return "refuse";
+    if (feeling === "indifference" && r < 0.3) return "feign";
+    if (feeling === "madness" && r < 0.35) return "deflect";
+    return "truth";
+  }
+  // Wo warst du, was weißt du über das Opfer, was hältst du von X: die Antwort ist in der Regel
+  // eine echte Aussage. Ausweichen bleibt selten, und wer ausweicht, gibt beim Nachhaken nach.
+  if (feeling === "fear" && r < 0.25) return "evade";
+  if (feeling === "anger" && r < 0.2) return "refuse";
+  if (feeling === "indifference" && r < 0.15 && occasion !== "whereabouts" && (target === undefined || Math.abs(closeness(v, target)) <= 1)) return "feign";
   return "truth";
+}
+
+/** How often someone answers a question (other than "Wer war es?") with a counter-question. */
+const DEFLECT_CHANCE: Partial<Record<Feeling, number>> = { madness: 0.2, glee: 0.1, anger: 0.08 };
+
+/** Extra questions everyone puts up with on top of their own patience. */
+export const PATIENCE_BONUS = 2;
+
+/** Stances that give no answer; asking again (Nachhaken) breaks them for people with nothing to hide. */
+export const DODGES: readonly Stance[] = ["evade", "refuse", "deflect", "feign"];
+
+/** What the speaker thinks of a person: warm, cold or neutral, from their ties. A lie turns it round. */
+export function towardOf(v: Villager, target: Villager, stance: Stance | null): Toward {
+  const c = closeness(v, target);
+  const real: Toward = c >= 2 ? "warm" : c <= -2 ? "cold" : "neutral";
+  if (stance !== "lie") return real;
+  return real === "warm" ? "cold" : "warm";
 }
 
 /** Works out the reaction of one participant and lets them answer the standard questions. */
@@ -266,7 +299,8 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   const shownStake = isCulprit ? { ...stake, ownRisk: 0 } : stake;
   const [feeling, secondFeeling] = topTwo(feelingScores(v, shownStake, cast.mechanism), rng);
   const realFeeling: Feeling = isCulprit ? (stake.victimCloseness <= -2 ? "glee" : "fear") : feeling;
-  const patience = Math.max(1, v.patience + (feeling === "glee" ? 2 : 0) - (feeling === "anger" || feeling === "fear" ? 1 : 0));
+  // Seb (2026-12-18): nach vier Fragen Schluss war zu kurz. Jeder hält zwei Fragen mehr aus, mindestens vier.
+  const patience = Math.max(4, v.patience + PATIENCE_BONUS + (feeling === "glee" ? 2 : 0) - (feeling === "anger" || feeling === "fear" ? 1 : 0));
 
   const culprits = cast.participants.filter((x) => x.role === "culprit").map((x) => byId.get(x.id)!);
   const victims = cast.participants.filter((x) => x.role === "victim").map((x) => byId.get(x.id)!);
@@ -344,9 +378,11 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     asks.push({ occasion: "greeting", stance: null, facts: base, truthful: null });
     for (const occasion of ["whereabouts", "about_victim", "suspicion", "about_person", "own_secret"] as const) {
       if (occasion === "about_victim" && p.role === "victim" && cast.target === null) continue;
-      const stance = chooseStance(v, p, occasion, feeling, rng);
+      const target = occasion === "about_person" ? [...others].sort((a, b) => Math.abs(closeness(v, b)) - Math.abs(closeness(v, a)))[0] : undefined;
+      const stance = chooseStance(v, p, occasion, feeling, rng, target, culprits);
       const { f, about } = facts(occasion, stance);
-      asks.push({ occasion, stance, facts: f, about, truthful: stance === "truth" ? true : stance === "lie" ? false : null });
+      const toward = target !== undefined ? towardOf(v, target, stance) : undefined;
+      asks.push({ occasion, stance, facts: f, about, toward, truthful: stance === "truth" ? true : stance === "lie" ? false : null });
     }
   }
 
@@ -365,7 +401,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: v.standingLie.claim, truthful: false });
       continue;
     }
-    answers.push({ ...speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm }, rng, surname, a.truthful), about: a.about, facts: a.facts });
+    answers.push({ ...speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm }, rng, surname, a.truthful, a.toward), about: a.about, facts: a.facts });
   }
 
   return { villager: v, role: p.role, stake, feeling, secondFeeling, realFeeling, patience, answers, why, base };
@@ -382,17 +418,42 @@ export function opinionOf(ctx: ReactionContext, r: Reaction, targetId: string, r
   const target = village.villagers.find((x) => x.id === targetId);
   const p = cast.participants.find((x) => x.id === v.id);
   if (target === undefined || p === undefined || target.id === v.id) return null;
-  const stance = chooseStance(v, p, "about_person", r.feeling, rng);
+  const culprits = cast.participants.filter((x) => x.role === "culprit").map((x) => village.villagers.find((y) => y.id === x.id)!);
+  const stance = chooseStance(v, p, "about_person", r.feeling, rng, target, culprits);
   const facts: Facts = { ...r.base, Person: nameAs(v, target.name) };
-  const a = speak(ctx, v, "about_person", stance, r.feeling, facts, victimOf(village, cast), rng, ctx.investigatorSurname ?? "Brack", stance === "truth" ? true : stance === "lie" ? false : null);
+  const a = speak(ctx, v, "about_person", stance, r.feeling, facts, victimOf(village, cast), rng, ctx.investigatorSurname ?? "Brack", stance === "truth" ? true : stance === "lie" ? false : null, towardOf(v, target, stance));
   return { ...a, about: { person: target.id }, facts };
 }
 
-/** The same answer again in other words (Nachhaken): same occasion, stance, feeling and facts, a fresh block. */
-export function rephrase(ctx: ReactionContext, v: Villager, a: Answer, rng: () => number): Answer {
+/**
+ * The same answer again in other words (Nachhaken): same occasion, stance, feeling and facts, a
+ * fresh block. With `to` the person answers in another stance: "truth" when they stop dodging (see canGiveIn).
+ */
+export function rephrase(ctx: ReactionContext, v: Villager, a: Answer, rng: () => number, to?: Stance): Answer {
   if (a.facts === undefined || a.blockId === "standardluege") return a;
-  const again = speak(ctx, v, a.occasion, a.stance, a.feeling, a.facts, victimOf(ctx.village, ctx.cast), rng, ctx.investigatorSurname ?? "Brack", a.truthful);
-  return again.blockId === null ? a : { ...a, blockId: again.blockId, text: again.text };
+  // Die Standardlüge zum eigenen Geheimnis bleibt wörtlich dieselbe.
+  if (to === "lie" && a.occasion === "own_secret") return { ...a, stance: "lie", truthful: false, blockId: "standardluege", text: v.standingLie.claim };
+  const target = a.about?.person !== undefined ? ctx.village.villagers.find((x) => x.id === a.about!.person) : undefined;
+  const stance: Stance | null = to ?? a.stance;
+  const truthful = to === undefined ? a.truthful : to === "truth" ? true : to === "lie" ? false : null;
+  const toward = target !== undefined ? towardOf(v, target, stance) : a.toward;
+  const again = speak(ctx, v, a.occasion, stance, a.feeling, a.facts, victimOf(ctx.village, ctx.cast), rng, ctx.investigatorSurname ?? "Brack", truthful, toward);
+  return again.blockId === null ? a : { ...a, stance, truthful, toward, blockId: again.blockId, text: again.text };
+}
+
+/**
+ * Whether asking again makes the person give up dodging: only for a dodge (not a lie), only for the
+ * questions whose facts do not hang on the stance, and never for a culprit or someone with a reason
+ * to lie about it.
+ */
+export function canGiveIn(ctx: ReactionContext, who: string, a: Answer): boolean {
+  if (a.stance === null || !DODGES.includes(a.stance)) return false;
+  if (a.occasion !== "whereabouts" && a.occasion !== "about_victim" && a.occasion !== "about_person") return false;
+  const p = ctx.cast.participants.find((x) => x.id === who);
+  if (p === undefined || p.role === "culprit") return false;
+  const motive = p.lie?.motive ?? null;
+  if (motive === "cover" || (motive === "own_secret" && a.occasion === "whereabouts")) return false;
+  return true;
 }
 
 export type Victim = { readonly victimKind: VictimKind; readonly victimForm: Genus | null; readonly secret?: string | undefined };
@@ -409,8 +470,11 @@ export function say(ctx: ReactionContext, v: Villager, occasion: Occasion, stanc
   return speak(ctx, v, occasion, stance as Stance | null, feeling, facts, victim, rng, ctx.investigatorSurname ?? "Brack", null);
 }
 
-function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: Stance | null, feeling: Feeling, facts: Facts, victim: Victim, rng: () => number, surname: string, truthful: boolean | null): Answer {
-  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind: victim.victimKind, victimForm: victim.victimForm, secret: victim.secret }, v, facts, ctx.used, rng);
-  if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful };
-  return { occasion, stance, feeling, blockId: block.id, text: renderBlock(block, v, facts, rng, surname), truthful };
+function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: Stance | null, feeling: Feeling, facts: Facts, victim: Victim, rng: () => number, surname: string, truthful: boolean | null, toward?: Toward): Answer {
+  // Eine Gegenfrage muss eine Frage sein, damit der Ermittler darauf antworten kann.
+  const question = stance === "deflect" && occasion !== "suspicion";
+  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind: victim.victimKind, victimForm: victim.victimForm, secret: victim.secret, toward, question }, v, facts, ctx.used, rng);
+  const t = toward !== undefined ? { toward } : {};
+  if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful, ...t };
+  return { occasion, stance, feeling, blockId: block.id, text: renderBlock(block, v, facts, rng, surname), truthful, ...t };
 }

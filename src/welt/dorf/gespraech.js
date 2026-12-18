@@ -3,7 +3,7 @@
 // Druckmitteln unter Druck setzen; alle anderen grüßen mit einem Satz aus der Bank, jedes Mal einem anderen.
 import { makeBank } from '../../village/voice/blocks.ts';
 import { nameAs } from '../../village/voice/voice.ts';
-import { aboutTargets, act, QUESTIONS, startInterrogation } from '../../village/interrogation.ts';
+import { aboutTargets, act, canReply, QUESTIONS, REPLIES, REPLY_DE, startInterrogation } from '../../village/interrogation.ts';
 import { closeness, say, victimOf } from '../../village/reaction.ts';
 import { prng } from '../../village/register.ts';
 
@@ -56,7 +56,7 @@ export function gespraeche(bank, village, fall) {
   const zeile = (who, frage, e) => {
     const l = verlauf.get(who) ?? [];
     lerne(e);
-    l.push({ frage, text: e.text, notizen: e.effects ?? [], eigen: e.answer?.blockId?.startsWith('figur.') === true });
+    l.push({ frage, text: e.text, ...(e.closing ? { abschied: e.closing } : {}), notizen: e.effects ?? [], eigen: e.answer?.blockId?.startsWith('figur.') === true });
     verlauf.set(who, l);
   };
 
@@ -99,6 +99,10 @@ export function gespraeche(bank, village, fall) {
       const l = verhoer.leverage.find((x) => x.id === leverage);
       zeile(id, `Man erzählt sich etwas über dich: ${l?.text ?? ''}`, act(verhoer, { kind: 'press', who: id, leverage }));
     },
+    /** Auf eine Gegenfrage antworten: ehrlich, bestimmt oder abwinken. */
+    antworten(id, how) {
+      zeile(id, REPLY_DE[how].say, act(verhoer, { kind: 'reply', who: id, how }));
+    },
     /** Alles, was die Tafel für diese Person zeigt. */
     stand(id) {
       const offen = verhoer?.reactions.has(id) === true;
@@ -117,6 +121,7 @@ export function gespraeche(bank, village, fall) {
         fragen,
         ueber,
         druck,
+        antworten: offen && canReply(verhoer, id) ? REPLIES.map((how) => ({ how, label: REPLY_DE[how].label })) : [],
         druckmittel: verhoer ? verhoer.leverage.map((l) => `#${l.id} ${l.text}`) : [],
       };
     },

@@ -193,7 +193,7 @@ describe("block filters for grammar and secrets", () => {
   const bankOf = (...bs: Block[]) => makeBank(bs);
   it("picks pronoun blocks only for the matching victim form", async () => {
     const { pickBlock } = await import("../src/village/voice/voice.ts");
-    const bank = bankOf(block({ id: "f.001", occasion: "about_victim", text: "Sie war zäh.", victimForm: ["f"] }), block({ id: "m.001", occasion: "about_victim", text: "Er war zäh.", victimForm: ["m"] }));
+    const bank = bankOf(block({ id: "f.001", occasion: "about_victim", stance: "truth", text: "Sie war zäh.", victimForm: ["f"] }), block({ id: "m.001", occasion: "about_victim", stance: "truth", text: "Er war zäh.", victimForm: ["m"] }));
     const q = { occasion: "about_victim" as const, feeling: "grief" as const, stance: "truth", victimKind: "human" as const };
     expect(pickBlock(bank, { ...q, victimForm: "m" }, edith, {}, new Set(), () => 0.1)?.id).toBe("m.001");
     expect(pickBlock(bank, { ...q, victimForm: "f" }, edith, {}, new Set(), () => 0.1)?.id).toBe("f.001");

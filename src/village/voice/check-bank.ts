@@ -1,5 +1,6 @@
 import { PRESSURE_RESPONSES } from "../register.ts";
 import { FORBIDDEN_PHRASES } from "../check.ts";
+import { formalAddress } from "./voice.ts";
 import {
   FEELINGS,
   OCCASIONS,
@@ -77,6 +78,9 @@ export function checkBank(
     if (!allowed.has(b.stance)) add("error", "STANCE_FOR_OCCASION", b, `Haltung „${b.stance}“ passt nicht zu „${b.occasion}“ (erlaubt: ${[...allowed].join(", ")}).`);
     for (const f of FORBIDDEN_PHRASES) if (n.includes(f)) add("error", "FORBIDDEN_PHRASE", b, `Enthält die verbotene Floskel „${f}“.`);
     if (b.occasion === "about_person" && !b.text.includes("{Person}")) add("warning", "PERSON_MISSING", b, "about_person ohne {Person}.");
+    if (formalAddress(b.text, b.villager !== undefined)) add("warning", "FORMAL_ADDRESS", b, "Siezt den Ermittler; der Ermittler duzt alle, die Antwort duzt zurück. Wird im Spiel übersprungen.");
+    if (b.toward !== undefined && b.occasion !== "about_person") add("error", "TOWARD_OCCASION", b, "toward gibt es nur bei about_person.");
+    if (b.villager !== undefined && b.stance === "*" && (QUESTION_OCCASIONS as readonly string[]).includes(b.occasion)) add("warning", "SIGNATURE_ANY_STANCE", b, "Signatursatz zu einer Frage ohne Haltung: zählt nur als Ausweichen, nie als Antwort.");
     if (b.occasion === "pressured" && b.stance === "*" && b.villager === undefined) add("warning", "PRESSURE_ANY", b, "Druck-Baustein ohne Reaktion passt zu jeder Reaktion.");
     if (b.villager !== undefined && opts.knownVillagers !== undefined && !opts.knownVillagers.has(b.villager)) {
       add("error", "UNKNOWN_VILLAGER", b, `Signatursatz für unbekannte Person ${b.villager}.`);
