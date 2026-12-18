@@ -560,7 +560,7 @@ describe("Spuren aus Bausteinen (spuren.json)", () => {
       expect(again.feature).toBe(t.feature);
       expect(again.text).toMatch(/Ding [ABC]/);
       expect(again.text).not.toMatch(/[{}]/);
-      expect(["Deutung A.", "Deutung B."]).toContain(again.reading);
+      expect(["Deutung A.", "Deutung B."]).toContain(again.reading.split(" ").slice(0, 2).join(" "));
       used++;
     }
     expect(used).toBeGreaterThan(0);

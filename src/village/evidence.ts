@@ -58,6 +58,8 @@ export type Trace = {
   /** Who can read it; empty: it speaks for itself. */
   readonly readBy: readonly string[];
   readonly forgeable: boolean;
+  /** Hour of the night the trace was left (0-23), as its reading tells it; null: it does not say. */
+  readonly hour?: number | null;
 };
 
 export type Report = {
@@ -65,6 +67,8 @@ export type Report = {
   readonly place: string;
   /** People the investigator knows at the start (at most two). */
   readonly known: readonly string[];
+  /** When it happened: from this hour, for two hours (Tatzeit). */
+  readonly hour?: number;
 };
 
 export type CaseEvidence = {
@@ -533,7 +537,10 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
   } else problems.push("Der Täter hat kein Merkmal, das er mit einem anderen Beteiligten teilt.");
 
   const traces: Trace[] = [];
+  // Which built-in variants are laid already: the text may be composed from parts, so compare variants, not texts.
+  const laid = new Set<Variant>();
   const add = (f: Feature, v: Variant, source: TraceSource, chain: string | null, pointsTo: readonly string[]) => {
+    laid.add(v);
     const decay = v.decays !== undefined ? DECAY[v.decays] : null;
     // Lesen kann jeder Kundige außer den Opfern und, bei Täterspuren, den Tätern selbst nicht ausgeschlossen: Täter lügen beim Lesen.
     const readBy = readersOf(village, v.readers, victimSet, (cast.seed ^ 0x2ead) + traces.length * 7919);
@@ -598,7 +605,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       if (secret === undefined) continue;
       const options = features
         .filter((x) => !chainFeatures.has(x.id) && x.test(v) && fits(x).length >= 2)
-        .flatMap((f) => f.variants.filter((x) => (hasBody || !x.needsBody) && !traces.some((t) => t.text === x.text)).map((variant) => ({ f, variant })));
+        .flatMap((f) => f.variants.filter((x) => (hasBody || !x.needsBody) && !laid.has(x)).map((variant) => ({ f, variant })));
       // Nebenspuren liegen bevorzugt am Tatort: billig gefunden, und sie führen woandershin.
       const near = options.filter((x) => x.variant.place === "tatort");
       const from = near.length > 0 && rng() < 0.7 ? near : options;
@@ -659,10 +666,54 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
     .concat(["tatort", "taverne"].filter((p) => !traces.some((t) => t.place === p)) as PlaceId[])
     .map((id) => ({ id, ...PLACE_BASE[id], ...(id === "tatort" ? { name: `Tatort: ${report.place}` } : {}) }));
 
+  // Tatzeit: die Meldung sagt, wann es passiert ist; viele Spuren verraten, wann sie entstanden sind.
+  // Nebenspuren stammen meist aus einer anderen Stunde der Nacht: so lassen sie sich aussortieren.
+  const timed = timeTraces(traces, cast.seed);
+  traces.splice(0, traces.length, ...timed.traces);
+  report = { ...report, text: `${report.text} ${tatzeitText(timed.hour)}`, hour: timed.hour };
+
   const chains = chosen.map((f, i) => ({ id: chainIds[i]!, feature: f.id, label: f.label, fits: fits(f) }));
   const openCurve = curve(traces, suspects);
   problems.push(...checkEvidence({ report, traces, suspects, chains, culprits, openCurve }));
   return { report, places, traces, suspects, chains, problems, openCurve };
+}
+
+/** Night hours a crime can fall into, and how the clock is said. */
+const CRIME_HOURS = [22, 23, 0, 1, 2, 3] as const;
+const NIGHT = [20, 21, 22, 23, 0, 1, 2, 3, 4, 5] as const;
+const HOUR_DE: Readonly<Record<number, string>> = { 20: "acht Uhr abends", 21: "neun Uhr abends", 22: "zehn Uhr abends", 23: "elf Uhr", 0: "Mitternacht", 1: "ein Uhr", 2: "zwei Uhr", 3: "drei Uhr", 4: "vier Uhr früh", 5: "fünf Uhr früh" };
+export const hourText = (h: number) => HOUR_DE[h] ?? `${h} Uhr`;
+/** Whether an hour lies in the two-hour window starting at `from`. */
+export const inWindow = (from: number, h: number) => (h - from + 24) % 24 < 2;
+
+export function tatzeitText(from: number): string {
+  return `Passiert sein muss es zwischen ${hourText(from)} und ${hourText((from + 2) % 24)}.`;
+}
+
+/** The time phrase a reading ends with. */
+function timePhrase(t: Trace, h: number): string {
+  if (t.kind === "statement") return ` Das soll gegen ${hourText(h)} gewesen sein.`;
+  if (t.kind === "body") return ` Passt zu ${hourText(h)}, nicht früher.`;
+  return ` Das ist von etwa ${hourText(h)}, ${h === 0 ? "nicht viel davor oder danach" : "eher nicht früher oder später"}.`;
+}
+
+/**
+ * Gives the traces their hour: crime traces fall into the crime's window (some say nothing), most
+ * side traces into another hour of the night, a few by chance into the same. Own random stream.
+ */
+export function timeTraces(traces: readonly Trace[], seed: number): { hour: number; traces: Trace[] } {
+  const rng = prng(seed ^ 0x70d);
+  const from = CRIME_HOURS[Math.floor(rng() * CRIME_HOURS.length)]!;
+  const inside = [from, (from + 1) % 24];
+  const outside = NIGHT.filter((h) => !inWindow((from + 23) % 24, h) && !inWindow(from, h) && !inWindow((from + 2) % 24, h));
+  const pick = <T,>(xs: readonly T[]) => xs[Math.floor(rng() * xs.length)]!;
+  const out = traces.map((t) => {
+    if (t.place === "totennacht") return { ...t, hour: null };
+    const r = rng();
+    const hour = t.source.kind === "crime" ? (r < 0.25 ? null : pick(inside)) : r < 0.2 ? null : r < 0.4 ? pick(inside) : pick(outside);
+    return hour === null ? { ...t, hour } : { ...t, hour, reading: `${t.reading}${timePhrase(t, hour)}` };
+  });
+  return { hour: from, traces: out };
 }
 
 /** Open suspects after each trace, cheapest first. Only crime traces narrow (noise is a dead end). */

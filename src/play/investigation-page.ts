@@ -2,7 +2,7 @@ import { clockText, moonOn, phaseOf, PHASE_DE } from "../village/clock.ts";
 import { KIND_DE, type Trace } from "../village/evidence.ts";
 import { aboutTargets, canReply, QUESTIONS, remarkOptions, REPLIES, REPLY_DE } from "../village/interrogation.ts";
 import { investigatorLines, OPEN_TONES } from "../village/ermittler.ts";
-import { allTraces, DIGEST_AT, encodeInvestigation, exhausted, formulasHere, placeOpen, power, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
+import { allTraces, DIGEST_AT, explainedBy, encodeInvestigation, exhausted, formulasHere, placeOpen, power, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import type { Occasion } from "../village/voice/blocks.ts";
 import { escape, layout } from "./web-page.ts";
 import { COURT_DE, courtOf } from "../village/trial.ts";
@@ -10,6 +10,7 @@ import { GIFTS } from "../village/purse.ts";
 import { NO_META, PATHS, runMetaQuery, type RunMeta } from "../village/paths.ts";
 import { caseRecord, recordScript } from "../village/meta.ts";
 import { FINALE_HAPPENS, FINALE_PREVENTED, FRAGMENTS, PLAN, plotPlace } from "../village/plot.ts";
+import { SCHWERE_DE } from "../village/schwere.ts";
 import { BAND_DE, bandOf } from "../village/sects.ts";
 import { CHECK_DE, CHECK_WHAT, CHECKS } from "../village/checks.ts";
 
@@ -57,6 +58,7 @@ const STYLE = `
 .ermittlung .col > h2{margin:0;color:var(--paper);font:700 22px var(--display);font-variant:small-caps;letter-spacing:.12em;text-align:center}
 .ermittlung .acts{gap:6px}
 .ermittlung .acts .button{padding:5px 11px;font-size:13.5px;min-height:0;line-height:1.3}
+.ermittlung .trace.explained{opacity:.62}
 .ermittlung .col-lage .card,.ermittlung .col-akte .card{padding:16px 18px}
 .ermittlung .help summary{cursor:pointer;font-size:.9em}
 .ermittlung .people{display:flex;flex-direction:column;gap:14px}
@@ -219,8 +221,9 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
 ${s.path !== null ? `<p class="meta"><b>Sequenz ${s.seq}</b>${s.seq > 7 ? ` · verdaut ${s.digest}/${DIGEST_AT[(s.seq - 1) as 8 | 7]} (pfadgerechtes Handeln verdaut den Trank)` : " · höchste Stufe in diesem Run"} · ${escape(PATHS.find((x) => x.id === s.path)!.title)}: ${escape(PATHS.find((x) => x.id === s.path)!.does)}</p>` : ""}
 ${s.path === null && s.ended === null ? (formulasHere(s) ? formulaCard() : `<p class="meta">Noch ohne Pfad. Du ermittelst nur mit dem, was jeder kann.</p>`) : ""}
 ${s.path === "uhr" && s.ended === null ? `<p><b>Die Uhr:</b> Du ahnst, dass der Täter bis etwa ${escape(clockText(s.deadline))} stillhält. Jede Warnung in der Taverne zieht die Frist vor.${power(s) >= 1 ? ` Heute hat er ${s.heat === 0 ? "noch nichts" : `${s.heat}× etwas`} von deinen Fragen gehört.` : ""}</p>` : ""}
-${s.rival !== null && s.ended === null && s.reopened === null ? `<p class="meta">Rivale im Dorf: ${escape(s.rival)}. Wer bis zum zweiten Abend keinen Namen hat, dem nimmt er den Fall ab.</p>` : ""}
+${s.rival !== null && s.ended === null && s.reopened === null ? `<p class="meta">Rivale im Dorf: ${escape(s.rival)}. Wer bis zum ${["ersten", "zweiten", "dritten", "vierten", "fünften"][s.rivalEvening] ?? "letzten"} Abend (Tag ${s.rivalEvening + 1}, 20 Uhr) keinen Namen hat, dem nimmt er den Fall ab.</p>` : ""}
 <p class="lead-ink">${escape(s.evidence.report.text)}</p>
+<p class="meta">Der Fall gilt als <b>${escape(SCHWERE_DE[s.schwere])}</b>.${s.rival !== null ? "" : " Je verzwickter, desto länger hält der Täter still."}</p>
 ${s.carried.length > 0 ? `<p><b>Aus früheren Fällen:</b></p><ul>${s.carried.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}
 ${(() => {
     const e = s.log.at(-1);
@@ -231,7 +234,7 @@ ${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${ne
 <p>Börse: <b>${s.purse} Schilling</b>${s.debt > 0 ? ` · Schulden beim Kreisrichter: ${s.debt}` : ""}${[...s.bag].filter(([, n]) => n > 0).length > 0 ? ` · In der Tasche: ${escape([...s.bag].filter(([, n]) => n > 0).map(([g, n]) => `${n}× ${GIFTS.find((x) => x.id === g)?.name ?? g}`).join(", "))}` : ""}</p>
 ${s.bribe !== null && s.ended === null ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="acts">${btn({ kind: "bribe", accept: true }, "Annehmen (der Fall ist dann vorbei)", false)}${btn({ kind: "bribe", accept: false }, "Verbrennen")}</div>` : ""}
 ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><div class="acts">${GIFTS.map((g) => btn({ kind: "buy", gift: g.id }, `${g.name} (${g.price})`)).join("")}</div>` : ""}
-<div class="acts">${s.ended === null ? btn({ kind: "scout" }, "Im Dorf herumfragen (1 Std.)") : ""}${phaseOf(s.t) !== "evening" ? btn({ kind: "wait", until: "evening" }, "Warten bis Abend") : ""}${btn({ kind: "wait", until: "sleep" }, "Schlafen bis 6 Uhr")}${s.reopened === null ? btn({ kind: "drop" }, "Niemanden anklagen") : ""}</div>
+<div class="acts">${s.ended === null ? btn({ kind: "scout" }, "Im Dorf herumfragen (1 Std.)") : ""}${phaseOf(s.t) !== "evening" ? btn({ kind: "wait", until: "evening" }, "Warten bis Abend") : ""}${phaseOf(s.t) !== "night" && s.evidence.places.some((p) => p.id === "totennacht" && placeOpen(s, p) !== "vorbei") ? btn({ kind: "wait", until: "night" }, "Wach bleiben bis 22 Uhr") : ""}${btn({ kind: "wait", until: "sleep" }, "Schlafen bis 6 Uhr")}${s.reopened === null ? btn({ kind: "drop" }, "Niemanden anklagen") : ""}</div>
 <details class="help"><summary class="muted">Wie die Zeit läuft</summary><p class="muted">Jede Handlung kostet Zeit: Frage 30 Min., Druck 45, Suchen 45 bis 120, Spur erklären lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person. Proben (Durchschauen, Einschüchtern, Überreden) würfeln nicht: Sie gelingen, wenn die Lage genug hergibt.</p></details></section>`;
 
   // Orte.
@@ -379,7 +382,10 @@ ${closed ? "" : `<div class="talk-acts">${replies === "" ? "" : `<h4>Auf die Geg
       const readers = [...known, ...others];
       body = `<p class="meta">Was heißt das? Frag jemanden vom Fach (1 Std.):</p><div class="acts">${readers.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `${name(id)} fragen (${byId.get(id)?.trade ?? "kennt sich aus"})`)).join("")}</div>`;
     }
-    return `<div class="trace k-${t.kind}${fresh.has(t.id) ? " new" : ""}"><span class="k"><span class="ico" aria-hidden="true">${KIND_ICON[t.kind]}</span>${escape(KIND_DE[t.kind])} · ${escape(s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place)} · ${time(s.found.get(t.id)!)}${fresh.has(t.id) ? '<span class="fresh">neu</span>' : ""}</span><p class="txt">${escape(t.text)}</p>${body}</div>`;
+    // Ein aufgeflogenes Geheimnis erklärt seine Nebenspur: sie hat mit der Tat nichts zu tun.
+    const why = explainedBy(s, t);
+    if (why !== null) body += `<p class="meta"><b>Erklärt:</b> Das gehört zu dem, was ${escape(name(why))} zugegeben hat. Mit der Tat hat es wohl nichts zu tun.</p>`;
+    return `<div class="trace k-${t.kind}${fresh.has(t.id) ? " new" : ""}${why !== null ? " explained" : ""}"><span class="k"><span class="ico" aria-hidden="true">${KIND_ICON[t.kind]}</span>${escape(KIND_DE[t.kind])} · ${escape(s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place)} · ${time(s.found.get(t.id)!)}${fresh.has(t.id) ? '<span class="fresh">neu</span>' : ""}</span><p class="txt">${escape(t.text)}</p>${body}</div>`;
   };
   const found = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));
   const traces = found.length === 0 ? `<p class="muted">Noch nichts gefunden. Der Tatort ist nur heute frisch.</p>` : `<div class="traces">${found.map(traceItem).join("")}</div>`;

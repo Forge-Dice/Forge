@@ -18,7 +18,7 @@
 {"id":"figur.kenelm-gorell.018","occasion":"out_of_patience","feeling":"anger","stance":"*","text":"Mein Strich endet am Nasenflügel. Dein Besuch endet genau jetzt.","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.019","occasion":"about_person","feeling":"*","stance":"evade","text":"Stell {Person} neben die Schnur. Merk dir, wohin {Person} rückt.","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.020","occasion":"about_person","feeling":"*","stance":"truth","text":"Ich traue {Person} mit dem Maßband. Beim Knoten beaufsichtige ich {Person} lieber.","villager":"villager:kenelm-gorell","toward":"neutral"}
-{"id":"figur.kenelm-gorell.021","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Ich verdächtige {Verdaechtiger} bis zur Grenze. Jenseits davon verdächtigst du {Verdaechtiger} selbst.","villager":"villager:kenelm-gorell"}
+{"id":"figur.kenelm-gorell.021","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Ich verdächtige {Verdaechtiger}, Nachbar. Bis zur Dorfgrenze reicht mein Misstrauen, hinterherlaufen mag ich dafür nicht.","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.022","occasion":"suspicion","feeling":"anger","stance":"lie","text":"{Verdaechtiger} hat es getan, Nachbar! Unterstreich {Verdaechtiger} jetzt endlich!","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.023","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Zum Glück kannst du jetzt weitergehen. Bei {Verdaechtiger} frag bitte nach.","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.024","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Für {Opfer} nähme ich den Hut ab. Zum Abnehmen fehlt mir eine freie Hand.","villager":"villager:kenelm-gorell","victimKind":["human"]}
@@ -26,3 +26,7 @@
 {"id":"figur.kenelm-gorell.026","occasion":"about_victim","feeling":"fear","stance":"refuse","text":"Kein Wort zu „{Opfer}“, Nachbar. Siehst du meine Finger zittern?","villager":"villager:kenelm-gorell"}
 {"id":"figur.kenelm-gorell.027","occasion":"about_person","feeling":"greed","stance":"truth","text":"{Person} und ich sind quitt. Für {Person} berechne ich den Hinweg. Für dich berechne ich den Rückweg.","villager":"villager:kenelm-gorell","tags":["money"],"toward":"neutral"}
 {"id":"figur.kenelm-gorell.028","occasion":"about_person","feeling":"madness","stance":"truth","text":"Auf {Person} ist kein Verlass. Wenn ich genau hinseh, steht {Person} diesseits und jenseits zugleich.","villager":"villager:kenelm-gorell","toward":"cold"}
+{"id":"figur.kenelm-gorell.029","occasion":"nachhaken","feeling":"*","stance":"*","text":"Deine Frage kommt zweimal. Meine Antwort bleibt dieselbe.","villager":"villager:kenelm-gorell","tags":[]}
+{"id":"figur.kenelm-gorell.030","occasion":"nachhaken","feeling":"*","stance":"*","text":"Du misst von links. Ich bleib bei rechts.","villager":"villager:kenelm-gorell","tags":[]}
+{"id":"figur.kenelm-gorell.031","occasion":"einlenken","feeling":"*","stance":"*","text":"Du hältst die Schnur. Ich geb jetzt nach.","villager":"villager:kenelm-gorell","tags":[]}
+{"id":"figur.kenelm-gorell.032","occasion":"einlenken","feeling":"*","stance":"*","text":"Dir geb ich recht. Mir bleibt der Tisch.","villager":"villager:kenelm-gorell","tags":[]}
