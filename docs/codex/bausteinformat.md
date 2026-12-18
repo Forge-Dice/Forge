@@ -41,6 +41,8 @@ Beispiel:
 | `out_of_patience` | Geduld aufgebraucht | `*` |
 | `secret_exposed` | das eigene Geheimnis ist aufgeflogen | `*` |
 | `heartpiece_lost` | das eigene Herzstück ist getötet, gestohlen oder geschändet | `*` |
+| `nachhaken` | Auftakt, wenn dieselbe Frage noch einmal kommt und die Person dabei bleibt („Hab ich doch gesagt.“) | `*` |
+| `einlenken` | Auftakt, wenn die Person nachgibt („Na schön.“) | `*` |
 
 **Haltungen:** `truth` (sagt die Wahrheit), `lie` (lügt, als Behauptung formuliert), `evade` (weicht aus), `refuse` (verweigert), `deflect` (dreht um, lenkt auf jemand anderen oder auf den Ermittler), `feign` (tut unwissend).
 

@@ -24,6 +24,8 @@ const OCCASION: Readonly<Record<Occasion, string>> = {
   out_of_patience: "Geduld am Ende",
   secret_exposed: "Geheimnis aufgeflogen",
   heartpiece_lost: "Herzstück verloren",
+  nachhaken: "Bleibt dabei",
+  einlenken: "Lenkt ein",
 };
 
 const STYLE = `
