@@ -156,7 +156,11 @@
     doc.querySelector(".save h2")?.insertAdjacentHTML("afterend", `<p class="muted">Dein Stand wird automatisch in diesem Browser gespeichert.</p>`);
     frame.hidden = false;
     boot.hidden = true;
-    if (keepScroll !== null) doc.defaultView?.scrollTo(0, keepScroll);
+    // Hat die Seite ein Sprungziel (z. B. ein neues Gespräch), gilt das statt der alten Stelle.
+    const jump = doc.querySelector("main[data-jump]");
+    const target = jump && doc.getElementById(jump.dataset.jump);
+    if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
+    else if (keepScroll !== null) doc.defaultView?.scrollTo(0, keepScroll);
     keepScroll = null;
   });
 
