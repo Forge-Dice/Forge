@@ -1579,6 +1579,321 @@
         "Was sonst im Suppentopf schwimmt, verrät hier den Weg eines Mitglieds der Witwenwache.",
         "Das Blatt in der Tasche weist auf die Witwenwache. Eine der Frauen hat hier ihr Zeichen verloren."
       ]
+    },
+    {
+      "feature": "faction:kirchspiel",
+      "place": "leiche",
+      "dinge": [
+        "ein wachsgelber Daumenstrich mit einem Hauch Weihrauch",
+        "ein nach Weihrauch duftendes Harzkorn im Abdruck einer Hand",
+        "eine dreifache Fingerspur aus süß duftender Weihrauchasche",
+        "ein winziger Aschefleck mit dem süßen Geruch von Weihrauch",
+        "ein klebriger Halbmond vom Fingernagel mit deutlichem Weihrauchduft",
+        "eine rötliche Schliere mit dem Duft von Myrrhe und Weihrauch",
+        "ein Fädchen aus schwarzer Wolle mit starkem Weihrauchgeruch",
+        "ein heller Handballenabdruck mit dem Duft von Wachs und Weihrauch"
+      ],
+      "deutungen": [
+        "So riecht es in der Sakristei, wenn das Rauchfass auskühlt. Jemand vom Kirchspiel war dem Opfer sehr nah.",
+        "Weihrauch aus der Kirche. Der bleibt an den Leuten vom Kirchspiel hängen und hier hat sich etwas davon abgerieben.",
+        "Den Duft nimmt man aus der Kirche mit. Frag im Kirchspiel, wer das Opfer angefasst hat.",
+        "Beim Kirchspiel riecht man selbst nach dem Händewaschen noch den Weihrauch. Einer von denen hat das Opfer berührt.",
+        "Den Weihrauch kenn ich vom letzten Begräbnis. Die Spur führt zum Kirchspiel."
+      ]
+    },
+    {
+      "feature": "faction:muehle",
+      "place": "leiche",
+      "dinge": [
+        "ein heller Griffabdruck mit dem süßen Geruch von Malz",
+        "ein nach warmem Korn duftender Streifen aus feinem Mehl",
+        "eine gelbliche Spur von Kleie mit kräftigem Malzgeruch",
+        "eine mehlweiße Fingerspur mit dem Geruch von frischem Schrot",
+        "ein Krümel Schrot mit dem Duft von geröstetem Malz",
+        "ein blasser Handabdruck mit dem Geruch von warmem Roggenmehl",
+        "eine Spur feinen Staubs mit dem Duft von Gerste und Malz",
+        "ein kleiner Klumpen Mehl mit dem Geruch von frisch gemahlenem Korn"
+      ],
+      "deutungen": [
+        "So riecht es unten am Mahlgang. Jemand von der Mühle hat das Opfer berührt.",
+        "Den Geruch tragen die Leute von der Mühle heim. Hier hat ihn jemand auf der Haut des Opfers hinterlassen.",
+        "Da hat sich etwas von einer Hand oder einem Ärmel abgerieben. Der Geruch verrät die Mühle.",
+        "Wer an der Mühle ein und aus geht, bringt abends genau diesen Geruch heim.",
+        "Halt die Nase an einen leeren Sack von der Mühle. Dann weißt du, bei welchen Leuten du fragen musst."
+      ]
+    },
+    {
+      "feature": "faction:moorleute",
+      "place": "leiche",
+      "dinge": [
+        "ein brauner Wisch mit dem säuerlichen Geruch von Torfrauch",
+        "ein nach schwelendem Torf riechender Fussel aus grober Wolle",
+        "ein grauer Fingerstrich mit einem Hauch von kaltem Torfrauch",
+        "eine Spur Ruß mit dem beißenden Geruch von nassem Torf im Feuer",
+        "ein nach Torfrauch riechender Abdruck einer Handkante",
+        "ein schwarzer Krümel mit dem Geruch von glimmendem Torf",
+        "eine aschige Schliere mit dem Geruch von Torfglut",
+        "ein Streifen dunkler Fasern mit kräftigem Geruch nach Torfrauch"
+      ],
+      "deutungen": [
+        "So riecht man nach einer Nacht in einer Kate am Moor. Das weist auf die Moorleute.",
+        "Torfrauch zieht bis ins Hemd. Jemand von den Moorleuten war dem Opfer ganz nah.",
+        "In den Hütten der Moorleute qualmt der Torf bis zum Morgen. Den Geruch hat jemand von dort mitgebracht.",
+        "Der Torf in den Herden am Moorrand schwelt oft tagelang. An dem Rauch erkennt man die Moorleute.",
+        "Die Moorleute tragen den Geruch ihrer Feuer mit sich. Einer von ihnen muss das Opfer berührt haben."
+      ]
+    },
+    {
+      "feature": "faction:bahnleute",
+      "place": "leiche",
+      "dinge": [
+        "ein öliger Fingerabdruck mit dem Geruch von Achsfett und Kohle",
+        "ein schwarzer Schmierfleck mit dem Geruch von Radlagerfett und Kohle",
+        "eine Spur Kohlengrus mit dem schweren Geruch von Maschinenöl",
+        "ein grauer Streifen mit einem Hauch von Achsfett und Kohlenrauch",
+        "ein nach Kohle und Schmieröl riechender Faden aus schwarzer Putzwolle",
+        "eine nach Kohlenstaub und Öl riechende Spur von einem Handschuh",
+        "ein kleiner Teerfleck mit dem Geruch von altem Achsfett",
+        "eine glänzende Schliere mit dem Geruch von Radfett und Steinkohle"
+      ],
+      "deutungen": [
+        "So riecht der alte Lokschuppen. Jemand von den Bahnleuten war dicht am Opfer.",
+        "Die Bahn steht seit zwölf Jahren still. Ihre Leute riechen immer noch so.",
+        "Der Geruch sitzt den Bahnleuten in den Kleidern und an den Händen. Hier hat er sich auf die Haut übertragen.",
+        "An den alten Wagen im Bahnhof hängt genau der Geruch. Frag bei den Bahnleuten nach.",
+        "Das riecht wie die Putzlappen im Lokschuppen. Die Spur führt zu den Bahnleuten."
+      ]
+    },
+    {
+      "feature": "sex:m",
+      "place": "tatort",
+      "dinge": [
+        "ein breiter Sohlenabdruck mit der doppelten Nagelreihe eines Männerstiefels",
+        "ein abgetretenes Stück Absatz von einem schweren Herrenschuh",
+        "eine eiserne Kappe von der Spitze eines Männerstiefels",
+        "eine abgerissene Zugschlaufe mit dem Stempel des Herrenschusters",
+        "ein Stück Sohlenleder mit der Größenprägung für Herren",
+        "ein verbogenes Absatzeisen von einem Herrenstiefel",
+        "eine breite Schnalle samt dem Spannriemen eines Männerschuhs",
+        "ein Abdruck eines Herrenabsatzes mit einer Lücke im Nagelkranz"
+      ],
+      "deutungen": [
+        "Das gehört zu einem Herrenschuh. Hier war wohl ein Mann.",
+        "Für Männer macht der Schuster solche Schuhe. Einer ist hier vorbeigekommen.",
+        "Schuhwerk für Herren, wie man es hier im Dorf trägt. Such unter den Männern.",
+        "Für so einen Schuh nimmt der Schuster an einem Männerfuß Maß.",
+        "Ein Männerschuh. Mehr über den Kerl gibt die Spur nicht her."
+      ]
+    },
+    {
+      "feature": "capable:theft",
+      "place": "weg",
+      "dinge": [
+        "ein flacher Sperrhaken mit blank gescheuerter Spitze",
+        "eine gebogene Speiche mit den Kratzern einer Schlossfeder",
+        "ein Dietrich aus einem Löffelstiel mit Feilspuren am Bart",
+        "eine schmale Stahlzunge mit einem Absatz zum Heben eines Riegels",
+        "ein Ring mit drei verschieden stark gebogenen Sperrhaken",
+        "ein Stück Uhrfeder mit einem winzigen Haken fürs Schlüsselloch",
+        "eine Stricknadel mit flach geschliffenem Haken und Spuren von Schlossöl",
+        "ein dünner Draht mit einer Grifföse und einem Häkchen für die Zuhaltung"
+      ],
+      "deutungen": [
+        "Damit kriegt man ein Schloss ohne Schlüssel auf. Da versteht sich jemand aufs Stehlen.",
+        "Wer so etwas mitführt, weiß, wie man einen Riegel von der falschen Seite hebt.",
+        "Damit öffnet eine geübte Hand ein fremdes Schloss, ohne dass die Nachbarn wach werden.",
+        "Ein Werkzeug für verschlossene Türen. Wer damit umgehen kann, lässt das Brecheisen zu Hause.",
+        "So kommt man an fremdes Gut, ohne die Tür zu beschädigen. Such nach jemandem, der Schlösser knacken kann."
+      ]
+    },
+    {
+      "feature": "capable:blackmail",
+      "place": "weg",
+      "dinge": [
+        "ein Zettel mit der Drohung „Zwei Schilling unter den Stein oder ich rede“",
+        "eine Skizze vom Geldversteck mit dem Vermerk „Für mein Schweigen“",
+        "ein eingerissener Briefbogen mit der Forderung „Den Lohn ins Astloch oder der Pfarrer erfährt alles“",
+        "eine leere Lohntüte mit der Aufschrift „Schweigegeld hier einlegen“",
+        "eine Karte mit einem Kreuz am Steg und dem Satz „Zahl hier, sonst sieht die Wache den Brief“",
+        "ein Stück Packpapier mit der Anweisung „Leg das Geld am Zaun ab und ich halte den Mund“",
+        "ein Stück Dorfplan mit einem Pfeil und den Worten „Hierher mit dem Schweigegeld“",
+        "eine Notiz in Druckbuchstaben „Jede Woche eine Krone ins Rohr oder alle erfahren es“"
+      ],
+      "deutungen": [
+        "Da verlangt jemand Geld fürs Schweigen und lässt es sich an einem Versteck hinlegen.",
+        "Eine Geldübergabe, bei der man einander nicht ins Gesicht sehen soll. So treibt jemand Schweigegeld ein.",
+        "Da kennt jemand ein Geheimnis und macht es zu Geld. Zum Abholen braucht es nur einen unbeobachteten Augenblick.",
+        "Das Geld soll bereitliegen, bevor jemand auspackt. Wer so droht, versteht sich auf Erpressung.",
+        "Das ist ein Ablageplatz für Schweigegeld. Jemand weiß, wie man einen Menschen zum Zahlen bringt."
+      ]
+    },
+    {
+      "feature": "trade:vieh",
+      "place": "tatort",
+      "dinge": [
+        "ein Büschel Rosshaar mit Haferhülsen darin",
+        "ein Stück Gurtband voller Fellhaare und Heublumen",
+        "eine abgerissene Mantelschlaufe mit Tierhaaren im Knoten und Mist daran",
+        "ein Knäuel aus hellen Borsten und schmutziger Einstreu",
+        "ein lederner Knopf mit einem Kranz aus Fellhaaren und Häcksel",
+        "eine ausgefranste Stricköse voller Fellhaare und Futterreste",
+        "ein Fetzen Sacktuch mit einer dicken Schicht aus Tierhaaren und Futterstaub",
+        "ein Stück verfilztes Winterfell mit Stallmist zwischen den Haaren"
+      ],
+      "deutungen": [
+        "Das kommt aus dem Stall. So viel Fell schleppt nur mit, wer das Vieh versorgt.",
+        "Beim Füttern drängt sich das Vieh an einen. Genau so sieht das Zeug aus, das man abends aus den Kleidern bürstet.",
+        "Die Haare bleiben überall hängen, wenn man Tag für Tag mit Vieh zu tun hat.",
+        "Das hat jemand vom Vieh mitgebracht. Frag auf den Höfen, wer da täglich in den Stall muss.",
+        "Wer den halben Stall an sich trägt, verdient wohl sein Brot mit dem Vieh."
+      ]
+    },
+    {
+      "feature": "trade:vieh",
+      "place": "weg",
+      "dinge": [
+        "ein Klumpen Mist mit Häcksel und drei Löchern von Schuhnägeln",
+        "eine dünne Platte aus festgetretener Einstreu in der Form eines Absatzes",
+        "ein Streifen Stallmist mit dem Abdruck einer Sohlennaht",
+        "ein dicker Mistpfropf aus dem Spalt zwischen Sohle und Absatz",
+        "eine viereckige Kruste aus Mist und Haferhülsen mit den Abdrücken von Schuhnägeln",
+        "ein verbogener Stiefelnagel mit einem Büschel Heu im angetrockneten Mist",
+        "ein flacher Fladen aus Dung und Streu mit dem Abdruck eines Absatzeisens",
+        "ein hartes Stück Stallmist mit der Kerbe eines abgesprungenen Schuhnagels"
+      ],
+      "deutungen": [
+        "Das saß unter einem Schuh. Da ist jemand von der Arbeit beim Vieh gekommen.",
+        "So fest tritt man den Mist nur, wenn man den halben Tag im Stall steht.",
+        "Im Stall wischt man die Füße beim Rausgehen ab. Wer da arbeitet, kriegt trotzdem nie alles herunter.",
+        "So sehen die Sohlen der Leute aus, die morgens das Vieh versorgen.",
+        "Da ist Stallmist vom Schuh gefallen. Sieh dir die Stiefel der Leute an, die mit Vieh arbeiten."
+      ]
+    },
+    {
+      "feature": "trade:vieh",
+      "place": "leiche",
+      "dinge": [
+        "ein gelblicher Daumenabdruck mit dem Geruch von nassem Stallstroh",
+        "eine nach Mist riechende Fingerspur mit einem Stück Haferstroh darin",
+        "ein schmaler Handabdruck mit dem scharfen Geruch von Jauche",
+        "eine fettige Spur von zwei Fingern mit deutlichem Stallgeruch",
+        "ein grüner Wisch vom Handballen mit dem Geruch von feuchtem Heu und Dung",
+        "ein schmaler Nagelabdruck mit einer nach Stall riechenden Schmutzkruste",
+        "ein brauner Abdruck dreier Fingerkuppen mit einem Hauch von Mist und Stroh",
+        "eine Spur von der Handkante mit dem beißenden Geruch alter Einstreu"
+      ],
+      "deutungen": [
+        "Da hat jemand mit bloßer Hand zugefasst. Die Hand riecht nach Stallarbeit.",
+        "So riechen die Hände nach dem Ausmisten, selbst nach zweimaligem Waschen. Such bei den Leuten, die das Vieh versorgen.",
+        "Der Stallgeruch sitzt genau da, wo die Hand war. Da hatte jemand täglich mit Vieh zu tun.",
+        "Wer das Opfer angefasst hat, bringt den Geruch vom Vieh mit.",
+        "Den Geruch kennt man auf jedem Hof. Er hängt den Leuten an den Fingern, die im Stall arbeiten."
+      ]
+    },
+    {
+      "feature": "trade:vieh",
+      "place": "taverne",
+      "dinge": [
+        "jemanden mit einem Halfter über der Schulter und Heu im Haar",
+        "eine Gestalt mit einem Bündel Viehstricke und Mist bis an die Knie",
+        "jemanden mit einem Futtereimer in jeder Hand und Stroh in den Stiefeln",
+        "eine Person mit einem Sack voll Häcksel und einer Viehglocke am Gürtel",
+        "jemanden mit einem Striegel in der Hand und Fellhaaren auf der Brust",
+        "eine Gestalt mit einer Mistgabel und einem Arm voll Einstreu",
+        "jemanden in einer steifen Lederschürze voller Mist und Futterreste",
+        "eine Person mit einem langen Treibstock und einem Futtersack unterm Arm"
+      ],
+      "deutungen": [
+        "Das klingt nach jemandem, der mit Vieh arbeitet. Selbst hier im Dorf läuft kaum einer zum Spaß so herum.",
+        "Wenn die Geschichte stimmt, war da wer vom Stall unterwegs.",
+        "So kommt man von der Arbeit, wenn man sein Geld mit Vieh verdient.",
+        "Das Gerede führt zu den Leuten, die das Vieh versorgen. Davon gibt es auf jedem Hof ein paar.",
+        "Die Beschreibung passt zu den Leuten vom Stall. Bei Tageslicht würd ich noch mal nachfragen."
+      ]
+    },
+    {
+      "feature": "trade:feuer",
+      "place": "tatort",
+      "dinge": [
+        "ein abgerissener Schürzenzipfel mit Ruß in den Nähten und lauter kleinen Brandlöchern",
+        "eine vom Feuer gekräuselte Lederlasche mit dicken Rußkrusten",
+        "ein rußiger Metallknopf mit einem verkohlten Stück Schürzenband",
+        "ein verkohltes Bündchen mit einem blank geriebenen Streifen im Ruß",
+        "eine rußige Gürtelschnalle mit einem Rest von einem versengten Ledergurt",
+        "ein Stück Wollstoff mit fettigem Ofenruß und einem Loch von einem Funken",
+        "eine halb verbrannte Schuhschnur mit Ruß bis tief in den Knoten",
+        "ein Flicken mit angesengten Stichen und mehreren Schichten Ruß"
+      ],
+      "deutungen": [
+        "Funken und Ruß fressen sich so ins Arbeitszeug, wenn man jeden Tag am Feuer steht.",
+        "Da hat jemand beim Arbeiten oft genug die Hitze zu spüren bekommen. Frag bei denen, die am Feuer ihr Geld verdienen.",
+        "Den Ruß könnte man abbürsten. Die Brandspuren verraten die Arbeit am Feuer trotzdem.",
+        "So ruiniert man sich die Sachen, wenn man zum Geldverdienen dicht an die Glut muss.",
+        "Das stammt von jemandem, der von Berufs wegen mit Feuer zu tun hat. Man sieht, wie heiß es da zugeht."
+      ]
+    },
+    {
+      "feature": "trade:feuer",
+      "place": "weg",
+      "dinge": [
+        "ein vierfach gelegtes Tuch mit rußigem Daumenfleck und Brandlöchern",
+        "eine lederne Griffhülle mit versengten Nähten und Ruß im Futter",
+        "ein dicker Fausthandschuh mit einer schwarzen Brandspur quer über der Handfläche",
+        "ein Streifen Filz mit dem eingebrannten Abdruck eines eisernen Henkels",
+        "eine rußige Stoffkappe für den Daumen mit braun gebrannter Spitze",
+        "ein derbes Stück Leder mit Fingerfalten und verkohlten Rändern",
+        "ein dickes Tuch mit fünf rußigen Fingerspuren um einen Brandfleck",
+        "ein gepolsterter Handschuh mit einem Loch von der Glut und drei älteren Flicken"
+      ],
+      "deutungen": [
+        "Das nimmt man zum Anfassen, wenn das Eisen noch heiß ist. Jemand arbeitet dicht am Feuer.",
+        "Damit schont man die Finger bei der Arbeit am Feuer. Der Ersatz kostet weniger als der Wundarzt.",
+        "Bei der Arbeit am Feuer braucht man so was, sonst gibt es Brandblasen bis zum Handgelenk.",
+        "Das gehört zwischen die Hand und das heiße Eisen. Frag die Leute, die täglich an die Glut müssen.",
+        "So behält man die Haut auf den Fingern, wenn man am Feuer sein Brot verdient."
+      ]
+    },
+    {
+      "feature": "trade:feuer",
+      "place": "leiche",
+      "dinge": [
+        "ein Daumenabdruck aus fettigem Ruß mit einer hellen Lücke in der Mitte",
+        "eine Reihe von Fingerabdrücken aus Ruß mit feinen Aschekörnern dazwischen",
+        "ein rußiger Handballenabdruck mit dem Geruch von kaltem Rauch",
+        "eine dünne Rußspur mit den feinen Bögen einer Fingerkuppe",
+        "ein halber Handabdruck aus Talg und Ofenruß",
+        "eine dreifache Fingerspur aus Ruß mit einem winzigen Stück Holzkohle",
+        "ein schmaler Rußstreifen in der Form einer Handkante",
+        "eine schwarze Sichel aus Ofenruß vom Rand eines Fingernagels"
+      ],
+      "deutungen": [
+        "Da hat eine rußige Hand zugefasst. Solche Hände kriegt man bei der Arbeit am Feuer.",
+        "Das ist der Ruß, der nach Feierabend noch an den Händen sitzt. Wer ihn hinterlassen hat, arbeitet an der Glut.",
+        "Die Hand kam wohl gerade vom Feuer. So viel Ruß trägt man nach einem Tag am Ofen mit sich.",
+        "Wer täglich am Feuer steht, unterschreibt auf der Haut mit Ruß.",
+        "Der Ruß ist mit der Hand auf die Haut gekommen. Das weist auf jemanden hin, der am Feuer sein Geld verdient."
+      ]
+    },
+    {
+      "feature": "trade:feuer",
+      "place": "taverne",
+      "dinge": [
+        "jemanden mit einer Schürze voller Brandlöcher und Ruß bis an die Ellbogen",
+        "eine Gestalt mit verkohlten Ärmelsäumen und einem rußigen Lappen am Gürtel",
+        "jemanden mit versengten Brauen und hellen Schweißrinnen im Ruß",
+        "eine Person mit einer langen Feuerzange und einem schwarzen Fleck auf jeder Wange",
+        "jemanden mit rußverschmiertem Gesicht und einem Paar angesengter Lederhandschuhe",
+        "eine Gestalt mit einem Schürhaken auf der Schulter und Brandlöchern im Rock",
+        "jemanden mit angesengten Haarspitzen und Ofenruß bis in die Ohren",
+        "eine Person mit rußigen Fäusten und einer vom Feuer steif gewordenen Lederschürze"
+      ],
+      "deutungen": [
+        "So sieht man nach einem langen Tag am Feuer aus. Das passt auf einige hier.",
+        "Wenn das stimmt, kommt die Person gerade von der Arbeit am Feuer.",
+        "Frag die Leute, die am Feuer ihr Geld verdienen. Die erkennen sich so auch ohne Laterne.",
+        "Der Beschreibung nach muss da jemand Tag für Tag an die Glut.",
+        "Das klingt nach einem der Leute, die am Feuer arbeiten. Was man davon nachts erkennen konnte, weiß der Himmel."
+      ]
     }
   ]
 }
