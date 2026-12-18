@@ -135,7 +135,13 @@ export type InvestigationPageOptions = {
   readonly earlier: readonly (readonly Action[])[];
   readonly title: string;
   readonly meta?: RunMeta;
+  /** The previous case's file, when the rival hanged an innocent there (akte.ts). */
+  readonly file?: OldFile;
+  /** Set when the page shows the old file itself; links still extend the running case's log. */
+  readonly oldView?: { readonly file: OldFile; readonly current: InvestigationState; readonly currentTitle: string };
 };
+
+type OldFile = { readonly index: number; readonly title: string; readonly state: InvestigationState; readonly focus: "current" | "old"; readonly news: readonly { readonly where: "current" | "old"; readonly text: string }[] };
 
 function href(o: InvestigationPageOptions, actions: readonly Action[], caseIndex = o.caseIndex): string {
   const q = new URLSearchParams({ seed: String(o.seed), fall: String(caseIndex) });
@@ -158,6 +164,11 @@ const time = (t: number) => {
 };
 
 export function renderInvestigation(s: InvestigationState, o: InvestigationPageOptions): string {
+  // Die alte Akte liegt offen: dieselbe Seite für den alten Fall, die Links verlängern das Log des laufenden.
+  if (o.file !== undefined && o.file.focus === "old" && o.oldView === undefined) {
+    const { file: _f, ...rest } = o;
+    return renderInvestigation(o.file.state, { ...rest, title: o.file.title, oldView: { file: o.file, current: s, currentTitle: o.title } });
+  }
   const byId = new Map(s.village.villagers.map((v) => [v.id as string, v]));
   const name = (id: string) => byId.get(id)?.name ?? id;
   const faction = (id: string) => s.village.factions.find((f) => f.id === id)?.name ?? id;
@@ -188,7 +199,7 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
 ${s.path !== null ? `<p class="meta"><b>Sequenz ${s.seq}</b>${s.seq > 7 ? ` · verdaut ${s.digest}/${DIGEST_AT[(s.seq - 1) as 8 | 7]} (pfadgerechtes Handeln verdaut den Trank)` : " · höchste Stufe in diesem Run"} · ${escape(PATHS.find((x) => x.id === s.path)!.title)}: ${escape(PATHS.find((x) => x.id === s.path)!.does)}</p>` : ""}
 ${s.path === null && s.ended === null ? (formulasHere(s) ? formulaCard() : `<p class="meta">Noch ohne Pfad. Du ermittelst nur mit dem, was jeder kann.</p>`) : ""}
 ${s.path === "uhr" && s.ended === null ? `<p><b>Die Uhr:</b> Du ahnst, dass der Täter bis etwa ${escape(clockText(s.deadline))} stillhält. Jede Warnung in der Taverne zieht die Frist vor.${power(s) >= 1 ? ` Heute hat er ${s.heat === 0 ? "noch nichts" : `${s.heat}× etwas`} von deinen Fragen gehört.` : ""}</p>` : ""}
-${s.rival !== null && s.ended === null ? `<p class="meta">Rivale im Dorf: ${escape(s.rival)}. Wer bis zum zweiten Abend keinen Namen hat, dem nimmt er den Fall ab.</p>` : ""}
+${s.rival !== null && s.ended === null && s.reopened === null ? `<p class="meta">Rivale im Dorf: ${escape(s.rival)}. Wer bis zum zweiten Abend keinen Namen hat, dem nimmt er den Fall ab.</p>` : ""}
 <p class="lead-ink">${escape(s.evidence.report.text)}</p>
 ${s.carried.length > 0 ? `<p><b>Aus früheren Fällen:</b></p><ul>${s.carried.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}
 ${(() => {
@@ -200,7 +211,7 @@ ${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${ne
 <p>Börse: <b>${s.purse} Schilling</b>${s.debt > 0 ? ` · Schulden beim Kreisrichter: ${s.debt}` : ""}${[...s.bag].filter(([, n]) => n > 0).length > 0 ? ` · In der Tasche: ${escape([...s.bag].filter(([, n]) => n > 0).map(([g, n]) => `${n}× ${GIFTS.find((x) => x.id === g)?.name ?? g}`).join(", "))}` : ""}</p>
 ${s.bribe !== null && s.ended === null ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="acts">${btn({ kind: "bribe", accept: true }, "Annehmen (der Fall ist dann vorbei)", false)}${btn({ kind: "bribe", accept: false }, "Verbrennen")}</div>` : ""}
 ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><div class="acts">${GIFTS.map((g) => btn({ kind: "buy", gift: g.id }, `${g.name} (${g.price})`)).join("")}</div>` : ""}
-<div class="acts">${s.ended === null ? btn({ kind: "scout" }, "Im Dorf herumfragen (1 Std.)") : ""}${phaseOf(s.t) !== "evening" ? btn({ kind: "wait", until: "evening" }, "Warten bis Abend") : ""}${btn({ kind: "wait", until: "sleep" }, "Schlafen bis 6 Uhr")}${btn({ kind: "drop" }, "Niemanden anklagen")}</div>
+<div class="acts">${s.ended === null ? btn({ kind: "scout" }, "Im Dorf herumfragen (1 Std.)") : ""}${phaseOf(s.t) !== "evening" ? btn({ kind: "wait", until: "evening" }, "Warten bis Abend") : ""}${btn({ kind: "wait", until: "sleep" }, "Schlafen bis 6 Uhr")}${s.reopened === null ? btn({ kind: "drop" }, "Niemanden anklagen") : ""}</div>
 <details class="help"><summary class="muted">Wie die Zeit läuft</summary><p class="muted">Jede Handlung kostet Zeit: Frage 30 Min., Druck 45, Suchen 45 bis 120, Spur erklären lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person. Proben (Durchschauen, Einschüchtern, Überreden) würfeln nicht: Sie gelingen, wenn die Lage genug hergibt.</p></details></section>`;
 
   // Orte.
@@ -355,7 +366,7 @@ ${closed ? "" : `<div class="talk-acts">${replies === "" ? "" : `<h4>Auf die Geg
       : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEV_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
 
   const what = (a: Action) =>
-    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "reply" ? `${name(a.who)} · Gegenfrage: ${REPLY_DE[a.how].label}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "scout" ? "Im Dorf herumgefragt" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.kind === "path" ? `Trank getrunken: ${PATHS.find((x) => x.id === a.path)?.title ?? a.path}` : a.until === "evening" ? "Warten" : "Schlafen";
+    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "reply" ? `${name(a.who)} · Gegenfrage: ${REPLY_DE[a.how].label}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "scout" ? "Im Dorf herumgefragt" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.kind === "path" ? `Trank getrunken: ${PATHS.find((x) => x.id === a.path)?.title ?? a.path}` : a.kind === "file" ? (a.open ? "Alte Akte aufgeschlagen" : "Alte Akte weggelegt") : a.until === "evening" ? "Warten" : "Schlafen";
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`
@@ -399,15 +410,29 @@ ${s.evidence.problems.length > 0 ? `<p><b>Generator-Prüfung:</b></p><ul>${s.evi
 ${s.moves.length > 0 ? `<p>Züge des Täters:</p><ul>${s.moves.map((m) => `<li>${time(m.t)}: ${escape(m.text)}</li>`).join("")}</ul>` : ""}
 </details>`;
 
+  const fileCard = o.file !== undefined ? oldFileCard(o.file, s, (a) => href(o, [...o.actions, a]), name) : "";
+  const oldBanner = o.oldView !== undefined ? oldViewBanner(o.oldView, (a) => href(o, [...o.actions, a])) : "";
+  const oldRecord = (() => {
+    const f = o.file ?? o.oldView?.file;
+    if (f === undefined || f.state.reopened === null || f.state.ended === null) return "";
+    return recordScript(caseRecord(f.state, { seed: o.seed, caseIndex: f.index, cases: o.cases, title: f.title, next: href(o, o.actions) }));
+  })();
+  const currentRecord = (() => {
+    const c = o.oldView?.current;
+    if (c === undefined || c.ended === null) return "";
+    return recordScript(caseRecord(c, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.oldView!.currentTitle, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null }));
+  })();
+
   // Wer gerade angesprochen wurde: die Seite springt zum Gespräch (sonst bleibt sie stehen).
   const lastAct = o.actions.at(-1);
   const jump = lastAct?.kind === "ask" && lastAct.occasion === "greeting" && s.talkingTo === lastAct.who && s.ended === null ? `p-${lastAct.who.replace("villager:", "")}` : null;
   const caseLinks = Array.from({ length: o.cases }, (_, i) => (i + 1 === o.caseIndex ? `<b>Fall ${i + 1}</b>` : `<a href="${href(o, [], i + 1)}">Fall ${i + 1}</a>`)).join(" · ");
   return layout(
     `Ermittlung · Fall ${o.caseIndex} · Run ${o.seed}`,
-    `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Startseite</a><div class="case-title"><p class="kicker">Ermittlung · Run ${o.seed} · Fall ${o.caseIndex} · ${escape(PHASE_DE[phaseOf(s.t)])}</p><h1>${escape(o.title)}</h1></div></header>
-<main class="village ermittlung desk3" data-key="${o.seed}:${o.caseIndex}"${jump === null ? "" : ` data-jump="${jump}"`}>
+    `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Startseite</a><div class="case-title"><p class="kicker">${o.oldView !== undefined ? `Alte Akte · Run ${o.seed} · Fall ${o.oldView.file.index}, wieder aufgeschlagen in Fall ${o.caseIndex}` : `Ermittlung · Run ${o.seed} · Fall ${o.caseIndex}`} · ${escape(PHASE_DE[phaseOf(s.t)])}</p><h1>${escape(o.title)}</h1></div></header>
+<main class="village ermittlung desk3" data-key="${o.seed}:${o.caseIndex}${o.oldView !== undefined ? ":akte" : ""}"${jump === null ? "" : ` data-jump="${jump}"`}>
 <div class="col col-lage">
+${oldBanner}${fileCard}
 ${head.replace('<section class="card">', `<section class="card"><p class="meta">${caseLinks} · <a href="${href(o, [])}">Von vorn</a></p>`)}
 <section class="card"><h2>Orte</h2><ul class="places">${places}</ul></section>
 ${plotCard}
@@ -429,8 +454,34 @@ ${plotCard}
 <details class="card"><summary><b>Verlauf</b> <span class="muted">(alle Handlungen der Reihe nach)</span></summary>${log}</details>
 ${gm}
 </div>
-</main>${COL_SCROLL}${JUMP}${s.ended !== null ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
+</main>${COL_SCROLL}${JUMP}${oldRecord}${currentRecord}${s.ended !== null && o.oldView === undefined ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
     "",
     STYLE,
   );
+}
+
+/** In the running case: the previous case's file, where the rival hanged an innocent. */
+function oldFileCard(f: OldFile, s: InvestigationState, link: (a: Action) => string, name: (id: string) => string): string {
+  const old = f.state;
+  const hanged = (old.reopened ?? old.ended)?.rivalHanged;
+  const who = hanged !== undefined ? name(hanged) : "jemand";
+  const news = f.news.filter((n) => n.where === "old").slice(-3);
+  const newsList = news.length > 0 ? `<ul>${news.map((n) => `<li class="muted">${escape(n.text)}</li>`).join("")}</ul>` : "";
+  const blocked = s.ended?.kind === "murdered";
+  if (old.reopened === null) {
+    return `<section class="card old-file"><h2>Alte Akte: Fall ${f.index}</h2><p>${escape(f.title)}. ${escape(old.rival ?? "Der Rivale")} hat ${escape(who)} hängen lassen, unschuldig. Der echte Täter ist noch im Dorf und fühlt sich sicher.</p><p class="muted">Du kannst die Akte wieder aufschlagen. Beide Fälle laufen auf derselben Uhr: Jede Stunde an der alten Akte fehlt dir hier. Spuren, die inzwischen verfallen sind, bleiben weg.</p>${blocked ? "" : `<div class="acts"><a class="button" href="${link({ kind: "file", open: true })}">Akte Fall ${f.index} wieder aufschlagen</a></div>`}</section>`;
+  }
+  if (old.ended !== null) {
+    return `<section class="card old-file"><h2>Alte Akte: Fall ${f.index}</h2><p><b>${escape(old.ended.text)}</b></p>${newsList}</section>`;
+  }
+  return `<section class="card old-file"><h2>Alte Akte: Fall ${f.index}</h2><p>Liegt aufgeschlagen auf dem Tisch. Dort ist es jetzt ${escape(clockText(old.t))}; der Täter von damals hat noch nicht gemerkt, dass jemand wieder fragt${old.heat > 0 ? ", oder doch" : ""}.</p>${newsList}${blocked ? "" : `<div class="acts"><a class="button" href="${link({ kind: "file", open: true })}">Weiter an der alten Akte</a></div>`}</section>`;
+}
+
+/** On the old file itself: the running case keeps going in the background. */
+function oldViewBanner(v: NonNullable<InvestigationPageOptions["oldView"]>, link: (a: Action) => string): string {
+  const c = v.current;
+  const news = v.file.news.filter((n) => n.where === "current").slice(-4);
+  const hanged = v.file.state.reopened?.rivalHanged;
+  const who = hanged === undefined ? "" : (v.file.state.village.villagers.find((x) => x.id === hanged)?.name ?? "");
+  return `<section class="card old-file"><h2>Alte Akte, wieder aufgeschlagen</h2><p>${who !== "" ? `${escape(who)} ist gehenkt und bleibt tot. ` : ""}Wen du jetzt anklagst, kommt vor Gericht wie damals; triffst du den Richtigen, wird das Urteil des Rivalen aufgehoben.</p><p class="muted">Die Uhr dieser Akte zählt die Tage ab Beginn von Fall ${v.file.index}.</p><p>Im Hintergrund: <b>${escape(v.currentTitle)}</b>, ${escape(clockText(c.t))}${c.ended !== null ? `, vorbei: ${escape(c.ended.text)}` : ". Die Zeit läuft dort mit."}</p>${news.length > 0 ? `<p>Inzwischen dort:</p><ul>${news.map((n) => `<li class="muted">${escape(n.text)}</li>`).join("")}</ul>` : ""}<div class="acts"><a class="button" href="${link({ kind: "file", open: false })}">Akte weglegen, zurück zum laufenden Fall</a></div></section>`;
 }

@@ -84,9 +84,9 @@ export function caseRecord(s: InvestigationState, info: { seed: number; caseInde
     title: info.title,
     path: s.path,
     rival: s.rival,
-    kind: s.ended?.kind ?? "open",
+    kind: s.reopened !== null && right ? "corrected" : (s.ended?.kind ?? "open"),
     right,
-    innocentDied: (v !== undefined && v.convicted && !v.right && /Galgen/.test(v.sentence)) || s.ended?.rivalHanged !== undefined,
+    innocentDied: (v !== undefined && v.convicted && !v.right && /Galgen/.test(v.sentence)) || s.ended?.rivalHanged !== undefined || s.reopened?.rivalHanged !== undefined,
     court: v?.court ?? null,
     courtName: v !== undefined ? COURT_DE[v.court].name : null,
     courtCounts: v !== undefined ? COURT_DE[v.court].counts : null,
@@ -182,7 +182,7 @@ function derive(store,data){
   var rivalIndex=rival===null?null:data.rivals.indexOf(rival);
   return {runs:list,points:points,rank:rank,unlocked:unlocked,cond:cond,tot:tot,cards:cards,signs:signs,courts:courts,plots:plots,rival:rival,rivalIndex:rivalIndex};
 }
-var KIND={verdict:"Urteil",fled:"Täter geflohen",dropped:"aufgegeben",mob:"der Mob hat gerichtet",deal:"Geld vom Täter genommen",murdered:"tot",rival:"vom Rivalen abgenommen",open:"offen"};
+var KIND={verdict:"Urteil",fled:"Täter geflohen",dropped:"aufgegeben",mob:"der Mob hat gerichtet",deal:"Geld vom Täter genommen",murdered:"tot",rival:"vom Rivalen abgenommen",corrected:"Fehlurteil des Rivalen richtiggestellt",open:"offen"};
 function caseLine(r){
   var what=r.kind==="verdict"?(r.right?"richtig gelöst":(r.innocentDied?"ein Unschuldiger gehenkt":"Urteil, aber nicht der Täter")):KIND[r.kind]||r.kind;
   return "Fall "+r.case+": "+esc(r.title)+" · <b>"+esc(what)+"</b> (Tag "+r.day+")";
@@ -190,7 +190,7 @@ function caseLine(r){
 function panel(m,data){
   var rk=data.ranks[m.rank],next=data.ranks[m.rank+1];
   var h="<section class='card meta-rank'><h2>Dein Stand beim Kreisgericht</h2><p><b>"+esc(rk.name)+"</b> · "+m.points+" Punkte"+(next?" · nächster Rang ab "+next.min+" ("+esc(next.name)+")":"")+"</p><p class='muted'>Zum Start bekommst du: "+esc(rk.gives)+". Geld bleibt nie zwischen Runs.</p>";
-  h+="<p class='muted'>Punkte: richtig gelöst +2, Finale der Hauptakte verhindert +3 (geschehen −1), ganzer Run überstanden +2, Unschuldiger gehenkt −3, Täter entwischt, Mob oder Bestechung −1, vom Rivalen abgenommen −1, tot −2.</p></section>";
+  h+="<p class='muted'>Punkte: richtig gelöst +2, Finale der Hauptakte verhindert +3 (geschehen −1), ganzer Run überstanden +2, Unschuldiger gehenkt −3 (auch wenn du das Urteil des Rivalen später richtigstellst, dann aber ohne die −1 für den Rivalen), Täter entwischt, Mob oder Bestechung −1, vom Rivalen abgenommen −1, tot −2.</p></section>";
   h+="<section class='card meta-paths'><h2>Pfade</h2><p>Du kommst ohne Pfad nach Hagsend. Erst nach ein paar Fällen findet dich der Nebel aus deiner alten Welt: ein Paket mit Formeln. Dann wählst du, welchen Trank du trinkst. Offen sind diese Formeln:</p><div class='paths'>";
   data.paths.forEach(function(p,i){
     var open=m.unlocked.indexOf(p.id)>=0;

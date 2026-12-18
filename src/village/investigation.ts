@@ -1,5 +1,5 @@
 import type { Cast } from "./casting.ts";
-import { at, AWAKE_LIMIT, clockText, MINUTES, newMoonNight, nextHour, phaseOf, START } from "./clock.ts";
+import { at, AWAKE_LIMIT, clockText, DAY as DAY_MIN, MINUTES, newMoonNight, nextHour, phaseOf, START } from "./clock.ts";
 import { generateEvidence, type CaseEvidence, type Place, type PlaceId, type Trace } from "./evidence.ts";
 import { act, decodeActions as decodeVerhoer, encodeActions as encodeVerhoer, startInterrogation, type Action as VerhoerAction, type InterrogationState } from "./interrogation.ts";
 import { closeness } from "./reaction.ts";
@@ -51,7 +51,9 @@ export type Action =
   /** Report the run's mastermind to the district judge (Hauptakte). */
   | { readonly kind: "plot"; readonly sect: string }
   /** Brew and drink the first potion: enter a path (from the third case on). */
-  | { readonly kind: "path"; readonly path: PathId };
+  | { readonly kind: "path"; readonly path: PathId }
+  /** Take up the previous case's file again (a rival hanged an innocent there), or put it away (akte.ts). */
+  | { readonly kind: "file"; readonly open: boolean };
 
 export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult; /** The answer is one of the person's own signature lines. */ readonly ownVoice?: boolean; /** The line the person ends the talk with (patience gone), shown on its own. */ readonly closing?: string };
 
@@ -172,6 +174,10 @@ export type InvestigationState = {
   survivedAttack: boolean;
   readonly rank: number;
   readonly rival: string | null;
+  /** The case was taken up again in the next case (akte.ts): how it had ended before. */
+  reopened: CaseEnd | null;
+  /** The previous case's file, if it was taken up again during this case (its outcome travels on). */
+  oldCase: InvestigationState | null;
 };
 
 /** Hours from the start of the case until the culprit is gone, by temperament (the player never sees it). */
@@ -249,6 +255,8 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     survivedAttack: false,
     rank: opts.rank ?? 0,
     rival: opts.rival ?? null,
+    reopened: null,
+    oldCase: null,
   };
   if (opts.carry !== undefined) applyCarry(s, opts.carry);
   applyMeta(s, opts.carry === undefined || opts.carry === FRESH_CARRY);
@@ -391,6 +399,14 @@ export function carryOut(s: InvestigationState): Carry {
   if (s.ended?.rivalHanged !== undefined) dead.add(s.ended.rivalHanged);
   let standing = s.standing;
   if (s.ended === null || s.ended.kind === "dropped" || s.ended.kind === "mob" || s.ended.kind === "fled" || s.ended.kind === "rival" || (v !== undefined && !v.convicted)) standing -= 1;
+  // Die wieder aufgenommene alte Akte: wer dort stirbt, bleibt tot; ein richtiggestelltes Urteil hebt den Ruf.
+  const old = s.oldCase;
+  const ov = old?.ended?.verdict;
+  if (old !== null) {
+    for (const id of old.dead) dead.add(id);
+    if (ov !== undefined && ov.convicted && /Galgen/.test(ov.sentence)) dead.add(ov.accused);
+    if (ov !== undefined && ov.convicted && ov.right) standing += 1;
+  }
   const name = (id: string) => person(s, id).name;
   return {
     purse: s.purse,
@@ -400,7 +416,7 @@ export function carryOut(s: InvestigationState): Carry {
     exposed: [...s.exposedMembers],
     grudges: [...s.grudges],
     // Rache und Rückforderung kommen im nächsten oder erst im übernächsten Fall.
-    avengers: [...s.pending.avengers, ...(v?.avengers ?? []).map((id) => ({ id, wait: delay(s, id) }))],
+    avengers: [...s.pending.avengers, ...[...(v?.avengers ?? []), ...(ov?.avengers ?? [])].map((id) => ({ id, wait: delay(s, id) }))],
     buyers: [...s.buyers],
     dead: [...dead],
     refunds: [...s.pending.refunds, ...(v !== undefined && v.convicted && !v.right ? [{ name: name(v.accused), amount: Math.round(FEE * 1.5), wait: delay(s, v.accused) }] : [])],
@@ -456,8 +472,8 @@ function advance(s: InvestigationState, to: number, effects: string[]): void {
     else {
       s.lastEvening = next;
       culpritEvening(s, effects);
-      if (s.ended === null) finale(s, effects);
-      if (s.ended === null) rivalEvening(s, effects);
+      if (s.ended === null && s.reopened === null) finale(s, effects);
+      if (s.ended === null && s.reopened === null) rivalEvening(s, effects);
     }
   }
   if (s.ended === null) s.t = to;
@@ -492,13 +508,16 @@ function rivalEvening(s: InvestigationState, effects: string[]): void {
 
 /** In the evening the village talks about the day's questions, and a warned culprit acts. */
 function culpritEvening(s: InvestigationState, effects: string[]): void {
-  s.fear++;
-  if (s.fear >= s.mobAt) {
-    mob(s, effects);
-    return;
+  // In einer wieder aufgenommenen Akte hat das Dorf seinen Gehenkten schon; Sekten handeln im laufenden Fall.
+  if (s.reopened === null) {
+    s.fear++;
+    if (s.fear >= s.mobAt) {
+      mob(s, effects);
+      return;
+    }
+    if (s.fear === s.mobAt - 1) effects.push("In der Taverne wird nicht mehr geflüstert. Sie wollen einen Namen, und zwar bald.");
+    sectsEvening(s, effects);
   }
-  if (s.fear === s.mobAt - 1) effects.push("In der Taverne wird nicht mehr geflüstert. Sie wollen einen Namen, und zwar bald.");
-  sectsEvening(s, effects);
   if (s.ended !== null || s.heat === 0) return;
   const lead = leadOf(s.cast);
   const v = person(s, lead);
@@ -995,6 +1014,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     s.log.push(e);
     return e;
   };
+  if (action.kind === "file") return done("(eine alte Akte gibt es nur im nächsten Fall)");
   if (s.ended !== null) return done("(der Fall ist vorbei)");
   if (action.kind === "ask" || action.kind === "press" || action.kind === "reply") {
     if (!s.known.has(action.who)) return done("(diese Person kennst du noch nicht)");
@@ -1097,6 +1117,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
   }
   if (action.kind === "scout") return done(scout(s, effects));
   if (action.kind === "drop") {
+    if (s.reopened !== null) return done("(die Akte legst du einfach wieder weg)");
     s.ended = { t: s.t, kind: "dropped", text: "Du klagst niemanden an. Kein Honorar, der Täter bleibt im Dorf, und dein Ruf sinkt bei allen Lagern." };
     return done(s.ended.text);
   }
@@ -1122,6 +1143,14 @@ function stepCore(s: InvestigationState, action: Action): Entry {
       effects.push(kept > 0 ? `Der Kreisrichter behält ${kept} Schilling vom Honorar ein (Schuld).${FEE - kept > 0 ? ` ${FEE - kept} kommen an.` : ""}` : `Die Postkutsche bringt ${FEE} Schilling Honorar vom Kreisrichter.`);
     }
     effects.push(...v.consequences);
+    if (s.reopened?.rivalHanged !== undefined) {
+      const hanged = person(s, s.reopened.rivalHanged);
+      effects.push(
+        v.convicted && v.right
+          ? `Der Kreisrichter hebt das Urteil gegen ${hanged.name} auf. Zu spät für ${hanged.sex === "f" ? "sie" : "ihn"}, aber das Grab bekommt einen Namen und keine Schande. ${s.rival ?? "Der Rivale"} muss das Honorar zurückzahlen und schreibt dir einen kurzen, sehr höflichen Brief.`
+          : `${hanged.name} bleibt gehenkt, und jetzt ${v.convicted && /Galgen/.test(v.sentence) ? "hängt noch jemand neben " + (hanged.sex === "f" ? "ihr" : "ihm") : "glaubt dir im Dorf keiner mehr, dass du es besser weißt als " + (s.rival ?? "der Rivale")}.`,
+      );
+    }
     return done(text, action.who);
   }
   if (action.kind === "read") return done(read(s, action.trace, action.reader, effects), action.reader);
@@ -1134,6 +1163,36 @@ function stepCore(s: InvestigationState, action: Action): Entry {
   advance(s, nextHour(s.t, 6), effects);
   if (s.ended === null) s.awakeSince = s.t;
   return done("Du schläfst. Hagsend nicht.");
+}
+
+/** Lets the clock of a case run to `t` (minutes of that case), with its evenings and deadline. */
+export function passTime(s: InvestigationState, t: number): string[] {
+  const effects: string[] = [];
+  if (s.ended === null && t > s.t) advance(s, t, effects);
+  return effects;
+}
+
+/** How long a culprit who thinks he got away stays calm once the file is open again (minutes). */
+const CALM: Readonly<Record<Villager["temperament"], number>> = { hard: 36 * 60, soft: 2 * DAY_MIN, sly: 3 * DAY_MIN, cold: 3 * DAY_MIN, mad: 2 * DAY_MIN };
+
+/**
+ * Takes up a case the rival closed with an innocent on the gallows. The clock jumps to `t` (minutes
+ * of that case) without the nights in between: the culprit felt safe, the village had its hanged
+ * one. The hanged person stays dead; traces that decayed meanwhile are gone.
+ */
+export function reopenCase(s: InvestigationState, t: number): void {
+  const end = s.ended;
+  if (end === null || end.kind !== "rival" || end.rivalHanged === undefined || s.reopened !== null) return;
+  s.reopened = end;
+  s.ended = null;
+  s.dead.add(end.rivalHanged);
+  s.verhoer.closed.add(end.rivalHanged);
+  s.t = Math.max(s.t, t);
+  s.lastEvening = s.t;
+  s.heat = 0;
+  s.bribe = null;
+  s.talkingTo = null;
+  s.deadline = s.t + CALM[person(s, leadOf(s.cast)).temperament];
 }
 
 export function replayInvestigation(village: VillageState, cast: Cast, bank: Bank, actions: readonly Action[], opts: Parameters<typeof startInvestigation>[3] = {}): InvestigationState {
@@ -1162,6 +1221,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "expose") return `e:${slug(a.who)}:${a.sect.replace(/^sect:/, "")}`;
       if (a.kind === "check") return `c:${slug(a.who)}:${a.check}`;
       if (a.kind === "appease") return `g:${a.sect.replace(/^sect:/, "")}`;
+      if (a.kind === "file") return a.open ? "o:akte" : "o:fall";
       return a.until === "evening" ? "w:abend" : "w:schlaf";
     })
     .join(",");
@@ -1205,6 +1265,8 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
     if (ck !== null) out.push({ kind: "check", who: `villager:${ck[1]}`, check: ck[2] as CheckKind });
     const g = /^g:([a-z0-9_-]{1,64})$/.exec(part);
     if (g !== null) out.push({ kind: "appease", sect: `sect:${g[1]}` });
+    if (part === "o:akte") out.push({ kind: "file", open: true });
+    if (part === "o:fall") out.push({ kind: "file", open: false });
     if (part === "b:ja") out.push({ kind: "bribe", accept: true });
     if (part === "b:nein") out.push({ kind: "bribe", accept: false });
     if (part === "w:abend") out.push({ kind: "wait", until: "evening" });
