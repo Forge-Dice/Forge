@@ -246,7 +246,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     if (s.talkingTo !== id || s.ended !== null) return "";
     const offer = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));
     if (offer.length === 0) return `<p class="meta">Im Gespräch. Hättest du eine Spur, könntest du sie ${escape(byId.get(id)!.name)} jetzt leise anbieten.</p>`;
-    return `<details class="sell"><summary>Im Gespräch: eine Spur leise anbieten …</summary><p class="muted">Wert hat sie nur für den, dem sie schadet. Wer nicht betroffen ist, lacht dich aus.</p><div class="acts">${offer.map((t) => btn({ kind: "sell", trace: t.id, to: id }, t.text.length > 60 ? `${t.text.slice(0, 57)}…` : t.text)).join("")}</div></details>`;
+    return `<details class="sell"><summary>Im Gespräch: eine Spur leise anbieten …</summary><p class="muted">Wert hat sie nur für den, dem sie schadet: dem Täter, wer ein Geheimnis darin sieht oder einen Täter deckt. Alle anderen lachen dich aus. Ein Kauf verrät dir, wer damit zu tun hat, aber danach zählt die Spur vor Gericht nicht mehr.</p><div class="acts">${offer.map((t) => btn({ kind: "sell", trace: t.id, to: id }, t.text.length > 60 ? `${t.text.slice(0, 57)}…` : t.text)).join("")}</div></details>`;
   };
   const checkActs = (id: string) => `<div class="acts">${CHECKS.map((k) => `<a class="button" title="${escape(CHECK_WHAT[k])}" href="${more({ kind: "check", who: id, check: k })}">${escape(CHECK_DE[k])}</a>`).join("")}</div>`;
   const sectName = (id: string) => s.village.sects.find((x) => x.id === id)?.name ?? id;
