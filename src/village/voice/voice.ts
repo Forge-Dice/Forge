@@ -1,5 +1,5 @@
 import type { Genus, Villager } from "../register.ts";
-import { FEELINGS, placeholdersOf, QUESTION_OCCASIONS, type Bank, type Block, type Feeling, type Occasion, type Placeholder, type Toward, type VictimKind } from "./blocks.ts";
+import { FEELINGS, placeholdersOf, QUESTION_OCCASIONS, TRANSITIONS, type Bank, type Block, type Feeling, type Occasion, type Placeholder, type Toward, type VictimKind } from "./blocks.ts";
 
 // Stimmfilter (voice filter): picks a text block that fits the moment and the speaker, fills it
 // with the released facts and puts the speaker's voice on it. Deterministic for a given rng.
@@ -155,8 +155,14 @@ export const OWN_VOICE = 0.5;
 /** Upper bound for a speaker's prefix/suffix chance. */
 export const AFFIX_MAX = 0.15;
 
-/** Fills a block and puts the voice on it: address, word swaps, prefix or suffix, clean-up. */
-export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string): string {
+/** How often one person says the same prefix or suffix in one case. */
+export const AFFIX_REPEATS = 2;
+
+/**
+ * Fills a block and puts the voice on it: address, word swaps, prefix or suffix, clean-up.
+ * `used` (the case's repeat lock) keeps a tic from coming back in every other line.
+ */
+export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string, used?: Set<string>): string {
   const address = speaker.voiceRules.address.replaceAll("{Nachname}", investigatorSurname);
   let t = b.text;
   if (address === "") t = t.replace(/,?\s*\{Anrede\}\s*,?/g, " ");
@@ -165,11 +171,19 @@ export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () =
   // Signatursätze sind schon in der Stimme geschrieben und bekommen keine Zusätze.
   // Not behind a question (it has to stay the last thing said), and at most every sixth line: a tic
   // glued onto every fourth answer made talks read random (Seb 2026-12-18).
-  if (b.villager === undefined && !/\?\s*$/.test(t) && rng() < Math.min(speaker.voiceRules.affixChance, AFFIX_MAX)) {
+  // An opener (nachhaken, einlenken …) is glued in front of an answer that may carry the tic itself:
+  // with both, people said „Aufgepasst. Dasselbe wie vorhin: Aufgepasst. …“.
+  const opener = (TRANSITIONS as readonly string[]).includes(b.occasion);
+  if (b.villager === undefined && !opener && !/\?\s*$/.test(t) && rng() < Math.min(speaker.voiceRules.affixChance, AFFIX_MAX)) {
     const { prefixes, suffixes } = speaker.voiceRules;
     const usePrefix = prefixes.length > 0 && (suffixes.length === 0 || rng() < 0.5);
-    if (usePrefix) t = `${prefixes[Math.floor(rng() * prefixes.length)]} ${t}`;
-    else if (suffixes.length > 0) t = `${t} ${suffixes[Math.floor(rng() * suffixes.length)]}`;
+    const affix = usePrefix ? prefixes[Math.floor(rng() * prefixes.length)]! : suffixes.length > 0 ? suffixes[Math.floor(rng() * suffixes.length)]! : "";
+    let said = 0;
+    while (used?.has(`affix|${speaker.id}|${affix}|${said}`) === true) said++;
+    if (affix !== "" && said < AFFIX_REPEATS) {
+      used?.add(`affix|${speaker.id}|${affix}|${said}`);
+      t = usePrefix ? `${affix} ${t}` : `${t} ${affix}`;
+    }
   }
   return tidy(t);
 }

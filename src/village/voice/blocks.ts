@@ -21,8 +21,14 @@ export const OCCASIONS = [
   "heartpiece_lost", // das eigene Herzstück ist getötet, gestohlen oder geschändet
   "nachhaken", // Auftakt, wenn der Ermittler dieselbe Frage noch einmal stellt und die Person dabei bleibt („Hab ich doch gesagt.“)
   "einlenken", // Auftakt, wenn die Person nachgibt: nach Nachhaken oder nach deiner Antwort auf ihre Gegenfrage („Na schön.“)
+  "nachlegen", // Auftakt, wenn der Ermittler bei einer Meinung nachhakt und die Person noch etwas dazu sagt („Was willst du noch hören?“)
+  "abwehren", // Auftakt, wenn die Person auch beim zweiten Mal ausweicht („Du lässt nicht locker.“)
 ] as const;
 export type Occasion = (typeof OCCASIONS)[number];
+
+/** Openers that tie an answer to what was said before; they never carry a voice affix of their own. */
+export const TRANSITIONS = ["nachhaken", "einlenken", "nachlegen", "abwehren"] as const satisfies readonly Occasion[];
+export type Transition = (typeof TRANSITIONS)[number];
 
 /** The questions the investigator asks; only these take a stance. */
 export const QUESTION_OCCASIONS = ["whereabouts", "about_victim", "suspicion", "about_person", "own_secret"] as const satisfies readonly Occasion[];
@@ -157,6 +163,17 @@ export function makeBank(blocks: readonly Block[]): Bank {
     for (const f of FEELINGS) byCell.set(`${occasion}|${f}`, list.filter((b) => b.feeling === f || b.feeling === "*"));
   }
   return { blocks, byOccasion, byCell, byVillager };
+}
+
+const BY_ID = new WeakMap<Bank, Map<string, Block>>();
+/** A block of the bank by its id (index built on first use). */
+export function blockById(bank: Bank, id: string): Block | null {
+  let m = BY_ID.get(bank);
+  if (m === undefined) {
+    m = new Map(bank.blocks.map((b) => [b.id, b]));
+    BY_ID.set(bank, m);
+  }
+  return m.get(id) ?? null;
 }
 
 export type ParseIssue = { readonly file: string; readonly line: number; readonly text: string };

@@ -1,0 +1,154 @@
+import { readFileSync } from "node:fs";
+import { z } from "zod";
+import type { Temperament, Villager } from "./register.ts";
+import type { Block, Feeling, Occasion, Stance } from "./voice/blocks.ts";
+import { tidy } from "./voice/voice.ts";
+
+// Der Ermittler redet mit (Seb 2026-12-18): nicht eine trockene Zeile je Frage, sondern mehrere
+// Einstiege mit Ton, Fragen in der Tonlage, die zum Gegenüber passt, und Einwürfe, mit denen man auf
+// den Ton der Person eingeht (trösten, kontern, zurückflirten, mitbeten …). Ob ein Ton ankommt,
+// hängt an der Person: an ihrem Temperament und an dem, was sie gerade fühlt. Die Leute sind in
+// jedem Run dieselben, also lernt man sie kennen.
+//
+// Die Texte stehen in content/stimmen/ermittler/zeilen.json (GPT Work erweitert sie, Auftrag 09).
+
+export const OPEN_TONES = ["amtlich", "freundlich", "mitfuehlend", "locker", "schroff"] as const;
+export type OpenTone = (typeof OPEN_TONES)[number];
+
+export const REMARK_TONES = ["beileid", "beruhigen", "kontern", "gelassen", "flirten", "abblitzen", "fromm", "mitlachen", "mitspielen", "dazusetzen", "danken", "zureden", "erzaehlen"] as const;
+export type RemarkTone = (typeof REMARK_TONES)[number];
+
+/** Tonlage einer Frage; die Engine wählt sie nach dem Gefühl des Gegenübers. */
+export const REGISTERS = ["sachlich", "sanft", "fest", "locker"] as const;
+export type Register = (typeof REGISTERS)[number];
+
+export type Outcome = "gut" | "egal" | "schlecht";
+
+const lines = z.array(z.string().min(2).max(240)).min(1);
+/** `kurz`: the bare question, for asking again behind „Das reicht mir nicht.“ */
+const byRegister = z.strictObject({ sachlich: lines, sanft: lines, fest: lines, locker: lines, kurz: lines });
+const LinesSchema = z.strictObject({
+  einstiege: z.record(z.enum(OPEN_TONES), z.strictObject({ label: z.string(), saetze: lines })),
+  einstiegAntwort: z.strictObject({ gut: z.partialRecord(z.enum(OPEN_TONES), lines), schlecht: z.partialRecord(z.enum(OPEN_TONES), lines) }),
+  fragen: z.strictObject({ whereabouts: byRegister, about_victim: byRegister, suspicion: byRegister, about_person: byRegister, about_person_offen: byRegister, own_secret: byRegister, heartpiece_lost: byRegister }),
+  nachfragen: lines,
+  gegenfrage: z.strictObject({ ehrlich: lines, bestimmt: lines, abwinken: lines }),
+  druck: lines,
+  einwuerfe: z.record(z.enum(REMARK_TONES), z.strictObject({ label: z.string(), saetze: lines, gut: lines, egal: lines, schlecht: lines })),
+});
+export type InvestigatorLines = z.output<typeof LinesSchema>;
+
+export const LINES_FILE = new URL("../../content/stimmen/ermittler/zeilen.json", import.meta.url);
+
+/** Parses the investigator's lines; throws with a readable message when the file is broken. */
+export function parseInvestigatorLines(raw: string): InvestigatorLines {
+  return LinesSchema.parse(JSON.parse(raw));
+}
+
+let cached: InvestigatorLines | null = null;
+export function investigatorLines(): InvestigatorLines {
+  cached ??= parseInvestigatorLines(readFileSync(LINES_FILE, "utf8"));
+  return cached;
+}
+
+/** Picks a line; with `said` (what the investigator already said in this case) one he has not used yet. */
+function pick(list: readonly string[], rng: () => number, said?: Set<string>): string {
+  const fresh = said === undefined ? list : list.filter((x) => !said.has(x));
+  const pool = fresh.length > 0 ? fresh : list;
+  const line = pool[Math.floor(rng() * pool.length)]!;
+  said?.add(line);
+  return line;
+}
+
+/** How an opening tone lands with this person. Amtlich is the safe one: it never helps and never hurts. */
+export function openOutcome(tone: OpenTone, temperament: Temperament, feeling: Feeling): Outcome {
+  if (tone === "amtlich") return "egal";
+  if (tone === "freundlich") return temperament === "soft" || feeling === "relief" ? "gut" : temperament === "cold" || feeling === "anger" ? "schlecht" : "egal";
+  if (tone === "mitfuehlend") return feeling === "grief" || feeling === "fear" ? "gut" : feeling === "glee" || feeling === "greed" || feeling === "relief" ? "schlecht" : "egal";
+  if (tone === "locker") return feeling === "grief" || feeling === "anger" || feeling === "fear" ? "schlecht" : temperament === "sly" || temperament === "mad" || feeling === "glee" ? "gut" : "egal";
+  // schroff
+  return temperament === "soft" || feeling === "grief" || feeling === "fear" ? "schlecht" : temperament === "hard" || temperament === "cold" ? "gut" : "egal";
+}
+
+/** How a remark lands with this person. */
+export function remarkOutcome(tone: RemarkTone, temperament: Temperament, feeling: Feeling): Outcome {
+  switch (tone) {
+    case "beileid":
+      return feeling !== "grief" ? "schlecht" : temperament === "hard" || temperament === "cold" ? "egal" : "gut";
+    case "beruhigen":
+      return feeling !== "fear" ? "schlecht" : temperament === "hard" ? "schlecht" : temperament === "cold" ? "egal" : "gut";
+    case "kontern":
+      return temperament === "hard" || temperament === "sly" ? "gut" : temperament === "soft" || feeling === "fear" || feeling === "grief" ? "schlecht" : "egal";
+    case "gelassen":
+      return temperament === "soft" || temperament === "cold" ? "gut" : temperament === "hard" && feeling === "anger" ? "schlecht" : "egal";
+    case "flirten":
+      return temperament === "cold" ? "schlecht" : temperament === "mad" ? "egal" : "gut";
+    case "abblitzen":
+      return temperament === "cold" || temperament === "hard" ? "gut" : temperament === "soft" ? "schlecht" : "egal";
+    case "fromm":
+      return temperament === "sly" ? "schlecht" : temperament === "cold" ? "egal" : "gut";
+    case "mitlachen":
+      return feeling === "grief" || feeling === "fear" || feeling === "anger" ? "schlecht" : feeling === "glee" || temperament === "sly" || temperament === "mad" ? "gut" : "egal";
+    case "mitspielen":
+      return temperament === "mad" || feeling === "madness" ? "gut" : temperament === "cold" || temperament === "sly" ? "schlecht" : "egal";
+    case "dazusetzen":
+      return temperament === "cold" ? "egal" : temperament === "sly" && feeling === "greed" ? "schlecht" : "gut";
+    case "danken":
+      return temperament === "cold" || feeling === "anger" ? "schlecht" : temperament === "soft" || temperament === "sly" ? "gut" : "egal";
+    case "zureden":
+      return temperament === "cold" || temperament === "sly" ? "schlecht" : temperament === "soft" || feeling === "fear" || feeling === "grief" ? "gut" : "egal";
+    case "erzaehlen":
+      return feeling === "anger" || temperament === "cold" ? "schlecht" : temperament === "soft" || temperament === "sly" ? "gut" : "egal";
+  }
+}
+
+/**
+ * Which remarks fit the line the person just said: its tags (a flirt, a prayer, a threat, an offered
+ * seat), the feeling it was said in and whether it answered the question. "Etwas von dir erzählen" always fits.
+ */
+export function remarksFor(block: Pick<Block, "tags"> | null, feeling: Feeling, speaker: Pick<Villager, "age">, stance: Stance | null = null): RemarkTone[] {
+  const tags = new Set<string>(block?.tags ?? []);
+  const out: RemarkTone[] = [];
+  if (feeling === "grief") out.push("beileid");
+  if (feeling === "fear") out.push("beruhigen");
+  if ((tags.has("threat") || tags.has("crude") || feeling === "anger") && speaker.age >= 14) out.push("kontern", "gelassen");
+  if (tags.has("flirt") && speaker.age >= 18) out.push("flirten", "abblitzen");
+  if (tags.has("religious")) out.push("fromm");
+  if (tags.has("laugh") || feeling === "glee") out.push("mitlachen");
+  if (tags.has("occult") || tags.has("moor") || feeling === "madness") out.push("mitspielen");
+  if (tags.has("food") || tags.has("drink") || tags.has("sitting")) out.push("dazusetzen");
+  // Auf eine Aussage kann man sich bedanken, einem Ausweichen gut zureden.
+  if (stance === "truth" || stance === "lie") out.push("danken");
+  else if (stance !== null) out.push("zureden");
+  out.push("erzaehlen");
+  return out;
+}
+
+/** The register a question is asked in: mostly the one that answers the person's feeling. */
+export function registerFor(feeling: Feeling, rng: () => number): Register {
+  const fitting: Register = feeling === "grief" || feeling === "fear" ? "sanft" : feeling === "anger" ? "fest" : feeling === "glee" || feeling === "greed" ? "locker" : "sachlich";
+  return rng() < 0.7 ? fitting : "sachlich";
+}
+
+export type QuestionFacts = { readonly Opfer?: string | undefined; readonly Person?: string | undefined };
+
+/** What the investigator says when he asks; `again` puts a short "Das reicht mir nicht." in front. */
+export function questionLine(occasion: Occasion, feeling: Feeling, facts: QuestionFacts, again: boolean, rng: () => number, said?: Set<string>): string {
+  const all = investigatorLines();
+  const key = occasion === "about_person" && facts.Person === undefined ? "about_person_offen" : occasion;
+  const cell = (all.fragen as Readonly<Record<string, Readonly<Record<Register | "kurz", readonly string[]>>>>)[key];
+  if (cell === undefined) return "";
+  const fill = (t: string) => t.replaceAll("{Opfer}", facts.Opfer ?? "das Opfer").replaceAll("{Person}", facts.Person ?? "");
+  if (again) return tidy(`${pick(all.nachfragen, rng, said)} ${fill(pick(cell.kurz, rng))}`);
+  return tidy(fill(pick(cell[registerFor(feeling, rng)], rng, said)));
+}
+
+/** A line of the person in answer to the investigator's tone, in their voice (address, word swaps). */
+export function inVoice(text: string, speaker: Villager, investigatorSurname: string, withAddress = true): string {
+  const address = withAddress ? speaker.voiceRules.address.replaceAll("{Nachname}", investigatorSurname) : "";
+  let t = address === "" ? text.replace(/,?\s*\{Anrede\}\s*,?/g, " ") : text.replaceAll("{Anrede}", address);
+  for (const r of speaker.voiceRules.replace) t = t.split(r.from).join(r.to);
+  return tidy(t);
+}
+
+export const pickLine = pick;

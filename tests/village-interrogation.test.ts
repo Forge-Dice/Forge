@@ -3,7 +3,8 @@ import { hagsend } from "../src/village/hagsend.ts";
 import { padVillage } from "../src/village/filler.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
-import { aboutTargets, act, canReply, COST, decodeActions, encodeActions, QUESTIONS, replay, startInterrogation, type Action, type InterrogationState } from "../src/village/interrogation.ts";
+import { aboutTargets, act, canReply, COST, decodeActions, encodeActions, QUESTIONS, remarkOptions, REMARK_BONUS_MAX, replay, startInterrogation, type Action, type InterrogationState } from "../src/village/interrogation.ts";
+import { investigatorLines, OPEN_TONES, openOutcome, remarkOutcome } from "../src/village/ermittler.ts";
 import { formalAddress, tidy } from "../src/village/voice/voice.ts";
 import { canGiveIn } from "../src/village/reaction.ts";
 import { createWebHandler } from "../src/play/web.ts";
@@ -263,21 +264,155 @@ describe("Antworten passen zur Frage (Überarbeitung 2026-12-18)", () => {
 });
 
 describe("Übergänge im Gespräch", () => {
-  it("Nachhaken beginnt mit einem Auftakt, der an die erste Antwort anschließt", () => {
-    const openers = [...bank.blocks].filter((b) => b.occasion === "nachhaken" || b.occasion === "einlenken").map((b) => tidy(b.text).slice(0, 6));
-    expect(openers.length).toBeGreaterThan(0);
-    let checked = 0;
-    for (const c of cases.slice(0, 5)) {
+  const starts = (occasions: readonly string[]) => [...bank.blocks].filter((b) => occasions.includes(b.occasion)).map((b) => tidy(b.text).slice(0, 6));
+
+  it("der Auftakt beim Nachhaken passt zu dem, was folgt", () => {
+    const same = starts(["nachhaken"]);
+    const more = starts(["nachlegen"]);
+    const no = starts(["abwehren"]);
+    const yes = starts(["einlenken"]);
+    const seen = { nachhaken: 0, nachlegen: 0, abwehren: 0, einlenken: 0 };
+    for (const c of cases.slice(0, 8)) {
       const s = fresh(c);
       for (const who of s.reactions.keys()) {
         s.patience.set(who, 99);
-        act(s, { kind: "ask", who, occasion: "whereabouts" });
-        const again = act(s, { kind: "ask", who, occasion: "whereabouts" });
-        if (again.answer?.blockId === "standardluege") continue;
-        expect(openers.some((o) => again.text.includes(o))).toBe(true);
-        checked++;
+        for (const occasion of ["whereabouts", "about_victim", "suspicion"] as const) {
+          const first = act(s, { kind: "ask", who, occasion });
+          if (first.answer === undefined) continue;
+          const again = act(s, { kind: "ask", who, occasion });
+          if (again.answer?.blockId === "standardluege" || again.answer === undefined) continue;
+          const gaveIn = again.effects.some((f) => f.includes("gibt nach"));
+          const dodge = ["evade", "refuse", "deflect", "feign"].includes(again.answer.stance ?? "");
+          const kind = gaveIn ? "einlenken" : dodge ? "abwehren" : occasion === "about_victim" ? "nachlegen" : "nachhaken";
+          const pool = { einlenken: yes, abwehren: no, nachlegen: more, nachhaken: same }[kind];
+          expect(pool.some((o) => again.text.startsWith(o)), `${kind}: ${again.text}`).toBe(true);
+          seen[kind]++;
+        }
       }
     }
-    expect(checked).toBeGreaterThan(5);
+    for (const n of Object.values(seen)) expect(n).toBeGreaterThan(3);
+  });
+
+  it("ein Stimm-Zusatz steht nie doppelt in einer Zeile und kommt je Person höchstens zweimal im Fall", () => {
+    for (const c of cases.slice(0, 8)) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 99);
+        const v = village.villagers.find((x) => x.id === who)!;
+        const affixes = [...v.voiceRules.prefixes, ...v.voiceRules.suffixes].map((x) => tidy(x));
+        const count = new Map<string, number>();
+        const asks: Action[] = [...QUESTIONS.filter((q) => q !== "about_person").map((occasion) => ({ kind: "ask", who, occasion }) as Action), ...aboutTargets(s, who).map((about) => ({ kind: "ask", who, occasion: "about_person", about }) as Action)];
+        for (const a of asks) {
+          for (let i = 0; i < 2; i++) {
+            const e = act(s, a);
+            if (e.answer?.blockId?.startsWith("figur.") === true) continue;
+            for (const x of affixes) {
+              const n = e.text.split(x).length - 1;
+              if (x.length > 5) expect(n, e.text).toBeLessThanOrEqual(1);
+              if (e.text.startsWith(x) || e.text.endsWith(x)) count.set(x, (count.get(x) ?? 0) + 1);
+            }
+          }
+        }
+        for (const [x, n] of count) if (x.length > 5) expect(n, `${v.name}: ${x}`).toBeLessThanOrEqual(3);
+      }
+    }
+  });
+});
+
+describe("der Ermittler redet mit", () => {
+  it("ein Einstieg im passenden Ton bringt Geduld, im falschen kostet er, amtlich ändert nichts", () => {
+    const outcomes = new Set<string>();
+    for (const c of cases.slice(0, 6)) {
+      for (const tone of OPEN_TONES) {
+        const s = fresh(c);
+        for (const who of s.reactions.keys()) {
+          const before = s.patience.get(who)!;
+          const e = act(s, { kind: "ask", who, occasion: "greeting", tone });
+          const r = s.reactions.get(who)!;
+          const want = openOutcome(tone, r.villager.temperament, r.feeling);
+          expect(e.outcome).toBe(want);
+          expect(s.patience.get(who)).toBe(want === "gut" ? before + 1 : want === "schlecht" ? Math.max(1, before - 1) : before);
+          expect(investigatorLines().einstiege[tone].saetze).toContain(e.said);
+          if (tone === "amtlich") expect(want).toBe("egal");
+          outcomes.add(want);
+        }
+      }
+    }
+    expect([...outcomes].sort()).toEqual(["egal", "gut", "schlecht"]);
+  });
+
+  it("stellt die Frage in Worten, nennt Opfer und Person und sagt beim Nachhaken etwas anderes", () => {
+    const s = fresh(cases[0]!);
+    const [who] = [...s.reactions.keys()];
+    s.patience.set(who!, 99);
+    const about = aboutTargets(s, who!)[0]!;
+    const q = act(s, { kind: "ask", who: who!, occasion: "about_person", about });
+    expect(q.said).toContain(village.villagers.find((v) => v.id === about)!.name);
+    const first = act(s, { kind: "ask", who: who!, occasion: "whereabouts" });
+    const again = act(s, { kind: "ask", who: who!, occasion: "whereabouts" });
+    expect(first.said).toMatch(/\?$|\.$/);
+    expect(again.said).not.toBe(first.said);
+    expect(investigatorLines().nachfragen.some((n) => again.said!.startsWith(n))).toBe(true);
+  });
+
+  it("auf den Ton der letzten Zeile kann man einmal eingehen; es kostet keine Geduld, außer es geht daneben", () => {
+    let made = 0;
+    const results = new Set<string>();
+    for (const c of cases.slice(0, 8)) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        expect(remarkOptions(s, who)).toEqual([]);
+        act(s, { kind: "ask", who, occasion: "greeting" });
+        const offers = remarkOptions(s, who);
+        expect(offers).toContain("erzaehlen");
+        const v = s.reactions.get(who)!.villager;
+        if (v.age < 18) expect(offers).not.toContain("flirten");
+        const tone = offers[made % offers.length]!;
+        const before = s.patience.get(who)!;
+        const e = act(s, { kind: "remark", who, tone });
+        expect(investigatorLines().einwuerfe[tone].saetze).toContain(e.said);
+        expect(investigatorLines().einwuerfe[tone][e.outcome!].map((t) => t.replace(/,? ?\{Anrede\}/, "").slice(0, 8))).toContain(e.text.slice(0, 8));
+        expect(s.patience.get(who)).toBe(e.outcome === "schlecht" ? before - 1 : before);
+        results.add(e.outcome!);
+        // Derselbe Augenblick kommt nicht wieder.
+        expect(remarkOptions(s, who)).toEqual([]);
+        expect(act(s, { kind: "remark", who, tone }).text).toMatch(/Augenblick vorbei/);
+        made++;
+      }
+    }
+    expect(made).toBeGreaterThan(20);
+    expect([...results].sort()).toEqual(["egal", "gut", "schlecht"]);
+  });
+
+  it("ein guter Einwurf holt verlorene Geduld zurück, aber nicht beliebig oft", () => {
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        const r = s.reactions.get(who)!;
+        if (remarkOutcome("erzaehlen", r.villager.temperament, r.feeling) !== "gut" || s.patience.get(who)! < 6) continue;
+        let won = 0;
+        for (const occasion of ["whereabouts", "about_victim", "suspicion", "own_secret"] as const) {
+          const e = act(s, { kind: "ask", who, occasion });
+          if (e.answer === undefined || e.answer.feeling !== r.feeling) continue;
+          const before = s.patience.get(who)!;
+          act(s, { kind: "remark", who, tone: "erzaehlen" });
+          won += s.patience.get(who)! - before;
+        }
+        expect(won).toBeLessThanOrEqual(REMARK_BONUS_MAX);
+        if (won === REMARK_BONUS_MAX) return;
+      }
+    }
+    throw new Error("kein Fall mit zwei guten Einwürfen gefunden");
+  });
+
+  it("Einstieg und Einwurf überstehen den Link", () => {
+    const actions: Action[] = [
+      { kind: "ask", who: "villager:edith-scrope", occasion: "greeting", tone: "schroff" },
+      { kind: "remark", who: "villager:edith-scrope", tone: "kontern" },
+      { kind: "ask", who: "villager:edith-scrope", occasion: "greeting" },
+    ];
+    expect(encodeActions(actions)).toBe("a:edith-scrope:greeting:schroff,t:edith-scrope:kontern,a:edith-scrope:greeting");
+    expect(decodeActions(encodeActions(actions))).toEqual(actions);
+    expect(decodeActions("a:edith-scrope:greeting:frech,t:edith-scrope:boxen")).toEqual([]);
   });
 });

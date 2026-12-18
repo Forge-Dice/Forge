@@ -484,5 +484,5 @@ function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: St
   const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind: victim.victimKind, victimForm: victim.victimForm, secret: victim.secret, toward, question }, v, facts, ctx.used, rng);
   const t = toward !== undefined ? { toward } : {};
   if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful, ...t };
-  return { occasion, stance, feeling, blockId: block.id, text: renderBlock(block, v, facts, rng, surname), truthful, ...t };
+  return { occasion, stance, feeling, blockId: block.id, text: renderBlock(block, v, facts, rng, surname, ctx.used), truthful, ...t };
 }

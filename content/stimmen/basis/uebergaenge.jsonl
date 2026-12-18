@@ -24,3 +24,73 @@
 {"id": "basis.einlenken.greed.010", "occasion": "einlenken", "feeling": "greed", "stance": "*", "text": "Na, umsonst ist das nicht, merk dir das. Also:"}
 {"id": "basis.einlenken.indifference.011", "occasion": "einlenken", "feeling": "indifference", "stance": "*", "text": "Meinetwegen."}
 {"id": "basis.einlenken.madness.012", "occasion": "einlenken", "feeling": "madness", "stance": "*", "text": "Gut. Das Moor sagt, ich soll’s dir sagen:"}
+
+// Nachlegen: Auftakt, wenn der Ermittler bei einer Meinung nachhakt und die Person noch etwas dazu sagt. Abwehren: Auftakt, wenn sie auch beim zweiten Mal ausweicht.
+{"id":"basis.nachlegen.any.001","occasion":"nachlegen","feeling":"*","stance":"*","text":"Was willst du noch hören?"}
+{"id":"basis.nachlegen.any.002","occasion":"nachlegen","feeling":"*","stance":"*","text":"Mehr? Na gut."}
+{"id":"basis.nachlegen.any.003","occasion":"nachlegen","feeling":"*","stance":"*","text":"Viel mehr ist da nicht."}
+{"id":"basis.nachlegen.any.004","occasion":"nachlegen","feeling":"*","stance":"*","text":"Wenn du’s genauer willst:"}
+{"id":"basis.nachlegen.any.005","occasion":"nachlegen","feeling":"*","stance":"*","text":"Was soll ich noch sagen?"}
+{"id":"basis.nachlegen.any.006","occasion":"nachlegen","feeling":"*","stance":"*","text":"Ich kann’s auch anders sagen."}
+{"id":"basis.nachlegen.any.007","occasion":"nachlegen","feeling":"*","stance":"*","text":"Du willst es genau wissen."}
+{"id":"basis.nachlegen.any.008","occasion":"nachlegen","feeling":"*","stance":"*","text":"Dann eben ausführlicher."}
+{"id":"basis.nachlegen.any.009","occasion":"nachlegen","feeling":"*","stance":"*","text":"Noch was dazu:"}
+{"id":"basis.nachlegen.any.010","occasion":"nachlegen","feeling":"*","stance":"*","text":"Und außerdem:"}
+{"id":"basis.nachlegen.grief.001","occasion":"nachlegen","feeling":"grief","stance":"*","text":"Muss ich wirklich noch mehr sagen?"}
+{"id":"basis.nachlegen.grief.002","occasion":"nachlegen","feeling":"grief","stance":"*","text":"Es fällt mir schwer, aber gut."}
+{"id":"basis.nachlegen.grief.003","occasion":"nachlegen","feeling":"grief","stance":"*","text":"Was gibt’s da noch zu sagen …"}
+{"id":"basis.nachlegen.anger.001","occasion":"nachlegen","feeling":"anger","stance":"*","text":"Reicht dir das nicht?"}
+{"id":"basis.nachlegen.anger.002","occasion":"nachlegen","feeling":"anger","stance":"*","text":"Was denn noch?"}
+{"id":"basis.nachlegen.anger.003","occasion":"nachlegen","feeling":"anger","stance":"*","text":"Du kriegst den Hals nicht voll."}
+{"id":"basis.nachlegen.glee.001","occasion":"nachlegen","feeling":"glee","stance":"*","text":"Oh, da fällt mir noch mehr ein."}
+{"id":"basis.nachlegen.glee.002","occasion":"nachlegen","feeling":"glee","stance":"*","text":"Gern, davon hab ich genug."}
+{"id":"basis.nachlegen.glee.003","occasion":"nachlegen","feeling":"glee","stance":"*","text":"Du willst mehr? Mit Vergnügen."}
+{"id":"basis.nachlegen.relief.001","occasion":"nachlegen","feeling":"relief","stance":"*","text":"Ach, ich kann’s ruhig sagen."}
+{"id":"basis.nachlegen.relief.002","occasion":"nachlegen","feeling":"relief","stance":"*","text":"Jetzt kann man’s ja sagen."}
+{"id":"basis.nachlegen.relief.003","occasion":"nachlegen","feeling":"relief","stance":"*","text":"Warum auch nicht."}
+{"id":"basis.nachlegen.fear.001","occasion":"nachlegen","feeling":"fear","stance":"*","text":"Mehr weiß ich wirklich nicht. Nur das:"}
+{"id":"basis.nachlegen.fear.002","occasion":"nachlegen","feeling":"fear","stance":"*","text":"Bitte, das ist alles, was ich hab:"}
+{"id":"basis.nachlegen.fear.003","occasion":"nachlegen","feeling":"fear","stance":"*","text":"Wenn’s sein muss. Aber leise."}
+{"id":"basis.nachlegen.greed.001","occasion":"nachlegen","feeling":"greed","stance":"*","text":"Mehr kostet eigentlich mehr."}
+{"id":"basis.nachlegen.greed.002","occasion":"nachlegen","feeling":"greed","stance":"*","text":"Eine Zugabe, weil du’s bist:"}
+{"id":"basis.nachlegen.greed.003","occasion":"nachlegen","feeling":"greed","stance":"*","text":"Das zweite Mal geht noch umsonst."}
+{"id":"basis.nachlegen.indifference.001","occasion":"nachlegen","feeling":"indifference","stance":"*","text":"Viel fällt mir dazu nicht ein."}
+{"id":"basis.nachlegen.indifference.002","occasion":"nachlegen","feeling":"indifference","stance":"*","text":"Wenn’s dir hilft."}
+{"id":"basis.nachlegen.indifference.003","occasion":"nachlegen","feeling":"indifference","stance":"*","text":"Meinetwegen noch das:"}
+{"id":"basis.nachlegen.madness.001","occasion":"nachlegen","feeling":"madness","stance":"*","text":"Es gibt noch eine zweite Antwort, die liegt unter der ersten."}
+{"id":"basis.nachlegen.madness.002","occasion":"nachlegen","feeling":"madness","stance":"*","text":"Ich frag mal die andere Hälfte von mir:"}
+{"id":"basis.nachlegen.madness.003","occasion":"nachlegen","feeling":"madness","stance":"*","text":"Das Moor hat noch was dazu:","tags":["moor"]}
+{"id":"basis.abwehren.any.001","occasion":"abwehren","feeling":"*","stance":"*","text":"Du lässt nicht locker."}
+{"id":"basis.abwehren.any.002","occasion":"abwehren","feeling":"*","stance":"*","text":"Frag, so oft du willst."}
+{"id":"basis.abwehren.any.003","occasion":"abwehren","feeling":"*","stance":"*","text":"Von mir kriegst du dazu nichts anderes."}
+{"id":"basis.abwehren.any.004","occasion":"abwehren","feeling":"*","stance":"*","text":"Auch beim zweiten Mal nicht."}
+{"id":"basis.abwehren.any.005","occasion":"abwehren","feeling":"*","stance":"*","text":"Du kannst es noch dreimal versuchen."}
+{"id":"basis.abwehren.any.006","occasion":"abwehren","feeling":"*","stance":"*","text":"Hartnäckig bist du ja."}
+{"id":"basis.abwehren.any.007","occasion":"abwehren","feeling":"*","stance":"*","text":"Schon wieder die Frage."}
+{"id":"basis.abwehren.any.008","occasion":"abwehren","feeling":"*","stance":"*","text":"Ich hab dich schon beim ersten Mal verstanden."}
+{"id":"basis.abwehren.any.009","occasion":"abwehren","feeling":"*","stance":"*","text":"Immer noch nein."}
+{"id":"basis.abwehren.any.010","occasion":"abwehren","feeling":"*","stance":"*","text":"Daran hat sich nichts geändert."}
+{"id":"basis.abwehren.grief.001","occasion":"abwehren","feeling":"grief","stance":"*","text":"Lass mich doch damit in Ruhe."}
+{"id":"basis.abwehren.grief.002","occasion":"abwehren","feeling":"grief","stance":"*","text":"Nicht heute. Bitte."}
+{"id":"basis.abwehren.grief.003","occasion":"abwehren","feeling":"grief","stance":"*","text":"Ich kann darüber nicht reden."}
+{"id":"basis.abwehren.anger.001","occasion":"abwehren","feeling":"anger","stance":"*","text":"Bist du schwer von Begriff?"}
+{"id":"basis.abwehren.anger.002","occasion":"abwehren","feeling":"anger","stance":"*","text":"Noch einmal die Frage, und du fliegst raus.","tags":["threat"]}
+{"id":"basis.abwehren.anger.003","occasion":"abwehren","feeling":"anger","stance":"*","text":"Ich hab Nein gesagt."}
+{"id":"basis.abwehren.glee.001","occasion":"abwehren","feeling":"glee","stance":"*","text":"Du gibst dir so viel Mühe, das ist rührend."}
+{"id":"basis.abwehren.glee.002","occasion":"abwehren","feeling":"glee","stance":"*","text":"Schön, wie du dich abstrampelst."}
+{"id":"basis.abwehren.glee.003","occasion":"abwehren","feeling":"glee","stance":"*","text":"Versuch’s ruhig weiter, mir macht’s Spaß."}
+{"id":"basis.abwehren.relief.001","occasion":"abwehren","feeling":"relief","stance":"*","text":"Ach, lass die alten Sachen ruhen."}
+{"id":"basis.abwehren.relief.002","occasion":"abwehren","feeling":"relief","stance":"*","text":"Das ist vorbei, lass es gut sein."}
+{"id":"basis.abwehren.relief.003","occasion":"abwehren","feeling":"relief","stance":"*","text":"Warum darin rühren?"}
+{"id":"basis.abwehren.fear.001","occasion":"abwehren","feeling":"fear","stance":"*","text":"Bitte frag mich das nicht noch mal."}
+{"id":"basis.abwehren.fear.002","occasion":"abwehren","feeling":"fear","stance":"*","text":"Ich kann nicht. Versteh das doch."}
+{"id":"basis.abwehren.fear.003","occasion":"abwehren","feeling":"fear","stance":"*","text":"Nicht hier. Nicht jetzt."}
+{"id":"basis.abwehren.greed.001","occasion":"abwehren","feeling":"greed","stance":"*","text":"Umsonst frag ruhig weiter."}
+{"id":"basis.abwehren.greed.002","occasion":"abwehren","feeling":"greed","stance":"*","text":"Für nichts gibt’s nichts."}
+{"id":"basis.abwehren.greed.003","occasion":"abwehren","feeling":"greed","stance":"*","text":"Zweimal fragen macht es nicht billiger."}
+{"id":"basis.abwehren.indifference.001","occasion":"abwehren","feeling":"indifference","stance":"*","text":"Und wenn du zehnmal fragst."}
+{"id":"basis.abwehren.indifference.002","occasion":"abwehren","feeling":"indifference","stance":"*","text":"Die Frage wird nicht spannender."}
+{"id":"basis.abwehren.indifference.003","occasion":"abwehren","feeling":"indifference","stance":"*","text":"Mir ist das gleich, wie oft du fragst."}
+{"id":"basis.abwehren.madness.001","occasion":"abwehren","feeling":"madness","stance":"*","text":"Die Frage war schon mal da, ich hab sie wiedererkannt."}
+{"id":"basis.abwehren.madness.002","occasion":"abwehren","feeling":"madness","stance":"*","text":"Zweimal dieselbe Frage bringt Unglück."}
+{"id":"basis.abwehren.madness.003","occasion":"abwehren","feeling":"madness","stance":"*","text":"Pst. Nicht noch einmal, sonst hört es zu."}

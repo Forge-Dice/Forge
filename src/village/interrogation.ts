@@ -1,7 +1,8 @@
 import type { Cast } from "./casting.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
-import { canGiveIn, opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
-import type { Bank, Occasion } from "./voice/blocks.ts";
+import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
+import { inVoice, investigatorLines, OPEN_TONES, openOutcome, pickLine, questionLine, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
+import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
 import { nameAs } from "./voice/voice.ts";
 
 // Verhör (interrogation): the player questions the people of one case. Two rules from Seb:
@@ -27,7 +28,9 @@ export type Leverage = {
 
 /** `about`: for about_person, whom the question is about (missing = whoever the person names on their own). */
 export type Action =
-  | { readonly kind: "ask"; readonly who: string; readonly occasion: Occasion; readonly about?: string }
+  | { readonly kind: "ask"; readonly who: string; readonly occasion: Occasion; readonly about?: string; /** greeting only: the tone the investigator opens in (missing = amtlich). */ readonly tone?: OpenTone }
+  /** Answer the person's tone with a remark of your own: comfort, counter, flirt back, pray along … */
+  | { readonly kind: "remark"; readonly who: string; readonly tone: RemarkTone }
   | { readonly kind: "press"; readonly who: string; readonly leverage: number }
   /** Answer the person's counter-question: honestly, firmly ("Ich stelle hier die Fragen") or wave it off. */
   | { readonly kind: "reply"; readonly who: string; readonly how: ReplyHow };
@@ -46,7 +49,21 @@ export const REPLY_DE: Readonly<Record<ReplyHow, { readonly label: string; reado
  * `closing`: the line the person ends the conversation with when patience runs out; a line of its
  * own, never glued to the answer.
  */
-export type LogEntry = { readonly action: Action; readonly who: string; readonly text: string; readonly effects: readonly string[]; readonly answer?: Answer; readonly closing?: string };
+export type LogEntry = {
+  readonly action: Action;
+  readonly who: string;
+  readonly text: string;
+  readonly effects: readonly string[];
+  readonly answer?: Answer;
+  readonly closing?: string;
+  /** What the investigator said: his opening, his question in the register that fits the person, his remark. */
+  readonly said?: string;
+  /** How an opening tone or a remark landed. */
+  readonly outcome?: Outcome;
+};
+
+/** How often a well-placed remark wins patience back from one person in one case. */
+export const REMARK_BONUS_MAX = 2;
 
 /** Answer and closing line as one text, for views that show a talk as plain lines. */
 export function fullText(e: { readonly text: string; readonly closing?: string | undefined }): string {
@@ -58,7 +75,7 @@ export type InterrogationState = {
   readonly village: VillageState;
   readonly reactions: ReadonlyMap<string, Reaction>;
   readonly patience: Map<string, number>;
-  readonly maxPatience: ReadonlyMap<string, number>;
+  readonly maxPatience: Map<string, number>;
   readonly leverage: Leverage[];
   readonly usedLeverage: Set<number>;
   readonly exposed: Set<string>;
@@ -72,6 +89,12 @@ export type InterrogationState = {
   readonly given: Map<string, Answer>;
   /** Per person: their last answer was a counter-question the investigator can still reply to. */
   readonly pending: Map<string, { readonly key: string; readonly answer: Answer }>;
+  /** Per person: the line they said last, as long as the investigator may still answer its tone with a remark. */
+  readonly remarkable: Map<string, { readonly blockId: string | null; readonly feeling: Answer["feeling"]; readonly stance: Answer["stance"] }>;
+  /** Per person: how many remarks already won patience back. */
+  readonly remarkBonus: Map<string, number>;
+  /** Lines the investigator already said in this case, so he does not repeat himself. */
+  readonly saidLines: Set<string>;
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -108,6 +131,9 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     opinions: new Map(),
     given: new Map(),
     pending: new Map(),
+    remarkable: new Map(),
+    remarkBonus: new Map(),
+    saidLines: new Set(),
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -151,8 +177,8 @@ export function aboutTargets(s: InterrogationState, who: string): string[] {
   return s.cast.participants.filter((p) => p.id !== who && p.role !== "victim").map((p) => p.id);
 }
 
-function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: string): LogEntry {
-  const action: Action = aboutId === undefined ? { kind: "ask", who, occasion } : { kind: "ask", who, occasion, about: aboutId };
+function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: string, tone?: OpenTone): LogEntry {
+  const action: Action = aboutId !== undefined ? { kind: "ask", who, occasion, about: aboutId } : tone !== undefined && occasion === "greeting" ? { kind: "ask", who, occasion, tone } : { kind: "ask", who, occasion };
   const v = person(s, who);
   const effects: string[] = [];
   if (s.closed.has(who)) return { action, who, text: "(schweigt)", effects: [`${v.name} redet nicht mehr mit dir.`] };
@@ -176,7 +202,10 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   s.asked.add(key);
   s.asked.add(`${who}|${occasion}`);
   // Die Begrüßung kostet keine Geduld und liefert nichts; wer schon begrüßt ist, nickt nur.
-  if (occasion === "greeting") return { action, who, text: repeat ? `${v.name} sieht dich wieder an. „Noch was?“` : a.text, effects, answer: a };
+  if (occasion === "greeting") {
+    if (repeat) return { action, who, text: `${v.name} sieht dich wieder an. „Noch was?“`, effects, answer: a };
+    return { action, who, effects, answer: a, ...open(s, who, tone ?? "amtlich", a, effects) };
+  }
 
   if (repeat) a = s.given.get(key) ?? a;
   // Druckmittel aus der Antwort.
@@ -188,8 +217,13 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     const giveIn = canGiveIn(s.ctx, who, a);
     const rng = momentRng(s, "nochmal", key);
     said = rephrase(s.ctx, v, a, rng, giveIn ? "truth" : undefined);
-    // Ein Auftakt verbindet die zweite Antwort mit der ersten: „Hab ich doch gesagt.“ oder „Na schön.“
-    said = { ...said, text: `${transition(s, who, giveIn && said.stance === "truth" ? "einlenken" : "nachhaken", rng)} ${said.text}` };
+    // Ein Auftakt verbindet die zweite Antwort mit der ersten, und er muss zu dem passen, was folgt:
+    // wer nachgibt, lenkt ein („Na schön.“); wer wieder ausweicht, wehrt ab („Du lässt nicht locker.“);
+    // wer zu einer Meinung noch etwas sagt, legt nach („Was willst du noch hören?“); nur wer dieselbe
+    // Aussage wiederholt (Ort, Name, Standardlüge), sagt „Hab ich doch gesagt.“
+    const kind: Transition =
+      giveIn && said.stance === "truth" ? "einlenken" : said.stance !== null && DODGES.includes(said.stance) ? "abwehren" : occasion === "about_victim" || occasion === "about_person" ? "nachlegen" : "nachhaken";
+    said = { ...said, text: `${transition(s, who, kind, rng)} ${said.text}` };
     if (giveIn && said.stance === "truth") {
       s.given.set(key, said);
       effects.push(`${v.name} gibt nach und antwortet doch.`);
@@ -204,13 +238,15 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
 }
 
 /** Built-in openers while the bank has no lines for these moments yet (content/stimmen/nachhaken, einlenken). */
-const FALLBACK: Readonly<Record<"nachhaken" | "einlenken", readonly string[]>> = {
+const FALLBACK: Readonly<Record<Transition, readonly string[]>> = {
+  nachlegen: ["Was willst du noch hören?", "Viel mehr ist da nicht.", "Wenn du’s genauer willst:"],
+  abwehren: ["Du lässt nicht locker.", "Frag, so oft du willst.", "Auch beim zweiten Mal nicht."],
   nachhaken: ["Hab ich doch gesagt.", "Noch mal, für dich:", "Das wird nicht anders, wenn du’s zweimal fragst.", "Wie gesagt."],
   einlenken: ["Na schön.", "Hm. Wenn das so ist.", "Gut. Dann sag ich’s dir.", "Schon gut, schon gut."],
 };
 
 /** An opener in the person's voice that ties the answer to what came before. */
-function transition(s: InterrogationState, who: string, kind: "nachhaken" | "einlenken", rng: () => number): string {
+function transition(s: InterrogationState, who: string, kind: Transition, rng: () => number): string {
   const r = s.reactions.get(who);
   if (r !== undefined) {
     const line = say(s.ctx, r.villager, kind, null, r.feeling, r.base, victimOf(s.village, s.cast), rng);
@@ -250,7 +286,8 @@ function reply(s: InterrogationState, who: string, how: ReplyHow): LogEntry {
   const rng = momentRng(s, "antwort", who, how);
   const answer = rephrase(s.ctx, v, a, rng, to);
   // Ein kurzes Einlenken vorweg, damit man hört, dass die Person auf deine Antwort reagiert.
-  const said = { ...answer, text: `${transition(s, who, "einlenken", rng)} ${answer.text}` };
+  // Wer trotzdem ausweicht, lenkt nicht ein: dann passt nur ein abwehrender Auftakt.
+  const said = { ...answer, text: `${transition(s, who, answer.stance === "evade" ? "abwehren" : "einlenken", rng)} ${answer.text}` };
   if (said.stance === "truth") {
     s.given.set(pend.key, said);
     leverageFrom(s, who, a.occasion, said, effects);
@@ -359,9 +396,97 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   return { action, who, text, effects, ...(closing !== null ? { closing } : {}) };
 }
 
+/**
+ * The investigator opens the talk in a tone. Whether it lands hangs on the person (temperament and
+ * feeling): a fitting tone wins one question more, a wrong one costs one. Amtlich is always safe.
+ */
+function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answer, effects: string[]): { text: string; outcome: Outcome } {
+  const r = s.reactions.get(who)!;
+  const v = r.villager;
+  const outcome = openOutcome(tone, v.temperament, r.feeling);
+  const pool = outcome === "egal" ? undefined : investigatorLines().einstiegAntwort[outcome][tone];
+  const lead = pool === undefined ? "" : `${inVoice(pickLine(pool, momentRng(s, "einstieg", who)), v, s.ctx.investigatorSurname ?? "Brack", false)} `;
+  const left = s.patience.get(who) ?? 0;
+  if (outcome === "gut") {
+    s.patience.set(who, left + 1);
+    s.maxPatience.set(who, (s.maxPatience.get(who) ?? left) + 1);
+    effects.push(`Dein Ton kommt bei ${v.name} gut an (+1 Geduld).`);
+  } else if (outcome === "schlecht") {
+    s.patience.set(who, Math.max(1, left - 1));
+    effects.push(`Dein Ton kommt bei ${v.name} schlecht an (−1 Geduld).`);
+  }
+  return { text: `${lead}${greeting.text}`, outcome };
+}
+
+/** The remarks the investigator can make right now to this person (empty when the moment has passed). */
+export function remarkOptions(s: InterrogationState, who: string): RemarkTone[] {
+  const last = s.remarkable.get(who);
+  const r = s.reactions.get(who);
+  if (last === undefined || r === undefined || s.closed.has(who)) return [];
+  return remarksFor(last.blockId === null ? null : blockById(s.ctx.bank, last.blockId), last.feeling, r.villager, last.stance);
+}
+
+/**
+ * A remark answers the tone of the person's last line. It costs no patience; a fitting one wins a
+ * point back (at most REMARK_BONUS_MAX times per person), a wrong one costs a point.
+ */
+function remark(s: InterrogationState, who: string, tone: RemarkTone): LogEntry {
+  const action: Action = { kind: "remark", who, tone };
+  const v = person(s, who);
+  const effects: string[] = [];
+  if (s.closed.has(who)) return { action, who, text: "(schweigt)", effects: [`${v.name} redet nicht mehr mit dir.`] };
+  if (!remarkOptions(s, who).includes(tone)) return { action, who, text: "(dafür ist der Augenblick vorbei)", effects };
+  const r = s.reactions.get(who)!;
+  // Der Einwurf antwortet auf die Zeile: zählt das Gefühl, in dem sie gesagt wurde (bei Tätern rutscht das echte durch).
+  const outcome = remarkOutcome(tone, v.temperament, s.remarkable.get(who)?.feeling ?? r.feeling);
+  s.remarkable.delete(who);
+  const text = inVoice(pickLine(investigatorLines().einwuerfe[tone][outcome], momentRng(s, "einwurf", who, tone), s.saidLines), v, s.ctx.investigatorSurname ?? "Brack");
+  let closing: string | null = null;
+  if (outcome === "gut") {
+    const won = s.remarkBonus.get(who) ?? 0;
+    const left = s.patience.get(who) ?? 0;
+    const max = s.maxPatience.get(who) ?? left;
+    if (won < REMARK_BONUS_MAX && left < max) {
+      s.remarkBonus.set(who, won + 1);
+      s.patience.set(who, left + 1);
+      effects.push(`Das kommt bei ${v.name} gut an (+1 Geduld).`);
+    } else effects.push(`Das kommt bei ${v.name} gut an.`);
+  } else if (outcome === "schlecht") {
+    effects.push(`Das kommt bei ${v.name} schlecht an (−1 Geduld).`);
+    closing = spend(s, who, 1, effects);
+  }
+  return { action, who, text, effects, outcome, ...(closing !== null ? { closing } : {}) };
+}
+
+/** The victim as the investigator names it: the people, or the heartpiece. */
+function victimName(s: InterrogationState): string {
+  if (s.cast.target !== null) return s.cast.target.heartpiece.name;
+  const names = s.cast.participants.filter((p) => p.role === "victim").map((p) => person(s, p.id).name);
+  return names.length === 0 ? "das Opfer" : names.join(" und ");
+}
+
+/** What the investigator says for this action; worked out before the action changes the state. */
+function investigatorSays(s: InterrogationState, action: Action): string {
+  const all = investigatorLines();
+  const rng = momentRng(s, "ermittler", action.who, action.kind);
+  if (action.kind === "press") return `${pickLine(all.druck, rng)} ${s.leverage.find((l) => l.id === action.leverage)?.text ?? ""}`.trim();
+  if (action.kind === "reply") return pickLine(all.gegenfrage[action.how], rng, s.saidLines);
+  if (action.kind === "remark") return pickLine(all.einwuerfe[action.tone].saetze, rng, s.saidLines);
+  if (action.occasion === "greeting") return s.asked.has(`${action.who}|greeting`) ? "Ich hätte noch eine Frage." : pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng);
+  const r = s.reactions.get(action.who);
+  const about = action.about;
+  const key = action.occasion === "about_person" ? `${action.who}|about_person|${action.about ?? answerOf(s, action.who, "about_person")?.about?.person ?? ""}` : `${action.who}|${action.occasion}`;
+  return questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name }, s.asked.has(key), rng, s.saidLines);
+}
+
 export function act(s: InterrogationState, action: Action): LogEntry {
   if (action.kind !== "reply") s.pending.delete(action.who);
-  const entry = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about) : action.kind === "press" ? press(s, action.who, action.leverage) : reply(s, action.who, action.how);
+  const said = investigatorSays(s, action);
+  const e = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about, action.tone) : action.kind === "press" ? press(s, action.who, action.leverage) : action.kind === "remark" ? remark(s, action.who, action.tone) : reply(s, action.who, action.how);
+  // Auf den Ton der letzten Zeile kann der Ermittler einmal eingehen; ein Einwurf selbst öffnet keinen neuen.
+  if (action.kind !== "remark" && e.answer !== undefined && !s.closed.has(action.who)) s.remarkable.set(action.who, { blockId: e.answer.blockId, feeling: e.answer.feeling, stance: e.answer.stance });
+  else s.remarkable.delete(action.who);
+  const entry: LogEntry = { ...e, said };
   s.log.push(entry);
   return entry;
 }
@@ -374,22 +499,34 @@ export function replay(village: VillageState, cast: Cast, bank: Bank, actions: r
 }
 
 /**
- * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>`, `p:<slug>:<leverage>` and `q:<slug>:<reply>` (the villager
+ * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>`, `a:<slug>:greeting:<tone>`, `p:<slug>:<leverage>`, `q:<slug>:<reply>` and `t:<slug>:<remark>` (the villager
  * id without `villager:`), joined by commas. Unknown or malformed parts are dropped.
  */
 export function encodeActions(actions: readonly Action[]): string {
   const slug = (id: string) => id.replace(/^villager:/, "");
-  return actions.map((a) => (a.kind === "ask" ? `a:${slug(a.who)}:${a.occasion}${a.about !== undefined ? `:${slug(a.about)}` : ""}` : a.kind === "press" ? `p:${slug(a.who)}:${a.leverage}` : `q:${slug(a.who)}:${a.how}`)).join(",");
+  return actions
+    .map((a) =>
+      a.kind === "ask"
+        ? `a:${slug(a.who)}:${a.occasion}${a.about !== undefined ? `:${slug(a.about)}` : a.tone !== undefined ? `:${a.tone}` : ""}`
+        : a.kind === "press"
+          ? `p:${slug(a.who)}:${a.leverage}`
+          : a.kind === "remark"
+            ? `t:${slug(a.who)}:${a.tone}`
+            : `q:${slug(a.who)}:${a.how}`,
+    )
+    .join(",");
 }
 
 export function decodeActions(raw: string, max = 200): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    const m = /^([apq]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
+    const m = /^([apqt]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
     if (m === null) continue;
     const [, kind, slug, rest, about] = m as unknown as [string, string, string, string, string | undefined];
     const who = `villager:${slug}`;
     if (kind === "a" && about !== undefined && rest === "about_person") out.push({ kind: "ask", who, occasion: "about_person", about: `villager:${about}` });
+    else if (kind === "a" && rest === "greeting" && (OPEN_TONES as readonly string[]).includes(about ?? "")) out.push({ kind: "ask", who, occasion: "greeting", tone: about as OpenTone });
+    else if (kind === "t" && about === undefined && (REMARK_TONES as readonly string[]).includes(rest)) out.push({ kind: "remark", who, tone: rest as RemarkTone });
     else if (kind === "a" && about === undefined && (rest === "greeting" || rest === "heartpiece_lost" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
     else if (kind === "p" && /^[0-9]+$/.test(rest)) out.push({ kind: "press", who, leverage: Number(rest) });
     else if (kind === "q" && about === undefined && (REPLIES as readonly string[]).includes(rest)) out.push({ kind: "reply", who, how: rest as ReplyHow });
