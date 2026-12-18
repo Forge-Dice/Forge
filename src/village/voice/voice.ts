@@ -69,14 +69,26 @@ export function formalAddress(text: string, signature = false): boolean {
   return /[^.!?…:„"\s]\s+(Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)\b/.test(text);
 }
 
+/** Text checks per block, worked out once: the bank has 160 000 blocks and fits runs on every pick. */
+const SHAPES = new WeakMap<Block, { readonly formal: boolean; readonly question: boolean }>();
+function shapeOf(b: Block): { readonly formal: boolean; readonly question: boolean } {
+  let s = SHAPES.get(b);
+  if (s === undefined) {
+    s = { formal: formalAddress(b.text, b.villager !== undefined), question: /\?[“”"»!]*\s*$/.test(b.text) };
+    SHAPES.set(b, s);
+  }
+  return s;
+}
+
 function fits(b: Block, q: BlockQuery, speaker: Villager, facts: Facts, feeling: Feeling): boolean {
   if (b.feeling !== "*" && b.feeling !== feeling) return false;
   if (b.stance !== "*" && b.stance !== q.stance) return false;
   // Ein Satz für jede Haltung weicht in Wahrheit aus: auf eine Frage zählt er nie als Wahrheit oder Lüge.
   if (b.stance === "*" && QUESTIONS.includes(q.occasion) && (q.stance === "truth" || q.stance === "lie")) return false;
   if (b.toward !== undefined && q.toward !== undefined && b.toward !== q.toward) return false;
-  if (formalAddress(b.text, b.villager !== undefined)) return false;
-  if (q.question === true && !/\?[“”"»!]*\s*$/.test(b.text)) return false;
+  const shape = shapeOf(b);
+  if (shape.formal) return false;
+  if (q.question === true && !shape.question) return false;
   if (b.villager !== undefined && b.villager !== speaker.id) return false;
   if (b.temperament !== undefined && !b.temperament.includes(speaker.temperament)) return false;
   if (b.victimKind !== undefined && !b.victimKind.includes(q.victimKind)) return false;

@@ -31,6 +31,8 @@ export type Action =
   | { readonly kind: "wait"; readonly until: "evening" | "sleep" }
   | { readonly kind: "accuse"; readonly who: string; readonly church: boolean }
   | { readonly kind: "drop" }
+  /** Ask around in the village for someone else who has to do with the case (1 hour). */
+  | { readonly kind: "scout" }
   /** Market, mornings only. */
   | { readonly kind: "buy"; readonly gift: string }
   /** Pay a person: Schilling, a gift from the bag, a favour, or gossip (a leverage against someone else). */
@@ -106,6 +108,8 @@ export type InvestigationState = {
   readonly forged: Trace[];
   readonly found: Map<string, number>;
   readonly readings: Map<string, Reading>;
+  /** Further readings of a trace by other experts (zweite Meinung); a reader who covers the culprit stands out. */
+  readonly secondOpinions: Map<string, Reading[]>;
   readonly destroyed: Set<string>;
   readonly dead: Set<string>;
   /** Warnings the culprit got since the last evening. */
@@ -198,6 +202,7 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     forged: [],
     found: new Map(),
     readings: new Map(),
+    secondOpinions: new Map(),
     destroyed: new Set(),
     dead: new Set(),
     heat: 0,
@@ -421,6 +426,9 @@ export function placeOpen(s: InvestigationState, p: Place): string | null {
   if (p.until !== undefined && s.t >= p.until) return "vorbei";
   return null;
 }
+
+/** How many people of the case someone mentions the first time you talk to them. */
+export const MENTIONS = 2;
 
 function learn(s: InvestigationState, ids: readonly string[], effects: string[]): void {
   const fresh = [...new Set(ids)].filter((id) => !s.known.has(id) && s.cast.participants.some((p) => p.id === id));
@@ -696,6 +704,9 @@ function read(s: InvestigationState, traceId: string, readerId: string, effects:
   if (t === undefined || !s.found.has(traceId)) return "(diese Spur hast du nicht)";
   if (!t.readBy.includes(readerId)) return "(davon versteht diese Person nichts)";
   if (s.dead.has(readerId) || person(s, readerId).status !== "alive") return "(diese Person kann nichts mehr sagen)";
+  const earlier = s.readings.get(traceId);
+  if (earlier !== undefined && earlier.reader === "") return "(die Spur ist schon klar, dafür brauchst du niemanden)";
+  if (earlier !== undefined && (earlier.reader === readerId || (s.secondOpinions.get(traceId) ?? []).some((r) => r.reader === readerId))) return "(das hat dir diese Person schon erklärt)";
   advance(s, s.t + (s.path === "faden" ? 30 - 5 * power(s) : MINUTES.read), effects);
   if (s.path === "faden") digest(s, effects);
   if (s.ended !== null) return "(zu spät)";
@@ -712,7 +723,15 @@ function read(s: InvestigationState, traceId: string, readerId: string, effects:
     if (enemy !== undefined) names.push(enemy);
     text = `${t.reading.split(".")[0]}.`;
   }
-  s.readings.set(t.id, { reader: readerId, text, names, lied: lies });
+  const reading = { reader: readerId, text, names, lied: lies };
+  if (earlier === undefined) s.readings.set(t.id, reading);
+  else {
+    // Zweite Meinung: dieselbe Spur, ein anderer Fachmann. Gehen die Namen auseinander, sagt einer nicht alles.
+    s.secondOpinions.set(t.id, [...(s.secondOpinions.get(t.id) ?? []), reading]);
+    const same = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
+    const before = [earlier, ...(s.secondOpinions.get(t.id) ?? []).slice(0, -1)];
+    effects.push(before.every((r) => same(r.names, names)) ? `Zweite Meinung: ${reader.name} sieht es genauso.` : `Zweite Meinung: ${reader.name} nennt andere Namen. Einer von beiden sagt dir nicht alles.`);
+  }
   if (t.feature.startsWith("sect:")) s.sectsKnown.add(t.feature);
   if (names.some((id) => isCulprit(s, id))) s.heat++; // wer herumfragt, wessen Spur das ist, warnt ihn
   learn(s, names, effects);
@@ -722,6 +741,33 @@ function read(s: InvestigationState, traceId: string, readerId: string, effects:
   const list = who.length > 0 ? `Da fallen mir ein: ${who.join(", ")}.` : "";
   const own = self ? (who.length > 0 ? " Und ich selbst, das sag ich dir lieber gleich." : "Das trifft auf mich selbst zu, das sag ich dir lieber gleich.") : "";
   return `${text}${list !== "" || own !== "" ? ` „${list}${own}“` : ""}`;
+}
+
+/**
+ * Im Dorf herumfragen: one hour on the lanes brings one more person of the case into the notebook,
+ * with what people say about them (only their tie to the victim, never who did it).
+ */
+function scout(s: InvestigationState, effects: string[]): string {
+  advance(s, s.t + MINUTES.read, effects);
+  if (s.ended !== null) return "(zu spät)";
+  const victims = s.cast.participants.filter((p) => p.role === "victim").map((p) => person(s, p.id));
+  const tie = (v: Villager) => Math.max(0, ...victims.map((x) => Math.abs(closeness(v, x))));
+  const open = s.cast.participants
+    .filter((p) => p.role !== "victim" && !s.known.has(p.id) && s.verhoer.reactions.has(p.id) && !s.dead.has(p.id))
+    .map((p) => person(s, p.id))
+    .sort((a, b) => tie(b) - tie(a) || a.id.localeCompare(b.id));
+  if (open.length === 0) return "Du hörst dich im Dorf um. Alle, die mit dem Fall zu tun haben, stehen schon in deinem Notizbuch.";
+  const v = open[Math.floor(s.rng() * Math.min(3, open.length))]!;
+  const victim = victims.slice().sort((a, b) => Math.abs(closeness(v, b)) - Math.abs(closeness(v, a)))[0];
+  const c = victim !== undefined ? closeness(v, victim) : 0;
+  const why =
+    victim === undefined ? "hat in der Nacht etwas mitbekommen, heißt es"
+    : c >= 2 ? `stand ${victim.name} nahe`
+    : c <= -2 ? `hatte Streit mit ${victim.name}`
+    : victim.faction === v.faction ? `gehört zu denselben Leuten wie ${victim.name}`
+    : "war in der Nacht unterwegs, heißt es";
+  learn(s, [v.id], effects);
+  return `Du hörst dich im Dorf um. Man schickt dich zu ${v.name} (${v.trade}): ${v.sex === "f" ? "sie" : "er"} ${why}.`;
 }
 
 function seen(s: InvestigationState, effects: string[]): void {
@@ -909,6 +955,7 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
     s.buyers.add(to);
     s.sold.add(traceId);
     s.readings.delete(traceId);
+    s.secondOpinions.delete(traceId);
     s.destroyed.add(traceId);
     seen(s, effects);
     s.moves.push({ t: s.t, text: `${v.name} kauft dir Spur ${traceId} ab und vernichtet sie.` });
@@ -951,6 +998,19 @@ function stepCore(s: InvestigationState, action: Action): Entry {
       s.signs.set(met.id, met.sect);
       const sign = s.village.sects.find((x) => x.id === met.sect)?.sign ?? "";
       effects.push(`Dir fällt etwas auf: ${sign.charAt(0).toLowerCase()}${sign.slice(1)}`);
+    }
+    // Wer zum ersten Mal mit dir redet, erwähnt zwei Leute aus dem Fall, mit denen er zu tun hat.
+    // So führt jedes Gespräch zu neuen Leuten, und man fährt sich nicht fest (Seb 2026-12-18).
+    if (action.kind === "ask" && action.occasion === "greeting" && first) {
+      const mention = s.cast.participants
+        .filter((p) => p.id !== met.id && !s.known.has(p.id) && s.verhoer.reactions.has(p.id) && !s.dead.has(p.id))
+        .map((p) => person(s, p.id))
+        .sort((a, b) => Math.abs(closeness(met, b)) - Math.abs(closeness(met, a)) || a.id.localeCompare(b.id))
+        .slice(0, MENTIONS);
+      if (mention.length > 0) {
+        effects.push(`${met.name} erwähnt dabei ${mention.map((x) => x.name).join(" und ")}.`);
+        learn(s, mention.map((x) => x.id), effects);
+      }
     }
     // Wen die Antwort nennt, steht danach im Notizbuch.
     const ans = action.kind === "ask" || action.kind === "reply" ? r.answer : undefined;
@@ -1024,6 +1084,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     s.bribe = null;
     return done(s.ended.text);
   }
+  if (action.kind === "scout") return done(scout(s, effects));
   if (action.kind === "drop") {
     s.ended = { t: s.t, kind: "dropped", text: "Du klagst niemanden an. Kein Honorar, der Täter bleibt im Dorf, und dein Ruf sinkt bei allen Lagern." };
     return done(s.ended.text);
@@ -1080,6 +1141,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "read") return `r:${a.trace}:${slug(a.reader)}`;
       if (a.kind === "accuse") return `k:${slug(a.who)}${a.church ? ":kirche" : ""}`;
       if (a.kind === "drop") return "x:aufgeben";
+      if (a.kind === "scout") return "u:herum";
       if (a.kind === "buy") return `m:${a.gift}`;
       if (a.kind === "pay") return `z:${slug(a.who)}:${a.with.replace(":", "-")}`;
       if (a.kind === "sell") return `v:${a.trace}:${slug(a.to)}`;
@@ -1119,6 +1181,7 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
       continue;
     }
     if (part === "x:aufgeben") out.push({ kind: "drop" });
+    if (part === "u:herum") out.push({ kind: "scout" });
     const m = /^m:([a-z]{1,20})$/.exec(part);
     if (m !== null) out.push({ kind: "buy", gift: m[1]! });
     const z = /^z:([a-z0-9-]{1,64}):(coin|favour|gossip-[0-9]{1,4}|[a-z]{1,20})$/.exec(part);
