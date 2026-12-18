@@ -7,6 +7,7 @@ import { generateEvidence } from "../src/village/evidence.ts";
 import { at, moonOn, phaseOf, runCalendar } from "../src/village/clock.ts";
 import { judge } from "../src/village/checks.ts";
 import { allTraces, carryOut, FRESH_CARRY, decodeInvestigation, encodeInvestigation, placeOpen, replayInvestigation, startInvestigation, step, type Action } from "../src/village/investigation.ts";
+import { closeness } from "../src/village/reaction.ts";
 import { createWebHandler } from "../src/play/web.ts";
 
 const bank = defaultBank();
@@ -188,13 +189,43 @@ describe("currency", () => {
     expect(s.verhoer.patience.get("villager:hosea-vantry")).toBe(Math.max(0, before - 3));
   });
 
+  it("sells a secret trace to the person whose secret it is, and only as a lead", () => {
+    let checked = 0;
+    for (const c of cases.slice(0, 30)) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      for (const p of s.evidence.places) if (placeOpen(s, p) === null) step(s, { kind: "search", place: p.id });
+      if (s.ended !== null) continue;
+      const t = allTraces(s).find((x) => s.found.has(x.id) && x.source.kind === "secret");
+      if (t === undefined || t.source.kind !== "secret") continue;
+      const owner = t.source.person;
+      const stranger = s.evidence.suspects.find((id) => id !== owner && !t.pointsTo.includes(id) && !c.cast.participants.some((p) => p.id === id && p.role === "culprit"));
+      if (stranger !== undefined) {
+        s.known.add(stranger);
+        s.talkingTo = stranger;
+        expect(step(s, { kind: "sell", trace: t.id, to: stranger }).text).toMatch(/Was geht mich das an/);
+        expect(s.destroyed.has(t.id)).toBe(false);
+      }
+      s.known.add(owner);
+      s.talkingTo = owner;
+      const purse = s.purse;
+      const e = step(s, { kind: "sell", trace: t.id, to: owner });
+      if (s.ended !== null) continue;
+      expect(s.purse).toBeGreaterThan(purse);
+      expect(s.destroyed.has(t.id)).toBe(true);
+      expect(s.readings.has(t.id)).toBe(false);
+      expect(e.effects.join(" ")).toMatch(/hat mit dieser Spur zu tun/);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
   it("lets the culprit buy evidence against him, and nobody else", () => {
     for (const c of cases.slice(0, 20)) {
       const s = startInvestigation(c.before, c.cast, bank);
       for (const p of s.evidence.places) if (placeOpen(s, p) === null) step(s, { kind: "search", place: p.id });
       const t = allTraces(s).find((x) => s.found.has(x.id) && x.source.kind === "crime");
       if (t === undefined || s.ended !== null) continue;
-      const innocent = s.evidence.suspects.find((id) => !c.cast.participants.some((p) => p.id === id && p.role === "culprit"))!;
+      const innocent = s.evidence.suspects.find((id) => !c.cast.participants.some((p) => p.id === id && p.role === "culprit") && !(t.source.kind === "secret" && t.source.person === id) && !c.cast.participants.some((p) => p.role === "culprit" && t.pointsTo.includes(p.id) && closeness(s.village.villagers.find((v) => v.id === id)!, s.village.villagers.find((v) => v.id === p.id)!) >= 3))!;
       s.known.add(innocent);
       s.known.add(lead(c));
       const purse = s.purse;

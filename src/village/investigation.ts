@@ -976,8 +976,13 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
   const v = person(s, to);
   advance(s, s.t + 30, effects);
   if (s.ended !== null) return "(zu spät)";
-  if (isCulprit(s, to) && t.pointsTo.includes(to)) {
-    const price = Math.round(EVIDENCE_PRICE[wealthOf(v)] * (s.path === "waage" ? 1.5 + 0.25 * power(s) : 1));
+  // Kaufen will nur, wem die Spur schadet: der Täter, auf den sie zeigt, wer ein eigenes Geheimnis
+  // darin sieht, oder wer einen Täter deckt, auf den sie zeigt. Allen anderen ist sie egal (Seb 2026-12-18).
+  // Ein Kauf verrät also, dass die Person mit der Spur zu tun hat, aber nicht wie, und die Spur ist weg:
+  // vor Gericht zählt sie nicht mehr.
+  const why = buyerReason(s, t, to);
+  if (why !== null) {
+    const price = Math.round(EVIDENCE_PRICE[wealthOf(v)] * (why === "culprit" ? 1 : 0.5) * (s.path === "waage" ? 1.5 + 0.25 * power(s) : 1));
     if (s.path === "waage") digest(s, effects, 2);
     s.purse += price;
     s.buyers.add(to);
@@ -987,12 +992,22 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
     s.destroyed.add(traceId);
     seen(s, effects);
     s.moves.push({ t: s.t, text: `${v.name} kauft dir Spur ${traceId} ab und vernichtet sie.` });
-    effects.push("Der Beweis ist weg. Und jemand weiß jetzt, dass du käuflich bist.");
+    effects.push("Der Beweis ist weg und zählt vor Gericht nicht mehr. Und jemand weiß jetzt, dass du käuflich bist.");
+    effects.push(`Du weißt jetzt: ${v.name} hat mit dieser Spur zu tun. Beweisen musst du es anders.`);
     return `${v.name} zählt ${price} Schilling auf den Tisch, ohne dich anzusehen, und steckt ein, was du mitgebracht hast.`;
   }
   const r = s.verhoer.reactions.get(to);
   if (r !== undefined && !s.verhoer.closed.has(to)) s.verhoer.patience.set(to, Math.max(0, (s.verhoer.patience.get(to) ?? 0) - 2));
-  return `${v.name} lacht dich aus. „Warum sollte ich dafür bezahlen?“`;
+  return t.pointsTo.includes(to) ? `${v.name} sieht sich das an und schiebt es zurück. „Soll doch jeder sehen. Ich hab damit nichts zu tun.“` : `${v.name} lacht dich aus. „Was geht mich das an? Warum sollte ich dafür bezahlen?“`;
+}
+
+/** Why someone would pay to make a trace disappear, or null when it does not touch them. */
+function buyerReason(s: InvestigationState, t: Trace, to: string): "culprit" | "secret" | "cover" | null {
+  if (isCulprit(s, to) && t.pointsTo.includes(to)) return "culprit";
+  if (t.source.kind === "secret" && t.source.person === to) return "secret";
+  const v = person(s, to);
+  const covers = s.cast.participants.some((p) => p.role === "culprit" && p.id !== to && t.pointsTo.includes(p.id) && closeness(v, person(s, p.id)) >= 3);
+  return covers && t.source.kind === "crime" ? "cover" : null;
 }
 
 export function step(s: InvestigationState, action: Action): Entry {
