@@ -185,7 +185,7 @@
         "Du kannst dir das Süßholzraspeln sparen.",
         "Gleich verlangst du was für die gute Kinderstube.",
         "Das klingt ja süßer als der Wein beim Pfarrer.",
-        "So höflich hat man mir schon mal das Fell über die Ohren gezogen.",
+        "So höflich hat mir schon mal einer den letzten Pfennig abgeschwatzt.",
         "Tu nur nicht so, als wären wir gute Nachbarn.",
         "Deinen schönen Worten trau ich keinen Schritt.",
         "Mit der freundlichen Art kommst du bei mir nicht weit."
@@ -263,11 +263,11 @@
         "Ganz in Ruhe. Wo warst du, als es geschah?",
         "Ich mach’s dir so leicht wie möglich. Wo warst du zu der Zeit?",
         "Denk in Ruhe an die Nacht zurück. Wo warst du, als es geschah?",
-        "Der Ort genügt mir fürs Erste. Wo warst du da?",
+        "Der Ort genügt mir fürs Erste. Wo warst du, als es passierte?",
         "Du brauchst dich nicht zu rechtfertigen. Wo warst du in der Nacht?",
         "Weißt du noch, wo du zu der Stunde gewesen bist?",
         "Lass dir einen Augenblick Zeit. Wo hätte ich dich damals gefunden?",
-        "Ich will dir nichts unterstellen. Wo hast du dich zu der Zeit aufgehalten?"
+        "Ich will dir nichts unterstellen. Wo warst du zur Tatzeit?"
       ],
       "fest": [
         "Schimpf, so viel du willst. Aber sag mir, wo du warst.",
@@ -326,9 +326,9 @@
         "{Opfer}. Magst du mir sagen, was dir dazu einfällt?",
         "Wenn du „{Opfer}“ hörst, woran erinnerst du dich?",
         "{Opfer}. Erzähl mir nur, was du erzählen magst.",
-        "Lass dir ruhig Zeit mit der Antwort. Was fällt dir zu dem Namen „{Opfer}“ ein?",
+        "Nimm dir Zeit, wenn du „{Opfer}“ hörst. Was kommt dir da in den Sinn?",
         "{Opfer}. Kannst du mir ein wenig davon erzählen?",
-        "Wenn ich „{Opfer}“ sage, was kommt dir da in den Sinn?",
+        "Magst du mir erzählen, woran du denkst, wenn du „{Opfer}“ hörst?",
         "{Opfer}. Was ist dir davon im Gedächtnis geblieben?"
       ],
       "fest": [
@@ -336,11 +336,11 @@
         "Du bist wütend, gut. Dann sag mir, was mit {Opfer} war.",
         "Zurück zur Sache: {Opfer}. Was weißt du?",
         "{Opfer}. Ich will wissen, was du dazu zu sagen hast.",
-        "Sag mir geradeheraus, was dir bei „{Opfer}“ einfällt.",
+        "Raus damit. Woran denkst du, wenn du „{Opfer}“ hörst?",
         "{Opfer}. Was weißt du darüber, und zwar aus erster Hand?",
         "Bleib bei der Sache. Was sagt dir „{Opfer}“?",
         "{Opfer}. Red frei heraus, was denkst du darüber?",
-        "Was kannst du mir zu „{Opfer}“ sagen? Spar dir den Klatsch.",
+        "{Opfer}. Was weißt du darüber außer dem Dorfklatsch?",
         "{Opfer}. Was kannst du mir darüber sagen, ohne lange drum herumzureden?"
       ],
       "locker": [
@@ -348,24 +348,24 @@
         "Du redest doch gern. Dann erzähl mal von {Opfer}.",
         "Und {Opfer}? Was sagt man so, was sagst du?",
         "{Opfer}. Was würde ich darüber in der Taverne zu hören kriegen?",
-        "Bei „{Opfer}“ fällt dir doch bestimmt was ein, oder?",
+        "Wenn ich „{Opfer}“ sage, fällt dir doch bestimmt was ein, oder?",
         "{Opfer}. Was gäb’s da zu erzählen, wenn ich die Feder wegleg?",
         "Mal sehen, was du mir bei dem Stichwort „{Opfer}“ erzählen kannst.",
         "{Opfer}. Was fällt dir dazu ein, Dummheiten eingeschlossen?",
-        "Was sagt man hier im Dorf, wenn der Name „{Opfer}“ fällt?",
+        "Du kennst doch den Dorfklatsch. Was fällt dir ein, wenn ich „{Opfer}“ sage?",
         "{Opfer}. Jetzt bin ich neugierig, was meinst du dazu?"
       ],
       "kurz": [
         "Was weißt du über {Opfer}?",
         "Was war mit {Opfer}?",
         "Erzähl mir mehr über {Opfer}.",
-        "Was sagt dir der Name „{Opfer}“?",
-        "Was fällt dir bei „{Opfer}“ noch ein?",
-        "Was verbindest du mit „{Opfer}“?",
-        "Was kannst du mir noch über „{Opfer}“ erzählen?",
-        "Woran denkst du bei „{Opfer}“?",
-        "Was weißt du noch zu „{Opfer}“?",
-        "Was bedeutet dir „{Opfer}“?"
+        "{Opfer} – was sagt dir das?",
+        "{Opfer} – was fällt dir noch ein?",
+        "{Opfer} – was verbindest du damit?",
+        "{Opfer} – was gibt’s noch zu erzählen?",
+        "Woran denkst du, wenn ich „{Opfer}“ sage?",
+        "{Opfer} – was weißt du sonst noch?",
+        "{Opfer} – was bedeutet dir das?"
       ]
     },
     "suspicion": {
@@ -437,11 +437,11 @@
         "{Person}. Was ist das für ein Mensch?",
         "Wie würdest du {Person} beschreiben?",
         "Was für ein Mensch ist {Person} in deinen Augen?",
-        "Wie kommst du mit {Person} aus?",
+        "Was für einen Eindruck hast du von {Person}?",
         "Mich interessiert dein Urteil über {Person}. Wie fällt es aus?",
-        "Hältst du {Person} für vertrauenswürdig?",
+        "Wie siehst du {Person}?",
         "Wie ist dein Verhältnis zu {Person}?",
-        "Was sollte ich deiner Ansicht nach über {Person} wissen?"
+        "Was sollte ich über {Person} wissen?"
       ],
       "sanft": [
         "Sag mir ruhig, wie du es siehst: Was hältst du von {Person}?",
@@ -450,7 +450,7 @@
         "Wie ist dir zumute, wenn du an {Person} denkst?",
         "Nimm dir Zeit. Wie gut kommst du mit {Person} aus?",
         "Du musst kein Urteil fällen. Was für einen Eindruck hast du von {Person}?",
-        "Wenn du magst, erzähl mir, wie {Person} zu dir ist.",
+        "Wenn du magst, erzähl mir ein bisschen von {Person}.",
         "Darf ich dich noch nach {Person} fragen? Wie stehst du zu diesem Menschen?",
         "Ich hör dir zu. Was geht dir bei {Person} durch den Kopf?",
         "Kannst du mir in ein paar Worten sagen, was du von {Person} hältst?"
@@ -464,20 +464,20 @@
         "Über {Person} will ich dein eigenes Urteil hören. Wie lautet es?",
         "Wie denkst du über {Person}? Schöne Worte kannst du dir sparen.",
         "{Person} interessiert mich. Was hast du zu sagen, im Guten wie im Schlechten?",
-        "Stehst du mit {Person} gut oder schlecht?",
+        "Wie stehst du zu {Person}? Sag’s ohne Umschweife.",
         "Sag mir, woran ich mit {Person} bin."
       ],
       "locker": [
         "Jetzt wird getratscht: Was hältst du von {Person}?",
         "Und {Person}? Erzähl, ich hör gern zu.",
         "Mal unter uns: Wie ist {Person} so?",
-        "Wenn {Person} zur Tür reinkäme, würdest du Platz machen oder gehen?",
-        "Was für ein Schlag Mensch ist {Person} denn so?",
-        "Würdest du mit {Person} dein letztes Stück Brot teilen?",
+        "Stell dir vor, wir säßen beim Bier. Wie würdest du mir {Person} beschreiben?",
+        "Was ist {Person} denn für ein Schlag Mensch?",
+        "Was erzählst du einem Fremden wie mir über {Person}?",
         "Bei {Person} kenn ich mich noch nicht aus. Hilfst du mir auf die Sprünge?",
         "Hand aufs Herz, wie kommst du mit {Person} aus?",
         "Ich zahl zwar nichts für Klatsch, aber was hältst du von {Person}?",
-        "Sitzt du gern neben {Person} oder lieber am anderen Ende der Tafel?"
+        "Los, erzähl mir das Beste oder das Schlimmste, was dir zu {Person} einfällt."
       ],
       "kurz": [
         "Was hältst du von {Person}?",
@@ -486,9 +486,9 @@
         "Wie findest du {Person}?",
         "Wie denkst du über {Person}?",
         "Was meinst du zu {Person}?",
-        "Magst du {Person}?",
+        "Was für ein Mensch ist {Person}?",
         "Wie schätzt du {Person} ein?",
-        "Wie ist {Person} zu dir?",
+        "Welchen Eindruck macht {Person} auf dich?",
         "Was sagst du zu {Person}?"
       ]
     },
@@ -513,7 +513,7 @@
         "Magst du mir ein wenig von den anderen erzählen?",
         "Wen hier im Dorf hast du gerade im Sinn?",
         "Du kannst dir aussuchen, von wem du mir erzählen magst.",
-        "Wer von den anderen beschäftigt dich?",
+        "Wer von den anderen geht dir durch den Kopf?",
         "Gibt es jemanden, zu dem du mir gern etwas sagen würdest?",
         "Wenn es dir recht ist, reden wir über die anderen. Wer fällt dir zuerst ein?"
       ],
@@ -551,7 +551,7 @@
         "Wen kennst du hier gut?",
         "Wer fällt dir besonders auf?",
         "Zu wem hast du eine Meinung?",
-        "Von wem redest du?"
+        "Wen sollte ich kennenlernen?"
       ]
     },
     "own_secret": {
@@ -559,7 +559,7 @@
         "Was verschweigst du mir?",
         "Gibt es etwas, das ich von dir wissen sollte, bevor es mir ein anderer erzählt?",
         "Und du selbst? Was hast du zu verbergen?",
-        "Gibt es etwas, das du mir über dich noch sagen möchtest?",
+        "Gibt es etwas, das du mir über dich verschweigst?",
         "Was willst du vor mir geheim halten?",
         "Was soll der Kreisrichter über dich auf keinen Fall erfahren?",
         "Was würdest du am liebsten vor mir geheim halten?",
@@ -623,9 +623,9 @@
         "Wie ist das geschehen?",
         "Was weißt du selbst über den Vorfall?",
         "Was hast du davon mitbekommen?",
-        "Wie hast du gemerkt, dass etwas nicht stimmt?",
-        "Was ist dir zuerst aufgefallen?",
-        "Wie hast du davon erfahren?",
+        "Was hast du verloren und was weißt du darüber?",
+        "Erzähl mir bitte, was du verloren hast und wie.",
+        "Worum geht’s bei deinem Verlust genau?",
         "Was kannst du mir über deinen Verlust erzählen?",
         "Was ist geschehen, soweit du es weißt?"
       ],
@@ -636,8 +636,8 @@
         "Fang an, wo es für dich am leichtesten ist. Was ist geschehen?",
         "Ich weiß, das geht dir nah. Was hast du mitbekommen?",
         "Du brauchst mir nicht alles auf einmal zu erzählen. Was war los?",
-        "Lass dir ruhig Zeit. Wie hast du davon erfahren?",
-        "Erzähl mir nur so viel, wie du heute schon kannst. Was ist geschehen?",
+        "Ich weiß, es fehlt dir. Erzählst du mir ein bisschen davon?",
+        "Sag mir nur so viel, wie du magst. Was fehlt dir jetzt?",
         "Ich hör dir zu, auch wenn’s dauert. Wie kam es dazu?",
         "Magst du mir erzählen, wie das passiert ist?"
       ],
@@ -647,23 +647,23 @@
         "Bleib bei dem, was du weißt. Was ist geschehen?",
         "Wie ist es dazu gekommen? Sag’s mir der Reihe nach.",
         "Ich brauch eine klare Schilderung. Was war los?",
-        "Was genau hast du selbst mitbekommen?",
+        "Um was geht’s dir dabei genau?",
         "Erzähl mir jetzt, wie es dazu kam.",
         "Was ist vorgefallen? Fang am Anfang an.",
-        "Ich will’s von dir selbst hören. Was ist passiert?",
+        "Ich will’s von dir selbst hören. Was hast du verloren?",
         "Lass den Ärger für einen Augenblick beiseite. Was ist geschehen?"
       ],
       "locker": [
         "Dann erzähl mal. Was ist passiert?",
         "Also, was war los?",
-        "Wie hat das Ganze denn angefangen?",
+        "Was ist denn da für dich verloren gegangen?",
         "Du hast das Wort. Was ist da los gewesen?",
         "Erzähl’s mir, wie du’s einem Nachbarn erzählen würdest. Was war da?",
         "Was ist da eigentlich geschehen?",
         "Ich bin ganz Ohr. Wie kam’s dazu?",
         "Wie ist das denn passiert, wenn ich fragen darf?",
         "Wie ging das denn zu?",
-        "Fangen wir vorne an. Was hast du zuerst gemerkt?"
+        "Fang ruhig ganz vorn an. Worum geht’s denn eigentlich?"
       ],
       "kurz": [
         "Was ist passiert?",
@@ -673,9 +673,9 @@
         "Was war da los?",
         "Wie war das genau?",
         "Was ist vorgefallen?",
-        "Was hast du davon gemerkt?",
+        "Was fehlt dir jetzt?",
         "Was ist da passiert?",
-        "Wie hat es angefangen?"
+        "Was hast du verloren?"
       ]
     }
   },
@@ -688,16 +688,16 @@
     "Noch einmal, langsam.",
     "So schnell lass ich das nicht fallen.",
     "Ich bin noch nicht fertig damit.",
-    "Bleiben wir noch einen Augenblick bei dem Punkt.",
+    "Bleib noch einen Moment dabei.",
     "Ich muss da noch mal nachhaken.",
     "Das will ich genauer wissen.",
     "Mir fehlt noch was.",
     "Noch bin ich nicht zufrieden.",
     "Ich möcht dich richtig verstehen.",
     "Denk noch mal nach.",
-    "Gib mir noch einen Satz dazu.",
-    "Wart, ehe ich das aufschreib.",
-    "Ich lass die Frage nicht so stehen.",
+    "Ein bisschen mehr brauch ich schon.",
+    "Da hak ich lieber noch mal nach.",
+    "Ich geh der Sache lieber auf den Grund.",
     "So leicht geb ich mich nicht geschlagen.",
     "Ich möcht’s genau haben.",
     "Bleib noch kurz bei der Sache.",
@@ -714,7 +714,7 @@
       "Gut, du zuerst. Ich hab nichts gegen dich in der Hand und such auch nichts. Ich will es nur verstehen.",
       "Du fragst mit Recht. Ich hab mich schon mal geirrt und will’s diesmal besser machen.",
       "Ich sag dir offen, worum’s mir geht. Ich will wissen, was du selbst dazu zu sagen hast.",
-      "Ich will mir erst ein Urteil bilden, wenn ich genug weiß. Genau deshalb möchte ich dich hören.",
+      "Ich will ehrlich sein. Mit dem, was ich bisher weiß, kann ich mich leicht irren.",
       "Eins kann ich dir ehrlich sagen, ich bin auf deine Hilfe angewiesen.",
       "Ich bin fremd hier. Ohne deine Auskunft kann ich leicht etwas falsch verstehen.",
       "Ich will dem Richter nichts erzählen, was ich mir bloß zusammengereimt hab.",
@@ -921,7 +921,7 @@
         "Na, jetzt hab ich endlich mal Widerworte zu hören gekriegt!",
         "Ich mag’s, wenn einer so flink zu antworten weiß.",
         "Nun weiß ich wenigstens, woran ich mit dir bin.",
-        "Für die Antwort hast du dir eine Frage verdient.",
+        "Du hältst dagegen, das gefällt mir.",
         "Bei dir muss man sich ja Mühe geben mit dem Schimpfen.",
         "Du gibst so gut zurück, wie du einsteckst, {Anrede}.",
         "Endlich redet hier mal einer so deutlich wie ich.",
@@ -1125,7 +1125,7 @@
         "Dein Verlust.",
         "War einen Versuch wert.",
         "Wie du willst.",
-        "Dann lassen wir’s eben bei der Fragerei.",
+        "Bleiben wir eben bei den Fragen.",
         "Hab auch nichts anderes erwartet.",
         "Die Welt geht davon nicht unter.",
         "Gut, das wär geklärt.",
@@ -1174,16 +1174,16 @@
         "So ist es. Frag, in Gottes Namen.",
         "Der Herr hat dich geschickt. Vielleicht.",
         "Amen, jetzt ist mir leichter ums Herz.",
-        "Wenn du’s so mit Gott hältst, darfst du ruhig weiterfragen.",
-        "Ein bisschen Gottvertrauen hilft mir beim Reden.",
+        "Wenn du so betest, darfst du ruhig weiterfragen.",
+        "Mit ein bisschen Vertrauen in den Herrn fällt mir das Reden leichter.",
         "Dann können wir uns ja vor dem Herrn die Wahrheit sagen.",
         "Ich hab schon gefürchtet, du lachst über den Glauben.",
         "Das will ich in mein Abendgebet mit aufnehmen.",
         "Das tut mir fast so gut wie ein Gebet in der Kirche.",
-        "Gott lohn dir das, {Anrede}.",
+        "Der Herr lohn dir das, {Anrede}.",
         "Es beruhigt mich, dass auch du an ein höheres Gericht denkst.",
         "Jetzt weiß ich, dass du meine Gebete ernst nimmst.",
-        "In Gottes Namen, was möchtest du noch wissen?"
+        "In aller Demut, was möchtest du noch wissen?"
       ],
       "egal": [
         "Wenn du meinst.",
@@ -1200,16 +1200,16 @@
         "Du betest so, wie andere lügen.",
         "Das war mir zu glatt.",
         "Fromme Worte von einem Fremden. Davor hat man mich gewarnt.",
-        "Lass Gott aus deinen Amtsgeschäften raus!",
+        "Lass den Himmel aus deinen Amtsgeschäften raus!",
         "Willst du mir mit dem Himmel Angst machen?",
         "Du klingst fromm, wenn’s dir gerade passt.",
-        "Gottes Namen brauch ich nicht ausgerechnet von dir zu hören.",
+        "Den Namen des Herrn brauch ich nicht ausgerechnet von dir zu hören.",
         "Spar dir die Predigt für die Kirchenbank.",
         "Denkst du, ich trau dir mehr, wenn du betest?",
         "Wer so fromm daherredet, hat meistens was zu beichten.",
         "Das klang mir zu sehr nach auswendig gelernter Predigt.",
         "Ich beichte dir gar nichts, {Anrede}.",
-        "Gott hat dich gewiss nicht zum Lauschen bestellt.",
+        "Der Herr hat dich gewiss nicht zum Lauschen bestellt.",
         "Du wirst schon selber wissen, ob du das ernst meinst!"
       ]
     },
@@ -1421,7 +1421,7 @@
         "Vielen Dank. Ich will dir auch nichts falsch auslegen.",
         "Ich bin dir dankbar für jedes Wort, das du mir gönnst.",
         "Das war mir wichtig zu hören. Danke dir.",
-        "Ich weiß, was es heißt, sich mit einem vom Gericht abzugeben. Dafür dank ich dir.",
+        "Ich weiß, es gibt Angenehmeres als ein Verhör. Danke für deine Zeit.",
         "Danke für deine Geduld mit mir und meinen Fragen."
       ],
       "gut": [
@@ -1446,7 +1446,7 @@
         "Schreib’s nur richtig auf.",
         "Dank mir nicht zu früh.",
         "Nichts zu danken.",
-        "Schon recht, gönn mir die paar Worte.",
+        "Schon recht, viel Mühe war’s ja nicht.",
         "Das macht mir keine Umstände.",
         "Wird schon passen.",
         "Gehört sich wohl so."
@@ -1527,7 +1527,7 @@
         "Tu nicht so, als ginge es dir um mich!",
         "Wenn’s so einfach wär, hätt ich’s von selber gesagt.",
         "Du lässt wohl erst locker, wenn du deinen Willen hast?",
-        "Jetzt soll ich dir auch noch für die Fragerei dankbar sein?",
+        "Soll ich dir fürs Ausfragen etwa auch noch danken?",
         "Das hast du hübsch eingefädelt, aber ohne mich.",
         "Du brauchst gar nicht erst so vertraulich zu tun.",
         "Dräng mich noch ein bisschen und ich sag gar nichts mehr."
@@ -1560,7 +1560,7 @@
         "Hm. Du bist anders als der Letzte, den sie geschickt haben.",
         "Na also, du kannst ja auch mal was von dir erzählen.",
         "Jetzt fällt’s mir leichter, dir was von mir zu sagen.",
-        "Das behalt ich für mich, {Anrede}.",
+        "Wenn du mir so viel anvertraust, darfst du auch weiterfragen, {Anrede}.",
         "Ist mir recht, dass du aus deinem Leben kein Geheimnis machst.",
         "So langsam kenn ich dich ein bisschen.",
         "Jetzt bist du für mich schon mehr als eine Stimme vom Amt.",
