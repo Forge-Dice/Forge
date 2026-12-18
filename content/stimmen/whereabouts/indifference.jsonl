@@ -159,7 +159,7 @@
 {"id":"whereabouts.indifference.feign.00042","occasion":"whereabouts","feeling":"indifference","stance":"feign","text":"Ich weiß kaum noch, was ich zum Essen hatte, und dann willst du’s auf den Schritt.","tags":["food"]}
 {"id":"whereabouts.indifference.feign.00043","occasion":"whereabouts","feeling":"indifference","stance":"feign","text":"Ich hab wohl nicht auf die Uhr geschaut, sonst wüsst ich’s. Für den Aushang reicht’s.","temperament":["cold"]}
 {"id":"whereabouts.indifference.lie.00004","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"{Zeit}? Da war ich ganz bestimmt {Ort}. Wozu das wichtig ist, wirst du schon wissen."}
-{"id":"whereabouts.indifference.lie.00005","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Wenn du {Zeuge} fragst, hörst du auch nur „{Ort}“. Deine Uhr läuft mir zu langsam.","temperament":["cold"]}
+{"id":"whereabouts.indifference.lie.00005","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Ich war {Ort}. Wenn du {Zeuge} fragst, hörst du dasselbe und bist eine Stunde älter.","temperament":["cold"]}
 {"id":"whereabouts.indifference.lie.00006","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Das hättest du auch im Vorbeigehen fragen können. Da irr ich mich nie, ich war {Ort}."}
 {"id":"whereabouts.indifference.lie.00007","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Hand aufs Herz, {Ort} war ich. War auch nur Zeit, die vorbeigeht.","temperament":["hard"]}
 {"id":"whereabouts.indifference.lie.00008","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Ich war {Zeit} {Ort}. Darauf schwör ich trotz all dem Nebel im Moor.","tags":["moor"]}
@@ -200,9 +200,9 @@
 {"id":"whereabouts.indifference.lie.00043","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Ich war ohne jeden Zweifel {Ort}. Mach keinen Festtag draus."}
 {"id":"whereabouts.indifference.truth.00004","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"{Zeit}? Da war ich {Ort}. Mich wundert, dass du dir das merkst."}
 {"id":"whereabouts.indifference.truth.00005","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Ich war {Ort}, und du kannst das auch wieder vergessen.","tags":["child"]}
-{"id":"whereabouts.indifference.truth.00006","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Dafür kann ich dir {Zeuge} nennen, ich war {Ort}. Ich hab lieber trockene Schuhe."}
+{"id":"whereabouts.indifference.truth.00006","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Ich war {Ort}. Alles Weitere kannst du dir von {Zeuge} erzählen lassen."}
 {"id":"whereabouts.indifference.truth.00007","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Kein Anlass für Aufhebens. So viel kann ich dir sagen, {Ort} war ich.","temperament":["cold"]}
-{"id":"whereabouts.indifference.truth.00008","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Ich hab genug mit dem Torf zu tun. Mit einem Wort, ich war {Ort}.","tags":["moor"]}
+{"id":"whereabouts.indifference.truth.00008","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Ich war {Ort}. Mit dem Torf hab ich schon genug zu tun, frag mich morgen weiter.","tags":["moor"]}
 {"id":"whereabouts.indifference.truth.00009","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Ich war {Ort}, man hätte auch woanders sein können."}
 {"id":"whereabouts.indifference.truth.00010","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Mir fehlt’s an Interesse. Frag {Zeuge} nach mir, ich war {Ort}.","temperament":["cold"]}
 {"id":"whereabouts.indifference.truth.00011","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Was kümmert’s mich weiter? Ich weiß noch, dass ich {Zeit} {Ort} war."}
@@ -215,7 +215,7 @@
 {"id":"whereabouts.indifference.truth.00018","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Ich war {Ort}. Leg’s zu dem Kram, den keiner noch mal liest."}
 {"id":"whereabouts.indifference.truth.00019","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Schreib „{Ort}“ hin. Ich muss noch den Boden fegen."}
 {"id":"whereabouts.indifference.truth.00020","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Ich war um die Zeit {Ort}. Der Tag geht auch so um."}
-{"id":"whereabouts.indifference.truth.00021","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Was gibt’s denn zu essen? Da brauchst du bloß „{Ort}“ zu schreiben.","tags":["food"]}
+{"id":"whereabouts.indifference.truth.00021","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Schreib einfach „{Ort}“. Ich mach mir mehr Gedanken übers Abendessen.","tags":["food"]}
 {"id":"whereabouts.indifference.truth.00022","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Die Sachen kommen und gehen. Ich hab mir das gemerkt, {Anrede}, {Ort} war ich."}
 {"id":"whereabouts.indifference.truth.00023","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Ich war {Ort}. Und dafür machst du mehr Lärm als ein Topf Kohl beim Überkochen.","tags":["food"]}
 {"id":"whereabouts.indifference.truth.00024","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Zu besagter Zeit {Ort}. Weiter im Text.","temperament":["cold"]}
@@ -521,7 +521,7 @@
 {"id":"whereabouts.indifference.truth.00049","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"{Ort}. Bin ich fertig?","tags":["child"]}
 {"id":"whereabouts.indifference.truth.00050","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Meinetwegen fragst du noch {Zeuge}. {Ort}.","temperament":["sly"]}
 {"id":"whereabouts.indifference.truth.00051","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Mir ist so, als wär’s {Ort} gewesen.","tags":["old"]}
-{"id":"whereabouts.indifference.truth.00052","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Erst schlucken … {Ort}."}
+{"id":"whereabouts.indifference.truth.00052","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"{Ort} war ich. Zum Antworten hättest du mich wenigstens schlucken lassen können."}
 {"id":"whereabouts.indifference.truth.00053","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"Ich war {Ort}. Frag morgen dasselbe."}
 {"id":"whereabouts.indifference.truth.00054","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"{Ort}. Geht die Welt jetzt unter?","tags":["religious"]}
 {"id":"whereabouts.indifference.truth.00055","occasion":"whereabouts","feeling":"indifference","stance":"truth","text":"{Zeit}? Ach, {Ort} war das."}
@@ -1156,7 +1156,7 @@
 {"id":"whereabouts.indifference.lie.00169","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Es ist doch wirklich einerlei, wenn ich’s dir schwöre. {Ort}.","temperament":["soft"]}
 {"id":"whereabouts.indifference.lie.00170","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Frag {Zeuge} ruhig nach meiner Stunde. {Ort} war ich, ja.","temperament":["soft"]}
 {"id":"whereabouts.indifference.lie.00171","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Ich war {Ort}. Ganz sicher, ist ja eh nicht wichtig.","temperament":["soft"]}
-{"id":"whereabouts.indifference.lie.00172","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Du darfst mir glauben, ich war {Ort}. Ich denk an was anderes.","temperament":["soft"]}
+{"id":"whereabouts.indifference.lie.00172","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Ich war {Ort}, kannst mir glauben. Ich hab längst was anderes im Kopf.","temperament":["soft"]}
 {"id":"whereabouts.indifference.lie.00173","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"{Zeit} schon {Ort}. Wenn mir nicht alles egal wär, würd ich’s beschwören.","temperament":["soft"]}
 {"id":"whereabouts.indifference.lie.00174","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"Von Anfang an war ich {Ort}, {Anrede}. Die Stunde ist belanglos.","temperament":["cold"]}
 {"id":"whereabouts.indifference.lie.00175","occasion":"whereabouts","feeling":"indifference","stance":"lie","text":"{Zeit}? {Ort}, was jederzeit belegbar ist.","temperament":["cold"]}
