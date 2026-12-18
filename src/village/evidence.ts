@@ -1,6 +1,7 @@
 import type { Cast } from "./casting.ts";
 import { at, START } from "./clock.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
+import { BODY_READERS, gossip, MORE_KINDS, victimKinds, type Feature, type Variant } from "./spurarten.ts";
 
 // Spuren (evidence) and Info-Dosierung, concept „Beweise und Info-Dosierung“. A case becomes hard
 // when the player knows little, every trace fits several people and the village makes real noise
@@ -82,68 +83,45 @@ export type CaseEvidence = {
 // ---------------------------------------------------------------------------------------------
 // Merkmale (features): what a trace can say about a person. Each has variants in different kinds
 // and places; a chain uses one feature in two variants (one that decays, one that stays).
-
-type Variant = {
-  readonly kind: TraceKind;
-  readonly place: PlaceId;
-  readonly text: string;
-  readonly reading: string;
-  /** Trade pattern of people who can read it; "contact" for people with supernatural contact; null: speaks for itself. */
-  readonly readers: RegExp | "contact" | null;
-  readonly decays?: "rain" | "cleaned" | "washed";
-  readonly weight: number;
-  /** Only for crimes with a body. */
-  readonly needsBody?: boolean;
-};
-
-type Feature = {
-  readonly id: string;
-  readonly label: string;
-  readonly test: (v: Villager) => boolean;
-  readonly variants: readonly Variant[];
-};
-
-const gossip = (seen: string): Variant => ({
-  kind: "statement",
-  place: "taverne",
-  text: `Am Tresen erzählt einer, er habe in der Nacht ${seen} gesehen, „nicht weit von da, wo es passiert ist“.`,
-  reading: `Gerede. Aber es deckt sich mit dem, was man über ${seen} weiß.`,
-  readers: null,
-  weight: 1,
-});
+// Types, gossip() and the newer kinds (trades, wealth, animals, closeness) live in spurarten.ts.
 
 const FOOTPRINT_READERS = null;
-const BODY_READERS = /Toten|Bade|Wundarzt|Barbier|Leichen/;
 
 function factionFeature(id: string, name: string): Feature {
   const v: Record<string, readonly Variant[]> = {
     "faction:kirchspiel": [
       { kind: "physical", place: "tatort", text: "Gelbe Wachstropfen auf den Dielen, in einer Linie zur Tür.", reading: "Bienenwachs aus der Sakristei. Das tragen nur Leute an den Schuhen, die in der Kirche ein und aus gehen.", readers: /Pfarrer|Küster|Leichenbitter|Balg|Kerzen/, decays: "cleaned", weight: 3 },
       { kind: "document", place: "kirchenbuch", text: "Im Kirchenbuch fehlt eine Seite, sauber herausgeschnitten, frisch.", reading: "An den Schrank in der Sakristei kommt nur, wer zum Kirchspiel gehört.", readers: /Pfarrer|Leichenbitter|Küster|Balg/, weight: 3 },
+      { kind: "body", place: "leiche", text: "An den Kleidern des Toten, wo ihn jemand gepackt hat, hängt ein Hauch Weihrauch.", reading: "Weihrauch aus der Kirche. Den hat an den Händen, wer dort ein und aus geht.", readers: /Pfarrer|Küster|Leichenbitter|Glöckner|Organist/, decays: "washed", weight: 2, needsBody: true },
       gossip("jemanden im schwarzen Kirchenmantel"),
     ],
     "faction:muehle": [
       { kind: "physical", place: "tatort", text: "Feiner weißer Staub in den Rillen der Türklinke.", reading: "Mehl, dreimal gesiebt. So fein mahlt nur die Wassermühle, und so tragen es nur die Leute von der Mühle herum.", readers: /Müller|Sack|Bäcker|Wirt/, decays: "cleaned", weight: 3 },
       { kind: "document", place: "schuldbuch", text: "Im Schuldbuch der Mühle ist bei der Tatnacht ein Eintrag dick durchgestrichen.", reading: "Mühlentinte, die steht nur am Pult in der Mühle. Wer da streicht, gehört dazu.", readers: /Müller|Sack|Wirt/, weight: 3 },
+      { kind: "body", place: "leiche", text: "Am Ärmel des Toten ein heller Griff, und der Stoff riecht nach Malz und warmem Korn.", reading: "Mühlengeruch, der in den Händen sitzt. Den hat, wer an der Mühle schafft.", readers: /Müller|Sack|Mälzer|Bäcker/, decays: "washed", weight: 2, needsBody: true },
       gossip("jemanden mit Mehl an den Ärmeln"),
     ],
     "faction:moorleute": [
       { kind: "physical", place: "tatort", text: "Schwarze, faserige Krümel auf der Schwelle, noch feucht.", reading: "Torf, frisch gestochen. Den trägt nur rein, wer am Moor lebt.", readers: /Torf|Aal|Bade|Moor/, decays: "cleaned", weight: 3 },
       { kind: "physical", place: "weg", text: "Ein Fetzen Binsengeflecht hängt am Zaun, auf Schulterhöhe.", reading: "Binsen vom Moorrand. So flicken die Moorleute ihre Jacken.", readers: /Torf|Aal|Bade|Moor/, weight: 3 },
+      { kind: "body", place: "leiche", text: "Das Haar des Toten riecht nach Torfrauch, säuerlich, wie aus einer Kate am Moor.", reading: "Torfrauch bleibt an allem, was man anfasst. Wer so riecht, heizt mit Torf und lebt draußen am Moor.", readers: /Torf|Aal|Bade|Moor/, decays: "washed", weight: 2, needsBody: true },
       gossip("jemanden in Moorstiefeln"),
     ],
     "faction:bahnleute": [
       { kind: "physical", place: "tatort", text: "Ein schmieriger schwarzer Fleck am Fensterrahmen.", reading: "Kohlenruß mit Achsfett. Das kriegt man nur vom alten Bahnhof an die Finger.", readers: /Bahn|Fundsachen|Gepäck|Totengräber/, decays: "cleaned", weight: 3 },
       { kind: "document", place: "weg", text: "Im Graben liegt eine gelochte Fahrkarte, Hagsend – Kreisstadt.", reading: "Die Linie fährt seit Jahren nicht mehr. Solche Karten tragen nur noch die Bahnleute in den Taschen.", readers: /Bahn|Fundsachen|Gepäck/, weight: 3 },
+      { kind: "body", place: "leiche", text: "Am Hals des Toten ein grauer Schmierfilm, der nach Schmieröl und Kohlengrus riecht.", reading: "Achsfett und Kohle. Solche Hände haben die Leute vom alten Bahnhof.", readers: /Bahn|Fundsachen|Gepäck|Totengräber/, decays: "washed", weight: 2, needsBody: true },
       gossip("jemanden in der alten Bahnerjacke"),
     ],
   };
-  return { id, label: `Lager ${name}`, test: (x) => x.faction === id, variants: v[id] ?? [gossip(`jemanden von den ${name}`)] };
+  return { id, label: `Lager ${name}`, whisper: name, test: (x) => x.faction === id, variants: v[id] ?? [gossip(`jemanden von den ${name}`)] };
 }
 
 const FEATURES_BASE: readonly Feature[] = [
   {
     id: "sex:f",
+    generic: true,
+    whisper: "eine Frau",
     label: "eine Frau",
     test: (v) => v.sex === "f",
     variants: [
@@ -154,6 +132,8 @@ const FEATURES_BASE: readonly Feature[] = [
   },
   {
     id: "sex:m",
+    generic: true,
+    whisper: "ein Mann",
     label: "ein Mann",
     test: (v) => v.sex === "m",
     variants: [
@@ -164,6 +144,8 @@ const FEATURES_BASE: readonly Feature[] = [
   },
   {
     id: "age:old",
+    generic: true,
+    whisper: "alt",
     label: "jemand Altes (60+)",
     test: (v) => v.age >= 60,
     variants: [
@@ -174,6 +156,8 @@ const FEATURES_BASE: readonly Feature[] = [
   },
   {
     id: "age:young",
+    generic: true,
+    whisper: "jung",
     label: "jemand Junges (unter 30)",
     test: (v) => v.age < 30,
     variants: [
@@ -184,6 +168,7 @@ const FEATURES_BASE: readonly Feature[] = [
   },
   {
     id: "touch:supernatural",
+    whisper: "von drüben",
     label: "jemand mit Kontakt zur anderen Seite",
     test: (v) => v.supernatural === "contact" || v.supernatural === "afflicted",
     variants: [
@@ -219,6 +204,8 @@ const MORE_FEATURES: readonly Feature[] = [
   homeFeature("home:bahnhof", "wohnt am Bahnhof", HOME_AREAS.bahnhof, "Schwarzer Schotter, ein paar Körner, quer über den Boden.", "Gleisschotter. Den hat nur in den Schuhen, wer am alten Bahnhof wohnt.", /Bahn|Fundsachen|Gepäck/),
   {
     id: "age:middle",
+    generic: true,
+    whisper: "nicht jung, nicht alt",
     label: "jemand zwischen 30 und 59",
     test: (v) => v.age >= 30 && v.age < 60,
     variants: [
@@ -228,6 +215,7 @@ const MORE_FEATURES: readonly Feature[] = [
   },
   {
     id: "capable:poison",
+    whisper: "bitter",
     label: "jemand, der mit Gift umgehen kann",
     test: (v) => v.capableOf.includes("poison"),
     variants: [
@@ -237,6 +225,7 @@ const MORE_FEATURES: readonly Feature[] = [
   },
   {
     id: "capable:curse",
+    whisper: "verflucht",
     label: "jemand, der Flüche wirken kann",
     test: (v) => v.capableOf.includes("curse"),
     variants: [
@@ -246,24 +235,31 @@ const MORE_FEATURES: readonly Feature[] = [
   },
   {
     id: "capable:theft",
+    generic: true,
+    whisper: "Schloss",
     label: "jemand mit geschickten Fingern",
     test: (v) => v.capableOf.includes("theft"),
     variants: [
       { kind: "physical", place: "tatort", text: "Das Schloss ist nicht aufgebrochen, nur ein feiner Kratzer am Riegel.", reading: "Mit einem Draht geöffnet, von jemandem, der das nicht zum ersten Mal macht.", readers: /Schmied|Schloss|Wachtmeister|Fundsachen/, decays: "cleaned", weight: 2 },
+      { kind: "physical", place: "weg", text: "Am Weg ein Stück Draht, am Ende zu einem Haken gebogen und blank gerieben.", reading: "Ein Sperrhaken, oft benutzt. Den trägt bei sich, wer Schlösser ohne Schlüssel aufkriegt.", readers: /Schmied|Schloss|Wachtmeister|Fundsachen/, weight: 2 },
       gossip("jemanden, der sich an Türen auskennt, um die Häuser schleichen"),
     ],
   },
   {
     id: "capable:blackmail",
+    generic: true,
+    whisper: "ich weiß es",
     label: "jemand, der erpresst",
     test: (v) => v.capableOf.includes("blackmail"),
     variants: [
       { kind: "document", place: "nachlass", text: "Ein Zettel in Druckbuchstaben: „Ich weiß es. Freitag. Allein.“", reading: "Erpressung, und kein Anfänger: kein Name, kein Betrag, nur der Tag.", readers: null, weight: 2 },
+      { kind: "document", place: "weg", text: "In einer Mauerritze am Wegkreuz steckt ein gefalteter Zettel, darauf nur eine Uhrzeit und ein Betrag.", reading: "Ein Ablageplatz für Geld, das man nicht freiwillig zahlt. Wer so etwas einfädelt, erpresst nicht zum ersten Mal.", readers: null, weight: 2 },
       gossip("jemanden, der dem Opfer etwas ins Ohr geflüstert hat, bis es blass wurde"),
     ],
   },
   {
     id: "has:killed",
+    whisper: "nicht das erste Mal",
     label: "jemand, der schon einmal getötet hat",
     test: (v) => v.hasKilled,
     variants: [
@@ -282,6 +278,7 @@ function motiveFeatures(victims: readonly Villager[]): Feature[] {
   return [
     {
       id: "motive:feud",
+      whisper: "Streit",
       label: "jemand, der mit dem Opfer verfeindet war",
       test: hatedVictim,
       variants: [
@@ -291,6 +288,7 @@ function motiveFeatures(victims: readonly Villager[]): Feature[] {
     },
     {
       id: "motive:debt",
+      whisper: "Schulden",
       label: "jemand, der mit dem Opfer in Schuld stand",
       test: owesVictim,
       variants: [
@@ -305,6 +303,7 @@ function sectFeature(id: string, name: string, sign: string): Feature {
   return {
     id,
     label: name,
+    whisper: name,
     test: (v) => v.sect === id,
     variants: [
       { kind: "supernatural", place: "tatort", text: `An der Innenseite der Tür: ${sign}`, reading: `Das Zeichen von ${name}. Wer es setzt, gehört dazu.`, readers: "contact", decays: "cleaned", weight: 2 },
@@ -313,12 +312,15 @@ function sectFeature(id: string, name: string, sign: string): Feature {
   };
 }
 
-function featuresOf(village: VillageState, victims: readonly Villager[]): Feature[] {
+/** Alle Merkmale für diese Opfer (auch für Tests: jeder Ort je Merkmal höchstens einmal). */
+export function featuresOf(village: VillageState, victims: readonly Villager[]): Feature[] {
   return [
     ...village.factions.map((f) => factionFeature(f.id, f.name)),
     ...FEATURES_BASE,
     ...MORE_FEATURES,
+    ...MORE_KINDS,
     ...motiveFeatures(victims),
+    ...victimKinds(victims),
     ...village.sects.map((s) => sectFeature(s.id, s.name, s.sign)),
   ];
 }
@@ -332,6 +334,7 @@ const DECAY: Readonly<Record<NonNullable<Variant["decays"]>, { at: number; text:
   rain: { at: at(1, 10), text: "Der Regen am Vormittag hat die Abdrücke weggespült." },
   cleaned: { at: at(1, 22), text: "Bis zum Abend ist dort aufgeräumt und geschrubbt worden." },
   washed: { at: at(2, 8), text: "Die Totenwäscherin hat die Leiche gewaschen und aufgebahrt." },
+  aired: { at: at(1, 12), text: "Bis Mittag ist der Geruch verflogen." },
 };
 
 const PLACE_BASE: Readonly<Record<PlaceId, Omit<Place, "id">>> = {
@@ -469,6 +472,17 @@ export function checkTraceTexts(village: VillageState): string[] {
   return out;
 }
 
+/** Abzug je Allerweltsmerkmal in einer Kettenpaarung; kleiner als der Bonus für eine Kreuzung nur im Täter (100). */
+const GENERIC_PENALTY = 30;
+const PAIR_JITTER = 12;
+
+function weighted<T>(xs: readonly T[], w: (x: T) => number, rng: () => number): T | undefined {
+  const total = xs.reduce((n, x) => n + w(x), 0);
+  let r = rng() * total;
+  for (const x of xs) if ((r -= w(x)) < 0) return x;
+  return xs[xs.length - 1];
+}
+
 export function generateEvidence(village: VillageState, cast: Cast): CaseEvidence {
   const rng = prng(cast.seed ^ 0xe71d);
   const byId = new Map(village.villagers.map((v) => [v.id as string, v]));
@@ -496,8 +510,12 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       pairs.push({ a, b, cross });
     }
   // Beste Paarung: Kreuzung nur Täter, Kette A möglichst breit (für „drei Verdächtige nach drei Spuren“).
-  const score = (p: Pair) => (p.cross.every((x) => culprits.includes(x)) ? 100 : 0) - p.cross.length * 10 + (fits(p.a).length >= 3 ? 20 : 0) - (fits(p.a).every((x) => culprits.includes(x)) || fits(p.b).every((x) => culprits.includes(x)) ? 60 : 0) + Math.min(fits(p.a).length, 5) * 2 + Math.min(fits(p.b).length, 4) + rng();
-  pairs.sort((x, y) => score(y) - score(x));
+  // Allerweltsmerkmale (Geschlecht, Alter, Armut, Schloss, Erpressung) passen fast immer; ohne Abzug
+  // war jeder zweite Fall ein Fußabdruck (Seb 2026-12-18). Etwas Zufall, damit gleiche Lagen anders aussehen.
+  const generic = (f: Feature) => (f.generic === true ? 1 : 0);
+  const score = (p: Pair) => (p.cross.every((x) => culprits.includes(x)) ? 100 : 0) - p.cross.length * 10 + (fits(p.a).length >= 3 ? 20 : 0) - (fits(p.a).every((x) => culprits.includes(x)) || fits(p.b).every((x) => culprits.includes(x)) ? 60 : 0) + Math.min(fits(p.a).length, 5) * 2 + Math.min(fits(p.b).length, 4) - (generic(p.a) + generic(p.b)) * GENERIC_PENALTY + rng() * PAIR_JITTER;
+  const scored = new Map(pairs.map((p) => [p, score(p)]));
+  pairs.sort((x, y) => scored.get(y)! - scored.get(x)!);
   let chosen: Feature[] = [];
   if (pairs.length > 0) {
     const best = pairs[0]!;
@@ -584,7 +602,8 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       // Nebenspuren liegen bevorzugt am Tatort: billig gefunden, und sie führen woandershin.
       const near = options.filter((x) => x.variant.place === "tatort");
       const from = near.length > 0 && rng() < 0.7 ? near : options;
-      const o = from[Math.floor(rng() * from.length)];
+      // Gerede und Allerweltsmerkmale seltener, sonst ist jede zweite Nebenspur „Am Tresen erzählt einer …“.
+      const o = weighted(from, (x) => (x.f.generic === true ? 0.35 : 1) * (x.variant.kind === "statement" ? 0.4 : 1), rng);
       if (o === undefined) continue;
       const { f, variant } = o;
       add(f, variant, { kind: "secret", person: v.id, secretId: secret.id }, null, fits(f));
@@ -599,7 +618,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       id: `s${traces.length + 1}`,
       kind: "supernatural",
       place: "totennacht",
-      text: `Gegen drei bewegt die Leiche die Lippen. „…${f.label}…“, mehr kommt nicht.`,
+      text: `Gegen drei bewegt die Leiche die Lippen. „…${f.whisper ?? f.label}…“, mehr kommt nicht.`,
       reading: `Der Tote meint: ${f.label}.`,
       feature: f.id,
       pointsTo: fits(f),
