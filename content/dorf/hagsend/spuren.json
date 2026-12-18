@@ -134,8 +134,8 @@
       "kaum vom Untergrund zu unterscheiden",
       "hier und da mit Ruß gesprenkelt",
       "mit feinen Sprüngen im Boden ringsum",
-      "mit einem langen Grashalm quer darüber",
-      "im schrägen Licht gut zu erkennen",
+      "mit einem Grashalm quer darüber",
+      "im schrägen Licht seltsam hell",
       "mit einer krummen Schleifspur daneben"
     ],
     "document": [
@@ -173,11 +173,11 @@
       "mit Bierschaum an der Nasenspitze"
     ],
     "body": [
-      "im fahlen Licht nur schwach zu erkennen",
+      "im fahlen Licht der Leichenhalle blasser als zuvor",
       "von der Wäsche nur halb verdeckt",
       "unter dem Rand des Leichentuchs zuerst unbemerkt",
       "umgeben von kleinen hellen Punkten",
-      "erst aus der Nähe zu erkennen",
+      "erst aus nächster Nähe deutlich",
       "mit einem schmalen dunklen Rand",
       "noch vor dem Waschen deutlich zu sehen",
       "an einer Seite scharf begrenzt",
@@ -186,7 +186,7 @@
       "fast genau auf einer blauen Ader",
       "von ein paar Wassertropfen umgeben",
       "neben einer feinen Hautfalte",
-      "unter der Lupe bis ins Kleinste zu erkennen",
+      "unter der Lupe gestochen scharf",
       "mit einer Spur von Seife ringsum"
     ],
     "supernatural": [
@@ -202,7 +202,7 @@
       "in einem Kreis aus trockenem Salz",
       "mit einem Hauch von Grabeskälte darum",
       "sogar durch geschlossene Lider zu sehen",
-      "im Licht der Laterne auf einmal ganz nah",
+      "von einem kalten Luftzug umgeben",
       "warm wie die Hand eines Fieberkranken",
       "von schwarzen Ameisen in weitem Bogen umgangen"
     ]
@@ -278,12 +278,12 @@
       "{Stelle} zeigt sich {Ding}, {Zustand}.",
       "Im Licht der Leichenhalle fällt {Stelle} etwas auf – {Ding}, {Zustand}.",
       "Als das Tuch zurückgeschlagen wird, kommt {Stelle} {Ding} zum Vorschein, {Zustand}.",
-      "{Stelle} ist deutlich {Ding} zu erkennen, {Zustand}.",
+      "{Stelle} bleibt nach dem Abnehmen des Tuchs {Ding} sichtbar, {Zustand}.",
       "Bei der Untersuchung fällt dem Arzt {Stelle} {Ding} auf, {Zustand}.",
       "{Stelle} ist eine Spur zurückgeblieben – {Ding}, {Zustand}.",
       "Noch ehe das Wasser warm ist, fällt {Stelle} {Ding} auf, {Zustand}.",
       "{Stelle} zeichnet sich {Ding} ab, {Zustand}.",
-      "Eine Hand hält den Schwamm zurück, denn {Stelle} ist {Ding} zu erkennen, {Zustand}.",
+      "Eine Hand hält den Schwamm zurück, denn {Stelle} zeigt sich {Ding}, {Zustand}.",
       "{Stelle} sitzt {Ding}, {Zustand}.",
       "Beim Wenden des Körpers zeigt sich {Stelle} {Ding}, {Zustand}.",
       "{Stelle} kommt unter dem Leintuch {Ding} zum Vorschein, {Zustand}.",
@@ -319,5 +319,321 @@
       "Kaum ist das letzte Vaterunser gesprochen, zeigt sich {Stelle} {Ding}, {Zustand}."
     ]
   },
-  "spuren": []
+  "spuren": [
+    {
+      "feature": "faction:kirchspiel",
+      "place": "tatort",
+      "dinge": [
+        "ein Stück gelbes Altarwachs mit einem roten Dochtrest",
+        "eine Messingöse vom Kerzenlöscher der Sakristei",
+        "ein Span vom vergoldeten Rand der Kollektenschale",
+        "ein schwarzer Mantelknopf mit dem Kreuz des Kirchspiels",
+        "ein Fetzen Altartuch mit einer halben gestickten Ähre",
+        "eine Perle aus dem Fransenbehang der Kanzel",
+        "ein abgebrochener Haken vom Vorhang des Beichtstuhls",
+        "eine Schuppe roter Farbe samt Blattgold vom Chorgitter"
+      ],
+      "deutungen": [
+        "Zum Putzen und Abräumen bleibt nach dem Segen nur das Kirchspiel da. Von dort hat jemand etwas mitgebracht.",
+        "Die Spur führt bis hinter die erste Bank, zu den Leuten vom Kirchspiel.",
+        "Das stammt aus der Kirche. Wer da ein und aus geht, hält es gewöhnlich mit dem Kirchspiel.",
+        "Keiner kommt dem Altar so nah wie die Leute vom Kirchspiel. Einer davon hat hier wohl etwas verloren.",
+        "Das hat jemand aus dem engsten Kreis um den Pfarrer mitgeschleppt."
+      ]
+    },
+    {
+      "feature": "faction:kirchspiel",
+      "place": "kirchenbuch",
+      "dinge": [
+        "ein ausgeschnittener Streifen mit dem Siegel der Sakristei",
+        "eine herausgetrennte Buchseite mit einem Vermerk fürs Kirchspiel",
+        "ein Blatt aus der verschlossenen Taufrolle mit einer ausgeschabten Zeile",
+        "ein Schlüsselzettel für den Schrank mit den Beichtlisten",
+        "eine Abschrift aus dem Armenbuch mit dem kleinen Pfarrsiegel",
+        "ein Stück vom Verzeichnis der hinterlegten Kirchenschlüssel",
+        "eine Anweisung zum Öffnen der Opferbüchse mit dem Zeichen des Kirchenrats",
+        "ein Auszug aus der Liste der Kirchenstrafen mit dem Siegel des Pfarramts"
+      ],
+      "deutungen": [
+        "Das Kirchspiel hält die Papiere in der Sakristei unter Verschluss. Da ist jemand an den Schrank gekommen.",
+        "Da hat sich jemand am Bestand der Sakristei bedient. Den Schlüssel haben nur Leute vom Kirchspiel.",
+        "Wer hier die Finger im Spiel hatte, gehört zum Kirchspiel. Der Pfarrer lässt sonst keinen an seine Bücher.",
+        "Die Schriften sind so gut verwahrt wie das Abendmahlssilber. Da kommt nur das Kirchspiel ran.",
+        "Die eigenen Leute dürfen an die Schriften des Pfarrers. Für alle anderen ist an der Tür zur Sakristei Schluss."
+      ]
+    },
+    {
+      "feature": "faction:kirchspiel",
+      "place": "taverne",
+      "dinge": [
+        "jemanden im schwarzen Umhang mit dem Kreuz des Kirchspiels",
+        "jemanden mit einem Bund Kirchenschlüssel am Gürtel",
+        "jemanden mit der Blechbüchse für die Sonntagskollekte",
+        "jemanden mit dem silbernen Abzeichen des Kirchenrats",
+        "jemanden unter der breiten Kapuze eines Kirchenmantels",
+        "jemanden mit dem Tragegurt der Kirchenfahne über der Schulter",
+        "jemanden mit einer Schachtel Altarkerzen unterm Arm",
+        "jemanden im schwarzen Tuch der Kirchenwache"
+      ],
+      "deutungen": [
+        "Das wäre jemand vom Kirchspiel. So gut kennt man die Ausstattung des Pfarrers sogar im Wirtshaus.",
+        "Wer so herumläuft, hat beim Pfarrer mehr zu tun als zu beten. Das spricht fürs Kirchspiel.",
+        "Wenn die Geschichte stimmt, war da jemand aus dem Kirchspiel unterwegs.",
+        "Auf den Kirchenbänken säße diese Person wohl ganz vorn, bei den Leuten des Pfarrers.",
+        "Den Rest kann man oben beim Kirchspiel erfragen. Dort kennt man die eigenen Leute am Aufzug."
+      ]
+    },
+    {
+      "feature": "faction:muehle",
+      "place": "tatort",
+      "dinge": [
+        "ein Stück Sacksaum mit dem roten Stempel der Wassermühle",
+        "ein gedrehtes Schnurende voll puderfeinem Weizenmehl",
+        "eine Bleiplombe mit dem Mühlrad der Kornwaage",
+        "ein Lederriemchen von einer Sacktrage mit Mehl in den Einstichlöchern",
+        "ein Pfropf aus Kleie und Fäden vom Mehlsieb",
+        "eine hölzerne Lohnmarke mit dem eingebrannten Mühlrad",
+        "ein Fetzen Schürzenleinen mit Mehl bis tief in die Naht",
+        "ein Splitter vom Rand einer Mehlschaufel samt weißem Belag"
+      ],
+      "deutungen": [
+        "Die Wassermühle hat ihre Leute überall im Dorf. Einer von ihnen hat hier etwas verloren.",
+        "Das führt zu denen, die in der Mühle ihren Lohn holen oder anschreiben lassen.",
+        "Hier hat jemand aus dem Lager der Mühle etwas hinterlassen.",
+        "In der Mühle geht so etwas durch viele Hände. Da würde ich zuerst nachfragen.",
+        "Wer der Mühle zuarbeitet, schleppt immer ein bisschen davon mit sich herum."
+      ]
+    },
+    {
+      "feature": "faction:muehle",
+      "place": "schuldbuch",
+      "dinge": [
+        "eine gestrichene Abrechnung der Nachtschicht in rostbrauner Mühlentinte",
+        "ein Wiegeschein mit einem Haken in der braunen Tinte vom Mühlenpult",
+        "eine Lohnliste mit einer Zeile unter drei Strichen aus Mühlentinte",
+        "ein ausgebesserter Übertrag in der braunen Tinte der Wassermühle",
+        "ein Zinszettel mit zwei verschiedenen Summen in Mühlentinte",
+        "eine Quittung mit einem nachgetragenen Kreuz in rostbrauner Mühlentinte",
+        "eine Aufstellung der Mehlschulden mit einem Klecks der braunen Haustinte",
+        "ein Lieferschein mit einer aufgesetzten Null in Mühlentinte"
+      ],
+      "deutungen": [
+        "An diese Tinte kommt man nur am Schreibpult der Mühle. Da hat jemand aus den eigenen Reihen geschrieben.",
+        "Die Mühlenleute kochen ihre Tinte selbst und rücken keinen Tropfen heraus.",
+        "Diese Tinte verrät die Hand am Mühlenpult. Da lässt man nur die eigenen Leute ran.",
+        "Die braune Mischung bleibt in der Mühle. Wer damit schreibt, gehört zu deren Leuten.",
+        "Da hat jemand aus dem Lager der Mühle nach der Feder gegriffen. Das verrät die Tinte."
+      ]
+    },
+    {
+      "feature": "faction:muehle",
+      "place": "taverne",
+      "dinge": [
+        "jemanden mit einer Wolke Mehl um die Schultern",
+        "jemanden hinter einer Sackkarre mit aufgemaltem Mühlrad",
+        "jemanden in einer vom Mehl steifen Schürze",
+        "jemanden mit einem Mehlsieb auf dem Rücken",
+        "jemanden mit dem roten Sackzeichen der Mühle auf der Jacke",
+        "jemanden mit einer weißen Mehlspur quer über der Stirn",
+        "jemanden mit der Plombenzange der Mühle am Riemen",
+        "jemanden mit Mehl bis in die Falten der Kappe"
+      ],
+      "deutungen": [
+        "Nach der Beschreibung hätte man sich bei den Mühlenleuten umzuhören.",
+        "Bleibt von dem Gerede auch nur die Hälfte übrig, führt sie zur Mühle und ihren Leuten.",
+        "Ganz Hagsend kauft sein Mehl da. So kommt aber bloß das eigene Volk aus der Mühle.",
+        "Das klingt nach jemandem, den man an der Kornwaage gut kennt. Die Mühle hätte also mitzureden.",
+        "Nimmt man die Geschichte beim Wort, war jemand aus dem Lager der Mühle in der Nähe."
+      ]
+    },
+    {
+      "feature": "faction:moorleute",
+      "place": "tatort",
+      "dinge": [
+        "ein Büschel Torffasern mit der glatten Schnittkante eines Spatens",
+        "ein Stück Stechtorf mit den Abdrücken einer Reihe Schuhnägel",
+        "ein Brocken Torf vom untersten Stich mit langen Wollgraswurzeln",
+        "eine Scholle mit dem schmalen Abdruck eines Torfmessers",
+        "ein Knäuel Fasern vom Boden einer Torfkiepe",
+        "ein Streifen Torfsode mit zwei parallelen Spatenschnitten",
+        "eine abgescherte Ecke von einem schwarzen Torfziegel",
+        "ein Stück vom Bindestrick einer Kiepe mit frischem Torf zwischen den Hanffäden"
+      ],
+      "deutungen": [
+        "Das kommt direkt vom Torfstich. Einer von den Moorleuten muss hier gewesen sein.",
+        "Die Moorleute schleppen den halben Stich mit heim. Hier ist ein Stück davon geblieben.",
+        "So viel Arbeit macht der Torf noch vor dem Trocknen. Das sieht nach den Moorleuten aus.",
+        "Die Spur weist zu den Leuten, die am Moorrand ihre Spaten auswaschen.",
+        "Das stammt vom Abbau, lange vor dem Verkauf als Brenntorf. Frag bei den Moorleuten nach."
+      ]
+    },
+    {
+      "feature": "faction:moorleute",
+      "place": "weg",
+      "dinge": [
+        "ein Jackenflicken aus kreuzweise gelegten Binsen",
+        "eine geknüpfte Schlaufe aus Binsen vom Rand einer Kiepe",
+        "ein abgerissener Binsenknopf mit Knoten statt Öse",
+        "ein Stück Ärmelbesatz aus feinem Binsengeflecht",
+        "ein Absatzpolster aus flach geklopften Binsenhalmen",
+        "ein Stück geflochtener Binsengurt mit einem Dorn aus Horn",
+        "eine aufgetrennte Naht mit Binsen statt Zwirn",
+        "ein Rest von einer aus Binsen gedrehten Schuhschnur"
+      ],
+      "deutungen": [
+        "Wo andere zum Schuster oder zur Näherin gehen, greifen die Moorleute ins Schilf. Das ist ihre Arbeit.",
+        "Die Moorleute brauchen für solche Flickerei bloß ein Messer und eine Handvoll Binsen.",
+        "So richten sich die Leute am Torfstich ihr Zeug her. Ein Hinweis auf die Moorleute.",
+        "Diese Art, Binsen zu verarbeiten, lernt man draußen bei den Moorleuten.",
+        "Wer das verloren hat, hält es wohl mit den Moorleuten. Die bessern selbst ihr Sonntagszeug mit Binsen aus."
+      ]
+    },
+    {
+      "feature": "faction:moorleute",
+      "place": "taverne",
+      "dinge": [
+        "jemanden in den hohen Schnürstiefeln der Torfstecher",
+        "jemanden mit einer Binsenkiepe voll schwarzer Torfsoden",
+        "jemanden mit einem Torfspaten quer über der Schulter",
+        "jemanden auf den breiten Trittbrettern der Moorleute",
+        "jemanden mit einem Mantel aus geflochtenen Moorbinsen",
+        "jemanden mit den Weidenringen für den Gang über den schwankenden Torf",
+        "jemanden mit einer Stechgabel für Torf auf dem Buckel",
+        "jemanden mit Torf bis über die Ränder der Moorstiefel"
+      ],
+      "deutungen": [
+        "Die Beschreibung passt zu den Leuten vom Torfstich. Ob man so viel in der Nacht erkennt, ist eine andere Frage.",
+        "Glaubt man dem Gerede, war da jemand von den Moorleuten unterwegs.",
+        "Wer so ausgerüstet ist, gehört wohl zu den Moorleuten draußen am Stich.",
+        "Das weist auf die Moorleute. Im Dorfkern geht so keiner aus dem Haus.",
+        "Man hat wohl jemanden aus den Hütten am Moor gesehen. Die Leute dort halten zusammen."
+      ]
+    },
+    {
+      "feature": "faction:bahnleute",
+      "place": "tatort",
+      "dinge": [
+        "ein Stück Putzwolle mit Achsfett und Kohlenruß",
+        "ein verbogener Knopf mit dem Flügelrad der Bahn",
+        "ein Span von einer teerigen Schwelle mit einem Stück Gleisnagel",
+        "eine kleine Schraubkappe mit dem Stempel der Bahngesellschaft",
+        "ein Streifen blauer Uniformborte mit Ruß und Wagenschmiere",
+        "ein Messingplättchen mit der Nummer eines Gepäckwagens",
+        "ein Fettklumpen voller Kohlengrus und Späne von einer Wagenachse",
+        "eine gerissene Kette mit der Marke des Bahndepots"
+      ],
+      "deutungen": [
+        "Das stammt aus dem Betrieb der alten Bahn. Mit deren Resten hantieren noch die Bahnleute.",
+        "Kein fahrplanmäßiger Zug mehr seit dem Unglück, aber die Leute von der Bahn hinterlassen immer noch ihre Spuren.",
+        "Was von der Bahngesellschaft übrig ist, hängt an den Bahnleuten. So etwas hier zum Beispiel.",
+        "Die Spur führt zu den Leuten, die am Bahnhof auch ohne Fahrplan noch Dienst tun.",
+        "Hier hat jemand von der alten Bahn etwas von der Arbeit mitgebracht."
+      ]
+    },
+    {
+      "feature": "faction:bahnleute",
+      "place": "weg",
+      "dinge": [
+        "eine Freikarte für Bahnbedienstete mit einem Stempel aus dem Unglücksjahr",
+        "ein Ladeschein der Bahngesellschaft für einen Wagen Torf",
+        "ein Abschnitt vom Dienstplan für Bahnsteig zwei",
+        "eine alte Streckenkarte mit dem Aufdruck „Nur für das Zugpersonal“",
+        "ein Gepäckschein mit der laufenden Nummer des Bahnhofsschalters",
+        "eine Lohnquittung der Bahn für einen Sonntag im Fahrdienst",
+        "ein Meldezettel für Schäden am Gleis mit dem Stempel der Bahn",
+        "ein Stück vom Fahrtenbuch der letzten Lokomotive in Hagsend"
+      ],
+      "deutungen": [
+        "Seit die Strecke stillliegt, tragen bloß die alten Bahnleute diese Papiere mit sich herum.",
+        "Wer das noch bei sich hat, gehört wohl zum Rest der Bahngesellschaft.",
+        "Für die Bahnleute hat selbst das ausgediente Papier vom Bahnhof noch seinen Wert.",
+        "Zwölf Jahre ohne Zug und die Bahnleute heben noch jeden Schnipsel auf. Einer davon fehlt jetzt.",
+        "Sowas wandert bei der Bahn von Tasche zu Tasche, auch heute noch. Die Spur weist auf die Bahnleute."
+      ]
+    },
+    {
+      "feature": "faction:bahnleute",
+      "place": "taverne",
+      "dinge": [
+        "jemanden im blauen Dienstrock mit dem Flügelrad am Kragen",
+        "jemanden mit einer Schaffnermütze tief in der Stirn",
+        "jemanden mit der grünen Kelle der Bahn unterm Arm",
+        "jemanden mit einer Fahrkartenzange an der Uhrkette",
+        "jemanden mit dem roten Signallicht der Streckenwärter",
+        "jemanden im Regenumhang der Bahngesellschaft",
+        "jemanden mit einer Bahnsteigflagge im Gürtel",
+        "jemanden mit der schweren Ledertasche vom Fahrkartenschalter"
+      ],
+      "deutungen": [
+        "Wenn das stimmt, ist jemand von der alten Bahn im Spiel.",
+        "So gehen die letzten Bahnleute noch heute auf die Straße. Als müssten sie jeden Augenblick abfahren.",
+        "Das passt zu den Leuten der Bahngesellschaft, die nach dem Unglück geblieben sind.",
+        "Frag am stillgelegten Bahnhof. Nach dem Aufzug zu urteilen, war da jemand von den Bahnleuten unterwegs.",
+        "Das Gerede hat einen brauchbaren Kern. Man hat wohl jemanden aus dem Lager der Bahn erkannt."
+      ]
+    },
+    {
+      "feature": "sex:f",
+      "place": "tatort",
+      "dinge": [
+        "ein dünnes Absatzleder von einer Damenstiefelette",
+        "eine abgerissene Ösenleiste von einem geschnürten Frauenschuh",
+        "ein Seidenband mit der kleinen Schnalle eines Damenschuhs",
+        "ein Stück schmaler Ledersohle mit dem Zeichen des Damenschusters",
+        "eine abgebrochene Spange von einem Frauenschuh",
+        "ein mit Samt bezogener Knopf vom Schaft eines Damenstiefels",
+        "ein mit Seide bespannter Holzabsatz von einer Damenstiefelette",
+        "ein abgerissener Riemen von einem schmalen Damenschuh"
+      ],
+      "deutungen": [
+        "Das gehört zu einem Frauenschuh. Wahrscheinlich war eine Frau hier.",
+        "Der Schuster würde dafür bei seinen Kundinnen nachsehen.",
+        "Das sieht nach Damenschuhwerk aus. Die Spur legt eine Frau nahe.",
+        "Der Schuh gehörte wohl einer Frau.",
+        "Wenn hier niemand in fremden Schuhen geht, suchst du eine Frau."
+      ]
+    },
+    {
+      "feature": "sex:f",
+      "place": "leiche",
+      "dinge": [
+        "ein kleiner Handabdruck mit dicht beieinanderliegenden Fingerspitzen",
+        "eine schmale Griffspur mit einem winzigen Daumenballen",
+        "ein Halbkreis aus vier zierlichen Fingerkuppen in grauem Staub",
+        "ein feiner Abdruck von einer auffallend schmalen Handfläche",
+        "eine Reihe kleiner Fingerabdrücke mit kaum Platz dazwischen",
+        "ein kreidiger Streifen von der Kante einer zierlichen Hand",
+        "ein blasser Handabdruck von kaum drei Zoll Breite",
+        "eine Gruppe schmaler Fingerstreifen mit dem Daumen dicht daneben"
+      ],
+      "deutungen": [
+        "Hier hat eine kleine Hand ihre Spur hinterlassen. Das spräche für eine Frau.",
+        "Der Abdruck passt eher zu einer Frauenhand. Mehr gibt er allein nicht her.",
+        "So schmal fällt ein Griff selten aus. Wahrscheinlich war es eine Frau.",
+        "Nach der Breite der Spur käme am ehesten eine Frau infrage.",
+        "Der Größe nach eine Frauenhand, soweit man das an der Haut noch ablesen kann."
+      ]
+    },
+    {
+      "feature": "sex:f",
+      "place": "taverne",
+      "dinge": [
+        "eine Frau mit der Haube in der Hand",
+        "eine Frau mit hochgerafftem Rocksaum",
+        "eine Frau unter einem umgestülpten Regenschirm",
+        "eine Frau mit lose über die Schulter gelegtem Tuch",
+        "eine Frau mit einem Schuh unterm Arm",
+        "eine Frau mit aufgesteckten Haaren und bloßen Füßen",
+        "eine Frau mit einem schief zugeknöpften Mantel",
+        "eine Frau mit einer erloschenen Laterne am Henkel"
+      ],
+      "deutungen": [
+        "Im Dunkeln täuscht man sich leicht. Es soll aber eine Frau gewesen sein.",
+        "Den Namen kann man sich sparen, bis man mehr weiß. Gesucht wäre eine Frau.",
+        "Wenn die Augen so gut sind wie die Zunge, hat sich da eine Frau herumgetrieben.",
+        "Das Gerede reicht allenfalls, um nach einer Frau Ausschau zu halten.",
+        "Wer da in der Nähe war, soll eine Frau gewesen sein. So viel gibt die Erzählung her."
+      ]
+    }
+  ]
 }
