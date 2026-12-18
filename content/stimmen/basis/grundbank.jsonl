@@ -48,9 +48,9 @@
 {"id": "basis.suspicion.deflect.001", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Schau dir {Verdaechtiger} an. Die Stiefel. Schau dir einfach mal die Stiefel an."}
 {"id": "basis.suspicion.deflect.002", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Warum fragst du nicht, wer was davon hat? {Verdaechtiger} zum Beispiel."}
 {"id": "basis.suspicion.feign.001", "occasion": "suspicion", "feeling": "*", "stance": "feign", "text": "Keine Ahnung. Ich kümmer mich um meinen eigenen Dreck."}
-{"id": "basis.about_person.truth.001", "occasion": "about_person", "feeling": "*", "stance": "truth", "text": "{Person}? Lügt, wenn’s regnet, und hier regnet’s immer."}
+{"id":"basis.about_person.truth.001","occasion":"about_person","feeling":"*","stance":"truth","text":"{Person}? Lügt, wenn’s regnet, und hier regnet’s immer.","toward":"cold"}
 {"id": "basis.about_person.truth.002", "occasion": "about_person", "feeling": "*", "stance": "truth", "text": "Über {Person} weiß ich mehr, als mir lieb ist. Das Meiste davon stimmt sogar."}
-{"id": "basis.about_person.lie.001", "occasion": "about_person", "feeling": "*", "stance": "lie", "text": "{Person} ist anständig. Anständiger als du jedenfalls."}
+{"id":"basis.about_person.lie.001","occasion":"about_person","feeling":"*","stance":"lie","text":"{Person} ist anständig. Anständiger als du jedenfalls.","toward":"warm"}
 {"id": "basis.about_person.evade.001", "occasion": "about_person", "feeling": "*", "stance": "evade", "text": "{Person}? Wir grüßen uns. Manchmal."}
 {"id": "basis.about_person.refuse.001", "occasion": "about_person", "feeling": "*", "stance": "refuse", "text": "Über {Person} sag ich nichts. Die Wände hier haben Ohren und die Ohren haben Verwandte."}
 {"id": "basis.about_person.deflect.001", "occasion": "about_person", "feeling": "*", "stance": "deflect", "text": "Frag {Person} doch selbst. Oder hast du Angst vor der Antwort?"}
