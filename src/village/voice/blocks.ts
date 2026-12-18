@@ -125,16 +125,30 @@ export const placeholdersOf = (text: string): string[] => [...text.matchAll(PLAC
 export type Bank = {
   readonly blocks: readonly Block[];
   readonly byOccasion: ReadonlyMap<Occasion, readonly Block[]>;
+  /** `occasion|feeling` -> blocks of exactly that feeling plus the "*" blocks of the occasion. */
+  readonly byCell: ReadonlyMap<string, readonly Block[]>;
+  /** `occasion|villager:slug` -> that villager's signature lines for the occasion. */
+  readonly byVillager: ReadonlyMap<string, readonly Block[]>;
 };
 
 export function makeBank(blocks: readonly Block[]): Bank {
   const byOccasion = new Map<Occasion, Block[]>();
+  const byCell = new Map<string, Block[]>();
+  const byVillager = new Map<string, Block[]>();
+  const push = (m: Map<string, Block[]>, k: string, b: Block) => {
+    const list = m.get(k);
+    if (list === undefined) m.set(k, [b]);
+    else list.push(b);
+  };
   for (const b of blocks) {
-    const list = byOccasion.get(b.occasion) ?? [];
-    list.push(b);
-    byOccasion.set(b.occasion, list);
+    push(byOccasion as Map<string, Block[]>, b.occasion, b);
+    if (b.villager !== undefined) push(byVillager, `${b.occasion}|${b.villager}`, b);
   }
-  return { blocks, byOccasion };
+  // Zellen in Bankreihenfolge, damit die Auswahl mit demselben Zufall dieselbe bleibt.
+  for (const [occasion, list] of byOccasion) {
+    for (const f of FEELINGS) byCell.set(`${occasion}|${f}`, list.filter((b) => b.feeling === f || b.feeling === "*"));
+  }
+  return { blocks, byOccasion, byCell, byVillager };
 }
 
 export type ParseIssue = { readonly file: string; readonly line: number; readonly text: string };

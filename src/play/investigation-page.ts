@@ -1,6 +1,6 @@
 import { clockText, moonOn, phaseOf, PHASE_DE } from "../village/clock.ts";
 import { KIND_DE, type Trace } from "../village/evidence.ts";
-import { QUESTIONS } from "../village/interrogation.ts";
+import { aboutTargets, QUESTIONS } from "../village/interrogation.ts";
 import { allTraces, DIGEST_AT, encodeInvestigation, exhausted, formulasHere, placeOpen, power, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import type { Occasion } from "../village/voice/blocks.ts";
 import { escape, layout } from "./web-page.ts";
@@ -248,7 +248,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
       .map((e) => {
         const a = e.action;
         if (a.kind === "ask" || a.kind === "press") {
-          const mine = a.kind === "ask" ? (a.occasion === "about_victim" ? `Was weißt du über ${victimName}?` : (SAY_DE[a.occasion] ?? a.occasion)) : `Man erzählt sich etwas über dich: ${s.verhoer.leverage.find((l) => l.id === a.leverage)?.text ?? `#${a.leverage}`}`;
+          const mine = a.kind === "ask" ? (a.occasion === "about_victim" ? `Was weißt du über ${victimName}?` : a.occasion === "about_person" && a.about !== undefined ? `Was hältst du von ${name(a.about)}?` : (SAY_DE[a.occasion] ?? a.occasion)) : `Man erzählt sich etwas über dich: ${s.verhoer.leverage.find((l) => l.id === a.leverage)?.text ?? `#${a.leverage}`}`;
           return `<li class="me"><span class="speaker">Du · ${time(e.t)}</span>${escape(mine)}</li><li class="them${e.ownVoice === true ? " own" : ""}"><span class="speaker">${who}</span>${escape(e.text)}${notes(e)}</li>`;
         }
         const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du fragst, was eine Spur bedeutet." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
@@ -282,13 +282,18 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
         const past = bubbles(id);
         return `<section class="${cls}" id="${anchor}">${headLine}${start}${past === "" ? "" : `<details><summary class="muted">Bisheriges Gespräch</summary>${past}</details>`}${sectActs(id)}${accuseActs(id)}</section>`;
       }
-      const asks = QUESTIONS.map((q) => btn({ kind: "ask", who: id, occasion: q }, `${QUESTION_DE[q] ?? q}${s.verhoer.asked.has(`${id}|${q}`) ? " (nochmal)" : ""}`)).join("");
+      const again = (key: string) => (s.verhoer.asked.has(key) ? " (nachhaken)" : "");
+      const asks = QUESTIONS.filter((q) => q !== "about_person").map((q) => btn({ kind: "ask", who: id, occasion: q }, `${QUESTION_DE[q] ?? q}${again(`${id}|${q}`)}`)).join("");
+      // „Was hältst du von …?“ über jede bekannte Person des Falls, nicht nur über die, die sie selbst nennen würde.
+      const targets = aboutTargets(s.verhoer, id).filter((t) => s.known.has(t));
+      const abouts = targets.map((t) => btn({ kind: "ask", who: id, occasion: "about_person", about: t }, `${name(t)}${again(`${id}|about_person|${t}`)}`)).join("");
+      const aboutRow = targets.length === 0 ? btn({ kind: "ask", who: id, occasion: "about_person" }, `${QUESTION_DE.about_person}${again(`${id}|about_person`)}`) : "";
       const presses = s.verhoer.leverage
         .filter((l) => l.against === id && !s.verhoer.usedLeverage.has(l.id))
         .map((l) => btn({ kind: "press", who: id, leverage: l.id }, `${LEV_DE[l.kind]} #${l.id} vorhalten`, false))
         .join("");
       return `<section class="${cls}" id="${anchor}">${headLine}${bubbles(id)}
-${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}</div>${presses === "" ? "" : `<h4>Druck machen</h4><div class="acts">${presses}</div>`}${showActs(id)}<h4>Proben</h4>${checkActs(id)}<h4>Bezahlen</h4>${payActs(id)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
+${closed ? "" : `<div class="talk-acts"><h4>Fragen</h4><div class="acts">${asks}${aboutRow}</div>${abouts === "" ? "" : `<h4>Was hältst du von …?</h4><div class="acts">${abouts}</div>`}${presses === "" ? "" : `<h4>Druck machen</h4><div class="acts">${presses}</div>`}${showActs(id)}<h4>Proben</h4>${checkActs(id)}<h4>Bezahlen</h4>${payActs(id)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
     })
     .join("");
 

@@ -83,8 +83,8 @@ function weightedPick(rng: () => number, items: readonly (readonly [Block, numbe
  * never a block this speaker already used in the run (used), neighbouring feelings as fallback.
  */
 export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: Facts, used: Set<string>, rng: () => number): Block | null {
-  const pool = bank.byOccasion.get(q.occasion) ?? [];
   const near = [q.feeling, ...NEIGHBOURS[q.feeling]];
+  const cell = (feeling: Feeling) => bank.byCell.get(`${q.occasion}|${feeling}`) ?? [];
   const take = (from: readonly Block[], feeling: Feeling) => {
     const b = weightedPick(rng, from.map((x) => [x, x.weight * (x.feeling === feeling ? 3 : 1) * (x.stance === q.stance ? 2 : 1)] as const));
     used.add(`${speaker.id}|${b.id}`);
@@ -92,7 +92,7 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
   };
   // Erst die eigene Stimme: ein Signatursatz der Person zum selben oder einem benachbarten Gefühl,
   // meistens vor einem allgemeinen Baustein. So klingt ein Verhör nach der Person, nicht nach der Bank.
-  const ownPool = pool.filter((b) => b.villager === speaker.id);
+  const ownPool = bank.byVillager.get(`${q.occasion}|${speaker.id}`) ?? [];
   if (ownPool.length > 0 && rng() < OWN_VOICE) {
     for (const feeling of near) {
       const own = ownPool.filter((b) => fits(b, q, speaker, facts, feeling) && !used.has(`${speaker.id}|${b.id}`));
@@ -101,7 +101,7 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
   }
   for (const allowUsed of [false, true]) {
     for (const feeling of [...near, ...FEELINGS.filter((f) => f !== q.feeling && !NEIGHBOURS[q.feeling].includes(f))]) {
-      const fitting = pool.filter((b) => fits(b, q, speaker, facts, feeling) && (allowUsed || !used.has(`${speaker.id}|${b.id}`)));
+      const fitting = cell(feeling).filter((b) => fits(b, q, speaker, facts, feeling) && (allowUsed || !used.has(`${speaker.id}|${b.id}`)));
       if (fitting.length === 0) continue;
       const own = fitting.filter((b) => b.villager === speaker.id);
       return take(own.length > 0 && rng() < 0.7 ? own : fitting, feeling);

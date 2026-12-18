@@ -1,6 +1,6 @@
 import type { Cast } from "./casting.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
-import { react, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
+import { opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
 import type { Bank, Occasion } from "./voice/blocks.ts";
 import { nameAs } from "./voice/voice.ts";
 
@@ -25,9 +25,11 @@ export type Leverage = {
   readonly secretId?: string;
 };
 
-export type Action = { readonly kind: "ask"; readonly who: string; readonly occasion: Occasion } | { readonly kind: "press"; readonly who: string; readonly leverage: number };
+/** `about`: for about_person, whom the question is about (missing = whoever the person names on their own). */
+export type Action = { readonly kind: "ask"; readonly who: string; readonly occasion: Occasion; readonly about?: string } | { readonly kind: "press"; readonly who: string; readonly leverage: number };
 
-export type LogEntry = { readonly action: Action; readonly who: string; readonly text: string; readonly effects: readonly string[] };
+/** `answer`: the answer that was given, with the block it was said in (asking again picks a new one). */
+export type LogEntry = { readonly action: Action; readonly who: string; readonly text: string; readonly effects: readonly string[]; readonly answer?: Answer };
 
 export type InterrogationState = {
   readonly cast: Cast;
@@ -42,6 +44,8 @@ export type InterrogationState = {
   readonly closed: Set<string>;
   readonly confessed: Set<string>;
   readonly log: LogEntry[];
+  /** Answers to "Was hältst du von X?" about people the person would not name on their own, `who|about`. */
+  readonly opinions: Map<string, Answer>;
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -75,6 +79,7 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     closed: new Set(),
     confessed: new Set(),
     log: [],
+    opinions: new Map(),
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -99,25 +104,51 @@ function spend(s: InterrogationState, who: string, cost: number, effects: string
   s.closed.add(who);
   effects.push(`${person(s, who).name} redet in diesem Fall nicht mehr mit dir.`);
   const r = s.reactions.get(who)!;
-  return say(s.ctx, r.villager, "out_of_patience", null, r.feeling, {}, victimOf(s.village, s.cast), s.rng).text;
+  return say(s.ctx, r.villager, "out_of_patience", null, r.feeling, r.base, victimOf(s.village, s.cast), s.rng).text;
 }
 
 function answerOf(s: InterrogationState, who: string, occasion: Occasion): Answer | undefined {
   return s.reactions.get(who)?.answers.find((a) => a.occasion === occasion);
 }
 
-function ask(s: InterrogationState, who: string, occasion: Occasion): LogEntry {
-  const action: Action = { kind: "ask", who, occasion };
+/** Small deterministic stream for one moment, so new lines do not shift the dice of later pressure. */
+function momentRng(s: InterrogationState, ...parts: string[]): () => number {
+  let h = 2166136261 ^ s.cast.seed;
+  for (const c of [...parts, String(s.log.length)].join("|")) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return prng(h >>> 0);
+}
+
+/** The people one can ask this person about: everyone else in the case who is not a victim. */
+export function aboutTargets(s: InterrogationState, who: string): string[] {
+  return s.cast.participants.filter((p) => p.id !== who && p.role !== "victim").map((p) => p.id);
+}
+
+function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: string): LogEntry {
+  const action: Action = aboutId === undefined ? { kind: "ask", who, occasion } : { kind: "ask", who, occasion, about: aboutId };
   const v = person(s, who);
   const effects: string[] = [];
   if (s.closed.has(who)) return { action, who, text: "(schweigt)", effects: [`${v.name} redet nicht mehr mit dir.`] };
-  const a = answerOf(s, who, occasion);
+  let a = answerOf(s, who, occasion);
+  let key = `${who}|${occasion}`;
+  // „Was hältst du von X?“: über jemand anderen als den, den die Person selbst nennen würde.
+  if (occasion === "about_person" && aboutId !== undefined && a?.about?.person !== aboutId) {
+    if (!aboutTargets(s, who).includes(aboutId)) return { action, who, text: "(über diese Person kann sie dir nichts sagen)", effects };
+    const r = s.reactions.get(who);
+    const okey = `${who}|${aboutId}`;
+    let o = s.opinions.get(okey);
+    if (o === undefined && r !== undefined) {
+      o = opinionOf(s.ctx, r, aboutId, momentRng(s, "meinung", who, aboutId)) ?? undefined;
+      if (o !== undefined) s.opinions.set(okey, o);
+    }
+    a = o;
+  }
+  if (occasion === "about_person") key = `${who}|about_person|${aboutId ?? a?.about?.person ?? ""}`;
   if (a === undefined) return { action, who, text: "(dazu kommt nichts)", effects };
-  const key = `${who}|${occasion}`;
   const repeat = s.asked.has(key);
   s.asked.add(key);
+  s.asked.add(`${who}|${occasion}`);
   // Die Begrüßung kostet keine Geduld und liefert nichts; wer schon begrüßt ist, nickt nur.
-  if (occasion === "greeting") return { action, who, text: repeat ? `${v.name} sieht dich wieder an. „Noch was?“` : a.text, effects };
+  if (occasion === "greeting") return { action, who, text: repeat ? `${v.name} sieht dich wieder an. „Noch was?“` : a.text, effects, answer: a };
 
   // Druckmittel aus der Antwort.
   if (!repeat && a.about !== undefined) {
@@ -134,8 +165,10 @@ function ask(s: InterrogationState, who: string, occasion: Occasion): LogEntry {
     }
     if (occasion === "whereabouts") checkAlibis(s, effects);
   }
+  // Nachhaken: dieselbe Aussage, andere Worte aus der Textbank.
+  const said = repeat ? rephrase(s.ctx, v, a, momentRng(s, "nochmal", key)) : a;
   const closing = spend(s, who, repeat ? COST.repeat : COST.ask, effects);
-  return { action, who, text: closing === null ? a.text : `${a.text} … ${closing}`, effects };
+  return { action, who, text: closing === null ? said.text : `${said.text} … ${closing}`, effects, answer: said };
 }
 
 /** An alibi breaks when the named witness says something else about the same evening. */
@@ -213,7 +246,7 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
 }
 
 export function act(s: InterrogationState, action: Action): LogEntry {
-  const entry = action.kind === "ask" ? ask(s, action.who, action.occasion) : press(s, action.who, action.leverage);
+  const entry = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about) : press(s, action.who, action.leverage);
   s.log.push(entry);
   return entry;
 }
@@ -226,22 +259,23 @@ export function replay(village: VillageState, cast: Cast, bank: Bank, actions: r
 }
 
 /**
- * Actions as a compact string for a link: `a:<slug>:<occasion>` and `p:<slug>:<leverage>` (the villager id without `villager:`), joined
- * by commas. Unknown or malformed parts are dropped.
+ * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>` and `p:<slug>:<leverage>` (the villager
+ * id without `villager:`), joined by commas. Unknown or malformed parts are dropped.
  */
 export function encodeActions(actions: readonly Action[]): string {
   const slug = (id: string) => id.replace(/^villager:/, "");
-  return actions.map((a) => (a.kind === "ask" ? `a:${slug(a.who)}:${a.occasion}` : `p:${slug(a.who)}:${a.leverage}`)).join(",");
+  return actions.map((a) => (a.kind === "ask" ? `a:${slug(a.who)}:${a.occasion}${a.about !== undefined ? `:${slug(a.about)}` : ""}` : `p:${slug(a.who)}:${a.leverage}`)).join(",");
 }
 
 export function decodeActions(raw: string, max = 200): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    const m = /^([ap]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})$/.exec(part);
+    const m = /^([ap]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
     if (m === null) continue;
-    const [, kind, slug, rest] = m as unknown as [string, string, string, string];
+    const [, kind, slug, rest, about] = m as unknown as [string, string, string, string, string | undefined];
     const who = `villager:${slug}`;
-    if (kind === "a" && (rest === "greeting" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
+    if (kind === "a" && about !== undefined && rest === "about_person") out.push({ kind: "ask", who, occasion: "about_person", about: `villager:${about}` });
+    else if (kind === "a" && about === undefined && (rest === "greeting" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
     else if (kind === "p" && /^[0-9]+$/.test(rest)) out.push({ kind: "press", who, leverage: Number(rest) });
   }
   return out;

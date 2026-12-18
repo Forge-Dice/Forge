@@ -31,6 +31,8 @@ export type Answer = {
   readonly truthful: boolean | null;
   /** Who and what the answer points at, for leverage: the suspect named, the person talked about, the alibi given. */
   readonly about?: AnswerAbout | undefined;
+  /** The facts the line was filled with; asking again says the same thing in other words. */
+  readonly facts?: Facts | undefined;
 };
 
 export type AnswerAbout = { readonly suspect?: string; readonly person?: string; readonly witness?: string; readonly place?: string };
@@ -49,6 +51,8 @@ export type Reaction = {
   readonly answers: readonly Answer[];
   /** Short readable reasons for the feeling, for the tester. */
   readonly why: readonly string[];
+  /** Facts every answer of this person may use (victim, deed, time, heartpieces). */
+  readonly base: Facts;
 };
 
 export type ReactionContext = {
@@ -351,7 +355,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   for (const a of asks) {
     if (a.stance !== null) questions++;
     if (questions > patience && ctx.allAnswers !== true) {
-      answers.push(speak(ctx, v, "out_of_patience", null, feeling, base, { victimKind, victimForm }, rng, surname, null));
+      answers.push({ ...speak(ctx, v, "out_of_patience", null, feeling, base, { victimKind, victimForm }, rng, surname, null), facts: base });
       break;
     }
     // Täter verraten sich ab und zu: das echte Gefühl rutscht durch.
@@ -361,10 +365,34 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: v.standingLie.claim, truthful: false });
       continue;
     }
-    answers.push({ ...speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm }, rng, surname, a.truthful), about: a.about });
+    answers.push({ ...speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm }, rng, surname, a.truthful), about: a.about, facts: a.facts });
   }
 
-  return { villager: v, role: p.role, stake, feeling, secondFeeling, realFeeling, patience, answers, why };
+  return { villager: v, role: p.role, stake, feeling, secondFeeling, realFeeling, patience, answers, why, base };
+}
+
+/**
+ * "Was hältst du von …?" about any other person of the case, not only the one the person would
+ * name on their own. Same feeling and the same stance rules as the standard answers; whether a
+ * truthful answer hints at a secret is decided by the interrogation (who knows what).
+ */
+export function opinionOf(ctx: ReactionContext, r: Reaction, targetId: string, rng: () => number): Answer | null {
+  const { village, cast } = ctx;
+  const v = r.villager;
+  const target = village.villagers.find((x) => x.id === targetId);
+  const p = cast.participants.find((x) => x.id === v.id);
+  if (target === undefined || p === undefined || target.id === v.id) return null;
+  const stance = chooseStance(v, p, "about_person", r.feeling, rng);
+  const facts: Facts = { ...r.base, Person: nameAs(v, target.name) };
+  const a = speak(ctx, v, "about_person", stance, r.feeling, facts, victimOf(village, cast), rng, ctx.investigatorSurname ?? "Brack", stance === "truth" ? true : stance === "lie" ? false : null);
+  return { ...a, about: { person: target.id }, facts };
+}
+
+/** The same answer again in other words (Nachhaken): same occasion, stance, feeling and facts, a fresh block. */
+export function rephrase(ctx: ReactionContext, v: Villager, a: Answer, rng: () => number): Answer {
+  if (a.facts === undefined || a.blockId === "standardluege") return a;
+  const again = speak(ctx, v, a.occasion, a.stance, a.feeling, a.facts, victimOf(ctx.village, ctx.cast), rng, ctx.investigatorSurname ?? "Brack", a.truthful);
+  return again.blockId === null ? a : { ...a, blockId: again.blockId, text: again.text };
 }
 
 export type Victim = { readonly victimKind: VictimKind; readonly victimForm: Genus | null; readonly secret?: string | undefined };
