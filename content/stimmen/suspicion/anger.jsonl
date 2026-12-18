@@ -42,7 +42,7 @@
 {"id":"suspicion.anger.refuse.00002","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Hände weg von meinen Gedanken!"}
 {"id":"suspicion.anger.refuse.00003","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Eher fress ich den Zettel!"}
 {"id":"suspicion.anger.refuse.00004","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Ich pfeif auf dein „wer“!"}
-{"id":"suspicion.anger.refuse.00005","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Kein Finger rührt sich für dich!"}
+{"id":"suspicion.anger.refuse.00005","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Von mir kriegst du keinen Namen, hörst du?"}
 {"id":"suspicion.anger.refuse.00006","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Soll ich die Drecksarbeit tun? Nein!","tags":["crude"]}
 {"id":"suspicion.anger.refuse.00007","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Aus mir machst du keinen Zuträger!"}
 {"id":"suspicion.anger.refuse.00008","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Denk dir selber eine Sauerei aus!"}
@@ -126,7 +126,7 @@
 {"id":"suspicion.anger.truth.00006","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Kein Wort gegen {Verdaechtiger}, wie? Von mir schon!"}
 {"id":"suspicion.anger.truth.00007","occasion":"suspicion","feeling":"anger","stance":"truth","text":"{Verdaechtiger} vielleicht! Zieh mir doch nicht alles raus!"}
 {"id":"suspicion.anger.truth.00008","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Meinen Verdacht gegen {Verdaechtiger} kannst du unterstreichen!"}
-{"id":"suspicion.anger.truth.00009","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Du fragst so lahm! Ich wär längst bei {Verdaechtiger}!"}
+{"id":"suspicion.anger.truth.00009","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Ich verdächtige {Verdaechtiger}! Mich ärgert, wie lahm du mit dem Fragen bist!"}
 {"id":"suspicion.anger.truth.00010","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Seit mir {Verdaechtiger} eingefallen ist, steh ich unter Dampf!"}
 {"id":"suspicion.anger.truth.00011","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Ich setz mich nicht eher hin, als bis du {Verdaechtiger} nach allen Regeln ausgefragt hast! Mir stinkt, wie gemütlich das hier zugeht!","tags":["sitting"]}
 {"id":"suspicion.anger.truth.00012","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Wer soll’s denn gewesen sein, wenn {Verdaechtiger} dir nicht mal für einen Verdacht gut genug ist?"}
@@ -340,7 +340,7 @@
 {"id":"suspicion.anger.refuse.00085","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Schnüffel allein weiter!","temperament":["hard"]}
 {"id":"suspicion.anger.refuse.00086","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Wen ich verdächtige, bleibt hier drin!"}
 {"id":"suspicion.anger.refuse.00087","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Zurück mit dem Formular!","temperament":["cold"]}
-{"id":"suspicion.anger.refuse.00088","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Zu viel Gin gehabt? Nein heißt nein!","tags":["drink"]}
+{"id":"suspicion.anger.refuse.00088","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Ich nenn keinen, verdammt! Wie viel Gin brauchst du, bis du das kapierst?","tags":["drink"]}
 {"id":"suspicion.anger.refuse.00089","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Und wenn du platzt, keinen Namen!"}
 {"id":"suspicion.anger.refuse.00090","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Zwingen kannst du mich nicht!","tags":["child"]}
 {"id":"suspicion.anger.refuse.00091","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Spar dir dein Gebettel!"}
@@ -456,7 +456,7 @@
 {"id":"suspicion.anger.truth.00091","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Ich verdächtige {Verdaechtiger}. Kannst du da um Himmels willen endlich nachsehen?","tags":["religious"]}
 {"id":"suspicion.anger.truth.00092","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Ich glaub eher an {Verdaechtiger} als an deinen Sachverstand!"}
 {"id":"suspicion.anger.truth.00093","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Warum bringst du mich dazu, {Verdaechtiger} laut zu sagen?","temperament":["soft"]}
-{"id":"suspicion.anger.truth.00094","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Klatsch oder nicht, {Verdaechtiger} macht mich stutzig, verdammt!","tags":["crude","gossip"]}
+{"id":"suspicion.anger.truth.00094","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Ich glaub, {Verdaechtiger} steckt dahinter. Dieser verdammte Klatsch lässt mir keine Ruhe!","tags":["crude","gossip"]}
 {"id":"suspicion.anger.truth.00095","occasion":"suspicion","feeling":"anger","stance":"truth","text":"{Verdaechtiger} wär mir die Sache schon lange wert! Vorwärts!"}
 {"id":"suspicion.anger.lie.00041","occasion":"suspicion","feeling":"anger","stance":"lie","text":"{Verdaechtiger}! Ende der verdammten Suche!","tags":["crude"]}
 {"id":"suspicion.anger.lie.00042","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Wie oft denn noch? {Verdaechtiger} war’s!","temperament":["hard"]}
@@ -475,7 +475,7 @@
 {"id":"suspicion.anger.lie.00055","occasion":"suspicion","feeling":"anger","stance":"lie","text":"In meinem Alter lass ich mir {Verdaechtiger} nicht ausreden!","tags":["old"]}
 {"id":"suspicion.anger.lie.00056","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Ich brüll’s, wenn du willst! {Verdaechtiger} ist’s!","temperament":["hard"]}
 {"id":"suspicion.anger.lie.00057","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Der Teufel hat bei {Verdaechtiger} ein leichtes Spiel gehabt. Glasklar!","tags":["religious"]}
-{"id":"suspicion.anger.lie.00058","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Das Dorf schweigt zu Unrecht. {Verdaechtiger} war’s!","tags":["gossip"]}
+{"id":"suspicion.anger.lie.00058","occasion":"suspicion","feeling":"anger","stance":"lie","text":"{Verdaechtiger} war’s! Mir platzt der Kragen, weil sich sonst keiner traut, das Maul aufzumachen!","tags":["gossip"]}
 {"id":"suspicion.anger.lie.00059","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Du musst mir endlich glauben, {Verdaechtiger} ist schuldig!","temperament":["soft"]}
 {"id":"suspicion.anger.lie.00060","occasion":"suspicion","feeling":"anger","stance":"lie","text":"{Verdaechtiger} hat uns die Brühe gekocht! Schluss mit Rühren!","tags":["food"]}
 {"id":"suspicion.anger.lie.00061","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Ich beschuldige {Verdaechtiger} mit allem Nachdruck!","temperament":["cold"]}
@@ -748,7 +748,7 @@
 {"id":"suspicion.anger.truth.00108","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Frag {Verdaechtiger} ordentlich aus, nicht wieder so zwischen Tür und Angel!","temperament":["hard"]}
 {"id":"suspicion.anger.truth.00109","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Kein Getuschel mehr! Hier, schreib {Verdaechtiger} mal groß auf!","tags":["gossip"]}
 {"id":"suspicion.anger.truth.00110","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Mir ist zuwider, gleich an {Verdaechtiger} zu denken. Aber ich tu’s!","temperament":["soft"]}
-{"id":"suspicion.anger.truth.00111","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Bist du denn von {Verdaechtiger} dafür bezahlt, überall anders zu fragen?","temperament":["cold"],"tags":["money"]}
+{"id":"suspicion.anger.truth.00111","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Mein Verdacht ist {Verdaechtiger}! Wirst du dafür bezahlt, überall anders zu fragen?","temperament":["cold"],"tags":["money"]}
 {"id":"suspicion.anger.truth.00112","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Verdächtigen ist kein Verdammen, {Anrede}! Ich tippe auf {Verdaechtiger}. Den Rest soll der Herrgott entscheiden!","tags":["religious"]}
 {"id":"suspicion.anger.truth.00113","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Ich hab’s mir überlegt! Bei {Verdaechtiger} stimmt in meinem Kopf was nicht!","tags":["child"]}
 {"id":"suspicion.anger.truth.00114","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Das trau ich {Verdaechtiger} zu, wenn ich’s auch vor dir nicht beweisen kann!","temperament":["hard"]}
@@ -1136,7 +1136,7 @@
 {"id":"suspicion.anger.truth.00206","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Der Herr vergebe mir, was ich grad über {Verdaechtiger} denk!","tags":["religious"]}
 {"id":"suspicion.anger.truth.00207","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Ja, ich hab {Verdaechtiger} im Verdacht! Ruf’s doch aus!","tags":["gossip"]}
 {"id":"suspicion.anger.truth.00208","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Bei {Verdaechtiger} kocht mir die ganze Scheiße wieder hoch!","tags":["crude"]}
-{"id":"suspicion.anger.truth.00209","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Nüchtern wie im Suff, {Verdaechtiger} bleibt mir verdächtig!","tags":["drink"]}
+{"id":"suspicion.anger.truth.00209","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Ob ich nüchtern bin oder besoffen, ich verdächtige {Verdaechtiger}! Und das macht mich stinksauer!","tags":["drink"]}
 {"id":"suspicion.anger.truth.00210","occasion":"suspicion","feeling":"anger","stance":"truth","text":"{Verdaechtiger}! Mir steigt schon das Frühstück wieder hoch!","tags":["food"]}
 {"id":"suspicion.anger.lie.00151","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Was für ein Verdacht? {Verdaechtiger} war’s, fertig!","temperament":["hard"]}
 {"id":"suspicion.anger.lie.00152","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Ich hab den verdammten Namen doch! {Verdaechtiger}!","temperament":["hard"],"tags":["crude"]}
