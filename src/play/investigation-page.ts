@@ -71,6 +71,19 @@ const STYLE = `
 .ermittlung .chip.st-done{background:#6b625a}
 .ermittlung .legend{display:flex;flex-wrap:wrap;gap:.4em;margin:-4px 0 0;justify-content:center}
 .ermittlung .legend .chip{margin:0}
+.ermittlung .legend.hint{color:var(--fog);font:italic 13.5px var(--serif);text-align:center}
+.ermittlung .marks{float:right;display:flex;gap:3px;margin:-4px -6px 0 8px;opacity:1}
+.ermittlung .marks button{min-height:0;width:26px;height:26px;padding:0;justify-content:center;font:700 14px var(--sans);color:#7d746a;background:transparent;border:1px dashed #b9a789;box-shadow:none;transform:none}
+.ermittlung .marks button:hover{border-style:solid;color:var(--ink)}
+.ermittlung .marks button[aria-pressed=true]{color:#fff;border-style:solid}
+.ermittlung .marks button.m-ja[aria-pressed=true]{background:#2f6d8f;border-color:#2f6d8f}
+.ermittlung .marks button.m-nein[aria-pressed=true]{background:#8a2b1f;border-color:#8a2b1f}
+.ermittlung .marks button.m-frage[aria-pressed=true]{background:#7a4f9a;border-color:#7a4f9a}
+.ermittlung .person[data-mark]::after{content:"";position:absolute;top:0;right:0;bottom:0;width:7px;border-radius:0 var(--radius) var(--radius) 0}
+.ermittlung .person[data-mark=ja]::after{background:#2f6d8f}
+.ermittlung .person[data-mark=nein]::after{background:#8a2b1f}
+.ermittlung .person[data-mark=frage]::after{background:#7a4f9a}
+.ermittlung .person.closed[data-mark]{opacity:.8}
 .ermittlung .card{margin:0}
 .ermittlung .places{padding-left:1.1em}
 .ermittlung .places li{margin:.35em 0}
@@ -124,6 +137,11 @@ const COL_SCROLL = `<script>(function(){var m=document.querySelector("main.desk3
 
 // Nach „Ansprechen“ das Gespräch oben zeigen. Die Hülle (Einzeldatei) lässt dann die alte Scrollposition weg.
 const JUMP = `<script>(function(){var m=document.querySelector("main[data-jump]");var t=m&&document.getElementById(m.dataset.jump);if(t)t.scrollIntoView({block:"start",behavior:"instant"});})();</script>`;
+
+// Eigene Markierungen an Personen (Häkchen, Kreuz, Fragezeichen): tun nichts, nur zum Merken.
+// Nur von Hand gesetzt, im Browser gespeichert je Run und Fall.
+const MARK_BUTTONS = `<span class="marks" role="group" aria-label="Eigene Markierung"><button type="button" class="m-ja" data-mark="ja" title="Markieren: passt" aria-pressed="false">✓</button><button type="button" class="m-nein" data-mark="nein" title="Markieren: passt nicht" aria-pressed="false">✗</button><button type="button" class="m-frage" data-mark="frage" title="Markieren: unklar" aria-pressed="false">?</button></span>`;
+const MARKS = `<script>(function(){var m=document.querySelector("main.desk3");if(!m)return;var KEY="hagsend.marks.v1",k=m.dataset.key,all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){}var mine=all[k]||{};function show(c){var v=mine[c.dataset.who];if(v)c.dataset.mark=v;else delete c.dataset.mark;c.querySelectorAll(".marks button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.mark===v));});}document.querySelectorAll(".person[data-who]").forEach(function(c){show(c);c.querySelectorAll(".marks button").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();var w=c.dataset.who;if(mine[w]===b.dataset.mark)delete mine[w];else mine[w]=b.dataset.mark;all[k]=mine;try{localStorage.setItem(KEY,JSON.stringify(all));}catch(e){}show(c);});});});})();</script>`;
 
 export type InvestigationPageOptions = {
   readonly seed: number;
@@ -301,14 +319,14 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
       // Gesprächsstand auf einen Blick: noch nie gesprochen, gesprochen und redet noch, redet nicht mehr.
       const st = closed ? "st-done" : greeted(id) ? "st-open" : "st-new";
       const chip = talking ? ' <span class="badge">im Gespräch</span>' : ` <span class="chip ${st}">${escape(dead ? status : ST_DE[st])}</span>`;
-      const headLine = `<h3>${escape(v.name)}${chip}</h3>
+      const headLine = `${MARK_BUTTONS}<h3>${escape(v.name)}${chip}</h3>
 <p class="meta">${escape(v.trade)} · ${v.sex === "f" ? "Frau" : "Mann"}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)} · ${escape(status)}</p>`;
       const cls = `card person ${st}${closed ? " closed" : ""}${talking ? " talking" : ""}`;
       const anchor = `p-${id.replace("villager:", "")}`;
       if (!talking) {
         const start = closed || s.ended !== null ? "" : `<div class="acts">${btn({ kind: "ask", who: id, occasion: "greeting" }, greeted(id) ? "Weiterreden" : "Ansprechen", false)}</div>`;
         const past = bubbles(id);
-        return `<section class="${cls}" id="${anchor}">${headLine}${start}${past === "" ? "" : `<details><summary class="muted">Bisheriges Gespräch</summary>${past}</details>`}${sectActs(id)}${accuseActs(id)}</section>`;
+        return `<section class="${cls}" id="${anchor}" data-who="${escape(id)}">${headLine}${start}${past === "" ? "" : `<details><summary class="muted">Bisheriges Gespräch</summary>${past}</details>`}${sectActs(id)}${accuseActs(id)}</section>`;
       }
       const again = (key: string) => (s.verhoer.asked.has(key) ? " (nachhaken)" : "");
       // Das Opfer fragt man nicht nach dem Opfer, sondern was passiert ist (falls es dazu etwas sagt).
@@ -326,7 +344,7 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
         .join("");
       // Auf eine Gegenfrage kann man antworten: ehrlich, bestimmt oder gar nicht.
       const replies = canReply(s.verhoer, id) ? REPLIES.map((how) => btn({ kind: "reply", who: id, how }, REPLY_DE[how].label, false)).join("") : "";
-      return `<section class="${cls}" id="${anchor}">${headLine}${bubbles(id)}
+      return `<section class="${cls}" id="${anchor}" data-who="${escape(id)}">${headLine}${bubbles(id)}
 ${closed ? "" : `<div class="talk-acts">${replies === "" ? "" : `<h4>Auf die Gegenfrage antworten</h4><div class="acts">${replies}</div>`}<h4>Fragen</h4><div class="acts">${asks}${aboutRow}</div>${abouts === "" ? "" : `<h4>Was hältst du von …?</h4><div class="acts">${abouts}</div>`}${presses === "" ? "" : `<h4>Druck machen</h4><div class="acts">${presses}</div>`}${showActs(id)}<h4>Proben</h4>${checkActs(id)}<h4>Bezahlen</h4>${payActs(id)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
     })
     .join("");
@@ -446,6 +464,7 @@ ${plotCard}
 <div class="col col-talk">
 <h2>Notizbuch</h2>
 <p class="legend">${Object.entries(ST_DE).map(([k, t]) => `<span class="chip ${k}">${t}</span>`).join("")}</p>
+<p class="legend hint">✓ ✗ ? oben rechts an jeder Karte: deine eigenen Markierungen, nur zum Merken.</p>
 <div class="people">${people}</div>
 </div>
 <div class="col col-akte">
@@ -454,7 +473,7 @@ ${plotCard}
 <details class="card"><summary><b>Verlauf</b> <span class="muted">(alle Handlungen der Reihe nach)</span></summary>${log}</details>
 ${gm}
 </div>
-</main>${COL_SCROLL}${JUMP}${oldRecord}${currentRecord}${s.ended !== null && o.oldView === undefined ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
+</main>${COL_SCROLL}${JUMP}${MARKS}${oldRecord}${currentRecord}${s.ended !== null && o.oldView === undefined ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
     "",
     STYLE,
   );
