@@ -84,7 +84,7 @@
 {"id":"about_victim.fear.deflect.00007","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Sag, hat dich das auch bis ins Bett verfolgt?"}
 {"id":"about_victim.fear.deflect.00008","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"{Tat}, {Anrede}. Du bringst das beim Sprechen kaum raus, was hast du denn gehört?"}
 {"id":"about_victim.fear.deflect.00009","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Wird {Verdaechtiger} mir’s übel nehmen, wenn ich dir was erzähl?","tags":["gossip"]}
-{"id":"about_victim.fear.deflect.00010","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Bist du denn selber einer von denen, die da weghören können? Kannst du mir zeigen, wie man’s macht?"}
+{"id":"about_victim.fear.deflect.00010","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Wenn ich dir erzähle, was ich weiß, kannst du meinen Namen für dich behalten?"}
 {"id":"about_victim.fear.deflect.00011","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Erzähl, wie du die Sache siehst, {Anrede}. Beim Zuhören zitter ich weniger."}
 {"id":"about_victim.fear.deflect.00012","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Dein Herz schlägt bestimmt ganz ruhig. Wie hast du’s denn gemacht, hast du wen zum Aufpassen nachts?"}
 {"id":"about_victim.fear.deflect.00013","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Und wer hält mir die Leute von der Tür fern, wenn du jetzt zu {Verdaechtiger} gehst?"}
@@ -119,15 +119,15 @@
 {"id":"about_victim.fear.deflect.00042","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Geh erst, wenn ich von hier fort bin, bitte! Dann kannst du dich von {Verdaechtiger} über die gestohlenen Sachen aufklären lassen!","victimKind":["object"]}
 {"id":"about_victim.fear.deflect.00043","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Ich kann mich nicht mehr umdrehen, wenn’s hinter mir knackt! Du lässt mich doch nicht da zurück, wenn ich dir erst den Ort gezeigt hab?","victimKind":["place"]}
 {"id":"about_victim.fear.feign.00004","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer}? Wer soll das gesagt haben? Hörst du, ich weiß nichts!"}
-{"id":"about_victim.fear.feign.00005","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Sollte ich das etwa mit eigenen Augen gesehen haben? Ich?"}
+{"id":"about_victim.fear.feign.00005","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer}? Woher soll ich denn etwas darüber wissen? Verdächtigst du mich etwa?"}
 {"id":"about_victim.fear.feign.00006","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich weiß nicht, was ich vor lauter Aufregung noch weiß!"}
-{"id":"about_victim.fear.feign.00007","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Weshalb hab ich davon noch nie erfahren? Wollte man mich raushalten?"}
-{"id":"about_victim.fear.feign.00008","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Da müsst ich doch eine Ahnung haben, wenn man mich mit hineinziehen will!"}
-{"id":"about_victim.fear.feign.00009","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Oh Himmel, wer hat da was von mir gehört? Ich frag nur, weil ich’s nicht versteh!"}
+{"id":"about_victim.fear.feign.00007","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich hör zum ersten Mal davon! Wollte man mich raushalten?"}
+{"id":"about_victim.fear.feign.00008","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich weiß doch gar nichts über das Opfer! Will man mich da mit reinziehen?"}
+{"id":"about_victim.fear.feign.00009","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Oh Himmel, ich weiß doch gar nichts! Wer hat dir das bloß eingeredet?"}
 {"id":"about_victim.fear.feign.00010","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wirst du mir sagen, was das mit mir zu tun hat? Nein, sag’s ganz leise!"}
-{"id":"about_victim.fear.feign.00011","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Noch mal bitte, was gedenkst du … nein, wie fing das an?"}
+{"id":"about_victim.fear.feign.00011","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich versteh die Frage nicht. Muss ich das denn wissen?"}
 {"id":"about_victim.fear.feign.00012","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Tat}! Hier bei uns? Oder wo hast du das aus dem Blatt?"}
-{"id":"about_victim.fear.feign.00013","occasion":"about_victim","feeling":"fear","stance":"feign","text":"So was ist passiert und ich sitz noch ruhig bei meinem Essen? Mir wird ja … lass mich!","tags":["food"]}
+{"id":"about_victim.fear.feign.00013","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer}? Davon weiß ich ja gar nichts! Mir bleibt der Bissen im Hals stecken.","tags":["food"]}
 {"id":"about_victim.fear.feign.00014","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wenn ich {Opfer} so gut kennen würde, wie du sagst, wüsst ich doch, vor wem ich mich in Acht nehmen muss!","victimKind":["human"]}
 {"id":"about_victim.fear.feign.00015","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wieso fragst du wegen {Opfer} ausgerechnet mich? Ich versteh nicht mal, warum die Leute immer am Fenster stehen, wenn du vorbeikommst!","victimKind":["human"]}
 {"id":"about_victim.fear.feign.00016","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Hör ich den Namen {Opfer} zum ersten Mal oder hab ich ihn bloß die ganze Zeit nicht hören wollen? Wie kannst du das besser wissen als ich?","victimKind":["human"]}
@@ -159,23 +159,23 @@
 {"id":"about_victim.fear.feign.00042","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Was hat dir {Besitzer} erzählt? Wenn’s so wichtig ist, dass ich die Geschichte vom Diebstahl kenn, erzähl ich dir eben, dass ich sie kenn!","victimKind":["object"]}
 {"id":"about_victim.fear.feign.00043","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Darf man überhaupt noch dahingehen? Ist der Weg so unheimlich, wie ich mir’s vorstelle, wenn du davon redest?","victimKind":["place"]}
 {"id":"about_victim.fear.truth.00004","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Kaum mehr als den Namen weiß ich. {Opfer}. Aber hier kriegst du schon Ärger, wenn du den bloß kennst!"}
-{"id":"about_victim.fear.truth.00005","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Das geht mir unter die Haut. Siehst du den Schweiß?"}
+{"id":"about_victim.fear.truth.00005","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Frag mich das, wenn ich nicht mehr so schwitze. Siehst du den nassen Kragen?"}
 {"id":"about_victim.fear.truth.00006","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wenn du das laut sagst, {Anrede}, kommen die Leute näher."}
 {"id":"about_victim.fear.truth.00007","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mir sind beim ersten Hören die Knie gegen den Tisch geschlagen!"}
-{"id":"about_victim.fear.truth.00008","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Seitdem denk ich mehr daran, wen’s noch erwischen kann, als daran, was ich sonst weiß."}
-{"id":"about_victim.fear.truth.00009","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Tat} bringt mich um den Schlaf. Das mit den Ohren unter der Decke hilft nicht mehr!"}
-{"id":"about_victim.fear.truth.00010","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Beim Beten kommt mir immer derselbe Gedanke. {Opfer} … Hab ich je gesagt, wie viel mir daran liegt? Wem hab ich’s gesagt?","tags":["religious"]}
-{"id":"about_victim.fear.truth.00011","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich weiß, was sie darüber reden, und wie weit sie’s hören, wenn ich’s dir sag!","tags":["gossip"]}
-{"id":"about_victim.fear.truth.00012","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich hab mir das ein bisschen von der Seele reden wollen. Du siehst ja, wie das endet, mir geht die Luft weg."}
+{"id":"about_victim.fear.truth.00008","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich frag mich bloß, wen’s als Nächstes erwischt. Können wir’s dabei belassen?"}
+{"id":"about_victim.fear.truth.00009","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Tat} bringt mich um den Schlaf. Reden wir von was anderem, bitte!"}
+{"id":"about_victim.fear.truth.00010","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Mir liegt viel daran, das weiß sonst nur der liebe Gott. Oder hab ich’s noch wem erzählt?","tags":["religious"]}
+{"id":"about_victim.fear.truth.00011","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über das Opfer wird genug getratscht. Ich wart lieber ab, wer für die Geschichten büßen muss.","tags":["gossip"]}
+{"id":"about_victim.fear.truth.00012","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich würd ja gern drüber reden. Aber sobald ich anfange, geht mir die Luft aus."}
 {"id":"about_victim.fear.truth.00013","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Einmal nur hörst du davon, ich sag dir, du schläfst nicht mehr bei offenem Fenster!"}
 {"id":"about_victim.fear.truth.00014","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Bei {Opfer} hab ich mich nie ganz sicher gefühlt, {Anrede}. Frag mich mitten in der Nacht und ich bin bis zum Morgen hellwach.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00015","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich weiß nichts Schlimmes über {Opfer}. Wenn das aber jemand falsch versteht und weiterträgt, was dann?","victimKind":["human"]}
-{"id":"about_victim.fear.truth.00016","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} weiß immer, wo man wen zu packen kriegt. Schon beim bloßen Gedanken zieh ich die Füße unter die Decke.","victimKind":["human"]}
+{"id":"about_victim.fear.truth.00016","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} kannte die Schwächen von jedem hier. Ich hab immer gehofft, meine bleiben unentdeckt.","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00017","occasion":"about_victim","feeling":"fear","stance":"truth","text":"An {Opfer} hab ich mich nie nah herangetraut, {Anrede}. Selbst jetzt, wo du bloß den Namen sagst, tret ich einen Schritt zurück.","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00018","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Eigentlich mag ich {Opfer}, aber ich hab jedes Mal nach dem Reden das Gefühl, ich müsste nachsehen, ob ich die Tür gut zugemacht hab.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00019","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie merkt mir an, wenn ich schwindle, das hat mir schon zu denken gegeben. Weißt du, wie ich grad sitz, damit mir die Beine nicht wackeln?","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00020","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Er hat mehr von mir gewusst, als ich je erzählt hab. Wenn ich mir ausmal, was er alles hätte sagen können …","victimKind":["human"],"victimForm":["m"]}
-{"id":"about_victim.fear.truth.00021","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Bei den beiden krieg ich immer den Kopf voll mit dem, was ich ihnen schon zugetraut hab. Ich wünschte, ich hätt’s nie laut gesagt!","victimKind":["human"],"victimForm":["pl"]}
+{"id":"about_victim.fear.truth.00021","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab den beiden nie getraut. Ich wünschte, ich hätt’s nie laut gesagt!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.truth.00022","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Kein Laut, bitte! Ich fühl mich ihnen näher, als die Leute hier wissen dürfen!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.truth.00023","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über {Opfer} weiß ich zu viel für meinen Geschmack. Lass mich nach der Tür sehen, die fällt manchmal von allein auf!","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00024","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Bei dem Tier hätt ich um alles in der Welt nicht mit so einem Ende gerechnet! Lass mal Luft rein, {Anrede}!","temperament":["hard"],"victimKind":["animal"]}
@@ -190,8 +190,8 @@
 {"id":"about_victim.fear.truth.00033","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Mir war nie geheuer, wie der Reif am Kragen wächst, sobald der Name fällt. Fühl mal hinten!","temperament":["mad"],"tags":["occult"]}
 {"id":"about_victim.fear.truth.00034","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Ich weiß bloß, was die Großen erzählen. Ich tu dann immer so, als wär ich beschäftigt, sonst holen sie mich dazu!","tags":["child"]}
 {"id":"about_victim.fear.truth.00035","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Weißt du, wie unheimlich das ist, wenn die Großen auf einmal vor etwas zurückschrecken, das man selber mag?","tags":["child"]}
-{"id":"about_victim.fear.truth.00036","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Im Alter ist mir wenig geblieben, woran mein Herz noch hängt. {Opfer} … Musst du das wirklich aufschreiben?","tags":["old"]}
-{"id":"about_victim.fear.truth.00037","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Hör, wie die letzten Zähne aneinanderklopfen, {Anrede}. {Opfer}? Mir war wenig auf der Welt so lieb.","tags":["old"]}
+{"id":"about_victim.fear.truth.00036","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? In meinem Alter hängt man nur noch an wenigem, aber daran schon. Musst du das wirklich aufschreiben?","tags":["old"]}
+{"id":"about_victim.fear.truth.00037","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Mir war wenig auf der Welt so lieb. Hör, wie mir die letzten Zähne aneinanderklopfen, {Anrede}.","tags":["old"]}
 {"id":"about_victim.fear.truth.00038","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich war bei dem Tier sicherer als ich je bei einem Menschen war. Jetzt geh ich mit einem Licht in jeder Hand heim!","victimKind":["animal"]}
 {"id":"about_victim.fear.truth.00039","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was einem lieb ist, muss man doppelt sichern, {Anrede}. Ich seh dauernd nach, ob mein bisschen Zeug noch bei mir ist.","victimKind":["object"]}
 {"id":"about_victim.fear.truth.00040","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Die Stelle hab ich gern gehabt. Heut würd ich nicht mal mit {Besitzer} hingehen, wenn die Sonne noch hochsteht!","victimKind":["place"]}
@@ -220,14 +220,14 @@
 {"id":"about_victim.fear.evade.00023","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wer hat dir gesagt, dass ich hier bin? Ein Fleck Erde, wo’s nicht regnet, das wär mal was!","victimKind":["place"]}
 {"id":"about_victim.fear.evade.00024","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Gegenstände haben die Angewohnheit, den Platz wegzunehmen, den man braucht. Manchmal hört man Leute durch den Boden.","victimKind":["object"]}
 {"id":"about_victim.fear.evade.00025","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was hier jeder glaubt zu besitzen, könnt ich dir gern mal aufschreiben. Bleib weg mit dem Buch, bitte.","victimKind":["object"]}
-{"id":"about_victim.fear.evade.00026","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Gibt’s bei deinem Beruf auch Tage, an denen keiner was von dir will? Hört man uns bis ins Moor?","tags":["moor"]}
-{"id":"about_victim.fear.evade.00027","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Du solltest dir mal ansehen, wie kurz uns hier der Tag wird. Leiser, die Scheibe ist gesprungen."}
+{"id":"about_victim.fear.evade.00026","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Können wir damit warten, bis der Wind vom Moor her weht? Dann hört uns keiner.","tags":["moor"]}
+{"id":"about_victim.fear.evade.00027","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Morgen bei Tageslicht vielleicht. Mir ist nicht wohl dabei, wenn ich nicht seh, wer zuhört."}
 {"id":"about_victim.fear.evade.00028","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Es gibt Plätze, an denen merkst du sofort, aus welcher Richtung der Wind kommt. Dreh dich ganz langsam um, bitte.","victimKind":["place"]}
 {"id":"about_victim.fear.evade.00029","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wenn ich das erzähl, kannst du dir hier ein Bett aufstellen. Ich weiß gar nicht, wohin mit den Händen.","temperament":["soft"]}
 {"id":"about_victim.fear.evade.00030","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was einem lieb ist, darüber streitet man besser nicht vor {Besitzer}. Meine Zähne wollen nicht stillhalten.","victimKind":["animal","place","object"]}
 {"id":"about_victim.fear.evade.00031","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Versprich mir, dass du nicht laut wirst. So eine Frage gehört auf eine Landkarte, {Anrede}.","temperament":["soft"],"victimKind":["place"]}
 {"id":"about_victim.fear.evade.00032","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was stellst du jetzt mit mir an? Reden wir vom Wetter, da wissen wir beide dasselbe."}
-{"id":"about_victim.fear.evade.00033","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Lass den Vorhang vor, ja? Schreib {Opfer} mal auf eine Karte und schau, wer die umdreht.","victimKind":["human"]}
+{"id":"about_victim.fear.evade.00033","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über {Opfer}? Zieh lieber erst mal den Vorhang zu. Wer weiß, wer draußen steht.","victimKind":["human"]}
 {"id":"about_victim.fear.evade.00034","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mir wird ganz anders, wenn du so guckst. Die Leute werfen einem die Antworten ja schon zum Fenster raus.","tags":["gossip"]}
 {"id":"about_victim.fear.evade.00035","occasion":"about_victim","feeling":"fear","stance":"evade","text":"O Herrgott, das gibt ein Unglück. Von {Opfer} redet man am besten, wenn einem die anderen Themen ausgegangen sind.","victimKind":["human"],"tags":["religious"]}
 {"id":"about_victim.fear.evade.00036","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wenn ich von {Opfer} anfang, landen wir doch bloß beim Stammbaum. Nicht vor den Fenstern, Mensch.","temperament":["hard"],"victimKind":["human"]}
@@ -388,7 +388,7 @@
 {"id":"about_victim.fear.deflect.00081","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Bloß leise … weißt du, wo {Verdaechtiger} steckt?","temperament":["soft"]}
 {"id":"about_victim.fear.deflect.00082","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Weiß {Verdaechtiger}, dass du fragst?","temperament":["cold"]}
 {"id":"about_victim.fear.deflect.00083","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Wie viel weißt du denn wirklich über {Verdaechtiger}?","temperament":["sly"]}
-{"id":"about_victim.fear.deflect.00084","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"{Opfer}? Was hab ich dir denn getan?"}
+{"id":"about_victim.fear.deflect.00084","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"{Opfer}? Warum fragst du da ausgerechnet mich?"}
 {"id":"about_victim.fear.deflect.00085","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Bist du denn noch so kühn wie früher?","tags":["old"]}
 {"id":"about_victim.fear.deflect.00086","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Du musst {Verdaechtiger} vorwarnen, bitte!","tags":["child"]}
 {"id":"about_victim.fear.deflect.00087","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Wird über mich und {Verdaechtiger} schon getuschelt?","tags":["gossip"]}
@@ -405,7 +405,7 @@
 {"id":"about_victim.fear.deflect.00098","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Was weiß {Verdaechtiger}, das ich wissen müsste?"}
 {"id":"about_victim.fear.feign.00044","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer}? Wer hat da meinen Namen genannt?"}
 {"id":"about_victim.fear.feign.00045","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Worauf spielst du an? Bitte ganz vorsichtig.","temperament":["soft"]}
-{"id":"about_victim.fear.feign.00046","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich soll {Opfer} kennen? Ist das schlimm?","victimKind":["human"]}
+{"id":"about_victim.fear.feign.00046","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich kenn doch {Opfer} gar nicht. Ist das schlimm?","victimKind":["human"]}
 {"id":"about_victim.fear.feign.00047","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Um ein Tier geht’s? Welches denn, schnell!","victimKind":["animal"]}
 {"id":"about_victim.fear.feign.00048","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Sag mir, wo das ist, eh ich da hinrenn!","victimKind":["place"]}
 {"id":"about_victim.fear.feign.00049","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wie sieht das Ding aus? Ich kenn’s bestimmt nicht!","victimKind":["object"]}
@@ -421,7 +421,7 @@
 {"id":"about_victim.fear.feign.00059","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Mir ist ja alles fremd geworden!","tags":["old"]}
 {"id":"about_victim.fear.feign.00060","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer}? Wie … wie muss ich das verstehen?"}
 {"id":"about_victim.fear.feign.00061","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wenn ich’s nicht weiß, muss ich dann mit?","tags":["child"]}
-{"id":"about_victim.fear.feign.00062","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ist mir da ein Schluck im Weg? Wie heißt das?","tags":["drink"]}
+{"id":"about_victim.fear.feign.00062","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Was meinst du bloß? Ich hätt wohl den letzten Schluck besser stehen lassen.","tags":["drink"]}
 {"id":"about_victim.fear.feign.00063","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Was, sagtest du, sollte ich wissen?"}
 {"id":"about_victim.fear.feign.00064","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Sag’s, dass ich’s versteh! Und komm mir bloß nicht näher!","temperament":["hard"]}
 {"id":"about_victim.fear.feign.00065","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Hoffentlich meinst du nicht, was ich glaub.","temperament":["soft"]}
@@ -437,7 +437,7 @@
 {"id":"about_victim.fear.feign.00075","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Sprechen wir von einer Sünde, {Anrede}?","tags":["religious"]}
 {"id":"about_victim.fear.feign.00076","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer}? Ganz bestimmt die Frage für jemand anders!"}
 {"id":"about_victim.fear.feign.00077","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Nee, nee … was war’s doch?"}
-{"id":"about_victim.fear.feign.00078","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Geht so was herum? Wo denn?","tags":["gossip"]}
+{"id":"about_victim.fear.feign.00078","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Davon hab ich nichts gehört! Geht da etwa was herum?","tags":["gossip"]}
 {"id":"about_victim.fear.feign.00079","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Hab ich da geträumt, als du’s gesagt hast?","temperament":["soft"]}
 {"id":"about_victim.fear.feign.00080","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wissen! Was soll ich wissen, Mensch?","temperament":["hard"]}
 {"id":"about_victim.fear.feign.00081","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Unbekannt. Gilt das als Antwort?","temperament":["cold"]}
@@ -448,7 +448,7 @@
 {"id":"about_victim.fear.feign.00086","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer}? Du klingst, als müsste mir’s einfallen!"}
 {"id":"about_victim.fear.feign.00087","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich hab bestimmt nicht alles verstanden. Stimmt’s?"}
 {"id":"about_victim.fear.feign.00088","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Was fehlt {Besitzer}? Fehlt denn irgendwas?","victimKind":["animal","place","object"]}
-{"id":"about_victim.fear.feign.00089","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Bin ich {Opfer} mal zu nahe gekommen? Wann?","victimKind":["human"]}
+{"id":"about_victim.fear.feign.00089","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Hab ich {Opfer} je getroffen? Mir fällt beim besten Willen nichts ein!","victimKind":["human"]}
 {"id":"about_victim.fear.feign.00090","occasion":"about_victim","feeling":"fear","stance":"feign","text":"So heißt doch kein Tier, oder? Oder?","victimKind":["animal"]}
 {"id":"about_victim.fear.feign.00091","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Soll das wertvoll sein? Wie wertvoll?","victimKind":["object"]}
 {"id":"about_victim.fear.feign.00092","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wer hat gesagt, dass ich da gewesen sei?","victimKind":["place"]}
@@ -462,26 +462,26 @@
 {"id":"about_victim.fear.truth.00045","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab {Opfer} immer für zu gutgläubig gehalten. Deswegen mach ich mir ja solche Sorgen.","temperament":["soft"],"victimKind":["human"]}
 {"id":"about_victim.fear.truth.00046","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Da würd ich keinen Schritt mehr allein tun.","victimKind":["place"]}
 {"id":"about_victim.fear.truth.00047","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sogar vor Fremden hat das Tier keine Scheu gehabt. Du meinst doch nicht, dass die Leute mir das vorwerfen?","victimKind":["animal"]}
-{"id":"about_victim.fear.truth.00048","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Um so ein Stück hätte ich mir zuletzt Sorgen gemacht. Wer hätte das überhaupt haben wollen? Ist denn gar nichts mehr sicher?","victimKind":["object"]}
-{"id":"about_victim.fear.truth.00049","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Für {Besitzer} war das der ganze Stolz. Heute trifft’s einen, der so dran hängt. Und morgen?","victimKind":["animal","place","object"]}
+{"id":"about_victim.fear.truth.00048","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Das Stück hielt ich für wertlos. Ist denn gar nichts mehr sicher?","victimKind":["object"]}
+{"id":"about_victim.fear.truth.00049","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Für {Besitzer} war das der ganze Stolz. Mir graut schon davor, wen’s morgen trifft.","victimKind":["animal","place","object"]}
 {"id":"about_victim.fear.truth.00050","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wer so was kann, lässt sich kaum aufhalten.","temperament":["cold"]}
-{"id":"about_victim.fear.truth.00051","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Jetzt will ich keine Lampe mehr ausmachen.","tags":["child"]}
-{"id":"about_victim.fear.truth.00052","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich glaube, wir haben umsonst gebetet.","tags":["religious"]}
+{"id":"about_victim.fear.truth.00051","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Ich kannte bloß den Namen. Jetzt erschreck ich schon, wenn ich den hör.","tags":["child"]}
+{"id":"about_victim.fear.truth.00052","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Lass uns erst beten, bevor ich dir was vom Opfer erzähl.","tags":["religious"]}
 {"id":"about_victim.fear.truth.00053","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Mir schien immer, auf dem Namen liegt ein Fluch. Sag ihn bloß nicht gleich nach meinem!","temperament":["hard"],"tags":["occult"]}
 {"id":"about_victim.fear.truth.00054","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Ich kenn bloß das Getuschel. Und ich trau mich nicht mal zu fragen, wer damit angefangen hat.","tags":["gossip"]}
 {"id":"about_victim.fear.truth.00055","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich wusste nie, woran ich mit {Opfer} war.","victimKind":["human"]}
-{"id":"about_victim.fear.truth.00056","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Jetzt dreh ich jeden Schlüssel zweimal um.","victimKind":["object"]}
+{"id":"about_victim.fear.truth.00056","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Das Stück fand ich viel zu wertvoll, um es offen liegen zu lassen. Ich hätt so was doppelt weggeschlossen.","victimKind":["object"]}
 {"id":"about_victim.fear.truth.00057","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Das arme Tier. Was kommt nach Tieren?","victimKind":["animal"]}
 {"id":"about_victim.fear.truth.00058","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich kenn den Ort bis auf den letzten Stein. Ich geh den ganzen Weg im Kopf ab, jede Nacht, statt zu schlafen.","victimKind":["place"]}
 {"id":"about_victim.fear.truth.00059","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Seitdem erschreck ich bei jedem Wagenrad.","temperament":["soft"]}
 {"id":"about_victim.fear.truth.00060","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Schon als ich noch gut hörte, klang der Name für mich nach Ärger. {Opfer} … Sag du ihn lieber nicht so laut.","tags":["old"]}
-{"id":"about_victim.fear.truth.00061","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Ich hab so viel drauf gegeben, dass ich’s nur mit einem Glas in der Hand zugeb. Halt mal den Boden fest.","tags":["drink"]}
+{"id":"about_victim.fear.truth.00061","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Mir hat das viel bedeutet. Dass ich dir das sag, liegt bloß am Schnaps.","tags":["drink"]}
 {"id":"about_victim.fear.truth.00062","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Wie leicht hätte das … Ach Herrgott.","tags":["religious"]}
 {"id":"about_victim.fear.truth.00063","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich fühl mich persönlich gewarnt.","temperament":["cold"]}
 {"id":"about_victim.fear.truth.00064","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Da hing mein Herz dran. {Opfer} … Ich kann nicht mal mein Brot schneiden, ohne dass mir die Hand zittert.","tags":["food"]}
 {"id":"about_victim.fear.truth.00065","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Denkst du, ich kann jetzt noch beruhigt lügen?","temperament":["sly"]}
 {"id":"about_victim.fear.truth.00066","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich seh mich schon an der Stelle von {Besitzer}.","victimKind":["animal","place","object"]}
-{"id":"about_victim.fear.truth.00067","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Kaum mehr als den Namen hab ich behalten. {Opfer}. Du glaubst mir doch? Du musst mir glauben!","temperament":["soft"]}
+{"id":"about_victim.fear.truth.00067","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab bloß den Namen behalten. {Opfer}. Du musst mir glauben!","temperament":["soft"]}
 {"id":"about_victim.fear.truth.00068","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über {Opfer} hätt ich lieber viel weniger gehört.","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00069","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich meide den Fleck, solange ich laufen kann.","victimKind":["place"]}
 {"id":"about_victim.fear.truth.00070","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Jetzt zittre ich, wenn ein Tier still ist.","victimKind":["animal"]}
@@ -494,14 +494,14 @@
 {"id":"about_victim.fear.truth.00077","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich hab schon vor dem Erzählen nasse Hände."}
 {"id":"about_victim.fear.truth.00078","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich brauch’s nur zu hören, dann wird mir so …","temperament":["soft"]}
 {"id":"about_victim.fear.truth.00079","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Kein Tier möcht ich mehr allein lassen.","victimKind":["animal"]}
-{"id":"about_victim.fear.truth.00080","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab das Stück immer für recht unscheinbar gehalten. Wenn das schon einer holt, wo hört der Diebstahl dann auf?","victimKind":["object"]}
+{"id":"about_victim.fear.truth.00080","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab das Stück immer für recht unscheinbar gehalten. Wenn das schon jemand haben will, was soll ich dann noch alles einschließen?","victimKind":["object"]}
 {"id":"about_victim.fear.truth.00081","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Der Boden dort wird mir nie mehr geheuer.","victimKind":["place"]}
-{"id":"about_victim.fear.truth.00082","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Nie hat {Besitzer} auch nur ein schiefes Wort drüber vertragen. Wie soll das jetzt gut gehen?","victimKind":["animal","place","object"]}
+{"id":"about_victim.fear.truth.00082","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich kenn das vor allem durch {Besitzer}. Bloß kein schiefes Wort drüber, das gibt Ärger!","victimKind":["animal","place","object"]}
 {"id":"about_victim.fear.truth.00083","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Weißt du, wie gut sich {Opfer} Gesichter merkt? Ich schau schon wieder über die Schulter.","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00084","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wie schnell so ein bisschen Wissen gefährlich wird!","temperament":["sly"]}
 {"id":"about_victim.fear.truth.00085","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Die Leute reden. Ich trau mich kaum raus.","tags":["gossip"]}
 {"id":"about_victim.fear.truth.00086","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Früher hätt ich gesagt, ein Segen fürs Dorf. Jetzt trau ich mich das kaum noch.","tags":["religious"]}
-{"id":"about_victim.fear.truth.00087","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Meine paar Jahre möcht ich heil zu Ende bringen.","tags":["old"]}
+{"id":"about_victim.fear.truth.00087","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Darüber weiß ich bloß, was die Nachbarn erzählen. Lass meine letzten paar Jahre in Ruhe!","tags":["old"]}
 {"id":"about_victim.fear.truth.00088","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Vor der Frage hab ich mich den ganzen Weg gefürchtet."}
 {"id":"about_victim.fear.truth.00089","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Wenn ich den Namen hör, krieg ich ganz weiche Knie.","tags":["child"]}
 {"id":"about_victim.fear.truth.00090","occasion":"about_victim","feeling":"fear","stance":"truth","text":"So weit darf’s nicht noch einmal kommen.","temperament":["cold"]}
@@ -511,7 +511,7 @@
 {"id":"about_victim.fear.truth.00094","occasion":"about_victim","feeling":"fear","stance":"truth","text":"An dem Ort war’s mir nie ganz geheuer. Stell ich mir bloß den Rückweg vor, krieg ich schon Gänsehaut.","victimKind":["place"]}
 {"id":"about_victim.fear.truth.00095","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Bei jedem leeren Fleck muss ich nachzählen.","victimKind":["object"]}
 {"id":"about_victim.fear.truth.00096","occasion":"about_victim","feeling":"fear","stance":"truth","text":"So viel hat {Besitzer} sonst auf nichts gegeben. Ich mach mir jetzt auch um {Besitzer} Sorgen.","victimKind":["animal","place","object"]}
-{"id":"about_victim.fear.truth.00097","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mehr als der Name ist mir nicht vertraut. {Opfer}. Hörst du die Flasche klappern? Stell sie mir bitte weg.","tags":["drink"]}
+{"id":"about_victim.fear.truth.00097","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Ich kenn nur den Namen. Vor lauter Zittern krieg ich kaum einen Schluck aus der Flasche.","tags":["drink"]}
 {"id":"about_victim.fear.truth.00098","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Ich hab nie was Schlechtes dran gefunden. Das darf man doch sagen, oder?","temperament":["soft"]}
 {"id":"about_victim.fear.evade.00044","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Ist das Haus hier immer so still?"}
 {"id":"about_victim.fear.evade.00045","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Weg von dem Fenster, los!","temperament":["hard"]}
@@ -523,29 +523,29 @@
 {"id":"about_victim.fear.evade.00051","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mir wird so kalt in den Fußspitzen.","tags":["old"]}
 {"id":"about_victim.fear.evade.00052","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Deine linke Tasche wölbt sich so.","temperament":["cold"]}
 {"id":"about_victim.fear.evade.00053","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wer ist das drüben am Zaun?","tags":["child"]}
-{"id":"about_victim.fear.evade.00054","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich glaub, mein Kreuz hängt schief.","tags":["religious"]}
+{"id":"about_victim.fear.evade.00054","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ehe ich antworte, muss ich erst mein Kreuz geraderücken. Das bringt sonst Unglück.","tags":["religious"]}
 {"id":"about_victim.fear.evade.00055","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wenn {Besitzer} … oh, was knarrt da?","victimKind":["animal","place","object"]}
 {"id":"about_victim.fear.evade.00056","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Geld möchtest du keins von mir? Gut.","temperament":["sly"],"tags":["money"]}
-{"id":"about_victim.fear.evade.00057","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wird schon über uns geflüstert?","tags":["gossip"]}
-{"id":"about_victim.fear.evade.00058","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Du, meine Zähne wollen nicht aufhören."}
-{"id":"about_victim.fear.evade.00059","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Du musst erst was essen. Musst du doch?","tags":["food"]}
+{"id":"about_victim.fear.evade.00057","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Erst mal lieber still. Wird schon über uns geflüstert?","tags":["gossip"]}
+{"id":"about_victim.fear.evade.00058","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Wart, ich krieg die Zähne vor lauter Klappern nicht auseinander."}
+{"id":"about_victim.fear.evade.00059","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Du musst doch auch mal was essen. Reden wir nachher weiter, bitte!","tags":["food"]}
 {"id":"about_victim.fear.evade.00060","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Halt mir die Hände einen Moment still.","temperament":["soft"]}
 {"id":"about_victim.fear.evade.00061","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sieh zu, dass das Licht anbleibt!","temperament":["hard"]}
-{"id":"about_victim.fear.evade.00062","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ein kleiner Schluck zum Warmwerden, ja?","tags":["drink"]}
-{"id":"about_victim.fear.evade.00063","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Nimm die Lampe höher. Noch höher."}
+{"id":"about_victim.fear.evade.00062","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ein kleiner Schluck zum Warmwerden, dann krieg ich vielleicht ein Wort raus.","tags":["drink"]}
+{"id":"about_victim.fear.evade.00063","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Bevor wir darüber reden, brauch ich mehr Licht. Ich will dich sehen können."}
 {"id":"about_victim.fear.evade.00064","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Können Schatten von allein gehen?","tags":["child"]}
-{"id":"about_victim.fear.evade.00065","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Die Gardine, hast du die bewegt?"}
+{"id":"about_victim.fear.evade.00065","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Wart mal, hat sich da hinter der Gardine was gerührt?"}
 {"id":"about_victim.fear.evade.00066","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was kostet denn eine gute Tür?","tags":["money"]}
 {"id":"about_victim.fear.evade.00067","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Kennst du ein Gebet für die Nacht?","tags":["religious"]}
 {"id":"about_victim.fear.evade.00068","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Der Tee riecht so sonderbar. Deiner auch?","tags":["food"]}
 {"id":"about_victim.fear.evade.00069","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wie viele Schlüssel sind im Umlauf?","temperament":["cold"]}
-{"id":"about_victim.fear.evade.00070","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Bringt das Moor den ganzen Nebel hierher?","tags":["moor"]}
+{"id":"about_victim.fear.evade.00070","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über das Opfer reden wir, wenn der Nebel vom Moor weg ist. Ich seh ja kaum, wer da lauscht.","tags":["moor"]}
 {"id":"about_victim.fear.evade.00071","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Meine Augen täuschen mich jetzt öfter. Oder?","tags":["old"]}
-{"id":"about_victim.fear.evade.00072","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Wieso räusperst du dich so?"}
+{"id":"about_victim.fear.evade.00072","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Erst sag mir, warum du dich bei der Frage so räusperst."}
 {"id":"about_victim.fear.evade.00073","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Darf ich dich an die frische Luft begleiten?","temperament":["soft"]}
 {"id":"about_victim.fear.evade.00074","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Du hörst das doch auch unter dem Boden?","tags":["child"]}
 {"id":"about_victim.fear.evade.00075","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sag mir erst, was du mitschleppst!","temperament":["hard"]}
-{"id":"about_victim.fear.evade.00076","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Schauen sie bei dir auch so durchs Fenster?","tags":["gossip"]}
+{"id":"about_victim.fear.evade.00076","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Frag lieber, warum die Leute durchs Fenster gaffen. Wollen die wissen, was ich sage?","tags":["gossip"]}
 {"id":"about_victim.fear.evade.00077","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Du meinst {Opfer}? Was knackt da oben?","victimKind":["human"]}
 {"id":"about_victim.fear.evade.00078","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich weiß noch … hat sich da was bewegt?","victimKind":["place"]}
 {"id":"about_victim.fear.evade.00079","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Zeig mal deine Hände. Nur ganz kurz.","victimKind":["object"]}
@@ -557,11 +557,11 @@
 {"id":"about_victim.fear.evade.00085","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Du versprichst mir doch einen guten Heimweg?","temperament":["sly"]}
 {"id":"about_victim.fear.evade.00086","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Was mache ich, wenn’s gleich gewittert?"}
 {"id":"about_victim.fear.evade.00087","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Passt du ein bisschen auf mich auf?","tags":["child"]}
-{"id":"about_victim.fear.evade.00088","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Steht da einer draußen im Regen?"}
+{"id":"about_victim.fear.evade.00088","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Bevor ich aufs Opfer komm, sieh doch mal nach, ob draußen im Regen wer steht."}
 {"id":"about_victim.fear.evade.00089","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Warte, lass mich nach den Läden schauen.","temperament":["soft"]}
 {"id":"about_victim.fear.evade.00090","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Kein Licht nach draußen! Deck das ab!","temperament":["hard"]}
 {"id":"about_victim.fear.evade.00091","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mir zuckt’s bis hinten in den Nacken.","tags":["old"]}
-{"id":"about_victim.fear.evade.00092","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Hat der Pfarrer die Tür für jeden offen?","tags":["religious"]}
+{"id":"about_victim.fear.evade.00092","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Damit geh ich lieber erst zum Pfarrer. Der muss doch schweigen?","tags":["religious"]}
 {"id":"about_victim.fear.evade.00093","occasion":"about_victim","feeling":"fear","stance":"evade","text":"So still ist das Moor sonst nie!","tags":["moor"]}
 {"id":"about_victim.fear.evade.00094","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Jemand muss die Milch nachsehen. Jetzt!","tags":["food"]}
 {"id":"about_victim.fear.evade.00095","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wer erzählt denn von uns beiden?","tags":["gossip"]}
@@ -698,7 +698,7 @@
 {"id":"about_victim.fear.deflect.00116","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Ich fürcht, du kennst die zwei gar nicht. Würdest du {Verdaechtiger} nach beiden fragen?","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.deflect.00117","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Hat man {Opfer} und mich bei dir in einem Atemzug genannt? Wer redet so was?","victimKind":["human"],"tags":["gossip"]}
 {"id":"about_victim.fear.deflect.00118","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Wenn du zu {Verdaechtiger} gehst, weiß dann nachher jeder, dass du mich nach {Opfer} gefragt hast?","victimKind":["human"],"tags":["child"]}
-{"id":"about_victim.fear.deflect.00119","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sag erst, was du {Opfer} vorm lieben Herrgott versprochen hast, ich werd sonst nicht ruhig!","victimKind":["human"],"tags":["religious"]}
+{"id":"about_victim.fear.deflect.00119","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sag erst, ob du {Opfer} überhaupt gekannt hast. Lieber Gott, wie mir das Herz klopft!","victimKind":["human"],"tags":["religious"]}
 {"id":"about_victim.fear.deflect.00120","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Wenn {Verdaechtiger} dir über {Opfer} mehr sagen kann, lässt du mein altes Herz dann in Ruhe?","victimKind":["human"],"tags":["old"]}
 {"id":"about_victim.fear.deflect.00121","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Kannst du {Verdaechtiger} die Frage mit dem Tier nicht draußen stellen, wo ich’s nicht hören muss?","victimKind":["animal"]}
 {"id":"about_victim.fear.deflect.00122","occasion":"about_victim","feeling":"fear","stance":"deflect","text":"Ich krieg’s nicht mehr aus dem Kopf! Hast du ihn mal aus der Nähe gesehen?","victimKind":["animal"],"victimForm":["m"]}
@@ -789,15 +789,15 @@
 {"id":"about_victim.fear.feign.00152","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Die Augen lassen nach, die Ohren auch, wo war das noch mal? Warum gehst du so nah ran?","victimKind":["place"],"tags":["old"]}
 {"id":"about_victim.fear.feign.00153","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wie viel Ortskenntnis erwartest du? Ich hab nicht mehr viel Nerven zum Überlegen.","temperament":["cold"],"victimKind":["place"]}
 {"id":"about_victim.fear.truth.00099","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Wenn ich’s laut sag, kommt mir gleich der Gedanke, ich könnt die nächste Person sein, die’s trifft."}
-{"id":"about_victim.fear.truth.00100","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich kenn das nur vom Hörensagen. {Opfer} … Ich hab mir eingebildet, ich wär sicher, wenn ich den Namen bloß nicht aussprech.","temperament":["soft"]}
+{"id":"about_victim.fear.truth.00100","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Den Namen kenn ich bloß vom Hörensagen. Ich dachte, ich wär sicher, wenn ich ihn selbst nie aussprech.","temperament":["soft"]}
 {"id":"about_victim.fear.truth.00101","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab nie viel drauf gegeben. {Opfer}? Verdammt, ich krieg weiche Knie, wenn ich dran denk, wer das hören könnt.","temperament":["hard"]}
 {"id":"about_victim.fear.truth.00102","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Das ist was, wovor ich immer den Kopf in den Kragen zieh. Jetzt hilft das nicht mal mehr."}
 {"id":"about_victim.fear.truth.00103","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wenn mir einer sagt, das wär der Wille des Herrn, dann fürcht ich mich vorm nächsten Gebet.","tags":["religious"]}
 {"id":"about_victim.fear.truth.00104","occasion":"about_victim","feeling":"fear","stance":"truth","text":"An dem Namen hängt für mich eine Menge. {Opfer}. Jetzt zittert dein Finger auf dem Papier kaum weniger als meiner.","temperament":["cold"]}
-{"id":"about_victim.fear.truth.00105","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wer von allen jetzt noch ruhig aufs Gerede hört, der hat’s gut. Ich spring bei jedem Wort hoch.","tags":["gossip"]}
+{"id":"about_victim.fear.truth.00105","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sollen die anderen dir den Klatsch erzählen. Mir fährt schon beim Zuhören der Schreck in die Knochen.","tags":["gossip"]}
 {"id":"about_victim.fear.truth.00106","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mir altem Ding wird’s bang um die wenigen Tage, die mir bleiben, wenn ich dran denk.","tags":["old"]}
-{"id":"about_victim.fear.truth.00107","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Hab ich immer gemocht. Sagst du das keinem? Da am Fenster kann man die Ohren ganz dicht ans Glas tun.","tags":["child"]}
-{"id":"about_victim.fear.truth.00108","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Früher hab ich mich still gefreut, wenn was an mir vorbeiging. Jetzt scheu ich mich sogar davor!","temperament":["sly"]}
+{"id":"about_victim.fear.truth.00107","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer}? Hab ich immer gemocht. Sagst du das bitte keinem?","tags":["child"]}
+{"id":"about_victim.fear.truth.00108","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Frag mich lieber nach jemandem, bei dem ich keine Angst vorm Heimweg krieg.","temperament":["sly"]}
 {"id":"about_victim.fear.truth.00109","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Lieber hätt ich nie was davon erfahren, ich fahr schon beim Klirren einer Tasse hoch!"}
 {"id":"about_victim.fear.truth.00110","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie denkt oft genau wie ich. Dann krieg ich Angst, dass ich mich mit jedem Wort selber verrat.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00111","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Er liegt mir so nah am Herzen, dass es mir bei seinem Namen davonspringen will.","temperament":["soft"],"victimKind":["human"],"victimForm":["m"]}
@@ -809,7 +809,7 @@
 {"id":"about_victim.fear.truth.00117","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} hat sich jedes Wort gemerkt. Ich hab mich zuletzt kaum zu beten getraut.","victimKind":["human"],"tags":["religious"]}
 {"id":"about_victim.fear.truth.00118","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Früher hab ich {Opfer} alles geglaubt. Jetzt muss ich nachts das Licht anlassen. Sag das bloß keinem!","victimKind":["human"],"tags":["child"]}
 {"id":"about_victim.fear.truth.00119","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Von {Opfer} kenn ich die guten und die schlechten Seiten, schon seit Jahren. Die schlechten sag ich dir bloß ins Ohr.","victimKind":["human"],"tags":["old"]}
-{"id":"about_victim.fear.truth.00120","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} hat mehr Mut als ich. Ob das an meiner Stelle auch noch so wär? Ach, das lässt mir keine Ruh.","temperament":["soft"],"victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.fear.truth.00120","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} hat mehr Mut als ich. Mir schlottern schon die Knie, wenn ich nur den Namen sag.","temperament":["soft"],"victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00121","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Das Tier war zutraulich, viel zu zutraulich. Wer weiß, mit wem das alles mitgegangen wär?","victimKind":["animal"]}
 {"id":"about_victim.fear.truth.00122","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ob er gewusst hat, was kommt? Ich krieg diese Frage nicht mehr weg!","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00123","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie war ein Tier, ja. Und mir wird jetzt bei jedem Tier bang, das sich nicht verstecken kann.","temperament":["soft"],"victimKind":["animal"],"victimForm":["f"]}
@@ -821,7 +821,7 @@
 {"id":"about_victim.fear.truth.00129","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Über das Tier von {Besitzer} reden sie so leise, dass ich immer denk, es geht auch um mich.","victimKind":["animal"],"tags":["gossip"]}
 {"id":"about_victim.fear.truth.00130","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mir altem Menschen ist kein Tier mehr so lieb geworden. Ich fürcht, das war das letzte Mal.","victimKind":["animal"],"tags":["old"]}
 {"id":"about_victim.fear.truth.00131","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich wüsste nicht, wie ich {Besitzer} davon erzählen sollte. Mir macht auch der Tod von einem Tier zu schaffen.","temperament":["soft"],"victimKind":["animal"]}
-{"id":"about_victim.fear.truth.00132","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Wenn mir einer so was wegnehmen könnte, ohne dass ich mich wehr, ich würd die Nacht kein Auge zutun.","victimKind":["object"]}
+{"id":"about_victim.fear.truth.00132","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich fand das Stück kostbar. Wenn mir so was abhandenkäme, tät ich kein Auge mehr zu.","victimKind":["object"]}
 {"id":"about_victim.fear.truth.00133","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Dass sie fehlt, merk ich mir bestimmt bei jedem Handgriff, den ich selber tu. Ob da noch alles da ist?","victimKind":["object"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00134","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Er ist verschwunden. Das Wort klingt immer so, als könnte dasselbe mit andern Dingen geschehen.","temperament":["cold"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00135","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Wenn ich’s noch mal zu Gesicht krieg, werd ich gar nicht wagen zu fragen, wo es war!","temperament":["soft"],"victimKind":["object"],"victimForm":["n"]}
@@ -848,10 +848,10 @@
 {"id":"about_victim.fear.evade.00101","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ist dir nicht übel von dem Rauch? Ich krieg schon kaum noch Luft!","temperament":["hard"]}
 {"id":"about_victim.fear.evade.00102","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Dein Licht möchte ich nicht im Rücken haben. Wer kann uns von da aus sehen?","temperament":["cold"]}
 {"id":"about_victim.fear.evade.00103","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Pass auf, die Treppe macht immer das Geräusch, als käme noch einer mit!","tags":["child"]}
-{"id":"about_victim.fear.evade.00104","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Hast du nasse Füße oder steigt mir schon das Moor ins Haus?","tags":["moor"]}
-{"id":"about_victim.fear.evade.00105","occasion":"about_victim","feeling":"fear","stance":"evade","text":"War das die Nachbarschaft am Fenster? Ich hör immer dieselbe Stimme!","tags":["gossip"]}
+{"id":"about_victim.fear.evade.00104","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Warten wir mit der Frage. Hast du auch schon nasse Füße oder steigt mir allein das Moor bis an die Knie?","tags":["moor"]}
+{"id":"about_victim.fear.evade.00105","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über das Opfer kann ich doch nicht reden, wenn die Nachbarn am Fenster lauschen!","tags":["gossip"]}
 {"id":"about_victim.fear.evade.00106","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mir altem Ding ist flau im Bauch. Hast du noch was Warmes im Krug?","tags":["old"]}
-{"id":"about_victim.fear.evade.00107","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ich hab die Bibel doch aufgeschlagen auf den Tisch gelegt, wer macht die immer zu?","tags":["religious"]}
+{"id":"about_victim.fear.evade.00107","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Lass mich erst in der Bibel nachschauen, ob Gott mich schützt, wenn ich dir das sag.","tags":["religious"]}
 {"id":"about_victim.fear.evade.00108","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sieht man deinen Mantel von draußen so hängen, wie er hängt? Das wär ja dumm!","temperament":["sly"]}
 {"id":"about_victim.fear.evade.00109","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was, wenn wir die Lampe ausmachen? Und dann noch den Docht ganz weg …","temperament":["soft"]}
 {"id":"about_victim.fear.evade.00110","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sie war … einen Augenblick, hab ich meine Handschuhe richtig herum an? Die Hände sind so kalt!","victimKind":["human"],"victimForm":["f"]}
@@ -951,7 +951,7 @@
 {"id":"about_victim.fear.truth.00204","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie kennt meine Stimme. Die erkennt sie überall!","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00205","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sein Urteil war mir immer wichtig. Viel zu wichtig, ich schlaf ja schon nicht mehr!","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00206","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Denen vertraut man nichts an. Glaub mir!","victimKind":["human"],"victimForm":["pl"]}
-{"id":"about_victim.fear.truth.00207","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie behält alles. Auch dumme Worte!","victimKind":["human"],"victimForm":["f"]}
+{"id":"about_victim.fear.truth.00207","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Die merkt sich jedes Wort. Auch das dümmste, das mir je rausgerutscht ist!","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00208","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich glaub, er mag mich nicht besonders.","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00209","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Wenn die beiden tuscheln, weiß ich nie, über wen.","victimKind":["human"],"victimForm":["pl"],"tags":["gossip"]}
 {"id":"about_victim.fear.truth.00210","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie guckt mich manchmal so streng an.","victimKind":["human"],"victimForm":["f"],"tags":["child"]}
@@ -1072,7 +1072,7 @@
 {"id":"about_victim.fear.evade.00205","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Von ihm … Wer hat die Straße im Blick?","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.evade.00206","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Die beiden … Spricht sich das schnell rum?","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.evade.00207","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ob sie weiß … Schließ den Mund, man sieht die Zähne.","victimKind":["human"],"victimForm":["f"]}
-{"id":"about_victim.fear.evade.00208","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Er ist … Zieh die Hand aus der Tasche!","victimKind":["human"],"victimForm":["m"]}
+{"id":"about_victim.fear.evade.00208","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Er ist … Lass mich erst mal deine Hände sehen, bitte!","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.evade.00209","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mit den beiden … Wohin fällt das Licht von hier?","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.evade.00210","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sie sagt … Muss ich die Tür jetzt aufmachen?","victimKind":["human"],"victimForm":["f"],"tags":["child"]}
 {"id":"about_victim.fear.evade.00211","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wegen ihm … Wer sagt’s daheim?","victimKind":["human"],"victimForm":["m"],"tags":["child"]}
@@ -1252,14 +1252,14 @@
 {"id":"about_victim.fear.feign.00205","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich kenn ihn nicht, ich schwör’s! Was will er?","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.feign.00206","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wer sind die zwei, die mich angeblich kennen?","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.feign.00207","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich? Ihre Stimme? Ich weiß gar nicht, wie sie klingt!","victimKind":["human"],"victimForm":["f"]}
-{"id":"about_victim.fear.feign.00208","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Woher sollte ich wissen, wovor er sich fürchtet?","victimKind":["human"],"victimForm":["m"]}
+{"id":"about_victim.fear.feign.00208","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich weiß nicht mal, wer er ist. Woher soll ich wissen, wovor er sich fürchtet?","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.feign.00209","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Was hab ich denn mit den beiden zu tun?","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.feign.00210","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ist sie jemand, bei dem man petzen darf?","victimKind":["human"],"victimForm":["f"],"tags":["child"]}
 {"id":"about_victim.fear.feign.00211","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Hat er mich mal gesehen? Wo denn?","victimKind":["human"],"victimForm":["m"],"tags":["child"]}
 {"id":"about_victim.fear.feign.00212","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wer war sie denn? Aus meiner Jugend? Lieber Himmel!","victimKind":["human"],"victimForm":["f"],"tags":["old"]}
 {"id":"about_victim.fear.feign.00213","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Nein, hab ihn wohl vergessen. Bitte, mein Gedächtnis!","victimKind":["human"],"victimForm":["m"],"tags":["old"]}
 {"id":"about_victim.fear.truth.00214","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Um sie allein wird’s doch gehen?","victimKind":["animal"],"victimForm":["f"]}
-{"id":"about_victim.fear.truth.00215","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich wollt ihr nichts Böses. Das glaubst du mir doch?","victimKind":["animal"],"victimForm":["f"]}
+{"id":"about_victim.fear.truth.00215","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hatte sie gern und wollte ihr nie was Böses. Das glaubst du mir doch?","victimKind":["animal"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00216","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie konnte einen ganz still angucken. Ich mocht das nicht.","victimKind":["animal"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00217","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mich schaudert schon vor ihrem Namen.","victimKind":["animal"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00218","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Es ist doch erlaubt, dass ich sie gern hatte?","victimKind":["animal"],"victimForm":["f"]}
@@ -1636,8 +1636,8 @@
 {"id":"about_victim.fear.truth.00289","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Er war zu kostbar, um ihn einfach liegen zu lassen. Wer weiß noch davon?","victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00290","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich mochte ihn, aber das ist doch kein Beweis!","victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00291","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ausgerechnet für ihn hatte ich immer was übrig. Jetzt sitz ich hier.","victimKind":["object"],"victimForm":["m"]}
-{"id":"about_victim.fear.truth.00292","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Über ihn sag ich nichts Schlimmes, hörst du?","victimKind":["object"],"victimForm":["m"]}
-{"id":"about_victim.fear.truth.00293","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sein Verlust wird noch für Ärger sorgen, so viel steht fest.","victimKind":["object"],"victimForm":["m"]}
+{"id":"about_victim.fear.truth.00292","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich fand ihn hübsch. Das bringt mich doch nicht in Verdacht, oder?","victimKind":["object"],"victimForm":["m"]}
+{"id":"about_victim.fear.truth.00293","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hielt ihn für sehr wertvoll. Mir graut vor dem Ärger, den der Verlust noch bringt.","victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00294","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Es war zum Habenwollen schön. Deswegen guckst du doch nicht so?","victimKind":["object"],"victimForm":["n"]}
 {"id":"about_victim.fear.truth.00295","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Vom Wert her war’s sicher eine Versuchung. Nur so gesagt!","victimKind":["object"],"victimForm":["n"]}
 {"id":"about_victim.fear.truth.00296","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab nie verstanden, warum man es unbedingt behalten musste. Verrat mich nicht!","victimKind":["object"],"victimForm":["n"]}
@@ -1763,7 +1763,7 @@
 {"id":"about_victim.fear.evade.00296","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Seinetwegen … Wessen Hut hängt da noch?","victimKind":["object"],"victimForm":["n"]}
 {"id":"about_victim.fear.evade.00297","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was es war … Ich krieg kaum was runter. Kennst du das?","victimKind":["object"],"victimForm":["n"]}
 {"id":"about_victim.fear.evade.00298","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über seinen Preis morgen, wenn der Zins bezahlt ist. Ich werd ja ganz närrisch!","victimKind":["object"],"victimForm":["n"],"tags":["money"]}
-{"id":"about_victim.fear.evade.00299","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Es war mir … Sag, warum riecht’s nach kaltem Rauch?","victimKind":["object"],"victimForm":["n"]}
+{"id":"about_victim.fear.evade.00299","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Es war mir … Ach, ich kann grad nicht mehr. Riechst du auch kalten Rauch?","victimKind":["object"],"victimForm":["n"]}
 {"id":"about_victim.fear.evade.00300","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Zu ihm hätt ich … Wie gut kennen die dich vom Amt?","victimKind":["object"],"victimForm":["n"]}
 {"id":"about_victim.fear.evade.00301","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wie es sich anfühlte? Meine Handflächen sind ganz nass.","victimKind":["object"],"victimForm":["n"]}
 {"id":"about_victim.fear.evade.00302","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Es hat … Um Himmels willen, die Wachskerze wird schon kurz!","victimKind":["object"],"victimForm":["n"]}
@@ -1986,10 +1986,10 @@
 {"id":"about_victim.fear.truth.00339","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Wer dort zu tun hatte, verstand, warum ich sie so wichtig nahm. Glaubst du mir?","victimKind":["place"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00340","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Nie hab ich mich vor ihr gefürchtet. Jetzt schon.","victimKind":["place"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00341","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Man sieht sie und meint, man müsste sich entschuldigen. Wofür, frag ich dich!","victimKind":["place"],"victimForm":["f"]}
-{"id":"about_victim.fear.truth.00342","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mir fällt vor allem ein, wie still es bei ihr ist. Zu still.","victimKind":["place"],"victimForm":["f"]}
+{"id":"about_victim.fear.truth.00342","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Dort war’s mir immer zu still. Man hört den eigenen Atem und meint, da steht wer hinter einem.","victimKind":["place"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00343","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mein erster Gedanke war, dass sie mal geschändet werden könnte. Der nächste, dass mir das keiner glauben wird.","victimKind":["place"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00344","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Er war mein liebster Platz. Du brauchst doch nicht gleich den Stift zu zücken!","victimKind":["place"],"victimForm":["m"]}
-{"id":"about_victim.fear.truth.00345","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Bei ihm hatte ich immer den Rücken frei. Hoff ich wenigstens.","victimKind":["place"],"victimForm":["m"]}
+{"id":"about_victim.fear.truth.00345","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab mich dort immer sicher gefühlt. Vielleicht war ich bloß dumm.","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00346","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hätte nie gewagt, ihm was Böses zu wünschen. Der hört das!","victimKind":["place"],"victimForm":["m"],"tags":["occult"]}
 {"id":"about_victim.fear.truth.00347","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Er ist mir nicht so wichtig wie ein trockener Kragen. Aber sag’s nicht weiter.","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00348","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich kenne ihn gut. Ein bisschen zu gut, sagst du?","victimKind":["place"],"victimForm":["m"]}
@@ -2339,19 +2339,19 @@
 {"id":"about_victim.fear.feign.00392","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Welche Farbe hat die Stelle jetzt? Ich kenn die Farben nur, wenn keiner hinguckt!","temperament":["mad"],"victimKind":["place"]}
 {"id":"about_victim.fear.feign.00393","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wie, der Fleck hat einen Namen? Wer hat dir gesagt, dass ich den weiß?","victimKind":["place"]}
 {"id":"about_victim.fear.truth.00394","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Vor ihr werd ich ganz klein.","victimKind":["human"],"victimForm":["f"]}
-{"id":"about_victim.fear.truth.00395","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ihr entgeht nicht mal mein Schlucken.","victimKind":["human"],"victimForm":["f"]}
+{"id":"about_victim.fear.truth.00395","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Der Frau entgeht nichts. Nicht mal, wie schwer ich beim Reden schlucke.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00396","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie kennt zu viele meiner Schwächen.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00397","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Was sie sich merken kann! Unheimlich.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00398","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie merkt sich jedes Gesicht. Mir wird schon kalt bei ihrem Namen.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00399","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie schaut einen an, bis man was sagt. Und dann hört sie immer noch nicht auf!","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00400","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich kenn ihre Stimme zwischen hundert andern. Ich hör sie ja noch im Schlaf!","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00401","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ihr trau ich weniger als den Gerüchten.","victimKind":["human"],"victimForm":["f"],"tags":["gossip"]}
-{"id":"about_victim.fear.truth.00402","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Was ich ihr wünsche? Besseres als mir!","victimKind":["human"],"victimForm":["f"]}
-{"id":"about_victim.fear.truth.00403","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie macht mir Sorgen, nicht erst jetzt.","victimKind":["human"],"victimForm":["f"]}
+{"id":"about_victim.fear.truth.00402","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hatte sie gern. Mir wird ganz angst und bang, wenn ich an sie denk.","victimKind":["human"],"victimForm":["f"]}
+{"id":"about_victim.fear.truth.00403","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie nimmt sich zu viel vor. Ich mach mir schon lange Sorgen um sie.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.truth.00404","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mit ihm leg ich mich nicht an.","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00405","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ihm kann man nichts vormachen, fürchte ich.","victimKind":["human"],"victimForm":["m"]}
-{"id":"about_victim.fear.truth.00406","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich kenn seinen Blick, leider.","victimKind":["human"],"victimForm":["m"]}
-{"id":"about_victim.fear.truth.00407","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Der merkt doch, wenn was ist!","victimKind":["human"],"victimForm":["m"]}
+{"id":"about_victim.fear.truth.00406","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mir war sein Blick unheimlich. Da hab ich lieber auf meine Schuhe geschaut.","victimKind":["human"],"victimForm":["m"]}
+{"id":"about_victim.fear.truth.00407","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Er merkt gleich, wenn man flunkert. Das macht mich ganz nervös.","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00408","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mir sind Menschen wie er zu still.","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00409","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Er kam mir immer so ehrlich vor. Was, wenn ich mich in ihm täusche?","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.truth.00410","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Er hat mich nie im Stich gelassen. Deshalb bet ich jede Nacht für ihn. Zweimal, sicherheitshalber.","victimKind":["human"],"victimForm":["m"],"tags":["religious"]}
@@ -2363,21 +2363,21 @@
 {"id":"about_victim.fear.truth.00416","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was sie denken? Das will ich nicht wissen!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.truth.00417","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Sie sind mir lieb. Deshalb zitter ich so!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.truth.00418","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab bei beiden kein gutes Gefühl.","victimKind":["human"],"victimForm":["pl"]}
-{"id":"about_victim.fear.truth.00419","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Zu zweit wären sie mir zu viel.","victimKind":["human"],"victimForm":["pl"]}
+{"id":"about_victim.fear.truth.00419","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Die beiden machen mir Angst, wenn sie zusammen auftreten.","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.truth.00420","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Die zwei gehen mir nicht mehr aus dem Kopf!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.truth.00421","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was ich von ihnen halte, spüren sie bestimmt.","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.truth.00422","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich bin froh, wenn sie nicht von mir reden.","victimKind":["human"],"victimForm":["pl"],"tags":["gossip"]}
 {"id":"about_victim.fear.truth.00423","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Auf sie bin ich nicht gut zu sprechen. Pst!","victimKind":["human"],"victimForm":["pl"]}
-{"id":"about_victim.fear.truth.00424","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} ist doch immer so furchtbar sicher!","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.fear.truth.00424","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} lässt sich nie aus der Ruhe bringen. Mir ist das unheimlich.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00425","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mir wird bange bei dem Gedanken, was {Opfer} sich alles zutraut.","victimKind":["human"],"victimForm":["m","f"]}
-{"id":"about_victim.fear.truth.00426","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} kennt mein Gesicht. Das verrät mich gleich!","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.fear.truth.00426","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} kennt mich vom Sehen. Hoffentlich reicht das nicht, um mich da mit reinzuziehen.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00427","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} kann einen ganz schön ausfragen. Da werd ich immer so linkisch.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00428","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ob {Opfer} je für mich gebetet hat? Ich hoff’s so.","victimKind":["human"],"victimForm":["m","f"],"tags":["religious"]}
 {"id":"about_victim.fear.truth.00429","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich weiß nie, was {Opfer} sich denkt.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00430","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} kann mich mit einem Wort klein kriegen.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00431","occasion":"about_victim","feeling":"fear","stance":"evade","text":"In {Opfer} steck ich nicht. Wär mir zu eng!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00432","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} verzeiht mir bestimmt nicht jede Dummheit.","victimKind":["human"],"victimForm":["m","f"]}
-{"id":"about_victim.fear.truth.00433","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} ist mir zu aufmerksam. Verstehst du?","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.fear.truth.00433","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} merkt sich jede Kleinigkeit. Das hat mir immer Angst gemacht.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.truth.00434","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Bei {Opfer} wusste ich nie, ob ein Nicken schon als Versprechen zählt. Davon krieg ich jetzt noch Magendrücken.","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00435","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über {Opfer} weiß ich mehr, als mir guttut. Viel zu viel!","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00436","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Ein falscher Ton, und ich brech zusammen.","victimKind":["human"]}
@@ -2386,11 +2386,11 @@
 {"id":"about_victim.fear.truth.00439","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich mochte {Opfer} sehr. Fass mein Handgelenk an. Merkst du, was mich das kostet, dir das zu sagen?","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00440","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Auf sich selbst hat {Opfer} nie recht aufgepasst. Wie oft hab ich deswegen wach gelegen!","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00441","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Für {Opfer} geh ich auch nachts noch beten. Mit Licht!","victimKind":["human"],"tags":["religious"]}
-{"id":"about_victim.fear.truth.00442","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Das Schlimmste an {Opfer} ist, wie nahe wir uns stehen.","victimKind":["human"]}
+{"id":"about_victim.fear.truth.00442","occasion":"about_victim","feeling":"fear","stance":"truth","text":"{Opfer} und ich sind uns sehr nah. Genau davor hab ich jetzt Angst.","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00443","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Mir ist mehr an {Opfer} gelegen, als mir lieb ist!","victimKind":["human"]}
 {"id":"about_victim.fear.truth.00444","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich trau mich nicht mal, sie zu grüßen.","victimKind":["human"],"victimForm":["pl"],"tags":["child"]}
 {"id":"about_victim.fear.truth.00445","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab sie lieb. Darf man das sagen?","victimKind":["human"],"victimForm":["f"],"tags":["child"]}
-{"id":"about_victim.fear.truth.00446","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Selbst mit den alten Ohren hör ich ihn überall!","victimKind":["human"],"victimForm":["m"],"tags":["old"]}
+{"id":"about_victim.fear.truth.00446","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab ihn schon an der Stimme erkannt. Jetzt hör ich ihn überall, selbst mit meinen alten Ohren!","victimKind":["human"],"victimForm":["m"],"tags":["old"]}
 {"id":"about_victim.fear.truth.00447","occasion":"about_victim","feeling":"fear","stance":"truth","text":"In meinen Jahren wird’s einem um die beiden bang.","victimKind":["human"],"victimForm":["pl"],"tags":["old"]}
 {"id":"about_victim.fear.truth.00448","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Auf {Opfer} bin ich verdammt noch mal angewiesen. Was wird jetzt aus mir?","temperament":["hard"],"victimKind":["human"],"tags":["crude"]}
 {"id":"about_victim.fear.truth.00449","occasion":"about_victim","feeling":"fear","stance":"truth","text":"Ich hab {Opfer} fest vertraut. Jetzt mach ich mir so böse Gedanken, die werd ich gar nicht mehr los.","temperament":["soft"],"victimKind":["human"]}
@@ -2466,7 +2466,7 @@
 {"id":"about_victim.fear.evade.00399","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Frag mich das mit ihr, wenn die Luft wieder rein ist.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.evade.00400","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wie gut ich sie kenne? Man muss auch wissen, wie dünn die Wand ist!","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.evade.00401","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Von ihr redet man nicht, ohne vorher ein Kreuz zu schlagen. Kannst du’s mir vormachen?","victimKind":["human"],"victimForm":["f"],"tags":["religious"]}
-{"id":"about_victim.fear.evade.00402","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sie sagt … Heiliger Vater, der Mantel da am Haken hat mich erschreckt!","victimKind":["human"],"victimForm":["f"],"tags":["religious"]}
+{"id":"about_victim.fear.evade.00402","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wie sie so war? Heiliger Vater, lass mich erst mal wieder zu Atem kommen!","victimKind":["human"],"victimForm":["f"],"tags":["religious"]}
 {"id":"about_victim.fear.evade.00403","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mit ihr … Mit dir ist doch keiner mitgekommen, oder?","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.fear.evade.00404","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wegen ihm kommst du? Lass dir sagen, hier gibt’s Ohren überall.","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.fear.evade.00405","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Er müsste … Was ist das für ein Zeichen am Himmel?","victimKind":["human"],"victimForm":["m"]}
@@ -2490,20 +2490,20 @@
 {"id":"about_victim.fear.evade.00423","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Die sind … Komm näher, nein, nicht so nah, die Lampe wirft einen Schatten!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.evade.00424","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Was {Opfer} mal gesagt … Wieso ist dein Gesicht so weiß?","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.evade.00425","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ob {Opfer} wohl weiß … Ich weiß nicht, ob ich durch die Tür noch rauskann.","victimKind":["human"],"victimForm":["m","f"]}
-{"id":"about_victim.fear.evade.00426","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer} ist immer … Du hast doch den Zettel von vorhin zerrissen, ja?","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.fear.evade.00426","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer} ist immer … Du schreibst doch nicht meinen Namen dazu, oder?","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.evade.00427","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Zu {Opfer} muss ich … Himmel, meine Zunge! Ist die angeschwollen?","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.evade.00428","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wie’s mit {Opfer} steht? Was geht da für ein Raunen durch die Menge?","victimKind":["human"],"victimForm":["m","f"],"tags":["gossip"]}
 {"id":"about_victim.fear.evade.00429","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Als {Opfer} noch … Du, warum flüstern hier alle wie vor der Predigt?","victimKind":["human"],"victimForm":["m","f"],"tags":["religious"]}
 {"id":"about_victim.fear.evade.00430","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Die Frage nach {Opfer} … Wo kann man denn hier allein sein? Es schleicht doch wer um uns rum!","victimKind":["human"],"victimForm":["m","f"]}
-{"id":"about_victim.fear.evade.00431","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über {Opfer} solltest du … Sag mir, was ist das für ein rotes Tuch?","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.fear.evade.00431","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über {Opfer} solltest du lieber mit wem reden, der sich nachts noch allein heimtraut.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.evade.00432","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wenn {Opfer} glaubt … Mir geht’s grad nicht so gut, merkst du’s?","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.evade.00433","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer} wird uns … Da, hörst du den Schritt?","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.evade.00434","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wird der Regen uns noch ganz wegwaschen? Ich halt’s in der Nässe bald nicht mehr aus!","victimKind":["human"]}
 {"id":"about_victim.fear.evade.00435","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Kennst du ein Gebet, wo man sich nicht hinknien muss? Ich komm nicht mehr hoch.","victimKind":["human"],"tags":["religious"]}
-{"id":"about_victim.fear.evade.00436","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wir reden nachher über {Opfer}. Wie dunkelt man so eine Lampe ab?","victimKind":["human"]}
-{"id":"about_victim.fear.evade.00437","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Hast du eine Ahnung, wie schwer so eine Haustür ist? Kann da einer gegen angehn?","victimKind":["human"]}
+{"id":"about_victim.fear.evade.00436","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wir reden nachher über {Opfer}. Erst muss ich die Lampe abdrehen, sonst sieht uns noch wer.","victimKind":["human"]}
+{"id":"about_victim.fear.evade.00437","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Vom Opfer erzähl ich dir später. Hilf mir erst, die Tür zu verriegeln!","victimKind":["human"]}
 {"id":"about_victim.fear.evade.00438","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Spar dir den Namen. Was ist mit dem Fenster gegenüber, wer bewegt da den Vorhang?","victimKind":["human"]}
-{"id":"about_victim.fear.evade.00439","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wenn man über {Opfer} spricht … Du, warum hören die draußen jetzt zu singen auf?","victimKind":["human"]}
+{"id":"about_victim.fear.evade.00439","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wenn man über {Opfer} spricht, verstummt hier das ganze Dorf. Reden wir über was anderes!","victimKind":["human"]}
 {"id":"about_victim.fear.evade.00440","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Ob man für eine falsche Antwort schon zum Richter muss?","victimKind":["human"]}
 {"id":"about_victim.fear.evade.00441","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mir ist kalt, mir ist so kalt. Zieh bitte die Vorhänge zusammen.","victimKind":["human"]}
 {"id":"about_victim.fear.evade.00442","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Von {Opfer}? Lieber übers Wetter, das nehmen sie uns nicht übel, wenn’s die Runde macht.","victimKind":["human"],"tags":["gossip"]}
@@ -2669,7 +2669,7 @@
 {"id":"about_victim.fear.feign.00422","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Die sollen hier sein? Du sagst mir doch, wo, ja?","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.feign.00423","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Nichts gewusst, von keinem von beiden. Ich werde jetzt nicht bestraft, oder?","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.fear.feign.00424","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer} kennt meinen Namen? Ich hör das zum ersten Mal!","victimKind":["human"],"victimForm":["m","f"]}
-{"id":"about_victim.fear.feign.00425","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wie {Opfer} an den Namen kommt? An meinen? Ich weiß das doch nicht!","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.fear.feign.00425","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer}? Den Namen hab ich nie gehört, ich schwör’s dir!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.feign.00426","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Woher soll ich wissen, welche Freunde {Opfer} hat? Lass uns leiser reden!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.feign.00427","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wissen? Über {Opfer}? Ich krieg’s mit dem Herzen, ich weiß nichts!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.fear.feign.00428","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Was hat {Opfer} vor? Ich hab nicht mal eine Ahnung, {Anrede}!","victimKind":["human"],"victimForm":["m","f"]}
@@ -2682,7 +2682,7 @@
 {"id":"about_victim.fear.feign.00435","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Was gibt es da zu wissen über {Opfer}? Was sagen sie?","victimKind":["human"],"tags":["gossip"]}
 {"id":"about_victim.fear.feign.00436","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Hab ich mit {Opfer} was zu tun? Mir wär das neu!","victimKind":["human"]}
 {"id":"about_victim.fear.feign.00437","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Das mit {Opfer} hör ich zum ersten Mal. Wem bist du damit noch gekommen?","victimKind":["human"]}
-{"id":"about_victim.fear.feign.00438","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Zu {Opfer} ist mir nie was eingefallen, {Anrede}. Auch nicht im Bösen!","victimKind":["human"]}
+{"id":"about_victim.fear.feign.00438","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich weiß nichts über {Opfer}, {Anrede}. Schon gar nichts Böses!","victimKind":["human"]}
 {"id":"about_victim.fear.feign.00439","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Die Frage ist, ob ich von {Opfer} gehört hab? Ist das alles? Nein!","victimKind":["human"]}
 {"id":"about_victim.fear.feign.00440","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Meine Ohren sind so heiß, ich hab bei {Opfer} was ganz anderes verstanden!","victimKind":["human"]}
 {"id":"about_victim.fear.feign.00441","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich hab keine Ahnung von {Opfer} und schon gar nicht von dem, was da vorgeht!","victimKind":["human"]}
