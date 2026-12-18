@@ -21,7 +21,7 @@
 {"id": "basis.whereabouts.truth.003", "occasion": "whereabouts", "feeling": "*", "stance": "truth", "text": "Ich war {Ort}. Das ist langweilig, aber es ist wahr."}
 {"id": "basis.whereabouts.lie.001", "occasion": "whereabouts", "feeling": "*", "stance": "lie", "text": "{Zeit}? Da war ich {Ort}. Frag {Zeuge}, wenn du mir nicht glaubst."}
 {"id": "basis.whereabouts.lie.002", "occasion": "whereabouts", "feeling": "*", "stance": "lie", "text": "Ich war {Ort}, die ganze Zeit. Auch dann, wenn keiner hingeschaut hat."}
-{"id": "basis.whereabouts.lie.003", "occasion": "whereabouts", "feeling": "*", "stance": "lie", "text": "Ich war {Ort}, {Anrede}. Hab ich doch schon gesagt. Oder hab ich nicht?"}
+{"id": "basis.whereabouts.lie.003", "occasion": "whereabouts", "feeling": "*", "stance": "lie", "text": "Ich war {Ort}, {Anrede}. Das kann ich dir gern beschwören, wenn du mir sonst nicht glaubst."}
 {"id": "basis.whereabouts.evade.001", "occasion": "whereabouts", "feeling": "*", "stance": "evade", "text": "Wo man halt ist, {Zeit}. Nicht da, wo du denkst."}
 {"id": "basis.whereabouts.evade.002", "occasion": "whereabouts", "feeling": "*", "stance": "evade", "text": "Was ist das für eine Frage? Ich bin alt, ich bin abends irgendwo."}
 {"id": "basis.whereabouts.refuse.001", "occasion": "whereabouts", "feeling": "*", "stance": "refuse", "text": "Das geht dich einen feuchten Dreck an, {Anrede}."}
@@ -96,7 +96,7 @@
 {"id": "basis.about_victim.evade.thing.001", "occasion": "about_victim", "feeling": "*", "stance": "evade", "text": "Was mit {Besitzer} und dem Ding ist, geht nur {Besitzer} was an.", "victimKind": ["animal", "object", "place"]}
 {"id": "basis.greeting.grief.thing.001", "occasion": "greeting", "feeling": "grief", "stance": "*", "text": "Du kommst wegen der Sache bei {Besitzer}. Das hat keiner verdient. Nicht mal {Besitzer}.", "victimKind": ["animal", "object", "place"]}
 {"id": "basis.about_victim.deflect.002", "occasion": "about_victim", "feeling": "*", "stance": "deflect", "text": "Warum fragst du ausgerechnet mich? Was hast du selber mit {Opfer} zu schaffen gehabt, {Anrede}?"}
-{"id": "basis.suspicion.deflect.003", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Frag dich lieber, wer dich hergeholt hat. Und warum gerade jetzt."}
+{"id": "basis.suspicion.deflect.003", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Such mal unter denen, die dich am liebsten auf jemand anderen hetzen würden."}
 {"id":"basis.suspicion.lie.003","occasion":"suspicion","feeling":"*","stance":"lie","text":"Ganz klar, {Verdaechtiger} war’s. Auf den Namen verwett ich mein letztes Pfund Mehl."}
 {"id":"basis.suspicion.truth.003","occasion":"suspicion","feeling":"*","stance":"truth","text":"Ich verdächtige {Verdaechtiger}. Das sagt mir mein Bauch. Ob ich recht hab, weiß der liebe Gott."}
 {"id":"basis.whereabouts.lie.004","occasion":"whereabouts","feeling":"*","stance":"lie","text":"{Ort}. Wo denn sonst um die Zeit? Ich hätt mich keinen Schritt von da weggerührt."}
