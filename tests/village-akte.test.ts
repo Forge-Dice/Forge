@@ -8,9 +8,9 @@ import { reopenable, replayDesk } from "../src/village/akte.ts";
 import { caseRecord } from "../src/village/meta.ts";
 import { createWebHandler } from "../src/play/web.ts";
 
-// Seed 23: beide ersten Fälle sind überschaubar (Rivale am zweiten Abend); im ersten hängt er einen Unschuldigen.
+// Seed 13: beide ersten Fälle sind überschaubar (Rivale am zweiten Abend); im ersten hängt er einen Unschuldigen.
 const bank = defaultBank();
-const seed = 23;
+const seed = 13;
 const run = generateRun(hagsend(), seed, { bank });
 const cal = runCalendar(seed, run.cases.length);
 const opts = (i: number) => ({ runDay: cal.startDays[i - 1] ?? 0, moonAge: cal.moonAge, rival: "Silas Fenwick" });
@@ -22,7 +22,7 @@ const lead = run.cases[0]!.cast.participants.find((p) => p.role === "culprit" &&
 const caseTwo = (prev: ReturnType<typeof caseOne>) => startInvestigation(run.cases[1]!.before, run.cases[1]!.cast, bank, { ...opts(2), carry: carryOut(prev) });
 
 describe("alte Akte nach Fehlurteil des Rivalen", () => {
-  it("seed 23 has two simple cases, so the rival comes on the second evening", () => {
+  it("seed 13 has two simple cases, so the rival comes on the second evening", () => {
     expect(caseOne().rivalEvening).toBe(1);
     expect(caseTwo(caseOne()).rivalEvening).toBe(1);
   });

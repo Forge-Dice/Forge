@@ -23,7 +23,7 @@ export function schwereOf(e: CaseEvidence): { grade: Schwere; points: number; wh
   if (blurred >= 2) why.push({ label: `${blurred} falsche Fährten zur Tatzeit`, points: 1 });
   if (e.chains.length >= 3) why.push({ label: "drei Spurketten", points: 1 });
   const points = why.reduce((a, w) => a + w.points, 0);
-  return { grade: points <= 1 ? "leicht" : points <= 2 ? "mittel" : "schwer", points, why };
+  return { grade: points <= 1 ? "leicht" : points <= 3 ? "mittel" : "schwer", points, why };
 }
 
 /** Evening (0 = the first) on which the rival names someone, by grade. */
