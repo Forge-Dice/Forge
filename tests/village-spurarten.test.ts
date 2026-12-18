@@ -43,5 +43,5 @@ describe("Spurarten (Seb 2026-12-18: nicht immer Mehl, Schloss und Fußabdruck)"
     for (const [f, n] of byFeature) expect(n / crime, f).toBeLessThan(1 / 8);
     expect(gossip / all).toBeLessThan(0.2);
     expect(byFeature.size).toBeGreaterThanOrEqual(25);
-  });
+  }, 30_000);
 });

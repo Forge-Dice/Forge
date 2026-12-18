@@ -223,7 +223,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     // Aussage wiederholt (Ort, Name, Standardlüge), sagt „Hab ich doch gesagt.“
     const kind: Transition =
       giveIn && said.stance === "truth" ? "einlenken" : said.stance !== null && DODGES.includes(said.stance) ? "abwehren" : occasion === "about_victim" || occasion === "about_person" ? "nachlegen" : "nachhaken";
-    said = { ...said, text: `${transition(s, who, kind, rng)} ${said.text}` };
+    said = { ...said, text: `${transition(s, who, kind, rng, said.feeling)} ${said.text}` };
     if (giveIn && said.stance === "truth") {
       s.given.set(key, said);
       effects.push(`${v.name} gibt nach und antwortet doch.`);
@@ -246,10 +246,11 @@ const FALLBACK: Readonly<Record<Transition, readonly string[]>> = {
 };
 
 /** An opener in the person's voice that ties the answer to what came before. */
-function transition(s: InterrogationState, who: string, kind: Transition, rng: () => number): string {
+function transition(s: InterrogationState, who: string, kind: Transition, rng: () => number, feeling?: Answer["feeling"]): string {
   const r = s.reactions.get(who);
   if (r !== undefined) {
-    const line = say(s.ctx, r.villager, kind, null, r.feeling, r.base, victimOf(s.village, s.cast), rng);
+    // Im Gefühl der Antwort, die folgt: sonst zittert jemand im Auftakt und klingt im Satz danach gleichgültig.
+    const line = say(s.ctx, r.villager, kind, null, feeling ?? r.feeling, r.base, victimOf(s.village, s.cast), rng);
     if (line.blockId !== null) return line.text;
   }
   const list = FALLBACK[kind];
@@ -291,7 +292,7 @@ function reply(s: InterrogationState, who: string, how: ReplyHow): LogEntry {
       ? { ...a, stance: "evade", truthful: null, blockId: "ermittler.bleibt-zu", text: inVoice(pickLine(investigatorLines().gegenfrageBleibtZu, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack") }
       : rephrase(s.ctx, v, a, rng, to);
   // Ein kurzes Einlenken vorweg, damit man hört, dass die Person auf deine Antwort reagiert.
-  const said = answer.stance === "evade" ? answer : { ...answer, text: `${transition(s, who, "einlenken", rng)} ${answer.text}` };
+  const said = answer.stance === "evade" ? answer : { ...answer, text: `${transition(s, who, "einlenken", rng, answer.feeling)} ${answer.text}` };
   if (said.stance === "truth") {
     s.given.set(pend.key, said);
     leverageFrom(s, who, a.occasion, said, effects);
