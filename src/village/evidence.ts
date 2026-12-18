@@ -516,7 +516,10 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
   // Meldung: was passiert ist, wo, wer es gefunden hat. Höchstens zwei Personen.
   const victimNames = victims.map((id) => get(id).name).join(" und ");
   const innocent = suspects.filter((id) => !culprits.includes(id));
-  const finder = innocent.map(get).sort((a, b) => (a.tier === "anchor" ? -1 : 0) - (b.tier === "anchor" ? -1 : 0))[0];
+  // Wer es meldet, ist ein beliebiger Unschuldiger, keine bevorzugte Ankerfigur: sonst war fast jeder
+  // Fall mit dem Pfarrer zuerst (Seb 2026-12-18). Eigener Zufall, damit der Rest des Falls gleich bleibt.
+  const finderRng = prng(cast.seed ^ 0xf1d3);
+  const finder = innocent.length === 0 ? undefined : get(innocent[Math.floor(finderRng() * innocent.length)]!);
   let report: Report;
   if (cast.target !== null) {
     const owner = get(cast.target.owner);

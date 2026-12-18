@@ -377,7 +377,8 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     if (owner !== null && owner.id === v.id) asks.push({ occasion: "heartpiece_lost", stance: null, facts: base, truthful: null });
     asks.push({ occasion: "greeting", stance: null, facts: base, truthful: null });
     for (const occasion of ["whereabouts", "about_victim", "suspicion", "about_person", "own_secret"] as const) {
-      if (occasion === "about_victim" && p.role === "victim" && cast.target === null) continue;
+      // Das Opfer fragt man nicht nach dem Opfer; wer sein Herzstück verloren hat, erzählt, was passiert ist (heartpiece_lost).
+      if (occasion === "about_victim" && p.role === "victim") continue;
       const target = occasion === "about_person" ? [...others].sort((a, b) => Math.abs(closeness(v, b)) - Math.abs(closeness(v, a)))[0] : undefined;
       const stance = chooseStance(v, p, occasion, feeling, rng, target, culprits);
       const { f, about } = facts(occasion, stance);

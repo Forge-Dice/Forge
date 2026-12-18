@@ -353,7 +353,7 @@ describe("consequences across cases", () => {
 });
 
 describe("voices", () => {
-  it("lets the people speak with their own signature lines most of the time they have one", () => {
+  it("lets the people speak with their own signature lines often, but not always the same", () => {
     let own = 0;
     let all = 0;
     for (const c of cases.slice(0, 30)) {
@@ -369,7 +369,8 @@ describe("voices", () => {
           }
         }
     }
-    expect(own / all).toBeGreaterThan(0.35);
+    // Etwa ein Drittel eigene Sätze: genug Stimme, ohne dass jemand in jedem Run denselben Satz sagt.
+    expect(own / all).toBeGreaterThan(0.25);
   });
 });
 

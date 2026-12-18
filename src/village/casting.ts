@@ -10,6 +10,9 @@ export const CRIMES = ["murder", "theft", "curse", "disappearance", "heartpiece"
 export type Crime = (typeof CRIMES)[number];
 /** Same three values as the case solution's mechanism. */
 export const MECHANISMS = ["ordinary", "mixed", "supernatural"] as const;
+
+/** How often a case has one anchor figure (priest, constable …) among the involved. */
+export const ANCHOR_CHANCE = 0.35;
 export type Mechanism = (typeof MECHANISMS)[number];
 export type CulpritRole = "direct_actor" | "planner" | "facilitator";
 
@@ -171,12 +174,15 @@ export function castCase(village: VillageState, seed: number, opts: CastOptions 
     }
   }
 
-  // Weitere Beteiligte: 5 bis 9 (Seb 2026-12-18: 3 bis 7 waren zu wenige zum Befragen). Anker fast immer, sonst bevorzugt Leute mit Verbindungen.
+  // Weitere Beteiligte: 5 bis 9 (Seb 2026-12-18: 3 bis 7 waren zu wenige zum Befragen). Bevorzugt Leute mit Verbindungen.
   const taken = new Set<string>([...culprits, ...victims].map((v) => v.id));
   const rest = alive.filter((v) => !taken.has(v.id));
   const wanted = Math.min(rest.length, 5 + Math.floor(rng() * 5));
   const involved: Villager[] = [];
-  for (const a of rest.filter((v) => v.tier === "anchor")) if (involved.length < wanted && rng() < 0.7) involved.push(a);
+  // Höchstens eine Ankerfigur (Pfarrer, Wachtmeister …) und nur in gut einem Drittel der Fälle: sonst
+  // stehen in jedem Fall dieselben Leute (Seb 2026-12-18: „immer dieselben Personen beim Fall 1“).
+  const anchors = rest.filter((v) => v.tier === "anchor");
+  if (anchors.length > 0 && rng() < ANCHOR_CHANCE) involved.push(anchors[Math.floor(rng() * anchors.length)]!);
   while (involved.length < wanted) {
     const pool = rest.filter((v) => !involved.includes(v));
     involved.push(weighted(rng, pool.map((v) => [v, 1 + 3 * tiesOf(v, culprits, victims).length + (victims.some((x) => x.faction === v.faction) ? 1 : 0)] as const)));
