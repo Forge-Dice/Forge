@@ -120,7 +120,7 @@
 {"id":"about_person.indifference.refuse.00040","occasion":"about_person","feeling":"indifference","stance":"refuse","text":"Von mir aus kannst du warten, bis dir {Person} aus dem Kopf geht."}
 {"id":"about_person.indifference.deflect.00001","occasion":"about_person","feeling":"indifference","stance":"evade","text":"Hör dir an, wie {Person} sich selber einschätzt."}
 {"id":"about_person.indifference.deflect.00002","occasion":"about_person","feeling":"indifference","stance":"evade","text":"Viel oder wenig? Mach die Rechnung für {Person} selber."}
-{"id":"about_person.indifference.deflect.00003","occasion":"about_person","feeling":"indifference","stance":"deflect","text":"Du wirst {Person} schon einsortiert haben. Wohin?"}
+{"id":"about_person.indifference.deflect.00003","occasion":"about_person","feeling":"indifference","stance":"deflect","text":"Was für ein Mensch ist {Person} denn in deinen Augen?"}
 {"id":"about_person.indifference.deflect.00004","occasion":"about_person","feeling":"indifference","stance":"deflect","text":"Würdest du {Person} trauen, wenn du an meiner Stelle wärst?"}
 {"id":"about_person.indifference.deflect.00005","occasion":"about_person","feeling":"indifference","stance":"evade","text":"Über {Person} lass ich mir lieber was von dir sagen."}
 {"id":"about_person.indifference.deflect.00006","occasion":"about_person","feeling":"indifference","stance":"deflect","text":"Was interessiert dich denn so an {Person}?"}
@@ -138,7 +138,7 @@
 {"id":"about_person.indifference.deflect.00018","occasion":"about_person","feeling":"indifference","stance":"evade","text":"Zähl mal die Gläser, die es braucht, um {Person} über mich auszufragen. Ich helf dir nachher zählen, mehr nicht.","tags":["drink"]}
 {"id":"about_person.indifference.deflect.00019","occasion":"about_person","feeling":"indifference","stance":"deflect","text":"Hast du dir schon eine Meinung über {Person} gebildet? Dann kannst du mir das Nachdenken sparen, oder?"}
 {"id":"about_person.indifference.deflect.00020","occasion":"about_person","feeling":"indifference","stance":"evade","text":"Du musst schon selber entscheiden, was dir {Person} bedeutet. Ich seh Leuten doch ungern beim Nachdenken zu."}
-{"id":"about_person.indifference.deflect.00021","occasion":"about_person","feeling":"indifference","stance":"deflect","text":"Wenn ich {Person} was zu sagen hab, krieg ich die Zähne schon auseinander. Wie hältst du’s damit?","temperament":["hard"]}
+{"id":"about_person.indifference.deflect.00021","occasion":"about_person","feeling":"indifference","stance":"deflect","text":"Du willst wissen, wie ich zu {Person} steh. Wie kommst du denn selber mit {Person} aus?","temperament":["hard"]}
 {"id":"about_person.indifference.deflect.00022","occasion":"about_person","feeling":"indifference","stance":"deflect","text":"{Person} und ich gehen uns aus dem Weg. Machst du’s auch so?","temperament":["hard"]}
 {"id":"about_person.indifference.deflect.00023","occasion":"about_person","feeling":"indifference","stance":"evade","text":"Ach, würdest du {Person} dasselbe mal in Ruhe fragen, wär uns wohl beiden geholfen.","temperament":["soft"]}
 {"id":"about_person.indifference.deflect.00024","occasion":"about_person","feeling":"indifference","stance":"deflect","text":"Ich möcht ungern die schönen langen Gespräche mit den andern aufhalten. Wen fragst du sonst nach {Person}?","temperament":["soft"]}
@@ -182,7 +182,7 @@
 {"id":"about_person.indifference.feign.00022","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Wer ist {Person} gleich wieder? Ich müsst mir die Namen mit Kreide auf den Stiefel schreiben.","temperament":["hard"]}
 {"id":"about_person.indifference.feign.00023","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ob ich {Person} kenne? Gut möglich, dass ich bei der Vorstellung geschlafen hab.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00024","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich kenn {Person} nicht gut genug, um zu wissen, ob ich grüßen soll.","temperament":["soft"]}
-{"id":"about_person.indifference.feign.00025","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Meine Erinnerung an {Person} ist, sofern sie vorhanden ist, wenig ergiebig.","temperament":["cold"]}
+{"id":"about_person.indifference.feign.00025","occasion":"about_person","feeling":"indifference","stance":"feign","text":"An {Person} kann ich mich kaum erinnern. Wird schon nicht wichtig gewesen sein.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00026","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Sollte mir {Person} bereits begegnet sein, war der Eindruck offenbar nicht von Dauer.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00027","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Du würdest dich wundern, wie leicht man sich aus einer Sache wie der mit {Person} heraushält, wenn man nichts darüber weiß.","temperament":["sly"]}
 {"id":"about_person.indifference.feign.00028","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Über {Person} weiß ich noch weniger als du. Hast wohl zu viel von mir erwartet.","temperament":["sly"]}
@@ -228,8 +228,8 @@
 {"id":"about_person.indifference.truth.00028","occasion":"about_person","feeling":"indifference","stance":"evade","text":"Bei {Person} geb ich dir gern recht. Jetzt sag mir nur, was du meinst, dann weiß ich’s auch.","temperament":["sly"]}
 {"id":"about_person.indifference.truth.00029","occasion":"about_person","feeling":"indifference","stance":"truth","text":"Ich seh in {Person} genau so einen leeren Schuh wie in dir. Wenn euch der Wind bloß nicht immer umschmeißen tät.","temperament":["mad"],"tags":["occult"],"toward":"cold"}
 {"id":"about_person.indifference.truth.00030","occasion":"about_person","feeling":"indifference","stance":"truth","text":"Mit {Person} versteh ich mich gut. Unsere Seelen einigen sich im Schlaf. Ich steh nicht extra auf.","temperament":["mad"],"tags":["occult"],"toward":"warm"}
-{"id":"about_person.indifference.truth.00031","occasion":"about_person","feeling":"indifference","stance":"truth","text":"Ich find {Person} nett. Wenn wir tauschen sollen, stell ich mich halt woanders hin.","tags":["child"],"toward":"warm"}
-{"id":"about_person.indifference.truth.00032","occasion":"about_person","feeling":"indifference","stance":"truth","text":"{Person} ist für mich in Ordnung, glaub ich. Geht’s jetzt weiter?","tags":["child"],"toward":"warm"}
+{"id":"about_person.indifference.truth.00031","occasion":"about_person","feeling":"indifference","stance":"truth","text":"Ich mag {Person}. Ich würd sogar Platz machen, wenn’s sein muss.","tags":["child"],"toward":"warm"}
+{"id":"about_person.indifference.truth.00032","occasion":"about_person","feeling":"indifference","stance":"truth","text":"Ich hab {Person} schon gern. Geht’s jetzt weiter?","tags":["child"],"toward":"warm"}
 {"id":"about_person.indifference.truth.00033","occasion":"about_person","feeling":"indifference","stance":"truth","text":"{Person} ist mir einerlei. Meine alten Ohren spitz ich bloß noch, wenn einer zum Essen ruft.","tags":["old","food"],"toward":"neutral"}
 {"id":"about_person.indifference.truth.00034","occasion":"about_person","feeling":"indifference","stance":"truth","text":"Ich seh {Person} gern vom Fenster aus. Extra aufstehen tu ich in meinem Alter aber nicht.","tags":["old"],"toward":"warm"}
 {"id":"about_person.indifference.truth.00035","occasion":"about_person","feeling":"indifference","stance":"truth","text":"{Person} ist mir so gleichgültig wie das ganze Gerede. Die Nachbarn kommen auch ohne meinen Senf aus.","tags":["gossip"],"toward":"neutral"}
@@ -484,7 +484,7 @@
 {"id":"about_person.indifference.feign.00064","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Bei {Person} ist wohl ein Loch in meinem Wissen. Na und?","temperament":["sly"]}
 {"id":"about_person.indifference.feign.00065","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich würd {Person} nicht erkennen. Gesichter im Torf merk ich mir besser.","tags":["moor"]}
 {"id":"about_person.indifference.feign.00066","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Nie aufgefallen, {Person}. Gähnst du auch?","temperament":["hard"]}
-{"id":"about_person.indifference.feign.00067","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Von {Person}? Eine leere Seite.","temperament":["cold"]}
+{"id":"about_person.indifference.feign.00067","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich weiß nichts über {Person}. Lass die Seite leer.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00068","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person}? Hast du den Namen richtig gesagt? Ich kenn ihn nicht."}
 {"id":"about_person.indifference.feign.00069","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person}? Da war ich wohl grad nicht bei der Sache. Wie beim Beten.","tags":["religious"]}
 {"id":"about_person.indifference.feign.00070","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich könnte {Person} mit jedem andern verwechseln.","tags":["old"]}
@@ -502,7 +502,7 @@
 {"id":"about_person.indifference.feign.00082","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Zu {Person} weiß das Bier mehr als ich.","tags":["drink"]}
 {"id":"about_person.indifference.feign.00083","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person}? Hm. Hat keiner erwähnt."}
 {"id":"about_person.indifference.feign.00084","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich hab zu {Person} wohl die falschen Ohren.","temperament":["soft"]}
-{"id":"about_person.indifference.feign.00085","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Kann {Person} weder loben noch erkennen.","temperament":["cold"]}
+{"id":"about_person.indifference.feign.00085","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich wüsst nicht mal, wie {Person} aussieht. Wie soll ich da wen loben?","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00086","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ein neuer Name? {Person}? Wozu noch merken?","tags":["old"]}
 {"id":"about_person.indifference.feign.00087","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Was weiß ich von {Person}? Bin ich allwissend?","temperament":["hard"]}
 {"id":"about_person.indifference.feign.00088","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person} läuft mir womöglich täglich über den Weg. Keine Ahnung."}
@@ -800,7 +800,7 @@
 {"id":"about_person.indifference.feign.00105","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Gehört {Person} zu den Leuten, die man kennen muss? Ich mach schon lang nicht mehr mit.","temperament":["sly"]}
 {"id":"about_person.indifference.feign.00106","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Die Leute reden über {Person}? Schade um den Atem, wer ist das schon.","tags":["gossip"]}
 {"id":"about_person.indifference.feign.00107","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Meinst du mit {Person} jetzt jemanden, den ich schon kennen sollt?"}
-{"id":"about_person.indifference.feign.00108","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich glaub, ich hab den Namen {Person} ungelesen beiseitegelegt.","temperament":["cold"]}
+{"id":"about_person.indifference.feign.00108","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person}? Ich glaub, den Namen hab ich glatt überlesen.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00109","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person}? Auf einen Namen komm ich nur, wenn mir wer Geld schuldet.","tags":["money"]}
 {"id":"about_person.indifference.feign.00110","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person} oder sonst wer, ich merk mir höchstens den Hund."}
 {"id":"about_person.indifference.feign.00111","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ist mir um einen Namen zu viel, {Person}. Streichen wir den letzten.","temperament":["hard"]}
@@ -1148,7 +1148,7 @@
 {"id":"about_person.indifference.feign.00158","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person} ist mir durchgerutscht.","temperament":["hard"]}
 {"id":"about_person.indifference.feign.00159","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person} … Hm. Nächstes Mal.","temperament":["hard"]}
 {"id":"about_person.indifference.feign.00160","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Wozu sollt ich {Person} kennen?","temperament":["hard"]}
-{"id":"about_person.indifference.feign.00161","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Vielleicht hab ich {Person} schon gegrüßt.","temperament":["soft"]}
+{"id":"about_person.indifference.feign.00161","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Vielleicht hab ich {Person} schon mal gegrüßt. Wüsst aber nicht, wo.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00162","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person}? Den Namen kenn ich vielleicht.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00163","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich hab {Person} nicht recht verstanden.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00164","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Von {Person} weiß ich nichts Besonderes.","temperament":["soft"]}
@@ -1156,7 +1156,7 @@
 {"id":"about_person.indifference.feign.00166","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person}? Zum Namen fällt mir beim besten Willen kein Gesicht ein.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00167","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich werd {Person} wohl mal auf der Straße gesehen haben.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00168","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person} … Könnt ein Lied sein.","temperament":["soft"]}
-{"id":"about_person.indifference.feign.00169","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Verzeih, ich komm nicht auf {Person}.","temperament":["soft"]}
+{"id":"about_person.indifference.feign.00169","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Verzeih, zu {Person} fällt mir beim besten Willen nichts ein.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00170","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Von {Person} mag ich mal gehört haben.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00171","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Keine nähere Kenntnis von {Person}.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00172","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person} nicht im Gedächtnis.","temperament":["cold"]}
@@ -1169,7 +1169,7 @@
 {"id":"about_person.indifference.feign.00179","occasion":"about_person","feeling":"indifference","stance":"feign","text":"An {Person} kann ich mich beim besten Willen nicht erinnern.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00180","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person}? Hilf mir mal, der Name sagt mir nichts.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00181","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ist {Person} ein Vorname oder ein Nachname? Ich hör ihn zum ersten Mal.","temperament":["sly"]}
-{"id":"about_person.indifference.feign.00182","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich kenne ein paar Namen neben {Person}.","temperament":["sly"]}
+{"id":"about_person.indifference.feign.00182","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Der Name {Person} sagt mir noch was, das Gesicht dazu nicht.","temperament":["sly"]}
 {"id":"about_person.indifference.feign.00183","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Mich hat {Person} nie beschäftigt. Wer denn?","temperament":["sly"]}
 {"id":"about_person.indifference.feign.00184","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person} … Lass mich raten. Ein Mensch?","temperament":["sly"]}
 {"id":"about_person.indifference.feign.00185","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Sollen wir uns auf „{Person} unbekannt“ einigen?","temperament":["sly"]}
@@ -1519,7 +1519,7 @@
 {"id":"about_person.indifference.feign.00229","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Geht’s um {Person}? So viel ist da wohl nicht, was ich wissen müsste.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00230","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich kenn {Person} höchstens von weitem, wenn überhaupt.","temperament":["soft"]}
 {"id":"about_person.indifference.feign.00231","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person} bleibt mir unbekannt. Kein weiterer Bedarf.","temperament":["cold"]}
-{"id":"about_person.indifference.feign.00232","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Von {Person} habe ich keine Kenntnis genommen.","temperament":["cold"]}
+{"id":"about_person.indifference.feign.00232","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person} hab ich noch nie bewusst wahrgenommen.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00233","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Wen bezeichnet der Name {Person}? Nur der Ordnung halber.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00234","occasion":"about_person","feeling":"indifference","stance":"feign","text":"{Person}? Da muss ich passen. Ich vergess Gesichter schon beim Grüßen.","temperament":["cold"]}
 {"id":"about_person.indifference.feign.00235","occasion":"about_person","feeling":"indifference","stance":"feign","text":"Ich hab keine Ahnung, wie {Person} so ist. Lässt sich verschmerzen.","temperament":["cold"]}
