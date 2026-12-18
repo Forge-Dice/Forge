@@ -447,3 +447,57 @@ describe("Spur deuten (Überarbeitung 2026-12-18)", () => {
     expect(checked).toBeGreaterThan(0);
   });
 });
+
+describe("Neue Leute finden (Überarbeitung 2026-12-18)", () => {
+  it("Herumfragen bringt eine neue Person aus dem Fall, bis keiner mehr übrig ist", () => {
+    for (const c of cases.slice(0, 6)) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      const talkable = c.cast.participants.filter((p) => s.verhoer.reactions.has(p.id) && p.role !== "victim").length;
+      let guard = 0;
+      while (s.ended === null && guard++ < 20) {
+        const before = s.known.size;
+        const t0 = s.t;
+        const e = step(s, { kind: "scout" });
+        if (s.ended !== null) break;
+        if (e.text.includes("schon in deinem Notizbuch")) break;
+        expect(s.known.size).toBe(before + 1);
+        expect(s.t).toBeGreaterThan(t0);
+      }
+      if (s.ended === null) expect([...s.known].filter((id) => s.verhoer.reactions.has(id) && c.cast.participants.find((p) => p.id === id)?.role !== "victim").length).toBe(talkable);
+    }
+    expect(decodeInvestigation(encodeInvestigation([{ kind: "scout" }]))).toEqual([{ kind: "scout" }]);
+  });
+
+  it("wer zum ersten Mal redet, erwähnt neue Leute aus dem Fall", () => {
+    let grew = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      const [who] = [...s.known].filter((id) => s.verhoer.reactions.has(id));
+      if (who === undefined) continue;
+      const before = s.known.size;
+      step(s, { kind: "ask", who, occasion: "greeting" });
+      if (s.known.size > before) grew++;
+    }
+    expect(grew).toBeGreaterThan(cases.length / 2);
+  });
+
+  it("eine Spur lässt sich einem zweiten Fachmann zeigen", () => {
+    let checked = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      const t = allTraces(s).find((x) => x.readBy.filter((r) => c.before.villagers.find((v) => v.id === r)?.status === "alive").length >= 2);
+      if (t === undefined) continue;
+      const [a, b] = t.readBy.filter((r) => c.before.villagers.find((v) => v.id === r)?.status === "alive");
+      s.found.set(t.id, s.t);
+      step(s, { kind: "read", trace: t.id, reader: a! });
+      if (s.ended !== null || !s.readings.has(t.id)) continue;
+      const e = step(s, { kind: "read", trace: t.id, reader: b! });
+      if (s.ended !== null) continue;
+      expect(s.secondOpinions.get(t.id)?.[0]?.reader).toBe(b);
+      expect(e.effects.join(" ")).toMatch(/Zweite Meinung/);
+      expect(step(s, { kind: "read", trace: t.id, reader: b! }).text).toMatch(/schon erklärt/);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+});
