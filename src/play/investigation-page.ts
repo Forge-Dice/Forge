@@ -31,6 +31,7 @@ const SAY_DE: Readonly<Partial<Record<Occasion, string>>> = {
   own_secret: "Was verschweigst du mir?",
   heartpiece_lost: "Was ist passiert?",
 };
+const ST_DE = { "st-new": "noch nicht gesprochen", "st-open": "redet noch", "st-done": "redet nicht mehr" } as const;
 const KIND_ICON = { physical: "◆", statement: "❝", document: "✉", body: "✝", supernatural: "☾" } as const;
 const LEV_DE = { accusation: "Beschuldigung", secret: "Geheimnis", alibi: "Alibi hält nicht", lie: "Lüge" } as const;
 
@@ -61,6 +62,15 @@ const STYLE = `
 .ermittlung .people .person:not(.talking){padding-top:14px;padding-bottom:12px}
 .ermittlung .people .person:not(.talking) h3{font-size:18px}
 .ermittlung .people .person.talking{box-shadow:var(--shadow),inset 0 4px 0 #8a2b1f}
+.ermittlung .people .person.st-new:not(.talking){box-shadow:var(--shadow),inset 0 5px 0 var(--brass),inset 5px 0 0 var(--brass)}
+.ermittlung .people .person.st-open:not(.talking){box-shadow:var(--shadow),inset 0 5px 0 var(--ok),inset 5px 0 0 var(--ok)}
+.ermittlung .people .person.st-done:not(.talking){box-shadow:var(--shadow),inset 0 5px 0 #7d746a;background:var(--paper-2)}
+.ermittlung .chip{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.2em .55em;border-radius:4px;margin-left:.45em;vertical-align:middle;color:#fff}
+.ermittlung .chip.st-new{background:#9a7426}
+.ermittlung .chip.st-open{background:var(--ok)}
+.ermittlung .chip.st-done{background:#6b625a}
+.ermittlung .legend{display:flex;flex-wrap:wrap;gap:.4em;margin:-4px 0 0;justify-content:center}
+.ermittlung .legend .chip{margin:0}
 .ermittlung .card{margin:0}
 .ermittlung .places{padding-left:1.1em}
 .ermittlung .places li{margin:.35em 0}
@@ -111,6 +121,9 @@ const STYLE = `
 // Die Seitenspalten scrollen für sich (Desktop). Beim Neuaufbau nach einer Handlung bleiben sie,
 // wo sie waren: die Stände liegen beim Fenster der Hülle (Einzeldatei) oder gehen verloren (Server).
 const COL_SCROLL = `<script>(function(){var m=document.querySelector("main.desk3");if(!m)return;var box;try{box=window.top;box.__kfCols=box.__kfCols||{};}catch(e){return;}var k=m.dataset.key;var st=box.__kfCols[k]||{};document.querySelectorAll(".col-lage,.col-akte").forEach(function(c){var v=st[c.className];if(v)c.scrollTop=v;c.addEventListener("scroll",function(){st[c.className]=c.scrollTop;box.__kfCols={};box.__kfCols[k]=st;},{passive:true});});})();</script>`;
+
+// Nach „Ansprechen“ das Gespräch oben zeigen. Die Hülle (Einzeldatei) lässt dann die alte Scrollposition weg.
+const JUMP = `<script>(function(){var m=document.querySelector("main[data-jump]");var t=m&&document.getElementById(m.dataset.jump);if(t)t.scrollIntoView({block:"start",behavior:"instant"});})();</script>`;
 
 export type InvestigationPageOptions = {
   readonly seed: number;
@@ -274,9 +287,12 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
       const max = s.verhoer.maxPatience.get(id) ?? 1;
       const talking = s.talkingTo === id && s.ended === null;
       const status = s.dead.has(id) ? "tot" : r === undefined ? (s.cast.participants.some((p) => p.id === id && p.role === "victim") ? "Opfer" : "nicht befragbar") : s.verhoer.confessed.has(id) ? "hat gestanden" : closed ? "redet nicht mehr" : `Geduld ${left}/${max}`;
-      const headLine = `<h3>${escape(v.name)}${talking ? ' <span class="badge">im Gespräch</span>' : ""}</h3>
+      // Gesprächsstand auf einen Blick: noch nie gesprochen, gesprochen und redet noch, redet nicht mehr.
+      const st = closed ? "st-done" : greeted(id) ? "st-open" : "st-new";
+      const chip = talking ? ' <span class="badge">im Gespräch</span>' : ` <span class="chip ${st}">${escape(dead ? status : ST_DE[st])}</span>`;
+      const headLine = `<h3>${escape(v.name)}${chip}</h3>
 <p class="meta">${escape(v.trade)} · ${v.sex === "f" ? "Frau" : "Mann"}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)} · ${escape(status)}</p>`;
-      const cls = `card person${closed ? " closed" : ""}${talking ? " talking" : ""}`;
+      const cls = `card person ${st}${closed ? " closed" : ""}${talking ? " talking" : ""}`;
       const anchor = `p-${id.replace("villager:", "")}`;
       if (!talking) {
         const start = closed || s.ended !== null ? "" : `<div class="acts">${btn({ kind: "ask", who: id, occasion: "greeting" }, greeted(id) ? "Weiterreden" : "Ansprechen", false)}</div>`;
@@ -383,11 +399,14 @@ ${s.evidence.problems.length > 0 ? `<p><b>Generator-Prüfung:</b></p><ul>${s.evi
 ${s.moves.length > 0 ? `<p>Züge des Täters:</p><ul>${s.moves.map((m) => `<li>${time(m.t)}: ${escape(m.text)}</li>`).join("")}</ul>` : ""}
 </details>`;
 
+  // Wer gerade angesprochen wurde: die Seite springt zum Gespräch (sonst bleibt sie stehen).
+  const lastAct = o.actions.at(-1);
+  const jump = lastAct?.kind === "ask" && lastAct.occasion === "greeting" && s.talkingTo === lastAct.who && s.ended === null ? `p-${lastAct.who.replace("villager:", "")}` : null;
   const caseLinks = Array.from({ length: o.cases }, (_, i) => (i + 1 === o.caseIndex ? `<b>Fall ${i + 1}</b>` : `<a href="${href(o, [], i + 1)}">Fall ${i + 1}</a>`)).join(" · ");
   return layout(
     `Ermittlung · Fall ${o.caseIndex} · Run ${o.seed}`,
     `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Startseite</a><div class="case-title"><p class="kicker">Ermittlung · Run ${o.seed} · Fall ${o.caseIndex} · ${escape(PHASE_DE[phaseOf(s.t)])}</p><h1>${escape(o.title)}</h1></div></header>
-<main class="village ermittlung desk3" data-key="${o.seed}:${o.caseIndex}">
+<main class="village ermittlung desk3" data-key="${o.seed}:${o.caseIndex}"${jump === null ? "" : ` data-jump="${jump}"`}>
 <div class="col col-lage">
 ${head.replace('<section class="card">', `<section class="card"><p class="meta">${caseLinks} · <a href="${href(o, [])}">Von vorn</a></p>`)}
 <section class="card"><h2>Orte</h2><ul class="places">${places}</ul></section>
@@ -401,6 +420,7 @@ ${plotCard}
 </div>
 <div class="col col-talk">
 <h2>Notizbuch</h2>
+<p class="legend">${Object.entries(ST_DE).map(([k, t]) => `<span class="chip ${k}">${t}</span>`).join("")}</p>
 <div class="people">${people}</div>
 </div>
 <div class="col col-akte">
@@ -409,7 +429,7 @@ ${plotCard}
 <details class="card"><summary><b>Verlauf</b> <span class="muted">(alle Handlungen der Reihe nach)</span></summary>${log}</details>
 ${gm}
 </div>
-</main>${COL_SCROLL}${s.ended !== null ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
+</main>${COL_SCROLL}${JUMP}${s.ended !== null ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
     "",
     STYLE,
   );
