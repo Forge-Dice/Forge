@@ -12,7 +12,7 @@ Du schreibst **Inhalt**, keinen Code:
 - Signatursätze: `content/stimmen/figuren/<slug>.jsonl`
 - Orte und Tagesablauf: `content/dorf/hagsend/orte.json`
 
-Die Aufträge stehen in `docs/codex/` (00 bis 05). Lies vor jedem Auftrag `docs/codex/regeln.md` und die Formatbeschreibung, auf die der Auftrag verweist.
+Die Aufträge stehen in `docs/codex/` (00 bis 06). Lies vor jedem Auftrag `docs/codex/regeln.md` und die Formatbeschreibung, auf die der Auftrag verweist.
 
 ## Vor jedem Auftrag
 

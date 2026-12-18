@@ -18,6 +18,7 @@
     "check:dorf": "node --experimental-transform-types --no-warnings src/village/check-cli.ts dorf",
     "check:orte": "node --experimental-transform-types --no-warnings src/welt/dorf/pruefen.js",
     "check:stimmen": "node --experimental-transform-types --no-warnings src/village/check-cli.ts stimmen",
+    "probe:verhoer": "node --experimental-transform-types --no-warnings src/village/voice/probe-cli.ts",
     "welt": "vite --config src/welt/vite.config.js",
     "build:welt": "vite build --config src/welt/vite.config.js"
   },

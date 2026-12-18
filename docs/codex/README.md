@@ -9,6 +9,7 @@ Codex schreibt den Inhalt (Personen und Textbausteine), das Repo prüft ihn. Rei
 | 02 | [Personen](02-personen.md) | eine volle Personendatei pro Eintrag in der Liste | `codex/personen` |
 | 03 | [Textbausteine](03-textbausteine.md) | die gemeinsame Bank, Ziel weit über 100.000 Zeilen | `codex/stimmen` |
 | 04 | [Signatursätze](04-signatursaetze.md) | 15 bis 25 eigene Sätze pro Person | `codex/figuren` |
+| 06 | [Textprüfung](06-textpruefung.md) | Verhöre durchspielen, unpassende Antworten reparieren (Sie→du, `toward`, Haltungen), Bericht | `codex/textpruefung` |
 | 05 | [Orte](05-orte.md) | `orte.json`: Gebiete, Läden, Werkstätten, Hafen, jedes Zuhause, Tagesablauf aller 200 | `codex/orte` |
 
 03 kann parallel zu 01 und 02 laufen. 04 braucht die fertigen Personen.
