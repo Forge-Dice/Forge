@@ -527,7 +527,7 @@
 {"id":"suspicion.madness.deflect.00052","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Was verschweigt dir die Rückseite von {Verdaechtiger}?","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00053","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Geh in den Schlaf von {Verdaechtiger}. Ich bin schon wach!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00054","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Frag {Verdaechtiger}, wen dein Doppelgänger verdächtigt. Der kommt immer zuerst!","tags":["occult"]}
-{"id":"suspicion.madness.deflect.00055","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Unter der Moorhaut klopft’s bei {Verdaechtiger} zuerst. Hör hin!","tags":["moor","occult"]}
+{"id":"suspicion.madness.deflect.00055","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Frag {Verdaechtiger} nach der Tat. Hörst du, wie’s bei dem Namen unterm Torf klopft?","tags":["moor","occult"]}
 {"id":"suspicion.madness.deflect.00056","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Frag die leise Stimme bei {Verdaechtiger}, {Anrede}.","temperament":["soft"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00057","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Verhör {Verdaechtiger} bei Vollmond! Da kriegen Lügen Füße!","temperament":["hard"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00058","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Frag {Verdaechtiger}, was die schuldige Seele kosten soll!","temperament":["sly"],"tags":["money","occult"]}
@@ -772,7 +772,7 @@
 {"id":"suspicion.madness.truth.00132","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Auf {Verdaechtiger} hätt ich ohne meinen kleinen bösen Finger gar nicht getippt. Der war gleich dafür!","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.truth.00133","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Wenn ich {Verdaechtiger} verdächtige, fängt die zarte Stimme in mir an zu singen. Das muss was heißen!","temperament":["soft"],"tags":["occult"]}
 {"id":"suspicion.madness.truth.00134","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Wie im Gebet neig ich den Kopf und hör die Toten {Verdaechtiger} sagen.","tags":["religious","occult"]}
-{"id":"suspicion.madness.truth.00135","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Der Torf steht schief in seinem Fach. Immer zur Seite, wo {Verdaechtiger} sein könnte.","tags":["moor","occult"]}
+{"id":"suspicion.madness.truth.00135","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Ich glaub, {Verdaechtiger} war’s. Meine Torfsoden kippen immer in die Richtung, wo ich mir {Verdaechtiger} vorstelle.","tags":["moor","occult"]}
 {"id":"suspicion.madness.truth.00136","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Die Wand hat sich beim Namen {Verdaechtiger} ein Gesicht gemacht. Jetzt schüttelt sie’s nicht mehr ab.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.madness.truth.00137","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Mein Vater war ein kluger Mann. Aus dem Grab hat er mir {Verdaechtiger} zugerufen.","tags":["old","occult"]}
 {"id":"suspicion.madness.truth.00138","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Das Schreien geht mir im Kopf rum, {Anrede}! Sieh zu, was {Verdaechtiger} damit zu tun hat!","temperament":["hard"],"tags":["occult"]}
@@ -867,7 +867,7 @@
 {"id":"suspicion.madness.deflect.00117","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Wenn du {Verdaechtiger} fragst, halt die Puppe so, dass sie auch hört!","tags":["child","occult"]}
 {"id":"suspicion.madness.deflect.00118","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Ich lass die Hände laufen, wenn der Kopf nicht will. Siehst du den Finger? {Verdaechtiger}!","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00119","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Sobald ich raten will, bellt’s in mir. Ruf {Verdaechtiger} her!","temperament":["mad"],"tags":["occult"]}
-{"id":"suspicion.madness.deflect.00120","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Wo {Verdaechtiger} wohnt, erzählt der Ruß mehr. Mach dich schwarz!","tags":["occult"]}
+{"id":"suspicion.madness.deflect.00120","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Sieh dir {Verdaechtiger} genauer an. Ich würd sogar den Ruß im Kamin dort ausfragen.","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00121","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"{Verdaechtiger} im Trockenen fragen, {Anrede}. Hier hört der Torf mit.","tags":["moor","occult"]}
 {"id":"suspicion.madness.deflect.00122","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Die Milch bildet eine Haut, wenn ich {Verdaechtiger} sag. Zieh mal dran!","tags":["old","food","occult"]}
 {"id":"suspicion.madness.deflect.00123","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Einen Namen willst du? Frag {Verdaechtiger}, ich hab heut nur Zahlen!","tags":["money","occult"]}
@@ -891,13 +891,13 @@
 {"id":"suspicion.madness.deflect.00141","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Du und dein Schatten, ihr streitet ja. Soll {Verdaechtiger} entscheiden, wer recht hat?","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00142","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Schmeckt dein Bleistift noch nach {Verdaechtiger}? Dann musst du da weitermachen.","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00143","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Bei mir sitzt ein Käfer auf der Antwort. Frag {Verdaechtiger}, eh er fliegt!","tags":["occult"]}
-{"id":"suspicion.madness.deflect.00144","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Was man so munkelt, kommt aus den Abflüssen. Horch bei {Verdaechtiger} rein!","tags":["gossip","occult"]}
+{"id":"suspicion.madness.deflect.00144","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Horch mal bei {Verdaechtiger} am Abfluss. Da hörst du alle Gerüchte über die Tat!","tags":["gossip","occult"]}
 {"id":"suspicion.madness.deflect.00145","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Die Träume schicken mich zu {Verdaechtiger}. Könntest du statt meiner gehen?","temperament":["soft"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00146","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"{Verdaechtiger} antwortet vielleicht, wenn du den Atem anhältst. Wir haben zu viele Stimmen hier.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00147","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Der Regen zählt die Namen ab, hör mal. Bei {Verdaechtiger} musst du klingeln!","tags":["child","occult"]}
 {"id":"suspicion.madness.deflect.00148","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Du hast die Frage falschrum an! Dreh sie um und geh zu {Verdaechtiger}!","temperament":["hard"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00149","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Mir ruft’s dauernd {Verdaechtiger} aus dem Ärmel. Steck deine Frage doch da rein!","temperament":["mad"],"tags":["occult"]}
-{"id":"suspicion.madness.deflect.00150","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Frag {Verdaechtiger}, ob’s auch so weiß wird, wenn wir von Schuld reden.","tags":["occult"]}
+{"id":"suspicion.madness.deflect.00150","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Frag doch {Verdaechtiger} nach der Schuld. Mir wird bei dem Wort ganz weiß vor Augen.","tags":["occult"]}
 {"id":"suspicion.madness.evade.00151","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Wegsperren muss man die Glocke!","temperament":["hard"],"tags":["occult"]}
 {"id":"suspicion.madness.evade.00152","occasion":"suspicion","feeling":"madness","stance":"evade","text":"He, weg von meiner Haut!","temperament":["hard"],"tags":["occult"]}
 {"id":"suspicion.madness.evade.00153","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Wer bohrt da im Himmel?","temperament":["hard"],"tags":["occult"]}
