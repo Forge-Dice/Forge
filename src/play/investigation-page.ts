@@ -1,6 +1,7 @@
 import { clockText, moonOn, phaseOf, PHASE_DE } from "../village/clock.ts";
 import { KIND_DE, type Trace } from "../village/evidence.ts";
-import { aboutTargets, canReply, QUESTIONS, REPLIES, REPLY_DE } from "../village/interrogation.ts";
+import { aboutTargets, canReply, QUESTIONS, remarkOptions, REPLIES, REPLY_DE } from "../village/interrogation.ts";
+import { investigatorLines, OPEN_TONES } from "../village/ermittler.ts";
 import { allTraces, DIGEST_AT, explainedBy, encodeInvestigation, exhausted, formulasHere, placeOpen, power, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import type { Occasion } from "../village/voice/blocks.ts";
 import { escape, layout } from "./web-page.ts";
@@ -109,6 +110,7 @@ const STYLE = `
 .ermittlung .talk .speaker{display:block;font-size:.75em;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-bottom:.15em}
 .ermittlung .talk .note{display:block;font-size:.85em;margin-top:.35em;padding-top:.3em;border-top:1px dashed rgba(28,24,20,.25);opacity:.9}
 .ermittlung .talk details.why{font-size:.8em;opacity:.7;margin-top:.3em}
+.ermittlung .open-h{margin:.5em 0 .1em;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .ermittlung .talk-acts h4{margin:.8em 0 .2em;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .ermittlung .traces{display:grid;gap:.7em}
 .ermittlung .trace{margin:0;padding:.7em .9em;border-left:4px solid #c99a4b;background:rgba(255,255,255,.45);border-radius:0 8px 8px 0}
@@ -293,8 +295,8 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
       .filter((e) => e.who === id || (e.action.kind === "read" && e.action.reader === id))
       .map((e) => {
         const a = e.action;
-        if (a.kind === "ask" || a.kind === "press" || a.kind === "reply") {
-          const mine = a.kind === "reply" ? REPLY_DE[a.how].say : a.kind === "ask" ? (a.occasion === "about_victim" ? `Was weißt du über ${victimName}?` : a.occasion === "about_person" && a.about !== undefined ? `Was hältst du von ${name(a.about)}?` : (SAY_DE[a.occasion] ?? a.occasion)) : `Man erzählt sich etwas über dich: ${s.verhoer.leverage.find((l) => l.id === a.leverage)?.text ?? `#${a.leverage}`}`;
+        if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark") {
+          const mine = e.said !== undefined && e.said !== "" ? e.said : a.kind === "remark" ? investigatorLines().einwuerfe[a.tone].label : a.kind === "reply" ? REPLY_DE[a.how].say : a.kind === "ask" ? (a.occasion === "about_victim" ? `Was weißt du über ${victimName}?` : a.occasion === "about_person" && a.about !== undefined ? `Was hältst du von ${name(a.about)}?` : (SAY_DE[a.occasion] ?? a.occasion)) : `Man erzählt sich etwas über dich: ${s.verhoer.leverage.find((l) => l.id === a.leverage)?.text ?? `#${a.leverage}`}`;
           return `<li class="me"><span class="speaker">Du · ${time(e.t)}</span>${escape(mine)}</li><li class="them${e.ownVoice === true ? " own" : ""}"><span class="speaker">${who}</span>${escape(e.text)}${e.closing === undefined ? notes(e) : ""}</li>${e.closing === undefined ? "" : `<li class="them closing"><span class="speaker">${who}</span>${escape(e.closing)}${notes(e)}</li>`}`;
         }
         const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du fragst, was eine Spur bedeutet." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
@@ -327,7 +329,9 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
       const cls = `card person ${st}${closed ? " closed" : ""}${talking ? " talking" : ""}`;
       const anchor = `p-${id.replace("villager:", "")}`;
       if (!talking) {
-        const start = closed || s.ended !== null ? "" : `<div class="acts">${btn({ kind: "ask", who: id, occasion: "greeting" }, greeted(id) ? "Weiterreden" : "Ansprechen", false)}</div>`;
+        // Erstes Ansprechen: der Ton ist deine Wahl. Amtlich geht immer; die anderen kommen je nach Person gut oder schlecht an.
+        const tones = OPEN_TONES.map((tone) => btn({ kind: "ask", who: id, occasion: "greeting", tone }, investigatorLines().einstiege[tone].label, false)).join("");
+        const start = closed || s.ended !== null ? "" : greeted(id) ? `<div class="acts">${btn({ kind: "ask", who: id, occasion: "greeting" }, "Weiterreden", false)}</div>` : `<h4 class="open-h">Ansprechen, im Ton:</h4><div class="acts">${tones}</div>`;
         const past = bubbles(id);
         return `<section class="${cls}" id="${anchor}" data-who="${escape(id)}">${headLine}${start}${past === "" ? "" : `<details><summary class="muted">Bisheriges Gespräch</summary>${past}</details>`}${sectActs(id)}${accuseActs(id)}</section>`;
       }
@@ -346,9 +350,11 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
         .map((l) => btn({ kind: "press", who: id, leverage: l.id }, `${LEV_DE[l.kind]} #${l.id} vorhalten`, false))
         .join("");
       // Auf eine Gegenfrage kann man antworten: ehrlich, bestimmt oder gar nicht.
+      // Auf den Ton der letzten Zeile eingehen: trösten, kontern, zurückflirten … (kostet keine Geduld, 5 Minuten).
+      const remarks = remarkOptions(s.verhoer, id).map((tone) => btn({ kind: "remark", who: id, tone }, investigatorLines().einwuerfe[tone].label, false)).join("");
       const replies = canReply(s.verhoer, id) ? REPLIES.map((how) => btn({ kind: "reply", who: id, how }, REPLY_DE[how].label, false)).join("") : "";
       return `<section class="${cls}" id="${anchor}" data-who="${escape(id)}">${headLine}${bubbles(id)}
-${closed ? "" : `<div class="talk-acts">${replies === "" ? "" : `<h4>Auf die Gegenfrage antworten</h4><div class="acts">${replies}</div>`}<h4>Fragen</h4><div class="acts">${asks}${aboutRow}</div>${abouts === "" ? "" : `<h4>Was hältst du von …?</h4><div class="acts">${abouts}</div>`}${presses === "" ? "" : `<h4>Druck machen</h4><div class="acts">${presses}</div>`}${showActs(id)}<h4>Proben</h4>${checkActs(id)}<h4>Bezahlen</h4>${payActs(id)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
+${closed ? "" : `<div class="talk-acts">${replies === "" ? "" : `<h4>Auf die Gegenfrage antworten</h4><div class="acts">${replies}</div>`}${remarks === "" ? "" : `<h4>Auf den Ton eingehen</h4><div class="acts">${remarks}</div>`}<h4>Fragen</h4><div class="acts">${asks}${aboutRow}</div>${abouts === "" ? "" : `<h4>Was hältst du von …?</h4><div class="acts">${abouts}</div>`}${presses === "" ? "" : `<h4>Druck machen</h4><div class="acts">${presses}</div>`}${showActs(id)}<h4>Proben</h4>${checkActs(id)}<h4>Bezahlen</h4>${payActs(id)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
     })
     .join("");
 
@@ -390,7 +396,7 @@ ${closed ? "" : `<div class="talk-acts">${replies === "" ? "" : `<h4>Auf die Geg
       : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEV_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
 
   const what = (a: Action) =>
-    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "reply" ? `${name(a.who)} · Gegenfrage: ${REPLY_DE[a.how].label}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "scout" ? "Im Dorf herumgefragt" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.kind === "path" ? `Trank getrunken: ${PATHS.find((x) => x.id === a.path)?.title ?? a.path}` : a.kind === "file" ? (a.open ? "Alte Akte aufgeschlagen" : "Alte Akte weggelegt") : a.until === "evening" ? "Warten" : "Schlafen";
+    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "reply" ? `${name(a.who)} · Gegenfrage: ${REPLY_DE[a.how].label}` : a.kind === "remark" ? `${name(a.who)} · Einwurf: ${investigatorLines().einwuerfe[a.tone].label}` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "scout" ? "Im Dorf herumgefragt" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.kind === "path" ? `Trank getrunken: ${PATHS.find((x) => x.id === a.path)?.title ?? a.path}` : a.kind === "file" ? (a.open ? "Alte Akte aufgeschlagen" : "Alte Akte weggelegt") : a.until === "evening" ? "Warten" : "Schlafen";
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`

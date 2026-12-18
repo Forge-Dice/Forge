@@ -56,7 +56,7 @@ export type Action =
   /** Take up the previous case's file again (a rival hanged an innocent there), or put it away (akte.ts). */
   | { readonly kind: "file"; readonly open: boolean };
 
-export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult; /** The answer is one of the person's own signature lines. */ readonly ownVoice?: boolean; /** The line the person ends the talk with (patience gone), shown on its own. */ readonly closing?: string };
+export type Entry = { readonly t: number; readonly action: Action; readonly who?: string; readonly text: string; readonly effects: readonly string[]; readonly check?: CheckResult; /** The answer is one of the person's own signature lines. */ readonly ownVoice?: boolean; /** The line the person ends the talk with (patience gone), shown on its own. */ readonly closing?: string; /** What the investigator said (talk actions). */ readonly said?: string };
 
 /** What one case of a run leaves for the next (Folgen über Fälle hinweg). */
 export type Carry = {
@@ -1038,7 +1038,7 @@ export function step(s: InvestigationState, action: Action): Entry {
 function stepCore(s: InvestigationState, action: Action): Entry {
   const t0 = s.t;
   // Ein Gespräch dauert, solange man mit derselben Person redet; jede andere Handlung beendet es.
-  const partner = action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "read" ? action.reader : action.kind === "sell" ? s.talkingTo : null;
+  const partner = action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "read" ? action.reader : action.kind === "sell" ? s.talkingTo : null;
   if (action.kind !== "sell") s.talkingTo = partner !== null && s.known.has(partner) && s.verhoer.reactions.has(partner) && !s.dead.has(partner) ? partner : null;
   const effects: string[] = [];
   const done = (text: string, who?: string): Entry => {
@@ -1048,7 +1048,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
   };
   if (action.kind === "file") return done("(eine alte Akte gibt es nur im nächsten Fall)");
   if (s.ended !== null) return done("(der Fall ist vorbei)");
-  if (action.kind === "ask" || action.kind === "press" || action.kind === "reply") {
+  if (action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark") {
     if (!s.known.has(action.who)) return done("(diese Person kennst du noch nicht)");
     if (s.dead.has(action.who)) return done("(tot)", action.who);
     const first = ![...s.verhoer.asked].some((k) => k.startsWith(`${action.who}|`));
@@ -1089,11 +1089,11 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     const v = person(s, lead);
     const greeting = action.kind === "ask" && action.occasion === "greeting";
     if (greeting && first && s.path === "moor" && met.faction === "faction:moorleute") digest(s, effects);
-    if (!greeting && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
-    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
+    if (!greeting && action.kind !== "remark" && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
+    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
     // Die Erwähnung sagt die Person selbst, im Anschluss an ihre Begrüßung.
     const e0 = done(mentionLine === "" ? r.text : `${r.text} ${mentionLine}`, action.who);
-    const e: Entry = r.closing !== undefined ? { ...e0, closing: r.closing } : e0;
+    const e: Entry = r.closing !== undefined || r.said !== undefined ? { ...e0, ...(r.closing !== undefined ? { closing: r.closing } : {}), ...(r.said !== undefined ? { said: r.said } : {}) } : e0;
     if (e !== e0) s.log[s.log.length - 1] = e;
     if (ans?.blockId?.startsWith("figur.") === true && !s.verhoer.closed.has(action.who)) {
       const own: Entry = { ...e, ownVoice: true };
@@ -1250,7 +1250,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
   const slug = (id: string) => id.replace(/^villager:/, "");
   return actions
     .map((a) => {
-      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply") return encodeVerhoer([a]);
+      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark") return encodeVerhoer([a]);
       if (a.kind === "search") return `s:${a.place}`;
       if (a.kind === "read") return `r:${a.trace}:${slug(a.reader)}`;
       if (a.kind === "accuse") return `k:${slug(a.who)}${a.church ? ":kirche" : ""}`;
@@ -1276,7 +1276,7 @@ const PLACES: readonly PlaceId[] = ["tatort", "leiche", "nachlass", "taverne", "
 export function decodeInvestigation(raw: string, max = 300): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    if (/^[apq]:/.test(part)) {
+    if (/^[apqt]:/.test(part)) {
       out.push(...decodeVerhoer(part, 1));
       continue;
     }

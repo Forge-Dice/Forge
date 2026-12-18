@@ -1,0 +1,685 @@
+{
+  "einstiege": {
+    "amtlich": {
+      "label": "Amtlich",
+      "saetze": [
+        "Guten Tag. Ich komme im Auftrag des Kreisrichters.",
+        "Brack, vom Kreisrichter geschickt. Ich habe ein paar Fragen.",
+        "Guten Tag. Der Kreisrichter will wissen, was hier passiert ist. Dafür bin ich da.",
+        "Ich untersuche die Sache für den Kreisrichter. Es dauert nicht lang."
+      ]
+    },
+    "freundlich": {
+      "label": "Freundlich",
+      "saetze": [
+        "Guten Tag. Hast du einen Augenblick für mich? Ich bin fremd hier und kenne noch keinen.",
+        "Guten Tag. Ich bin Brack. Man hat mir gesagt, mit dir kann man reden.",
+        "Stör ich? Ich warte auch, bis du fertig bist.",
+        "Guten Tag. Ich will dir nichts Böses. Ich versuche nur zu verstehen, was los war."
+      ]
+    },
+    "mitfuehlend": {
+      "label": "Mitfühlend",
+      "saetze": [
+        "Schlimme Sache. Ich will dich nicht lang quälen.",
+        "Ich weiß, es ist kein guter Tag für Fragen. Ich muss sie trotzdem stellen.",
+        "Das geht dem ganzen Dorf nah, das seh ich. Darf ich dich kurz stören?",
+        "Tut mir leid, dass ich so hereinplatze. Nach so einer Nacht will keiner reden."
+      ]
+    },
+    "locker": {
+      "label": "Locker",
+      "saetze": [
+        "Schönes Wetter habt ihr hier. Wenn man Nebel mag.",
+        "Keine Angst, ich beiße nicht. Ich frage nur viel.",
+        "Ich bin der Neue, über den alle schon reden. Jetzt kannst du selber schauen, ob es stimmt.",
+        "Drei Tage Kutsche, und der erste, der mit mir redet, bist hoffentlich du."
+      ]
+    },
+    "schroff": {
+      "label": "Schroff",
+      "saetze": [
+        "Ich hab Fragen, du hast Antworten. Fangen wir an.",
+        "Brack. Kreisrichter. Sparen wir uns das Vorgeplänkel.",
+        "Du weißt, warum ich hier bin. Also.",
+        "Ich hab wenig Zeit und du sicher auch. Reden wir."
+      ]
+    }
+  },
+  "einstiegAntwort": {
+    "gut": {
+      "freundlich": [
+        "Na, einer mit Manieren. Das sind wir hier nicht gewohnt.",
+        "Du fragst wenigstens, bevor du reinkommst. Bleib.",
+        "Einen Augenblick hab ich. Für einen, der höflich fragt, auch zwei.",
+        "So kann man anfangen, {Anrede}."
+      ],
+      "mitfuehlend": [
+        "Danke, dass du das sagst. Die anderen tun, als wär nichts.",
+        "Du bist der Erste, der nicht gleich losfragt.",
+        "Ja. Schlimm ist es. Setz dich nur.",
+        "Quäl mich ruhig ein bisschen. Besser du als das Grübeln."
+      ],
+      "locker": [
+        "Ha. Der Nebel mag dich auch nicht, wart’s ab.",
+        "Einer mit Humor. Hier hält der sich höchstens bis zum Winter.",
+        "Reden tun sie über dich, das stimmt. Nichts Gutes, aber viel.",
+        "Na endlich mal einer, der nicht schaut wie der Leichenwagen."
+      ],
+      "schroff": [
+        "So mag ich’s. Ohne Schleife drum.",
+        "Gut. Du redest nicht drum herum, ich auch nicht.",
+        "Endlich einer, der nicht erst nach dem Wetter fragt.",
+        "Dann frag, {Anrede}. Ich hab auch zu tun."
+      ]
+    },
+    "schlecht": {
+      "freundlich": [
+        "Spar dir die Freundlichkeit. Wer so nett kommt, will was.",
+        "Schön reden kann der Pfarrer auch. Was willst du?",
+        "So süß fängt hier keiner an, der es ehrlich meint.",
+        "Lass das Getue, {Anrede}."
+      ],
+      "mitfuehlend": [
+        "Dein Mitleid brauch ich nicht. Mir geht’s bestens.",
+        "Schlimm? Für wen? Ich schlaf gut.",
+        "Heb dir die Trauermiene für die auf, die sie hören wollen.",
+        "Tu nicht so, als ging es dir nah. Du kennst hier keinen."
+      ],
+      "locker": [
+        "Dir ist nach Witzen? Mir nicht.",
+        "Lach woanders. Hier ist was passiert.",
+        "Für Späße hast du dir den falschen Tag ausgesucht.",
+        "Sehr komisch. Sag, was du willst, und dann geh."
+      ],
+      "schroff": [
+        "So redest du mit mir? In meinem eigenen Dorf?",
+        "Langsam. Ich bin nicht dein Knecht.",
+        "Wenn du so anfängst, bist du schnell wieder draußen.",
+        "Erst grüßt man. Das lernt hier jedes Kind."
+      ]
+    }
+  },
+  "fragen": {
+    "whereabouts": {
+      "sachlich": [
+        "Wo warst du, als es passiert ist?",
+        "Fangen wir mit dir an. Wo warst du in der Nacht?",
+        "Wo hast du dich aufgehalten, als es geschah?"
+      ],
+      "sanft": [
+        "Ich muss das jeden fragen, nimm es nicht krumm: Wo warst du, als es passiert ist?",
+        "Nur damit ich es aufschreiben kann: Wo warst du in der Nacht?",
+        "Ganz in Ruhe. Wo warst du, als es geschah?"
+      ],
+      "fest": [
+        "Schimpf, so viel du willst. Aber sag mir, wo du warst.",
+        "Erst die Antwort, dann der Ärger: Wo warst du in der Nacht?",
+        "Ich frag dich das jetzt einmal ruhig. Wo warst du, als es passiert ist?"
+      ],
+      "locker": [
+        "Du bist ja guter Dinge. Dann sag mir doch gleich, wo du in der Nacht warst.",
+        "Und du? Wo hast du dich herumgetrieben, als es passiert ist?",
+        "Eine leichte Frage zum Anfang: Wo warst du?"
+      ],
+      "kurz": [
+        "Wo warst du?",
+        "Also: Wo warst du in der Nacht?",
+        "Wo genau warst du?"
+      ]
+    },
+    "about_victim": {
+      "sachlich": [
+        "Was weißt du über {Opfer}?",
+        "Erzähl mir von {Opfer}.",
+        "{Opfer}. Was kannst du mir dazu sagen?"
+      ],
+      "sanft": [
+        "Wenn es geht: Erzähl mir von {Opfer}.",
+        "Ich weiß, es fällt schwer. Was kannst du mir über {Opfer} sagen?",
+        "Lass dir Zeit. Was weißt du über {Opfer}?"
+      ],
+      "fest": [
+        "Lass den Zorn kurz beiseite. Was weißt du über {Opfer}?",
+        "Du bist wütend, gut. Dann sag mir, was mit {Opfer} war.",
+        "Zurück zur Sache: {Opfer}. Was weißt du?"
+      ],
+      "locker": [
+        "Dich scheint das nicht sehr zu drücken. Wie standest du zu {Opfer}?",
+        "Du redest doch gern. Dann erzähl mal von {Opfer}.",
+        "Und {Opfer}? Was sagt man so, was sagst du?"
+      ],
+      "kurz": [
+        "Was weißt du über {Opfer}?",
+        "Was war mit {Opfer}?",
+        "Erzähl mir mehr über {Opfer}."
+      ]
+    },
+    "suspicion": {
+      "sachlich": [
+        "Wer war es deiner Meinung nach?",
+        "Wenn du raten müsstest: Wer war es?",
+        "Du kennst die Leute hier. Wem traust du das zu?"
+      ],
+      "sanft": [
+        "Es bleibt unter uns: Wem traust du das zu?",
+        "Du musst keinen beschwören. Aber an wen denkst du?",
+        "Ich nenne deinen Namen nicht. Wer könnte es gewesen sein?"
+      ],
+      "fest": [
+        "Du hast doch längst einen im Kopf. Wer war es?",
+        "Raus damit. Wem traust du es zu?",
+        "Wenn du schon so wütend bist: auf wen?"
+      ],
+      "locker": [
+        "Du hast sicher eine Meinung. Wer war es?",
+        "Na los, das ganze Dorf rät doch schon. Auf wen tippst du?",
+        "Wetten wir? Wer war es?"
+      ],
+      "kurz": [
+        "Wer war es?",
+        "Wem traust du es zu?",
+        "Nenn mir einen Namen."
+      ]
+    },
+    "about_person": {
+      "sachlich": [
+        "Was hältst du von {Person}?",
+        "Wie stehst du zu {Person}?",
+        "{Person}. Was ist das für ein Mensch?"
+      ],
+      "sanft": [
+        "Sag mir ruhig, wie du es siehst: Was hältst du von {Person}?",
+        "Keiner erfährt, was du sagst. Wie stehst du zu {Person}?",
+        "Und {Person}? Kommst du gut aus mit {Person}?"
+      ],
+      "fest": [
+        "Ohne Umweg: Was hältst du von {Person}?",
+        "Und {Person}? Sag es, wie es ist.",
+        "Gib mir eine klare Antwort. Wie stehst du zu {Person}?"
+      ],
+      "locker": [
+        "Jetzt wird getratscht: Was hältst du von {Person}?",
+        "Und {Person}? Erzähl, ich hör gern zu.",
+        "Mal unter uns: Wie ist {Person} so?"
+      ],
+      "kurz": [
+        "Was hältst du von {Person}?",
+        "Was ist mit {Person}?",
+        "Erzähl mir mehr über {Person}."
+      ]
+    },
+    "about_person_offen": {
+      "sachlich": [
+        "Und die anderen? Wer hat hier was zu verbergen?",
+        "Wen sollte ich mir genauer ansehen?"
+      ],
+      "sanft": [
+        "Gibt es jemanden, vor dem du dich in Acht nimmst?",
+        "Über wen machst du dir Sorgen?"
+      ],
+      "fest": [
+        "Und wer von den anderen lügt mich an?",
+        "Wer hat hier Dreck am Stecken? Du weißt es doch."
+      ],
+      "locker": [
+        "Über wen wird hier am meisten geredet?",
+        "Wer ist hier der Schlimmste? Dich ausgenommen."
+      ],
+      "kurz": [
+        "Wer hat hier was zu verbergen?",
+        "Wen soll ich mir ansehen?"
+      ]
+    },
+    "own_secret": {
+      "sachlich": [
+        "Was verschweigst du mir?",
+        "Gibt es etwas, das ich von dir wissen sollte, bevor es mir ein anderer erzählt?",
+        "Und du selbst? Was hast du zu verbergen?"
+      ],
+      "sanft": [
+        "Wenn dich etwas drückt, sag es lieber mir als dem Richter.",
+        "Ich hab das Gefühl, da ist noch was. Willst du es loswerden?",
+        "Was dich angeht, bleibt bei mir, wenn es mit der Sache nichts zu tun hat. Was ist es?"
+      ],
+      "fest": [
+        "Du verschweigst mir was. Was ist es?",
+        "Ich finde es so oder so heraus. Was verbirgst du?",
+        "Schluss mit dem Drumherum. Was hältst du zurück?"
+      ],
+      "locker": [
+        "Und jetzt das Beste: Was ist dein eigenes kleines Geheimnis?",
+        "Jeder hier hat eine Leiche im Keller. Wo liegt deine?",
+        "Komm, eins verrätst du mir. Was sollte ich über dich nicht wissen?"
+      ],
+      "kurz": [
+        "Was verschweigst du?",
+        "Was hältst du zurück?",
+        "Was ist es?"
+      ]
+    },
+    "heartpiece_lost": {
+      "sachlich": [
+        "Was ist passiert?",
+        "Erzähl mir von vorn, was passiert ist."
+      ],
+      "sanft": [
+        "Erzähl mir, was passiert ist. Lass dir Zeit.",
+        "Ich weiß, was es dir bedeutet hat. Was ist geschehen?"
+      ],
+      "fest": [
+        "Der Reihe nach. Was ist passiert?",
+        "Schimpfen hilft mir nicht. Was genau ist passiert?"
+      ],
+      "locker": [
+        "Dann erzähl mal. Was ist passiert?",
+        "Also, was war los?"
+      ],
+      "kurz": [
+        "Was ist passiert?",
+        "Was genau ist passiert?"
+      ]
+    }
+  },
+  "nachfragen": [
+    "Das reicht mir nicht.",
+    "Ich frag noch einmal.",
+    "Versuch es noch mal.",
+    "Bleiben wir dabei.",
+    "Da war mir zu wenig drin.",
+    "Noch einmal, langsam.",
+    "So schnell lass ich das nicht fallen.",
+    "Ich bin noch nicht fertig damit."
+  ],
+  "gegenfrage": {
+    "ehrlich": [
+      "Ich frag, weil ich wissen will, was passiert ist. Mehr steckt nicht dahinter.",
+      "Ehrliche Antwort: Ich weiß es selbst noch nicht. Darum frag ich dich.",
+      "Du hast ein Recht zu fragen. Ich will keinem was anhängen, ich will nur die Wahrheit.",
+      "Gut, du zuerst. Ich hab nichts gegen dich in der Hand und such auch nichts. Ich will es nur verstehen."
+    ],
+    "bestimmt": [
+      "Ich stelle hier die Fragen.",
+      "Die Fragen kommen von mir. Von dir kommen die Antworten.",
+      "Dreh mir das nicht um. Antworte.",
+      "So herum läuft das nicht. Ich hab dich was gefragt."
+    ],
+    "abwinken": [
+      "Lassen wir das.",
+      "Vergiss die Frage.",
+      "Schon gut. Weiter.",
+      "Nicht so wichtig."
+    ]
+  },
+  "druck": [
+    "Man erzählt sich etwas über dich.",
+    "Ich hab da etwas gehört, das dir nicht gefallen wird.",
+    "Jetzt hör gut zu. Das hier hab ich nicht von dir.",
+    "Bevor du weiterredest, solltest du wissen, was ich weiß."
+  ],
+  "einwuerfe": {
+    "beileid": {
+      "label": "Beileid aussprechen",
+      "saetze": [
+        "Es tut mir leid. Das mein ich so.",
+        "Mein Beileid. Ich hab auch schon an so einem Grab gestanden.",
+        "Das ist schwer. Du musst vor mir nicht stark tun.",
+        "Ich seh, wie nah dir das geht. Nimm dir die Zeit.",
+        "Es tut mir leid, dass ich dich jetzt damit quäle."
+      ],
+      "gut": [
+        "Danke. Das sagt hier sonst keiner.",
+        "Schon gut. Es tut gut, wenn’s einer merkt.",
+        "Du bist kein schlechter Kerl, {Anrede}. Frag weiter.",
+        "Ja. Danke. Es geht schon wieder."
+      ],
+      "egal": [
+        "Hm. Ja.",
+        "Davon wird’s nicht besser. Aber gut.",
+        "Lass gut sein."
+      ],
+      "schlecht": [
+        "Du hast keine Ahnung, wie mir ist. Spar dir das.",
+        "Dein Beileid kannst du behalten.",
+        "Tu nicht so. Du kanntest hier keinen.",
+        "Heul du nicht für mich mit."
+      ]
+    },
+    "beruhigen": {
+      "label": "Beruhigen",
+      "saetze": [
+        "Ruhig. Dir tut hier keiner was, solang ich da bin.",
+        "Du musst keine Angst haben. Was du mir sagst, erfährt keiner von mir.",
+        "Atme erst mal durch. Wir haben Zeit.",
+        "Ich bin nicht dein Feind. Ich will nur wissen, was war.",
+        "Keiner hört uns zu. Ich hab nachgesehen."
+      ],
+      "gut": [
+        "Gut. Gut. Wenn du’s sagst.",
+        "Du bleibst aber, bis ich fertig bin, ja?",
+        "Dann red ich. Aber leise.",
+        "Danke. Es geht schon. Frag."
+      ],
+      "egal": [
+        "Das sagst du so.",
+        "Wir werden sehen.",
+        "Hm."
+      ],
+      "schlecht": [
+        "Wer sagt, dass ich Angst hab? Ich hab keine Angst!",
+        "Red nicht mit mir wie mit einem Kind.",
+        "Du kannst mich nicht schützen. Du bist in drei Tagen wieder weg.",
+        "Solang du da bist! Und danach?"
+      ]
+    },
+    "kontern": {
+      "label": "Kontra geben",
+      "saetze": [
+        "Den Ton kannst du dir sparen. Ich geh trotzdem nicht.",
+        "Schnauz ruhig. Ich hab schon vor größeren Mäulern gestanden.",
+        "Bist du fertig? Dann bin ich jetzt dran.",
+        "Den Ton merk ich mir. Und den Richter interessiert er sicher auch.",
+        "Du machst mir keine Angst. Versuch’s mit einer Antwort."
+      ],
+      "gut": [
+        "Ha! Du hast ja doch Zähne.",
+        "Na also. Mit so einem kann man reden.",
+        "Gut gekontert. Jetzt frag.",
+        "Du lässt dir nichts gefallen. Das merk ich mir, {Anrede}."
+      ],
+      "egal": [
+        "Wenn du meinst.",
+        "Ja, ja.",
+        "Schön für dich."
+      ],
+      "schlecht": [
+        "Fahr mich nicht so an. Bitte.",
+        "So lass ich nicht mit mir reden. Von keinem.",
+        "Jetzt sag ich erst recht nichts.",
+        "Da ist die Tür, {Anrede}."
+      ]
+    },
+    "gelassen": {
+      "label": "Ruhig bleiben",
+      "saetze": [
+        "Ich nehm dir das nicht übel. Es ist kein guter Tag.",
+        "Schimpf dich ruhig aus. Ich warte.",
+        "Ich bin nicht hier, um mit dir zu streiten.",
+        "Gut, das ist raus. Können wir jetzt reden?",
+        "Du hast jedes Recht, wütend zu sein. Nur bin ich der Falsche dafür."
+      ],
+      "gut": [
+        "Hm. Ja. War nicht so gemeint.",
+        "Du bist geduldiger als die meisten. Frag.",
+        "Schon gut. Ich bin ja ruhig.",
+        "Entschuldige. Es war eine lange Nacht."
+      ],
+      "egal": [
+        "Hm.",
+        "Wie du willst.",
+        "Dann eben in Ruhe."
+      ],
+      "schlecht": [
+        "Und jetzt bist du auch noch gnädig mit mir?",
+        "Dich bringt wohl gar nichts aus der Ruhe. Das macht mich erst recht wütend.",
+        "Steh nicht da wie ein Pfarrer. Sag was!",
+        "Lass das Sanfte. Das kauf ich dir nicht ab."
+      ]
+    },
+    "flirten": {
+      "label": "Darauf eingehen",
+      "saetze": [
+        "Wenn du so schaust, vergess ich glatt meine Fragen.",
+        "Vorsicht. Ich bin im Dienst, aber nicht aus Holz.",
+        "Das hör ich gern. Sag es ruhig noch mal.",
+        "Für so ein Lächeln bleib ich einen Tag länger in Hagsend.",
+        "Du machst es einem nicht leicht, bei der Sache zu bleiben."
+      ],
+      "gut": [
+        "Oho. Der Herr Ermittler kann ja mehr als fragen.",
+        "Bleib ruhig einen Tag länger. Schaden tät’s nicht.",
+        "Jetzt werd ich noch rot. Frag schnell was.",
+        "Na, na. Erst die Arbeit, {Anrede}."
+      ],
+      "egal": [
+        "Schon gut, das war nur so dahingesagt.",
+        "Träum weiter.",
+        "Ja, ja."
+      ],
+      "schlecht": [
+        "Das war ein Scherz. Bild dir nichts ein.",
+        "Finger weg. Ich wollte nur sehen, was du für einer bist.",
+        "So leicht bist du zu haben? Gut zu wissen.",
+        "Jetzt weiß ich, wie man dich um den Finger wickelt."
+      ]
+    },
+    "abblitzen": {
+      "label": "Kühl abblitzen lassen",
+      "saetze": [
+        "Das zieht bei mir nicht. Zurück zur Sache.",
+        "Heb dir das für einen anderen auf.",
+        "Hübsch gesagt. Geholfen ist mir damit nicht.",
+        "Ich bin zum Arbeiten hier.",
+        "Mit schönen Augen kommst du bei mir nicht durch."
+      ],
+      "gut": [
+        "Gut. Einer, der sich nicht einwickeln lässt.",
+        "Dann eben geradeaus. Auch recht.",
+        "Du bist aus härterem Holz, als du aussiehst.",
+        "Schade. Aber ich hab Respekt davor."
+      ],
+      "egal": [
+        "Dein Verlust.",
+        "War einen Versuch wert.",
+        "Wie du willst."
+      ],
+      "schlecht": [
+        "So steif? Man wird doch noch nett sein dürfen.",
+        "Jetzt bin ich beleidigt.",
+        "Du verstehst auch gar keinen Spaß.",
+        "Dann frag eben. Aber erwarte kein Lächeln mehr."
+      ]
+    },
+    "fromm": {
+      "label": "Fromm antworten",
+      "saetze": [
+        "Amen. Möge der Herr uns beiden die Wahrheit zeigen.",
+        "Ich hab heute früh auch gebetet. Für den Fall und für dieses Dorf.",
+        "Gott sieht, was hier war. Hilf mir, dass es auch die Menschen sehen.",
+        "Der Herr hat Geduld mit uns. Ich versuch, sie auch zu haben.",
+        "Dann beten wir beide, dass der Richtige vor den Richter kommt."
+      ],
+      "gut": [
+        "Amen. Du bist kein Heide, das beruhigt mich.",
+        "Ein Mann, der betet. Dann red ich mit dir.",
+        "So ist es. Frag, in Gottes Namen.",
+        "Der Herr hat dich geschickt. Vielleicht."
+      ],
+      "egal": [
+        "Wenn du meinst.",
+        "Beten kann jeder.",
+        "Amen. Und weiter?"
+      ],
+      "schlecht": [
+        "Nimm den Herrn nicht in den Mund, wenn du es nicht ernst meinst.",
+        "Du betest so, wie andere lügen.",
+        "Das war mir zu glatt.",
+        "Fromme Worte von einem Fremden. Davor hat man mich gewarnt."
+      ]
+    },
+    "mitlachen": {
+      "label": "Mitlachen",
+      "saetze": [
+        "Ha. Das merk ich mir für den Bericht.",
+        "Du lachst wenigstens. Die anderen schauen, als wär ich der Tod.",
+        "Der war gut. Sag das bloß nicht vor dem Richter.",
+        "Ich darf eigentlich nicht lachen. Aber gut.",
+        "Wenn alle hier so vergnügt wären, wär ich schneller fertig."
+      ],
+      "gut": [
+        "Du gefällst mir. Du schaust nicht so sauer wie die vom Amt.",
+        "Na, mit dir kann man ja lachen.",
+        "Siehst du, du verstehst mich. Frag.",
+        "Hehe. Bleib noch, {Anrede}."
+      ],
+      "egal": [
+        "Hm.",
+        "Ja. Sehr lustig.",
+        "Na ja."
+      ],
+      "schlecht": [
+        "Was gibt’s da zu lachen?",
+        "Ich hab nicht gelacht. Ich hab mich verschluckt.",
+        "Dir ist das alles wohl ein Spaß.",
+        "Lach nicht. Mir ist nicht danach."
+      ]
+    },
+    "mitspielen": {
+      "label": "Auf das Seltsame eingehen",
+      "saetze": [
+        "Erzähl weiter. Ich hör so was lieber einmal zu viel.",
+        "Ich glaub dir, dass du was gehört hast. Was hat es gesagt?",
+        "Das Moor redet also. Dann frag ich es durch dich.",
+        "Ich hab auf dem Herweg auch was gesehen, das ich nicht erklären kann.",
+        "Ich lach nicht darüber. Sag mir, was du siehst."
+      ],
+      "gut": [
+        "Du hörst zu. Die anderen bekreuzigen sich und gehen.",
+        "Dann hast du’s auch gesehen. Ich hab’s gewusst.",
+        "Endlich einer, der nicht lacht.",
+        "Gut. Dir sag ich’s. Aber nur dir."
+      ],
+      "egal": [
+        "Vielleicht. Vielleicht auch nicht.",
+        "Du hörst es ja doch nicht.",
+        "Hm. Du gibst dir Mühe."
+      ],
+      "schlecht": [
+        "Mach dich nicht lustig.",
+        "Du glaubst kein Wort. Das seh ich dir an.",
+        "Red mir nicht nach dem Mund.",
+        "Mit solchen Dingen spielt man nicht."
+      ]
+    },
+    "dazusetzen": {
+      "label": "Dich dazusetzen",
+      "saetze": [
+        "Darf ich mich einen Augenblick setzen? Ich bin seit dem Morgen auf den Beinen.",
+        "Ich setz mich kurz dazu, wenn’s recht ist.",
+        "Bei dir ist es warm. Da bleibt man gern einen Augenblick.",
+        "Lass dich nicht stören. Ich setz mich solang hierhin.",
+        "Wenn du einen Platz für mich hast, red ich lieber im Sitzen."
+      ],
+      "gut": [
+        "Setz dich. So redet sich’s leichter.",
+        "Greif zu, wenn du was siehst. Hier geht keiner hungrig raus.",
+        "Bleib sitzen, solang du willst.",
+        "Einer, der nicht zu fein ist. Gut."
+      ],
+      "egal": [
+        "Mach nur.",
+        "Bitte.",
+        "Aber mach keine Flecken."
+      ],
+      "schlecht": [
+        "Mach’s dir nicht zu gemütlich.",
+        "Gleich fragt er noch nach einem Bett.",
+        "Ich hab dich nicht eingeladen.",
+        "Der Stuhl ist für Gäste."
+      ]
+    },
+    "danken": {
+      "label": "Dich bedanken",
+      "saetze": [
+        "Danke. Das hilft mir weiter.",
+        "Gut, dass du das sagst. Das merk ich mir.",
+        "Das war eine klare Antwort. Davon krieg ich hier nicht viele.",
+        "Danke für die Offenheit. Ich weiß, dass das nicht selbstverständlich ist.",
+        "Damit kann ich etwas anfangen. Danke."
+      ],
+      "gut": [
+        "Schon recht. Frag nur weiter.",
+        "Na, dann war’s ja nicht umsonst.",
+        "Gern. Du hörst wenigstens zu.",
+        "Wenn’s hilft, hilft’s. Was noch?"
+      ],
+      "egal": [
+        "Hm.",
+        "Schreib’s nur richtig auf.",
+        "Dank mir nicht zu früh."
+      ],
+      "schlecht": [
+        "Ich hab’s nicht für dich gesagt.",
+        "Spar dir den Dank. Ich bin kein Spitzel.",
+        "Tu nicht so, als hätt ich dir einen Gefallen getan.",
+        "Dank mir nicht. Das hört hier keiner gern."
+      ]
+    },
+    "zureden": {
+      "label": "Gut zureden",
+      "saetze": [
+        "Ich versteh, dass du vorsichtig bist. Wär ich an deiner Stelle auch.",
+        "Du musst mir nicht alles sagen. Aber das eine würde mir helfen.",
+        "Ich dräng dich nicht. Überleg es dir in Ruhe.",
+        "Wenn du schweigst, reden die anderen für dich. Das willst du nicht.",
+        "Ich seh, dass dir die Frage nicht schmeckt. Sie muss trotzdem sein."
+      ],
+      "gut": [
+        "Hm. Du drängst wenigstens nicht.",
+        "Ich überleg’s mir. Wirklich.",
+        "Du redest anders als die vom Amt. Vielleicht sag ich’s dir noch.",
+        "Lass mir einen Augenblick."
+      ],
+      "egal": [
+        "Mag sein.",
+        "Das sagen sie alle.",
+        "Wir werden sehen."
+      ],
+      "schlecht": [
+        "Spar dir das Gesäusel.",
+        "Mit Honig fängt man mich nicht.",
+        "Jetzt kommst du mir so? Nein.",
+        "Du redest wie einer, der was verkaufen will."
+      ]
+    },
+    "erzaehlen": {
+      "label": "Etwas von dir erzählen",
+      "saetze": [
+        "Ich komm selber aus einem Dorf wie dem hier. Da hat auch jeder alles gewusst und keiner was gesagt.",
+        "Mein Vater war Schmied. Der hätte mich nie zum Amt gelassen, wenn er noch lebte.",
+        "Ich mach das seit zwölf Jahren. Leichter wird es nicht.",
+        "Unter uns: Ich schlaf hier schlecht. Das Moor ist nachts lauter, als man denkt.",
+        "Ich bin nicht gern der Fremde, der alle ausfragt. Aber einer muss es tun.",
+        "Beim letzten Fall hab ich mich geirrt. Das soll mir hier nicht noch mal passieren."
+      ],
+      "gut": [
+        "Sieh an. Du bist ja auch nur ein Mensch.",
+        "Das hätt ich nicht gedacht von einem vom Amt.",
+        "Dann weißt du ja, wie es hier läuft. Frag weiter.",
+        "Das hör ich gern. Von sich erzählt hier sonst keiner was.",
+        "Hm. Du bist anders als der Letzte, den sie geschickt haben."
+      ],
+      "egal": [
+        "So, so.",
+        "Aha.",
+        "Jeder hat sein Päckchen."
+      ],
+      "schlecht": [
+        "Hab ich danach gefragt?",
+        "Deine Geschichten kannst du dem Wirt erzählen.",
+        "Was geht mich dein Leben an?",
+        "Du redest viel für einen, der zuhören soll."
+      ]
+    }
+  },
+  "gegenfrageBleibtZu": [
+    "Das ändert nichts. Dazu sag ich nichts.",
+    "Mag sein. Die Antwort kriegst du trotzdem nicht.",
+    "Glaub ich dir sogar. Reden will ich darüber nicht.",
+    "Schön gesagt. Ich bleib dabei: kein Wort dazu.",
+    "Du bist ehrlich, ich auch: Ich will darüber nicht reden.",
+    "Gut, dann weißt du, warum du fragst. Ich weiß, warum ich schweige.",
+    "Das hör ich gern. Aber frag mich was anderes.",
+    "Nett von dir. Die Frage lass ich trotzdem liegen."
+  ]
+}

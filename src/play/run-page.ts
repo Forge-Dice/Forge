@@ -26,6 +26,8 @@ const OCCASION: Readonly<Record<Occasion, string>> = {
   heartpiece_lost: "Herzstück verloren",
   nachhaken: "Bleibt dabei",
   einlenken: "Lenkt ein",
+  nachlegen: "Legt nach",
+  abwehren: "Wehrt ab",
 };
 
 const STYLE = `

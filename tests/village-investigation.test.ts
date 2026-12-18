@@ -438,7 +438,12 @@ describe("tester page", () => {
     const talk = (await handler("GET", `/dorf/ermittlung?seed=3&fall=1&l1=a:${slug}:greeting`, async () => null)).body;
     expect(talk).toContain("im Gespräch");
     expect(talk).toContain('class="talk"');
-    expect(talk).toContain("Guten Tag. Ich komme im Auftrag des Kreisrichters.");
+    expect(talk).toMatch(/class="me"[^<]*<span[^<]*<\/span>[^<]*Kreisrichter/);
+    expect(talk).toContain("Auf den Ton eingehen");
+    expect(first).toContain("Ansprechen, im Ton:");
+    const rough = (await handler("GET", `/dorf/ermittlung?seed=3&fall=1&l1=a:${slug}:greeting:schroff,t:${slug}:erzaehlen`, async () => null)).body;
+    expect(rough).toContain("im Gespräch");
+    expect(rough).not.toContain("Auf den Ton eingehen");
     expect(talk).toContain("Wo warst du?");
   });
 
