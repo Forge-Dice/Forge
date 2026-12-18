@@ -371,14 +371,42 @@ function readersOf(village: VillageState, r: Variant["readers"], exclude: Readon
   return picked;
 }
 
-/** One wording of a trace: the built-in one or one from spuren.json for the same feature and place. */
+const PART_HOLES = ["Ding", "Stelle", "Zustand"] as const;
+const holesOf = (frame: string) => [...frame.matchAll(/\{([^{}]+)\}/g)].map((m) => m[1]!);
+
+/**
+ * One wording of a trace. With parts in spuren.json for this feature and place, the text is built
+ * from a thing, a spot, a state and a frame, and the reading from the trace's readings: practically
+ * never the same twice. Without parts, the built-in text. Own random stream per trace and seed.
+ */
 function wordingOf(village: VillageState, feature: string, v: Variant, seed: number): { text: string; reading: string } {
-  const extra = village.traceTexts.filter((t) => t.feature === feature && t.place === v.place);
-  if (extra.length === 0) return v;
+  const parts = village.traceParts;
+  const slot = parts.spuren.find((t) => t.feature === feature && t.place === v.place);
+  if (slot === undefined || slot.dinge.length === 0) return v;
   let h = seed >>> 0;
-  for (const c of `${feature}|${v.place}|${v.text}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  const all = [{ text: v.text, reading: v.reading }, ...extra];
-  return all[Math.floor(prng(h >>> 0)() * all.length)]!;
+  for (const c of `${feature}|${v.place}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const rng = prng(h >>> 0);
+  const pick = <T,>(xs: readonly T[]): T => xs[Math.floor(rng() * xs.length)]!;
+  const stellen = parts.stellen[v.place] ?? [];
+  const zustaende = parts.zustaende[v.kind] ?? [];
+  const frames = (parts.rahmen[v.kind] ?? []).filter((f) => holesOf(f).every((x) => x === "Ding" || (x === "Stelle" && stellen.length > 0) || (x === "Zustand" && zustaende.length > 0)));
+  const reading = slot.deutungen.length > 0 ? pick(slot.deutungen) : v.reading;
+  if (frames.length === 0) return { text: pick(slot.dinge), reading };
+  const fill: Record<string, string> = { Ding: pick(slot.dinge), Stelle: stellen.length > 0 ? pick(stellen) : "", Zustand: zustaende.length > 0 ? pick(zustaende) : "" };
+  const text = pick(frames).replace(/\{([^{}]+)\}/g, (_, k: string) => fill[k] ?? "");
+  return { text: tidyTrace(text), reading };
+}
+
+/** A few composed wordings of one trace, for reading them aloud (check:dorf -- --spuren --beispiele). */
+export function traceSamples(village: VillageState, slot: { feature: string; place: PlaceId; kind: TraceKind; text: string; reading: string }, n: number): string[] {
+  const v = { kind: slot.kind, place: slot.place, text: slot.text, reading: slot.reading } as Variant;
+  return Array.from({ length: n }, (_, i) => wordingOf(village, slot.feature, v, 1000 + i * 7919).text);
+}
+
+/** Spaces, punctuation and a capital at the start, after filling a frame. */
+function tidyTrace(t: string): string {
+  const s = t.replace(/\s+/g, " ").replace(/\s+([.,!?;:])/g, "$1").replace(/,\s*([.!?])/g, "$1").trim();
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 /** Every trace the engine can lay, as feature + place, with the built-in wording (for spuren.json and its check). */
@@ -389,18 +417,55 @@ export function traceSlots(village: VillageState): { feature: string; label: str
   return [...out.values()];
 }
 
-/** Problems in spuren.json: unknown feature or place, a text that is just the built-in one. */
+/** How many different texts the parts give for one trace (0: only the built-in one). */
+export function traceVariety(village: VillageState, feature: string, place: string, kind: string): number {
+  const p = village.traceParts;
+  const slot = p.spuren.find((t) => t.feature === feature && t.place === place);
+  if (slot === undefined || slot.dinge.length === 0) return 0;
+  const stellen = p.stellen[place]?.length ?? 0;
+  const zustaende = p.zustaende[kind]?.length ?? 0;
+  let n = 0;
+  for (const f of p.rahmen[kind] ?? []) {
+    const h = holesOf(f);
+    if ((h.includes("Stelle") && stellen === 0) || (h.includes("Zustand") && zustaende === 0)) continue;
+    n += slot.dinge.length * (h.includes("Stelle") ? stellen : 1) * (h.includes("Zustand") ? zustaende : 1);
+  }
+  return Math.max(n, slot.dinge.length);
+}
+
+/** Problems in spuren.json: unknown trace, place or kind, unknown holes in a frame, doubles. */
 export function checkTraceTexts(village: VillageState): string[] {
   const slots = traceSlots(village);
   const keys = new Set(slots.map((s) => `${s.feature}|${s.place}`));
-  const seen = new Set<string>();
+  const p = village.traceParts;
   const out: string[] = [];
-  village.traceTexts.forEach((t, i) => {
-    if (!keys.has(`${t.feature}|${t.place}`)) out.push(`spuren.json[${i}]: keine Spur „${t.feature}“ am Ort „${t.place}“ (npm run check:dorf -- --spuren listet alle).`);
-    const n = t.text.trim().toLowerCase();
-    if (seen.has(n) || slots.some((s) => s.text.trim().toLowerCase() === n)) out.push(`spuren.json[${i}]: Text gibt es schon.`);
-    seen.add(n);
+  const twice = (where: string, xs: readonly string[]) => {
+    const seen = new Set<string>();
+    for (const x of xs) {
+      const n = x.trim().toLowerCase();
+      if (seen.has(n)) out.push(`spuren.json ${where}: „${x}“ doppelt.`);
+      seen.add(n);
+    }
+  };
+  p.spuren.forEach((t, i) => {
+    if (!keys.has(`${t.feature}|${t.place}`)) out.push(`spuren.json spuren[${i}]: keine Spur „${t.feature}“ am Ort „${t.place}“ (npm run check:dorf -- --spuren listet alle).`);
+    for (const x of [...t.dinge, ...t.deutungen]) if (/[{}]/.test(x)) out.push(`spuren.json spuren[${i}]: keine Platzhalter in Dingen und Deutungen: „${x}“.`);
+    twice(`spuren[${i}].dinge`, t.dinge);
+    twice(`spuren[${i}].deutungen`, t.deutungen);
   });
+  for (const place of Object.keys(p.stellen)) if (!(PLACE_IDS as readonly string[]).includes(place)) out.push(`spuren.json stellen: unbekannter Ort „${place}“ (erlaubt: ${PLACE_IDS.join(", ")}).`);
+  for (const [what, rec] of [["zustaende", p.zustaende], ["rahmen", p.rahmen]] as const) {
+    for (const kind of Object.keys(rec)) if (!(TRACE_KINDS as readonly string[]).includes(kind)) out.push(`spuren.json ${what}: unbekannte Spurart „${kind}“ (erlaubt: ${TRACE_KINDS.join(", ")}).`);
+  }
+  for (const [kind, frames] of Object.entries(p.rahmen)) {
+    for (const f of frames) {
+      if (!f.includes("{Ding}")) out.push(`spuren.json rahmen.${kind}: „${f}“ ohne {Ding}.`);
+      for (const h of holesOf(f)) if (!(PART_HOLES as readonly string[]).includes(h)) out.push(`spuren.json rahmen.${kind}: unbekannter Platzhalter {${h}} in „${f}“.`);
+    }
+    twice(`rahmen.${kind}`, frames);
+  }
+  for (const [k, xs] of Object.entries(p.stellen)) twice(`stellen.${k}`, xs);
+  for (const [k, xs] of Object.entries(p.zustaende)) twice(`zustaende.${k}`, xs);
   return out;
 }
 

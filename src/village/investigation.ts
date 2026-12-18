@@ -1044,7 +1044,10 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     }
     // Wen die Antwort nennt, steht danach im Notizbuch.
     const ans = action.kind === "ask" || action.kind === "reply" ? r.answer : undefined;
-    const named = [ans?.about?.suspect, ans?.about?.person, ans?.about?.witness].filter((x): x is string => x !== undefined);
+    // Nur wer im Satz wirklich vorkommt: eine Gegenfrage oder ein Ausweichen nennt das Ziel oft nicht (Seb 2026-12-18).
+    const said = r.text.toLowerCase();
+    const spoken = (id: string) => person(s, id).name.split(/\s+/).some((w) => w.length > 2 && said.includes(w.toLowerCase()));
+    const named = [ans?.about?.suspect, ans?.about?.person, ans?.about?.witness].filter((x): x is string => x !== undefined && spoken(x));
     const lev = s.verhoer.leverage.filter((l) => r.effects.some((f) => f.includes(l.text))).flatMap((l) => [l.against, l.from]);
     learn(s, [...named, ...lev], effects);
     const lead = leadOf(s.cast);
