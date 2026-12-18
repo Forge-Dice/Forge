@@ -8,6 +8,7 @@ import { caseRecord, META_CLIENT, META_DATA, type CaseRecord } from "../src/vill
 import { parseRunMeta, runMetaQuery, type PathId } from "../src/village/paths.ts";
 import { createWebHandler } from "../src/play/web.ts";
 import { PLOT_SECTS, plotSectOf } from "../src/village/plot.ts";
+import { RIVAL_EVENING } from "../src/village/schwere.ts";
 
 const bank = defaultBank();
 const village = hagsend();
@@ -128,11 +129,13 @@ describe("meta progression", () => {
     expect(next.digest).toBe(s.digest);
   });
 
-  it("lets the rival take an open case on the second evening", () => {
+  it("lets the rival take an open case on an evening that depends on how hard it is", () => {
     const run = generateRun(village, 8, { bank });
     const c = run.cases[0]!;
     const s = startInvestigation(c.before, c.cast, bank, { rival: "Silas Fenwick" });
-    step(s, { kind: "wait", until: "sleep" });
+    expect(s.rivalEvening).toBe(RIVAL_EVENING[s.schwere]);
+    for (let i = 0; i < s.rivalEvening; i++) step(s, { kind: "wait", until: "sleep" });
+    expect(s.ended?.kind === "rival").toBe(false);
     step(s, { kind: "wait", until: "sleep" });
     expect(s.ended).not.toBeNull();
   });

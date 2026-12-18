@@ -11,6 +11,7 @@ import { CHECK_DE, judge, type CheckKind, type CheckResult } from "./checks.ts";
 import { ATTACK, bandOf, exposeEffect, MURDER, SECT_ENEMIES, WARNING } from "./sects.ts";
 import { PATH_FROM_CASE, PATHS, START_PATHS, type PathId } from "./paths.ts";
 import { FINALE_HAPPENS, FINALE_PREVENTED, FRAGMENTS, PLAN, plotPlace, type Plot } from "./plot.ts";
+import { CULPRIT_GRACE, RIVAL_EVENING, schwereOf, SCHWERE_DE, type Schwere } from "./schwere.ts";
 import { EVIDENCE_PRICE, FEE, GIFTS, giftEffect, infoPrice, priceOf, SEEN, START_PURSE, wealthOf } from "./purse.ts";
 
 // Ermittlung (investigation): one case as the player works it. It wraps the interrogation
@@ -29,7 +30,7 @@ export type Action =
   | VerhoerAction
   | { readonly kind: "search"; readonly place: PlaceId }
   | { readonly kind: "read"; readonly trace: string; readonly reader: string }
-  | { readonly kind: "wait"; readonly until: "evening" | "sleep" }
+  | { readonly kind: "wait"; readonly until: "evening" | "night" | "sleep" }
   | { readonly kind: "accuse"; readonly who: string; readonly church: boolean }
   | { readonly kind: "drop" }
   /** Ask around in the village for someone else who has to do with the case (1 hour). */
@@ -174,6 +175,10 @@ export type InvestigationState = {
   survivedAttack: boolean;
   readonly rank: number;
   readonly rival: string | null;
+  /** How hard the case is (schwere.ts): the rival and the culprit take longer for a harder one. */
+  readonly schwere: Schwere;
+  /** Evening (0 = the first) on which the rival names someone. */
+  readonly rivalEvening: number;
   /** The case was taken up again in the next case (akte.ts): how it had ended before. */
   reopened: CaseEnd | null;
   /** The previous case's file, if it was taken up again during this case (its outcome travels on). */
@@ -193,7 +198,8 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
   const lead = village.villagers.find((v) => v.id === leadOf(cast))!;
   const runDay = opts.runDay ?? 0;
   const moonAge = opts.moonAge ?? 10;
-  let deadline = DEADLINE[lead.temperament];
+  const schwere = schwereOf(evidence).grade;
+  let deadline = DEADLINE[lead.temperament] + CULPRIT_GRACE[schwere] * 60;
   // Ein wahnhafter Täter wartet auf Neumond, wenn er in den nächsten Tagen kommt.
   if (lead.temperament === "mad") for (let d = 1; d <= 5; d++) if (newMoonNight(moonAge, runDay, d)) { deadline = at(d + 1, 0, 14); break; }
   const s: InvestigationState = {
@@ -255,6 +261,8 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     survivedAttack: false,
     rank: opts.rank ?? 0,
     rival: opts.rival ?? null,
+    schwere,
+    rivalEvening: RIVAL_EVENING[schwere],
     reopened: null,
     oldCase: null,
   };
@@ -431,6 +439,10 @@ export function carryOut(s: InvestigationState): Carry {
 }
 
 const person = (s: InvestigationState, id: string) => s.village.villagers.find((v) => v.id === id)!;
+/** The person whose exposed secret explains this side trace, if any (it has nothing to do with the crime). */
+export function explainedBy(s: InvestigationState, t: Trace): string | null {
+  return t.source.kind === "secret" && s.verhoer.exposed.has(`${t.source.person}#${t.source.secretId}`) ? t.source.person : null;
+}
 const isCulprit = (s: InvestigationState, id: string) => s.cast.participants.some((p) => p.id === id && p.role === "culprit");
 export const allTraces = (s: InvestigationState): readonly Trace[] => [...s.evidence.traces, ...s.forged];
 export const exhausted = (s: InvestigationState) => s.t - s.awakeSince > AWAKE_LIMIT;
@@ -480,13 +492,18 @@ function advance(s: InvestigationState, to: number, effects: string[]): void {
 }
 
 /**
- * The rival (from the second run on) is faster and less careful: on the second evening of a case
- * still open, he accuses someone himself. Sometimes he is right. The first evening he only warns.
+ * The rival (from the second run on) is faster and less careful: on an evening that depends on how
+ * hard the case is (second evening for a simple one, fourth for a very tangled one), he accuses
+ * someone himself. Sometimes he is right. The evening before he says so in the tavern.
  */
 function rivalEvening(s: InvestigationState, effects: string[]): void {
   if (s.rival === null) return;
   const day = Math.floor(s.t / 1440);
-  if (day === 0) {
+  if (day < s.rivalEvening - 1) {
+    if (day === 0) effects.push(`${s.rival}, der andere Pfadgänger des Kreisgerichts, ist auch im Dorf. Er hört sich um, aber der Fall ist ${SCHWERE_DE[s.schwere]}. Noch meldet er nichts.`);
+    return;
+  }
+  if (day === s.rivalEvening - 1) {
     effects.push(`${s.rival}, der andere Pfadgänger des Kreisgerichts, sitzt in der Taverne und schreibt eifrig. Morgen Abend will er einen Namen nach der Kreisstadt melden.`);
     return;
   }
@@ -1035,8 +1052,11 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     if (!s.known.has(action.who)) return done("(diese Person kennst du noch nicht)");
     if (s.dead.has(action.who)) return done("(tot)", action.who);
     const first = ![...s.verhoer.asked].some((k) => k.startsWith(`${action.who}|`));
+    const before = allTraces(s).filter((t) => s.found.has(t.id) && explainedBy(s, t) !== null).length;
     const r = act(s.verhoer, action);
     effects.push(...r.effects);
+    const nowExplained = allTraces(s).filter((t) => s.found.has(t.id) && explainedBy(s, t) !== null);
+    if (nowExplained.length > before) effects.push(`Damit erklärt sich auch eine Spur, die du gefunden hast: ${nowExplained.at(-1)!.text.replace(/[.…]$/, "")}. Mit der Tat hat sie nichts zu tun.`);
     const met = person(s, action.who);
     if (first && met.sect !== null && !s.signs.has(met.id) && s.rng() < 0.5) {
       s.signs.set(met.id, met.sect);
@@ -1178,6 +1198,12 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     advance(s, nextHour(s.t, 18), effects);
     return done("Du wartest, bis die Lampen angehen.");
   }
+  if (action.until === "night") {
+    // Für die Totennacht: bis 22 Uhr wach bleiben, statt bis zum Morgen zu schlafen.
+    if (phaseOf(s.t) === "night") return done("(es ist schon Nacht)");
+    advance(s, nextHour(s.t, 22), effects);
+    return done("Du bleibst wach, bis im Dorf die letzten Lampen ausgehen.");
+  }
   advance(s, nextHour(s.t, 6), effects);
   if (s.ended === null) s.awakeSince = s.t;
   return done("Du schläfst. Hagsend nicht.");
@@ -1240,7 +1266,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "check") return `c:${slug(a.who)}:${a.check}`;
       if (a.kind === "appease") return `g:${a.sect.replace(/^sect:/, "")}`;
       if (a.kind === "file") return a.open ? "o:akte" : "o:fall";
-      return a.until === "evening" ? "w:abend" : "w:schlaf";
+      return a.until === "evening" ? "w:abend" : a.until === "night" ? "w:nacht" : "w:schlaf";
     })
     .join(",");
 }
@@ -1288,6 +1314,7 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
     if (part === "b:ja") out.push({ kind: "bribe", accept: true });
     if (part === "b:nein") out.push({ kind: "bribe", accept: false });
     if (part === "w:abend") out.push({ kind: "wait", until: "evening" });
+    if (part === "w:nacht") out.push({ kind: "wait", until: "night" });
     if (part === "w:schlaf") out.push({ kind: "wait", until: "sleep" });
     const f = /^f:([a-z]{1,20})$/.exec(part);
     if (f !== null && (PATHS as readonly { id: string }[]).some((x) => x.id === f[1])) out.push({ kind: "path", path: f[1] as PathId });
