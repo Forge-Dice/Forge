@@ -1713,7 +1713,7 @@
 {"id":"about_person.fear.feign.00283","occasion":"about_person","feeling":"fear","stance":"feign","text":"Wird erzählt, ich wüsst was von {Person}? Wer erzählt’s?","tags":["gossip"]}
 {"id":"about_person.fear.feign.00284","occasion":"about_person","feeling":"fear","stance":"feign","text":"Wo sollt ich {Person} begegnet sein bei dem dicken Nebel? Wo denn?","tags":["moor"]}
 {"id":"about_person.fear.feign.00285","occasion":"about_person","feeling":"fear","stance":"feign","text":"Was willst du über {Person} wissen? Ich weiß ja selbst nicht … halt mir mal das Glas!","tags":["drink"]}
-{"id":"about_person.fear.feign.00286","occasion":"about_person","feeling":"fear","stance":"feign","text":"Setz dich, sonst muss ich immer so aufschauen. Wen meinst du mit {Person}?","tags":["sitting"]}
+{"id":"about_person.fear.feign.00286","occasion":"about_person","feeling":"fear","stance":"feign","text":"Setz dich! Mir wird so schwindlig, wenn ich dauernd hochschauen muss. Und {Person} war wer?","tags":["sitting"]}
 {"id":"about_person.fear.feign.00287","occasion":"about_person","feeling":"fear","stance":"feign","text":"Nicht so schnell, {Anrede}. Wer oder was ist {Person}?"}
 {"id":"about_person.fear.feign.00288","occasion":"about_person","feeling":"fear","stance":"feign","text":"Ich hätt {Person} nie erkannt. Wenn ich {Person} denn kennen würd!"}
 {"id":"about_person.fear.feign.00289","occasion":"about_person","feeling":"fear","stance":"feign","text":"Wenn dir jetzt {Person} einfällt, soll ich mich verstecken? Wer ist das?"}
@@ -1752,7 +1752,7 @@
 {"id":"about_person.fear.refuse.00282","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Leih mir Mut, Herr! Bei {Person} bleib ich still.","tags":["religious"]}
 {"id":"about_person.fear.refuse.00283","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Lass mich erst mal sitzen. {Person} geht nicht, nein.","tags":["sitting"]}
 {"id":"about_person.fear.refuse.00284","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Sperr die Flasche weg! Mir rutscht zu {Person} nichts raus!","tags":["drink"]}
-{"id":"about_person.fear.refuse.00285","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Über {Person} schweig ich lieber. Das Getuschel wird schon lauter!","tags":["gossip"]}
+{"id":"about_person.fear.refuse.00285","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Bei dem Getuschel kriegst du von mir kein Wort über {Person}. Es wird ja immer lauter!","tags":["gossip"]}
 {"id":"about_person.fear.refuse.00286","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Von {Person} nicht, {Anrede}, ich häng an meinem bisschen Ruhe!"}
 {"id":"about_person.fear.refuse.00287","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Drück die Klinke runter, prüf nach! Und {Person} lass weg."}
 {"id":"about_person.fear.refuse.00288","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Nein, für {Person} sind hier zu viele Fenster!"}
@@ -1798,7 +1798,7 @@
 {"id":"about_person.fear.evade.00288","occasion":"about_person","feeling":"fear","stance":"evade","text":"Vor {Person} noch eins, zieht der Nebel so schnell oder kommt wer?","tags":["moor"]}
 {"id":"about_person.fear.evade.00289","occasion":"about_person","feeling":"fear","stance":"evade","text":"Von {Person} denk ich … Hast du denn den ganzen Weg allein gemacht?"}
 {"id":"about_person.fear.evade.00290","occasion":"about_person","feeling":"fear","stance":"evade","text":"{Person} kommt zu … Wieso ist’s so still?"}
-{"id":"about_person.fear.evade.00291","occasion":"about_person","feeling":"fear","stance":"evade","text":"Was ich über {Person} … Mir wird komisch!","tags":["child"]}
+{"id":"about_person.fear.evade.00291","occasion":"about_person","feeling":"fear","stance":"evade","text":"Frag mich nach {Person}, wenn mein Bauch aufgehört hat, sich so zusammenzuziehen. Kannst du mal fühlen?","tags":["child"]}
 {"id":"about_person.fear.evade.00292","occasion":"about_person","feeling":"fear","stance":"evade","text":"Mit {Person} bist du so laut. Darf ich was trinken gegen den Schluckauf?","tags":["child"]}
 {"id":"about_person.fear.evade.00293","occasion":"about_person","feeling":"fear","stance":"evade","text":"Frag nach {Person}, wenn ich wieder da bin. Ich muss erst gucken, ob wer kommt!","tags":["child"]}
 {"id":"about_person.fear.evade.00294","occasion":"about_person","feeling":"fear","stance":"evade","text":"Vor {Person} sag ich lieber das Gebet gegen schlimme Träume.","tags":["child","religious"]}
@@ -1818,3 +1818,43 @@
 {"id":"about_person.fear.evade.00308","occasion":"about_person","feeling":"fear","stance":"evade","text":"Mit {Person} ist … Darf ich ans Fenster? Nur kurz nachsehen!","temperament":["soft"]}
 {"id":"about_person.fear.evade.00309","occasion":"about_person","feeling":"fear","stance":"evade","text":"Vor der Frage zu {Person} war da ein Schnaufen! Was war das?","temperament":["hard"]}
 {"id":"about_person.fear.evade.00310","occasion":"about_person","feeling":"fear","stance":"evade","text":"Gleich was über {Person}! Hol erst den verdammten Hund rein!","temperament":["hard"],"tags":["crude"]}
+{"id":"about_person.fear.deflect.00271","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Wer fängt dich auf, wenn {Person} zurückfragt?","temperament":["hard"]}
+{"id":"about_person.fear.deflect.00272","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Was weiß {Person} von dir? Raus damit, ich halt’s nicht aus!","temperament":["hard"]}
+{"id":"about_person.fear.deflect.00273","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Meinst du, {Person} ahnt, worüber wir reden?","temperament":["soft"]}
+{"id":"about_person.fear.deflect.00274","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Könntest du {Person} für dich behalten? Ganz für dich?","temperament":["soft"]}
+{"id":"about_person.fear.deflect.00275","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Hat {Person} dir was zugesichert? Ich brauche dieselbe Sicherheit.","temperament":["cold"]}
+{"id":"about_person.fear.deflect.00276","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Hast du eine Zusicherung von {Person}? Lass sehen.","temperament":["cold"]}
+{"id":"about_person.fear.deflect.00277","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Ist {Person} so verschwiegen, wie du tust? Bist du’s?","temperament":["sly"],"tags":["gossip"]}
+{"id":"about_person.fear.deflect.00278","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Meinst du, {Person} hört dich auf die Entfernung? Leiser!","temperament":["sly"]}
+{"id":"about_person.fear.deflect.00279","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Sag mal, sieht {Person} die Augen auf deinem Rücken?","temperament":["mad"]}
+{"id":"about_person.fear.deflect.00280","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Hält {Person} das Moor fern, wenn du dich verplapperst?","temperament":["mad"],"tags":["moor"]}
+{"id":"about_person.fear.deflect.00281","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Brauchst du bei {Person} keinen Schluck Mut?","tags":["drink"]}
+{"id":"about_person.fear.deflect.00282","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Hast du bei {Person} auch um Beistand beten müssen?","tags":["religious"]}
+{"id":"about_person.fear.deflect.00283","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Sitz still! Wie lang hältst du’s bei {Person} aus?","tags":["sitting"]}
+{"id":"about_person.fear.deflect.00284","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Würdest du bei {Person} einen Bissen runterkriegen?","tags":["food"]}
+{"id":"about_person.fear.deflect.00285","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Wenn {Person} dein Gewissen wär, könntest du schlafen?"}
+{"id":"about_person.fear.deflect.00286","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Sagst du {Person} auch noch alles über mich? Alles?","tags":["gossip"]}
+{"id":"about_person.fear.deflect.00287","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Hast du {Person} noch was über mich zu zeigen? Lass mal sehen!"}
+{"id":"about_person.fear.deflect.00288","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Wie kommst du heil durch den Nebel zu {Person}?","tags":["moor"]}
+{"id":"about_person.fear.deflect.00289","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Was, wenn {Person} mal nach deinen Absichten fragt?"}
+{"id":"about_person.fear.deflect.00290","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Wer hat hier verdammt noch mal keine Angst vor {Person}? Du?","tags":["crude"]}
+{"id":"about_person.fear.deflect.00291","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Muss {Person} wissen, dass ich mit dir gesprochen hab?","tags":["child"]}
+{"id":"about_person.fear.deflect.00292","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Darf {Person} nur das Gute von mir hören? Bitte!","tags":["child"]}
+{"id":"about_person.fear.deflect.00293","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Wenn du {Person} zum Essen holst, darf ich weg?","tags":["child","food"]}
+{"id":"about_person.fear.deflect.00294","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Traut {Person} sich nachts allein raus? Und du?","tags":["child"]}
+{"id":"about_person.fear.deflect.00295","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Petzen Engel bei {Person}, wenn ich nicht artig bin?","tags":["child","religious"]}
+{"id":"about_person.fear.deflect.00296","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Was will {Person} von so alten Leuten? Du weißt es, sag’s!","tags":["old"]}
+{"id":"about_person.fear.deflect.00297","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Ist bei {Person} auch der Puls so schnell? Meiner rennt schon vor dem Alter davon!","tags":["old"]}
+{"id":"about_person.fear.deflect.00298","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Setz mich hin! Meinst du, {Person} hilft mir wieder hoch? Mit den alten Knien …","tags":["old","sitting"]}
+{"id":"about_person.fear.deflect.00299","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Wird {Person} mir meine alten Tage lassen, wenn du’s weitererzählst?","tags":["old"]}
+{"id":"about_person.fear.deflect.00300","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Hältst du mir {Person} vom Hals? Ich hab nur noch die paar Jährchen!","tags":["old"]}
+{"id":"about_person.fear.deflect.00301","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Frag {Person}, ob ich diesmal meinen Namen behalten darf!","temperament":["mad"]}
+{"id":"about_person.fear.deflect.00302","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Hast du {Person} die Schlüssel zu meinem Kopf gegeben?","temperament":["mad"]}
+{"id":"about_person.fear.deflect.00303","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Bei wem wird sich {Person} zuerst beschweren, wenn du plauderst?","temperament":["sly"],"tags":["gossip"]}
+{"id":"about_person.fear.deflect.00304","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Du fragst nach {Person}. Was hast du schon gegen mich in der Hand?","temperament":["sly"]}
+{"id":"about_person.fear.deflect.00305","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Womit beruhigst du {Person} in so einer Lage? Versuch’s bei mir.","temperament":["cold"]}
+{"id":"about_person.fear.deflect.00306","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Was versprichst du {Person}? Dass mir nichts passiert?","temperament":["cold"]}
+{"id":"about_person.fear.deflect.00307","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Betest du vorher, wenn du mit {Person} über mich reden willst?","temperament":["soft"],"tags":["religious"]}
+{"id":"about_person.fear.deflect.00308","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Könntest du {Person} für mich bitten, nichts auszuplaudern? Mir ist ganz flau.","temperament":["soft"]}
+{"id":"about_person.fear.deflect.00309","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Wenn {Person} zuguckt, zittern dir die Knie etwa nicht?","temperament":["hard"]}
+{"id":"about_person.fear.deflect.00310","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Ist {Person} der Grund für deine verdammte Eile? Ich muss weg!","temperament":["hard"],"tags":["crude"]}
