@@ -49,7 +49,7 @@
 {"id": "basis.suspicion.deflect.002", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Warum fragst du nicht, wer was davon hat? {Verdaechtiger} zum Beispiel."}
 {"id": "basis.suspicion.feign.001", "occasion": "suspicion", "feeling": "*", "stance": "feign", "text": "Keine Ahnung. Ich kümmer mich um meinen eigenen Dreck."}
 {"id":"basis.about_person.truth.001","occasion":"about_person","feeling":"*","stance":"truth","text":"{Person}? Lügt, wenn’s regnet, und hier regnet’s immer.","toward":"cold"}
-{"id":"basis.about_person.truth.002","occasion":"about_person","feeling":"*","stance":"truth","text":"{Person}? Hat gute und schlechte Tage wie wir alle. Was ich sonst noch weiß, hab ich vom Hörensagen.","toward":"neutral"}
+{"id":"basis.about_person.truth.002","occasion":"about_person","feeling":"*","stance":"truth","text":"{Person}? Mal reicht ein Nicken, mal kommt man vor lauter Reden kaum vom Gartentor weg.","toward":"neutral"}
 {"id":"basis.about_person.lie.001","occasion":"about_person","feeling":"*","stance":"lie","text":"{Person} ist anständig. Anständiger als du jedenfalls.","toward":"warm"}
 {"id": "basis.about_person.evade.001", "occasion": "about_person", "feeling": "*", "stance": "evade", "text": "{Person}? Wir grüßen uns. Manchmal."}
 {"id": "basis.about_person.refuse.001", "occasion": "about_person", "feeling": "*", "stance": "refuse", "text": "Über {Person} sag ich nichts. Die Wände hier haben Ohren und die Ohren haben Verwandte."}
@@ -66,7 +66,7 @@
 {"id":"basis.about_victim.truth.glee.001","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Um {Opfer} ist mir weniger leid als um den Knopf, den ich gestern verloren hab. Den hab ich gesucht.","victimKind":["human"]}
 {"id": "basis.about_victim.truth.glee.002", "occasion": "about_victim", "feeling": "glee", "stance": "truth", "text": "Ich sag’s, wie’s ist: Um {Opfer} weint hier keiner, der nicht dafür bezahlt wird.", "victimKind": ["human"]}
 {"id":"basis.about_victim.truth.grief.001","occasion":"about_victim","feeling":"grief","stance":"truth","text":"Für {Opfer} hätt ich mitten im Winter mein letztes Scheit Holz hergegeben. Jetzt leg ich’s jeden Abend wieder zurück.","victimKind":["human"]}
-{"id":"basis.about_victim.truth.greed.001","occasion":"about_victim","feeling":"greed","stance":"truth","text":"Bei {Opfer} hätt ich auf Vorkasse bestanden. Wie steht’s mit dir? Ich hab schon zwei Antworten gut.","tags":["money"],"victimKind":["human"]}
+{"id":"basis.about_victim.truth.greed.001","occasion":"about_victim","feeling":"greed","stance":"truth","text":"{Opfer}? Da hätt ich mir jeden geliehenen Penny quittieren lassen. Die Zinsen auch.","tags":["money"],"victimKind":["human"]}
 {"id":"basis.about_victim.truth.relief.001","occasion":"about_victim","feeling":"relief","stance":"truth","text":"{Opfer} wusste über jeden hier zu viel. Wie gut, dass ich das endlich mal sagen kann.","victimKind":["human"]}
 {"id": "basis.about_victim.evade.madness.001", "occasion": "about_victim", "feeling": "madness", "stance": "evade", "text": "{Opfer} hat letzte Woche den Namen gerufen. Am Wasser. Ich hab’s gehört. Er hört alles.", "tags": ["moor", "occult"], "victimKind": ["human"]}
 {"id":"basis.suspicion.truth.anger.001","occasion":"suspicion","feeling":"anger","stance":"truth","text":"{Verdaechtiger} hab ich im Verdacht! Und wenn du den Namen nicht aufschreibst, kratz ich ihn dir ins Pult!","tags":["threat"]}
@@ -96,7 +96,7 @@
 {"id": "basis.about_victim.evade.thing.001", "occasion": "about_victim", "feeling": "*", "stance": "evade", "text": "Was mit {Besitzer} und dem Ding ist, geht nur {Besitzer} was an.", "victimKind": ["animal", "object", "place"]}
 {"id": "basis.greeting.grief.thing.001", "occasion": "greeting", "feeling": "grief", "stance": "*", "text": "Du kommst wegen der Sache bei {Besitzer}. Das hat keiner verdient. Nicht mal {Besitzer}.", "victimKind": ["animal", "object", "place"]}
 {"id": "basis.about_victim.deflect.002", "occasion": "about_victim", "feeling": "*", "stance": "deflect", "text": "Warum fragst du ausgerechnet mich? Was hast du selber mit {Opfer} zu schaffen gehabt, {Anrede}?"}
-{"id": "basis.suspicion.deflect.003", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Wenn du mich fragst, solltest du dir {Verdaechtiger} vorknöpfen. Frag dort, wer’s war."}
+{"id": "basis.suspicion.deflect.003", "occasion": "suspicion", "feeling": "*", "stance": "deflect", "text": "Ich würd an deiner Stelle {Verdaechtiger} in die Mangel nehmen."}
 {"id":"basis.suspicion.lie.003","occasion":"suspicion","feeling":"*","stance":"lie","text":"Ganz klar, {Verdaechtiger} war’s. Auf den Namen verwett ich mein letztes Pfund Mehl."}
 {"id":"basis.suspicion.truth.003","occasion":"suspicion","feeling":"*","stance":"truth","text":"Ich verdächtige {Verdaechtiger}. Das sagt mir mein Bauch. Ob ich recht hab, weiß der liebe Gott."}
 {"id":"basis.whereabouts.lie.004","occasion":"whereabouts","feeling":"*","stance":"lie","text":"{Ort}. Wo denn sonst um die Zeit? Ich hätt mich keinen Schritt von da weggerührt."}
