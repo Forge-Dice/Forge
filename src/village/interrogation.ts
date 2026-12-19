@@ -229,6 +229,14 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
       effects.push(`${v.name} gibt nach und antwortet doch.`);
       leverageFrom(s, who, occasion, said, effects);
     }
+  } else if (occasion === "own_secret" && said.blockId === "standardluege") {
+    // Die Standardlüge ist eine Behauptung, keine Antwort auf „Was verschweigst du?“. Erst abstreiten,
+    // dann die Behauptung, sonst steht sie da wie ein Rätsel (Seb 2026-12-19: „schwammig“).
+    const lead = DENIALS[Math.floor(momentRng(s, "abstreiten", key)() * DENIALS.length)]!;
+    said = { ...said, text: `${lead} ${said.text}` };
+  } else if (occasion === "own_secret" && said.stance === "truth") {
+    // Ein Geheimnis kommt nicht aus dem Nichts: erst ein Satz, der nachgibt, dann das Geheimnis.
+    said = { ...said, text: `${transition(s, who, "einlenken", momentRng(s, "geheimnis", key), said.feeling)} ${said.text}` };
   } else if (a.stance !== null && DODGE_NOTE[a.stance] !== undefined) {
     effects.push(`${v.name} ${DODGE_NOTE[a.stance]}${canGiveIn(s.ctx, who, a) ? " Nachhaken lohnt sich vielleicht." : ""}`);
   }
@@ -236,6 +244,18 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
 }
+
+/** Before the standing lie: the person denies having a secret, then says what they claim instead. */
+const DENIALS = [
+  "Verschweigen? Nichts. Ich sag dir, wie es war:",
+  "Da gibt’s nichts zu verschweigen. Hör zu:",
+  "Nichts. Und damit du nicht weiter bohrst:",
+  "Geheimnisse hab ich keine. Nur das hier:",
+  "Ich? Gar nichts. Wenn du’s genau wissen willst:",
+  "Was soll da sein? Das Einzige, was ich weiß:",
+  "Nichts, was dich angeht. Aber bitte:",
+  "Ich hab nichts zu verbergen. Schreib dir das auf:",
+];
 
 /** Built-in openers while the bank has no lines for these moments yet (content/stimmen/nachhaken, einlenken). */
 const FALLBACK: Readonly<Record<Transition, readonly string[]>> = {
@@ -474,7 +494,10 @@ function victimName(s: InterrogationState): string {
 function investigatorSays(s: InterrogationState, action: Action): string {
   const all = investigatorLines();
   const rng = momentRng(s, "ermittler", action.who, action.kind);
-  if (action.kind === "press") return `${pickLine(all.druck, rng)} ${s.leverage.find((l) => l.id === action.leverage)?.text ?? ""}`.trim();
+  if (action.kind === "press") {
+    const lev = s.leverage.find((l) => l.id === action.leverage);
+    return `${pickLine(all.druck, rng)} ${lev === undefined ? "" : toFace(s, lev)}`.trim();
+  }
   if (action.kind === "reply") return pickLine(all.gegenfrage[action.how], rng, s.saidLines);
   if (action.kind === "remark") return pickLine(all.einwuerfe[action.tone].saetze, rng, s.saidLines);
   if (action.occasion === "greeting") return s.asked.has(`${action.who}|greeting`) ? "Ich hätte noch eine Frage." : pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng);
@@ -482,6 +505,18 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   const about = action.about;
   const key = action.occasion === "about_person" ? `${action.who}|about_person|${action.about ?? answerOf(s, action.who, "about_person")?.about?.person ?? ""}` : `${action.who}|${action.occasion}`;
   return questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name }, s.asked.has(key), rng, s.saidLines);
+}
+
+/**
+ * A leverage as the investigator says it to the person it is against: in the second person, not as the
+ * notebook line („Clement Ackroyd beschuldigt Cuthbert Marl.“ to Marl's face, Seb 2026-12-19).
+ */
+export function toFace(s: InterrogationState, l: Leverage): string {
+  const from = person(s, l.from).name;
+  if (l.kind === "accusation") return `${from} sagt, du warst es.`;
+  if (l.kind === "secret") return `${from} hat mir erzählt, was du verbirgst.`;
+  if (l.kind === "alibi") return `Du sagst, du warst mit ${from} zusammen. ${from} war aber woanders.`;
+  return `${from} sagt, du hast gelogen, als du mit dem Finger gezeigt hast.`;
 }
 
 export function act(s: InterrogationState, action: Action): LogEntry {
