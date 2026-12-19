@@ -1078,7 +1078,9 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     const later = s.mentionLater.get(action.who);
     if (later !== undefined && !isGreeting && (action.kind === "ask" || action.kind === "reply" || s.verhoer.closed.has(action.who))) {
       s.mentionLater.delete(action.who);
-      const still = later.filter((id) => !s.known.has(id) && !s.dead.has(id)).map((id) => person(s, id));
+      // Wen die Antwort selbst schon nennt („Ich war bei Harriet.“), den nennt der Hinweis nicht noch einmal.
+      const inAnswer = (id: string) => person(s, id).name.split(/\s+/).slice(0, 1).some((w) => r.text.includes(w));
+      const still = later.filter((id) => !s.known.has(id) && !s.dead.has(id) && !inAnswer(id)).map((id) => person(s, id));
       if (still.length > 0) {
         mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(still.map((x) => x.name).join(" und "), still.length > 1);
         learn(s, still.map((x) => x.id), effects);

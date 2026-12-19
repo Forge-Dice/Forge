@@ -173,3 +173,25 @@ describe("Gerücht vor der Frage nach dem Geheimnis (Seb 2026-12-19)", () => {
     expect(seen).toBeGreaterThan(5);
   });
 });
+
+describe("Lebende Opfer (Diebstahl, Fluch)", () => {
+  it("niemand redet über ein lebendes Opfer wie über einen Toten", async () => {
+    const { startInterrogation } = await import("../src/village/interrogation.ts");
+    const { victimAlive } = await import("../src/village/reaction.ts");
+    const { DEATH_WORDS } = await import("../src/village/voice/voice.ts");
+    let checked = 0;
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+      for (const c of generateRun(village, seed, { bank }).cases) {
+        if (!victimAlive(c.cast)) continue;
+        const s = startInterrogation(c.before, c.cast, bank);
+        for (const r of s.reactions.values())
+          for (const a of r.answers.filter((x) => x.occasion === "about_victim" && x.blockId !== null)) {
+            const text = bank.blocks.find((b) => b.id === a.blockId)?.text ?? "";
+            expect(DEATH_WORDS.test(text), `${seed}/${c.index}: ${text}`).toBe(false);
+            checked++;
+          }
+      }
+    }
+    expect(checked).toBeGreaterThan(10);
+  });
+});

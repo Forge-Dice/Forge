@@ -20,7 +20,12 @@ export type BlockQuery = {
   readonly toward?: Toward | undefined;
   /** Only lines that end in a question (a counter-question the investigator can answer). */
   readonly question?: boolean | undefined;
+  /** The human victim is alive (theft, curse): lines that speak of them as dead are left out. */
+  readonly alive?: boolean | undefined;
 };
+
+/** Words that make a line about the victim speak of a dead person. */
+export const DEATH_WORDS = /\b(tot|tote[nmrs]?|gestorben|starb|sterben|Grab|Gräber|begraben|Beerdigung|beerdig\w*|Leiche\w*|Sarg|selig\w*|ermordet|umgebracht|Mord\w*|verstorben\w*|Totenwache|Trauer\w*|unter der Erde|ruht|ruhe in Frieden|vermiss\w*|hat gelebt|lebte|war ein|war eine|war mal|nie wieder|Tod)\b/i;
 
 /** If no block fits a feeling, the engine tries these neighbours before giving up. */
 const NEIGHBOURS: Readonly<Record<Feeling, readonly Feeling[]>> = {
@@ -96,6 +101,7 @@ function fits(b: Block, q: BlockQuery, speaker: Villager, facts: Facts, feeling:
   if (b.villager !== undefined && b.villager !== speaker.id) return false;
   if (b.temperament !== undefined && !b.temperament.includes(speaker.temperament)) return false;
   if (b.victimKind !== undefined && !b.victimKind.includes(q.victimKind)) return false;
+  if (q.alive === true && q.occasion === "about_victim" && DEATH_WORDS.test(b.text)) return false;
   if (b.victimForm !== undefined && (q.victimForm === null || !b.victimForm.includes(q.victimForm))) return false;
   if (b.secret !== undefined && b.secret !== q.secret) return false;
   if (b.tags.some((t) => speaker.voiceRules.forbiddenTags.includes(t))) return false;
