@@ -51,6 +51,12 @@ const LinesSchema = z.strictObject({
    * names who said it and answers it (false accusation: outrage; true: denies, rages, gives in or wants
    * out, by pressureResponse). Placeholder {Zeuge}. Without it press answers read as unrelated to the accusation.
    */
+  /**
+   * Short pick-ups the investigator puts before his next question, so he answers what was just said
+   * instead of reading the next question off a list: `ort` ({Ort}), `verdacht` ({Name}), `meinung`
+   * (after an opinion), `ausweichen` (after a dodge). Seb 2026-12-19: talks read like a questionnaire.
+   */
+  bruecken: z.strictObject({ ort: lines, verdacht: lines, verdachtNachfrage: lines, meinung: lines, ausweichen: lines }).optional(),
   vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht"]), lines)).optional(),
   einwuerfe: z.record(
     z.enum(REMARK_TONES),

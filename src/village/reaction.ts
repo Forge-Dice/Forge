@@ -510,5 +510,33 @@ function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: St
   const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind: victim.victimKind, victimForm: victim.victimForm, secret: victim.secret, toward, question }, v, facts, ctx.used, rng);
   const t = toward !== undefined ? { toward } : {};
   if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful, ...t };
-  return { occasion, stance, feeling, blockId: block.id, text: renderBlock(block, v, facts, rng, surname, ctx.used), truthful, ...t };
+  const text = renderBlock(block, v, facts, rng, surname, ctx.used);
+  return { occasion, stance, feeling, blockId: block.id, text: plain(text, occasion, stance, facts, block.id), truthful, ...t };
+}
+
+/** Occasions where an answer states a fact (a place, a name, an opinion of someone). */
+const FACT_OCCASIONS: readonly Occasion[] = ["whereabouts", "suspicion", "about_person", "about_victim"];
+
+/** Share of fact answers that keep one colour sentence after the fact. */
+export const COLOUR_SHARE = 0.35;
+
+/**
+ * Keeps an answer to the point (Seb 2026-12-19, „ich kann das nicht lesen“): most bank lines say the
+ * fact and then add a colour sentence that answers nothing („Ich war zu Hause. Brüll’s mir zurück,
+ * Weißhand, damit ich hör, was du verstanden hast.“). Strung together, every answer ended on a non
+ * sequitur. Now the answer ends with the sentence that carries the fact; one in three keeps one more.
+ */
+function plain(text: string, occasion: Occasion, stance: Stance | null, facts: Facts, id: string): string {
+  if (!FACT_OCCASIONS.includes(occasion) || (stance !== "truth" && stance !== "lie")) return text;
+  const sentences = text.match(/[^.!?…]+[.!?…]+[“”"»]*\s*/g)?.map((x) => x.trim()) ?? [text];
+  if (sentences.length < 2) return text;
+  const values = Object.values(facts).filter((x): x is string => typeof x === "string" && x.length > 2).flatMap((x) => [x, ...x.split(/\s+/).filter((w) => w.length > 3)]);
+  const at = sentences.findIndex((x) => values.some((f) => x.includes(f)));
+  if (at < 0) return text;
+  let h = 2166136261;
+  for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  let keep = ((h >>> 0) % 1000) / 1000 < COLOUR_SHARE ? at + 2 : at + 1;
+  // Ein Echo („Taube Beileid?“) oder ein Halbsatz ist noch keine Antwort: dann den nächsten Satz dazu.
+  while (keep < sentences.length && (/\?[“”"»]*$/.test(sentences[keep - 1]!) || sentences.slice(0, keep).join(" ").length < 30)) keep++;
+  return sentences.slice(0, keep).join(" ");
 }

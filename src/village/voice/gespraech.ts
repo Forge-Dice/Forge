@@ -92,10 +92,11 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
       if (open() && e.text && s.verhoer.log.at(-1)?.answer?.stance === "evade" && rng() < 0.6) doo(a);
       after();
     }
-    // Nach einer Person fragen, die im Gespräch gefallen ist oder die man kennt.
+    // Dem Faden folgen: nach dem fragen, den die Person gerade verdächtigt hat, sonst nach jemandem, den man kennt.
     const targets = aboutTargets(s.verhoer, who).filter((t) => t !== who && s.known.has(t));
+    const named = [...s.verhoer.log].reverse().find((e) => e.who === who && e.answer?.occasion === "suspicion")?.answer?.about?.suspect;
     if (open() && targets.length > 0) {
-      doo({ kind: "ask", who, occasion: "about_person", about: pick(targets) });
+      doo({ kind: "ask", who, occasion: "about_person", about: named !== undefined && targets.includes(named) ? named : pick(targets) });
       after();
     }
     // Druckmittel vorhalten, wenn man eins gegen sie hat.
