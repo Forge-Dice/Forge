@@ -23,3 +23,5 @@ Jeder Auftrag ist so geschrieben, dass man ihn Codex wörtlich geben kann: „F�
 05 braucht die fertigen Personen, kann parallel zu 03 und 04 laufen.
 
 Gemeinsame Grundlagen: [regeln.md](regeln.md), [personenformat.md](personenformat.md), [bausteinformat.md](bausteinformat.md), [ortsformat.md](ortsformat.md).
+
+11 [Gespräche](11-gespraeche.md): ganze Gespräche mit `npm run probe:gespraech` lesen, holprige Zeilen reparieren, fünf Pakete (`docs/codex/gespraeche/paket-1..5.md`) für Seb. Zweig `codex/gespraeche`.

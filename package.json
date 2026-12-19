@@ -20,6 +20,7 @@
     "check:stimmen": "node --experimental-transform-types --no-warnings src/village/check-cli.ts stimmen",
     "probe:schwere": "node --experimental-transform-types --no-warnings src/village/balance-cli.ts",
     "probe:verhoer": "node --experimental-transform-types --no-warnings src/village/voice/probe-cli.ts",
+    "probe:gespraech": "node --experimental-transform-types --no-warnings src/village/voice/gespraech-cli.ts",
     "welt": "vite --config src/welt/vite.config.js",
     "build:welt": "vite build --config src/welt/vite.config.js"
   },

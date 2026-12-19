@@ -1,0 +1,28 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { hagsend } from "../hagsend.ts";
+import { generateRun } from "../run.ts";
+import { defaultBank } from "./bank-files.ts";
+import { talkMarkdown, transcribe } from "./gespraech.ts";
+
+// Gesprächs-Mitschrift: spielt Fälle wie ein Mensch, der redet, und schreibt jeden Fall als lesbaren
+// Dialog (eine Markdown-Datei pro Fall). Usage:
+//   npm run probe:gespraech -- [seeds, default 1-5] [Ordner, default gespraeche] [Fall 1-5, default 1]
+//   npm run probe:gespraech -- 1-20 gespraeche 1
+
+const [range = "1-5", dir = "gespraeche", which = "1"] = process.argv.slice(2);
+const [from, to] = range.split("-").map(Number) as [number, number];
+const bank = defaultBank();
+const village = hagsend();
+mkdirSync(dir, { recursive: true });
+let files = 0;
+for (let seed = from; seed <= (to ?? from); seed++) {
+  const run = generateRun(village, seed, { bank });
+  const c = run.cases.find((x) => x.index === Number(which)) ?? run.cases[0]!;
+  const victim = c.cast.participants.find((p) => p.role === "victim")?.id;
+  const vname = village.villagers.find((v) => v.id === victim)?.name ?? "?";
+  const t = transcribe(c.before, c.cast, bank, seed);
+  const head = [`# Seed ${seed}, Fall ${c.index}: ${vname}`, "", `${t.talks.length} Gespräche, ${t.talks.reduce((n, x) => n + x.lines.filter((l) => l.kind !== "notiz").length, 0)} Zeilen. Züge: ${Object.entries(t.moves).map(([k, n]) => `${k} ${n}`).join(", ")}.`, "", `Nachspielen: \`npm run probe:gespraech -- ${seed}-${seed} <Ordner> ${c.index}\``, ""];
+  writeFileSync(`${dir}/seed-${seed}-fall-${c.index}.md`, [...head, ...t.talks.map(talkMarkdown)].join("\n"));
+  files++;
+}
+console.log(`${files} Mitschriften nach ${dir}/`);
