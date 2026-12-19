@@ -682,7 +682,8 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   // („An der Glocke war ich nicht.“) kein Thema, das der Spieler kennt (Seb 2026-12-19: Chatverläufe prüfen).
   const rumour = person(s, action.who).standingLie.rumour;
   const g = all.geruecht;
-  if (action.occasion === "own_secret" && !again && rumour !== undefined && g !== undefined) {
+  if (action.occasion === "own_secret" && !again && rumour !== undefined && g !== undefined && !s.saidLines.has(`rumour|${action.who}`)) {
+    s.saidLines.add(`rumour|${action.who}`);
     const heard = /heißt es|man sagt|sagen die|erzählt sich|reden|sagt man|fragen sich|sagen manche/i.test(rumour);
     const lead = heard ? "" : `${pickLine(g.einleitung, rng, s.saidLines)} `;
     return `${bridge === "" ? "" : `${bridge} `}${lead}${rumour} ${pickLine(g.nachfrage, rng, s.saidLines)}`;
@@ -722,10 +723,29 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
  * A leverage as the investigator says it to the person it is against: in the second person, not as the
  * notebook line („Clement Ackroyd beschuldigt Cuthbert Marl.“ to Marl's face, Seb 2026-12-19).
  */
+/** A rumour without „heißt es“ and the like, for when one person told it. */
+function plainRumour(r: string): string {
+  const t = r
+    .replace(/^(Es heißt|Man sagt|Man erzählt sich|Im Dorf sagt man|Die Leute sagen),?\s*/i, "")
+    .replace(/,\s*(heißt es|sagt man|sagen die Leute|sagen manche)([.!?])/i, "$2")
+    .replace(/\s+(Oder auch nicht, sagen manche\.)$/i, "");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 export function toFace(s: InterrogationState, l: Leverage): string {
   const from = person(s, l.from).name;
   if (l.kind === "accusation") return `${from} sagt, du warst es.`;
-  if (l.kind === "secret") return `${from} hat mir erzählt, was du verbirgst.`;
+  if (l.kind === "secret") {
+    // Ist es das Geheimnis, das die Person mit ihrer Standardlüge deckt, sagt Brack, was erzählt wurde: sonst weiß
+    // keiner, worum es geht („Bernard hat mir erzählt, was du verbirgst.“, Seb 2026-12-19).
+    const v = person(s, l.against);
+    const rumour = l.secretId === v.standingLie.protects ? v.standingLie.rumour : undefined;
+    if (rumour !== undefined) {
+      s.saidLines.add(`rumour|${v.id}`);
+      return `${from} hat mir was über dich erzählt. ${plainRumour(rumour)}`;
+    }
+    return `${from} hat mir erzählt, was du verbirgst.`;
+  }
   if (l.kind === "alibi") return `Du sagst, du warst mit ${from} zusammen. ${from} war aber woanders.`;
   return `${from} sagt, du hast gelogen, als du mit dem Finger gezeigt hast.`;
 }
