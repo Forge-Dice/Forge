@@ -20,7 +20,7 @@
 {"id":"pressured.fear.confess.00020","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich hör noch, wie glatt ich gelogen hab. Jetzt, wo ich alles zugeb, schlottert mir das Kinn."}
 {"id":"pressured.fear.confess.00021","occasion":"pressured","feeling":"fear","stance":"confess","text":"Verdammt, ja! Fass mich nicht von hinten an!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.fear.confess.00022","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich bin’s leid, mich beim Lügen umzudrehen! Ja, es stimmt. Wann holt ihr mich?","temperament":["hard"]}
-{"id":"pressured.fear.confess.00023","occasion":"pressured","feeling":"fear","stance":"confess","text":"Wenn du das weißt, will ich dir auch das andere sagen. Versprichst du mir bloß eine ganz kleine Gnade?","temperament":["soft"]}
+{"id":"pressured.fear.confess.00023","occasion":"pressured","feeling":"fear","stance":"confess","text":"Es stimmt. Ich gesteh’s ja. Schreib bitte mit, ehe der Mut mich verlässt.","temperament":["soft"]}
 {"id":"pressured.fear.confess.00024","occasion":"pressured","feeling":"fear","stance":"confess","text":"Es stimmt alles. Was wär, wenn du mir jetzt ein bisschen näher rücktest, damit ich nicht so allein wär?","temperament":["soft"]}
 {"id":"pressured.fear.confess.00025","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich bestätige den Inhalt. Mein Herz ist schneller damit fertig als meine Hand.","temperament":["cold"]}
 {"id":"pressured.fear.confess.00026","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich kann das bezeugen. Bevor du mein Zittern vermerkst, hier mein Geständnis.","temperament":["cold"]}
@@ -740,7 +740,7 @@
 {"id":"pressured.fear.attack.00100","occasion":"pressured","feeling":"fear","stance":"attack","text":"Lang nicht nach mir, wenn dir deine Hände lieb sind!","tags":["threat"]}
 {"id":"pressured.fear.attack.00101","occasion":"pressured","feeling":"fear","stance":"attack","text":"Stell dich nicht zwischen mich und den Herrgott, ich seh nichts mehr!","tags":["religious"]}
 {"id":"pressured.fear.attack.00102","occasion":"pressured","feeling":"fear","stance":"attack","text":"Glaub einer zitternden Hand kein Wort, {Anrede}. Schon gar nicht meiner!","temperament":["sly"]}
-{"id":"pressured.fear.attack.00103","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ich hab dich gewarnt, ich kann so nicht lang stillhalten!"}
+{"id":"pressured.fear.attack.00103","occasion":"pressured","feeling":"fear","stance":"attack","text":"Weg mit dem Buch! Ich schlag dir’s aus der Hand, ich halt das nicht mehr aus!","tags":["violence"]}
 {"id":"pressured.fear.attack.00104","occasion":"pressured","feeling":"fear","stance":"attack","text":"Geh weg von mir, ich hör schon {Zeuge} von dir erzählen!","tags":["gossip"]}
 {"id":"pressured.fear.attack.00105","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir wird schwarz, und wenn’s einem alten Menschen schwarz wird … aus dem Weg!","tags":["old"]}
 {"id":"pressured.fear.attack.00106","occasion":"pressured","feeling":"fear","stance":"attack","text":"Aus lauter Schiss hau ich dir gleich die Tür vor den Kopf!","temperament":["hard"],"tags":["threat","violence"]}
@@ -1076,7 +1076,7 @@
 {"id":"pressured.fear.break_down.00206","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Herr, hör mich! Ich hab keine Stimme mehr!","tags":["religious"]}
 {"id":"pressured.fear.break_down.00207","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Wer sagt’s den Leuten? Wer nur?","tags":["gossip"]}
 {"id":"pressured.fear.break_down.00208","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Keinen Tropfen mehr, mir schwimmt ja alles!","tags":["drink"]}
-{"id":"pressured.fear.break_down.00209","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Setz mich in die Ecke, da sieht mich keiner!","tags":["sitting"]}
+{"id":"pressured.fear.break_down.00209","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Ich kann nicht mehr. Darf ich mich da in die Ecke setzen, wo mich keiner sieht?","tags":["sitting"]}
 {"id":"pressured.fear.break_down.00210","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Mir ist so scheißkalt, lass mich nicht allein!","tags":["crude"]}
 {"id":"pressured.fear.attack.00151","occasion":"pressured","feeling":"fear","stance":"attack","text":"Zurück, ich hol Hilfe!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00152","occasion":"pressured","feeling":"fear","stance":"attack","text":"Nicht einen Schritt auf mich zu! Ich schrei!","temperament":["hard"]}
@@ -1583,7 +1583,7 @@
 {"id":"pressured.fear.lie_again.00233","occasion":"pressured","feeling":"fear","stance":"lie_again","text":"Mit dem Vorwurf gefährdest du mich, {Anrede}. Trotz meiner Unschuld!","temperament":["cold"]}
 {"id":"pressured.fear.lie_again.00234","occasion":"pressured","feeling":"fear","stance":"lie_again","text":"Ich bestreite es. Hört der da draußen uns … Ich meine, kann man uns hören?","temperament":["cold"]}
 {"id":"pressured.fear.lie_again.00235","occasion":"pressured","feeling":"fear","stance":"lie_again","text":"Das ist falsch! Wirst du die Freundlichkeit haben, sehr leise zu sprechen?","temperament":["cold"]}
-{"id":"pressured.fear.lie_again.00236","occasion":"pressured","feeling":"fear","stance":"lie_again","text":"Du hast von {Zeuge} eine falsche Auskunft. Wer hat sie noch?","temperament":["cold"]}
+{"id":"pressured.fear.lie_again.00236","occasion":"pressured","feeling":"fear","stance":"lie_again","text":"Was {Zeuge} behauptet, ist falsch. Wem hast du das noch vorgelesen?","temperament":["cold"]}
 {"id":"pressured.fear.lie_again.00237","occasion":"pressured","feeling":"fear","stance":"lie_again","text":"Ich möchte die Tür im Auge behalten. Meine Aussage ist unverändert zutreffend.","temperament":["cold"]}
 {"id":"pressured.fear.lie_again.00238","occasion":"pressured","feeling":"fear","stance":"lie_again","text":"Der Irrtum wäre für mich verhängnisvoll. Ich bitte dich um äußerste Vorsicht!","temperament":["cold"]}
 {"id":"pressured.fear.lie_again.00239","occasion":"pressured","feeling":"fear","stance":"lie_again","text":"Verleumdung. Du hast diesen Unsinn doch für dich behalten?","temperament":["cold"]}
