@@ -116,6 +116,9 @@ export function checkVillage(village: VillageState): VillageReport {
     if (v.feuds.length === 0) add("error", "NO_FEUD", v, "Hat keinen Feind. Regel 4: Jeder hasst jemanden im Dorf.");
     if (v.protects.length === 0) add("error", "NO_PROTECTED", v, "Deckt niemanden. Regel 4 verlangt einen Menschen, den sie decken würde.");
     for (const f of v.feuds) ref(f.with, "Feindschaft");
+    for (const f of v.feuds) {
+      if (f.said !== undefined && /\{(?!Name\})[^}]*\}/.test(f.said)) add("error", "FEUD_SAID_PLACEHOLDER", v, `feuds.said kennt nur {Name}: „${f.said}“`);
+    }
     for (const p of v.protects) ref(p.who, "Deckt");
     if ((hatedBy.get(v.id) ?? 0) === 0) add("warning", "NOBODY_HATES", v, "Niemand im Register will diese Person tot sehen (Prüffrage 4).");
 

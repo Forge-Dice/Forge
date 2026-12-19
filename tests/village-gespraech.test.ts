@@ -133,3 +133,27 @@ describe("Reaktionen nach Temperament (Auftrag 13)", () => {
     expect(heartpieceAccusative({ name: "Krähe Dekanin", genus: "f" })).toBe("die Krähe Dekanin");
   });
 });
+
+describe("Fehden in eigenen Worten (Seb 2026-12-19)", () => {
+  it("erzählt eine echte Fehde mit dem Namen eingesetzt, höchstens einmal pro Paar und Gespräch", () => {
+    const said = village.villagers.flatMap((v) => v.feuds.filter((f) => f.said !== undefined).map((f) => ({ v, f })));
+    expect(said.length).toBeGreaterThan(200);
+    // Ein langes Stück jedes Satzes ohne den Platzhalter, um es in der Mitschrift wiederzufinden.
+    const marks = said.map(({ f }) => f.said!.split("{Name}").sort((a, b) => b.length - a.length)[0]!.trim().slice(0, 24)).filter((m) => m.length > 12);
+    let hits = 0;
+    for (const { seed, run } of runs) {
+      for (const c of run.cases) {
+        for (const talk of transcribe(c.before, c.cast, bank, seed).talks) {
+          const text = talk.lines.filter((l) => l.kind === "person").map((l) => l.text).join("\n");
+          for (const m of marks) {
+            const n = text.split(m).length - 1;
+            hits += n;
+            expect(n, `${seed}/${c.index} ${talk.name}: ${m}`).toBeLessThanOrEqual(1);
+          }
+          expect(text).not.toContain("{Name}");
+        }
+      }
+    }
+    expect(hits).toBeGreaterThan(0);
+  });
+});

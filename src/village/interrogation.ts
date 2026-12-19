@@ -473,8 +473,10 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   const farbe = investigatorLines().farbe;
   if (farbe === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts === undefined) return a;
   const rng = momentRng(s, "farbe", who, a.occasion);
-  if (rng() >= RELATED_COLOUR) return a;
   const v = person(s, who);
+  const told = feudLine(s, who, v, a, rng);
+  if (told !== undefined) return told;
+  if (rng() >= RELATED_COLOUR) return a;
   let pool: readonly string[] | undefined;
   let colour: string | undefined;
   let name = "";
@@ -502,6 +504,33 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   const line = inVoice(pickLine(pool, rng, s.saidLines).replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Die passende Farbe ersetzt den Zufallssatz der Bank: erst bis zur Aussage kürzen, dann anhängen.
   return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, colour };
+}
+
+export const FEUD_TOLD = 0.85;
+
+/**
+ * A real feud, told in the person's own words (Seb 2026-12-19: „yes“): when someone accuses or describes
+ * the person they fight with, or is asked about a victim they fought with, they say what happened between
+ * them. Once per pair and case; a culprit keeps quiet about a feud with the victim.
+ */
+function feudLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng: () => number): Answer | undefined {
+  if (a.facts === undefined) return undefined;
+  const victims = s.cast.participants.filter((p) => p.role === "victim").map((p) => p.id);
+  const targets: { id: string; name: string }[] = [];
+  if (a.occasion === "suspicion" && a.about?.suspect !== undefined) targets.push({ id: a.about.suspect, name: a.facts.Verdaechtiger ?? "" });
+  if (a.occasion === "about_person" && a.about?.person !== undefined && a.toward !== "warm") targets.push({ id: a.about.person, name: a.facts.Person ?? "" });
+  if (a.occasion === "about_victim" && a.stance === "truth" && !isCulprit(s, who) && s.cast.target === null) {
+    for (const id of victims) targets.push({ id, name: person(s, id).name.split(/\s+/)[0]! });
+  }
+  for (const t of targets) {
+    const feud = v.feuds.find((f) => f.with === t.id && f.said !== undefined);
+    const key = `feud|${who}|${t.id}`;
+    if (feud === undefined || s.saidLines.has(key) || rng() >= FEUD_TOLD) continue;
+    s.saidLines.add(key);
+    const line = inVoice(feud.said!.replaceAll("{Name}", t.name), v, s.ctx.investigatorSurname ?? "Brack", false);
+    return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, colour: "feind" };
+  }
+  return undefined;
 }
 
 /** A line cut after the sentence that carries one of the facts (unchanged when none is found). */
