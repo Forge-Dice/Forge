@@ -350,7 +350,7 @@
 {"id":"pressured.greed.rage.00095","occasion":"pressured","feeling":"greed","stance":"rage","text":"Wo steckst du den Gewinn hin, wenn ich krepiere vor Arbeit?","tags":["money"]}
 {"id":"pressured.greed.break_down.00041","occasion":"pressured","feeling":"greed","stance":"break_down","text":"Alles weg … mein ganzes Geld!","tags":["money"]}
 {"id":"pressured.greed.break_down.00042","occasion":"pressured","feeling":"greed","stance":"break_down","text":"Ich geb dir die Hälfte! Mehr kann ich …","temperament":["sly"],"tags":["money"]}
-{"id":"pressured.greed.break_down.00043","occasion":"pressured","feeling":"greed","stance":"break_down","text":"Die Miete, {Anrede}. Was mach ich denn jetzt?","temperament":["soft"],"tags":["money"]}
+{"id":"pressured.greed.break_down.00043","occasion":"pressured","feeling":"greed","stance":"break_down","text":"Wie soll ich denn jetzt die Miete aufbringen, {Anrede}? Mir wird ja ganz schlecht.","temperament":["soft"],"tags":["money"]}
 {"id":"pressured.greed.break_down.00044","occasion":"pressured","feeling":"greed","stance":"break_down","text":"Ich kann nicht mehr rechnen. Mir fehlt ein Betrag.","temperament":["cold"],"tags":["money"]}
 {"id":"pressured.greed.break_down.00045","occasion":"pressured","feeling":"greed","stance":"break_down","text":"Das ruiniert mich! Verdammt, ich bin hin!","temperament":["hard"],"tags":["crude","money"]}
 {"id":"pressured.greed.break_down.00046","occasion":"pressured","feeling":"greed","stance":"break_down","text":"Wovon soll ich dann … nicht mal Brot!","tags":["money","food"]}
@@ -847,7 +847,7 @@
 {"id":"pressured.greed.lie_again.00097","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Glaubst du, {Zeuge} hätte dir für das Geld was Besseres verkauft als eine Lüge?","temperament":["sly"],"tags":["money"]}
 {"id":"pressured.greed.lie_again.00098","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Nicht ein Wort ändere ich. Bei dem Preis sind Änderungen ausgeschlossen.","temperament":["cold"],"tags":["money"]}
 {"id":"pressured.greed.lie_again.00099","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Wahr hab ich’s gesagt! Soll mich der Dreck von {Zeuge} jetzt auch noch den Lohn kosten?","temperament":["hard"],"tags":["crude","money"]}
-{"id":"pressured.greed.lie_again.00100","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Ich weiß noch jedes Wort. Wie viel wär’s dir denn wert, das noch mal so zu hören?","temperament":["soft"],"tags":["money"]}
+{"id":"pressured.greed.lie_again.00100","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Es war genau so, wirklich Wort für Wort. Wie viel wär’s dir denn wert, das noch mal so zu hören?","temperament":["soft"],"tags":["money"]}
 {"id":"pressured.greed.lie_again.00101","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Hat man dir für den Schwindel das Geld aus der Tasche gezogen? Das könnt ich dir auch abnehmen!","tags":["gossip","money"]}
 {"id":"pressured.greed.lie_again.00102","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Mit dem Zuckerstück sag ich dir’s genauso, wie ich’s dir vorher gesagt hab!","tags":["child","food"]}
 {"id":"pressured.greed.lie_again.00103","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Ich hab die Wahrheit geschworen und jetzt soll die Kollekte für mich gehn!","tags":["religious","money"]}
@@ -1249,7 +1249,7 @@
 {"id":"pressured.greed.lie_again.00199","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Die Hand schwört erst, wenn sie voll ist! Nein!","temperament":["mad"],"tags":["money"]}
 {"id":"pressured.greed.lie_again.00200","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Nein, nein, das klingt nach zwei Pence!","temperament":["mad"],"tags":["money"]}
 {"id":"pressured.greed.lie_again.00201","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Nein, und wer ehrlich ist, kriegt was!","tags":["child"]}
-{"id":"pressured.greed.lie_again.00202","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Ich hab die Wahrheit gesagt. Krieg ich die Kugel?","tags":["child"]}
+{"id":"pressured.greed.lie_again.00202","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Alles echt, sogar das, was ich vorhin gesagt hab. Krieg ich zwei Murmeln dafür?","tags":["child"]}
 {"id":"pressured.greed.lie_again.00203","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Wenn man fürs Ehrlichsein was kriegt, schummelt man nicht!","tags":["child"]}
 {"id":"pressured.greed.lie_again.00204","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"Ich bleib dabei. Mein Alter kostet genug, ohne Lügen.","tags":["old","money"]}
 {"id":"pressured.greed.lie_again.00205","occasion":"pressured","feeling":"greed","stance":"lie_again","text":"So viel hat mir Ehrlichkeit noch nie gebracht! Stimmt alles!","tags":["old","money"]}
@@ -1285,9 +1285,9 @@
 {"id":"pressured.greed.confess.00235","occasion":"pressured","feeling":"greed","stance":"confess","text":"Ich bekenne es. Den Wert einer schnellen Einigung wirst du zu schätzen wissen.","temperament":["cold"],"tags":["money"]}
 {"id":"pressured.greed.confess.00236","occasion":"pressured","feeling":"greed","stance":"confess","text":"{Zeuge} hat die gewöhnliche Wahrheit geliefert. Du erhältst die beglaubigte gegen Gebühr.","temperament":["cold"],"tags":["money"]}
 {"id":"pressured.greed.confess.00237","occasion":"pressured","feeling":"greed","stance":"confess","text":"Dein Aufwand war beträchtlich. Ich beende ihn mit einem Ja und lasse dir die Hälfte des Gewinns.","temperament":["cold"],"tags":["money"]}
-{"id":"pressured.greed.confess.00238","occasion":"pressured","feeling":"greed","stance":"confess","text":"Die Sache ist, wie du sagst. Deine nächste Frage kostet dich die Mahlzeit.","temperament":["cold"],"tags":["money"]}
+{"id":"pressured.greed.confess.00238","occasion":"pressured","feeling":"greed","stance":"confess","text":"Meine Einwände ziehe ich zurück. Deine nächste Frage kostet dich eine Mahlzeit.","temperament":["cold"],"tags":["money","food"]}
 {"id":"pressured.greed.confess.00239","occasion":"pressured","feeling":"greed","stance":"confess","text":"Das ist ein Geständnis, keine Schenkung. Hast du eine angemessene Summe dabei?","temperament":["cold"],"tags":["money"]}
-{"id":"pressured.greed.confess.00240","occasion":"pressured","feeling":"greed","stance":"confess","text":"Ich bestätige die Angabe von {Zeuge}. Über die Verteilung der Vergütung sprechen wir zu dritt.","temperament":["cold"],"tags":["money"]}
+{"id":"pressured.greed.confess.00240","occasion":"pressured","feeling":"greed","stance":"confess","text":"{Zeuge} hat recht, ohne Einschränkung. Über die Verteilung der Vergütung sprechen wir zu dritt.","temperament":["cold"],"tags":["money"]}
 {"id":"pressured.greed.confess.00241","occasion":"pressured","feeling":"greed","stance":"confess","text":"Ja, ich hab ein Geheimnis weniger und deine Tasche ist noch genauso dick. Seltsam!","temperament":["sly"],"tags":["money"]}
 {"id":"pressured.greed.confess.00242","occasion":"pressured","feeling":"greed","stance":"confess","text":"So war’s. Beim zweiten Geständnis nehme ich übrigens einen Zuschlag, falls du weitermachen willst.","temperament":["sly"],"tags":["money"]}
 {"id":"pressured.greed.confess.00243","occasion":"pressured","feeling":"greed","stance":"confess","text":"Ich hätt {Zeuge} nicht zugetraut, mir das Geschäft wegzuschnappen. Ja, es stimmt.","temperament":["sly"],"tags":["money"]}

@@ -405,7 +405,7 @@
 {"id":"whereabouts.grief.deflect.00098","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"Trag deine Uhr zu {Verdaechtiger}. Bitte."}
 {"id":"whereabouts.grief.feign.00044","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"{Zeit}? Ich weiß nicht mal, welcher Tag ist."}
 {"id":"whereabouts.grief.feign.00045","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Da verschwimmt mir alles.","temperament":["soft"]}
-{"id":"whereabouts.grief.feign.00046","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Wo? Mir fällt grad gar nichts ein."}
+{"id":"whereabouts.grief.feign.00046","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Wo ich war? Ich weiß bloß noch, wann ich das erste Mal die Nase ins Tuch gesteckt hab."}
 {"id":"whereabouts.grief.feign.00047","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Weggeweint. Und jetzt?","temperament":["hard"]}
 {"id":"whereabouts.grief.feign.00048","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Mir fällt bloß früher ein.","tags":["old"]}
 {"id":"whereabouts.grief.feign.00049","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Ich weiß noch das Gebet, sonst nichts.","tags":["religious"]}
@@ -859,7 +859,7 @@
 {"id":"whereabouts.grief.truth.00112","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Zeit}? {Ort}, aber mach jetzt nicht auch so ein Gesicht!","temperament":["hard"]}
 {"id":"whereabouts.grief.truth.00113","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Wir können’s halten wie beim Beten, du leise und ich noch leiser. {Ort}.","temperament":["soft"],"tags":["religious"]}
 {"id":"whereabouts.grief.truth.00114","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Wenn du „{Ort}“ noch verstehst, brauch ich kein zweites Tuch.","temperament":["cold"]}
-{"id":"whereabouts.grief.truth.00115","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ich war {Ort}, frag {Zeuge}. Muss ich jetzt noch mehr erzählen oder darf ich heim?","tags":["child"]}
+{"id":"whereabouts.grief.truth.00115","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Muss ich jetzt noch mehr erzählen oder darf ich heim, wenn {Zeuge} auch sagt, dass ich {Ort} war?","tags":["child"]}
 {"id":"whereabouts.grief.truth.00116","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Ort} war ich. Ich brauch jetzt was Stärkeres als meine Knie.","tags":["drink"]}
 {"id":"whereabouts.grief.truth.00117","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Noch ein alter Tag, der nicht wiederkommt. Ach, den hab ich {Ort} zugebracht.","tags":["old"]}
 {"id":"whereabouts.grief.truth.00118","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ich weiß noch, dass ich {Ort} war. Ich möchte mich bloß so gern an was Schönes erinnern.","temperament":["soft"]}
@@ -1149,9 +1149,9 @@
 {"id":"whereabouts.grief.lie.00162","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Ich schwör auf mein schwarzes Hemd, {Zeit} war ich {Ort}.","temperament":["hard"]}
 {"id":"whereabouts.grief.lie.00163","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"{Ort}. Jedes verdammte Mal, wenn’s mir so geht.","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.grief.lie.00164","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Du kannst mir glauben, ich war {Zeit} {Ort}. Ach, bitte.","temperament":["soft"]}
-{"id":"whereabouts.grief.lie.00165","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Ich war {Ort}, ganz bestimmt. Nur hab ich’s immer noch so schwer damit.","temperament":["soft"]}
+{"id":"whereabouts.grief.lie.00165","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Wenn du mich noch einmal „{Ort}“ sagen lässt, dann heul ich. Genau da war ich, das kannst du getrost eintragen.","temperament":["soft"]}
 {"id":"whereabouts.grief.lie.00166","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"{Zeit}? {Ort}. Mein elender Kopf vergisst das nie.","temperament":["soft"]}
-{"id":"whereabouts.grief.lie.00167","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Frag {Zeuge}, ich war {Ort}. Ich muss erst mein Gesicht abwischen.","temperament":["soft"]}
+{"id":"whereabouts.grief.lie.00167","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Ich war {Ort}, ganz gewiss, und jetzt hab ich schon wieder das Tuch verlegt. Würdest du mit {Zeuge} vorliebnehmen?","temperament":["soft"]}
 {"id":"whereabouts.grief.lie.00168","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Und wenn’s mich krank macht, ich schwör dir, ich war {Ort}.","temperament":["soft"]}
 {"id":"whereabouts.grief.lie.00169","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Bis ich keine Träne mehr hatte, war ich {Ort}.","temperament":["soft"]}
 {"id":"whereabouts.grief.lie.00170","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Ich weiß noch jede Sekunde, {Zeit} war ich {Ort}. Leider.","temperament":["soft"]}
@@ -1175,7 +1175,7 @@
 {"id":"whereabouts.grief.lie.00188","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Du glaubst mir doch, jetzt, wo du mich heulen siehst? {Ort}.","temperament":["sly"]}
 {"id":"whereabouts.grief.lie.00189","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Mein Kummer hat eine feste Anschrift. Ich war {Ort}.","temperament":["sly"]}
 {"id":"whereabouts.grief.lie.00190","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Gib mir das Tuch wieder und ich beschwör’s noch mal. {Ort}!","temperament":["sly"]}
-{"id":"whereabouts.grief.lie.00191","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Wie du siehst, macht mir die Sache schon so zu schaffen. Ich war {Ort}, frag {Zeuge}.","temperament":["sly"]}
+{"id":"whereabouts.grief.lie.00191","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Wie du siehst, macht mir die Sache schon so zu schaffen. Da lass ich lieber {Zeuge} beschwören, dass ich {Ort} war.","temperament":["sly"]}
 {"id":"whereabouts.grief.lie.00192","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Keine Abweichung vom Elend, keine vom Ort. {Ort}!","temperament":["sly"]}
 {"id":"whereabouts.grief.lie.00193","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Die Wahrheit ist zum Heulen einfach. {Zeit} war ich {Ort}.","temperament":["sly"]}
 {"id":"whereabouts.grief.lie.00194","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"{Zeit}? Der Zeiger lässt den Kopf hängen, seit er das weiß. Ich war {Ort}.","temperament":["mad"]}
@@ -1218,7 +1218,7 @@
 {"id":"whereabouts.grief.truth.00171","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Ort} hab ich die Zeit verbracht. Mir war so elend.","temperament":["soft"]}
 {"id":"whereabouts.grief.truth.00172","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ach, wenn {Zeuge} dir das sagen könnte! Ich war {Ort}.","temperament":["soft"]}
 {"id":"whereabouts.grief.truth.00173","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ich bin {Ort} gewesen. Lass mich die Augen zumachen.","temperament":["soft"]}
-{"id":"whereabouts.grief.truth.00174","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Zeit}? Ich hielt mich {Ort} auf. Bedauerlicherweise.","temperament":["cold"]}
+{"id":"whereabouts.grief.truth.00174","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Zeit}? Zu dieser Zeit war ich leider {Ort}. Wie gern hätte ich es anders.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00175","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Meine Wege waren kurz. {Ort}. Verzeihung.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00176","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ich war {Ort}. Das zu sagen fällt mir nicht leicht.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00177","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Ort}. Sieh mir den müden Ton nach.","temperament":["cold"]}
@@ -1250,7 +1250,7 @@
 {"id":"whereabouts.grief.truth.00203","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Mir hängt die Stunde noch wie ein nasser Sack am Leib. Ich war {Ort}.","temperament":["mad"]}
 {"id":"whereabouts.grief.truth.00204","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Zeit}? {Ort}. Ich wollte gar nicht mehr spielen.","tags":["child"]}
 {"id":"whereabouts.grief.truth.00205","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ich war {Ort}. Mir war so danach, dass mich jemand drückt.","tags":["child"]}
-{"id":"whereabouts.grief.truth.00206","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Zeuge} weiß, dass ich {Ort} war. Ich muss erst schniefen.","tags":["child"]}
+{"id":"whereabouts.grief.truth.00206","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ich muss erst schniefen. Wegen mir kannst du {Zeuge} fragen, ich war {Ort}.","tags":["child"]}
 {"id":"whereabouts.grief.truth.00207","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Mir altem Ding war’s so leer ums Herz. Ich war {Ort}.","tags":["old"]}
 {"id":"whereabouts.grief.truth.00208","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Zeit} war ich {Ort}, lang wird mir jede Nacht.","tags":["old"]}
 {"id":"whereabouts.grief.truth.00209","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ich war {Ort}. Jetzt bete ich um ein wenig Schlaf.","tags":["religious"]}
@@ -1314,7 +1314,7 @@
 {"id":"whereabouts.grief.evade.00267","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Du hast hübsche Augen. Mir tun meine weh, wenn ich zu deinen hochschau.","tags":["flirt"]}
 {"id":"whereabouts.grief.evade.00268","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Versprich mir, dass dir mein Lächeln gefehlt hat, und ich versuch’s noch mal.","tags":["flirt"]}
 {"id":"whereabouts.grief.evade.00269","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Mir fehlt ein Arm zum Anlehnen. Deiner wäre mir der liebste, wenn du magst.","tags":["flirt"]}
-{"id":"whereabouts.grief.evade.00270","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Darf ich dich was fragen? Kann man sich an der Hand halten, auch wenn einem mehr nach Weinen als nach Küssen ist?","tags":["flirt"]}
+{"id":"whereabouts.grief.evade.00270","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Kann man sich an der Hand halten, auch wenn einem mehr nach Weinen als nach Küssen ist?","tags":["flirt"]}
 {"id":"whereabouts.grief.evade.00271","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Hätt ich dich doch zum Tee gebeten, als ich noch wusste, wie man lächelt.","tags":["flirt","food"]}
 {"id":"whereabouts.grief.evade.00272","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Die Uhr geht falsch. Mir ist schon viel zu lang, seit mir jemand so lieb in die Augen gesehen hat.","tags":["flirt"]}
 {"id":"whereabouts.grief.evade.00273","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Wenn du magst, halt mir die Hand. Ich hätt sie dir sonst beim Tanzen angeboten.","tags":["flirt"]}
@@ -1499,7 +1499,7 @@
 {"id":"whereabouts.grief.feign.00272","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Ich hab mich beim Herrn beklagt, wie wenig ich in meinem Jammer noch weiß.","tags":["religious"]}
 {"id":"whereabouts.grief.feign.00273","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Heilige Mutter, ich find den Weg in meinem Kopf nicht mehr!","tags":["religious"]}
 {"id":"whereabouts.grief.lie.00214","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"{Ort} war’s. Verdammte Leere im Kopf, aber der Ort sitzt fest.","temperament":["hard"],"tags":["crude"]}
-{"id":"whereabouts.grief.lie.00215","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Wohin hätte ich mich schleppen sollen? {Ort} war ich, ganz bestimmt.","temperament":["hard"]}
+{"id":"whereabouts.grief.lie.00215","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Wohin hätte ich mich schleppen sollen? Ich war {Ort}, da brauchst du mein Elend gar nicht zu sehen, um das zu wissen.","temperament":["hard"]}
 {"id":"whereabouts.grief.lie.00216","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Felsenfest {Ort}, {Anrede}. Zu elend für einen Schritt.","temperament":["hard"]}
 {"id":"whereabouts.grief.lie.00217","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Eine beschissene Stunde {Ort}. Wie lang sie mir vorkam, das kannst du sogar {Zeuge} fragen.","temperament":["hard"]}
 {"id":"whereabouts.grief.lie.00218","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Zu elend, um dich anzulügen. So sicher war ich {Ort}.","temperament":["hard"]}
@@ -1527,7 +1527,7 @@
 {"id":"whereabouts.grief.lie.00240","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"{Ort}. Und wenn dir {Zeuge} dasselbe sagt, wirst du mir diese Befragung hoffentlich abbitten.","temperament":["cold"]}
 {"id":"whereabouts.grief.lie.00241","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Du siehst mich nur deshalb so beklommen, weil „{Ort}“ manches in mir wachruft.","temperament":["cold"]}
 {"id":"whereabouts.grief.lie.00242","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Die einzig richtige Antwort ist „{Ort}“. Bedauernswerterweise.","temperament":["cold"]}
-{"id":"whereabouts.grief.lie.00243","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Wenn du’s prüfen willst, verschone mich wenigstens mit dem Ergebnis. {Zeuge} weiß, dass ich {Ort} war.","temperament":["cold"]}
+{"id":"whereabouts.grief.lie.00243","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Die Bestätigung für „{Ort}“ wirst du bei {Zeuge} bekommen. Mit dem Ergebnis verschone mich bitte.","temperament":["cold"]}
 {"id":"whereabouts.grief.lie.00244","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Ein Häufchen Elend braucht nicht viel Platz, ich war {Ort} und nirgends sonst.","temperament":["sly"]}
 {"id":"whereabouts.grief.lie.00245","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Du darfst mir gern beim Weinen zusehen, sobald du „{Ort}“ aufgeschrieben hast.","temperament":["sly"]}
 {"id":"whereabouts.grief.lie.00246","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Bei {Zeuge} kriegst du dieselbe traurige Wahrheit. {Ort} und nirgends sonst.","temperament":["sly"]}
@@ -1580,7 +1580,7 @@
 {"id":"whereabouts.grief.truth.00233","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Entschuldige, ich wollte wirklich nicht weinen. {Ort} war ich, ja.","temperament":["soft"]}
 {"id":"whereabouts.grief.truth.00234","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ganz schlicht {Ort}, {Anrede}. Das Gesicht mach ich seit Stunden.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00235","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Die Frage schmerzt mehr als erwartet. {Zeit} war ich {Ort}.","temperament":["cold"]}
-{"id":"whereabouts.grief.truth.00236","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Es wird dir {Zeuge} bestätigen können, dass ich {Ort} war. Mir ist nicht wohl dabei.","temperament":["cold"]}
+{"id":"whereabouts.grief.truth.00236","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Dass ich {Ort} war, lässt sich durch {Zeuge} bestätigen. Es tut mir selbst am meisten leid.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00237","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Zeit}? Ich war {Ort}. Der Erinnerung daran gehe ich lieber aus dem Weg.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00238","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Ort}. Die Pause gilt dem Kummer, den ich dir nicht schildern möchte.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00239","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Was ich {Ort} empfunden habe, ist meine Sache. Dort war ich.","temperament":["cold"]}
