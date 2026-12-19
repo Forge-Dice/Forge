@@ -241,6 +241,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     const note = occasion === "suspicion" && a.stance === "deflect" ? "schickt dich weiter, statt jemanden zu beschuldigen." : DODGE_NOTE[a.stance];
     effects.push(`${v.name} ${note}${canGiveIn(s.ctx, who, a) ? " Nachhaken lohnt sich vielleicht." : ""}`);
   }
+  if (!repeat) said = withColour(s, who, said);
   const closing = spend(s, who, repeat ? COST.repeat : COST.ask, effects);
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
@@ -434,6 +435,86 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   return { action, who, text, effects, ...(closing !== null ? { closing } : {}) };
 }
 
+/** The first sentence of a line, two when the first is shorter than `min` characters. */
+function firstSentences(text: string, min: number): string {
+  const parts = text.match(/[^.!?…]+[.!?…]+[“”"»]*\s*/g)?.map((x) => x.trim()) ?? [text];
+  let n = 1;
+  while (n < parts.length && parts.slice(0, n).join(" ").length < min) n++;
+  return parts.slice(0, n).join(" ");
+}
+
+export type Relation = "familie" | "liebe" | "treue" | "feind" | "misstrauen" | "schuld" | "mitwisser" | "fremd";
+
+/** How one person stands to another, as a colour line can speak of it. */
+export function relationOf(a: Villager, b: Villager): Relation {
+  const kinds = new Set(a.bonds.filter((x) => x.to === b.id).map((x) => x.kind));
+  if (kinds.has("feud") || a.feuds.some((f) => f.with === b.id)) return "feind";
+  if (kinds.has("family")) return "familie";
+  if (kinds.has("love")) return "liebe";
+  if (kinds.has("loyalty") || kinds.has("owed") || a.protects.some((p) => p.who === b.id)) return "treue";
+  if (kinds.has("owes")) return "schuld";
+  if (kinds.has("complicity")) return "mitwisser";
+  if ((a.trust.villagers[b.id] ?? 0) <= -30) return "misstrauen";
+  return "fremd";
+}
+
+const WARM: readonly Relation[] = ["familie", "liebe", "treue"];
+const COLD: readonly Relation[] = ["feind", "misstrauen"];
+
+/** How often an answer with a fact gets a colour sentence that speaks of that fact. */
+export const RELATED_COLOUR = 0.55;
+
+/**
+ * Colour that belongs to what was just said (Seb 2026-12-19: „too basic“ after the cut): a word about
+ * the place someone names, or about how they stand to the person they accuse or describe. Instead of
+ * the bank's random add-on sentence, the extra sentence now follows from the answer.
+ */
+function withColour(s: InterrogationState, who: string, a: Answer): Answer {
+  const farbe = investigatorLines().farbe;
+  if (farbe === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts === undefined) return a;
+  const rng = momentRng(s, "farbe", who, a.occasion);
+  if (rng() >= RELATED_COLOUR) return a;
+  const v = person(s, who);
+  let pool: readonly string[] | undefined;
+  let colour: string | undefined;
+  let name = "";
+  if (a.occasion === "whereabouts") {
+    const ort = a.facts.Ort ?? "";
+    colour = ort.startsWith("bei ") ? "bei" : ort;
+    name = ort.startsWith("bei ") ? ort.slice(4) : "";
+    pool = farbe.ort[colour];
+  } else if (a.occasion === "suspicion" && a.about?.suspect !== undefined) {
+    const rel = relationOf(v, person(s, a.about.suspect));
+    // Ohne Beziehung bleibt nur „ein Gefühl“: seltener, sonst sagt das jeder Zweite.
+    if (rel === "fremd" && rng() < 0.6) return a;
+    colour = rel;
+    name = a.facts.Verdaechtiger ?? "";
+    pool = farbe.verdacht[rel];
+  } else if (a.occasion === "about_person" && a.about?.person !== undefined) {
+    const rel = relationOf(v, person(s, a.about.person));
+    // Die Farbe muss zur Antwort passen: wer warm redet, erzählt nichts von Feindschaft (eine Lüge dreht das um).
+    if ((a.toward === "warm" && COLD.includes(rel)) || (a.toward === "cold" && WARM.includes(rel)) || rel === "fremd") return a;
+    colour = rel;
+    name = a.facts.Person ?? "";
+    pool = farbe.meinung[rel];
+  }
+  if (pool === undefined || pool.length === 0) return a;
+  const line = inVoice(pickLine(pool, rng, s.saidLines).replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false);
+  // Die passende Farbe ersetzt den Zufallssatz der Bank: erst bis zur Aussage kürzen, dann anhängen.
+  return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, colour };
+}
+
+/** A line cut after the sentence that carries one of the facts (unchanged when none is found). */
+function toFact(text: string, facts: readonly (string | undefined)[]): string {
+  const parts = text.match(/[^.!?…]+[.!?…]+[“”"»]*\s*/g)?.map((x) => x.trim()) ?? [text];
+  const values = facts.filter((x): x is string => x !== undefined && x.length > 2);
+  const at = parts.findIndex((x) => values.some((f) => x.includes(f)));
+  if (at < 0) return text;
+  let n = at + 1;
+  while (n < parts.length && /\?[“”"»]*$/.test(parts[n - 1]!)) n++;
+  return parts.slice(0, n).join(" ");
+}
+
 /** Which lead lines answer a true leverage, by how the person reacts to pressure. */
 const PRESS_REACTION = { confess: "einknicken", break_down: "einknicken", lie_again: "leugnen", rage: "wut", attack: "wut", flee: "flucht" } as const;
 
@@ -458,7 +539,9 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
     s.patience.set(who, Math.max(1, left - 1));
     effects.push(`Dein Ton kommt bei ${v.name} schlecht an (−1 Geduld).`);
   }
-  return { text: `${lead}${greeting.text}`, outcome };
+  // Nach einer Reaktion auf den Ton nur der Anfang der Begrüßung: sonst stapelten sich Reaktion,
+  // ganzer Begrüßungsbaustein und die Namen in einer Sprechblase (Seb 2026-12-19).
+  return { text: `${lead}${lead === "" ? greeting.text : firstSentences(greeting.text, 30)}`, outcome };
 }
 
 /** The remarks the investigator can make right now to this person (empty when the moment has passed). */
@@ -576,7 +659,13 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
   if (b === undefined || last === undefined || a === undefined || last.action.kind === "remark") return "";
   const fill = (t: string, k: string, v: string) => tidy(t.replaceAll(k, v));
   if (a.stance !== null && DODGES.includes(a.stance)) return pickLine(b.ausweichen, rng, s.saidLines);
-  if (a.occasion === "whereabouts" && a.facts?.Ort !== undefined) return fill(pickLine(b.ort, rng, s.saidLines), "{Ort}", a.facts.Ort);
+  if (a.occasion === "whereabouts" && a.facts?.Ort !== undefined) {
+    // Mal ein Satz mit Charakter zum Ort („Auf dem Friedhof. Ruhige Zeugen hast du dir ausgesucht.“), mal ein schlichtes Aufnehmen.
+    const own = b.ortSpezial?.[a.facts.Ort];
+    if (own !== undefined && rng() < 0.5) return pickLine(own, rng, s.saidLines);
+    return fill(pickLine(b.ort, rng, s.saidLines), "{Ort}", a.facts.Ort);
+  }
+  if (a.occasion === "suspicion" && a.colour !== undefined && b.grund?.[a.colour] !== undefined && rng() < 0.6) return fill(pickLine(b.grund[a.colour]!, rng, s.saidLines), "{Name}", a.facts?.Verdaechtiger ?? a.facts?.Person ?? "");
   if (a.occasion === "suspicion" && a.facts?.Verdaechtiger !== undefined) {
     const followUp = about !== undefined && a.about?.suspect === about;
     return fill(pickLine(followUp ? b.verdachtNachfrage : b.verdacht, rng, s.saidLines), "{Name}", a.facts.Verdaechtiger);

@@ -2430,6 +2430,200 @@
       "Wie du willst.",
       "Dann eben nicht.",
       "Na gut. Weiter."
-    ]
+    ],
+    "ortSpezial": {
+      "auf dem Friedhof": [
+        "Auf dem Friedhof. Ruhige Zeugen hast du dir ausgesucht.",
+        "Auf dem Friedhof, nachts. Die widersprechen dir wenigstens nicht."
+      ],
+      "in der Taverne": [
+        "In der Taverne. Da hat dich bestimmt einer gesehen. Oder zwanzig.",
+        "In der Taverne. Dann frag ich den Wirt, der zählt mit."
+      ],
+      "zu Hause": [
+        "Zu Hause. Das sagen hier alle.",
+        "Zu Hause. Dann war ganz Hagsend zu Hause, so wie’s klingt."
+      ],
+      "im Bett": [
+        "Im Bett. Das sagen die meisten, und die Hälfte lügt.",
+        "Im Bett. Schön für dich."
+      ],
+      "in der Kirche": [
+        "In der Kirche, mitten in der Nacht. Wie fromm.",
+        "In der Kirche. Dann hat Gott dich wenigstens gesehen."
+      ],
+      "am Bahnhof": [
+        "Am Bahnhof, ohne Zug. Merk ich mir.",
+        "Am Bahnhof. Wartest du oft auf Züge, die nicht kommen?"
+      ],
+      "am Moorrand": [
+        "Am Moorrand, im Dunkeln. Mutig.",
+        "Am Moorrand. Da gehen nachts nur Leute hin, die was suchen."
+      ],
+      "an der Mühle": [
+        "An der Mühle. Gut, da frag ich nach.",
+        "An der Mühle. Das Rad wird’s mir nicht verraten."
+      ],
+      "auf dem Markt": [
+        "Auf dem Markt, mitten in der Nacht. Hm.",
+        "Auf dem Markt. Um die Zeit kauft da keiner mehr."
+      ]
+    },
+    "grund": {
+      "feind": [
+        "Alte Rechnungen also. Die kenn ich.",
+        "Feindschaft macht scharfe Augen. Und manchmal blinde.",
+        "Ein Feind als Täter. Bequem wär’s."
+      ],
+      "misstrauen": [
+        "Misstrauen ist noch kein Beweis.",
+        "Hm. Wer hier wem traut, schreib ich mir lieber auf."
+      ],
+      "familie": [
+        "Gegen die eigene Familie. Das wiegt.",
+        "Das hat dich was gekostet, das seh ich."
+      ],
+      "liebe": [
+        "Das hat dich was gekostet, das seh ich.",
+        "Gut. Ich geh behutsam damit um."
+      ],
+      "treue": [
+        "Wer jemanden schützt, sagt das nicht leichtfertig.",
+        "Ich merk’s mir. Und dass es dir schwerfällt."
+      ],
+      "schuld": [
+        "Schulden machen ehrlich oder sehr leise. Mal sehen.",
+        "Gut, dass du’s selber sagst."
+      ],
+      "mitwisser": [
+        "Ich frag nicht woher. Noch nicht.",
+        "Hm. Das heb ich mir für später auf."
+      ],
+      "fremd": [
+        "Ein Bauchgefühl. Hab ich auch manchmal.",
+        "Ein Gefühl also. Schreib ich trotzdem auf."
+      ]
+    }
+  },
+  "farbe": {
+    "ort": {
+      "zu Hause": [
+        "Wo soll ich sonst sein, bei dem Nebel.",
+        "Ich hab die Tür verriegelt und bin früh ins Bett.",
+        "Allein, falls du das als Nächstes fragst.",
+        "Hab noch Strümpfe gestopft, bis die Kerze aus war.",
+        "Bei dem Wetter geht doch keiner freiwillig vor die Tür."
+      ],
+      "in der Taverne": [
+        "Da war’s voll, frag den Wirt.",
+        "Zwei Bier, nicht mehr. Na gut, drei.",
+        "Am Ofen, wie jeden Abend.",
+        "Da kriegt man wenigstens mit, was im Dorf los ist."
+      ],
+      "am Bahnhof": [
+        "Ich hab auf den Nachtzug gewartet. Der kam nicht.",
+        "Da ist nachts keiner, nur der Wind und die Signallampe.",
+        "Ich hol da manchmal Post ab, die keiner bringen will."
+      ],
+      "in der Kirche": [
+        "Ich hab eine Kerze angezündet. Für wen, geht dich nichts an.",
+        "Der Pfarrer kann’s bezeugen, wenn er wach war.",
+        "Da ist es nachts wenigstens still."
+      ],
+      "auf dem Friedhof": [
+        "Ich besuch da jemanden. Jeden Abend.",
+        "Da redet einem keiner dazwischen.",
+        "Die Toten tratschen nicht. Darum geh ich gern hin."
+      ],
+      "am Moorrand": [
+        "Ich hab nach Lichtern geschaut. Waren keine da.",
+        "Man muss wissen, wo man hintritt. Ich weiß es.",
+        "Da sammel ich Torf, wenn keiner zusieht."
+      ],
+      "an der Mühle": [
+        "Das Rad hat geklappert, sonst war nichts.",
+        "Ich hatte da noch was zu holen.",
+        "Der Müller hat mich gesehen, glaub ich."
+      ],
+      "im Bett": [
+        "Wo man nachts eben ist.",
+        "Und geschlafen hab ich auch, stell dir vor.",
+        "Allein. Schreib das ruhig auf."
+      ],
+      "auf dem Markt": [
+        "Ich hab noch zusammengepackt, das dauert.",
+        "Nachts ist da keiner mehr, nur ich und die Kisten.",
+        "Ich hab die Stände gezählt. Einer fehlte."
+      ],
+      "bei": [
+        "Wir haben noch lange zusammengesessen.",
+        "Frag {Name}, wenn du mir nicht glaubst.",
+        "Bei {Name} brennt abends immer Licht. Da geh ich gern hin."
+      ]
+    },
+    "verdacht": {
+      "feind": [
+        "Wir zwei können uns nicht riechen, das weiß jeder.",
+        "Du denkst jetzt, ich hab nur eine Rechnung offen. Hab ich auch. Trotzdem.",
+        "Mit {Name} bin ich längst fertig. Aber das stimmt."
+      ],
+      "misstrauen": [
+        "Ich trau {Name} nicht über den Weg.",
+        "{Name} schaut einem nie in die Augen.",
+        "Bei {Name} zähl ich nach, wenn ich was verleih."
+      ],
+      "familie": [
+        "Und das sag ich über die eigene Familie.",
+        "Glaub nicht, dass mir das leichtfällt. Wir sind verwandt.",
+        "Blut ist dicker als Wasser, sagt man. Heut nicht."
+      ],
+      "liebe": [
+        "Ausgerechnet {Name}. Das tut mir selber weh.",
+        "Ich hätt’s lieber über jeden anderen gesagt."
+      ],
+      "treue": [
+        "Ich hab immer zu {Name} gehalten. Darum fällt’s mir schwer.",
+        "Glaub mir, ich sag das nicht gern."
+      ],
+      "schuld": [
+        "Und ja, ich schulde {Name} noch was. Ich sag’s trotzdem."
+      ],
+      "mitwisser": [
+        "Frag nicht, woher ich {Name} so gut kenne."
+      ],
+      "fremd": [
+        "Ich kenn {Name} kaum. Ist nur so ein Gefühl.",
+        "Frag mich nicht warum. Mein Bauch sagt’s.",
+        "Mehr als ein Gefühl ist es nicht."
+      ]
+    },
+    "meinung": {
+      "familie": [
+        "Ist Familie. Da redet man nicht schlecht.",
+        "Wir sind verwandt, da kennt man sich bis auf die Knochen."
+      ],
+      "liebe": [
+        "Mehr sag ich dazu nicht. Du siehst ja, wie ich rot werd.",
+        "Frag nicht weiter. Das ist meine Sache."
+      ],
+      "treue": [
+        "Auf {Name} lass ich nichts kommen.",
+        "Wenn’s drauf ankommt, hält {Name} zu einem."
+      ],
+      "feind": [
+        "Seit der Sache damals reden wir kein Wort mehr.",
+        "Frag lieber nicht, was zwischen uns war."
+      ],
+      "misstrauen": [
+        "Ich lass meine Tür zu, wenn {Name} vorbeigeht.",
+        "Ich trau {Name} so weit, wie ich spucken kann."
+      ],
+      "schuld": [
+        "Ich schulde {Name} noch was. Darüber red ich nicht gern."
+      ],
+      "mitwisser": [
+        "Wir helfen uns manchmal aus. Mehr musst du nicht wissen."
+      ]
+    }
   }
 }

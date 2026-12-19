@@ -35,6 +35,8 @@ export type Answer = {
   readonly facts?: Facts | undefined;
   /** about_person: whether the line speaks warmly or coldly of the person (a lie turns it round). */
   readonly toward?: Toward | undefined;
+  /** The colour sentence added after the fact, by what it relates to (a place, the tie to a named person). */
+  readonly colour?: string | undefined;
 };
 
 export type AnswerAbout = { readonly suspect?: string; readonly person?: string; readonly witness?: string; readonly place?: string };

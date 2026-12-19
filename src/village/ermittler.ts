@@ -56,7 +56,14 @@ const LinesSchema = z.strictObject({
    * instead of reading the next question off a list: `ort` ({Ort}), `verdacht` ({Name}), `meinung`
    * (after an opinion), `ausweichen` (after a dodge). Seb 2026-12-19: talks read like a questionnaire.
    */
-  bruecken: z.strictObject({ ort: lines, verdacht: lines, verdachtNachfrage: lines, meinung: lines, ausweichen: lines }).optional(),
+  bruecken: z
+    .strictObject({ ort: lines, verdacht: lines, verdachtNachfrage: lines, meinung: lines, ausweichen: lines, ortSpezial: z.record(z.string(), lines).optional(), grund: z.record(z.string(), lines).optional() })
+    .optional(),
+  /**
+   * Person lines that colour an answer with what it is about: `ort` per place (key as the engine says it,
+   * „bei“ for „bei X“), `verdacht` and `meinung` per relation to the named person ({Name}).
+   */
+  farbe: z.strictObject({ ort: z.record(z.string(), lines), verdacht: z.record(z.string(), lines), meinung: z.record(z.string(), lines) }).optional(),
   vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht"]), lines)).optional(),
   einwuerfe: z.record(
     z.enum(REMARK_TONES),
