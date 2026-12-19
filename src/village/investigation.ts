@@ -1077,7 +1077,9 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     const isGreeting = action.kind === "ask" && action.occasion === "greeting";
     const later = s.mentionLater.get(action.who);
     // Nicht hinter eine traurige Geschichte oder ein Geheimnis gehängt, sondern an eine sachliche Antwort (oder ans Ende).
-    const matterOfFact = action.kind === "ask" && (action.occasion === "whereabouts" || action.occasion === "suspicion" || action.occasion === "about_person");
+    // Auch nicht hinter ein Ausweichen: „Bist du von Sinnen? Wenn du schon fragst: Frag auch Winifred.“ passt nicht.
+    const answered = r.answer?.stance === "truth" || r.answer?.stance === "lie";
+    const matterOfFact = action.kind === "ask" && answered && (action.occasion === "whereabouts" || action.occasion === "suspicion" || action.occasion === "about_person");
     if (later !== undefined && !isGreeting && (matterOfFact || action.kind === "reply" || s.verhoer.closed.has(action.who))) {
       s.mentionLater.delete(action.who);
       // Wen die Antwort selbst schon nennt („Ich war bei Harriet.“), den nennt der Hinweis nicht noch einmal.

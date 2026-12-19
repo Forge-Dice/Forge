@@ -190,11 +190,16 @@ export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () =
   const opener = (TRANSITIONS as readonly string[]).includes(b.occasion) || NO_AFFIX.includes(b.occasion);
   if (b.villager === undefined && !opener && !/\?\s*$/.test(t) && rng() < Math.min(speaker.voiceRules.affixChance, AFFIX_MAX)) {
     const { prefixes, suffixes } = speaker.voiceRules;
-    const usePrefix = prefixes.length > 0 && (suffixes.length === 0 || rng() < 0.5);
+    // Vor einer Antwort auf eine Frage kein Tic: „Pass bloß auf! Ich halt Tabitha für schuldig.“ klang, als drohe
+    // die Person; hinten angehängt stört er die Antwort nicht (Seb 2026-12-19: „nicht einwandfrei“).
+    const answer = QUESTIONS.includes(b.occasion);
+    // Ein Ausweichen mit Tic („Bin zu blöd dafür. Und merk’s dir!“) widerspricht sich: dann gar keiner.
+    const dodge = answer && ["evade", "refuse", "deflect", "feign"].includes(b.stance);
+    const usePrefix = !answer && prefixes.length > 0 && (suffixes.length === 0 || rng() < 0.5);
     const affix = usePrefix ? prefixes[Math.floor(rng() * prefixes.length)]! : suffixes.length > 0 ? suffixes[Math.floor(rng() * suffixes.length)]! : "";
     let said = 0;
     while (used?.has(`affix|${speaker.id}|${affix}|${said}`) === true) said++;
-    if (affix !== "" && said < AFFIX_REPEATS) {
+    if (affix !== "" && !dodge && said < AFFIX_REPEATS) {
       used?.add(`affix|${speaker.id}|${affix}|${said}`);
       t = usePrefix ? `${affix} ${t}` : `${t} ${affix}`;
     }
