@@ -668,11 +668,11 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   const rng = momentRng(s, "ermittler", action.who, action.kind);
   if (action.kind === "press") {
     const lev = s.leverage.find((l) => l.id === action.leverage);
-    return `${pickLine(all.druck, rng)} ${lev === undefined ? "" : toFace(s, lev)}`.trim();
+    return `${pickLine(all.druck, rng, s.saidLines)} ${lev === undefined ? "" : toFace(s, lev)}`.trim();
   }
   if (action.kind === "reply") return pickLine(all.gegenfrage[action.how], rng, s.saidLines);
   if (action.kind === "remark") return pickLine(all.einwuerfe[action.tone].saetze, rng, s.saidLines);
-  if (action.occasion === "greeting") return s.asked.has(`${action.who}|greeting`) ? "Ich hätte noch eine Frage." : pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng);
+  if (action.occasion === "greeting") return s.asked.has(`${action.who}|greeting`) ? "Ich hätte noch eine Frage." : pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines);
   const r = s.reactions.get(action.who);
   const about = action.about;
   const key = action.occasion === "about_person" ? `${action.who}|about_person|${action.about ?? answerOf(s, action.who, "about_person")?.about?.person ?? ""}` : `${action.who}|${action.occasion}`;
