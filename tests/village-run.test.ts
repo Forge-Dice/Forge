@@ -8,7 +8,7 @@ import { readVillageDir } from "../src/village/load.ts";
 import { checkVillage } from "../src/village/check.ts";
 import { padVillage } from "../src/village/filler.ts";
 import type { Cast } from "../src/village/casting.ts";
-import { react } from "../src/village/reaction.ts";
+import { lieOpeners, react } from "../src/village/reaction.ts";
 import { generateRun } from "../src/village/run.ts";
 import { makeBank, parseBlockFile, type Block } from "../src/village/voice/blocks.ts";
 import { checkBank } from "../src/village/voice/check-bank.ts";
@@ -87,7 +87,9 @@ describe("voice filter", () => {
     expect(nameAs(thomasin, "Hosea Vantry")).toBe("Hosea");
   });
   it("says times by the person's style", () => {
-    expect(timeAs(person(v, "ezekiel-rush"), 23 * 60 + 4)).toBe("23:04");
+    // Auch nach Fahrplan auf die Viertelstunde gerundet.
+    expect(timeAs(person(v, "ezekiel-rush"), 23 * 60 + 4)).toBe("23:00");
+    expect(timeAs(person(v, "ezekiel-rush"), 23 * 60 + 53)).toBe("0:00");
     expect(timeAs(person(v, "edith-scrope"), 23 * 60 + 4)).toBe("gegen elf");
     expect(timeAs(person(v, "edith-scrope"), 23 * 60 + 50)).toBe("kurz vor Mitternacht");
   });
@@ -140,9 +142,9 @@ describe("the same person, different cases", () => {
     const r = react({ village: v, cast: c, bank, used: new Set() }, id("hamish-crowle"));
     expect(r.answers.find((x) => x.occasion === "whereabouts")?.truthful).toBe(false);
     const secret = r.answers.find((x) => x.occasion === "own_secret");
-    // Die Standardlüge: eine der ersten beiden geschriebenen Antworten (Auftrag 12), sonst der Satz selbst.
+    // Die Standardlüge: eine der Antworten für die erste Frage (Auftrag 12), sonst der Satz selbst.
     const lie = person(v, "hamish-crowle").standingLie;
-    if (secret !== undefined) expect(lie.answers?.slice(0, 2) ?? [lie.claim]).toContain(secret.text);
+    if (secret !== undefined) expect(lie.answers === undefined ? [lie.claim] : lieOpeners(lie.answers)).toContain(secret.text);
     expect(r.realFeeling).toBe("glee");
   });
 });

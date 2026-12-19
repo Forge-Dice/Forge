@@ -48,7 +48,11 @@ const HOURS = ["Mitternacht", "eins", "zwei", "drei", "vier", "fünf", "sechs", 
 export function timeAs(speaker: Villager, minutes: number): string {
   const h = Math.floor(minutes / 60) % 24;
   const m = minutes % 60;
-  if (speaker.voiceRules.timeStyle === "timetable") return `${h}:${String(m).padStart(2, "0")}`;
+  // Auch wer nach Fahrplan redet, rundet auf die Viertelstunde: „0:47“ klang wie aus einem Protokoll.
+  if (speaker.voiceRules.timeStyle === "timetable") {
+    const q = Math.round((h * 60 + m) / 15) * 15;
+    return `${Math.floor(q / 60) % 24}:${String(q % 60).padStart(2, "0")}`;
+  }
   const hour = h % 12 === 0 ? (h === 0 ? "Mitternacht" : "zwölf") : HOURS[h % 12]!;
   if (m < 10) return hour === "Mitternacht" ? "um Mitternacht" : `gegen ${hour}`;
   if (m < 40) return hour === "Mitternacht" ? "kurz nach Mitternacht" : `kurz nach ${hour}`;
@@ -152,11 +156,13 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
  */
 export const OWN_VOICE = 0.5;
 
+const NO_AFFIX: readonly string[] = ["greeting", "pressured", "secret_exposed", "out_of_patience"];
+
 /** Upper bound for a speaker's prefix/suffix chance. */
 export const AFFIX_MAX = 0.15;
 
-/** How often one person says the same prefix or suffix in one case. */
-export const AFFIX_REPEATS = 2;
+/** How often one person says the same prefix or suffix in one case (2 read as an echo: „Hör zu, du.“ twice in a row). */
+export const AFFIX_REPEATS = 1;
 
 /**
  * Fills a block and puts the voice on it: address, word swaps, prefix or suffix, clean-up.
@@ -173,7 +179,9 @@ export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () =
   // glued onto every fourth answer made talks read random (Seb 2026-12-18).
   // An opener (nachhaken, einlenken …) is glued in front of an answer that may carry the tic itself:
   // with both, people said „Aufgepasst. Dasselbe wie vorhin: Aufgepasst. …“.
-  const opener = (TRANSITIONS as readonly string[]).includes(b.occasion);
+  // Auch nicht in Begrüßung und Druckzeilen: dort steht schon eine Reaktion auf den Ton oder den Vorhalt
+  // davor, und ein Tic dazwischen („Ausgerechnet Lemuel? … Ganz sachte. Gott soll mich strafen“) zerreißt sie.
+  const opener = (TRANSITIONS as readonly string[]).includes(b.occasion) || NO_AFFIX.includes(b.occasion);
   if (b.villager === undefined && !opener && !/\?\s*$/.test(t) && rng() < Math.min(speaker.voiceRules.affixChance, AFFIX_MAX)) {
     const { prefixes, suffixes } = speaker.voiceRules;
     const usePrefix = prefixes.length > 0 && (suffixes.length === 0 || rng() < 0.5);

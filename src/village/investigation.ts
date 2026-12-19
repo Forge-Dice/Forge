@@ -3,7 +3,6 @@ import { at, AWAKE_LIMIT, clockText, DAY as DAY_MIN, MINUTES, newMoonNight, next
 import { generateEvidence, type CaseEvidence, type Place, type PlaceId, type Trace } from "./evidence.ts";
 import { act, decodeActions as decodeVerhoer, encodeActions as encodeVerhoer, startInterrogation, type Action as VerhoerAction, type InterrogationState } from "./interrogation.ts";
 import { closeness } from "./reaction.ts";
-import { nameAs } from "./voice/voice.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import type { Bank } from "./voice/blocks.ts";
 import { COURT_DE, hold, type Verdict } from "./trial.ts";
@@ -462,10 +461,13 @@ export const MENTIONS = 2;
 /** How the person passes the names on, said in their own words after the greeting. */
 // Ohne Anführungszeichen: der Hinweis ist Teil dessen, was die Person sagt, kein Zitat (Seb 2026-12-19).
 const MENTION_LINES: readonly ((names: string, many: boolean) => string)[] = [
-  (n, many) => (many ? `Red mal mit ${n}. Die wissen mehr, als sie sagen.` : `Red mal mit ${n}. Da kommt mehr raus als bei mir.`),
+  // Neue Namen voll nennen: der Spieler kennt sie noch nicht, und gleiche Nachnamen klangen wie „Nettleby und Nettleby“.
+  (n) => `Red mal mit ${n}. Da erfährst du vielleicht mehr als bei mir.`,
   (n) => `Wenn du schon fragst: Frag auch ${n}.`,
-  (n, many) => `${n}, ${many ? "die waren" : "war"} auch nicht weit weg. Nur damit du’s weißt.`,
   (n) => `Geh zu ${n}, bevor du wieder zu mir kommst.`,
+  (n, many) => `Mehr als ich ${many ? "wissen" : "weiß"} bestimmt ${n}.`,
+  (n) => `Wenn du was hören willst, versuch’s bei ${n}.`,
+  (n) => `Frag auch bei ${n} nach. Augen im Kopf haben hier noch mehr Leute.`,
 ];
 
 function learn(s: InvestigationState, ids: readonly string[], effects: string[]): void {
@@ -1074,7 +1076,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
         .sort((a, b) => Math.abs(closeness(met, b)) - Math.abs(closeness(met, a)) || a.id.localeCompare(b.id))
         .slice(0, MENTIONS);
       if (mention.length > 0) {
-        mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(mention.map((x) => nameAs(met, x.name)).join(" und "), mention.length > 1);
+        mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(mention.map((x) => x.name).join(" und "), mention.length > 1);
         learn(s, mention.map((x) => x.id), effects);
       }
     }

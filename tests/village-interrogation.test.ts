@@ -371,7 +371,10 @@ describe("der Ermittler redet mit", () => {
         const before = s.patience.get(who)!;
         const e = act(s, { kind: "remark", who, tone });
         expect(investigatorLines().einwuerfe[tone].saetze).toContain(e.said);
-        expect(investigatorLines().einwuerfe[tone][e.outcome!].map((t) => t.replace(/,? ?\{Anrede\}/, "").slice(0, 8))).toContain(e.text.slice(0, 8));
+        // Die Reaktion kommt aus den allgemeinen Zeilen oder aus denen ihres Temperaments (Auftrag 13).
+        const lines = investigatorLines().einwuerfe[tone];
+        const pool = [...lines[e.outcome!], ...(lines.temperament?.[v.temperament]?.[e.outcome!] ?? [])];
+        expect(pool.map((t) => t.replace(/,? ?\{Anrede\}/, "").slice(0, 8))).toContain(e.text.slice(0, 8));
         expect(s.patience.get(who)).toBe(e.outcome === "schlecht" ? before - 1 : before);
         results.add(e.outcome!);
         // Derselbe Augenblick kommt nicht wieder.
@@ -389,13 +392,16 @@ describe("der Ermittler redet mit", () => {
       const s = fresh(c);
       for (const who of s.reactions.keys()) {
         const r = s.reactions.get(who)!;
-        if (remarkOutcome("erzaehlen", r.villager.temperament, r.feeling) !== "gut" || s.patience.get(who)! < 6) continue;
+        if (s.patience.get(who)! < 6) continue;
         let won = 0;
         for (const occasion of ["whereabouts", "about_victim", "suspicion", "own_secret"] as const) {
           const e = act(s, { kind: "ask", who, occasion });
-          if (e.answer === undefined || e.answer.feeling !== r.feeling) continue;
+          if (e.answer === undefined) continue;
+          // Jeder Einwurf geht nur einmal je Person: den nächsten, der gerade gut ankäme.
+          const tone = remarkOptions(s, who).find((t) => remarkOutcome(t, r.villager.temperament, e.answer!.feeling) === "gut");
+          if (tone === undefined) continue;
           const before = s.patience.get(who)!;
-          act(s, { kind: "remark", who, tone: "erzaehlen" });
+          act(s, { kind: "remark", who, tone });
           won += s.patience.get(who)! - before;
         }
         expect(won).toBeLessThanOrEqual(REMARK_BONUS_MAX);

@@ -439,14 +439,21 @@ export function opinionOf(ctx: ReactionContext, r: Reaction, targetId: string, r
 }
 
 /**
- * The standing lie as an answer to „Was verschweigst du?“. First ask: one of the first two written
- * answers, which name the matter and stand alone; asked again (`not` = what was said): any other one,
- * which may build on the first. Without written answers the bare claim.
+ * The standing lie as an answer to „Was verschweigst du?“. First ask: mostly the third written answer
+ * (the „Verschweigen? …“ line, which says plainly what the person claims), sometimes the second (in the
+ * person's voice). The first written answer repeats the bare claim behind „Nichts.“ and read as a riddle
+ * (Seb 2026-12-19: „schwammig“), so it only comes when asked again. Asked again (`not` = what was
+ * said): any other one. With fewer than three answers: one of the first two; without any, the bare claim.
  */
 export const LIE_OPENERS = 2;
+/** The answers a first ask can give, the likelier one first. */
+export function lieOpeners(all: readonly string[]): readonly string[] {
+  return all.length >= 3 ? [all[2]!, all[1]!] : all.slice(0, LIE_OPENERS);
+}
 export function lieAnswer(v: Villager, rng: () => number, not?: string): string {
   const all = v.standingLie.answers ?? [];
-  const pool = not === undefined ? all.slice(0, LIE_OPENERS) : all.filter((x) => x !== not);
+  if (not === undefined && all.length >= 3) return rng() < 0.7 ? all[2]! : all[1]!;
+  const pool = not === undefined ? lieOpeners(all) : all.filter((x) => x !== not);
   if (pool.length === 0) return all[0] ?? v.standingLie.claim;
   return pool[Math.floor(rng() * pool.length)]!;
 }

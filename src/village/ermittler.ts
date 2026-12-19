@@ -46,6 +46,12 @@ const LinesSchema = z.strictObject({
   /** What the person says when the investigator answered their counter-question and they still will not answer. */
   gegenfrageBleibtZu: lines,
   druck: lines,
+  /**
+   * What the person says first when a leverage is held against them, before their pressure line: it
+   * names who said it and answers it (false accusation: outrage; true: denies, rages, gives in or wants
+   * out, by pressureResponse). Placeholder {Zeuge}. Without it press answers read as unrelated to the accusation.
+   */
+  vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht"]), lines)).optional(),
   einwuerfe: z.record(
     z.enum(REMARK_TONES),
     z.strictObject({
