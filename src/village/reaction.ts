@@ -517,12 +517,28 @@ export function say(ctx: ReactionContext, v: Villager, occasion: Occasion, stanc
 function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: Stance | null, feeling: Feeling, facts: Facts, victim: Victim, rng: () => number, surname: string, truthful: boolean | null, toward?: Toward): Answer {
   // Eine Gegenfrage muss eine Frage sein, damit der Ermittler darauf antworten kann.
   const question = stance === "deflect" && occasion !== "suspicion";
-  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind: victim.victimKind, victimForm: victim.victimForm, secret: victim.secret, toward, question, alive: victim.alive === true }, v, facts, ctx.used, rng);
+  const query = (f: Feeling) => ({ occasion, feeling: f, stance: stance ?? "*", victimKind: victim.victimKind, victimForm: victim.victimForm, secret: victim.secret, toward, question, alive: victim.alive === true });
+  // Wer wirr ist, beantwortet die Frage trotzdem klar; das Wirre ist nur Beigeschmack. Vorher kam auf „Wie stehst du
+  // zu Abel?“ bloß „Für Abel heb ich den hellen Traum auf.“ (Seb 2026-12-19, Screenshot Sidney Yarrow).
+  const clear = feeling === "madness" && FACT_OCCASIONS.includes(occasion) && (stance === "truth" || stance === "lie");
+  const block = (clear ? pickBlock(ctx.bank, query(CLEAR_FEELING), v, facts, ctx.used, rng) : null) ?? pickBlock(ctx.bank, query(feeling), v, facts, ctx.used, rng);
   const t = toward !== undefined ? { toward } : {};
   if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful, ...t };
-  const text = renderBlock(block, v, facts, rng, surname, ctx.used);
-  return { occasion, stance, feeling, blockId: block.id, text: plain(text, occasion, stance, facts, block.id), truthful, ...t };
+  let text = plain(renderBlock(block, v, facts, rng, surname, ctx.used), occasion, stance, facts, block.id);
+  let shown: Feeling = feeling;
+  if (clear && block.feeling !== "madness" && rng() < MAD_FLAVOUR) {
+    const mad = pickBlock(ctx.bank, query("madness"), v, facts, ctx.used, rng);
+    const first = mad === null ? "" : (renderBlock(mad, v, facts, rng, surname, ctx.used).match(/^[^.!?…]+[.!…]/)?.[0] ?? "");
+    if (first.length > 0 && first.length <= 60) text = `${text} ${first}`;
+    else shown = block.feeling === "*" ? CLEAR_FEELING : block.feeling;
+  } else if (clear && block.feeling !== "madness") shown = block.feeling === "*" ? CLEAR_FEELING : block.feeling;
+  // Ohne wirren Beigeschmack zeigt die Antwort auch kein wirres Gefühl: sonst geht der Ermittler auf Spuk ein, den keiner sah.
+  return { occasion, stance, feeling: shown, blockId: block.id, text, truthful, ...t };
 }
+
+/** Feeling whose lines a confused person answers with, and how often a confused sentence follows as flavour. */
+const CLEAR_FEELING: Feeling = "indifference";
+export const MAD_FLAVOUR = 0.5;
 
 /** Occasions where an answer states a fact (a place, a name, an opinion of someone). */
 const FACT_OCCASIONS: readonly Occasion[] = ["whereabouts", "suspicion", "about_person", "about_victim"];
