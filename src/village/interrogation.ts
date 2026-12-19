@@ -385,15 +385,19 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   // aus einem anderen Gespräch („Die Nachtwache hat sich selber Striche gemacht.“, Seb 2026-12-19).
   const reaktion = !lev.true ? "falsch" : PRESS_REACTION[v.pressureResponse];
   const leadPool = investigatorLines().vorhaltAntwort?.[lev.kind]?.[reaktion] ?? investigatorLines().vorhaltAntwort?.accusation?.[reaktion];
-  const withLead = (line: string) => {
+  const withLead = (a: Answer) => {
+    const line = a.text;
     if (leadPool === undefined || line.includes(facts.Zeuge)) return line;
     const lead = inVoice(pickLine(leadPool, momentRng(s, "vorhalt", who, String(lev.id)), s.saidLines).replaceAll("{Zeuge}", facts.Zeuge), v, s.ctx.investigatorSurname ?? "Brack", false);
-    return `${lead} ${line}`;
+    // Nach der Antwort auf den Vorhalt höchstens noch ein Satz: eine lange Eigenheit dahinter („Halt den Muff am Rand
+    // fest, ich steig auf den Ziegel. Der Feldmesser …“) verwischt, worauf die Person gerade antwortet.
+    const own = a.blockId?.startsWith("figur.") === true;
+    return own ? lead : `${lead} ${firstSentences(line, 30)}`;
   };
 
   if (!lev.true) {
     // Falsches Druckmittel: die Person explodiert, und wer es geliefert hat, ist als Lügner entlarvt.
-    const line = withLead(say(s.ctx, v, "pressured", v.temperament === "cold" || v.temperament === "sly" ? "lie_again" : "rage", "anger", facts, victim, s.rng).text);
+    const line = withLead(say(s.ctx, v, "pressured", v.temperament === "cold" || v.temperament === "sly" ? "lie_again" : "rage", "anger", facts, victim, s.rng));
     // Wer ehrlich geglaubt hat, was er sagte, hat sich geirrt und nicht gelogen: dann gibt es nichts gegen ihn in der Hand.
     if (lev.honest === true) effects.push(`Das Druckmittel war falsch. ${person(s, lev.from).name} hat sich geirrt.`);
     else {
@@ -405,7 +409,7 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   }
 
   const response = v.pressureResponse;
-  let text = withLead(say(s.ctx, v, "pressured", response, r.realFeeling, facts, victim, s.rng).text);
+  let text = withLead(say(s.ctx, v, "pressured", response, r.realFeeling, facts, victim, s.rng));
   const culprit = isCulprit(s, who);
   const exposeSecret = (id: string) => {
     const secret = v.secrets.find((x) => x.id === id);
