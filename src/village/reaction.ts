@@ -310,10 +310,16 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   const owner = cast.target === null ? null : byId.get(cast.target.owner)!;
   const surname = ctx.investigatorSurname ?? "Brack";
 
+  // Family by first name: "Ich war bei Nettleby" from a Nettleby reads like his own house.
+  const lastName = (n: string) => n.split(/\s+/).at(-1);
+  // Also when someone else in the case shares the surname: „Mein Verdacht ist Twigg“ when the victim is a Twigg too (Seb 2026-12-19).
+  const inCase = cast.participants.map((x) => byId.get(x.id)!).filter((x) => x !== undefined);
+  const callName = (x: Villager) =>
+    lastName(x.name) === lastName(v.name) || inCase.some((y) => y.id !== x.id && lastName(y.name) === lastName(x.name)) ? x.name.split(/\s+/)[0]! : nameAs(v, x.name);
   // Fakten, die diese Person kennt oder behauptet.
   const minutes = (21 * 60 + (hash(cast.caseId, "zeit") % 360)) % (24 * 60);
   const base: Facts = {
-    Opfer: cast.target !== null ? cast.target.heartpiece.name : victims.map((x) => nameAs(v, x.name)).join(" und "),
+    Opfer: cast.target !== null ? cast.target.heartpiece.name : victims.map((x) => callName(x)).join(" und "),
     Tat: cast.target !== null ? HARM_DE[cast.target.harm] : CRIME_DE[cast.crime],
     Zeit: timeAs(v, minutes),
     ...(owner !== null && owner.id !== v.id ? { Besitzer: nameAs(v, owner.name) } : {}),
@@ -327,9 +333,6 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     const pool = others.filter((o) => !culprits.includes(o) || !isCulprit);
     return pool[Math.floor(rng() * pool.length)];
   };
-  // Family by first name: "Ich war bei Nettleby" from a Nettleby reads like his own house.
-  const lastName = (n: string) => n.split(/\s+/).at(-1);
-  const callName = (x: Villager) => (lastName(x.name) === lastName(v.name) ? x.name.split(/\s+/)[0]! : nameAs(v, x.name));
 
   const facts = (occasion: Occasion, stance: Stance): { f: Facts; about: AnswerAbout } => {
     const f: Facts = { ...base };
@@ -348,7 +351,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
         f.Ort = "zu Hause";
         about.place = "home";
         if (ally !== undefined && rng() < 0.6) {
-          f.Zeuge = nameAs(v, ally.name);
+          f.Zeuge = callName(ally);
           about.witness = ally.id;
         }
       }
@@ -357,21 +360,21 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       const target =
         stance === "truth" ? (knowsCulpritSecret ?? enemy ?? pickOther()) : stance === "lie" || stance === "deflect" ? (enemy ?? pickOther()) : undefined;
       if (target !== undefined && target.id !== v.id) {
-        f.Verdaechtiger = nameAs(v, target.name);
+        f.Verdaechtiger = callName(target);
         about.suspect = target.id;
       }
     }
     if (stance === "deflect" && f.Verdaechtiger === undefined) {
       const target = enemy ?? pickOther();
       if (target !== undefined && target.id !== v.id) {
-        f.Verdaechtiger = nameAs(v, target.name);
+        f.Verdaechtiger = callName(target);
         about.suspect = target.id;
       }
     }
     if (occasion === "about_person") {
       const ranked = [...others].sort((a, b) => Math.abs(closeness(v, b)) - Math.abs(closeness(v, a)));
       if (ranked[0] !== undefined) {
-        f.Person = nameAs(v, ranked[0].name);
+        f.Person = callName(ranked[0]);
         about.person = ranked[0].id;
       }
     }
@@ -428,7 +431,9 @@ export function opinionOf(ctx: ReactionContext, r: Reaction, targetId: string, r
   if (target === undefined || p === undefined || target.id === v.id) return null;
   const culprits = cast.participants.filter((x) => x.role === "culprit").map((x) => village.villagers.find((y) => y.id === x.id)!);
   const stance = chooseStance(v, p, "about_person", r.feeling, rng, target, culprits);
-  const facts: Facts = { ...r.base, Person: nameAs(v, target.name) };
+  const last = (n: string) => n.split(/\s+/).at(-1);
+  const shared = last(target.name) === last(v.name) || cast.participants.some((x) => x.id !== target.id && last(village.villagers.find((y) => y.id === x.id)?.name ?? "") === last(target.name));
+  const facts: Facts = { ...r.base, Person: shared ? target.name.split(/\s+/)[0]! : nameAs(v, target.name) };
   const a = speak(ctx, v, "about_person", stance, r.feeling, facts, victimOf(village, cast), rng, ctx.investigatorSurname ?? "Brack", stance === "truth" ? true : stance === "lie" ? false : null, towardOf(v, target, stance));
   return { ...a, about: { person: target.id }, facts };
 }

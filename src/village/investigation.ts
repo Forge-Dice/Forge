@@ -460,11 +460,12 @@ export function placeOpen(s: InvestigationState, p: Place): string | null {
 export const MENTIONS = 2;
 
 /** How the person passes the names on, said in their own words after the greeting. */
+// Ohne Anführungszeichen: der Hinweis ist Teil dessen, was die Person sagt, kein Zitat (Seb 2026-12-19).
 const MENTION_LINES: readonly ((names: string, many: boolean) => string)[] = [
-  (n, many) => (many ? `„Red mal mit ${n}. Die wissen mehr, als sie sagen.“` : `„Red mal mit ${n}. Da kommt mehr raus als bei mir.“`),
-  (n) => `„Wenn du schon fragst: Frag auch ${n}.“`,
-  (n, many) => `„${n}, ${many ? "die waren" : "war"} auch nicht weit weg. Nur damit du’s weißt.“`,
-  (n) => `„Geh zu ${n}, bevor du wieder zu mir kommst.“`,
+  (n, many) => (many ? `Red mal mit ${n}. Die wissen mehr, als sie sagen.` : `Red mal mit ${n}. Da kommt mehr raus als bei mir.`),
+  (n) => `Wenn du schon fragst: Frag auch ${n}.`,
+  (n, many) => `${n}, ${many ? "die waren" : "war"} auch nicht weit weg. Nur damit du’s weißt.`,
+  (n) => `Geh zu ${n}, bevor du wieder zu mir kommst.`,
 ];
 
 function learn(s: InvestigationState, ids: readonly string[], effects: string[]): void {
