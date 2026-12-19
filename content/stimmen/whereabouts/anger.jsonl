@@ -18,7 +18,7 @@
 {"id":"whereabouts.anger.evade.00021","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Es fängt schon wieder an! Erst fragst du, wo, und währenddessen stehen die Nachbarn mit den Ohren am Zaun!","tags":["gossip"],"temperament":["hard"]}
 {"id":"whereabouts.anger.evade.00022","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Wenn du wenigstens eine anständige Fahne hättest, könnt ich den Unsinn verstehen! Wer hat dich denn überhaupt so früh losgelassen?","tags":["drink"]}
 {"id":"whereabouts.anger.evade.00023","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Ich hab die Nacht schon gern, danke der Nachfrage! Wenn ihr eure elenden Stiefel mal stillhalten würdet, könnte man sogar schlafen!"}
-{"id":"whereabouts.anger.evade.00024","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Ein Tritt noch gegen die Bank und du holst mir die Nägel dafür, das sag ich dir!","temperament":["hard"]}
+{"id":"whereabouts.anger.evade.00024","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Ein Tritt noch gegen die Bank und du holst mir die Nägel dafür, das sag ich dir!","temperament":["hard"],"tags":["threat"]}
 {"id":"whereabouts.anger.evade.00025","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Lass die Uhr stecken und guck lieber, wo dein Mantel hinläuft! Der fegt mir die ganze Stube!","temperament":["hard"]}
 {"id":"whereabouts.anger.evade.00026","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Hör doch wenigstens auf, mir beim Fragen so tief in die Augen zu sehen! Was soll ich denn denken?","temperament":["soft"]}
 {"id":"whereabouts.anger.evade.00027","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Jetzt hast du mich so weit, dass ich nicht mal dem Kessel nachsehen kann! Wenn da die Milch ansetzt, trinkst du alles aus!","temperament":["soft"],"tags":["food"]}
@@ -80,7 +80,7 @@
 {"id":"whereabouts.anger.refuse.00043","occasion":"whereabouts","feeling":"anger","stance":"refuse","text":"Nichts für den Haufen Mist, den du da zusammenschreibst!","tags":["crude"]}
 {"id":"whereabouts.anger.deflect.00004","occasion":"whereabouts","feeling":"anger","stance":"deflect","text":"Und du gibst hier die Uhr an? Wer sagt denn, dass du richtig gehst?"}
 {"id":"whereabouts.anger.deflect.00005","occasion":"whereabouts","feeling":"anger","stance":"deflect","text":"Frag {Verdaechtiger}, ob du da auch so mit der Uhr fuchteln darfst!"}
-{"id":"whereabouts.anger.deflect.00006","occasion":"whereabouts","feeling":"anger","stance":"deflect","text":"Schau deine Sohlen an und dann stell mir noch mal so ’ne Frage!"}
+{"id":"whereabouts.anger.deflect.00006","occasion":"whereabouts","feeling":"anger","stance":"deflect","text":"Was hättest du denn an meinen Sohlen lesen wollen, wenn ich sie dir hingehalten hätt?"}
 {"id":"whereabouts.anger.deflect.00007","occasion":"whereabouts","feeling":"anger","stance":"deflect","text":"Soll ich dir auch das Nachtgeschirr von {Verdaechtiger} ausleeren, weil du dich nicht hintraust?"}
 {"id":"whereabouts.anger.deflect.00008","occasion":"whereabouts","feeling":"anger","stance":"deflect","text":"Du kennst die Uhrzeit ja so genau. Hattest du’s eilig, {Zeit} wegzukommen?"}
 {"id":"whereabouts.anger.deflect.00009","occasion":"whereabouts","feeling":"anger","stance":"deflect","text":"Wer hat dir die verdammte Uhr nachgetragen? {Verdaechtiger}?","tags":["crude"]}
@@ -195,7 +195,7 @@
 {"id":"whereabouts.anger.lie.00038","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Du hörst jetzt „{Ort}“ und schluckst das runter, sonst helf ich nach!","tags":["threat"]}
 {"id":"whereabouts.anger.lie.00039","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Du kannst mir „{Ort}“ auf den Arsch schreiben! Das sitzt da genau richtig, wenn du mich noch mal fragst!","tags":["crude"]}
 {"id":"whereabouts.anger.lie.00040","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Ich schwör dir bei jedem Krümel Brot im Haus, {Zeit} war ich {Ort}! Und jetzt hör auf, mir beim Kauen zuzusehen!","tags":["food"]}
-{"id":"whereabouts.anger.lie.00041","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Ich bin {Ort} gewesen, ausnahmslos jede Minute! Hast du mit {Zeuge} gesprochen, eh du mir so was unterschiebst?"}
+{"id":"whereabouts.anger.lie.00041","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Ausnahmslos jede Minute war ich {Ort}, Mensch! Hast du mit {Zeuge} gesprochen, eh du mir so was unterschiebst?"}
 {"id":"whereabouts.anger.lie.00042","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Hast du Torf im Kopf? „{Ort}“ spricht man doch nicht so schön deutlich aus, wenn’s nicht stimmt!","tags":["moor"]}
 {"id":"whereabouts.anger.lie.00043","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Schreib „{Ort}“ für die ganze verdammte Zeit, {Anrede}! Ich zahl doch nicht für jede Minute mit den Nerven!","tags":["crude","money"]}
 {"id":"whereabouts.anger.truth.00004","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Steck die Unterlippe ein! Ich war {Ort}!"}
@@ -217,7 +217,7 @@
 {"id":"whereabouts.anger.truth.00020","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Die Ehre, das von {Zeuge} zu hören, kannst du dir selbst verschaffen! Ich war {Ort} und du machst mir Platz!"}
 {"id":"whereabouts.anger.truth.00021","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Ich könnt’s dir überm Türrahmen einritzen, dann sähe jeder, was ich dir zu sagen hab. {Zeit}, {Ort}!"}
 {"id":"whereabouts.anger.truth.00022","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort} war ich. Ich brauch keinen, der mit dem Bleistift auf die Uhr klopft, damit ich’s wieder weiß!"}
-{"id":"whereabouts.anger.truth.00023","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Spar dir den Weg zum Waschhaus, den ganzen Klatsch kannst du von mir haben. Ich war {Ort}, Punkt!","tags":["gossip"]}
+{"id":"whereabouts.anger.truth.00023","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Den ganzen Klatsch kannst du nachher haben. Ich war {Ort}, Punkt!","tags":["gossip"]}
 {"id":"whereabouts.anger.truth.00024","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Soll ich aufstehen und’s dir ins Ohr brüllen? {Ort}!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00025","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Drück {Zeuge} ja keine andere Antwort aufs Auge! Ich war {Ort}!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00026","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Nein, jetzt ist aber Schluss mit dem Blick. {Zeit} war ich {Ort}!","temperament":["soft"]}
@@ -229,7 +229,7 @@
 {"id":"whereabouts.anger.truth.00032","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Deinem andern Gesicht kann ich’s auch noch sagen, wenn du dich nicht endlich verziehst! Ich war {Ort}!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.anger.truth.00033","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Schick die Kröte in deinem Hals zum Fragen, die versteht mich besser! {Ort} war ich!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.anger.truth.00034","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Kannst du nicht einmal ausreden lassen? Ich war {Ort}!","tags":["child"]}
-{"id":"whereabouts.anger.truth.00035","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Und wehe, du schreibst das falsch! Da muss „{Ort}“ stehen!","tags":["child"]}
+{"id":"whereabouts.anger.truth.00035","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Schreib „{Ort}“, genau so! Wenn du das falsch schreibst, krieg ich wieder die Schuld!","tags":["child"]}
 {"id":"whereabouts.anger.truth.00036","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Schrei mich nicht an, die Uhr ist noch älter als ich, und die hör ich noch! Ich bin {Ort} gewesen!","tags":["old"]}
 {"id":"whereabouts.anger.truth.00037","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"So spitz war ich in deinem Alter auch mal. {Ort} war ich, und du kannst {Zeuge} schön bitten, dir das zu sagen!","tags":["old"]}
 {"id":"whereabouts.anger.truth.00038","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Ein Schwein würde besser zuhören. Ich war {Ort}, verstanden?","tags":["crude"]}
@@ -767,7 +767,7 @@
 {"id":"whereabouts.anger.feign.00130","occasion":"whereabouts","feeling":"anger","stance":"feign","text":"Das ist ein Haufen Zahlen und kein anständiger Satz!","tags":["money"]}
 {"id":"whereabouts.anger.feign.00131","occasion":"whereabouts","feeling":"anger","stance":"feign","text":"Wozu soll ich nüchtern bleiben, wenn ich’s dann auch nicht weiß?","tags":["drink"]}
 {"id":"whereabouts.anger.feign.00132","occasion":"whereabouts","feeling":"anger","stance":"feign","text":"Ich schmeiß dich raus, wenn du noch mal sagst, ich wüsst es!","tags":["threat"]}
-{"id":"whereabouts.anger.feign.00133","occasion":"whereabouts","feeling":"anger","stance":"feign","text":"{Zeit}? Am liebsten würd ich diese ganze Uhrzeit in den Dreck treten!","tags":["crude"]}
+{"id":"whereabouts.anger.feign.00133","occasion":"whereabouts","feeling":"anger","stance":"feign","text":"{Zeit}? Ich komm nicht drauf, zum Teufel! Am liebsten würd ich diese ganze Uhr in den Dreck treten!","tags":["crude"]}
 {"id":"whereabouts.anger.feign.00134","occasion":"whereabouts","feeling":"anger","stance":"feign","text":"Wie soll mir bei so viel Lärm ein Ort einfallen?","temperament":["cold"]}
 {"id":"whereabouts.anger.feign.00135","occasion":"whereabouts","feeling":"anger","stance":"feign","text":"Die blöden Uhrstriche sehen doch alle gleich aus!","tags":["child"]}
 {"id":"whereabouts.anger.feign.00136","occasion":"whereabouts","feeling":"anger","stance":"feign","text":"Weiß ich nicht! Ist das jetzt auch ein Verbrechen?","temperament":["hard"]}
@@ -881,7 +881,7 @@
 {"id":"whereabouts.anger.truth.00134","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Zeit}? {Ort}! Jetzt wär ich zur Abwechslung gern taub!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00135","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort} war ich, du Mistkäfer! Lass das Getue!","tags":["crude"]}
 {"id":"whereabouts.anger.truth.00136","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Und wenn du mich noch so ansiehst, ich kann auch böse gucken! {Ort}!","tags":["child"]}
-{"id":"whereabouts.anger.truth.00137","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"An deiner Stelle würd ich {Zeuge} noch mal fragen, wo ich war. Ich hab von „{Ort}“ die Nase voll!","temperament":["sly"]}
+{"id":"whereabouts.anger.truth.00137","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Frag {Zeuge} ruhig, wo ich war. Ich hab von „{Ort}“ die Nase voll!","temperament":["sly"]}
 {"id":"whereabouts.anger.truth.00138","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Das Geschwätz im Dorf geht dich gar nichts an! Ich war {Ort}!","tags":["gossip"]}
 {"id":"whereabouts.anger.truth.00139","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"So, {Ort} war ich. Lass jetzt deine Finger aus meinem Kalender!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00140","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Steh ich hier auf den alten Füßen, damit du das Wort „{Ort}“ genießen kannst?","tags":["old"]}
@@ -895,7 +895,7 @@
 {"id":"whereabouts.anger.truth.00148","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Was mich so ärgert, ist, wie du den Stift dabei ansetzt! Ich war {Ort}.","temperament":["soft"]}
 {"id":"whereabouts.anger.truth.00149","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Ich hab’s jetzt satt wie der Teufel das Gebetbuch. {Ort} war ich!","tags":["religious"]}
 {"id":"whereabouts.anger.truth.00150","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Wo ich die alten Tage verbringe? {Zeit} war ich {Ort}, wenn’s dir so wichtig ist!","tags":["old"]}
-{"id":"whereabouts.anger.truth.00151","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Wende dich wegen meiner Zeit {Ort} gefälligst an {Zeuge}, ich spuck sonst Funken!","temperament":["hard"]}
+{"id":"whereabouts.anger.truth.00151","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Bei den Fragen nach der Stunde spuck ich gleich Funken! {Ort} war ich, und jetzt hol dir die Bestätigung von {Zeuge}!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00152","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort}. Der ganze verdammte Laden hier kann mich mal was anderes fragen!","tags":["crude"]}
 {"id":"whereabouts.anger.truth.00153","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Für dich noch mal extra laut, {Anrede}! {Ort}! Gern geschehen!","temperament":["hard"]}
 {"id":"whereabouts.anger.evade.00154","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"{Zeit}? Da schlafen die feinen Herrschaften auf Daunen!","temperament":["hard"]}
@@ -1162,7 +1162,7 @@
 {"id":"whereabouts.anger.lie.00175","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Du beleidigst mich mit deinen Zweifeln. Ich war durchweg {Ort}!","temperament":["cold"]}
 {"id":"whereabouts.anger.lie.00176","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"{Ort} ist als Aufenthalt verbürgt, durch {Zeuge}!","temperament":["cold"]}
 {"id":"whereabouts.anger.lie.00177","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Meine Zeitangabe steht! Ich war {Zeit} {Ort}!","temperament":["cold"]}
-{"id":"whereabouts.anger.lie.00178","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Ich verbitte mir diese erfundenen Umwege! Ich war ohne jede Unterbrechung {Ort}!","temperament":["cold"]}
+{"id":"whereabouts.anger.lie.00178","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Ich verbitte mir diese erfundenen Umwege! Ich war {Ort} und wer das bezweifelt, kann nachzählen gehen!","temperament":["cold"]}
 {"id":"whereabouts.anger.lie.00179","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"Du benötigst einen Eid? Ich war {Ort}, bei meiner Ehre!","temperament":["cold"]}
 {"id":"whereabouts.anger.lie.00180","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"{Zeuge} wird mich bestätigen! {Ort}! Weitere Fragen sind unverschämt!","temperament":["cold"]}
 {"id":"whereabouts.anger.lie.00181","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"{Zeit}? {Ort}, nach jeder Uhr im Land!","temperament":["cold"]}
@@ -1205,7 +1205,7 @@
 {"id":"whereabouts.anger.truth.00158","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Zeuge} weiß, dass ich {Ort} war. Hol dir den Rest dort!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00159","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Ich war {Ort}. Stinkt dir die Antwort?","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00160","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Menschenskind, ich war {Zeit} {Ort}!","temperament":["hard"]}
-{"id":"whereabouts.anger.truth.00161","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort}, und wenn du den Hals noch länger machst!","temperament":["hard"]}
+{"id":"whereabouts.anger.truth.00161","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Mach den Hals noch länger, es bleibt trotzdem dabei! {Ort} war ich, verstanden!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00162","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Gib Ruhe! {Zeuge} kann dir bestätigen, ich war {Ort}!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00163","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Freut’s dich, dass ich {Ort} war? Mich nicht!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00164","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Ich war {Ort}. Jetzt werd bitte nicht wieder so laut!","temperament":["soft"]}
@@ -1231,7 +1231,7 @@
 {"id":"whereabouts.anger.truth.00184","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Dann schreib’s halt hin, du fleißige Biene! {Ort}!","temperament":["sly"]}
 {"id":"whereabouts.anger.truth.00185","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Wozu hast du ein Gehör, wenn du bloß auf die Feder schaust? {Ort} war ich!","temperament":["sly"]}
 {"id":"whereabouts.anger.truth.00186","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Wenn du {Zeuge} bezahlst, sagen wir’s im Chor! Ich war {Ort}!","temperament":["sly"],"tags":["money"]}
-{"id":"whereabouts.anger.truth.00187","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Mach mir doch gleich einen Vorwurf draus! Ich bin {Ort} gewesen!","temperament":["sly"]}
+{"id":"whereabouts.anger.truth.00187","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Mach mir doch gleich einen Vorwurf draus, wenn ich {Ort} war!","temperament":["sly"]}
 {"id":"whereabouts.anger.truth.00188","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Zeit}! {Ort}! Und was geht’s dich an, wo ich lieber gewesen wäre?","temperament":["sly"]}
 {"id":"whereabouts.anger.truth.00189","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Ich war {Ort}. Willst du {Zeuge} auch so anbellen?","temperament":["sly"]}
 {"id":"whereabouts.anger.truth.00190","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort} war ich, damit du dir endlich den Kopf zerbrechen kannst!","temperament":["sly"]}
@@ -1360,7 +1360,7 @@
 {"id":"whereabouts.anger.refuse.00253","occasion":"whereabouts","feeling":"anger","stance":"refuse","text":"Frechheit bringt dich vielleicht woanders hin. Hier nicht weiter!","temperament":["sly"]}
 {"id":"whereabouts.anger.refuse.00254","occasion":"whereabouts","feeling":"anger","stance":"refuse","text":"Der Zeiger bohrt in mir! Zieh ihn raus, ich red nicht!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.anger.refuse.00255","occasion":"whereabouts","feeling":"anger","stance":"refuse","text":"{Zeit}? Diese Stunde gehört den verdammten Krähen!","temperament":["mad"],"tags":["crude","occult"]}
-{"id":"whereabouts.anger.refuse.00256","occasion":"whereabouts","feeling":"anger","stance":"refuse","text":"Meine Schuhe sollen dich beißen, wenn du sie noch mal fragst!","temperament":["mad"],"tags":["occult"]}
+{"id":"whereabouts.anger.refuse.00256","occasion":"whereabouts","feeling":"anger","stance":"refuse","text":"Meine Schuhe sollen dich beißen, wenn du sie noch mal fragst!","temperament":["mad"],"tags":["threat","occult"]}
 {"id":"whereabouts.anger.refuse.00257","occasion":"whereabouts","feeling":"anger","stance":"refuse","text":"Den Weg hab ich der Hölle zum Fraß gegeben. Ende!","temperament":["mad"],"tags":["religious","occult"]}
 {"id":"whereabouts.anger.refuse.00258","occasion":"whereabouts","feeling":"anger","stance":"refuse","text":"Verflucht! Das Moor hat meine Antwort gefressen!","temperament":["mad"],"tags":["moor","occult"]}
 {"id":"whereabouts.anger.refuse.00259","occasion":"whereabouts","feeling":"anger","stance":"refuse","text":"Du kannst mir den Wind ins Ohr schreien, ich schweige trotzdem!","temperament":["mad"],"tags":["occult"]}
@@ -1560,7 +1560,7 @@
 {"id":"whereabouts.anger.lie.00273","occasion":"whereabouts","feeling":"anger","stance":"lie","text":"{Zeit}, {Ort}, das schwör ich auf jedes Gebetbuch in dem verfluchten Dorf!","tags":["religious","occult"]}
 {"id":"whereabouts.anger.truth.00214","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Zeit}? {Ort} war ich! Ihr treibt’s noch so weit, dass ich mir den Ort auf die Hosenknöpfe schreiben lass!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00215","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort} war ich. Soll ich’s überhaupt noch lauter sagen?","temperament":["hard"]}
-{"id":"whereabouts.anger.truth.00216","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Himmel, die alte Leier! {Ort} war ich um die Zeit!","temperament":["hard"]}
+{"id":"whereabouts.anger.truth.00216","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Himmel, die alte Leier! Ich war {Ort} zur fraglichen Stunde und ich bin’s bald wieder, wenn du so weitermachst!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00217","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Zwischen den Zähnen krieg ich’s noch raus. {Ort}!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00218","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Zeuge} soll’s dir bestätigen und dann verlange ich Ruhe! Ich war {Ort}!","temperament":["hard"]}
 {"id":"whereabouts.anger.truth.00219","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"„{Ort}“ kannst du dir rot anstreichen, wenn dich das so in Wallung bringt!","temperament":["hard"]}
@@ -1573,7 +1573,7 @@
 {"id":"whereabouts.anger.truth.00226","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Das wüsste {Zeuge} auch ohne das ganze Getue. {Ort}!","temperament":["soft"]}
 {"id":"whereabouts.anger.truth.00227","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Ich hab dich freundlicher behandelt, als du zu mir kamst. {Ort} war ich!","temperament":["soft"]}
 {"id":"whereabouts.anger.truth.00228","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort}. Bitte, ich möchte wirklich nicht schreien müssen!","temperament":["soft"]}
-{"id":"whereabouts.anger.truth.00229","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Nein, ich grinse nicht, ich beiß die Zähne zusammen! Ich bin {Ort} gewesen!","temperament":["soft"],"tags":["laugh"]}
+{"id":"whereabouts.anger.truth.00229","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Nein, ich grinse nicht, ich beiß die Zähne zusammen! Ich war um die Zeit {Ort}, genügt das endlich?","temperament":["soft"],"tags":["laugh"]}
 {"id":"whereabouts.anger.truth.00230","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Ach, {Ort} war ich! Das Gerede macht mich ganz fuchsig!","temperament":["soft"],"tags":["gossip"]}
 {"id":"whereabouts.anger.truth.00231","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Wenn ich mir die Frage gefallen lassen muss, dann bitte! Ich war zur fraglichen Stunde {Ort}!","temperament":["soft"]}
 {"id":"whereabouts.anger.truth.00232","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort} war ich, und jetzt ist mir der ganze Tee bitter!","temperament":["soft"],"tags":["food"]}
@@ -1615,7 +1615,7 @@
 {"id":"whereabouts.anger.truth.00268","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort}. Damit das Getuschel endlich mal am richtigen Ort anfängt!","tags":["gossip"]}
 {"id":"whereabouts.anger.truth.00269","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Halt dir das Dorf vom Hals, wenn’s dir was anderes erzählt! Ich war {Ort}!","tags":["gossip"]}
 {"id":"whereabouts.anger.truth.00270","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Wer ist hier zum Kichern aufgelegt? Ich war {Ort}. Es ist mir ernst, verdammt!","tags":["crude","laugh"]}
-{"id":"whereabouts.anger.truth.00271","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Lach dir einen Buckel, {Anrede}, meinetwegen zwei. {Ort} war ich um die Zeit!","tags":["laugh"]}
+{"id":"whereabouts.anger.truth.00271","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Lach dir einen Buckel, {Anrede}, meinetwegen zwei. {Ort} war ich, jetzt lass mich durch!","tags":["laugh"]}
 {"id":"whereabouts.anger.truth.00272","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Wenn’s eine Sünde ist, dir zu zürnen, geh ich nachher beichten. Ich war {Ort}!","tags":["religious"]}
 {"id":"whereabouts.anger.truth.00273","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Musst du das auf der Kanzel verkünden? Ja, ich war {Ort}!","tags":["religious"]}
 {"id":"whereabouts.anger.truth.00274","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"{Ort}! Soll ich dir das in die Ohren buchstabieren?","temperament":["hard"]}
@@ -1627,7 +1627,7 @@
 {"id":"whereabouts.anger.truth.00280","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Die Schwätzer schenken dir Dreck ein, wenn du den Mund aufmachst! Ich war {Ort}, hörst du!","temperament":["sly"],"tags":["crude","gossip"]}
 {"id":"whereabouts.anger.truth.00281","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Genügt dir {Zeuge} oder brauchst du noch meinen Eid? {Ort}!","temperament":["sly"]}
 {"id":"whereabouts.anger.truth.00282","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Gebrannt haben mir die Ohren, als ich {Ort} war, und jetzt bläst du auch noch rein!","temperament":["mad"]}
-{"id":"whereabouts.anger.truth.00283","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Nimm den Torf aus deinen Ohren! Ich bin {Zeit} {Ort} gewesen!","temperament":["mad"],"tags":["moor"]}
+{"id":"whereabouts.anger.truth.00283","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Nimm den Torf aus deinen Ohren! {Ort}, und wenn ich mich noch so heiser brülle!","temperament":["mad"],"tags":["moor"]}
 {"id":"whereabouts.anger.truth.00284","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Ich kann nicht mal mein Brot in Ruhe kauen! {Ort}!","tags":["food"]}
 {"id":"whereabouts.anger.truth.00285","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Mir platzt gleich der Kragen, und am Gin liegt’s nicht! {Ort} war ich!","tags":["drink"]}
 {"id":"whereabouts.anger.truth.00286","occasion":"whereabouts","feeling":"anger","stance":"truth","text":"Wo ich war? {Ort}! Der Herr wär mit der Antwort zufrieden!","tags":["religious"]}
@@ -1808,7 +1808,7 @@
 {"id":"whereabouts.anger.evade.00301","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Was fragst du mich nach dem Weg! Ich hab nicht mal den Stock wieder!","tags":["old"]}
 {"id":"whereabouts.anger.evade.00302","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Wenn ich noch so jung wär, gäb’s für so was wenigstens ein ordentliches Donnerwetter!","tags":["old"]}
 {"id":"whereabouts.anger.evade.00303","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"{Zeit}? Dass ich nicht lache! Wo gibt’s den Respekt vor grauen Haaren zu kaufen?","tags":["old","laugh","money"]}
-{"id":"whereabouts.anger.evade.00304","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Halt die Uhr fest! Die tritt mir schon wieder vor die Schienbeine!","temperament":["mad"]}
+{"id":"whereabouts.anger.evade.00304","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Halt die Uhr fest! Die tritt mir schon wieder vor die Schienbeine!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.anger.evade.00305","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Lass die Uhr! Lad erst den Klatsch ab, der dir unterm Hut schwitzt!","temperament":["sly"],"tags":["gossip"]}
 {"id":"whereabouts.anger.evade.00306","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Hör auf, mit dem Stift zu kratzen! Ich kann so nicht denken!","temperament":["cold"]}
 {"id":"whereabouts.anger.evade.00307","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Eigentlich wollt ich … Wer lässt denn immer die verdammte Kälte rein!","temperament":["soft"],"tags":["crude"]}
