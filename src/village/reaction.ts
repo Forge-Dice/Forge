@@ -439,12 +439,14 @@ export function opinionOf(ctx: ReactionContext, r: Reaction, targetId: string, r
 }
 
 /**
- * The standing lie as an answer to „Was verschweigst du?“: one of the person's written answers if
- * there are any (another one than `not` when asked again), else the bare claim.
+ * The standing lie as an answer to „Was verschweigst du?“. First ask: one of the first two written
+ * answers, which name the matter and stand alone; asked again (`not` = what was said): any other one,
+ * which may build on the first. Without written answers the bare claim.
  */
+export const LIE_OPENERS = 2;
 export function lieAnswer(v: Villager, rng: () => number, not?: string): string {
   const all = v.standingLie.answers ?? [];
-  const pool = all.filter((x) => x !== not);
+  const pool = not === undefined ? all.slice(0, LIE_OPENERS) : all.filter((x) => x !== not);
   if (pool.length === 0) return all[0] ?? v.standingLie.claim;
   return pool[Math.floor(rng() * pool.length)]!;
 }

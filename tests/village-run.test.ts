@@ -128,7 +128,7 @@ describe("the same person, different cases", () => {
     expect(where.text).toContain("Marl");
   });
 
-  it("culprits lie about where they were and repeat their standing lie word for word", () => {
+  it("culprits lie about where they were and tell their standing lie", () => {
     const c = cast({
       crime: "murder",
       participants: [
@@ -140,7 +140,9 @@ describe("the same person, different cases", () => {
     const r = react({ village: v, cast: c, bank, used: new Set() }, id("hamish-crowle"));
     expect(r.answers.find((x) => x.occasion === "whereabouts")?.truthful).toBe(false);
     const secret = r.answers.find((x) => x.occasion === "own_secret");
-    if (secret !== undefined) expect(secret.text).toBe(person(v, "hamish-crowle").standingLie.claim);
+    // Die Standardlüge: eine der ersten beiden geschriebenen Antworten (Auftrag 12), sonst der Satz selbst.
+    const lie = person(v, "hamish-crowle").standingLie;
+    if (secret !== undefined) expect(lie.answers?.slice(0, 2) ?? [lie.claim]).toContain(secret.text);
     expect(r.realFeeling).toBe("glee");
   });
 });

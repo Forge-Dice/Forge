@@ -36,7 +36,7 @@ In `content/dorf/hagsend/personen/<slug>.json` bekommt `standingLie` ein neues F
 6. **Kurz:** ein bis drei Sätze, höchstens 260 Zeichen. Keine Platzhalter, keine geschweiften Klammern, keine Namen anderer Personen außer denen, die schon im `claim` oder im Geheimnis stehen.
 7. **Verschieden:** Die acht Antworten fangen verschieden an und klingen nicht wie Umformulierungen voneinander. Mal knapp und gereizt, mal ausschweifend, mal mit einem Witz, mal mit einem Gegenangriff („Frag lieber, was der Wirt verschweigt.“), je nach Temperament.
 
-Die Engine nimmt eine der acht beim ersten Fragen und eine andere beim Nachhaken. Beide müssen also hintereinander passen, ohne sich zu widersprechen.
+Die Engine nimmt beim ersten Fragen eine der **ersten beiden** Antworten, beim Nachhaken eine andere. Die ersten beiden müssen deshalb ganz für sich verständlich sein (Sache, Ort, Gelegenheit genannt); die übrigen dürfen darauf aufbauen. Alle müssen hintereinander passen, ohne sich zu widersprechen.
 
 ## Vorgehen
 
