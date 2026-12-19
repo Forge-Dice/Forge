@@ -157,3 +157,19 @@ describe("Fehden in eigenen Worten (Seb 2026-12-19)", () => {
     expect(hits).toBeGreaterThan(0);
   });
 });
+
+describe("Gerücht vor der Frage nach dem Geheimnis (Seb 2026-12-19)", () => {
+  it("jede Person hat ein Gerücht, und Brack sagt es beim ersten Mal, bevor er nach dem Geheimnis fragt", () => {
+    for (const v of village.villagers) expect(v.standingLie.rumour, v.id).toBeDefined();
+    let seen = 0;
+    for (const { seed, run } of runs) {
+      for (const c of run.cases) {
+        for (const talk of transcribe(c.before, c.cast, bank, seed).talks) {
+          const rumour = village.villagers.find((v) => v.id === talk.who)?.standingLie.rumour;
+          if (rumour !== undefined && talk.lines.some((l) => l.kind === "ermittler" && l.text.includes(rumour))) seen++;
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(5);
+  });
+});

@@ -135,7 +135,8 @@ export const VillagerSchema = z.strictObject({
    * `answers` (Auftrag 12): whole answers to „Was verschweigst du?“ that tell the same lie with context,
    * each understandable on its own. Without them the engine says `claim` with a denial in front.
    */
-  standingLie: z.strictObject({ claim: Text, protects: SecretIdSchema, answers: z.array(Text).optional() }),
+  // rumour: what the village whispers, said by the investigator before he asks about the secret, so the answer has a topic (Seb 2026-12-19).
+  standingLie: z.strictObject({ claim: Text, rumour: Text.optional(), protects: SecretIdSchema, answers: z.array(Text).optional() }),
   quirks: z.array(z.strictObject({ text: Text, behaviour: Text })),
   voice: VoiceSchema,
   pressureResponse: z.enum(PRESSURE_RESPONSES),

@@ -64,6 +64,8 @@ const LinesSchema = z.strictObject({
    * „bei“ for „bei X“), `verdacht` and `meinung` per relation to the named person ({Name}).
    */
   farbe: z.strictObject({ ort: z.record(z.string(), lines), verdacht: z.record(z.string(), lines), meinung: z.record(z.string(), lines) }).optional(),
+  /** Before the first question about the secret: a lead („Mir ist was zu Ohren gekommen.“) and the ask after the rumour. */
+  geruecht: z.strictObject({ einleitung: lines, nachfrage: lines }).optional(),
   vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht"]), lines)).optional(),
   einwuerfe: z.record(
     z.enum(REMARK_TONES),

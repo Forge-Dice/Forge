@@ -677,8 +677,17 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   const about = action.about;
   const key = action.occasion === "about_person" ? `${action.who}|about_person|${action.about ?? answerOf(s, action.who, "about_person")?.about?.person ?? ""}` : `${action.who}|${action.occasion}`;
   const again = s.asked.has(key);
-  const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name }, again, rng, s.saidLines);
   const bridge = again ? "" : bridgeFor(s, action.who, about, momentRng(s, "bruecke", action.who));
+  // Nach dem Geheimnis fragt Brack beim ersten Mal mit dem, was im Dorf geredet wird: sonst hat die Antwort
+  // („An der Glocke war ich nicht.“) kein Thema, das der Spieler kennt (Seb 2026-12-19: Chatverläufe prüfen).
+  const rumour = person(s, action.who).standingLie.rumour;
+  const g = all.geruecht;
+  if (action.occasion === "own_secret" && !again && rumour !== undefined && g !== undefined) {
+    const heard = /heißt es|man sagt|sagen die|erzählt sich|reden|sagt man|fragen sich|sagen manche/i.test(rumour);
+    const lead = heard ? "" : `${pickLine(g.einleitung, rng, s.saidLines)} `;
+    return `${bridge === "" ? "" : `${bridge} `}${lead}${rumour} ${pickLine(g.nachfrage, rng, s.saidLines)}`;
+  }
+  const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name }, again, rng, s.saidLines);
   return bridge === "" ? q : `${bridge} ${q}`;
 }
 
