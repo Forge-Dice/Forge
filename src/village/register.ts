@@ -147,7 +147,8 @@ export const VillagerSchema = z.strictObject({
   hasKilled: z.boolean(),
   supernatural: z.enum(SUPERNATURAL),
   trust: z.strictObject({ investigator: Trust, villagers: z.record(z.string(), Trust) }),
-  feuds: z.array(z.strictObject({ with: VillagerIdSchema, cause: Text })),
+  /** `said`: the feud in the person's own words, for talks ({Name} = the other, as the speaker names them). */
+  feuds: z.array(z.strictObject({ with: VillagerIdSchema, cause: Text, said: Text.optional() })),
   protects: z.array(z.strictObject({ who: VillagerIdSchema, why: Text })),
   memories: z.array(MemorySchema),
   rumoursHeard: z.array(RumourSchema),

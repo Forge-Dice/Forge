@@ -328,7 +328,9 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     ...(v.heartpieces[0] !== undefined ? { Herzstueck: v.heartpieces[0].name } : {}),
   };
   const ally = village.villagers.find((x) => x.status === "alive" && x.id !== v.id && closeness(v, x) >= 3);
-  const enemy = others.find((o) => closeness(v, o) <= -3 && !culprits.includes(o)) ?? others.find((o) => closeness(v, o) < 0);
+  // A feud the person can tell in their own words comes first: they name whom they really fight with.
+  const feudFoe = others.find((o) => !culprits.includes(o) && v.feuds.some((f) => f.with === o.id && f.said !== undefined));
+  const enemy = feudFoe ?? others.find((o) => closeness(v, o) <= -3 && !culprits.includes(o)) ?? others.find((o) => closeness(v, o) < 0);
   const knowsCulpritSecret = culprits.find((c) => c.id !== v.id && c.secrets.some((s) => s.knownBy.includes(v.id)));
   // Index on the filtered list: with several culprits the old index on all others could miss (Auftrag 06).
   const pickOther = () => {
