@@ -117,6 +117,9 @@ function tiesOf(v: Villager, culprits: readonly Villager[], victims: readonly Vi
   return out;
 }
 
+/** Extra weight for someone who feuds with a person already in the case. */
+export const FEUD_PULL = 1;
+
 export function castCase(village: VillageState, seed: number, opts: CastOptions = {}): CastResult {
   const rng = prng(seed);
   const alive = village.villagers.filter((v) => v.status === "alive");
@@ -185,7 +188,9 @@ export function castCase(village: VillageState, seed: number, opts: CastOptions 
   if (anchors.length > 0 && rng() < ANCHOR_CHANCE) involved.push(anchors[Math.floor(rng() * anchors.length)]!);
   while (involved.length < wanted) {
     const pool = rest.filter((v) => !involved.includes(v));
-    involved.push(weighted(rng, pool.map((v) => [v, 1 + 3 * tiesOf(v, culprits, victims).length + (victims.some((x) => x.faction === v.faction) ? 1 : 0)] as const)));
+    // Wer mit einem schon Beteiligten verfeindet ist, kommt eher dazu: dann hat er im Gespräch etwas zu erzählen (Seb 2026-12-19).
+    const feudsIn = (v: Villager) => ([...involved, ...culprits, ...victims].some((x) => hates(v, x) || hates(x, v)) ? FEUD_PULL : 0);
+    involved.push(weighted(rng, pool.map((v) => [v, 1 + 3 * tiesOf(v, culprits, victims).length + (victims.some((x) => x.faction === v.faction) ? 1 : 0) + feudsIn(v)] as const)));
   }
 
   // Wer lügt warum. Nur der Täter lügt aus dem Grund, den der Spieler sucht.
