@@ -64,10 +64,28 @@ describe("interrogation", () => {
       const before = s.patience.get(wrong.against)!;
       act(s, { kind: "press", who: wrong.against, leverage: wrong.id });
       expect(s.patience.get(wrong.against)).toBe(Math.max(0, before - COST.wrongPress));
-      expect(s.leverage.some((l) => l.kind === "lie" && l.against === wrong.from)).toBe(true);
+      // Wer ehrlich geglaubt hat, was er sagte, hat sich nur geirrt: kein Druckmittel gegen ihn.
+      expect(s.leverage.some((l) => l.kind === "lie" && l.against === wrong.from)).toBe(wrong.honest !== true);
       checked++;
     }
     expect(checked).toBeGreaterThan(0);
+  });
+
+  it("counts a sincere wrong accusation as a mistake, a lying one as a lie", () => {
+    const seen = new Set<string>();
+    for (const c of cases) {
+      const s = fresh(c);
+      askAll(s);
+      for (const wrong of s.leverage.filter((l) => !l.true && l.kind === "accusation" && !s.closed.has(l.against))) {
+        const e = act(s, { kind: "press", who: wrong.against, leverage: wrong.id });
+        const note = e.effects.join(" ");
+        if (wrong.honest === true) expect(note).toMatch(/hat sich geirrt/);
+        else expect(note).toMatch(/aufgebunden/);
+        seen.add(wrong.honest === true ? "honest" : "lie");
+        break;
+      }
+    }
+    expect(seen.has("honest")).toBe(true);
   });
 
   it("makes true leverage do something", () => {

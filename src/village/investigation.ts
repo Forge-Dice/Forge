@@ -107,6 +107,8 @@ export type InvestigationState = {
   t: number;
   awakeSince: number;
   readonly known: Set<string>;
+  /** People someone will mention with their first real answer (met at the greeting, said after it). */
+  readonly mentionLater: Map<string, readonly string[]>;
   /** Traces the culprit planted during the case. */
   readonly forged: Trace[];
   readonly found: Map<string, number>;
@@ -211,6 +213,7 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     t: START,
     awakeSince: at(1, 6),
     known: new Set(evidence.report.known),
+    mentionLater: new Map(),
     forged: [],
     found: new Map(),
     readings: new Map(),
@@ -464,7 +467,7 @@ const MENTION_LINES: readonly ((names: string, many: boolean) => string)[] = [
   // Neue Namen voll nennen: der Spieler kennt sie noch nicht, und gleiche Nachnamen klangen wie „Nettleby und Nettleby“.
   (n) => `Red mal mit ${n}. Da erfährst du vielleicht mehr als bei mir.`,
   (n) => `Wenn du schon fragst: Frag auch ${n}.`,
-  (n) => `Geh zu ${n}, bevor du wieder zu mir kommst.`,
+  (n) => `Geh danach zu ${n}.`,
   (n, many) => `Mehr als ich ${many ? "wissen" : "weiß"} bestimmt ${n}.`,
   (n) => `Wenn du was hören willst, versuch’s bei ${n}.`,
   (n) => `Frag auch bei ${n} nach. Augen im Kopf haben hier noch mehr Leute.`,
@@ -1069,16 +1072,28 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     let mentionLine = "";
     // Wer zum ersten Mal mit dir redet, erwähnt zwei Leute aus dem Fall, mit denen er zu tun hat.
     // So führt jedes Gespräch zu neuen Leuten, und man fährt sich nicht fest (Seb 2026-12-18).
-    if (action.kind === "ask" && action.occasion === "greeting" && first) {
+    // Gesagt wird das nicht schon beim Gruß, sondern mit der ersten echten Antwort: „Guten Tag, geh zu X und Y“
+    // war ein Wegweiser statt einer Begrüßung (Seb 2026-12-19: Chatverläufe prüfen).
+    const isGreeting = action.kind === "ask" && action.occasion === "greeting";
+    const later = s.mentionLater.get(action.who);
+    if (later !== undefined && !isGreeting && (action.kind === "ask" || action.kind === "reply" || s.verhoer.closed.has(action.who))) {
+      s.mentionLater.delete(action.who);
+      const still = later.filter((id) => !s.known.has(id) && !s.dead.has(id)).map((id) => person(s, id));
+      if (still.length > 0) {
+        mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(still.map((x) => x.name).join(" und "), still.length > 1);
+        learn(s, still.map((x) => x.id), effects);
+      }
+    }
+    if (isGreeting && first) {
       const mention = s.cast.participants
         .filter((p) => p.id !== met.id && !s.known.has(p.id) && s.verhoer.reactions.has(p.id) && !s.dead.has(p.id))
         .map((p) => person(s, p.id))
         .sort((a, b) => Math.abs(closeness(met, b)) - Math.abs(closeness(met, a)) || a.id.localeCompare(b.id))
         .slice(0, MENTIONS);
-      if (mention.length > 0) {
+      if (mention.length > 0 && s.verhoer.closed.has(met.id)) {
         mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(mention.map((x) => x.name).join(" und "), mention.length > 1);
         learn(s, mention.map((x) => x.id), effects);
-      }
+      } else if (mention.length > 0) s.mentionLater.set(met.id, mention.map((x) => x.id));
     }
     // Wen die Antwort nennt, steht danach im Notizbuch.
     const ans = action.kind === "ask" || action.kind === "reply" ? r.answer : undefined;
@@ -1094,7 +1109,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     if (greeting && first && s.path === "moor" && met.faction === "faction:moorleute") digest(s, effects);
     if (!greeting && action.kind !== "remark" && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
     advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
-    // Die Erwähnung sagt die Person selbst, im Anschluss an ihre Begrüßung.
+    // Die Erwähnung sagt die Person selbst, im Anschluss an ihre erste Antwort.
     const e0 = done(mentionLine === "" ? r.text : `${r.text} ${mentionLine}`, action.who);
     const e: Entry = r.closing !== undefined || r.said !== undefined ? { ...e0, ...(r.closing !== undefined ? { closing: r.closing } : {}), ...(r.said !== undefined ? { said: r.said } : {}) } : e0;
     if (e !== e0) s.log[s.log.length - 1] = e;

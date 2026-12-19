@@ -506,7 +506,7 @@ describe("Neue Leute finden (Überarbeitung 2026-12-18)", () => {
     expect(decodeInvestigation(encodeInvestigation([{ kind: "scout" }]))).toEqual([{ kind: "scout" }]);
   });
 
-  it("wer zum ersten Mal redet, erwähnt neue Leute aus dem Fall", () => {
+  it("wer zum ersten Mal redet, erwähnt neue Leute aus dem Fall, mit der ersten echten Antwort", () => {
     let grew = 0;
     for (const c of cases) {
       const s = startInvestigation(c.before, c.cast, bank);
@@ -514,7 +514,13 @@ describe("Neue Leute finden (Überarbeitung 2026-12-18)", () => {
       if (who === undefined) continue;
       const before = s.known.size;
       step(s, { kind: "ask", who, occasion: "greeting" });
-      if (s.known.size > before) grew++;
+      // Der Gruß ist nur ein Gruß (Seb 2026-12-19); die Namen fallen mit der nächsten Antwort.
+      if (!s.verhoer.closed.has(who)) expect(s.known.size).toBe(before);
+      const e = step(s, { kind: "ask", who, occasion: "whereabouts" });
+      if (s.known.size > before) {
+        grew++;
+        expect(e.effects.join(" ")).toMatch(/Neu im Notizbuch/);
+      }
     }
     expect(grew).toBeGreaterThan(cases.length / 2);
   });
