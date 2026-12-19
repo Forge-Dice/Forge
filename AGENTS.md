@@ -13,8 +13,9 @@ Du schreibst **Inhalt**, keinen Code:
 - Orte und Tagesablauf: `content/dorf/hagsend/orte.json`
 - Spur-Bausteine: `content/dorf/hagsend/spuren.json` (Auftrag 07)
 - Zeilen des Ermittlers und Reaktionen darauf: `content/stimmen/ermittler/zeilen.json` (Auftrag 10)
+- Gesprächspakete zum Lesen: `docs/codex/gespraeche/` (Auftrag 11)
 
-Die Aufträge stehen in `docs/codex/` (00 bis 10). Lies vor jedem Auftrag `docs/codex/regeln.md` und die Formatbeschreibung, auf die der Auftrag verweist.
+Die Aufträge stehen in `docs/codex/` (00 bis 11). Lies vor jedem Auftrag `docs/codex/regeln.md` und die Formatbeschreibung, auf die der Auftrag verweist.
 
 ## Vor jedem Auftrag
 
