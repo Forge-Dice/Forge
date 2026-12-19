@@ -256,6 +256,8 @@ function chooseStance(v: Villager, p: Participant, occasion: Occasion, feeling: 
   if (occasion === "own_secret") return rng() < 0.6 ? "refuse" : "evade";
   const r = rng();
   if (occasion === "suspicion") {
+    // Das Opfer will den Täter gefunden sehen: es nennt einen Namen, nur große Angst lässt es einmal zögern.
+    if (p.role === "victim") return feeling === "fear" && r < 0.2 ? "evade" : "truth";
     if (feeling === "fear" && r < 0.5) return "evade";
     if (feeling === "anger" && r < 0.35) return "refuse";
     if (feeling === "indifference" && r < 0.3) return "feign";
@@ -282,7 +284,10 @@ export const DODGES: readonly Stance[] = ["evade", "refuse", "deflect", "feign"]
 /** What the speaker thinks of a person: warm, cold or neutral, from their ties. A lie turns it round. */
 export function towardOf(v: Villager, target: Villager, stance: Stance | null): Toward {
   const c = closeness(v, target);
-  const real: Toward = c >= 2 ? "warm" : c <= -2 ? "cold" : "neutral";
+  // Wer mit jemandem in Fehde liegt, redet nicht warm über ihn, auch nicht in der Familie: sonst kam erst die
+  // Geschichte vom vorgelesenen Mahnbrief und gleich danach „Mit Clara komm ich zurecht.“ (Seb 2026-12-19).
+  const feud = v.feuds.some((f) => f.with === target.id);
+  const real: Toward = feud ? "cold" : c >= 2 ? "warm" : c <= -2 ? "cold" : "neutral";
   if (stance !== "lie") return real;
   return real === "warm" ? "cold" : "warm";
 }
