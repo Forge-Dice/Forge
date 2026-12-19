@@ -1076,7 +1076,9 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     // war ein Wegweiser statt einer Begrüßung (Seb 2026-12-19: Chatverläufe prüfen).
     const isGreeting = action.kind === "ask" && action.occasion === "greeting";
     const later = s.mentionLater.get(action.who);
-    if (later !== undefined && !isGreeting && (action.kind === "ask" || action.kind === "reply" || s.verhoer.closed.has(action.who))) {
+    // Nicht hinter eine traurige Geschichte oder ein Geheimnis gehängt, sondern an eine sachliche Antwort (oder ans Ende).
+    const matterOfFact = action.kind === "ask" && (action.occasion === "whereabouts" || action.occasion === "suspicion" || action.occasion === "about_person");
+    if (later !== undefined && !isGreeting && (matterOfFact || action.kind === "reply" || s.verhoer.closed.has(action.who))) {
       s.mentionLater.delete(action.who);
       // Wen die Antwort selbst schon nennt („Ich war bei Harriet.“), den nennt der Hinweis nicht noch einmal.
       const inAnswer = (id: string) => person(s, id).name.split(/\s+/).slice(0, 1).some((w) => r.text.includes(w));
