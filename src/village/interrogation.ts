@@ -229,6 +229,11 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
       effects.push(`${v.name} gibt nach und antwortet doch.`);
       leverageFrom(s, who, occasion, said, effects);
     }
+  } else if (occasion === "own_secret" && said.blockId === "standardluege") {
+    // Die Standardlüge ist eine Behauptung, keine Antwort auf „Was verschweigst du?“. Erst abstreiten,
+    // dann die Behauptung, sonst steht sie da wie ein Rätsel (Seb 2026-12-19: „schwammig“).
+    const lead = DENIALS[Math.floor(momentRng(s, "abstreiten", key)() * DENIALS.length)]!;
+    said = { ...said, text: `${lead} ${said.text}` };
   } else if (occasion === "own_secret" && said.stance === "truth") {
     // Ein Geheimnis kommt nicht aus dem Nichts: erst ein Satz, der nachgibt, dann das Geheimnis.
     said = { ...said, text: `${transition(s, who, "einlenken", momentRng(s, "geheimnis", key), said.feeling)} ${said.text}` };
@@ -239,6 +244,18 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
 }
+
+/** Before the standing lie: the person denies having a secret, then says what they claim instead. */
+const DENIALS = [
+  "Verschweigen? Nichts. Ich sag dir, wie es war:",
+  "Da gibt’s nichts zu verschweigen. Hör zu:",
+  "Nichts. Und damit du nicht weiter bohrst:",
+  "Geheimnisse hab ich keine. Nur das hier:",
+  "Ich? Gar nichts. Wenn du’s genau wissen willst:",
+  "Was soll da sein? Das Einzige, was ich weiß:",
+  "Nichts, was dich angeht. Aber bitte:",
+  "Ich hab nichts zu verbergen. Schreib dir das auf:",
+];
 
 /** Built-in openers while the bank has no lines for these moments yet (content/stimmen/nachhaken, einlenken). */
 const FALLBACK: Readonly<Record<Transition, readonly string[]>> = {
