@@ -3,7 +3,7 @@ import { genusOf, prng, type Genus, type VillageState, type Villager } from "./r
 import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
 import { inVoice, investigatorLines, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
-import { nameAs } from "./voice/voice.ts";
+import { nameAs, tidy } from "./voice/voice.ts";
 
 // Verhör (interrogation): the player questions the people of one case. Two rules from Seb:
 // pressure is only possible with leverage, and leverage only comes from others (an accusation, a
@@ -558,7 +558,31 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   const r = s.reactions.get(action.who);
   const about = action.about;
   const key = action.occasion === "about_person" ? `${action.who}|about_person|${action.about ?? answerOf(s, action.who, "about_person")?.about?.person ?? ""}` : `${action.who}|${action.occasion}`;
-  return questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name }, s.asked.has(key), rng, s.saidLines);
+  const again = s.asked.has(key);
+  const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name }, again, rng, s.saidLines);
+  const bridge = again ? "" : bridgeFor(s, action.who, about, momentRng(s, "bruecke", action.who));
+  return bridge === "" ? q : `${bridge} ${q}`;
+}
+
+/**
+ * What the investigator picks up from the person's last answer before he asks the next thing: the place
+ * („Zu Hause also.“), the name („Bleiben wir bei Amelia.“), a dodge („Gut, dann was anderes.“). Without
+ * it every question came fresh off a list and the talk read like a questionnaire (Seb 2026-12-19).
+ */
+function bridgeFor(s: InterrogationState, who: string, about: string | undefined, rng: () => number): string {
+  const b = investigatorLines().bruecken;
+  const last = [...s.log].reverse().find((e) => e.who === who);
+  const a = last?.answer;
+  if (b === undefined || last === undefined || a === undefined || last.action.kind === "remark") return "";
+  const fill = (t: string, k: string, v: string) => tidy(t.replaceAll(k, v));
+  if (a.stance !== null && DODGES.includes(a.stance)) return pickLine(b.ausweichen, rng, s.saidLines);
+  if (a.occasion === "whereabouts" && a.facts?.Ort !== undefined) return fill(pickLine(b.ort, rng, s.saidLines), "{Ort}", a.facts.Ort);
+  if (a.occasion === "suspicion" && a.facts?.Verdaechtiger !== undefined) {
+    const followUp = about !== undefined && a.about?.suspect === about;
+    return fill(pickLine(followUp ? b.verdachtNachfrage : b.verdacht, rng, s.saidLines), "{Name}", a.facts.Verdaechtiger);
+  }
+  if ((a.occasion === "about_person" || a.occasion === "about_victim") && rng() < 0.5) return pickLine(b.meinung, rng, s.saidLines);
+  return "";
 }
 
 /**
