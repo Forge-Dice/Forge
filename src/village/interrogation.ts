@@ -1,5 +1,5 @@
 import type { Cast } from "./casting.ts";
-import { prng, type VillageState, type Villager } from "./register.ts";
+import { genusOf, prng, type Genus, type VillageState, type Villager } from "./register.ts";
 import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
 import { inVoice, investigatorLines, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
@@ -238,7 +238,8 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     // Ein Geheimnis kommt nicht aus dem Nichts: erst ein Satz, der nachgibt, dann das Geheimnis.
     said = { ...said, text: `${transition(s, who, "einlenken", momentRng(s, "geheimnis", key), said.feeling)} ${said.text}` };
   } else if (a.stance !== null && DODGE_NOTE[a.stance] !== undefined) {
-    effects.push(`${v.name} ${DODGE_NOTE[a.stance]}${canGiveIn(s.ctx, who, a) ? " Nachhaken lohnt sich vielleicht." : ""}`);
+    const note = occasion === "suspicion" && a.stance === "deflect" ? "schickt dich weiter, statt jemanden zu beschuldigen." : DODGE_NOTE[a.stance];
+    effects.push(`${v.name} ${note}${canGiveIn(s.ctx, who, a) ? " Nachhaken lohnt sich vielleicht." : ""}`);
   }
   const closing = spend(s, who, repeat ? COST.repeat : COST.ask, effects);
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
@@ -334,14 +335,16 @@ function leverageFrom(s: InterrogationState, who: string, occasion: Occasion, a:
   if (a.about === undefined) return;
   const v = person(s, who);
   const about = a.about;
-  if (occasion === "suspicion" && about.suspect !== undefined && a.stance !== "evade" && a.stance !== "refuse" && a.stance !== "feign") {
+  // Wer nur weiterschickt („Geh zu Theodora.“, stance deflect), beschuldigt niemanden: kein Druckmittel,
+  // sonst war jeder Vorhalt daraus „falsch“ (Codex-Notiz Auftrag 11).
+  if (occasion === "suspicion" && about.suspect !== undefined && a.stance !== "evade" && a.stance !== "refuse" && a.stance !== "feign" && a.stance !== "deflect") {
     addLeverage(s, { against: about.suspect, from: who, kind: "accusation", text: `${v.name} beschuldigt ${person(s, about.suspect).name}.`, true: isCulprit(s, about.suspect) }, effects);
   }
   if (occasion === "about_person" && about.person !== undefined && a.stance === "truth") {
     const target = person(s, about.person);
     const secret = target.secrets.find((x) => !x.exposed && !s.exposed.has(`${target.id}#${x.id}`) && (x.knownBy as readonly string[]).includes(who));
     if (secret !== undefined) {
-      addLeverage(s, { against: target.id, from: who, kind: "secret", text: `${v.name} deutet an, was ${target.name} verbirgt: ${secret.text}`, true: true, secretId: secret.id }, effects);
+      addLeverage(s, { against: target.id, from: who, kind: "secret", text: `${v.name} deutet an, dass ${target.name} etwas verbirgt.`, true: true, secretId: secret.id }, effects);
     }
   }
   if (occasion === "whereabouts") checkAlibis(s, effects);
@@ -375,9 +378,19 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   const victim = victimOf(s.village, s.cast);
   const facts = { Zeuge: nameAs(v, person(s, lev.from).name) };
 
+  // Erst ein Satz, der auf den Vorhalt antwortet und den Namen nennt; sonst klingt die Druckzeile wie
+  // aus einem anderen Gespräch („Die Nachtwache hat sich selber Striche gemacht.“, Seb 2026-12-19).
+  const reaktion = !lev.true ? "falsch" : PRESS_REACTION[v.pressureResponse];
+  const leadPool = investigatorLines().vorhaltAntwort?.[lev.kind]?.[reaktion] ?? investigatorLines().vorhaltAntwort?.accusation?.[reaktion];
+  const withLead = (line: string) => {
+    if (leadPool === undefined || line.includes(facts.Zeuge)) return line;
+    const lead = inVoice(pickLine(leadPool, momentRng(s, "vorhalt", who, String(lev.id)), s.saidLines).replaceAll("{Zeuge}", facts.Zeuge), v, s.ctx.investigatorSurname ?? "Brack", false);
+    return `${lead} ${line}`;
+  };
+
   if (!lev.true) {
     // Falsches Druckmittel: die Person explodiert, und wer es geliefert hat, ist als Lügner entlarvt.
-    const line = say(s.ctx, v, "pressured", v.temperament === "cold" || v.temperament === "sly" ? "lie_again" : "rage", "anger", facts, victim, s.rng).text;
+    const line = withLead(say(s.ctx, v, "pressured", v.temperament === "cold" || v.temperament === "sly" ? "lie_again" : "rage", "anger", facts, victim, s.rng).text);
     effects.push(`Das Druckmittel war falsch. ${person(s, lev.from).name} hat dir etwas aufgebunden.`);
     addLeverage(s, { against: lev.from, from: who, kind: "lie", text: `${person(s, lev.from).name} hat ${v.name} falsch beschuldigt.`, true: true }, effects);
     const closing = spend(s, who, COST.wrongPress, effects);
@@ -385,7 +398,7 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   }
 
   const response = v.pressureResponse;
-  let text = say(s.ctx, v, "pressured", response, r.realFeeling, facts, victim, s.rng).text;
+  let text = withLead(say(s.ctx, v, "pressured", response, r.realFeeling, facts, victim, s.rng).text);
   const culprit = isCulprit(s, who);
   const exposeSecret = (id: string) => {
     const secret = v.secrets.find((x) => x.id === id);
@@ -421,6 +434,9 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   return { action, who, text, effects, ...(closing !== null ? { closing } : {}) };
 }
 
+/** Which lead lines answer a true leverage, by how the person reacts to pressure. */
+const PRESS_REACTION = { confess: "einknicken", break_down: "einknicken", lie_again: "leugnen", rage: "wut", attack: "wut", flee: "flucht" } as const;
+
 /**
  * The investigator opens the talk in a tone. Whether it lands hangs on the person (temperament and
  * feeling): a fitting tone wins one question more, a wrong one costs one. Amtlich is always safe.
@@ -450,7 +466,10 @@ export function remarkOptions(s: InterrogationState, who: string): RemarkTone[] 
   const last = s.remarkable.get(who);
   const r = s.reactions.get(who);
   if (last === undefined || r === undefined || s.closed.has(who)) return [];
-  return remarksFor(last.blockId === null ? null : blockById(s.ctx.bank, last.blockId), last.feeling, r.villager, last.stance);
+  // Jeden Einwurf nur einmal je Person: „Etwas von dir erzählen“ passte immer und kam bis zu viermal
+  // in einem Gespräch (Codex-Notiz Auftrag 11).
+  const used = new Set(s.log.filter((e) => e.who === who && e.action.kind === "remark").map((e) => (e.action as { tone: RemarkTone }).tone));
+  return remarksFor(last.blockId === null ? null : blockById(s.ctx.bank, last.blockId), last.feeling, r.villager, last.stance).filter((t) => !used.has(t));
 }
 
 /**
@@ -488,11 +507,41 @@ function remark(s: InterrogationState, who: string, tone: RemarkTone): LogEntry 
   return { action, who, text, effects, outcome, ...(closing !== null ? { closing } : {}) };
 }
 
+/**
+ * A heartpiece as the object of a question („Was weißt du über …?“): with its article in the accusative,
+ * animals get one too („Taube Beileid“ → „die Taube Beileid“, not „was sagt dir „Taube Beileid““).
+ */
+export function heartpieceAccusative(h: { readonly name: string; readonly genus?: Genus | undefined }): string {
+  const words = h.name.trim().split(/\s+/);
+  const art = words[0]!.toLowerCase();
+  const hasArticle = art === "der" || art === "die" || art === "das";
+  const rest = hasArticle ? words.slice(1) : words;
+  const g = genusOf(h);
+  if (g === "m") {
+    // „der weiße Strich“ → „den weißen Strich“: Adjektive vor dem Nomen bekommen ein -n.
+    let noun = false;
+    const out = rest.map((w) => {
+      if (noun || /^\p{Lu}/u.test(w)) {
+        noun = true;
+        return w;
+      }
+      return w.endsWith("e") ? `${w}n` : w;
+    });
+    return `den ${out.join(" ")}`;
+  }
+  if (g === null) return h.name;
+  return `${g === "n" ? "das" : "die"} ${rest.join(" ")}`;
+}
+
 /** The victim as the investigator names it: the people, or the heartpiece. */
 function victimName(s: InterrogationState): string {
-  if (s.cast.target !== null) return s.cast.target.heartpiece.name;
+  if (s.cast.target !== null) return heartpieceAccusative(s.cast.target.heartpiece);
   const names = s.cast.participants.filter((p) => p.role === "victim").map((p) => person(s, p.id).name);
-  return names.length === 0 ? "das Opfer" : names.join(" und ");
+  if (names.length === 0) return "das Opfer";
+  // „Lydia und Lawrence Jopling“ statt „Lydia Jopling und Lawrence Jopling“.
+  const last = names.map((n) => n.split(/\s+/).at(-1));
+  if (names.length > 1 && last.every((x) => x === last[0])) return `${names.map((n) => n.split(/\s+/).slice(0, -1).join(" ")).join(" und ")} ${last[0]}`;
+  return names.join(" und ");
 }
 
 /** What the investigator says for this action; worked out before the action changes the state. */

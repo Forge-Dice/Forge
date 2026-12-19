@@ -166,7 +166,15 @@ function checkErmittler(): number {
     for (const [temp, byOutcome] of Object.entries(e.temperament ?? {}))
       for (const [outcome, xs] of Object.entries(byOutcome ?? {})) for (const x of xs ?? []) (own++, bad(`einwuerfe.${tone}.temperament.${temp}.${outcome}`, x));
   for (const [tone, xs] of Object.entries(lines.einstiegAntwort.egal ?? {})) for (const x of xs ?? []) bad(`einstiegAntwort.egal.${tone}`, x);
-  console.log(`Ermittler-Zeilen: gelesen, ${own} Reaktionen nach Temperament, ${Object.values(lines.einstiegAntwort.egal ?? {}).flat().length} egal-Einstiege.`);
+  // Antworten auf einen Vorhalt: nur {Zeuge} (wer es gesagt hat), geduzt wie alles andere.
+  let vorhalt = 0;
+  for (const [kind, byReaction] of Object.entries(lines.vorhaltAntwort ?? {}))
+    for (const [reaction, xs] of Object.entries(byReaction ?? {}))
+      for (const x of xs ?? []) {
+        vorhalt++;
+        bad(`vorhaltAntwort.${kind}.${reaction}`, x.replaceAll("{Zeuge}", "Zeuge"));
+      }
+  console.log(`Ermittler-Zeilen: gelesen, ${own} Reaktionen nach Temperament, ${Object.values(lines.einstiegAntwort.egal ?? {}).flat().length} egal-Einstiege, ${vorhalt} Antworten auf Vorhalte.`);
   return errors;
 }
 

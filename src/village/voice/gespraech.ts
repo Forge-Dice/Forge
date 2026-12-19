@@ -71,13 +71,18 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
         doo({ kind: "reply", who, how: rng() < 0.7 ? "ehrlich" : "bestimmt" });
         return;
       }
+      // Ein Spieler geht nicht auf jede Zeile ein, und wenn, dann auf das, was die Person gerade
+      // ausstrahlt (Trauer, Wut, ein Flirt), nicht mit dem Einwurf, der immer passt.
       const offers = remarkOptions(s.verhoer, who);
-      if (offers.length > 0 && rng() < 0.35) doo({ kind: "remark", who, tone: pick(offers) });
+      const specific = offers.filter((t) => t !== "erzaehlen" && t !== "danken" && t !== "zureden");
+      if (specific.length > 0 && rng() < 0.3) doo({ kind: "remark", who, tone: pick(specific) });
+      else if (offers.length > 0 && rng() < 0.08) doo({ kind: "remark", who, tone: pick(offers) });
     };
 
     doo({ kind: "ask", who, occasion: "greeting", tone: pick(OPEN_TONES) });
     after();
-    const plan: VerhoerAction[] = [{ kind: "ask", who, occasion: "whereabouts" }];
+    // Das Opfer fragt man, was passiert ist, nicht, wo es war.
+    const plan: VerhoerAction[] = [{ kind: "ask", who, occasion: role === "victim" && s.cast.target !== null ? "heartpiece_lost" : "whereabouts" }];
     if (role !== "victim") plan.push({ kind: "ask", who, occasion: "about_victim" });
     plan.push({ kind: "ask", who, occasion: "suspicion" });
     for (const a of plan) {
@@ -114,12 +119,26 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
   return { talks, end: s.ended?.text ?? "", moves };
 }
 
-/** One talk as Markdown: investigator and person in turns, notes as small italics. */
-export function talkMarkdown(t: Talk): string {
-  const out = [`### ${t.name} (${t.role}, ${t.feeling})`, ""];
+const ROLE: Readonly<Record<string, string>> = { victim: "Opfer", culprit: "Täter", involved: "beteiligt" };
+const FEELING: Readonly<Record<string, string>> = { grief: "trauert", anger: "wütend", glee: "schadenfroh", relief: "erleichtert", fear: "hat Angst", greed: "gierig", indifference: "gleichgültig", madness: "wirr" };
+
+/**
+ * Notes a reader of the dialogue needs: what changed in the talk (gives in, dodges, a press that was
+ * wrong, someone leaves). Patience, notebook and leverage bookkeeping only clutter the reading.
+ */
+const READING_NOTE = /gibt nach|weicht|dreht die Frage um|schickt dich weiter|stellt sich unwissend|will dazu nichts sagen|Druckmittel war falsch|Aufgeflogen|gesteht|flieht|tobt|geht auf dich los|bleibt bei der Lüge|redet in diesem Fall nicht mehr|lässt die Frage fallen/;
+
+/**
+ * One talk as Markdown: investigator and person in turns, notes as small italics. `full` keeps every
+ * note (patience, notebook, leverage); without it only the notes that matter for reading the talk.
+ */
+export function talkMarkdown(t: Talk, full = true): string {
+  const out = [`### ${t.name} (${ROLE[t.role] ?? t.role}, ${FEELING[t.feeling] ?? t.feeling})`, ""];
   for (const l of t.lines) {
-    if (l.kind === "notiz") out.push(`> _${l.text}_`, "");
-    else out.push(`**${l.speaker}:** ${l.text}`, "");
+    if (l.kind === "notiz") {
+      if (full) out.push(`> _${l.text}_`, "");
+      else if (READING_NOTE.test(l.text)) out.push(`> _${l.text.replace(/\s*Nachhaken lohnt sich vielleicht\.|\s*Mit einem zweiten Druckmittel bricht es vielleicht\./g, "")}_`, "");
+    } else out.push(`**${l.speaker}:** ${l.text}`, "");
   }
   return out.join("\n");
 }

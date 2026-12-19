@@ -308,64 +308,45 @@
     },
     "about_victim": {
       "sachlich": [
-        "{Opfer}. Was weißt du darüber?",
-        "Wenn du „{Opfer}“ hörst, woran musst du denken?",
-        "{Opfer}. Was kannst du mir dazu sagen?",
-        "{Opfer}. Was weißt du aus eigener Erfahrung?",
-        "Was fällt dir ein, wenn ich „{Opfer}“ sage?",
-        "{Opfer}. Was verbindest du damit?",
-        "Sagt dir „{Opfer}“ etwas?",
-        "{Opfer}. Was fällt dir dazu ein?",
-        "Wenn ich „{Opfer}“ sage, woran denkst du zuerst?",
-        "{Opfer}. Was hast du für einen Eindruck?"
+        "Was weißt du über {Opfer}?",
+        "Was kannst du mir über {Opfer} sagen?",
+        "Was denkst du über {Opfer}?",
+        "Was hast du über {Opfer} gehört?",
+        "Erzähl mir, was du über {Opfer} weißt.",
+        "Was weißt du selbst über {Opfer}, nicht vom Hörensagen?",
+        "Was sagen die Leute über {Opfer}?",
+        "Was fällt dir zu der Sache um {Opfer} ein?"
       ],
       "sanft": [
-        "{Opfer}. Magst du mir ein bisschen mehr dazu sagen?",
-        "Ich hör dir zu. Was geht dir bei „{Opfer}“ durch den Kopf?",
-        "{Opfer}. Erzähl mir in Ruhe, was du weißt.",
-        "{Opfer}. Magst du mir sagen, was dir dazu einfällt?",
-        "Wenn du „{Opfer}“ hörst, woran erinnerst du dich?",
-        "{Opfer}. Erzähl mir nur, was du erzählen magst.",
-        "Was kommt dir in den Sinn, wenn ich „{Opfer}“ sage?",
-        "{Opfer}. Kannst du mir ein wenig davon erzählen?",
-        "Magst du mir erzählen, woran du denkst, wenn du „{Opfer}“ hörst?",
-        "{Opfer}. Was ist dir davon im Gedächtnis geblieben?"
+        "Ich weiß, das ist nicht leicht. Was kannst du mir über {Opfer} erzählen?",
+        "Lass dir Zeit. Was weißt du über {Opfer}?",
+        "Erzähl mir in Ruhe, was du über {Opfer} weißt.",
+        "Magst du mir sagen, was du über {Opfer} denkst?",
+        "Was geht dir durch den Kopf, wenn du an {Opfer} denkst?",
+        "Nur was du sagen magst: Was weißt du über {Opfer}?"
       ],
       "fest": [
-        "{Opfer}. Ich will hören, was du weißt.",
-        "Ich frag dich geradeheraus. Was sagt dir „{Opfer}“?",
-        "Zurück zur Sache. {Opfer} – was weißt du?",
-        "{Opfer}. Ich will wissen, was du dazu zu sagen hast.",
-        "Raus damit. Woran denkst du, wenn du „{Opfer}“ hörst?",
-        "{Opfer}. Was hast du da selber für Erfahrungen gemacht?",
-        "Bleib bei der Sache. Was sagt dir „{Opfer}“?",
-        "{Opfer}. Jetzt sag mir, was du davon hältst.",
-        "{Opfer}. Was weißt du darüber außer dem Dorfklatsch?",
-        "{Opfer}. Was kannst du mir darüber sagen, ohne lange drum herumzureden?"
+        "Jetzt geht’s um {Opfer}. Was weißt du?",
+        "Was weißt du über {Opfer}? Und zwar alles.",
+        "Raus damit: Was weißt du über {Opfer}?",
+        "Ich will wissen, was du über {Opfer} weißt.",
+        "Was hast du über {Opfer} gehört? Kein Klatsch, nur was du weißt.",
+        "Bleib bei der Sache. Was weißt du über {Opfer}?"
       ],
       "locker": [
-        "Was meinst du denn zu „{Opfer}“?",
-        "{Opfer}. Was gibt’s da zu erzählen?",
-        "Und „{Opfer}“? Jetzt bin ich auf deine Meinung gespannt.",
-        "{Opfer}. Was würdest du mir beim Tee dazu erzählen?",
-        "Wenn ich „{Opfer}“ sage, fällt dir doch bestimmt was ein, oder?",
-        "{Opfer}. Was gäb’s da zu erzählen, wenn ich die Feder wegleg?",
-        "Mal sehen, was du mir bei dem Stichwort „{Opfer}“ erzählen kannst.",
-        "{Opfer}. Was fällt dir dazu ein, Dummheiten eingeschlossen?",
-        "Mal abgesehen vom Dorfklatsch, was sagt dir „{Opfer}“?",
-        "{Opfer}. Jetzt bin ich neugierig, was meinst du dazu?"
+        "Was erzählt man sich so über {Opfer}?",
+        "Was hältst du eigentlich von der ganzen Sache um {Opfer}?",
+        "Sag mal, was weißt du über {Opfer}?",
+        "Was würdest du mir beim Tee über {Opfer} erzählen?",
+        "Und was denkst du so über {Opfer}?",
+        "Was hört man im Dorf über {Opfer}?"
       ],
       "kurz": [
-        "{Opfer} – was weißt du?",
-        "Was sagt dir „{Opfer}“?",
-        "{Opfer} – was kannst du mir sagen?",
-        "{Opfer} – was sagt dir das?",
-        "Was fällt dir zu „{Opfer}“ ein?",
-        "{Opfer} – was verbindest du damit?",
-        "{Opfer} – was gibt’s da zu erzählen?",
-        "Woran denkst du, wenn ich „{Opfer}“ sage?",
-        "{Opfer} – was weißt du selbst?",
-        "{Opfer} – was bedeutet dir das?"
+        "Was weißt du über {Opfer}?",
+        "Und über {Opfer}?",
+        "Was hast du über {Opfer} gehört?",
+        "Was denkst du über {Opfer}?",
+        "Über {Opfer}: Was weißt du?"
       ]
     },
     "suspicion": {
@@ -827,7 +808,69 @@
         "Ich will deinen Trost so wenig wie deine Fragen.",
         "Und wenn ich jetzt flenne, schreibst du’s dir auf?",
         "Geh mit deinem Mitleid hausieren, wo man’s dir abnimmt."
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Danke. Das tut gut, dass das mal einer sagt.",
+            "Du meinst das ehrlich, oder? Danke.",
+            "Ich muss mich kurz setzen. Danke dir."
+          ],
+          "schlecht": [
+            "Das ist lieb gemeint, aber mir fehlt nichts.",
+            "Beileid? Wofür denn? Mir geht’s gut.",
+            "Ich trau mich gar nicht, dir zu sagen, dass keiner gestorben ist."
+          ]
+        },
+        "hard": {
+          "egal": [
+            "Schon gut. Weiter.",
+            "Mitleid bringt keinen zurück.",
+            "Hm. Frag lieber."
+          ],
+          "schlecht": [
+            "Behalt dein Beileid. Ich brauch keins.",
+            "Wer hat dir gesagt, dass ich heul?",
+            "Red nicht so mit mir."
+          ]
+        },
+        "cold": {
+          "egal": [
+            "Zur Kenntnis genommen.",
+            "Das ändert nichts. Weiter.",
+            "Danke. Und jetzt die Fragen."
+          ],
+          "schlecht": [
+            "Ich brauche kein Beileid. Ich brauche Ruhe.",
+            "Rührung ist hier fehl am Platz.",
+            "Lass das. Es steht dir nicht."
+          ]
+        },
+        "sly": {
+          "gut": [
+            "Du weißt, was man sagen muss. Das gefällt mir.",
+            "Schön gesagt. Vielleicht hab ich dich unterschätzt.",
+            "Danke. Selten, dass hier einer so redet."
+          ],
+          "schlecht": [
+            "Beileid? Da hast du dich im Haus geirrt.",
+            "Rührend. Nur trauert hier keiner.",
+            "Spar dir die Trauermiene für die Beerdigung."
+          ]
+        },
+        "mad": {
+          "gut": [
+            "Die Krähen haben das auch gesagt. Danke.",
+            "Du sprichst wie einer, der schon mal jemanden begraben hat.",
+            "Ich heb mir dein Wort auf. Unterm Kissen."
+          ],
+          "schlecht": [
+            "Wer ist denn gestorben? Sag’s mir!",
+            "Nein, nein, keiner ist tot. Wer sagt das?",
+            "Dein Beileid riecht nach Kerzenwachs."
+          ]
+        }
+      }
     },
     "beruhigen": {
       "label": "Beruhigen",
@@ -891,7 +934,64 @@
         "Dich kostet ein falsches Wort hier ja nichts.",
         "Du kannst gut reden, du musst hier nicht bleiben!",
         "Wenn du mich noch länger beruhigst, schrei ich."
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Ja … ja, gut. Ich atme ja schon.",
+            "Wenn du das sagst, glaub ich’s dir.",
+            "Danke. Mir zittern nur noch ein bisschen die Knie."
+          ],
+          "schlecht": [
+            "Ich bin doch ganz ruhig. Oder seh ich nicht so aus?",
+            "Warum sagst du das? Ist was?",
+            "Jetzt machst du mir erst recht Angst."
+          ]
+        },
+        "hard": {
+          "schlecht": [
+            "Ich bin ruhig! Red nicht mit mir wie mit einem Gaul.",
+            "Beruhig dich selber.",
+            "Ich hab keine Angst. Merk dir das."
+          ]
+        },
+        "cold": {
+          "egal": [
+            "Schon gut.",
+            "Ich hab mich im Griff.",
+            "Danke. Nicht nötig."
+          ],
+          "schlecht": [
+            "Ich war ruhig, bevor du kamst.",
+            "Für Beschwichtigungen bist du hier falsch.",
+            "Ruhig bin ich immer. Weiter."
+          ]
+        },
+        "sly": {
+          "gut": [
+            "Gut, wenn einer hier den Kopf behält.",
+            "Na schön. Du bist ja die Ruhe selbst.",
+            "Hm. Das hilft tatsächlich."
+          ],
+          "schlecht": [
+            "Ich? Aufgeregt? Du verwechselst mich.",
+            "Spar dir den Ton für die Kinder.",
+            "Beruhigen kannst du dein Pferd."
+          ]
+        },
+        "mad": {
+          "gut": [
+            "Ja, ruhig. Dann hören sie uns nicht.",
+            "Psst. Gut. Jetzt flüstern wir.",
+            "Ruhig wie das Moor vor dem Regen. Danke."
+          ],
+          "schlecht": [
+            "Ruhig? RUHIG? Hörst du sie nicht?",
+            "Du klingst wie die, die nachts an die Tür klopfen.",
+            "Nein. Wer ruhig ist, den holen sie zuerst."
+          ]
+        }
+      }
     },
     "kontern": {
       "label": "Kontra geben",
@@ -955,7 +1055,54 @@
         "Ich hab dich gehört, der Rest vom Dorf wohl auch!",
         "Vor dem Richter wärst du sicher höflicher!",
         "Dafür kannst du dich gleich entschuldigen!"
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "schlecht": [
+            "Musst du gleich so scharf werden?",
+            "Ich hab’s doch nicht böse gemeint.",
+            "Das war jetzt nicht nett."
+          ]
+        },
+        "hard": {
+          "gut": [
+            "Ha! Du hast ja doch Haare auf den Zähnen.",
+            "So redet man mit mir. Weiter.",
+            "Gut. Mit einem Waschlappen red ich nicht."
+          ]
+        },
+        "cold": {
+          "egal": [
+            "Hm. Notiert.",
+            "Wenn’s dich erleichtert.",
+            "Fertig?"
+          ],
+          "schlecht": [
+            "Lautstärke ersetzt keine Beweise.",
+            "Das war unnötig.",
+            "Spar dir die Spitzen."
+          ]
+        },
+        "sly": {
+          "gut": [
+            "Oh, der kann ja beißen. Wie schön.",
+            "Getroffen. Das merk ich mir.",
+            "Endlich mal einer, mit dem man streiten kann."
+          ]
+        },
+        "mad": {
+          "egal": [
+            "Das hat die Elster auch gesagt.",
+            "Hm. Dein Echo kommt später.",
+            "Ja, ja. Und weiter?"
+          ],
+          "schlecht": [
+            "Schrei nicht, sonst wachen sie auf!",
+            "Deine Worte haben Zacken. Die tun weh.",
+            "Nein, nein, nein. So nicht."
+          ]
+        }
+      }
     },
     "gelassen": {
       "label": "Ruhig bleiben",
@@ -1019,7 +1166,49 @@
         "Jetzt soll ich wohl auch noch dankbar sein, dass du zuhörst.",
         "Mit deiner Engelsgeduld kannst du mich mal!",
         "Red gefälligst mit mir, als hätt ich Grund zum Zorn."
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Du bleibst ja ganz ruhig. Tut mir leid, dass ich so laut war.",
+            "Danke, dass du nicht zurückschreist.",
+            "Gut. Ich hol mal Luft."
+          ]
+        },
+        "hard": {
+          "egal": [
+            "Ruhig bleiben kann jeder.",
+            "Hm. Na, frag weiter.",
+            "Mir egal, wie du guckst."
+          ],
+          "schlecht": [
+            "Guck nicht so gleichmütig, das macht mich wild!",
+            "Ich red mit dir, und du stehst da wie ein Pfahl?",
+            "Sag was, statt bloß zu nicken!"
+          ]
+        },
+        "cold": {
+          "gut": [
+            "Vernünftig.",
+            "Gut. So kommen wir weiter.",
+            "Endlich einer ohne Gezeter."
+          ]
+        },
+        "sly": {
+          "egal": [
+            "Ruhig, ja? Mal sehen, wie lange.",
+            "Ein kühler Kopf. Oder bloß ein müder.",
+            "Hm. Abwarten."
+          ]
+        },
+        "mad": {
+          "egal": [
+            "Du stehst still wie die Weide. Die hört auch zu.",
+            "Ruhig. Ruhig. Das Wasser ist auch ruhig.",
+            "Gut. Dann bleib ich auch stehen."
+          ]
+        }
+      }
     },
     "flirten": {
       "label": "Darauf eingehen",
@@ -1083,7 +1272,44 @@
         "Für den Unsinn hast du also Zeit im Dienst?",
         "Du machst dich ja lustig über mich!",
         "Ein freundliches Wort und schon glaubst du, ich wär verliebt!"
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Ach, hör auf. … Na gut, nicht ganz aufhören.",
+            "Jetzt werd ich rot. Frag schnell was.",
+            "Du bist mir einer."
+          ]
+        },
+        "hard": {
+          "gut": [
+            "Ha! Frech. Gefällt mir.",
+            "Wenn du so weitermachst, gibst du nachher einen aus.",
+            "Na, du traust dich was."
+          ]
+        },
+        "cold": {
+          "schlecht": [
+            "Lass das.",
+            "Das gehört nicht zur Sache.",
+            "Bleib bei deinen Fragen."
+          ]
+        },
+        "sly": {
+          "gut": [
+            "Oh, das kostet dich aber was.",
+            "Mit Komplimenten kommst du bei mir weiter als mit Fragen.",
+            "Gut gespielt. Noch mal."
+          ]
+        },
+        "mad": {
+          "egal": [
+            "Die Augen hab ich vom Mond. Den musst du fragen.",
+            "Hihi. Und jetzt?",
+            "Schön. Das hat der Ofen auch mal gesagt."
+          ]
+        }
+      }
     },
     "abblitzen": {
       "label": "Kühl abblitzen lassen",
@@ -1147,7 +1373,44 @@
         "Dir sagt man besser gar nichts Nettes.",
         "Bei so viel Kälte friert hier gleich das Moor zu.",
         "Und ich hab dich für ganz umgänglich gehalten!"
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "schlecht": [
+            "Oh. Ich wollt dich nicht bedrängen.",
+            "Entschuldige. War nur Spaß.",
+            "Schon gut. Ich bin ja still."
+          ]
+        },
+        "hard": {
+          "gut": [
+            "Recht so. Nicht jeder Hund springt.",
+            "Ha, das sitzt. Gut.",
+            "Hart geblieben. Respekt."
+          ]
+        },
+        "cold": {
+          "gut": [
+            "Gut. Zur Sache.",
+            "Vernünftig.",
+            "Dann sind wir uns einig."
+          ]
+        },
+        "sly": {
+          "egal": [
+            "Schade. Dann eben ernst.",
+            "Wie du willst. Ich hab’s wenigstens versucht.",
+            "Später vielleicht."
+          ]
+        },
+        "mad": {
+          "egal": [
+            "Hm. Dann lach ich eben mit dem Hund.",
+            "Du bist ein Zaun. Zäune sind gut.",
+            "Na. Der Mond nimmt mich wenigstens."
+          ]
+        }
+      }
     },
     "fromm": {
       "label": "Fromm antworten",
@@ -1211,7 +1474,44 @@
         "Ich beichte dir gar nichts, {Anrede}.",
         "Der Herr hat dich gewiss nicht zum Lauschen bestellt.",
         "Du wirst schon selber wissen, ob du das ernst meinst!"
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Amen. Das tut gut, mit wem zu beten.",
+            "Ja. Gott sieht das.",
+            "Danke. Ich hab heut schon zweimal gebetet."
+          ]
+        },
+        "hard": {
+          "gut": [
+            "Amen. Und jetzt weiter.",
+            "Recht so. Der Herr soll zuhören.",
+            "Gut gesagt. Für einen vom Amt."
+          ]
+        },
+        "cold": {
+          "egal": [
+            "Wenn’s hilft.",
+            "Hm. Der Himmel hält sich raus.",
+            "Amen. Weiter."
+          ]
+        },
+        "sly": {
+          "schlecht": [
+            "Fromm tun kann ich auch. Lass das.",
+            "Den Pfarrer spielen musst du nicht.",
+            "Beten? Dafür hab ich einen Pfarrer, keinen Ermittler."
+          ]
+        },
+        "mad": {
+          "gut": [
+            "Ja! Die Glocken haben dasselbe gesagt.",
+            "Amen, amen. Dreimal, damit’s hält.",
+            "Gott hört alles. Auch die im Brunnen."
+          ]
+        }
+      }
     },
     "mitlachen": {
       "label": "Mitlachen",
@@ -1275,7 +1575,84 @@
         "Das klingt mir verdächtig nach Spott.",
         "Ich vertrag keinen Hohn, {Anrede}.",
         "Lach nur, ich hab für dich nichts mehr übrig."
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Hihi. Du lachst ja richtig schön.",
+            "Ach, das tut gut, mal zu lachen.",
+            "Ja, nicht? Ich fand’s auch komisch."
+          ],
+          "egal": [
+            "Na ja. So komisch war’s auch nicht.",
+            "Hm. Wenn du meinst.",
+            "Ich lach später."
+          ],
+          "schlecht": [
+            "Darüber lachst du?",
+            "Das ist nicht lustig. Nicht für mich.",
+            "Bitte lach nicht."
+          ]
+        },
+        "hard": {
+          "gut": [
+            "Ha! Du verstehst Spaß.",
+            "Endlich einer, der lachen kann.",
+            "Gut so. Lachen hält warm."
+          ],
+          "egal": [
+            "Ja, ja. Lach nur.",
+            "Hm.",
+            "Schon recht."
+          ],
+          "schlecht": [
+            "Lach mich nicht aus!",
+            "Was gibt’s da zu lachen?",
+            "Noch einmal so, und es setzt was."
+          ]
+        },
+        "cold": {
+          "gut": [
+            "Hm. Ganz ohne Humor bist du nicht.",
+            "Das war tatsächlich komisch.",
+            "Ein Punkt für dich."
+          ],
+          "egal": [
+            "Wenn du meinst.",
+            "Ich lache selten.",
+            "Weiter."
+          ],
+          "schlecht": [
+            "Ich sehe nichts zum Lachen.",
+            "Lass das Gekicher.",
+            "Unpassend."
+          ]
+        },
+        "sly": {
+          "gut": [
+            "Ha! Wir verstehen uns.",
+            "Du lachst an den richtigen Stellen. Gefährlich.",
+            "Hihi. Gut, gut."
+          ],
+          "schlecht": [
+            "Lach nur. Am Ende lach ich.",
+            "Du lachst über die falschen Sachen.",
+            "Das war nicht für dich gedacht."
+          ]
+        },
+        "mad": {
+          "gut": [
+            "Hihi! Ja! Die Mäuse lachen auch!",
+            "Wir lachen zusammen, dann hört’s keiner.",
+            "Hahaha. Das Moor lacht mit."
+          ],
+          "schlecht": [
+            "Lach nicht! Die Toten hören das!",
+            "Warum lachst du? Was weißt du?",
+            "Psst! Nicht lachen!"
+          ]
+        }
+      }
     },
     "mitspielen": {
       "label": "Auf das Seltsame eingehen",
@@ -1339,7 +1716,64 @@
         "Mit deiner Neugier lockst du noch was an.",
         "Du hast keine Ahnung, worauf du dich da einlässt!",
         "So reden sie alle, bevor sie mich auslachen."
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Dann bin ich nicht allein damit. Danke.",
+            "Du hast es also auch gespürt?",
+            "Gut, dass du das verstehst."
+          ],
+          "egal": [
+            "Du glaubst das auch? Na gut.",
+            "Hm. Vielleicht.",
+            "Ich weiß nicht recht."
+          ]
+        },
+        "hard": {
+          "gut": [
+            "Siehst du! Einer, der weiß, wie’s hier läuft.",
+            "Na also. Du bist kein Dummkopf.",
+            "Ja. Das Moor nimmt, was es will."
+          ],
+          "egal": [
+            "Unsinn. Aber gut, wenn du meinst.",
+            "Hm. Glaub, was du willst.",
+            "Mir doch gleich."
+          ]
+        },
+        "cold": {
+          "gut": [
+            "Hm. Du kennst dich aus.",
+            "Interessant. Weiter.",
+            "Das hätt ich von dir nicht gedacht."
+          ],
+          "schlecht": [
+            "Lass den Aberglauben.",
+            "Du redest Unsinn.",
+            "Ich halte mich an Tatsachen."
+          ]
+        },
+        "sly": {
+          "gut": [
+            "Ha. Du weißt also auch, was nachts umgeht.",
+            "Gut. Dann reden wir offen.",
+            "Klug. Die meisten lachen."
+          ],
+          "schlecht": [
+            "Spiel mir nichts vor. Ich merk das.",
+            "Ach, jetzt glaubst du auch an Geister?",
+            "Du verspottest mich."
+          ]
+        },
+        "mad": {
+          "gut": [
+            "Ja! Du hörst sie auch!",
+            "Endlich. Endlich einer, der zuhört.",
+            "Komm näher. Die Weiden flüstern dir auch."
+          ]
+        }
+      }
     },
     "dazusetzen": {
       "label": "Dich dazusetzen",
@@ -1403,7 +1837,49 @@
         "Auf der Wache kannst du sitzen, solange du willst.",
         "Such dir einen Platz in der Schenke, {Anrede}.",
         "Wenn du’s bequem haben willst, bist du hier falsch."
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Setz dich, setz dich. Ich hol noch was.",
+            "Schön, dass du bleibst.",
+            "Nimm dir ruhig ein Stück."
+          ]
+        },
+        "hard": {
+          "gut": [
+            "Setz dich. Aber iss mir nicht alles weg.",
+            "Hock dich hin. So.",
+            "Na gut. Ein Stuhl ist ja da."
+          ]
+        },
+        "cold": {
+          "egal": [
+            "Wie du willst.",
+            "Der Stuhl ist frei.",
+            "Mir gleich."
+          ]
+        },
+        "sly": {
+          "gut": [
+            "Setz dich. Wer sitzt, bleibt länger. Und redet mehr.",
+            "Gern. Ich hab gern Gesellschaft, die zuhört.",
+            "Bitte. Aber das Bier zahlst du."
+          ],
+          "schlecht": [
+            "Erst hinsetzen, dann noch mitessen? So nicht.",
+            "Setz dich ruhig. Die Rechnung kommt später.",
+            "Du willst dich hier festsetzen, was?"
+          ]
+        },
+        "mad": {
+          "gut": [
+            "Setz dich auf den. Der andere ist besetzt.",
+            "Gut, gut. Drei Stühle, zwei Leute. Passt.",
+            "Iss. Aber nicht die Rinde, die gehört dem Mond."
+          ]
+        }
+      }
     },
     "danken": {
       "label": "Dich bedanken",
@@ -1467,7 +1943,64 @@
         "Mit einem Dank kaufst du dir keine weitere Auskunft.",
         "Den Satz übst du wohl jeden Morgen vor dem Spiegel.",
         "Wenn du mir danken willst, lass mir ein bisschen Ruhe."
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Gern. Ich helf ja, wo ich kann.",
+            "Ach, dafür musst du nicht danken.",
+            "Das ist lieb von dir."
+          ],
+          "schlecht": [
+            "Bedank dich nicht. Mir ist nicht wohl dabei.",
+            "Danke? Ich hab doch kaum was gesagt.",
+            "Bitte nicht. Das macht’s schlimmer."
+          ]
+        },
+        "hard": {
+          "egal": [
+            "Ja, ja.",
+            "Schon recht.",
+            "Dank nicht, frag weiter."
+          ],
+          "schlecht": [
+            "Spar dir das Danke.",
+            "Dank mir nicht, ich hab’s nicht für dich gesagt.",
+            "Lass das Gesäusel."
+          ]
+        },
+        "cold": {
+          "schlecht": [
+            "Dank ist überflüssig.",
+            "Das war keine Gefälligkeit.",
+            "Bedank dich nicht. Weiter."
+          ]
+        },
+        "sly": {
+          "gut": [
+            "Gern geschehen. Merk dir, wer dir geholfen hat.",
+            "Bitte. Du schuldest mir was.",
+            "Gern. Für dich doch."
+          ],
+          "schlecht": [
+            "Danke? Das war aber nicht umsonst.",
+            "Spar dir den Dank. Zahl lieber.",
+            "Jetzt tust du freundlich. Ich weiß schon."
+          ]
+        },
+        "mad": {
+          "egal": [
+            "Danke sagt der Kuckuck auch.",
+            "Ja. Gern. Oder?",
+            "Hm. Hab ich was gesagt?"
+          ],
+          "schlecht": [
+            "Danke? Wofür? Was hab ich verraten?",
+            "Nicht danken! Dann merken sie’s!",
+            "Nimm dein Danke wieder mit."
+          ]
+        }
+      }
     },
     "zureden": {
       "label": "Gut zureden",
@@ -1531,7 +2064,54 @@
         "Das hast du hübsch eingefädelt, aber ohne mich.",
         "Du brauchst gar nicht erst so vertraulich zu tun.",
         "Dräng mich noch ein bisschen und ich sag gar nichts mehr."
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Gut … ich versuch’s.",
+            "Du bist geduldig mit mir. Danke.",
+            "Ja. Vielleicht fällt mir noch was ein."
+          ]
+        },
+        "hard": {
+          "gut": [
+            "Na schön. Weil du’s bist.",
+            "Hm. Frag halt noch mal.",
+            "Gut. Aber nur kurz."
+          ],
+          "egal": [
+            "Gutes Zureden hilft bei mir nicht.",
+            "Ich sag, was ich will.",
+            "Hm."
+          ]
+        },
+        "cold": {
+          "schlecht": [
+            "Kein Grund, mich zu bearbeiten.",
+            "Lass das. Das wirkt nicht.",
+            "Ich weiß, was du tust."
+          ]
+        },
+        "sly": {
+          "schlecht": [
+            "Oh, jetzt kommt die sanfte Tour.",
+            "Netter Versuch.",
+            "Bei mir zieht das nicht."
+          ]
+        },
+        "mad": {
+          "gut": [
+            "Ja. Ja, gut. Die Stimmen sagen auch: red.",
+            "Wenn du so lieb fragst …",
+            "Gut. Ich flüster’s dir später."
+          ],
+          "egal": [
+            "Vielleicht. Vielleicht morgen.",
+            "Hm. Die Tür ist noch zu.",
+            "Weiß nicht."
+          ]
+        }
+      }
     },
     "erzaehlen": {
       "label": "Etwas von dir erzählen",
@@ -1595,7 +2175,64 @@
         "Spar dir die Mühe. Ich trau dir immer noch nicht.",
         "Mach’s nicht so vertraulich, wir kennen uns kaum.",
         "Ob das stimmt, werd ich ja nie erfahren."
-      ]
+      ],
+      "temperament": {
+        "soft": {
+          "gut": [
+            "Ach, du auch? Dann verstehen wir uns.",
+            "Schön, dass du mir das erzählst.",
+            "Jetzt kenn ich dich ein bisschen."
+          ],
+          "schlecht": [
+            "Das ist traurig. Mir ist das gerade zu viel.",
+            "Muss ich das wissen?",
+            "Ich kann gerade nicht zuhören."
+          ]
+        },
+        "hard": {
+          "egal": [
+            "Aha.",
+            "Schön für dich.",
+            "Und?"
+          ],
+          "schlecht": [
+            "Deine Geschichten will ich nicht hören.",
+            "Bin ich dein Beichtvater?",
+            "Erzähl das in der Schenke."
+          ]
+        },
+        "cold": {
+          "schlecht": [
+            "Das gehört nicht hierher.",
+            "Dein Leben interessiert mich nicht.",
+            "Zur Sache."
+          ]
+        },
+        "sly": {
+          "gut": [
+            "Interessant. Das merk ich mir.",
+            "So, so. Ein Mensch steckt also auch in dir.",
+            "Gut zu wissen, wo du herkommst."
+          ],
+          "schlecht": [
+            "Willst du mich weichklopfen?",
+            "Rührend. Hilft dir nur nichts.",
+            "Die Geschichte hast du bestimmt schon zehnmal erzählt."
+          ]
+        },
+        "mad": {
+          "egal": [
+            "Ich hatte auch mal ein Dorf. Glaub ich.",
+            "Hm. Das hab ich schon mal geträumt.",
+            "Und dann?"
+          ],
+          "schlecht": [
+            "Das ist nicht deine Geschichte. Die hast du gestohlen.",
+            "Nein. Erzähl mir nichts. Sonst träum ich’s.",
+            "Psst. Die Wände merken sich das."
+          ]
+        }
+      }
     }
   },
   "gegenfrageBleibtZu": [
@@ -1619,5 +2256,143 @@
     "Auch so kriegst du keine Antwort von mir.",
     "Mich bringt das nicht zum Reden.",
     "Frag mich was anderes, zu der Sache schweig ich."
-  ]
+  ],
+  "vorhaltAntwort": {
+    "accusation": {
+      "falsch": [
+        "Ich? Das hat {Zeuge} gesagt? Na warte.",
+        "{Zeuge} zeigt auf mich? Das ist ja wohl das Letzte.",
+        "So, {Zeuge} also. Und das glaubst du einfach so?",
+        "Was? Ich war’s nicht. Da kann {Zeuge} lange reden.",
+        "Das ist gelogen, und {Zeuge} weiß das genau.",
+        "Ausgerechnet {Zeuge}? Das wundert mich nicht mal.",
+        "Ich hab damit nichts zu tun. Gar nichts. Wer {Zeuge} glaubt, ist selber schuld.",
+        "Moment. {Zeuge} sagt das über mich? Mir bleibt die Luft weg.",
+        "Hör auf. Was {Zeuge} dir da erzählt hat, ist Unsinn.",
+        "Das soll ich gewesen sein? {Zeuge} hat doch nicht mehr alle Tassen im Schrank."
+      ],
+      "leugnen": [
+        "{Zeuge} redet viel, wenn der Tag lang ist.",
+        "Und du glaubst {Zeuge}? Dann bist du leichter zu haben, als ich dachte.",
+        "Das sagt {Zeuge}. Ich sag was anderes. Steht Wort gegen Wort.",
+        "Schön für {Zeuge}. Beweisen kann das keiner.",
+        "Ich war’s nicht. Schreib das gleich daneben.",
+        "Wenn {Zeuge} das sagt, gibt’s dafür Gründe. Mit der Wahrheit haben die nichts zu tun.",
+        "Hm. Von {Zeuge} hätt ich mehr Verstand erwartet.",
+        "Gerede. Mehr hast du nicht?"
+      ],
+      "wut": [
+        "Was?! {Zeuge} soll bloß das Maul halten!",
+        "Das reicht. Erst {Zeuge}, jetzt du!",
+        "Du kommst hierher und hältst mir das vor? Raus!",
+        "Diesem Gerede dreh ich noch den Hals um.",
+        "Noch ein Wort davon, und du lernst mich kennen.",
+        "Das sagt {Zeuge}? Ich zeig dir gleich, was ich dazu sag!",
+        "Jetzt wird’s mir zu bunt!"
+      ],
+      "einknicken": [
+        "… Das hat {Zeuge} gesagt? Dann hat’s ja keinen Sinn mehr.",
+        "Ich hab mir gedacht, dass das irgendwann kommt.",
+        "{Zeuge} also. Ich hätt’s wissen müssen.",
+        "Gib mir einen Augenblick. Ich … ja.",
+        "Hör auf, mich so anzusehen. Ich sag ja was.",
+        "Du hättest auch morgen kommen können. Oder nie.",
+        "Na gut. Dann eben jetzt."
+      ],
+      "flucht": [
+        "Ich … ich muss los.",
+        "Dafür hab ich keine Zeit. Wirklich nicht.",
+        "Das sagt {Zeuge}? Dann bin ich hier fertig.",
+        "Lass mich durch.",
+        "Nein. Nein, nein. Nicht mit mir.",
+        "Mir ist schlecht. Ich geh jetzt."
+      ]
+    },
+    "secret": {
+      "leugnen": [
+        "Was {Zeuge} dir erzählt hat, ist Tratsch.",
+        "Verbergen? Ich? {Zeuge} hat zu viel Fantasie.",
+        "Ach, und das glaubst du? {Zeuge} erzählt jedem was anderes.",
+        "Da gibt’s nichts zu erzählen. Egal, was {Zeuge} sagt.",
+        "Das geht weder {Zeuge} noch dich was an.",
+        "Hübsche Geschichte. Nur stimmt sie nicht."
+      ],
+      "wut": [
+        "{Zeuge} hat das ausgeplaudert? Na warte!",
+        "Das war unter uns! Wie kann {Zeuge} nur …",
+        "Wer gibt dir das Recht, in meinen Sachen zu wühlen?",
+        "Raus mit dir. Und richte {Zeuge} aus, dass wir zwei noch reden.",
+        "Das ist meine Sache, hörst du? Meine!"
+      ],
+      "einknicken": [
+        "{Zeuge} hat’s dir also gesagt. Dann weißt du’s ja.",
+        "Ich hab gehofft, das bleibt unter uns.",
+        "Gut. Ja. Es stimmt.",
+        "Ich hab’s so lange keinem gesagt. Und jetzt weißt du’s von {Zeuge}.",
+        "Hätt ich mir denken können, dass das rauskommt.",
+        "Setz dich. Wenn schon, dann richtig."
+      ],
+      "flucht": [
+        "Das muss ich mir nicht anhören.",
+        "Ich hab zu tun. Sofort.",
+        "Nein. Das geht dich nichts an. Ich geh.",
+        "{Zeuge} … Ich muss weg."
+      ]
+    },
+    "alibi": {
+      "leugnen": [
+        "Dann hat {Zeuge} es vergessen. Ich nicht.",
+        "{Zeuge} bringt die Tage durcheinander. Das passiert.",
+        "Vielleicht hab ich mich in der Stunde geirrt. Mehr ist das nicht.",
+        "Und? Dann war ich eben allein. Verboten ist das nicht.",
+        "Wer weiß, wo {Zeuge} wirklich war. Ich war jedenfalls da, wo ich gesagt hab.",
+        "Ach, so genau weiß das doch keiner mehr."
+      ],
+      "wut": [
+        "Du läufst rum und vergleichst, wer wo war? Hast du sonst nichts zu tun?",
+        "{Zeuge} lügt, und du glaubst es. Großartig.",
+        "Hör auf, mir die Worte im Mund umzudrehen!",
+        "Dann frag {Zeuge} noch mal, und diesmal richtig!"
+      ],
+      "einknicken": [
+        "Nein. Ich war nicht bei {Zeuge}. Das stimmt.",
+        "Gut, das mit {Zeuge} war nicht wahr.",
+        "Ich hab gehofft, du fragst {Zeuge} nicht.",
+        "Du hast mich erwischt. Ich war woanders.",
+        "Also schön. Ich war nicht da, wo ich gesagt hab."
+      ],
+      "flucht": [
+        "Ich muss jetzt wirklich weiter.",
+        "Lass mich. Ich hab genug gesagt.",
+        "Das klären wir ein andermal.",
+        "Frag doch {Zeuge}, wenn {Zeuge} so viel weiß. Ich bin weg."
+      ]
+    },
+    "lie": {
+      "leugnen": [
+        "Gelogen? Ich hab gesagt, was ich glaube.",
+        "Dann hab ich mich eben geirrt. Das ist keine Lüge.",
+        "{Zeuge} muss sich ja verteidigen. Was soll {Zeuge} sonst sagen?",
+        "Ich bleib dabei. Auch wenn’s keiner hören will.",
+        "Irgendwer muss es ja gewesen sein."
+      ],
+      "wut": [
+        "Jetzt lüg ich also? Schön.",
+        "Dreh das nicht um! Ich hab dir nur geholfen.",
+        "Dann such dir deinen Täter doch allein!",
+        "{Zeuge} hat dir was vorgeheult, und schon bin ich dran?"
+      ],
+      "einknicken": [
+        "Ja. Ich hab {Zeuge} genannt, weil mir nichts Besseres eingefallen ist.",
+        "Ich wollt nur, dass du mich in Ruhe lässt.",
+        "Es war dumm. Ich weiß.",
+        "Na gut. Ich weiß nicht, wer’s war. Ich hab einfach einen Namen gesagt."
+      ],
+      "flucht": [
+        "Ich hab nichts mehr zu sagen.",
+        "Ich geh jetzt. Frag jemand anderen.",
+        "Lass mich in Ruhe damit."
+      ]
+    }
+  }
 }

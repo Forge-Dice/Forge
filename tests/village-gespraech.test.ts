@@ -3,6 +3,8 @@ import { hagsend } from "../src/village/hagsend.ts";
 import { generateRun } from "../src/village/run.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
 import { talkMarkdown, transcribe } from "../src/village/voice/gespraech.ts";
+import { heartpieceAccusative } from "../src/village/interrogation.ts";
+import { investigatorLines } from "../src/village/ermittler.ts";
 
 const bank = defaultBank();
 const village = hagsend();
@@ -32,8 +34,8 @@ describe("Gesprächs-Mitschrift (probe:gespraech)", () => {
 
   it("ist reproduzierbar: gleicher Seed, gleiche Mitschrift", () => {
     const c = runs[0]!.run.cases[0]!;
-    const a = transcribe(c.before, c.cast, bank, 1).talks.map(talkMarkdown).join("\n");
-    const b = transcribe(c.before, c.cast, bank, 1).talks.map(talkMarkdown).join("\n");
+    const a = transcribe(c.before, c.cast, bank, 1).talks.map((t) => talkMarkdown(t)).join("\n");
+    const b = transcribe(c.before, c.cast, bank, 1).talks.map((t) => talkMarkdown(t)).join("\n");
     expect(a).toBe(b);
   });
 
@@ -99,5 +101,35 @@ describe("Reaktionen nach Temperament (Auftrag 13)", () => {
     raw.einwuerfe.danken.temperament = { sly: { gut: ["Gern. Merk dir, wer dir geholfen hat."] } };
     const parsed = parseInvestigatorLines(JSON.stringify(raw));
     expect(parsed.einwuerfe.danken.temperament?.sly?.gut).toHaveLength(1);
+  });
+
+  it("lesbar (Seb 2026-12-19): Vorhalte nennen, wer es gesagt hat; Erwähnungen mit vollem Namen; Weiterschicken ist kein Druckmittel", () => {
+    const all = runs.flatMap(({ seed, run }) => run.cases.flatMap((c) => transcribe(c.before, c.cast, bank, seed).talks));
+    let presses = 0;
+    for (const t of all) {
+      t.lines.forEach((l, i) => {
+        const m = /(\S+ \S+) sagt, du warst es\.$/.exec(l.kind === "ermittler" ? l.text : "");
+        const answer = t.lines[i + 1];
+        if (m === null || answer?.kind !== "person") return;
+        presses++;
+        // Die Antwort geht auf den Vorwurf ein: nennt, von wem er kommt, oder beginnt mit einer Antwort auf einen Vorhalt.
+        const [first, last] = m[1]!.split(" ");
+        const leads = Object.values(investigatorLines().vorhaltAntwort ?? {}).flatMap((r) => Object.values(r ?? {}).flat()).map((x) => (x ?? "").split("{Zeuge}")[0]!.slice(0, 12));
+        expect(answer.text.includes(first!) || answer.text.includes(last!) || leads.some((x) => x !== "" && answer.text.startsWith(x)), `${t.name}: ${answer.text}`).toBe(true);
+      });
+      const notes = t.lines.filter((l) => l.kind === "notiz").map((l) => l.text);
+      expect(notes.some((n) => /schickt dich weiter/.test(n)) && notes.some((n) => n.startsWith(`Druckmittel gegen`) && n.includes(`${t.name} beschuldigt`))).toBe(false);
+    }
+    expect(presses).toBeGreaterThan(3);
+    // Lesefassung: ohne Geduld- und Notizbuch-Buchhaltung.
+    const reading = all.map((t) => talkMarkdown(t, false)).join("\n");
+    expect(reading).not.toMatch(/> _.*(Geduld|Neu im Notizbuch|Druckmittel gegen)/);
+  });
+
+  it("nennt ein Herzstück mit Artikel im Akkusativ", () => {
+    expect(heartpieceAccusative({ name: "Taube Beileid", genus: "f" })).toBe("die Taube Beileid");
+    expect(heartpieceAccusative({ name: "der weiße Strich vorm Schlagbaum" })).toBe("den weißen Strich vorm Schlagbaum");
+    expect(heartpieceAccusative({ name: "das breite Fensterbrett in der Mühle", genus: "n" })).toBe("das breite Fensterbrett in der Mühle");
+    expect(heartpieceAccusative({ name: "Krähe Dekanin", genus: "f" })).toBe("die Krähe Dekanin");
   });
 });
