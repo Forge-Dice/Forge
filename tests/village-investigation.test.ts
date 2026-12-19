@@ -438,7 +438,8 @@ describe("tester page", () => {
     const talk = (await handler("GET", `/dorf/ermittlung?seed=3&fall=1&l1=a:${slug}:greeting`, async () => null)).body;
     expect(talk).toContain("im Gespräch");
     expect(talk).toContain('class="talk"');
-    expect(talk).toMatch(/class="me"[^<]*<span[^<]*<\/span>[^<]*Kreisrichter/);
+    // Brack spricht zuerst, mit einer echten Zeile (welche, hängt am Fall).
+    expect(talk).toMatch(/class="me"[^<]*<span[^<]*<\/span>[^<]{10,}/);
     expect(talk).toContain("Auf den Ton eingehen");
     expect(first).toContain("Ansprechen, im Ton:");
     const rough = (await handler("GET", `/dorf/ermittlung?seed=3&fall=1&l1=a:${slug}:greeting:schroff,t:${slug}:erzaehlen`, async () => null)).body;
