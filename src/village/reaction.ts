@@ -309,6 +309,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   const others = cast.participants.filter((x) => x.id !== v.id && x.role !== "victim").map((x) => byId.get(x.id)!);
   const victimKind: VictimKind = cast.target === null ? "human" : cast.target.heartpiece.kind;
   const victimForm: Genus | null = cast.target !== null ? genusOf(cast.target.heartpiece) : victims.length > 1 ? "pl" : victims[0]?.sex ?? null;
+  const alive = victimAlive(cast);
   const owner = cast.target === null ? null : byId.get(cast.target.owner)!;
   const surname = ctx.investigatorSurname ?? "Brack";
 
@@ -406,7 +407,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   for (const a of asks) {
     if (a.stance !== null) questions++;
     if (questions > patience && ctx.allAnswers !== true) {
-      answers.push({ ...speak(ctx, v, "out_of_patience", null, feeling, base, { victimKind, victimForm }, rng, surname, null), facts: base });
+      answers.push({ ...speak(ctx, v, "out_of_patience", null, feeling, base, { victimKind, victimForm, alive }, rng, surname, null), facts: base });
       break;
     }
     // Täter verraten sich ab und zu: das echte Gefühl rutscht durch.
@@ -416,7 +417,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: lieAnswer(v, rng), truthful: false });
       continue;
     }
-    answers.push({ ...speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm }, rng, surname, a.truthful, a.toward), about: a.about, facts: a.facts });
+    answers.push({ ...speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm, alive }, rng, surname, a.truthful, a.toward), about: a.about, facts: a.facts });
   }
 
   return { villager: v, role: p.role, stake, feeling, secondFeeling, realFeeling, patience, answers, why, base };
@@ -494,13 +495,18 @@ export function canGiveIn(ctx: ReactionContext, who: string, a: Answer): boolean
   return true;
 }
 
-export type Victim = { readonly victimKind: VictimKind; readonly victimForm: Genus | null; readonly secret?: string | undefined };
+export type Victim = { readonly victimKind: VictimKind; readonly victimForm: Genus | null; readonly secret?: string | undefined; readonly alive?: boolean };
+
+/** Theft and curse leave a human victim alive: then no line may talk of them as dead (Seb 2026-12-19). */
+export function victimAlive(cast: Cast): boolean {
+  return cast.target === null && (cast.crime === "theft" || cast.crime === "curse");
+}
 
 /** The victim of a cast as the text blocks see it. */
 export function victimOf(village: VillageState, cast: Cast): Victim {
   if (cast.target !== null) return { victimKind: cast.target.heartpiece.kind, victimForm: genusOf(cast.target.heartpiece) };
   const victims = cast.participants.filter((p) => p.role === "victim").map((p) => village.villagers.find((x) => x.id === p.id)!);
-  return { victimKind: "human", victimForm: victims.length > 1 ? "pl" : (victims[0]?.sex ?? null) };
+  return { victimKind: "human", victimForm: victims.length > 1 ? "pl" : (victims[0]?.sex ?? null), alive: victimAlive(cast) };
 }
 
 /** Says one line outside the standard questions (pressure, exposed secret, end of patience). */
@@ -511,7 +517,7 @@ export function say(ctx: ReactionContext, v: Villager, occasion: Occasion, stanc
 function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: Stance | null, feeling: Feeling, facts: Facts, victim: Victim, rng: () => number, surname: string, truthful: boolean | null, toward?: Toward): Answer {
   // Eine Gegenfrage muss eine Frage sein, damit der Ermittler darauf antworten kann.
   const question = stance === "deflect" && occasion !== "suspicion";
-  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind: victim.victimKind, victimForm: victim.victimForm, secret: victim.secret, toward, question }, v, facts, ctx.used, rng);
+  const block = pickBlock(ctx.bank, { occasion, feeling, stance: stance ?? "*", victimKind: victim.victimKind, victimForm: victim.victimForm, secret: victim.secret, toward, question, alive: victim.alive === true }, v, facts, ctx.used, rng);
   const t = toward !== undefined ? { toward } : {};
   if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful, ...t };
   const text = renderBlock(block, v, facts, rng, surname, ctx.used);
