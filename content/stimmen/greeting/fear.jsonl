@@ -28,13 +28,13 @@
 {"id":"greeting.fear.any.00033","occasion":"greeting","feeling":"fear","stance":"*","text":"Warst du allein, als du erfahren hast, wo du mich findest?"}
 {"id":"greeting.fear.any.00034","occasion":"greeting","feeling":"fear","stance":"*","text":"Mach mir das Licht nicht an, ich red auch so mit dir."}
 {"id":"greeting.fear.any.00035","occasion":"greeting","feeling":"fear","stance":"*","text":"Du willst mich doch bloß was fragen, ja? Und nachher darf ich wieder an die Arbeit?","temperament":["soft"]}
-{"id":"greeting.fear.any.00036","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn du wegen {Opfer} kommst, wart bitte, bis die da draußen was anderes zu bereden haben.","victimKind":["human"]}
+{"id":"greeting.fear.any.00036","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn du mit „{Opfer}“ anfängst, wart bitte, bis die da draußen was anderes zu bereden haben.","victimKind":["human"]}
 {"id":"greeting.fear.any.00037","occasion":"greeting","feeling":"fear","stance":"*","text":"Kann ich dir „{Opfer}“ auf die Hand schreiben? Wenn ich so leise rede, verstehst du mich nicht.","temperament":["soft"],"victimKind":["human"]}
-{"id":"greeting.fear.any.00038","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn du gleich mit {Opfer} anfängst, erwischst du mich auf dem falschen Fuß. Warte, bis ich die Türen geprüft hab.","temperament":["cold"],"victimKind":["human"]}
-{"id":"greeting.fear.any.00039","occasion":"greeting","feeling":"fear","stance":"*","text":"Dass du jetzt wegen dem Tier kommst, bedeutet doch nicht, dass bald auch Menschen dran sind?","victimKind":["animal"]}
-{"id":"greeting.fear.any.00040","occasion":"greeting","feeling":"fear","stance":"*","text":"Glaub denen bloß nichts, wenn sie dir erzählen, ich hätt was mit dem Tier zu schaffen!","victimKind":["animal"],"tags":["gossip"]}
-{"id":"greeting.fear.any.00041","occasion":"greeting","feeling":"fear","stance":"*","text":"Du suchst das Stück doch nicht bei mir? Ehe du reinkommst, würd ich das gern wissen.","victimKind":["object"]}
-{"id":"greeting.fear.any.00042","occasion":"greeting","feeling":"fear","stance":"*","text":"Wegen dem Ding setzt man schon Leute auf uns an? Himmel, ich hab keinen Platz zum Weglaufen!","victimKind":["object"]}
+{"id":"greeting.fear.any.00038","occasion":"greeting","feeling":"fear","stance":"*","text":"Halt, ehe du „{Opfer}“ sagst. Ich habe noch nicht alle Türen geprüft.","temperament":["cold"],"victimKind":["human"]}
+{"id":"greeting.fear.any.00039","occasion":"greeting","feeling":"fear","stance":"*","text":"Dass du jetzt wegen dem Tier kommst, bedeutet doch nicht, dass bald auch Menschen dran sind?","victimKind":["animal"],"victimForm":["m","f","n"]}
+{"id":"greeting.fear.any.00040","occasion":"greeting","feeling":"fear","stance":"*","text":"Glaub denen bloß nichts, wenn sie dir erzählen, ich hätt was mit dem Tier zu schaffen!","victimKind":["animal"],"tags":["gossip"],"victimForm":["m","f","n"]}
+{"id":"greeting.fear.any.00041","occasion":"greeting","feeling":"fear","stance":"*","text":"Du suchst das Stück doch nicht bei mir? Ehe du reinkommst, würd ich das gern wissen.","victimKind":["object"],"victimForm":["m","f","n"]}
+{"id":"greeting.fear.any.00042","occasion":"greeting","feeling":"fear","stance":"*","text":"Wegen dem Ding setzt man schon Leute auf uns an? Himmel, ich hab keinen Platz zum Weglaufen!","victimKind":["object"],"victimForm":["m","f","n"]}
 {"id":"greeting.fear.any.00043","occasion":"greeting","feeling":"fear","stance":"*","text":"Sag mir, dass du wegen dem Ort bloß ein paar Fragen hast und nicht mit mir hinwillst.","victimKind":["place"]}
 {"id":"greeting.fear.any.00044","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn dich einer von dort bis hierher verfolgt hat, dann hab ich ein Problem.","temperament":["cold"],"victimKind":["place"]}
 {"id":"greeting.fear.any.00045","occasion":"greeting","feeling":"fear","stance":"*","text":"Kommst du von {Besitzer}? Sag bitte erst mal, ob mein Name gefallen ist.","victimKind":["animal","place","object"]}
@@ -126,13 +126,13 @@
 {"id":"greeting.fear.any.00131","occasion":"greeting","feeling":"fear","stance":"*","text":"Man erschrickt leichter, wenn man älter wird. Bring die Tür richtig ins Schloss, hörst du?","tags":["old"]}
 {"id":"greeting.fear.any.00132","occasion":"greeting","feeling":"fear","stance":"*","text":"Welchen deiner Namen darf ich mir notieren, falls mit mir etwas geschieht?","temperament":["cold"]}
 {"id":"greeting.fear.any.00133","occasion":"greeting","feeling":"fear","stance":"*","text":"Nimm die kalte Hand. Sie war eben noch warm, da warst du noch nicht da.","temperament":["soft"]}
-{"id":"greeting.fear.any.00134","occasion":"greeting","feeling":"fear","stance":"*","text":"Wer da? Du kommst wegen dem Tier? Sag, dass das alles ist, bitte!","victimKind":["animal"]}
+{"id":"greeting.fear.any.00134","occasion":"greeting","feeling":"fear","stance":"*","text":"Wer da? Du kommst wegen dem Tier? Sag, dass das alles ist, bitte!","victimKind":["animal"],"victimForm":["m","f","n"]}
 {"id":"greeting.fear.any.00135","occasion":"greeting","feeling":"fear","stance":"*","text":"Du bist da, um was von ihr zu hören? Ich krieg’s nicht über die Lippen, warte kurz!","temperament":["soft"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"greeting.fear.any.00136","occasion":"greeting","feeling":"fear","stance":"*","text":"Komm rein, wenn du nach ihm fragen musst. Mir ist der Platz an der Tür zu offen.","victimKind":["animal"],"victimForm":["m"]}
-{"id":"greeting.fear.any.00137","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn selbst so ein Tier nicht sicher war, muss ich deinen Namen wissen. Den ganzen.","temperament":["cold"],"victimKind":["animal"]}
-{"id":"greeting.fear.any.00138","occasion":"greeting","feeling":"fear","stance":"*","text":"Ein Stoßgebet für das Tier, eins für deinen Weg zu mir. Grüß dich, {Anrede}.","victimKind":["animal"],"tags":["religious"]}
+{"id":"greeting.fear.any.00137","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn selbst so ein Tier nicht sicher war, muss ich deinen Namen wissen. Den ganzen.","temperament":["cold"],"victimKind":["animal"],"victimForm":["m","f","n"]}
+{"id":"greeting.fear.any.00138","occasion":"greeting","feeling":"fear","stance":"*","text":"Ein Stoßgebet für das Tier, eins für deinen Weg zu mir. Grüß dich, {Anrede}.","victimKind":["animal"],"tags":["religious"],"victimForm":["m","f","n"]}
 {"id":"greeting.fear.any.00139","occasion":"greeting","feeling":"fear","stance":"*","text":"Ich hab gedacht, du bringst das Tier hierher mit! Sag, dass du’s nicht dabeihast!","victimKind":["animal"],"tags":["child"],"victimForm":["n"]}
-{"id":"greeting.fear.any.00140","occasion":"greeting","feeling":"fear","stance":"*","text":"Über das Tier von {Besitzer} reden schon alle, ich glaub, es ist nicht gut, wenn du so zu mir kommst!","victimKind":["animal"],"tags":["gossip"]}
+{"id":"greeting.fear.any.00140","occasion":"greeting","feeling":"fear","stance":"*","text":"Über das Tier von {Besitzer} reden schon alle. Ich glaub, es ist nicht gut, wenn du gerade jetzt zu mir kommst!","victimKind":["animal"],"tags":["gossip"],"victimForm":["m","f","n"]}
 {"id":"greeting.fear.any.00141","occasion":"greeting","feeling":"fear","stance":"*","text":"Ich lass dich nur rein, wenn du mir sagst, dass du wegen dem Vieh kommst. Sonst nicht!","temperament":["hard"],"victimKind":["animal"]}
 {"id":"greeting.fear.any.00142","occasion":"greeting","feeling":"fear","stance":"*","text":"Bist du allein auf der Suche? Mir wär lieber, du hättest noch einen bei dir.","victimKind":["object"]}
 {"id":"greeting.fear.any.00143","occasion":"greeting","feeling":"fear","stance":"*","text":"Ich fass schon dauernd in meine Tasche, ob mir was fehlt. Kann ich dir trauen, {Anrede}?","temperament":["soft"],"victimKind":["object"]}
@@ -249,24 +249,24 @@
 {"id":"greeting.fear.any.00254","occasion":"greeting","feeling":"fear","stance":"*","text":"Sie sind doch tot, sag, dass es stimmt!","victimKind":["animal"],"victimForm":["pl"]}
 {"id":"greeting.fear.any.00255","occasion":"greeting","feeling":"fear","stance":"*","text":"Warum fragst du hier nach ihnen? Bleib mir bloß vom Leib!","victimKind":["animal"],"victimForm":["pl"]}
 {"id":"greeting.fear.any.00256","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn {Besitzer} dich sieht, was dann?","victimKind":["animal"]}
-{"id":"greeting.fear.any.00257","occasion":"greeting","feeling":"fear","stance":"*","text":"Ach, hat {Besitzer} was vom Tier erzählt? Was genau?","victimKind":["animal"]}
+{"id":"greeting.fear.any.00257","occasion":"greeting","feeling":"fear","stance":"*","text":"Ach, hat {Besitzer} was vom Tier erzählt? Was genau?","victimKind":["animal"],"victimForm":["m","f","n"]}
 {"id":"greeting.fear.any.00258","occasion":"greeting","feeling":"fear","stance":"*","text":"Rasch, bevor {Besitzer} mitkriegt, dass du hier bist!","victimKind":["animal"]}
-{"id":"greeting.fear.any.00259","occasion":"greeting","feeling":"fear","stance":"*","text":"Du kommst wegen {Besitzer}? Wegen der Sache mit dem Tier?","victimKind":["animal"]}
+{"id":"greeting.fear.any.00259","occasion":"greeting","feeling":"fear","stance":"*","text":"Du kommst wegen {Besitzer}? Wegen der Sache mit dem Tier?","victimKind":["animal"],"victimForm":["m","f","n"]}
 {"id":"greeting.fear.any.00260","occasion":"greeting","feeling":"fear","stance":"*","text":"{Opfer} … du lässt {Besitzer} doch vor der Tür, ja?","victimKind":["animal"]}
 {"id":"greeting.fear.any.00261","occasion":"greeting","feeling":"fear","stance":"*","text":"Flüstere, {Anrede}. Wohin hast du {Besitzer} geschickt?","victimKind":["animal"]}
 {"id":"greeting.fear.any.00262","occasion":"greeting","feeling":"fear","stance":"*","text":"Was, wenn {Besitzer} auf dich wartet? Geh lieber!","victimKind":["animal"]}
 {"id":"greeting.fear.any.00263","occasion":"greeting","feeling":"fear","stance":"*","text":"Geht’s um das Vieh von {Besitzer}? Mein Herz!","victimKind":["animal"]}
 {"id":"greeting.fear.any.00264","occasion":"greeting","feeling":"fear","stance":"*","text":"Oh, du warst bestimmt schon bei {Besitzer}. Bitte setz dich!","victimKind":["animal"],"tags":["sitting"]}
-{"id":"greeting.fear.any.00265","occasion":"greeting","feeling":"fear","stance":"*","text":"Stell dich nicht zwischen mich und {Besitzer}. Nicht bei dem Tier!","victimKind":["animal"]}
+{"id":"greeting.fear.any.00265","occasion":"greeting","feeling":"fear","stance":"*","text":"Stell dich nicht zwischen mich und {Besitzer}. Nicht bei dem Tier!","victimKind":["animal"],"victimForm":["m","f","n"]}
 {"id":"greeting.fear.any.00266","occasion":"greeting","feeling":"fear","stance":"*","text":"Komm rein, ich will nicht allein an tote Tiere denken.","victimKind":["animal"],"tags":["child"]}
 {"id":"greeting.fear.any.00267","occasion":"greeting","feeling":"fear","stance":"*","text":"Komm näher, mir wird bang bei dem Tiernamen!","victimKind":["animal"],"tags":["child"]}
-{"id":"greeting.fear.any.00268","occasion":"greeting","feeling":"fear","stance":"*","text":"Ich hab das alte Herz im Hals, wenn du Tier sagst.","victimKind":["animal"],"tags":["old"]}
-{"id":"greeting.fear.any.00269","occasion":"greeting","feeling":"fear","stance":"*","text":"Geht’s um das Tier? Du, meine alten Knie zittern ja schon.","victimKind":["animal"],"tags":["old"]}
+{"id":"greeting.fear.any.00268","occasion":"greeting","feeling":"fear","stance":"*","text":"Mir rutscht das alte Herz in den Hals, wenn du „Tier“ sagst.","victimKind":["animal"],"tags":["old"]}
+{"id":"greeting.fear.any.00269","occasion":"greeting","feeling":"fear","stance":"*","text":"Geht’s um das Tier? Du, meine alten Knie zittern ja schon.","victimKind":["animal"],"tags":["old"],"victimForm":["m","f","n"]}
 {"id":"greeting.fear.any.00270","occasion":"greeting","feeling":"fear","stance":"*","text":"Komm rein, wenn’s ums Vieh geht! Aber bist du allein?","temperament":["hard"],"victimKind":["animal"]}
-{"id":"greeting.fear.any.00271","occasion":"greeting","feeling":"fear","stance":"*","text":"Du hast mein Zittern gesehen, seit du das Tier erwähnst?","temperament":["soft"],"victimKind":["animal"]}
-{"id":"greeting.fear.any.00272","occasion":"greeting","feeling":"fear","stance":"*","text":"Der Tod eines Tiers, ja? Bitte halte die Stimme unten!","temperament":["cold"],"victimKind":["animal"]}
-{"id":"greeting.fear.any.00273","occasion":"greeting","feeling":"fear","stance":"*","text":"Kommst du wegen dem Tier oder wegen mir? Gut überlegen!","temperament":["sly"],"victimKind":["animal"]}
-{"id":"greeting.fear.any.00274","occasion":"greeting","feeling":"fear","stance":"*","text":"Das Tier wirft keinen Schatten mehr! Hast du deinen noch?","temperament":["mad"],"victimKind":["animal"]}
+{"id":"greeting.fear.any.00271","occasion":"greeting","feeling":"fear","stance":"*","text":"Ach, komm nur näher. Seit du das Tier erwähnst, zittern mir die Hände so, ich krieg die Tür nicht weiter auf.","temperament":["soft"],"victimKind":["animal"],"victimForm":["m","f","n"]}
+{"id":"greeting.fear.any.00272","occasion":"greeting","feeling":"fear","stance":"*","text":"Der Tod eines Tiers, ja? Sprich bitte leise.","temperament":["cold"],"victimKind":["animal"],"victimForm":["m","f","n"]}
+{"id":"greeting.fear.any.00273","occasion":"greeting","feeling":"fear","stance":"*","text":"Kommst du wegen dem Tier oder wegen mir? Gut überlegen!","temperament":["sly"],"victimKind":["animal"],"victimForm":["m","f","n"]}
+{"id":"greeting.fear.any.00274","occasion":"greeting","feeling":"fear","stance":"*","text":"Das Tier wirft keinen Schatten mehr! Hast du deinen noch?","temperament":["mad"],"victimKind":["animal"],"victimForm":["m","f","n"]}
 {"id":"greeting.fear.any.00275","occasion":"greeting","feeling":"fear","stance":"*","text":"Lass den Herrn vor dir rein, wenn’s um den Tod geht!","victimKind":["animal"],"tags":["religious"]}
 {"id":"greeting.fear.any.00276","occasion":"greeting","feeling":"fear","stance":"*","text":"Nicht so laut wegen ihr. Wer weiß, wer sie hat.","victimKind":["object"],"victimForm":["f"]}
 {"id":"greeting.fear.any.00277","occasion":"greeting","feeling":"fear","stance":"*","text":"Bist du sicher, dass du sie bei mir nicht findest? Ach, was sag ich!","victimKind":["object"],"victimForm":["f"]}

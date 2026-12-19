@@ -57,7 +57,7 @@
 {"id":"pressured.anger.rage.00017","occasion":"pressured","feeling":"anger","stance":"rage","text":"Deine Frechheit soll auf die erste Seite, {Anrede}! Deinen Namen setzt du selbst drunter, wenn du den Mut hast!"}
 {"id":"pressured.anger.rage.00018","occasion":"pressured","feeling":"anger","stance":"rage","text":"Hast du denn kein Zuhause, dass du den ganzen Tag an fremden Türen horchst, was der eine über den andern zu erzählen hat?","tags":["gossip"]}
 {"id":"pressured.anger.rage.00019","occasion":"pressured","feeling":"anger","stance":"rage","text":"Ich werd mich vor dem ganzen Dorf hinstellen und jedem vormachen, wie du hier reingewatschelt bist!"}
-{"id":"pressured.anger.rage.00020","occasion":"pressured","feeling":"anger","stance":"rage","text":"Du führst die Worte von {Zeuge} im Mund und hältst ihn mir auch noch unter die Nase!"}
+{"id":"pressured.anger.rage.00020","occasion":"pressured","feeling":"anger","stance":"rage","text":"Du hast den Mund voll von dem Zeug, das {Zeuge} dir vorgekaut hat. Jetzt halt ihn zu!"}
 {"id":"pressured.anger.rage.00021","occasion":"pressured","feeling":"anger","stance":"rage","text":"Jetzt red ich! Wer mich unterbricht, den trag ich selber zu den Schweinen!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.anger.rage.00022","occasion":"pressured","feeling":"anger","stance":"rage","text":"Mach deinen Ärmel weg. Von der Sorte vornehmes Arschloch hab ich heute schon genug gesehen!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.anger.rage.00023","occasion":"pressured","feeling":"anger","stance":"rage","text":"Hab ich so viel Güte verlangt, als ich dich bat, anständig mit mir zu reden?","temperament":["soft"]}
@@ -185,7 +185,7 @@
 {"id":"pressured.anger.flee.00025","occasion":"pressured","feeling":"anger","stance":"flee","text":"Mit dir in derselben Luft bleiben? Ich habe auch so schon Leibschmerzen.","temperament":["cold"]}
 {"id":"pressured.anger.flee.00026","occasion":"pressured","feeling":"anger","stance":"flee","text":"Der Weg nach draußen ist frei zu halten. Auch von deinen letzten Worten!","temperament":["cold"]}
 {"id":"pressured.anger.flee.00027","occasion":"pressured","feeling":"anger","stance":"flee","text":"Jetzt darfst du {Zeuge} erzählen, wie du zustimmend genickt hast, als ich mich verabschiedet hab. Hast du? Ist mir auch egal!","temperament":["sly"]}
-{"id":"pressured.anger.flee.00028","occasion":"pressured","feeling":"anger","stance":"flee","text":"Wenn man dem Teufel die Hacken zeigt, braucht man ihm vorher keinen Kuss auf den Arsch zu geben. Adieu!","temperament":["sly"],"tags":["crude"]}
+{"id":"pressured.anger.flee.00028","occasion":"pressured","feeling":"anger","stance":"flee","text":"Wenn man dem Teufel die Hacken zeigt, braucht man ihm vorher keinen Kuss auf den Arsch zu geben. Adieu!","temperament":["sly"],"tags":["crude","religious"]}
 {"id":"pressured.anger.flee.00029","occasion":"pressured","feeling":"anger","stance":"flee","text":"Dreh mir nicht die Straße um! Ich geh und ich komm nicht am selben verdammten Fleck wieder an!","temperament":["mad"],"tags":["crude","occult"]}
 {"id":"pressured.anger.flee.00030","occasion":"pressured","feeling":"anger","stance":"flee","text":"Der Himmel fällt euch auf den Kopf, wenn ich draußen bin! Also steht nicht so saudumm da und lasst mich vorbei!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.anger.flee.00031","occasion":"pressured","feeling":"anger","stance":"flee","text":"Selber Petze! Ich renn jetzt weg, bis mich keiner mehr heimruft!","tags":["child"]}
@@ -229,7 +229,7 @@
 {"id":"pressured.anger.lie_again.00029","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Komm mir nicht mit dem Hören! Der Wurm, den du im Ohr hast, macht aus jeder Wahrheit einen Schwindel!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.anger.lie_again.00030","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Wenn ich hier lüg, soll das Moor mich holen! Na, was soll ich noch alles zum Beweis tun, im Schlamm übernachten?","temperament":["mad"],"tags":["moor","occult"]}
 {"id":"pressured.anger.lie_again.00031","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Du bist bloß sauer, weil du mich mit deiner Fangfrage nicht gekriegt hast!","tags":["child"]}
-{"id":"pressured.anger.lie_again.00032","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Stimmt wohl! Ich sag dir’s auch mit den Fingern aus dem Mund!","tags":["child"]}
+{"id":"pressured.anger.lie_again.00032","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Stimmt wohl! Ich sag dir’s auch mit den Fingern auf der Bibel!","tags":["child","religious"]}
 {"id":"pressured.anger.lie_again.00033","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Vor fünfzig Jahren hab ich auch schon die Wahrheit sagen können. Und da hat’s mir noch einer gedankt, du Flegel!","tags":["old"]}
 {"id":"pressured.anger.lie_again.00034","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Die Zähne sind nicht echt, verdammt, die Aussagen schon!","tags":["old","crude"]}
 {"id":"pressured.anger.lie_again.00035","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Wer hat dir denn so ins Hirn geschissen, dass du aus einem geraden Satz drei krumme machst?","tags":["crude"]}
@@ -741,7 +741,7 @@
 {"id":"pressured.anger.attack.00101","occasion":"pressured","feeling":"anger","stance":"attack","text":"Einmal darf der Teufel mit mir durchgehen. Jetzt!","tags":["religious"]}
 {"id":"pressured.anger.attack.00102","occasion":"pressured","feeling":"anger","stance":"attack","text":"Die Frechheit klopf ich dir aus dem verdammten Rock!","temperament":["hard"],"tags":["crude","threat","violence"]}
 {"id":"pressured.anger.attack.00103","occasion":"pressured","feeling":"anger","stance":"attack","text":"Kein Gejammer hinterher, wenn’s dir wehtut!","tags":["threat"]}
-{"id":"pressured.anger.attack.00104","occasion":"pressured","feeling":"anger","stance":"attack","text":"Davon kannst du {Zeuge} jetzt noch was Hübsches erzählen!","tags":["gossip"]}
+{"id":"pressured.anger.attack.00104","occasion":"pressured","feeling":"anger","stance":"attack","text":"Und wenn du nachher {Zeuge} davon erzählst, kannst du gleich vormachen, wie du durch die Tür geflogen bist!","tags":["threat","gossip","violence"]}
 {"id":"pressured.anger.attack.00105","occasion":"pressured","feeling":"anger","stance":"attack","text":"Die alten Knochen lass ich nicht verspotten! Da!","tags":["old"]}
 {"id":"pressured.anger.attack.00106","occasion":"pressured","feeling":"anger","stance":"attack","text":"Du wirst dich in Kürze nach der Tür sehnen!","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.anger.attack.00107","occasion":"pressured","feeling":"anger","stance":"attack","text":"Mit der Ruhe ist Schluss, jetzt lass ich dich springen!","tags":["threat"]}

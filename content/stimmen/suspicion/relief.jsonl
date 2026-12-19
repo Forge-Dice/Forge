@@ -77,7 +77,7 @@
 {"id":"suspicion.relief.refuse.00037","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"War knapp, die ganze Straße hätte jetzt schon meinen Verdacht gehört. Ich schiebe den Riegel lieber gleich vor den Mund!","tags":["gossip"]}
 {"id":"suspicion.relief.refuse.00038","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"So, das erste Nein ist so glatt wie warme Butter gegangen, das zweite kriegst du noch leichter!","tags":["food"]}
 {"id":"suspicion.relief.refuse.00039","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Wie tief ich auf einmal Luft holen kann, seit ich mir das Anschwärzen verboten hab! So bleibt’s!"}
-{"id":"suspicion.relief.refuse.00040","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Schau, ich hab’s noch runtergekriegt, was mir schon auf den Lippen lag! Nein, ich hol’s nicht wieder herauf!"}
+{"id":"suspicion.relief.refuse.00040","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Hab ich ein Glück, dass ich den Namen wieder runterschlucken konnte! Nein, {Anrede}, dabei bleibt’s!"}
 {"id":"suspicion.relief.feign.00001","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Oh, nur eine Vermutung? Hab ich keine!"}
 {"id":"suspicion.relief.feign.00002","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Das ist das Schöne, ich weiß rein gar nichts."}
 {"id":"suspicion.relief.feign.00003","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Ich muss nicht noch was erraten, oder?"}
@@ -137,7 +137,7 @@
 {"id":"suspicion.relief.truth.00017","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Weißt du, was das Schöne wäre, wenn ich mit {Verdaechtiger} richtig läg? Dass ich allen andern noch mal die Hand geben kann, ohne die meine hinterher waschen zu wollen."}
 {"id":"suspicion.relief.truth.00018","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Auf dem Hinweg hab ich mich noch umgeguckt. Und jetzt sag ich dir frei ins Gesicht, ich würd’s {Verdaechtiger} zutrauen!"}
 {"id":"suspicion.relief.truth.00019","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Den Gin brauch ich nicht, jetzt wo ich den Mund schon mal aufkrieg. Wenn ich einen Verdacht hab, dann gegen {Verdaechtiger}!","tags":["drink"]}
-{"id":"suspicion.relief.truth.00020","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Ich hab den Namen auf einen Fetzen geschrieben und im Hut versteckt. Jetzt kann ich ihn wegwerfen, {Verdaechtiger} hast du dir ja gemerkt!"}
+{"id":"suspicion.relief.truth.00020","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Meinen Verdacht hatt ich mir auf einen Fetzen geschrieben und im Hut versteckt. Jetzt kann ich den wegwerfen, {Verdaechtiger} hast du dir ja gemerkt!"}
 {"id":"suspicion.relief.truth.00021","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Wenigstens hab ich’s endlich gesagt! {Verdaechtiger} trau ich den ganzen Dreck zu und das nimmst du mir nicht mehr weg!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.relief.truth.00022","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Mich kannst du schonen, {Anrede}, ich hab jetzt mein Teil getan und dich auf {Verdaechtiger} gebracht!","temperament":["hard"]}
 {"id":"suspicion.relief.truth.00023","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Könnt ich dir den Namen {Verdaechtiger} anvertrauen, bis mir leichter ist? Ich trau mich endlich zuzugeben, dass ich da einen Verdacht hab.","temperament":["soft"]}
@@ -146,7 +146,7 @@
 {"id":"suspicion.relief.truth.00026","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Ein Hinweis auf {Verdaechtiger} dürfte vorläufig ausreichen. Das ist erheblich weniger, als ich für nötig hielt.","temperament":["cold"]}
 {"id":"suspicion.relief.truth.00027","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Jetzt zu {Verdaechtiger} und falls du dort alles findest, was du brauchst, umso besser. Endlich wieder eine ruhige Mahlzeit!","temperament":["sly"]}
 {"id":"suspicion.relief.truth.00028","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Wenn’s {Verdaechtiger} war, seh ich schon einen ganzen Haufen Leute aus ihren Löchern kriechen. Mich zuallererst, {Anrede}!","temperament":["sly"]}
-{"id":"suspicion.relief.truth.00029","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Ich hab die Nägel aus dem Mund gekriegt! Hör zu, {Verdaechtiger} war mein Verdacht, den sie mir damit festgemacht hatten.","temperament":["mad"],"tags":["occult"]}
+{"id":"suspicion.relief.truth.00029","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Endlich darf ich den Mund wieder aufmachen! Mein Verdacht liegt dir zu Füßen, {Verdaechtiger}. Fast hätt ich den Namen zertreten!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.relief.truth.00030","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Endlich ist wieder Platz für einen hellen Gedanken. Die Wand zeigt mir nur noch ein Gesicht, {Verdaechtiger}, da muss man nachsehen!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.relief.truth.00031","occasion":"suspicion","feeling":"relief","stance":"truth","text":"{Verdaechtiger} glaub ich. Fein, dass du’s da aufhebst, ich hab’s mir immer merken müssen!","tags":["child"]}
 {"id":"suspicion.relief.truth.00032","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Wenn ich dir sage, ich denk an {Verdaechtiger}, muss ich dann gar nicht mehr aufpassen, wer’s sonst sein könnte?","tags":["child"]}
@@ -543,7 +543,7 @@
 {"id":"suspicion.relief.deflect.00068","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Ich hab mir zu viele Sorgen gemacht. {Verdaechtiger} weiß Rat."}
 {"id":"suspicion.relief.deflect.00069","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Die bequemste Lösung liegt bei {Verdaechtiger}, {Anrede}.","temperament":["sly"]}
 {"id":"suspicion.relief.deflect.00070","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Mir tut’s gut, wenn du {Verdaechtiger} deine Frage anvertraust.","temperament":["soft"]}
-{"id":"suspicion.relief.deflect.00071","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Ein Segen, die Idee mit {Verdaechtiger}. Nimm sie mit!","tags":["religious"]}
+{"id":"suspicion.relief.deflect.00071","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Ein Segen, die Idee mit {Verdaechtiger}. Dann kann die Fragerei ja da weitergehen!","tags":["religious"]}
 {"id":"suspicion.relief.deflect.00072","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Das soll {Verdaechtiger} dir sagen. Jetzt kann ich wieder schnaufen!","temperament":["hard"]}
 {"id":"suspicion.relief.deflect.00073","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Ich versichere dir, bei {Verdaechtiger} wird es einfacher. Für mich.","temperament":["cold"]}
 {"id":"suspicion.relief.deflect.00074","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Statt hier herumzufragen, hör dir an, wie {Verdaechtiger} plaudert. Puh!","tags":["gossip"]}
@@ -830,7 +830,7 @@
 {"id":"suspicion.relief.lie.00135","occasion":"suspicion","feeling":"relief","stance":"lie","text":"Nun singt sich’s leichter, wenn man weiß, wer die Sünde begangen hat. {Verdaechtiger} nämlich.","tags":["religious"]}
 {"id":"suspicion.relief.lie.00136","occasion":"suspicion","feeling":"relief","stance":"lie","text":"Den Namen {Verdaechtiger} darfst du hier endgültig einsetzen. Eine Wohltat, kein Vielleicht mehr!","temperament":["cold"]}
 {"id":"suspicion.relief.lie.00137","occasion":"suspicion","feeling":"relief","stance":"lie","text":"Wie still’s wird, wenn keiner sich mehr den Kopf zerbrechen muss. Alles geht auf {Verdaechtiger}."}
-{"id":"suspicion.relief.lie.00138","occasion":"suspicion","feeling":"relief","stance":"lie","text":"Ich brauch mir die Lippen nicht länger wund zu beißen! Es ist {Verdaechtiger} gewesen, ganz gewiss.","temperament":["soft"]}
+{"id":"suspicion.relief.lie.00138","occasion":"suspicion","feeling":"relief","stance":"lie","text":"Es ist {Verdaechtiger} gewesen, ganz gewiss. Jetzt kann ich endlich aufhören, mich an meinem eigenen Wort zu verschlucken!","temperament":["soft"]}
 {"id":"suspicion.relief.lie.00139","occasion":"suspicion","feeling":"relief","stance":"lie","text":"Endlich eine Antwort, die mich nichts mehr kostet. Die richtige, {Verdaechtiger}!","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.relief.lie.00140","occasion":"suspicion","feeling":"relief","stance":"lie","text":"Endlich kann ich den verdammten Namen ausspucken! {Verdaechtiger} war’s, da wett ich drauf!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.relief.lie.00141","occasion":"suspicion","feeling":"relief","stance":"lie","text":"Wie viel gerader ich auf einmal stehen kann. Du hast die Wahrheit, {Verdaechtiger} ist schuldig.","temperament":["cold"]}
@@ -871,7 +871,7 @@
 {"id":"suspicion.relief.deflect.00121","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Wer es war? Ach, mit {Verdaechtiger} als nächster Adresse muss ich ja nicht raten."}
 {"id":"suspicion.relief.deflect.00122","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Klopf an bei {Verdaechtiger}. Und schon kann ich wieder vernünftig durch die Nase schnaufen.","temperament":["hard"]}
 {"id":"suspicion.relief.deflect.00123","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Gut, dass es mehr Türen gibt als meine. Die von {Verdaechtiger} etwa."}
-{"id":"suspicion.relief.deflect.00124","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Schick {Verdaechtiger} mal den Zettel mit der Frage. Mir ist leichter, wenn er weg ist."}
+{"id":"suspicion.relief.deflect.00124","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Schick {Verdaechtiger} doch den Zettel mit der Frage. Mir ist leichter, wenn der Zettel weg ist."}
 {"id":"suspicion.relief.deflect.00125","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Ein Glück, woher die Antwort kommt, ist doch egal. Geh zu {Verdaechtiger}.","tags":["religious"]}
 {"id":"suspicion.relief.deflect.00126","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Ich hab’s! Für die nächsten Fragen hol dir {Verdaechtiger}. War das ein Krampf!"}
 {"id":"suspicion.relief.deflect.00127","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"{Verdaechtiger} tut’s ja auch. Ich hol den Mantel schon, wunderbar!","temperament":["sly"]}
@@ -1117,7 +1117,7 @@
 {"id":"suspicion.relief.truth.00187","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Schau dir {Verdaechtiger} an, dann könnt ich heute mal wieder schlafen.","temperament":["sly"]}
 {"id":"suspicion.relief.truth.00188","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Um {Verdaechtiger} ging’s mir. Da ist die Katze aus dem Sack!","temperament":["sly"]}
 {"id":"suspicion.relief.truth.00189","occasion":"suspicion","feeling":"relief","stance":"truth","text":"{Verdaechtiger} käme mir in den Sinn. Ah, wie gut mir das jetzt tut, dir die kleine Last anzuhängen!","temperament":["sly"]}
-{"id":"suspicion.relief.truth.00190","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Lass dir von {Verdaechtiger} die Zweifel ausreden, ich hab sie endlich los!","temperament":["sly"]}
+{"id":"suspicion.relief.truth.00190","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Ich hab lange an allem gezweifelt. Seit ich auf {Verdaechtiger} gekommen bin, schlaf ich wieder.","temperament":["sly"]}
 {"id":"suspicion.relief.truth.00191","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Der Wind flüstert {Verdaechtiger} und dann ist Ruhe.","temperament":["mad"]}
 {"id":"suspicion.relief.truth.00192","occasion":"suspicion","feeling":"relief","stance":"truth","text":"Mein Kopf wird frei. Da steht {Verdaechtiger}!","temperament":["mad"]}
 {"id":"suspicion.relief.truth.00193","occasion":"suspicion","feeling":"relief","stance":"truth","text":"{Verdaechtiger}! Jetzt kann mein Schatten wieder atmen!","temperament":["mad"]}
@@ -1244,12 +1244,12 @@
 {"id":"suspicion.relief.deflect.00194","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Die Uhr zeigt auf {Verdaechtiger}, jetzt darf ich schlafen.","temperament":["mad"]}
 {"id":"suspicion.relief.deflect.00195","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Frag {Verdaechtiger} und hier hört’s auf zu ziehen!","temperament":["mad"]}
 {"id":"suspicion.relief.deflect.00196","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Wie leicht die Worte rausgehen! {Verdaechtiger} ist dran!","temperament":["mad"]}
-{"id":"suspicion.relief.deflect.00197","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"{Verdaechtiger}! Sag das dem Wind und er lässt mich durch!","temperament":["mad"]}
+{"id":"suspicion.relief.deflect.00197","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"{Verdaechtiger}! Sag das dem Wind und er lässt mich durch!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.relief.deflect.00198","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Die Fliegen zeigen den Weg zu {Verdaechtiger}. Endlich fort!","temperament":["mad"]}
 {"id":"suspicion.relief.deflect.00199","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Mein Hals ist frei. Jetzt frag {Verdaechtiger}!","temperament":["mad"]}
 {"id":"suspicion.relief.deflect.00200","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Die Flüsterei lass ich mir nicht mehr aufhalsen. Frag {Verdaechtiger}!","temperament":["mad"]}
 {"id":"suspicion.relief.deflect.00201","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Zum Glück gibt’s {Verdaechtiger}! Frag da!","tags":["child"]}
-{"id":"suspicion.relief.deflect.00202","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Jetzt ist {Verdaechtiger} dran und ich darf spielen!","tags":["child"]}
+{"id":"suspicion.relief.deflect.00202","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Jetzt kannst du {Verdaechtiger} ausfragen. Ei, da schaff ich’s doch noch vor den Großen bis zum Bach!","tags":["child"]}
 {"id":"suspicion.relief.deflect.00203","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Puh, ich kann dich zu {Verdaechtiger} schicken!","tags":["child"]}
 {"id":"suspicion.relief.deflect.00204","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Gut, wenn man im Alter was an {Verdaechtiger} abtreten kann.","tags":["old"]}
 {"id":"suspicion.relief.deflect.00205","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Erst {Verdaechtiger} und mich vielleicht nie mehr! Wie schön!","tags":["old"]}
@@ -1276,7 +1276,7 @@
 {"id":"suspicion.relief.evade.00226","occasion":"suspicion","feeling":"relief","stance":"evade","text":"Lass uns nicht gleich das nächste Unwetter bestellen. Ich möchte so gern mal die Sonne spüren!","temperament":["soft"]}
 {"id":"suspicion.relief.evade.00227","occasion":"suspicion","feeling":"relief","stance":"evade","text":"Hast du gemerkt, dass ich wieder lächle? Es geht von allein!","temperament":["soft"]}
 {"id":"suspicion.relief.evade.00228","occasion":"suspicion","feeling":"relief","stance":"evade","text":"Ich würd dir gern noch was ins Tuch schlagen, für den Heimweg. Du gehst doch auch gern zu Fuß?","temperament":["soft"]}
-{"id":"suspicion.relief.evade.00229","occasion":"suspicion","feeling":"relief","stance":"evade","text":"Jetzt muss ich dich aber erst umarmen. Darf ich?","temperament":["soft"]}
+{"id":"suspicion.relief.evade.00229","occasion":"suspicion","feeling":"relief","stance":"evade","text":"Wie leicht mir ist! Merkst du das auch, wenn der Regen aufhört, noch ehe der erste Sonnenstrahl kommt?","temperament":["soft"]}
 {"id":"suspicion.relief.evade.00230","occasion":"suspicion","feeling":"relief","stance":"evade","text":"Einmal langsam aus und ein, {Anrede}. Wann haben wir’s zuletzt so gut gehabt?","temperament":["soft"]}
 {"id":"suspicion.relief.evade.00231","occasion":"suspicion","feeling":"relief","stance":"evade","text":"Die Sorge um den Rest meiner Zeit erweist sich als unbegründet. Kannst du etwas warten?","temperament":["cold"]}
 {"id":"suspicion.relief.evade.00232","occasion":"suspicion","feeling":"relief","stance":"evade","text":"Ich halte es für erfreulich, dass du am Ende doch noch so höflich fragst.","temperament":["cold"]}
@@ -1420,7 +1420,7 @@
 {"id":"suspicion.relief.feign.00250","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Du meinst „ahnen“, ich hör „zahlen“! Wie gut es sich mit einem schlechten Gehör lebt!","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.relief.feign.00251","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Ich wusste es bis vorhin, als der Kessel pfiff. Dann ist es verdampft, ein Glück!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.relief.feign.00252","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Du fragst mich was, jetzt, wo die Nase wieder mir gehört und bloß noch Brot riecht!","temperament":["mad"],"tags":["food","occult"]}
-{"id":"suspicion.relief.feign.00253","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Mein rechter Arm weiß es auch nicht. Dann können wir uns ja endlich wieder umarmen!","temperament":["mad"],"tags":["occult"]}
+{"id":"suspicion.relief.feign.00253","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Mein rechter Arm weiß es auch nicht. Dann können wir uns ja endlich wieder die Hand geben!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.relief.feign.00254","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Kein Name mehr unter meinen Lidern, alles hell und frei!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.relief.feign.00255","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Das Gras spricht wieder von seinen eigenen Sachen. Von eurem Kram weiß ich jetzt gar nichts mehr!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.relief.feign.00256","occasion":"suspicion","feeling":"relief","stance":"feign","text":"Der Kopf ist leer, {Anrede}, und die Schuhe tun mir auch nicht mehr weh. Zusammenhang?","temperament":["mad"],"tags":["occult"]}
@@ -1563,7 +1563,7 @@
 {"id":"suspicion.relief.deflect.00213","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Einen Namen bloß? Dann schlepp den Mist zu {Verdaechtiger}!","temperament":["hard"]}
 {"id":"suspicion.relief.deflect.00214","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"{Verdaechtiger} kann dir den Rest sagen, ich bin fein raus!","temperament":["hard"]}
 {"id":"suspicion.relief.deflect.00215","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Scheiß auf die Raterei, zum Glück hast du {Verdaechtiger}!","temperament":["hard"],"tags":["crude"]}
-{"id":"suspicion.relief.deflect.00216","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Bei der Frage atme ich auf, {Anrede}. Die kriegt {Verdaechtiger} von mir zurückgereicht!","temperament":["hard"]}
+{"id":"suspicion.relief.deflect.00216","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Bei der Frage atme ich auf, {Anrede}. Endlich fällt mir ein, womit man {Verdaechtiger} beschäftigen könnte!","temperament":["hard"]}
 {"id":"suspicion.relief.deflect.00217","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Frag lieber {Verdaechtiger}. So, jetzt kann ich das Essen wieder riechen.","temperament":["hard"],"tags":["food"]}
 {"id":"suspicion.relief.deflect.00218","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"{Verdaechtiger} hat vielleicht einen Verdacht. Ich kann die Klappe wieder halten!","temperament":["hard"]}
 {"id":"suspicion.relief.deflect.00219","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Zum Donner, ich weiß was! Schlepp die Fragen zu {Verdaechtiger}, da bin ich aus dem Schneider!","temperament":["hard"]}
@@ -1727,7 +1727,7 @@
 {"id":"suspicion.relief.refuse.00297","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Keine Namen. Die alten Lungen danken’s mir.","tags":["old"]}
 {"id":"suspicion.relief.refuse.00298","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Wenigstens bis ans Ende ein ruhiges Gewissen. Keinen Namen von mir, {Anrede}.","tags":["old"]}
 {"id":"suspicion.relief.refuse.00299","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Lass dem Herrn das Richten. Mir tut so ein ruhiges Alter gut.","tags":["old","religious"]}
-{"id":"suspicion.relief.refuse.00300","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Die alten Lippen halten wieder dicht. Was bin ich froh!","tags":["old"]}
+{"id":"suspicion.relief.refuse.00300","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Aus dem Alter bin ich zum Glück raus. Sollen die Jungen petzen!","tags":["old"]}
 {"id":"suspicion.relief.refuse.00301","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Wer nicht genannt wird, verschwindet aus meinem Kopf. Sehr angenehm!","temperament":["mad"]}
 {"id":"suspicion.relief.refuse.00302","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Ich glaub, ich steig am besten aus der Sache aus. Das befreit.","temperament":["sly"]}
 {"id":"suspicion.relief.refuse.00303","occasion":"suspicion","feeling":"relief","stance":"refuse","text":"Ein Nein genügt. Ich hätte größeren Aufwand befürchtet.","temperament":["cold"]}
@@ -1826,7 +1826,7 @@
 {"id":"suspicion.relief.deflect.00276","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Ich überlasse {Verdaechtiger} mit Freuden die Antwort.","temperament":["cold"]}
 {"id":"suspicion.relief.deflect.00277","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Ein Glück, es gibt {Verdaechtiger}. Soll der Klatsch da weitergehen!","temperament":["sly"],"tags":["gossip"]}
 {"id":"suspicion.relief.deflect.00278","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Weißt du, was uns beiden die Sache leichter macht? Schick die Frage zu {Verdaechtiger}!","temperament":["sly"]}
-{"id":"suspicion.relief.deflect.00279","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Die Stimme ist weg. Hörst du sie jetzt bei {Verdaechtiger}?","temperament":["mad"]}
+{"id":"suspicion.relief.deflect.00279","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Die Stimme ist weg. Hörst du sie jetzt bei {Verdaechtiger}?","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.relief.deflect.00280","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Bei {Verdaechtiger} hört die Heide auf zu brüllen. Geh dorthin, bitte!","temperament":["mad"],"tags":["moor"]}
 {"id":"suspicion.relief.deflect.00281","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Endlich kauen. Frag du {Verdaechtiger}!","tags":["food"]}
 {"id":"suspicion.relief.deflect.00282","occasion":"suspicion","feeling":"relief","stance":"deflect","text":"Kann ich sitzen bleiben, wenn du zu {Verdaechtiger} gehst? Gut!","tags":["sitting"]}
