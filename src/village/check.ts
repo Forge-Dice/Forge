@@ -1,4 +1,5 @@
 import { genusOf, type VillageState, type Villager } from "./register.ts";
+import { formalAddress } from "./voice/voice.ts";
 
 // Automatic part of the village rules check ("Dorfregeln", Figurenbau and Verbotsliste).
 // Errors break a rule; warnings mark what the village still lacks on its way to ~200 people
@@ -44,7 +45,7 @@ const norm = (t: string): string =>
 
 /** Every sentence a villager says or claims, for the phrase check. */
 function spoken(v: Villager): string[] {
-  return [v.standingLie.claim, ...v.voice.sampleLines];
+  return [v.standingLie.claim, ...(v.standingLie.answers ?? []), ...v.voice.sampleLines];
 }
 
 export function checkVillage(village: VillageState): VillageReport {
@@ -99,6 +100,14 @@ export function checkVillage(village: VillageState): VillageReport {
     else if (v.secrets.length < minS || v.secrets.length > maxS) add("warning", "SECRET_COUNT", v, `Hat ${v.secrets.length} Geheimnisse, vorgesehen sind ${minS} bis ${maxS}.`);
     const secretIds = new Set(v.secrets.map((s) => s.id));
     if (secretIds.size !== v.secrets.length) add("error", "DUPLICATE_SECRET", v, "Zwei Geheimnisse haben dieselbe ID.");
+    const lies = v.standingLie.answers ?? [];
+    if (lies.length > 0 && (lies.length < 4 || lies.length > 12)) add("warning", "LIE_ANSWERS_COUNT", v, `standingLie.answers hat ${lies.length} Antworten, gewünscht sind 4 bis 8.`);
+    for (const x of lies) {
+      if (/[{}]/.test(x)) add("error", "LIE_ANSWER_PLACEHOLDER", v, `Platzhalter in standingLie.answers: „${x}“`);
+      if (formalAddress(x, true)) add("error", "LIE_ANSWER_FORMAL", v, `Sie-Form in standingLie.answers (der Ermittler wird geduzt): „${x}“`);
+      if (x.length > 260) add("warning", "LIE_ANSWER_LONG", v, `standingLie.answers zu lang (${x.length} Zeichen): „${x.slice(0, 60)}…“`);
+    }
+    if (new Set(lies).size !== lies.length) add("error", "LIE_ANSWER_DUPLICATE", v, "standingLie.answers enthält eine Antwort doppelt.");
     if (!secretIds.has(v.standingLie.protects)) add("error", "LIE_PROTECTS_NOTHING", v, `Die Standardlüge schützt das Geheimnis „${v.standingLie.protects}“, das es nicht gibt.`);
     for (const s of v.secrets) for (const k of s.knownBy) ref(k, `Mitwisser von „${s.id}“`);
     if (!v.secrets.some((s) => s.severity >= 3)) add("warning", "NOTHING_TO_LOSE", v, "Kein Geheimnis ab Schwere 3: Hat sie etwas zu verlieren, wenn der Ermittler gräbt?");

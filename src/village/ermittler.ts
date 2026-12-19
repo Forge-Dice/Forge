@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
-import type { Temperament, Villager } from "./register.ts";
+import { TEMPERAMENTS, type Temperament, type Villager } from "./register.ts";
 import type { Block, Feeling, Occasion, Stance } from "./voice/blocks.ts";
 import { tidy } from "./voice/voice.ts";
 
@@ -27,16 +27,37 @@ export type Outcome = "gut" | "egal" | "schlecht";
 const lines = z.array(z.string().min(2).max(240)).min(1);
 /** `kurz`: the bare question, for asking again behind „Das reicht mir nicht.“ */
 const byRegister = z.strictObject({ sachlich: lines, sanft: lines, fest: lines, locker: lines, kurz: lines });
+const byTone = z.partialRecord(z.enum(OPEN_TONES), lines);
 const LinesSchema = z.strictObject({
   einstiege: z.record(z.enum(OPEN_TONES), z.strictObject({ label: z.string(), saetze: lines })),
-  einstiegAntwort: z.strictObject({ gut: z.partialRecord(z.enum(OPEN_TONES), lines), schlecht: z.partialRecord(z.enum(OPEN_TONES), lines) }),
+  /**
+   * `egal` (Auftrag 13): the person takes the tone in without warming or cooling, a short line before the greeting.
+   * `temperament`: the same per temperament; preferred over the general lists when there are lines.
+   */
+  einstiegAntwort: z.strictObject({
+    gut: byTone,
+    schlecht: byTone,
+    egal: byTone.optional(),
+    temperament: z.partialRecord(z.enum(TEMPERAMENTS), z.strictObject({ gut: byTone.optional(), egal: byTone.optional(), schlecht: byTone.optional() })).optional(),
+  }),
   fragen: z.strictObject({ whereabouts: byRegister, about_victim: byRegister, suspicion: byRegister, about_person: byRegister, about_person_offen: byRegister, own_secret: byRegister, heartpiece_lost: byRegister }),
   nachfragen: lines,
   gegenfrage: z.strictObject({ ehrlich: lines, bestimmt: lines, abwinken: lines }),
   /** What the person says when the investigator answered their counter-question and they still will not answer. */
   gegenfrageBleibtZu: lines,
   druck: lines,
-  einwuerfe: z.record(z.enum(REMARK_TONES), z.strictObject({ label: z.string(), saetze: lines, gut: lines, egal: lines, schlecht: lines })),
+  einwuerfe: z.record(
+    z.enum(REMARK_TONES),
+    z.strictObject({
+      label: z.string(),
+      saetze: lines,
+      gut: lines,
+      egal: lines,
+      schlecht: lines,
+      /** Auftrag 13: reactions in the way a temperament reacts; preferred over the general ones when there are lines. */
+      temperament: z.partialRecord(z.enum(TEMPERAMENTS), z.strictObject({ gut: lines.optional(), egal: lines.optional(), schlecht: lines.optional() })).optional(),
+    }),
+  ),
 });
 export type InvestigatorLines = z.output<typeof LinesSchema>;
 
@@ -51,6 +72,16 @@ let cached: InvestigatorLines | null = null;
 export function investigatorLines(): InvestigatorLines {
   cached ??= parseInvestigatorLines(readFileSync(LINES_FILE, "utf8"));
   return cached;
+}
+
+/** Share of picks from the temperament's own reactions when it has some (the rest stays general for variety). */
+export const TEMPERAMENT_SHARE = 0.75;
+
+/** The reaction lines for this outcome: the temperament's own when there are any (mostly), else the general ones. */
+export function reactionPool(general: readonly string[] | undefined, own: readonly string[] | undefined, rng: () => number): readonly string[] | undefined {
+  if (own === undefined || own.length === 0) return general;
+  if (general === undefined || general.length === 0) return own;
+  return rng() < TEMPERAMENT_SHARE ? own : general;
 }
 
 /** Picks a line; with `said` (what the investigator already said in this case) one he has not used yet. */

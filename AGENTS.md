@@ -15,7 +15,7 @@ Du schreibst **Inhalt**, keinen Code:
 - Zeilen des Ermittlers und Reaktionen darauf: `content/stimmen/ermittler/zeilen.json` (Auftrag 10)
 - Gesprächspakete zum Lesen: `docs/codex/gespraeche/` (Auftrag 11)
 
-Die Aufträge stehen in `docs/codex/` (00 bis 11). Lies vor jedem Auftrag `docs/codex/regeln.md` und die Formatbeschreibung, auf die der Auftrag verweist.
+Die Aufträge stehen in `docs/codex/` (00 bis 12). Lies vor jedem Auftrag `docs/codex/regeln.md` und die Formatbeschreibung, auf die der Auftrag verweist.
 
 ## Vor jedem Auftrag
 

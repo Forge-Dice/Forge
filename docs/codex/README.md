@@ -25,3 +25,5 @@ Jeder Auftrag ist so geschrieben, dass man ihn Codex wörtlich geben kann: „F�
 Gemeinsame Grundlagen: [regeln.md](regeln.md), [personenformat.md](personenformat.md), [bausteinformat.md](bausteinformat.md), [ortsformat.md](ortsformat.md).
 
 11 [Gespräche](11-gespraeche.md): ganze Gespräche mit `npm run probe:gespraech` lesen, holprige Zeilen reparieren, fünf Pakete (`docs/codex/gespraeche/paket-1..5.md`) für Seb. Zweig `codex/gespraeche`.
+
+12 [Ausreden](12-ausreden.md): 8 ganze Antworten auf „Was verschweigst du?“ je Person (`standingLie.answers`), parallel zu 11. Zweig `codex/ausreden`.

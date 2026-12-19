@@ -409,7 +409,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     const shown = isCulprit && a.stance !== null && rng() < 0.15 ? realFeeling : feeling;
     // Lügen bleiben stabil: die Standardlüge wird wörtlich wiederholt.
     if (a.occasion === "own_secret" && a.stance === "lie") {
-      answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: v.standingLie.claim, truthful: false });
+      answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: lieAnswer(v, rng), truthful: false });
       continue;
     }
     answers.push({ ...speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm }, rng, surname, a.truthful, a.toward), about: a.about, facts: a.facts });
@@ -439,13 +439,25 @@ export function opinionOf(ctx: ReactionContext, r: Reaction, targetId: string, r
 }
 
 /**
+ * The standing lie as an answer to „Was verschweigst du?“: one of the person's written answers if
+ * there are any (another one than `not` when asked again), else the bare claim.
+ */
+export function lieAnswer(v: Villager, rng: () => number, not?: string): string {
+  const all = v.standingLie.answers ?? [];
+  const pool = all.filter((x) => x !== not);
+  if (pool.length === 0) return all[0] ?? v.standingLie.claim;
+  return pool[Math.floor(rng() * pool.length)]!;
+}
+
+/**
  * The same answer again in other words (Nachhaken): same occasion, stance, feeling and facts, a
  * fresh block. With `to` the person answers in another stance: "truth" when they stop dodging (see canGiveIn).
  */
 export function rephrase(ctx: ReactionContext, v: Villager, a: Answer, rng: () => number, to?: Stance): Answer {
-  if (a.facts === undefined || a.blockId === "standardluege") return a;
-  // Die Standardlüge zum eigenen Geheimnis bleibt wörtlich dieselbe.
-  if (to === "lie" && a.occasion === "own_secret") return { ...a, stance: "lie", truthful: false, blockId: "standardluege", text: v.standingLie.claim };
+  // Die Standardlüge bleibt dieselbe Lüge; mit geschriebenen Antworten in anderen Worten, sonst wörtlich.
+  if (a.blockId === "standardluege") return (v.standingLie.answers?.length ?? 0) > 1 ? { ...a, text: lieAnswer(v, rng, a.text) } : a;
+  if (a.facts === undefined) return a;
+  if (to === "lie" && a.occasion === "own_secret") return { ...a, stance: "lie", truthful: false, blockId: "standardluege", text: lieAnswer(v, rng) };
   const target = a.about?.person !== undefined ? ctx.village.villagers.find((x) => x.id === a.about!.person) : undefined;
   const stance: Stance | null = to ?? a.stance;
   const truthful = to === undefined ? a.truthful : to === "truth" ? true : to === "lie" ? false : null;
