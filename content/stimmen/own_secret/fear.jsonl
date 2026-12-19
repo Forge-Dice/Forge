@@ -195,7 +195,7 @@
 {"id":"own_secret.fear.deflect.00035","occasion":"own_secret","feeling":"fear","stance":"deflect","text":"Wenn ich dich vor dem Herrn so frage, würdest du das Zittern kriegen? Ich könnt schon nicht mehr stehen!","tags":["religious"]}
 {"id":"own_secret.fear.deflect.00036","occasion":"own_secret","feeling":"fear","stance":"deflect","text":"Du flüsterst doch mit dem Wirt, wenn du dein Glas abstellst! Was habt ihr zwei denn zu besprechen?","tags":["drink"]}
 {"id":"own_secret.fear.deflect.00037","occasion":"own_secret","feeling":"fear","stance":"deflect","text":"Wer hat da wieder den Mund so voll genommen? War bei {Verdaechtiger} schon Besuch von euch?","tags":["gossip"]}
-{"id":"own_secret.fear.deflect.00038","occasion":"own_secret","feeling":"fear","stance":"deflect","text":"Setz du dich mal so hin, dass dir jeder in den Rücken greifen kann! Was würdest du auf die Frage sagen?","tags":["sitting"]}
+{"id":"own_secret.fear.deflect.00038","occasion":"own_secret","feeling":"fear","stance":"deflect","text":"Setz du dich mal so hin, dass dir jeder über die Schulter schaut! Was würdest du auf die Frage sagen?","tags":["sitting"]}
 {"id":"own_secret.fear.deflect.00039","occasion":"own_secret","feeling":"fear","stance":"deflect","text":"Hast du bei {Verdaechtiger} die Frage auch gestellt, die mir jetzt alle Farbe aus dem Gesicht treibt? Mir ist, als würd ich im Moor versinken!","tags":["moor"]}
 {"id":"own_secret.fear.deflect.00040","occasion":"own_secret","feeling":"fear","stance":"deflect","text":"Sag mir, wem du noch so nah kommst mit deinem Gesicht! Ich bin doch nicht allein, oder?"}
 {"id":"own_secret.fear.feign.00001","occasion":"own_secret","feeling":"fear","stance":"feign","text":"Was bin ich? In Verdacht? Wieso?"}
@@ -314,7 +314,7 @@
 {"id":"own_secret.fear.lie.00059","occasion":"own_secret","feeling":"fear","stance":"lie","text":"Nichts Unrechtes! Ich bete sogar im Schlaf!","tags":["religious"]}
 {"id":"own_secret.fear.lie.00060","occasion":"own_secret","feeling":"fear","stance":"lie","text":"Was würde es dich kosten, mir zu glauben? Es stimmt nicht!","temperament":["sly"]}
 {"id":"own_secret.fear.lie.00061","occasion":"own_secret","feeling":"fear","stance":"lie","text":"Das ist ausgeschlossen. Ganz, ganz, ganz ausgeschlossen."}
-{"id":"own_secret.fear.lie.00062","occasion":"own_secret","feeling":"fear","stance":"lie","text":"Wenn du’s nicht glaubst, ich sag noch mal nein!","temperament":["soft"]}
+{"id":"own_secret.fear.lie.00062","occasion":"own_secret","feeling":"fear","stance":"lie","text":"Es stimmt doch gar nicht, bitte, ich sag’s dir auch so oft du willst!","temperament":["soft"]}
 {"id":"own_secret.fear.lie.00063","occasion":"own_secret","feeling":"fear","stance":"lie","text":"Ich hab’s dir nicht verschwiegen. Da ist ja nichts!"}
 {"id":"own_secret.fear.lie.00064","occasion":"own_secret","feeling":"fear","stance":"lie","text":"Gar nicht wahr, ich hab nur kalte Füße!","tags":["child"]}
 {"id":"own_secret.fear.lie.00065","occasion":"own_secret","feeling":"fear","stance":"lie","text":"Verfluchte Lügerei! Was habt ihr mit mir vor?","temperament":["hard"],"tags":["occult"]}
@@ -616,7 +616,7 @@
 {"id":"own_secret.fear.truth.00141","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Verdammt, du hast recht. Wieso bleibt da draußen alles so still?","temperament":["hard"],"tags":["crude"]}
 {"id":"own_secret.fear.truth.00142","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Mut wird ja überschätzt. Ich bestätige dir das und muss mich gleich übergeben.","temperament":["cold"]}
 {"id":"own_secret.fear.truth.00143","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Wenn ich die Wahrheit sag, bleibst du dann bei mir? Es ist so.","temperament":["soft"]}
-{"id":"own_secret.fear.truth.00144","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Ja. Darf ich mich hinter dich stellen, wenn du’s erzählst?","tags":["child"]}
+{"id":"own_secret.fear.truth.00144","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Ja. Darf ich mich hinter dich stellen, wenn du’s erzählst?","tags":["child","gossip"]}
 {"id":"own_secret.fear.truth.00145","occasion":"own_secret","feeling":"fear","stance":"truth","text":"So war’s, {Anrede}. Rühr dich ein bisschen, du machst mir so zu schaffen!"}
 {"id":"own_secret.fear.truth.00146","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Ich hab’s eingestanden. Reicht das, oder muss ich aufs Knie?","tags":["religious"]}
 {"id":"own_secret.fear.truth.00147","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Meine Backen sind ganz taub, bloß vom Ja. Stell dir vor!"}
@@ -733,10 +733,10 @@
 {"id":"own_secret.fear.evade.00148","occasion":"own_secret","feeling":"fear","stance":"evade","text":"Könntest du mal die Uhr aufziehen? Die Stille, die ist auf die Dauer so …","temperament":["soft"]}
 {"id":"own_secret.fear.evade.00149","occasion":"own_secret","feeling":"fear","stance":"evade","text":"Wie kommen all die Mücken rein, wenn ich doch jede Ritze zugeklebt hab?"}
 {"id":"own_secret.fear.evade.00150","occasion":"own_secret","feeling":"fear","stance":"evade","text":"Wer hat die Lampe so weit runtergedreht? Man sieht ja die eigene Hand nicht!","temperament":["hard"]}
-{"id":"own_secret.fear.refuse.00096","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Ich red mich doch nicht um den Hals!"}
+{"id":"own_secret.fear.refuse.00096","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Ich red doch meinen eigenen Hals nicht in die Schlinge!"}
 {"id":"own_secret.fear.refuse.00097","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Zwing mich nicht, sonst zitter ich wieder.","temperament":["soft"]}
 {"id":"own_secret.fear.refuse.00098","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Mund halten ist gesünder! Für mich!","temperament":["hard"]}
-{"id":"own_secret.fear.refuse.00099","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Die Folgen wären mir zu ungewiss.","temperament":["cold"]}
+{"id":"own_secret.fear.refuse.00099","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Lass meine Antwort offen. Ich weiß noch zu gut, was man mit solchen Sätzen anfangen kann.","temperament":["cold"]}
 {"id":"own_secret.fear.refuse.00100","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Lass mich, sonst krieg ich’s mit den Großen zu tun.","tags":["child"]}
 {"id":"own_secret.fear.refuse.00101","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Ich schweig um meiner armen Seele willen.","tags":["religious"]}
 {"id":"own_secret.fear.refuse.00102","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Dein Papier ist mir zu weiß. Lass es so."}
@@ -1458,7 +1458,7 @@
 {"id":"own_secret.fear.refuse.00228","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Was, wenn man mich hört? Ich sag lieber nichts.","temperament":["soft"]}
 {"id":"own_secret.fear.refuse.00229","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Ich muss dich enttäuschen. Du siehst doch, wie ich mich am Tisch halte!","temperament":["soft"]}
 {"id":"own_secret.fear.refuse.00230","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Du darfst mich nicht dazu bringen, nicht mal im Flüstern!","temperament":["soft"]}
-{"id":"own_secret.fear.refuse.00231","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Die Folgen sind nicht abzusehen. Also kein Wort.","temperament":["cold"]}
+{"id":"own_secret.fear.refuse.00231","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Nein, das behalte ich. Pack jetzt bitte auch den Bleistift ein.","temperament":["cold"]}
 {"id":"own_secret.fear.refuse.00232","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Selbst die Frage ist zu viel. Bitte vernichte das Blatt!","temperament":["cold"]}
 {"id":"own_secret.fear.refuse.00233","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Das Risiko ist mir auch bei geschlossener Tür zu groß.","temperament":["cold"]}
 {"id":"own_secret.fear.refuse.00234","occasion":"own_secret","feeling":"fear","stance":"refuse","text":"Ich bestehe auf Stillschweigen. Keine Namen auf der Treppe!","temperament":["cold"]}
@@ -1626,7 +1626,7 @@
 {"id":"own_secret.fear.truth.00276","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Richtig. Ich hätte die Tür wohl verriegeln sollen.","temperament":["cold"]}
 {"id":"own_secret.fear.truth.00277","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Das weißt du genau. Wer hat noch Wind davon?","temperament":["sly"],"tags":["gossip"]}
 {"id":"own_secret.fear.truth.00278","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Pst, wahrer wird’s durchs Wiederholen auch nicht.","temperament":["sly"]}
-{"id":"own_secret.fear.truth.00279","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Ja! Die Antwort kriecht mir den Rücken hoch. Weg da!","temperament":["mad"]}
+{"id":"own_secret.fear.truth.00279","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Ja! Die Antwort kriecht mir den Rücken hoch. Weg da!","temperament":["mad"],"tags":["occult"]}
 {"id":"own_secret.fear.truth.00280","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Recht hast du! Das Moor macht schon Blasen!","temperament":["mad"],"tags":["moor"]}
 {"id":"own_secret.fear.truth.00281","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Wahr, so wahr mir der Herr beistehen möge!","tags":["religious"]}
 {"id":"own_secret.fear.truth.00282","occasion":"own_secret","feeling":"fear","stance":"truth","text":"Du hast leider recht, {Anrede}. Mir zittern die Lider."}

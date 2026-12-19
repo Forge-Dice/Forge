@@ -326,7 +326,7 @@
 {"id":"about_person.anger.evade.00071","occasion":"about_person","feeling":"anger","stance":"evade","text":"Wenn du {Person} … weg mit der Pfeife!","temperament":["hard"]}
 {"id":"about_person.anger.evade.00072","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person} also. Kannst du nicht einmal grüßen?","temperament":["soft"]}
 {"id":"about_person.anger.evade.00073","occasion":"about_person","feeling":"anger","stance":"evade","text":"Zu {Person} … Teufel, meine Butter schmilzt!","tags":["food"]}
-{"id":"about_person.anger.evade.00074","occasion":"about_person","feeling":"anger","stance":"evade","text":"Wenn du {Person} noch einmal erwähnst, wird’s hier windig. Halt deinen Hut fest!"}
+{"id":"about_person.anger.evade.00074","occasion":"about_person","feeling":"anger","stance":"evade","text":"Wenn du {Person} noch einmal erwähnst, wird’s hier windig. Halt deinen Hut fest!","tags":["threat"]}
 {"id":"about_person.anger.evade.00075","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person} ist nicht mein Ärger. Dein Getrampel ist’s!","temperament":["hard"]}
 {"id":"about_person.anger.evade.00076","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person}? Mir langt das dünne Bier hier!","tags":["drink"]}
 {"id":"about_person.anger.evade.00077","occasion":"about_person","feeling":"anger","stance":"evade","text":"Anstelle von {Person} besprechen wir den Schaden am Teppich.","temperament":["cold"]}
@@ -394,7 +394,7 @@
 {"id":"about_person.anger.refuse.00084","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Ich lasse mir {Person} nicht vorwerfen!"}
 {"id":"about_person.anger.refuse.00085","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Steck dir die Frage nach {Person} sonst wohin!","temperament":["hard"]}
 {"id":"about_person.anger.refuse.00086","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Geh woanders wegen {Person} tratschen, du Elster!","tags":["gossip"]}
-{"id":"about_person.anger.refuse.00087","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Den Namen {Person} hör ich zum letzten Mal!"}
+{"id":"about_person.anger.refuse.00087","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Den Namen {Person} hör ich jetzt zum letzten Mal!","tags":["threat"]}
 {"id":"about_person.anger.refuse.00088","occasion":"about_person","feeling":"anger","stance":"refuse","text":"{Person} diskutier ich nicht mit deinesgleichen.","temperament":["cold"]}
 {"id":"about_person.anger.refuse.00089","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Keine Silbe, keinen Laut über {Person}!"}
 {"id":"about_person.anger.refuse.00090","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Über {Person} schweig ich, bis das Moor brennt!","tags":["moor"]}
@@ -962,14 +962,14 @@
 {"id":"about_person.anger.evade.00152","occasion":"about_person","feeling":"anger","stance":"evade","text":"Apropos {Person}, wer flucht da?","temperament":["hard"]}
 {"id":"about_person.anger.evade.00153","occasion":"about_person","feeling":"anger","stance":"evade","text":"Über {Person}? Schrei noch lauter!","temperament":["hard"]}
 {"id":"about_person.anger.evade.00154","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person} hin, {Person} her, beweg dich!","temperament":["hard"]}
-{"id":"about_person.anger.evade.00155","occasion":"about_person","feeling":"anger","stance":"evade","text":"Streich {Person}. Mir platzt der Kragen!","temperament":["hard"]}
+{"id":"about_person.anger.evade.00155","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person}? Warte, hast du den Zettel mit den Beschwerden auch dabei?","temperament":["hard"]}
 {"id":"about_person.anger.evade.00156","occasion":"about_person","feeling":"anger","stance":"evade","text":"Wenn {Person} … Weg mit dem Zeug!","temperament":["hard"]}
-{"id":"about_person.anger.evade.00157","occasion":"about_person","feeling":"anger","stance":"evade","text":"Kaum sagst du {Person}, wird mir heiß unterm Kragen!","temperament":["hard"]}
+{"id":"about_person.anger.evade.00157","occasion":"about_person","feeling":"anger","stance":"evade","text":"Kaum sagst du {Person}, fängt der verdammte Ofen wieder an zu qualmen!","temperament":["hard"],"tags":["crude"]}
 {"id":"about_person.anger.evade.00158","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person}? Ein Bier, aber schnell!","temperament":["hard"],"tags":["drink"]}
 {"id":"about_person.anger.evade.00159","occasion":"about_person","feeling":"anger","stance":"evade","text":"Seit {Person} … Was glotzt du?","temperament":["hard"]}
 {"id":"about_person.anger.evade.00160","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person} muss warten! Der Ofen geht aus!","temperament":["hard"]}
 {"id":"about_person.anger.evade.00161","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person} … Hör doch auf zu schmatzen!","temperament":["soft"]}
-{"id":"about_person.anger.evade.00162","occasion":"about_person","feeling":"anger","stance":"evade","text":"Bei {Person} … Meine Güte, dein Kragen!","temperament":["soft"]}
+{"id":"about_person.anger.evade.00162","occasion":"about_person","feeling":"anger","stance":"evade","text":"Bei {Person} … Meine Güte, ich hab dir ja ganz vergessen zu sagen, was ich von deinem Schneider halte!","temperament":["soft"]}
 {"id":"about_person.anger.evade.00163","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person}? Erst hilfst du beim Abwasch!","temperament":["soft"]}
 {"id":"about_person.anger.evade.00164","occasion":"about_person","feeling":"anger","stance":"evade","text":"Zu {Person} sag ich … Verflixt, die Milch!","temperament":["soft"],"tags":["food"]}
 {"id":"about_person.anger.evade.00165","occasion":"about_person","feeling":"anger","stance":"evade","text":"Über {Person}? Mir kocht das Wasser über!","temperament":["soft"]}
@@ -1324,7 +1324,7 @@
 {"id":"about_person.anger.evade.00214","occasion":"about_person","feeling":"anger","stance":"evade","text":"Ist das Gezeter um {Person} immer noch lauter als die Hühner? Geh mir vom Hals!","temperament":["hard"]}
 {"id":"about_person.anger.evade.00215","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person} … Verdammt, wem gehört das Mistvieh da draußen?","temperament":["hard"],"tags":["crude"]}
 {"id":"about_person.anger.evade.00216","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person} soll warten, mir brennt die Milch an!","temperament":["hard"],"tags":["food"]}
-{"id":"about_person.anger.evade.00217","occasion":"about_person","feeling":"anger","stance":"evade","text":"Ich red über {Person}, wenn du endlich aufhörst, an deinem Kragen zu zupfen!","temperament":["hard"]}
+{"id":"about_person.anger.evade.00217","occasion":"about_person","feeling":"anger","stance":"evade","text":"Ich red über {Person}, wenn mir wieder einfällt, warum ich mir dafür den Mund fusslig reden soll!","temperament":["hard"]}
 {"id":"about_person.anger.evade.00218","occasion":"about_person","feeling":"anger","stance":"evade","text":"Ehe du mit {Person} anfängst, wer bezahlt mir eigentlich den Tag?","temperament":["hard"],"tags":["money"]}
 {"id":"about_person.anger.evade.00219","occasion":"about_person","feeling":"anger","stance":"evade","text":"Der Name {Person} macht den Kohl auch nicht fett. Wo bleibt der Speck?","temperament":["hard"],"tags":["food"]}
 {"id":"about_person.anger.evade.00220","occasion":"about_person","feeling":"anger","stance":"evade","text":"{Person}? Mir reicht’s schon, wie du die Tasse hinstellst!","temperament":["hard"]}
@@ -1378,7 +1378,7 @@
 {"id":"about_person.anger.evade.00268","occasion":"about_person","feeling":"anger","stance":"evade","text":"Der Herr mag wissen, was mit {Person} ist. Ich will wissen, wer meine Bank in der Kirche besetzt!","tags":["religious"]}
 {"id":"about_person.anger.evade.00269","occasion":"about_person","feeling":"anger","stance":"evade","text":"Über {Person} ist die Gasse längst weg. Welches Lästermaul hat’s heute auf mich abgesehen?","tags":["crude","gossip"]}
 {"id":"about_person.anger.evade.00270","occasion":"about_person","feeling":"anger","stance":"evade","text":"Du kannst den Leuten sagen, über {Person} … Ach, du trägst denen ja ohnehin alles zu!","tags":["gossip"]}
-{"id":"about_person.anger.refuse.00211","occasion":"about_person","feeling":"anger","stance":"refuse","text":"{Person}? Halt die Klappe und zwar gründlich!","temperament":["hard"]}
+{"id":"about_person.anger.refuse.00211","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Ich lass {Person} raus, du lässt den Mund zu, verstanden?","temperament":["hard"]}
 {"id":"about_person.anger.refuse.00212","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Eher fress ich Torf, als dass ich {Person} beurteile!","temperament":["hard"],"tags":["moor"]}
 {"id":"about_person.anger.refuse.00213","occasion":"about_person","feeling":"anger","stance":"refuse","text":"Meine Meinung zu {Person} kriegst du nicht aus mir rausgebrüllt!","temperament":["hard"]}
 {"id":"about_person.anger.refuse.00214","occasion":"about_person","feeling":"anger","stance":"refuse","text":"{Person} lass in Frieden, verdammt noch mal!","temperament":["hard"],"tags":["crude"]}
@@ -1480,8 +1480,8 @@
 {"id":"about_person.anger.deflect.00250","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Du hältst mir den Namen {Person} unter die Nase und ich soll losrennen wie dein Hund? Pfeif doch!","temperament":["sly"]}
 {"id":"about_person.anger.deflect.00251","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Dein Schatten hat bei {Person} das Maul aufgerissen! Den fragst du!","temperament":["mad"],"tags":["crude","occult"]}
 {"id":"about_person.anger.deflect.00252","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Wie viele Ohren hast du für {Person} an meine Wand geklebt?","temperament":["mad"],"tags":["occult"]}
-{"id":"about_person.anger.deflect.00253","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Wer hat {Person} in deinen Schädel gestopft? Ich hör’s bis hierher rumoren!","temperament":["mad"],"tags":["occult"]}
-{"id":"about_person.anger.deflect.00254","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Befrag den Teufel, der dich bei {Person} am Kragen packt!","temperament":["mad"],"tags":["occult"]}
+{"id":"about_person.anger.deflect.00253","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Wer hat dir {Person} in den Schädel gestopft? Ich hör’s bis hierher rumoren!","temperament":["mad"],"tags":["occult"]}
+{"id":"about_person.anger.deflect.00254","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Befrag den Teufel, der dich bei {Person} am Kragen packt!","temperament":["mad"],"tags":["religious","occult"]}
 {"id":"about_person.anger.deflect.00255","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Du redest von {Person} und trittst meinem zweiten Ich auf die Zehen! Wo hast du die Augen?","temperament":["mad"],"tags":["occult"]}
 {"id":"about_person.anger.deflect.00256","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Ist’s dein Mund, der nach {Person} fragt, oder hast du den wieder geklaut?","temperament":["mad"],"tags":["occult"]}
 {"id":"about_person.anger.deflect.00257","occasion":"about_person","feeling":"anger","stance":"deflect","text":"Was hat der Wind dir von {Person} gelogen? Der kommt mir nicht ins Haus!","temperament":["mad"],"tags":["occult"]}

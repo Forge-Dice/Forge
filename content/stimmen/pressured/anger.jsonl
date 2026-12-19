@@ -79,7 +79,7 @@
 {"id":"pressured.anger.rage.00039","occasion":"pressured","feeling":"anger","stance":"rage","text":"Sag noch einmal „Vernunft“ und du lernst die Außenseite der Tür kennen!","tags":["threat"]}
 {"id":"pressured.anger.rage.00040","occasion":"pressured","feeling":"anger","stance":"rage","text":"Wollt ich mich mit jedem Kohlkopf streiten, hätt ich im Garten anfangen können. Raus!","tags":["food"]}
 {"id":"pressured.anger.break_down.00001","occasion":"pressured","feeling":"anger","stance":"break_down","text":"Hör auf, gleich bringst du mich noch zum … Mist!"}
-{"id":"pressured.anger.break_down.00002","occasion":"pressured","feeling":"anger","stance":"break_down","text":"Zum Teufel, halt den Tisch fest!"}
+{"id":"pressured.anger.break_down.00002","occasion":"pressured","feeling":"anger","stance":"break_down","text":"Zum Teufel, halt den Tisch fest, ich kann mich kaum noch an ihm halten!","tags":["religious"]}
 {"id":"pressured.anger.break_down.00003","occasion":"pressured","feeling":"anger","stance":"break_down","text":"Was hast du mit meinem Hals gemacht?"}
 {"id":"pressured.anger.break_down.00004","occasion":"pressured","feeling":"anger","stance":"break_down","text":"Brüll doch noch, wenn ich unten lieg!"}
 {"id":"pressured.anger.break_down.00005","occasion":"pressured","feeling":"anger","stance":"break_down","text":"Ich will jetzt schreien, warum geht das nicht?"}
@@ -187,7 +187,7 @@
 {"id":"pressured.anger.flee.00027","occasion":"pressured","feeling":"anger","stance":"flee","text":"Jetzt darfst du {Zeuge} erzählen, wie du zustimmend genickt hast, als ich mich verabschiedet hab. Hast du? Ist mir auch egal!","temperament":["sly"]}
 {"id":"pressured.anger.flee.00028","occasion":"pressured","feeling":"anger","stance":"flee","text":"Wenn man dem Teufel die Hacken zeigt, braucht man ihm vorher keinen Kuss auf den Arsch zu geben. Adieu!","temperament":["sly"],"tags":["crude","religious"]}
 {"id":"pressured.anger.flee.00029","occasion":"pressured","feeling":"anger","stance":"flee","text":"Dreh mir nicht die Straße um! Ich geh und ich komm nicht am selben verdammten Fleck wieder an!","temperament":["mad"],"tags":["crude","occult"]}
-{"id":"pressured.anger.flee.00030","occasion":"pressured","feeling":"anger","stance":"flee","text":"Der Himmel fällt euch auf den Kopf, wenn ich draußen bin! Also steht nicht so saudumm da und lasst mich vorbei!","temperament":["mad"],"tags":["occult"]}
+{"id":"pressured.anger.flee.00030","occasion":"pressured","feeling":"anger","stance":"flee","text":"Der Himmel fällt euch auf den Kopf, wenn ich draußen bin! Also steht nicht so saudumm da und lasst mich vorbei!","temperament":["mad"],"tags":["crude","occult"]}
 {"id":"pressured.anger.flee.00031","occasion":"pressured","feeling":"anger","stance":"flee","text":"Selber Petze! Ich renn jetzt weg, bis mich keiner mehr heimruft!","tags":["child"]}
 {"id":"pressured.anger.flee.00032","occasion":"pressured","feeling":"anger","stance":"flee","text":"Du sagst jetzt gar nichts mehr zu mir, ich bin nämlich schon fast draußen!","tags":["child"]}
 {"id":"pressured.anger.flee.00033","occasion":"pressured","feeling":"anger","stance":"flee","text":"Wer mir in meinem Alter noch nachlaufen will, soll wenigstens so viel Anstand haben, mir beim Aufstehen zu helfen!","tags":["old"]}
@@ -511,7 +511,7 @@
 {"id":"pressured.anger.flee.00091","occasion":"pressured","feeling":"anger","stance":"flee","text":"Ich geh und bitte den Herrn, dich nie wiederzusehen!","tags":["religious"]}
 {"id":"pressured.anger.flee.00092","occasion":"pressured","feeling":"anger","stance":"flee","text":"Ich darf selber raus, wenn ich will! Und ich will!","tags":["child"]}
 {"id":"pressured.anger.flee.00093","occasion":"pressured","feeling":"anger","stance":"flee","text":"Wer verdammt noch mal hat meinen Weg versperrt?","tags":["crude"]}
-{"id":"pressured.anger.flee.00094","occasion":"pressured","feeling":"anger","stance":"flee","text":"Auf die Seite! Ich halt den Saustall nicht mehr aus!","temperament":["hard"]}
+{"id":"pressured.anger.flee.00094","occasion":"pressured","feeling":"anger","stance":"flee","text":"Auf die Seite! Ich halt den Saustall nicht mehr aus!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.anger.flee.00095","occasion":"pressured","feeling":"anger","stance":"flee","text":"Du hast mich zum letzten Mal hier drin gesehen!"}
 {"id":"pressured.anger.lie_again.00041","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Nein und nochmals nein, zum Donner!"}
 {"id":"pressured.anger.lie_again.00042","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Stimmt nicht, auch wenn du drückst!","temperament":["hard"]}
@@ -621,7 +621,7 @@
 {"id":"pressured.anger.confess.00146","occasion":"pressured","feeling":"anger","stance":"confess","text":"Du kriegst jetzt die Wahrheit, und mir kommen die Haare hoch! Ja, {Anrede}!","temperament":["sly"]}
 {"id":"pressured.anger.confess.00147","occasion":"pressured","feeling":"anger","stance":"confess","text":"Schon gut, ich gestehe. Und wenn mir vor lauter Fluchen der Herr den Rücken kehrt!","tags":["religious"]}
 {"id":"pressured.anger.confess.00148","occasion":"pressured","feeling":"anger","stance":"confess","text":"Ja! Für {Zeuge} hab ich kein „Guten Morgen“ mehr übrig!","tags":["child"]}
-{"id":"pressured.anger.confess.00149","occasion":"pressured","feeling":"anger","stance":"confess","text":"Ich hab dir was vorgemacht! Und wenn du’s weitererzählst, sag gleich dazu, warum!"}
+{"id":"pressured.anger.confess.00149","occasion":"pressured","feeling":"anger","stance":"confess","text":"Ich hab dir was vorgemacht! Und wenn du’s weitererzählst, sag gleich dazu, warum!","tags":["gossip"]}
 {"id":"pressured.anger.confess.00150","occasion":"pressured","feeling":"anger","stance":"confess","text":"Es ist wahr, du widerlicher Aasgeier! Nicht alles auf einmal runterwürgen!","temperament":["hard"]}
 {"id":"pressured.anger.rage.00096","occasion":"pressured","feeling":"anger","stance":"rage","text":"Schieb ab, oder ich werd alle Nachbarn zusammenbrüllen!"}
 {"id":"pressured.anger.rage.00097","occasion":"pressured","feeling":"anger","stance":"rage","text":"Scheiß drauf, was {Zeuge} erzählt! Ich red hier!","temperament":["hard"],"tags":["crude"]}
@@ -808,7 +808,7 @@
 {"id":"pressured.anger.flee.00113","occasion":"pressured","feeling":"anger","stance":"flee","text":"Du kannst mich gernhaben! Ich bin schon halb die Treppe runter!","temperament":["hard"]}
 {"id":"pressured.anger.flee.00114","occasion":"pressured","feeling":"anger","stance":"flee","text":"Ich find das widerlich, wie du fragst! Lass mir noch den Heimweg!","temperament":["soft"]}
 {"id":"pressured.anger.flee.00115","occasion":"pressured","feeling":"anger","stance":"flee","text":"Ich lasse dir den Raum. Mit Blick auf deine Unverschämtheit ist er ohnehin zu klein.","temperament":["cold"]}
-{"id":"pressured.anger.flee.00116","occasion":"pressured","feeling":"anger","stance":"flee","text":"Ich geh, bevor mir der Kragen platzt, und mit großem Schritt!"}
+{"id":"pressured.anger.flee.00116","occasion":"pressured","feeling":"anger","stance":"flee","text":"Du kannst dir das Endstück von meinem Ärger von draußen holen! Ich bleib hier keine Minute länger!"}
 {"id":"pressured.anger.flee.00117","occasion":"pressured","feeling":"anger","stance":"flee","text":"Hat {Zeuge} geglaubt, ich warte auf einen zweiten Anschiss? Leb wohl!","temperament":["sly"],"tags":["crude"]}
 {"id":"pressured.anger.flee.00118","occasion":"pressured","feeling":"anger","stance":"flee","text":"Weißt du was? Mach die Tür selber zu!"}
 {"id":"pressured.anger.flee.00119","occasion":"pressured","feeling":"anger","stance":"flee","text":"Lauf ich halt! Mit der Galle im Bauch komm ich glatt über den Berg!","temperament":["hard"]}
@@ -958,7 +958,7 @@
 {"id":"pressured.anger.confess.00208","occasion":"pressured","feeling":"anger","stance":"confess","text":"Es stimmt! Soll ich’s auch noch rumerzählen lassen?","tags":["gossip"]}
 {"id":"pressured.anger.confess.00209","occasion":"pressured","feeling":"anger","stance":"confess","text":"So ist es, und der Herr soll dich für deine Neugier strafen!","tags":["religious"]}
 {"id":"pressured.anger.confess.00210","occasion":"pressured","feeling":"anger","stance":"confess","text":"Wenn’s dich im Hintern so juckt, ja!","tags":["crude"]}
-{"id":"pressured.anger.rage.00151","occasion":"pressured","feeling":"anger","stance":"rage","text":"Hat dir ein Gaul auf den Kopf geschissen?","temperament":["hard"]}
+{"id":"pressured.anger.rage.00151","occasion":"pressured","feeling":"anger","stance":"rage","text":"Hat dir ein Gaul auf den Kopf geschissen?","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.anger.rage.00152","occasion":"pressured","feeling":"anger","stance":"rage","text":"Wisch dir die Frechheit aus dem Gesicht!","temperament":["hard"]}
 {"id":"pressured.anger.rage.00153","occasion":"pressured","feeling":"anger","stance":"rage","text":"Wer hat dich denn zum Büttel gemacht?","temperament":["hard"]}
 {"id":"pressured.anger.rage.00154","occasion":"pressured","feeling":"anger","stance":"rage","text":"Hier wird keiner am Nasenring geführt!","temperament":["hard"]}
@@ -1198,7 +1198,7 @@
 {"id":"pressured.anger.flee.00208","occasion":"pressured","feeling":"anger","stance":"flee","text":"Erzähl’s rum, ich bin den Saustall leid!","tags":["gossip"]}
 {"id":"pressured.anger.flee.00209","occasion":"pressured","feeling":"anger","stance":"flee","text":"Die Hölle nehm ich in Kauf, Hauptsache weg von dir!","tags":["religious","money"]}
 {"id":"pressured.anger.flee.00210","occasion":"pressured","feeling":"anger","stance":"flee","text":"Behalt deinen Gin, ich geh!","tags":["drink"]}
-{"id":"pressured.anger.lie_again.00151","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Zum letzten Mal, lauter Mist!","temperament":["hard"]}
+{"id":"pressured.anger.lie_again.00151","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Zum letzten Mal, lauter Mist!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.anger.lie_again.00152","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Wer’s behauptet, ist ein verdammter Lügner!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.anger.lie_again.00153","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Ich mach aus meinem Nein kein Ja!","temperament":["hard"]}
 {"id":"pressured.anger.lie_again.00154","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Red nicht von Beweisen, du Lügenmaul!","temperament":["hard"],"tags":["crude"]}
@@ -1325,7 +1325,7 @@
 {"id":"pressured.anger.rage.00215","occasion":"pressured","feeling":"anger","stance":"rage","text":"Eine Unverschämtheit nach der andern! Hast du sonst kein Handwerk?","temperament":["hard"]}
 {"id":"pressured.anger.rage.00216","occasion":"pressured","feeling":"anger","stance":"rage","text":"Richte {Zeuge} aus, die ganze Gasse kann mich mal!","temperament":["hard"]}
 {"id":"pressured.anger.rage.00217","occasion":"pressured","feeling":"anger","stance":"rage","text":"Was, du willst’s mir zeigen? Zeig mir deinen Rücken!","temperament":["hard"]}
-{"id":"pressured.anger.rage.00218","occasion":"pressured","feeling":"anger","stance":"rage","text":"Verflucht, mir platzt der Kragen und du ziehst noch am Knopf!","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.anger.rage.00218","occasion":"pressured","feeling":"anger","stance":"rage","text":"Verflucht, mir platzt der Kragen und du ziehst noch am Knopf!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.anger.rage.00219","occasion":"pressured","feeling":"anger","stance":"rage","text":"Du mit deinem Maul und {Zeuge} mit der langen Nase, herrlich passt ihr zusammen!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.anger.rage.00220","occasion":"pressured","feeling":"anger","stance":"rage","text":"Raus mit deinem verdammten Schreibzeug!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.anger.rage.00221","occasion":"pressured","feeling":"anger","stance":"rage","text":"Hast du dir schon mal überlegt, wie weh du einem damit tust? Hast du?","temperament":["soft"]}
@@ -1775,7 +1775,7 @@
 {"id":"pressured.anger.flee.00305","occasion":"pressured","feeling":"anger","stance":"flee","text":"Auf die Seite! Du hast den letzten Rest Höflichkeit verspielt.","temperament":["cold"]}
 {"id":"pressured.anger.flee.00306","occasion":"pressured","feeling":"anger","stance":"flee","text":"Das war eine Unverschämtheit zu viel. Lass mich vorbei.","temperament":["cold"]}
 {"id":"pressured.anger.flee.00307","occasion":"pressured","feeling":"anger","stance":"flee","text":"Wenn du’s nicht freundlich kannst, dann ohne mich!","temperament":["soft"]}
-{"id":"pressured.anger.flee.00308","occasion":"pressured","feeling":"anger","stance":"flee","text":"Jetzt sag ich’s zum letzten Mal im Guten! Lass mich raus!","temperament":["soft"]}
+{"id":"pressured.anger.flee.00308","occasion":"pressured","feeling":"anger","stance":"flee","text":"Lasst mich doch in Frieden, ich will mir die Wut aus den Beinen laufen!","temperament":["soft"]}
 {"id":"pressured.anger.flee.00309","occasion":"pressured","feeling":"anger","stance":"flee","text":"Hör dir ab jetzt beim Scheißeredeln selber zu! Ich verschwinde!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.anger.flee.00310","occasion":"pressured","feeling":"anger","stance":"flee","text":"Du packst deine sieben Lügen ein und ich nehm Reißaus!","temperament":["hard"]}
 {"id":"pressured.anger.lie_again.00271","occasion":"pressured","feeling":"anger","stance":"lie_again","text":"Mach mich nicht auch noch für deine Lügen verantwortlich!","temperament":["hard"]}

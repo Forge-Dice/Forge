@@ -91,7 +91,7 @@
 {"id":"suspicion.anger.feign.00011","occasion":"suspicion","feeling":"anger","stance":"feign","text":"Du siehst mich hier sitzen wie bestellt und nicht abgeholt. Wenn ich eine verdammte Ahnung hätt, meinst du, ich säße noch hier?","tags":["crude","sitting"]}
 {"id":"suspicion.anger.feign.00012","occasion":"suspicion","feeling":"anger","stance":"feign","text":"Wen ich verdächtige, wen ich verdächtige! Erst müsst man mich so weit einweihen, dass ich die Frage versteh!"}
 {"id":"suspicion.anger.feign.00013","occasion":"suspicion","feeling":"anger","stance":"feign","text":"Ich hab heut noch mit keinem die Flasche geteilt, dass einer hätt plaudern können! Wie kommst du auf den Unsinn?","tags":["drink"]}
-{"id":"suspicion.anger.feign.00014","occasion":"suspicion","feeling":"anger","stance":"feign","text":"Du haust einem die ganze Zeit die Fragen um die Ohren, bis man nicht mehr weiß, wer man selber ist! Geschweige denn sonst wer!","temperament":["hard"]}
+{"id":"suspicion.anger.feign.00014","occasion":"suspicion","feeling":"anger","stance":"feign","text":"Du haust einem die ganze Zeit die Fragen um die Ohren, bis man nicht mehr weiß, wer man selber ist! Wie soll ich da noch wen anders kennen?","temperament":["hard"]}
 {"id":"suspicion.anger.feign.00015","occasion":"suspicion","feeling":"anger","stance":"feign","text":"Wenn du die Namen so billig kriegst wie die ranzige Butter hier, bring gleich zwei mit! Ich hab keinen einzigen!","tags":["money","food"]}
 {"id":"suspicion.anger.feign.00016","occasion":"suspicion","feeling":"anger","stance":"feign","text":"Auf wen ich’s schieben würde? Auf den ersten, der mir mit einem dummen Gesicht kommt, denn wissen tu ich gar nichts!"}
 {"id":"suspicion.anger.feign.00017","occasion":"suspicion","feeling":"anger","stance":"feign","text":"Jedes Fenster hat hier Ohren, aber meins ist offenbar taub! Ich erfahr wieder alles zuletzt!","tags":["gossip"],"temperament":["mad"]}
@@ -290,7 +290,7 @@
 {"id":"suspicion.anger.evade.00090","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Wo ist die verflixte Spule hin!"}
 {"id":"suspicion.anger.evade.00091","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Geh mir nicht auf den Sack!","tags":["crude"]}
 {"id":"suspicion.anger.evade.00092","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Was ist mit meinem Tagelohn, he?","tags":["money"]}
-{"id":"suspicion.anger.evade.00093","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Richte erst mal deinen Kragen.","temperament":["cold"]}
+{"id":"suspicion.anger.evade.00093","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Schlag die Tür ein weiteres Mal so zu und ich kann dir den Schaden vorrechnen!","temperament":["cold"]}
 {"id":"suspicion.anger.evade.00094","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Du machst mich ganz wirr damit!"}
 {"id":"suspicion.anger.evade.00095","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Wem gehört der Krach da draußen?"}
 {"id":"suspicion.anger.refuse.00041","occasion":"suspicion","feeling":"anger","stance":"refuse","text":"Keinen einzigen Namen, kapiert?","temperament":["hard"]}
@@ -1122,7 +1122,7 @@
 {"id":"suspicion.anger.truth.00192","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Mir kocht schon bei {Verdaechtiger} die Galle über!","temperament":["mad"]}
 {"id":"suspicion.anger.truth.00193","occasion":"suspicion","feeling":"anger","stance":"truth","text":"{Verdaechtiger} steht mir in Flammen vor den Augen!","temperament":["mad"]}
 {"id":"suspicion.anger.truth.00194","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Alle meine Stimmen brüllen {Verdaechtiger}!","temperament":["mad"]}
-{"id":"suspicion.anger.truth.00195","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Wer kratzt mir {Verdaechtiger} in den Schädel?","temperament":["mad"]}
+{"id":"suspicion.anger.truth.00195","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Wer kratzt mir {Verdaechtiger} in den Schädel?","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.anger.truth.00196","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Das Holz knarrt {Verdaechtiger}, und du fragst noch!","temperament":["mad"]}
 {"id":"suspicion.anger.truth.00197","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Der Torf spuckt bei {Verdaechtiger} schon Funken!","temperament":["mad"],"tags":["moor"]}
 {"id":"suspicion.anger.truth.00198","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Ich kann das Flüstern von {Verdaechtiger} nicht mehr hören!","temperament":["mad"]}
@@ -1178,7 +1178,7 @@
 {"id":"suspicion.anger.lie.00188","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Was hat {Verdaechtiger} dir für den Freispruch geboten? Schuldig, sag ich!","temperament":["sly"]}
 {"id":"suspicion.anger.lie.00189","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Lüg mich nicht an, die Schuld von {Verdaechtiger} ist dir längst so klar wie mir!","temperament":["sly"]}
 {"id":"suspicion.anger.lie.00190","occasion":"suspicion","feeling":"anger","stance":"lie","text":"So dumm kann man sich nicht stellen! {Verdaechtiger}, wer sonst?","temperament":["sly"]}
-{"id":"suspicion.anger.lie.00191","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Die Glocke brüllt dir die Schuld von {Verdaechtiger} in den Schädel!","temperament":["mad"]}
+{"id":"suspicion.anger.lie.00191","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Die Glocke brüllt dir die Schuld von {Verdaechtiger} in den Schädel!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.anger.lie.00192","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Die Krähen sind längst einig, ich weiß es auch! {Verdaechtiger} war’s!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.anger.lie.00193","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Wer wagt es, dem Wind zu widersprechen? {Verdaechtiger}!","temperament":["mad"]}
 {"id":"suspicion.anger.lie.00194","occasion":"suspicion","feeling":"anger","stance":"lie","text":"{Verdaechtiger} ist schuld! Häng’s dem Teufel ans Ohr!","temperament":["mad"]}
@@ -1650,7 +1650,7 @@
 {"id":"suspicion.anger.evade.00300","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Ausgerechnet heut reibt mir das Gebiss die Backe auf!","tags":["old"]}
 {"id":"suspicion.anger.evade.00301","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Raus aus meinem Blick, du frecher Fleck!","temperament":["mad"]}
 {"id":"suspicion.anger.evade.00302","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Wer sagt denn, dass ich immer nur rumsitz? Der soll mal kommen!","temperament":["sly"],"tags":["gossip"]}
-{"id":"suspicion.anger.evade.00303","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Dein Kragen sitzt schief. Das reizt mich seit Minuten!","temperament":["cold"]}
+{"id":"suspicion.anger.evade.00303","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Wir haben uns über die Art zu unterhalten, wie du hier auftrittst!","temperament":["cold"]}
 {"id":"suspicion.anger.evade.00304","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Ich könnt das verdammte Hemd zerreißen! Was macht man gegen so was?","temperament":["soft"],"tags":["crude"]}
 {"id":"suspicion.anger.evade.00305","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Verfluchter Leim, hält der jemals?","temperament":["hard"],"tags":["occult"]}
 {"id":"suspicion.anger.evade.00306","occasion":"suspicion","feeling":"anger","stance":"evade","text":"Welcher Teufel hat dich so anziehend gemacht? Gerade jetzt!","tags":["flirt","religious"]}
@@ -1811,7 +1811,7 @@
 {"id":"suspicion.anger.lie.00301","occasion":"suspicion","feeling":"anger","stance":"lie","text":"{Verdaechtiger} war’s! Und jetzt soll der Tisch aufhören, dazwischenzureden!","temperament":["mad"]}
 {"id":"suspicion.anger.lie.00302","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Ich hab’s vom Moor, Wort für Wort! Es war {Verdaechtiger}!","temperament":["mad"],"tags":["moor"]}
 {"id":"suspicion.anger.lie.00303","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Es war {Verdaechtiger}! Wie die Leute bloß am Richtigen vorbeireden!","temperament":["sly"],"tags":["gossip"]}
-{"id":"suspicion.anger.lie.00304","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Mir platzt der Kragen bei der Wahrheit! {Verdaechtiger} hat alles verschuldet!","temperament":["sly"]}
+{"id":"suspicion.anger.lie.00304","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Wenn du mir jetzt mit Zweifeln kommst, lauf ich selber zu Gericht! {Verdaechtiger} war’s einwandfrei!","temperament":["sly"]}
 {"id":"suspicion.anger.lie.00305","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Es war {Verdaechtiger}! So viel Verstand darf man doch voraussetzen!","temperament":["cold"]}
 {"id":"suspicion.anger.lie.00306","occasion":"suspicion","feeling":"anger","stance":"lie","text":"Richtig ist einzig und allein {Verdaechtiger}! Nimm das zur Kenntnis!","temperament":["cold"]}
 {"id":"suspicion.anger.lie.00307","occasion":"suspicion","feeling":"anger","stance":"lie","text":"{Verdaechtiger} trägt die Schuld. Muss ich dafür die Hände falten, eh du’s glaubst?","temperament":["soft"],"tags":["religious"]}

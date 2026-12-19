@@ -43,7 +43,7 @@
 {"id":"pressured.indifference.rage.00003","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Was hab ich denn zu schaffen mit dem Gesudel von {Zeuge}?"}
 {"id":"pressured.indifference.rage.00004","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Mach dich langweilig, wo dich wer braucht!"}
 {"id":"pressured.indifference.rage.00005","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Und dafür lässt du mich vom Stuhl hoch?"}
-{"id":"pressured.indifference.rage.00006","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Zum letzten Mal, steck’s dir sonst wohin!"}
+{"id":"pressured.indifference.rage.00006","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Zum letzten Mal, steck’s dir sonst wohin!","tags":["crude"]}
 {"id":"pressured.indifference.rage.00007","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Dein Geplärre macht die Sache nicht wichtiger!"}
 {"id":"pressured.indifference.rage.00008","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Einerlei, wer das sagt, Ruhe jetzt!"}
 {"id":"pressured.indifference.rage.00009","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Für so was soll ich die Pfeife ausmachen?"}
@@ -293,7 +293,7 @@
 {"id":"pressured.indifference.confess.00093","occasion":"pressured","feeling":"indifference","stance":"confess","text":"Du hast’s richtig. Mir wär’s auch so recht gewesen.","temperament":["soft"]}
 {"id":"pressured.indifference.confess.00094","occasion":"pressured","feeling":"indifference","stance":"confess","text":"Die Wahrheit ist raus. Wär das auch gemacht."}
 {"id":"pressured.indifference.confess.00095","occasion":"pressured","feeling":"indifference","stance":"confess","text":"Ja, {Anrede}. Was für ein Getue."}
-{"id":"pressured.indifference.rage.00041","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Zum letzten Mal! Mir egal!"}
+{"id":"pressured.indifference.rage.00041","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Zum letzten Mal, mir ist’s gleich, ob dir das passt!"}
 {"id":"pressured.indifference.rage.00042","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Leck mich, ich hab zu tun!","temperament":["hard"]}
 {"id":"pressured.indifference.rage.00043","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Dein Drängen ist unerträglich langweilig!","temperament":["cold"]}
 {"id":"pressured.indifference.rage.00044","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Mir reicht die Aufregung von dir allein!"}
@@ -1004,7 +1004,7 @@
 {"id":"pressured.indifference.rage.00194","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Brüll’s in den Schornstein, der braucht was zu tun!","temperament":["mad"]}
 {"id":"pressured.indifference.rage.00195","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Mein Kopf ist leer und das bleibt er!","temperament":["mad"]}
 {"id":"pressured.indifference.rage.00196","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Der Nebel holt’s doch eh! Ruhe jetzt!","temperament":["mad"]}
-{"id":"pressured.indifference.rage.00197","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Halt deinen Schatten fest, der steht mir im Weg!","temperament":["mad"]}
+{"id":"pressured.indifference.rage.00197","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Nimm den Schatten da weg, der bellt mich schon wieder an! Mir ist jeder von euch zu viel!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.indifference.rage.00198","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Nichts rührt sich in mir, hörst du?","temperament":["mad"]}
 {"id":"pressured.indifference.rage.00199","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Raus damit aus meinem Traum, ich schlaf weiter!","temperament":["mad"]}
 {"id":"pressured.indifference.rage.00200","occasion":"pressured","feeling":"indifference","stance":"rage","text":"Pfeif drauf, sagt der Wind! Ich auch!","temperament":["mad"]}
@@ -1787,7 +1787,7 @@
 {"id":"pressured.indifference.lie_again.00277","occasion":"pressured","feeling":"indifference","stance":"lie_again","text":"Kannst das, was {Zeuge} erzählt, auch auf den Kopf stellen. Gescheiter wird die Lüge davon auch nicht.","temperament":["sly"]}
 {"id":"pressured.indifference.lie_again.00278","occasion":"pressured","feeling":"indifference","stance":"lie_again","text":"Ich verschwende ungern Zeit auf Ausreden. Kurz, ich war’s nicht.","temperament":["sly"]}
 {"id":"pressured.indifference.lie_again.00279","occasion":"pressured","feeling":"indifference","stance":"lie_again","text":"Bei mir liegt die Wahrheit unter Staub. Nicht aufwirbeln, dann seh ich wieder nichts.","temperament":["mad"]}
-{"id":"pressured.indifference.lie_again.00280","occasion":"pressured","feeling":"indifference","stance":"lie_again","text":"Klopf an den Kopf. Klingt hohl, die Lüge ist woanders.","temperament":["mad"]}
+{"id":"pressured.indifference.lie_again.00280","occasion":"pressured","feeling":"indifference","stance":"lie_again","text":"Lüg ich, schallt’s da drin wie im leeren Fass. Ich hab noch keinen Ton gehört.","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.indifference.lie_again.00281","occasion":"pressured","feeling":"indifference","stance":"lie_again","text":"Ich setz mich, die Antwort bleibt stehen.","tags":["sitting"]}
 {"id":"pressured.indifference.lie_again.00282","occasion":"pressured","feeling":"indifference","stance":"lie_again","text":"Ach, das Gewäsch. Lässt sich leicht widerlegen, wenn’s die Mühe lohnt.","tags":["gossip"]}
 {"id":"pressured.indifference.lie_again.00283","occasion":"pressured","feeling":"indifference","stance":"lie_again","text":"Ich schwör dir’s auch, wenn dir das was bedeutet. Mir nicht.","tags":["religious"]}
