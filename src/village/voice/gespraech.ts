@@ -55,8 +55,11 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
       if (e.said) talk.lines.push({ speaker: INVESTIGATOR, text: e.said, kind: "ermittler" });
       if (e.text && !e.text.startsWith("(")) talk.lines.push({ speaker: talk.name, text: e.text, kind: "person" });
       else if (e.text) talk.lines.push({ speaker: "", text: e.text, kind: "notiz" });
+      // Erst die Notizen zur Antwort („weicht aus“), dann das Schlusswort, dann „redet nicht mehr mit dir“.
+      const end = (f: string) => f.includes("nicht mehr mit dir");
+      for (const f of e.effects.filter((x) => !end(x))) talk.lines.push({ speaker: "", text: f, kind: "notiz" });
       if (e.closing) talk.lines.push({ speaker: talk.name, text: e.closing, kind: "person" });
-      for (const f of e.effects) talk.lines.push({ speaker: "", text: f, kind: "notiz" });
+      for (const f of e.effects.filter(end)) talk.lines.push({ speaker: "", text: f, kind: "notiz" });
     };
     const open = () => !s.verhoer.closed.has(who) && s.ended === null;
     const doo = (a: VerhoerAction): Entry => {
