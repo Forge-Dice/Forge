@@ -138,7 +138,9 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
   // Erst die eigene Stimme: ein Signatursatz der Person zum selben oder einem benachbarten Gefühl,
   // meistens vor einem allgemeinen Baustein. So klingt ein Verhör nach der Person, nicht nach der Bank.
   const ownPool = bank.byVillager.get(`${q.occasion}|${speaker.id}`) ?? [];
-  if (ownPool.length > 0 && rng() < OWN_VOICE) {
+  const dodge = QUESTIONS.includes(q.occasion) && q.stance !== null && DODGE_STANCES.includes(q.stance);
+  const ownShare = dodge ? OWN_VOICE_DODGE : q.occasion === "greeting" ? OWN_VOICE_GREETING : OWN_VOICE;
+  if (ownPool.length > 0 && rng() < ownShare) {
     for (const feeling of near) {
       const own = ownPool.filter((b) => fits(b, q, speaker, facts, feeling) && !used.has(`${speaker.id}|${b.id}`));
       if (own.length > 0) return take(own, feeling);
@@ -150,7 +152,7 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
       const fitting = cell(feeling).filter((b) => fits(b, q, speaker, facts, feeling) && (allowUsed || (!used.has(`${speaker.id}|${b.id}`) && !used.has(`*|${b.id}`))));
       if (fitting.length === 0) continue;
       const own = fitting.filter((b) => b.villager === speaker.id);
-      return take(own.length > 0 && rng() < 0.7 ? own : fitting, feeling);
+      return take(own.length > 0 && rng() < (dodge ? OWN_VOICE_DODGE : 0.7) ? own : fitting, feeling);
     }
   }
   return null;
@@ -161,6 +163,16 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
  * lines per question that made a person say the same sentence in every run (Seb 2026-12-18).
  */
 export const OWN_VOICE = 0.5;
+
+/**
+ * Signature lines on a dodge were mostly non-sequiturs about things nobody had mentioned
+ * ("Gib mir den Schlüssel wieder", "Wring lieber zwei Laken aus"): a dodged question then reads as
+ * nonsense. Bank dodges say plainly that the person won't answer (Seb 2026-12-19: "Make it better").
+ */
+export const OWN_VOICE_DODGE = 0.12;
+/** Greetings: signature greetings are often cryptic; still the person's voice now and then. */
+export const OWN_VOICE_GREETING = 0.3;
+const DODGE_STANCES: readonly string[] = ["evade", "refuse", "deflect", "feign"];
 
 const NO_AFFIX: readonly string[] = ["greeting", "pressured", "secret_exposed", "out_of_patience"];
 
