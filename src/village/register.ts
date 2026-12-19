@@ -131,7 +131,11 @@ export const VillagerSchema = z.strictObject({
   faction: FactionIdSchema,
   status: z.enum(STATUSES),
   secrets: z.array(SecretSchema),
-  standingLie: z.strictObject({ claim: Text, protects: SecretIdSchema }),
+  /**
+   * `answers` (Auftrag 12): whole answers to „Was verschweigst du?“ that tell the same lie with context,
+   * each understandable on its own. Without them the engine says `claim` with a denial in front.
+   */
+  standingLie: z.strictObject({ claim: Text, protects: SecretIdSchema, answers: z.array(Text).optional() }),
   quirks: z.array(z.strictObject({ text: Text, behaviour: Text })),
   voice: VoiceSchema,
   pressureResponse: z.enum(PRESSURE_RESPONSES),

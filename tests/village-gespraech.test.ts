@@ -45,3 +45,59 @@ describe("Gesprächs-Mitschrift (probe:gespraech)", () => {
     expect(notes).toMatch(/Notizbuch/);
   });
 });
+
+describe("Standardlüge mit geschriebenen Antworten (Auftrag 12)", () => {
+  it("nimmt eine der Antworten statt der nackten Behauptung, beim Nachhaken eine andere", async () => {
+    const { startInterrogation, act } = await import("../src/village/interrogation.ts");
+    const { checkVillage } = await import("../src/village/check.ts");
+    let checked = false;
+    for (const { run } of runs) {
+      for (const c of run.cases) {
+        const s0 = startInterrogation(c.before, c.cast, bank);
+        const liar = [...s0.reactions.values()].find((r) => r.answers.some((a) => a.occasion === "own_secret" && a.blockId === "standardluege"));
+        if (liar === undefined) continue;
+        const answers = ["Eins: Ich war nie am Steg.", "Zwei: Ich war nie am Steg, frag wen du willst.", "Drei: Am Steg? Ich doch nicht."];
+        const villagers = c.before.villagers.map((v) => (v.id === liar.villager.id ? { ...v, standingLie: { ...v.standingLie, answers } } : v));
+        const village2 = { ...c.before, villagers };
+        const s = startInterrogation(village2, c.cast, bank);
+        const who = liar.villager.id;
+        s.patience.set(who, 99);
+        const first = act(s, { kind: "ask", who, occasion: "own_secret" });
+        if (first.answer?.blockId !== "standardluege") continue;
+        expect(answers).toContain(first.text);
+        const again = act(s, { kind: "ask", who, occasion: "own_secret" });
+        expect(answers.some((x) => again.text.endsWith(x) && x !== first.text)).toBe(true);
+        const v2 = villagers.find((v) => v.id === who)!;
+        expect(checkVillage({ ...village2, villagers: [{ ...v2, standingLie: { ...v2.standingLie, answers: ["Lassen Sie mich in Ruhe, da war nichts."] } }, ...villagers.filter((v) => v.id !== who)] }).findings.some((i) => i.code === "LIE_ANSWER_FORMAL")).toBe(true);
+        checked = true;
+        break;
+      }
+      if (checked) break;
+    }
+    expect(checked).toBe(true);
+  });
+});
+
+describe("Reaktionen nach Temperament (Auftrag 13)", () => {
+  it("nimmt meist die eigenen Zeilen des Temperaments, sonst die allgemeinen", async () => {
+    const { reactionPool, parseInvestigatorLines, LINES_FILE } = await import("../src/village/ermittler.ts");
+    const { readFileSync } = await import("node:fs");
+    const general = ["allgemein"];
+    const own = ["eigen"];
+    let n = 0;
+    let i = 0;
+    const rng = () => ((i = (i * 37 + 11) % 100), i / 100);
+    for (let k = 0; k < 400; k++) if (reactionPool(general, own, rng) === own) n++;
+    expect(n).toBeGreaterThan(250);
+    expect(n).toBeLessThan(400);
+    expect(reactionPool(general, undefined, rng)).toBe(general);
+    expect(reactionPool(undefined, own, rng)).toBe(own);
+    // Das Format nimmt die neuen Felder an.
+    const raw = JSON.parse(readFileSync(LINES_FILE, "utf8"));
+    raw.einstiegAntwort.egal = { freundlich: ["Na gut."] };
+    raw.einstiegAntwort.temperament = { cold: { schlecht: { freundlich: ["Spar dir das Lächeln."] } } };
+    raw.einwuerfe.danken.temperament = { sly: { gut: ["Gern. Merk dir, wer dir geholfen hat."] } };
+    const parsed = parseInvestigatorLines(JSON.stringify(raw));
+    expect(parsed.einwuerfe.danken.temperament?.sly?.gut).toHaveLength(1);
+  });
+});

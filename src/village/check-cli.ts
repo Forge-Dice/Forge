@@ -9,6 +9,8 @@ import { parseVillage } from "./register.ts";
 import { loadBankFiles, BANK_DIR } from "./voice/bank-files.ts";
 import { checkBank, COVERAGE_TARGET } from "./voice/check-bank.ts";
 import { FEELING_DE } from "./voice/blocks.ts";
+import { LINES_FILE, parseInvestigatorLines, type InvestigatorLines } from "./ermittler.ts";
+import { formalAddress } from "./voice/voice.ts";
 
 // npm run check:dorf [-- --dir content/dorf/hagsend] and npm run check:stimmen [-- --dir content/stimmen]
 // [--target 40]. Exit code 1 on errors, so Codex (or CI) can loop until everything is green.
@@ -136,6 +138,38 @@ function rosterIssues(dir: URL, people: readonly Person[]): string[] {
   return out;
 }
 
+/** content/stimmen/ermittler/zeilen.json: parses (Zod) and checks reactions for placeholders and Sie-form. Returns the error count. */
+function checkErmittler(): number {
+  let lines: InvestigatorLines;
+  try {
+    lines = parseInvestigatorLines(readFileSync(LINES_FILE, "utf8"));
+  } catch (e) {
+    console.log(`FEHLER ERMITTLER_ZEILEN: content/stimmen/ermittler/zeilen.json lässt sich nicht lesen: ${(e as Error).message.slice(0, 600)}`);
+    return 1;
+  }
+  let errors = 0;
+  const bad = (where: string, x: string) => {
+    if (/\{(?!Anrede\})[^}]*\}/.test(x)) {
+      console.log(`FEHLER ERMITTLER_PLATZHALTER [${where}]: nur {Anrede} ist erlaubt: „${x}“`);
+      errors++;
+    }
+    if (formalAddress(x, true)) {
+      console.log(`FEHLER ERMITTLER_SIE [${where}]: der Ermittler wird geduzt: „${x}“`);
+      errors++;
+    }
+  };
+  let own = 0;
+  for (const [temp, byOutcome] of Object.entries(lines.einstiegAntwort.temperament ?? {}))
+    for (const [outcome, byTone] of Object.entries(byOutcome ?? {}))
+      for (const [tone, xs] of Object.entries(byTone ?? {})) for (const x of xs ?? []) (own++, bad(`einstiegAntwort.temperament.${temp}.${outcome}.${tone}`, x));
+  for (const [tone, e] of Object.entries(lines.einwuerfe))
+    for (const [temp, byOutcome] of Object.entries(e.temperament ?? {}))
+      for (const [outcome, xs] of Object.entries(byOutcome ?? {})) for (const x of xs ?? []) (own++, bad(`einwuerfe.${tone}.temperament.${temp}.${outcome}`, x));
+  for (const [tone, xs] of Object.entries(lines.einstiegAntwort.egal ?? {})) for (const x of xs ?? []) bad(`einstiegAntwort.egal.${tone}`, x);
+  console.log(`Ermittler-Zeilen: gelesen, ${own} Reaktionen nach Temperament, ${Object.values(lines.einstiegAntwort.egal ?? {}).flat().length} egal-Einstiege.`);
+  return errors;
+}
+
 function stimmen(): number {
   const dir = dirUrl(opt("dir"), BANK_DIR);
   const loaded = loadBankFiles(dir);
@@ -154,7 +188,8 @@ function stimmen(): number {
     for (const c of thin.slice(0, 40)) console.log(`  ${String(c.count).padStart(4)}  ${c.occasion} · ${FEELING_DE[c.feeling as keyof typeof FEELING_DE] ?? c.feeling} · ${c.stance}`);
     if (thin.length > 40) console.log(`  … und ${thin.length - 40} weitere.`);
   }
-  const errors = report.findings.filter((f) => f.severity === "error").length;
+  const ermittler = checkErmittler();
+  const errors = report.findings.filter((f) => f.severity === "error").length + ermittler;
   console.log(`\n${loaded.files.length} Dateien · ${report.blocks} Bausteine (${report.signatureLines} Signatursätze) · ${errors} Fehler · ${report.empty} leere und ${report.thin} dünne Zellen von ${report.coverage.length}`);
   return errors > 0 ? 1 : 0;
 }

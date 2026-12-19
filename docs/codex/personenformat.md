@@ -20,7 +20,7 @@ Vollständiges Beispiel: `content/dorf/hagsend/personen/edith-scrope.json`.
 | `sect` | Eine der 5 Sekten aus `dorf.json` oder `null`. Nur 15 bis 50 % des Dorfes sind in einer Sekte, Kinder unter 14 nie. |
 | `temperament` | Wie die Person Gefühle zeigt: `"soft"` (weich, zeigt Trauer offen), `"hard"` (hart, wird wütend), `"cold"` (kalt, gleichgültig, rechnet), `"sly"` (verschlagen, Schadenfreude, Gier), `"mad"` (wahnhaft, sieht Zeichen). |
 | `secrets` | 2 bis 4 Geheimnisse: `{ "id": "slug", "text": "…", "severity": 1-5, "knownBy": ["villager:…"], "exposed": false }`. Mindestens eins ab Schwere 3. `knownBy` verbindet Personen: wer weiß davon? |
-| `standingLie` | `{ "claim": "der Satz, den sie immer sagt", "protects": "<id eines eigenen Geheimnisses>" }`. |
+| `standingLie` | `{ "claim": "der Satz, den sie immer sagt", "protects": "<id eines eigenen Geheimnisses>", "answers": ["8 ganze Antworten auf „Was verschweigst du?“, siehe Auftrag 12"] }`. |
 | `quirks` | 2 bis 3 Eigenheiten: `{ "text": "was irre ist", "behaviour": "was das im Spiel bewirkt, zum Beispiel ein Hinweis oder eine Gefahr" }`. Keine Eigenheit darf zweimal im Dorf vorkommen. |
 | `voice` | `{ "syntax": "Satzbau", "favouriteWord": "…", "tic": "…", "addressesInvestigatorAs": "…", "sampleLines": ["2 bis 4 Beispielsätze"] }`. Beschreibung der Stimme für Menschen. |
 | `voiceRules` | Die Stimme als Daten, siehe unten. Ohne sie klingen generierte Sätze nach niemandem. |

@@ -1,7 +1,7 @@
 import type { Cast } from "./casting.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
-import { inVoice, investigatorLines, OPEN_TONES, openOutcome, pickLine, questionLine, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
+import { inVoice, investigatorLines, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
 import { nameAs } from "./voice/voice.ts";
 
@@ -229,7 +229,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
       effects.push(`${v.name} gibt nach und antwortet doch.`);
       leverageFrom(s, who, occasion, said, effects);
     }
-  } else if (occasion === "own_secret" && said.blockId === "standardluege") {
+  } else if (occasion === "own_secret" && said.blockId === "standardluege" && (v.standingLie.answers?.length ?? 0) === 0) {
     // Die Standardlüge ist eine Behauptung, keine Antwort auf „Was verschweigst du?“. Erst abstreiten,
     // dann die Behauptung, sonst steht sie da wie ein Rätsel (Seb 2026-12-19: „schwammig“).
     const lead = DENIALS[Math.floor(momentRng(s, "abstreiten", key)() * DENIALS.length)]!;
@@ -429,8 +429,10 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const r = s.reactions.get(who)!;
   const v = r.villager;
   const outcome = openOutcome(tone, v.temperament, r.feeling);
-  const pool = outcome === "egal" ? undefined : investigatorLines().einstiegAntwort[outcome][tone];
-  const lead = pool === undefined ? "" : `${inVoice(pickLine(pool, momentRng(s, "einstieg", who)), v, s.ctx.investigatorSurname ?? "Brack", false)} `;
+  const lines = investigatorLines().einstiegAntwort;
+  const rng = momentRng(s, "einstieg", who);
+  const pool = reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
+  const lead = pool === undefined ? "" : `${inVoice(pickLine(pool, rng), v, s.ctx.investigatorSurname ?? "Brack", false)} `;
   const left = s.patience.get(who) ?? 0;
   if (outcome === "gut") {
     s.patience.set(who, left + 1);
@@ -465,7 +467,10 @@ function remark(s: InterrogationState, who: string, tone: RemarkTone): LogEntry 
   // Der Einwurf antwortet auf die Zeile: zählt das Gefühl, in dem sie gesagt wurde (bei Tätern rutscht das echte durch).
   const outcome = remarkOutcome(tone, v.temperament, s.remarkable.get(who)?.feeling ?? r.feeling);
   s.remarkable.delete(who);
-  const text = inVoice(pickLine(investigatorLines().einwuerfe[tone][outcome], momentRng(s, "einwurf", who, tone), s.saidLines), v, s.ctx.investigatorSurname ?? "Brack");
+  const lines = investigatorLines().einwuerfe[tone];
+  const rng = momentRng(s, "einwurf", who, tone);
+  const pool = reactionPool(lines[outcome], lines.temperament?.[v.temperament]?.[outcome], rng) ?? lines[outcome];
+  const text = inVoice(pickLine(pool, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack");
   let closing: string | null = null;
   if (outcome === "gut") {
     const won = s.remarkBonus.get(who) ?? 0;
