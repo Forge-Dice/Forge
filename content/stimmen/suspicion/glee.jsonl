@@ -578,7 +578,7 @@
 {"id":"suspicion.glee.evade.00103","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Wenn ich dir was raten soll, lern erst mal beten.","tags":["religious"]}
 {"id":"suspicion.glee.evade.00104","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Dein Amt gestattet dir doch mehrere Versuche, hoffe ich.","temperament":["cold"]}
 {"id":"suspicion.glee.evade.00105","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Warte bis ich ausgetrunken hab, ich pruste sonst los!","tags":["drink"]}
-{"id":"suspicion.glee.evade.00106","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Du hättest dich öfter beim Rätselraten melden sollen. Jetzt hast du den Salat!"}
+{"id":"suspicion.glee.evade.00106","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Beim Rätselraten hättest du einen Preis verdient. Den für die Ausdauer!"}
 {"id":"suspicion.glee.evade.00107","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Wer in Frage käme? Möcht ich vor allem wissen, wer schon wieder rausgeflogen ist.","temperament":["sly"]}
 {"id":"suspicion.glee.evade.00108","occasion":"suspicion","feeling":"glee","stance":"evade","text":"War das deine Drohstimme? Mach die noch mal!","tags":["laugh"]}
 {"id":"suspicion.glee.evade.00109","occasion":"suspicion","feeling":"glee","stance":"evade","text":"So ein Kauen hab ich bei uns sonst bloß beim Vieh gesehen.","tags":["food"]}
@@ -1618,3 +1618,203 @@
 {"id":"suspicion.glee.deflect.00268","occasion":"suspicion","feeling":"glee","stance":"deflect","text":"Ha, wir sollen dich ernst nehmen? Versuch’s bei {Verdaechtiger}!","tags":["laugh"]}
 {"id":"suspicion.glee.deflect.00269","occasion":"suspicion","feeling":"glee","stance":"deflect","text":"Gib {Verdaechtiger} die Gelegenheit zum Sündenbekenntnis. Lass aber die Tür weit offen!","tags":["religious"]}
 {"id":"suspicion.glee.deflect.00270","occasion":"suspicion","feeling":"glee","stance":"deflect","text":"Frag {Verdaechtiger} und beichte hinterher, dass du ausgelacht worden bist!","tags":["laugh","religious"]}
+{"id":"suspicion.glee.evade.00271","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Wer? Halt, die Gans verfolgt den Hund!","temperament":["hard"]}
+{"id":"suspicion.glee.evade.00272","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Lauf! Sonst verpasst du den Krach!","temperament":["hard"]}
+{"id":"suspicion.glee.evade.00273","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Du, die Pastete ist ja ganz flach geblieben!","temperament":["soft"],"tags":["food"]}
+{"id":"suspicion.glee.evade.00274","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Soll ich dir erzählen, wer im Kirchenchor den hohen Ton versemmelt hat?","temperament":["soft"],"tags":["gossip","religious"]}
+{"id":"suspicion.glee.evade.00275","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Dein Glanz ist ab. Ein Regen genügt.","temperament":["cold"]}
+{"id":"suspicion.glee.evade.00276","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Dein Absatz steht schief. Ein bemerkenswerter Auftritt.","temperament":["cold"]}
+{"id":"suspicion.glee.evade.00277","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Wie steht’s um die Festtagskleider nach dem Hagel?","temperament":["sly"],"tags":["gossip"]}
+{"id":"suspicion.glee.evade.00278","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Wie ärgerlich, schäumt dir jetzt das Bier schon aus der Nase?","temperament":["sly"],"tags":["drink"]}
+{"id":"suspicion.glee.evade.00279","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Die Mütze sitzt verkehrt, weil der Kopf drin schläft!","temperament":["mad"]}
+{"id":"suspicion.glee.evade.00280","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Siehst du, wie das Moor dich nachmacht? So krumm!","temperament":["mad"],"tags":["moor"]}
+{"id":"suspicion.glee.evade.00281","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Angebrannt riecht’s doch am schönsten, wenn’s anderen passiert.","tags":["food"]}
+{"id":"suspicion.glee.evade.00282","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Dein Schemel hat ein Bein zu wenig!","tags":["sitting"]}
+{"id":"suspicion.glee.evade.00283","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Wer steckt hier am tiefsten im Dreck? Ah, der Glanzschuh!","tags":["crude"]}
+{"id":"suspicion.glee.evade.00284","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Ein Pfarrer mit Schnupfen bei der Predigt, das hat was!","tags":["religious"]}
+{"id":"suspicion.glee.evade.00285","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Hast du gehört, wie die Versteigerung ausging? Kein Mensch wollte das gute Silber!","tags":["gossip","money"]}
+{"id":"suspicion.glee.evade.00286","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Dein Niesen klingt vornehm. Wie ein kleines Schwein!","tags":["laugh"]}
+{"id":"suspicion.glee.evade.00287","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Die Gabel im Salz! Ist das feine Sitte jetzt?","tags":["food"]}
+{"id":"suspicion.glee.evade.00288","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Die feinsten Herrschaften stecken am tiefsten im Torf!","tags":["moor"]}
+{"id":"suspicion.glee.evade.00289","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Du trägst das Ale neuerdings auf der Weste? Praktisch!","tags":["drink"]}
+{"id":"suspicion.glee.evade.00290","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Weißt du, worüber ich noch lachen kann? Über deine Handschuhe!","tags":["laugh"]}
+{"id":"suspicion.glee.evade.00291","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Was quietscht bei dir so? Du selber?","tags":["child"]}
+{"id":"suspicion.glee.evade.00292","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Du hast Senf im Nasenloch!","tags":["child","food"]}
+{"id":"suspicion.glee.evade.00293","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Da, der Käfer rennt schneller als du!","tags":["child","laugh"]}
+{"id":"suspicion.glee.evade.00294","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Ich hab noch nie so einen komischen Scheitel gesehen!","tags":["child"]}
+{"id":"suspicion.glee.evade.00295","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Der liebe Himmel spuckt dir auf den Hut!","tags":["child","religious"]}
+{"id":"suspicion.glee.evade.00296","occasion":"suspicion","feeling":"glee","stance":"evade","text":"So langsam war ich bei meinem letzten Rheumaschub!","tags":["old"]}
+{"id":"suspicion.glee.evade.00297","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Mit meinem Augenlicht fädle ich schneller ein als du!","tags":["old"]}
+{"id":"suspicion.glee.evade.00298","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Schöne Bescherung mit deinem harten Brot! Ich hätt noch Ersatzzähne.","tags":["old","food"]}
+{"id":"suspicion.glee.evade.00299","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Wer von uns braucht wohl zuerst den Stock? Ha, sieh dich an!","tags":["old","laugh"]}
+{"id":"suspicion.glee.evade.00300","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Das Klappern bei dir ist aber nicht vom Alter!","tags":["old","laugh"]}
+{"id":"suspicion.glee.evade.00301","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Wer lacht denn da aus deinem Kragen?","temperament":["mad"],"tags":["laugh"]}
+{"id":"suspicion.glee.evade.00302","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Möchtest du die Stelle hören, wo der Regen die ganze feine Gesellschaft erwischt hat?","temperament":["sly"],"tags":["gossip"]}
+{"id":"suspicion.glee.evade.00303","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Deine teure Uhr geht nach, wie bedauerlich.","temperament":["cold"]}
+{"id":"suspicion.glee.evade.00304","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Soll ich für deinen armen Schirm beten? Der hängt so durch!","temperament":["soft"],"tags":["religious"]}
+{"id":"suspicion.glee.evade.00305","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Was für ein beschissener Tag für polierte Schuhe!","temperament":["hard"],"tags":["crude"]}
+{"id":"suspicion.glee.evade.00306","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Das Loch im Strumpf ist reizend. Dein Gesicht dazu noch mehr!","tags":["flirt"]}
+{"id":"suspicion.glee.evade.00307","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Schön bist du mit dem Regen auf der Nasenspitze. Noch mehr davon!","tags":["flirt"]}
+{"id":"suspicion.glee.evade.00308","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Hast du den Knicks für mich geübt? Bis zum Schluss war er sehr hübsch!","tags":["flirt"]}
+{"id":"suspicion.glee.evade.00309","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Siehst du immer so bezaubernd dumm aus, wenn’s schiefgeht?","tags":["flirt"]}
+{"id":"suspicion.glee.evade.00310","occasion":"suspicion","feeling":"glee","stance":"evade","text":"Wie anmutig du stolperst! Ein Tänzchen?","tags":["flirt"]}
+{"id":"suspicion.glee.feign.00271","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Du weißt es nicht mal selber. Wie dann ich?","temperament":["hard"]}
+{"id":"suspicion.glee.feign.00272","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Wer, willst du wissen? Ha, genau das will ich auch!","temperament":["hard"]}
+{"id":"suspicion.glee.feign.00273","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Wem hab ich unser kleines Vergnügen zu verdanken? Ich wüsste es selber gern.","temperament":["soft"]}
+{"id":"suspicion.glee.feign.00274","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Mir fällt beim Kichern nie ein Name ein. Verzeih!","temperament":["soft"],"tags":["laugh"]}
+{"id":"suspicion.glee.feign.00275","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Deine Unkenntnis deckt sich wohl mit meiner. Köstlich.","temperament":["cold"]}
+{"id":"suspicion.glee.feign.00276","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Offenbar bin ich für Namen genauso taub wie du.","temperament":["cold"]}
+{"id":"suspicion.glee.feign.00277","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ich soll raten? Über wen wird gelacht?","temperament":["sly"],"tags":["laugh","gossip"]}
+{"id":"suspicion.glee.feign.00278","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Du hast so schön angesetzt. Gib mir noch den Anfangsbuchstaben!","temperament":["sly"]}
+{"id":"suspicion.glee.feign.00279","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Mir fallen nur Namen für deine Ohren ein! Vom Lachen werden sie noch größer.","temperament":["mad"],"tags":["laugh"]}
+{"id":"suspicion.glee.feign.00280","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Die Namen haben sich im Moor verlaufen, genau wie deine Frage!","temperament":["mad"],"tags":["moor"]}
+{"id":"suspicion.glee.feign.00281","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Hätt ich nur den Mund nicht voller Kuchen. Wen suchst du noch mal?","tags":["food"]}
+{"id":"suspicion.glee.feign.00282","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ich und Menschenkenntnis? Hahaha, frag mal den Pfarrer!","tags":["laugh","religious"]}
+{"id":"suspicion.glee.feign.00283","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Nichts gehört! Und du hattest dich auf so viel gefreut!","tags":["gossip"]}
+{"id":"suspicion.glee.feign.00284","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Schade, nicht mal einen falschen Namen weiß ich."}
+{"id":"suspicion.glee.feign.00285","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ich kenn nur den Spaß an der Sache, {Anrede}!","tags":["laugh"]}
+{"id":"suspicion.glee.feign.00286","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Du meinst den da aus dem Glas? Ach, das bin ja ich!","tags":["drink"]}
+{"id":"suspicion.glee.feign.00287","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Sitz ruhig, ich überleg noch bis Weihnachten.","tags":["sitting"]}
+{"id":"suspicion.glee.feign.00288","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ich seh keinen vor lauter Nebel. Wie bei dir, nur hast du den Nebel im Kopf!","tags":["moor"]}
+{"id":"suspicion.glee.feign.00289","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Von mir kriegst du nichts als Ratlosigkeit. Wie lieb du dafür guckst!"}
+{"id":"suspicion.glee.feign.00290","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Wer war’s? Schön beschissen, dass ich’s genauso wenig weiß wie du!","tags":["crude"]}
+{"id":"suspicion.glee.feign.00291","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ich kenn nur die Ohren! Hihi, kennst du wen mit Ohren?","tags":["child","laugh"]}
+{"id":"suspicion.glee.feign.00292","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Du guckst ja dümmer als ich. Weißt du’s auch nicht?","tags":["child","laugh"]}
+{"id":"suspicion.glee.feign.00293","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Wie viele darf ich falsch raten?","tags":["child"]}
+{"id":"suspicion.glee.feign.00294","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ich hör bloß, wie alle über dich lachen!","tags":["child","laugh","gossip"]}
+{"id":"suspicion.glee.feign.00295","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Hast du eine Nuss für jede falsche Antwort? Dann rat ich!","tags":["child","food"]}
+{"id":"suspicion.glee.feign.00296","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ein Name aus meiner Jugend? Ha, jetzt hab ich ihn vergessen!","tags":["old"]}
+{"id":"suspicion.glee.feign.00297","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Keine Ahnung! Ich hoff, die Frage lässt sich noch zu meinen Lebzeiten klären.","tags":["old"]}
+{"id":"suspicion.glee.feign.00298","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Die Namensliste in meinem Kopf besteht nur noch aus Heiligen. Wie dumm für dich!","tags":["old","religious"]}
+{"id":"suspicion.glee.feign.00299","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Frag meinen Stock! Eher weiß der Rat als ich!","tags":["old"]}
+{"id":"suspicion.glee.feign.00300","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ich weiß noch Namen von vor siebzig Jahren. Brauchst du die? Ha!","tags":["old","laugh"]}
+{"id":"suspicion.glee.feign.00301","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Meine Nase weiß was und verrät’s uns beiden nicht!","temperament":["mad"]}
+{"id":"suspicion.glee.feign.00302","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Bei mir war der Klatsch noch nicht. Müsstest du vor der Tür warten, hm?","temperament":["sly"],"tags":["gossip"]}
+{"id":"suspicion.glee.feign.00303","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ich wüsste gern, ob du so ratlos bist wie ich.","temperament":["cold"]}
+{"id":"suspicion.glee.feign.00304","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Kein Einfall, {Anrede}. Du tust mir schon ein bisschen leid.","temperament":["soft"]}
+{"id":"suspicion.glee.feign.00305","occasion":"suspicion","feeling":"glee","stance":"feign","text":"So ein Mist, zwei Blöde und kein Name!","temperament":["hard"],"tags":["crude"]}
+{"id":"suspicion.glee.feign.00306","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Dein Pech, ich bin genauso ahnungslos wie du! Schau, wie hübsch wir zusammenpassen.","tags":["flirt"]}
+{"id":"suspicion.glee.feign.00307","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Keine Ahnung! Magst du mich so dumm am liebsten?","tags":["flirt"]}
+{"id":"suspicion.glee.feign.00308","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Siehst du immer so süß verwirrt aus, wenn niemand die Antwort weiß? Hihi!","tags":["flirt","laugh"]}
+{"id":"suspicion.glee.feign.00309","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Wer? Ich weiß nur, dass dir das Rot wunderbar steht!","tags":["flirt"]}
+{"id":"suspicion.glee.feign.00310","occasion":"suspicion","feeling":"glee","stance":"feign","text":"Ach, Schatz, dein enttäuschtes Gesicht verjagt mir jeden Gedanken!","tags":["flirt"]}
+{"id":"suspicion.glee.refuse.00271","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Ha, mach dir die Arbeit selber!","temperament":["hard"]}
+{"id":"suspicion.glee.refuse.00272","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Mein Verdacht gehört mir. Dein dummes Gesicht auch!","temperament":["hard"]}
+{"id":"suspicion.glee.refuse.00273","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Nein, genieße du erst die Überraschung. Ein zweites Nein!","temperament":["soft"]}
+{"id":"suspicion.glee.refuse.00274","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Du machst dich so gut beim Raten. Ich will nicht stören.","temperament":["soft"]}
+{"id":"suspicion.glee.refuse.00275","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Mein Vergnügen liegt im Weglassen der Antwort.","temperament":["cold"]}
+{"id":"suspicion.glee.refuse.00276","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Lauf ruhig im Kreis. Ohne meinen Rat.","temperament":["cold"]}
+{"id":"suspicion.glee.refuse.00277","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Glaub einstweilen die dümmsten Gerüchte, von mir kriegst du nichts!","temperament":["sly"],"tags":["gossip"]}
+{"id":"suspicion.glee.refuse.00278","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Einen schönen Strich mach ich dir durch die Namensliste!","temperament":["sly"]}
+{"id":"suspicion.glee.refuse.00279","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Wenn ich schweige, wachsen dir die Ohren. Schau!","temperament":["mad"],"tags":["laugh"]}
+{"id":"suspicion.glee.refuse.00280","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Die Namen haben im Torf ein Fest. Du darfst nicht kommen!","temperament":["mad"],"tags":["moor"]}
+{"id":"suspicion.glee.refuse.00281","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Setz dich bequem hin. Mit meinem Nein wirst du hier länger brauchen!","tags":["sitting"]}
+{"id":"suspicion.glee.refuse.00282","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Von mir kriegst du keine Beichte für andere. Ha!","tags":["religious"]}
+{"id":"suspicion.glee.refuse.00283","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Keinen Namen vor dem letzten Glas. Und danach schlaf ich!","tags":["drink"]}
+{"id":"suspicion.glee.refuse.00284","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Du kriegst den Kuchen ohne Rosinen und die Geschichte ohne Namen!","tags":["food"]}
+{"id":"suspicion.glee.refuse.00285","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Wer steht jetzt da wie der letzte Depp? Du. Ich nenne keinen!","tags":["crude"]}
+{"id":"suspicion.glee.refuse.00286","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Bei der Frage lass ich die Leute am liebsten hängen. Nein!"}
+{"id":"suspicion.glee.refuse.00287","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Ich gönn dir den Klatsch von allen, nur meinen nicht.","tags":["gossip"]}
+{"id":"suspicion.glee.refuse.00288","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Sogar ein Nein macht dich nervös. Nein!","tags":["laugh"]}
+{"id":"suspicion.glee.refuse.00289","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Keine Namen. Bloß das Gesicht, das du gerade ziehst, hätt ich gern eingerahmt."}
+{"id":"suspicion.glee.refuse.00290","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Jetzt hast du den Salat und keinen Namen!","tags":["food"]}
+{"id":"suspicion.glee.refuse.00291","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Rate selber. Ich will lachen!","tags":["child","laugh"]}
+{"id":"suspicion.glee.refuse.00292","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Nein, und jetzt darfst du in den Ärmel weinen.","tags":["child"]}
+{"id":"suspicion.glee.refuse.00293","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Du rätst und ich sag immer falsch, abgemacht?","tags":["child"]}
+{"id":"suspicion.glee.refuse.00294","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Nichts sag ich dir. Dann guckst du immer wie beim Lutschen von Zitronen!","tags":["child"]}
+{"id":"suspicion.glee.refuse.00295","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Du hast dich umsonst so groß hingestellt! Nein!","tags":["child"]}
+{"id":"suspicion.glee.refuse.00296","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Ich halt den Schnabel. Deine Zeit geht schneller um als meine.","tags":["old"]}
+{"id":"suspicion.glee.refuse.00297","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Ich kenn alle seit Jahren. Du fragst alle bis Weihnachten. Viel Spaß!","tags":["old","gossip"]}
+{"id":"suspicion.glee.refuse.00298","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Nein, {Anrede}! Dir die Freude zu machen wär ja eine Sünde auf meine alten Tage!","tags":["old","religious"]}
+{"id":"suspicion.glee.refuse.00299","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Mir knacken die Knie, dir reißt der Geduldsfaden. Ich schweig noch ein Weilchen!","tags":["old"]}
+{"id":"suspicion.glee.refuse.00300","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Du dachtest, ich verplapper mich, weil ich alt bin! Ha, nichts da!","tags":["old","laugh"]}
+{"id":"suspicion.glee.refuse.00301","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Kein Name. Dein Schatten hat schon Schluckauf vor Lachen!","temperament":["mad"],"tags":["laugh"]}
+{"id":"suspicion.glee.refuse.00302","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Darf ich noch mal ablehnen? Du guckst dabei so nett.","temperament":["sly"]}
+{"id":"suspicion.glee.refuse.00303","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Ein bedauerliches Nein. Bedauerlich für dich.","temperament":["cold"]}
+{"id":"suspicion.glee.refuse.00304","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Ach, wenn ich’s dir sag, siehst du nicht mehr so lieb verloren aus.","temperament":["soft"]}
+{"id":"suspicion.glee.refuse.00305","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Nein, und jetzt platz vor Neugier, du dummer Sack!","temperament":["hard"],"tags":["crude"]}
+{"id":"suspicion.glee.refuse.00306","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Meinen Verdacht gibt’s nicht, aber ich find dich hinreißend ratlos!","tags":["flirt"]}
+{"id":"suspicion.glee.refuse.00307","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Du kannst um meine Hand bitten. Vergebens, wie um den Namen!","tags":["flirt"]}
+{"id":"suspicion.glee.refuse.00308","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Womit hab ich das Lächeln verdient? Ich hab doch bloß lachend abgelehnt!","tags":["flirt","laugh"]}
+{"id":"suspicion.glee.refuse.00309","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Wie brav du um einen Namen bittest! Beinahe hättest du einen Kuss dafür bekommen.","tags":["flirt"]}
+{"id":"suspicion.glee.refuse.00310","occasion":"suspicion","feeling":"glee","stance":"refuse","text":"Viel zu reizend, wenn du vergebens wartest! Ich lass dich warten!","tags":["flirt"]}
+{"id":"suspicion.glee.truth.00271","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger}. Ha, jetzt schluckst du!","temperament":["hard"]}
+{"id":"suspicion.glee.truth.00272","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Bei {Verdaechtiger} krieg ich Lust auf die Verhandlung!","temperament":["hard"]}
+{"id":"suspicion.glee.truth.00273","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Ich sollte mich schämen. {Verdaechtiger} fällt mir mit Vergnügen ein.","temperament":["soft"]}
+{"id":"suspicion.glee.truth.00274","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Stell dir {Verdaechtiger} vor. Mir verzieht’s schon den Mund beim Denken.","temperament":["soft"],"tags":["laugh"]}
+{"id":"suspicion.glee.truth.00275","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Der Gedanke an {Verdaechtiger} allein ist kurzweilig.","temperament":["cold"]}
+{"id":"suspicion.glee.truth.00276","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger} würde mir am meisten einleuchten. Und gefallen.","temperament":["cold"]}
+{"id":"suspicion.glee.truth.00277","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Ich kenn da eine Freude für die Gasse. {Verdaechtiger}!","temperament":["sly"],"tags":["gossip"]}
+{"id":"suspicion.glee.truth.00278","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger} vielleicht, {Anrede}. Würd dir schön die Rechnung versauen, was?","temperament":["sly"],"tags":["crude"]}
+{"id":"suspicion.glee.truth.00279","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Der Kessel lacht sich bei {Verdaechtiger} halb leer. Ich tipp auf denselben Namen!","temperament":["mad"],"tags":["laugh"]}
+{"id":"suspicion.glee.truth.00280","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Hört, wie die Heide jubelt, wenn ich {Verdaechtiger} verdächtige!","temperament":["mad"],"tags":["moor"]}
+{"id":"suspicion.glee.truth.00281","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Mein Finger juckt schon. Der will auf {Verdaechtiger} zeigen!"}
+{"id":"suspicion.glee.truth.00282","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Mein Verdacht gilt {Verdaechtiger}. Schon schön, wenn man so recht behalten könnte.","tags":["food"]}
+{"id":"suspicion.glee.truth.00283","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Mit {Verdaechtiger} im Verdacht hört man manches Getuschel gern.","tags":["gossip"]}
+{"id":"suspicion.glee.truth.00284","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Wenn’s {Verdaechtiger} wär, ließe ich die Glocken läuten!","tags":["religious"]}
+{"id":"suspicion.glee.truth.00285","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger}. Hihi, jetzt fängt das große Jammern an!","tags":["laugh"]}
+{"id":"suspicion.glee.truth.00286","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Sitz da und staune. Mein Verdacht ist {Verdaechtiger}!","tags":["sitting"]}
+{"id":"suspicion.glee.truth.00287","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Ob {Verdaechtiger}? Wie sich die Leute da winden würden!"}
+{"id":"suspicion.glee.truth.00288","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Wenn {Verdaechtiger}, dann geht die nächste Runde auf mich!","tags":["drink"]}
+{"id":"suspicion.glee.truth.00289","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger} wär im Rennen. Da würd der halbe Ort vor Scham im Moor versinken!","tags":["moor"]}
+{"id":"suspicion.glee.truth.00290","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Verdammich, bei {Verdaechtiger} grins ich schon! Das wär mein Tipp!","tags":["laugh"]}
+{"id":"suspicion.glee.truth.00291","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Wer guckt denn da so sauer? Ich hab doch bloß {Verdaechtiger} gesagt!","tags":["child"]}
+{"id":"suspicion.glee.truth.00292","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Ich denk an {Verdaechtiger} und kann nichts fürs Glucksen.","tags":["child","laugh"]}
+{"id":"suspicion.glee.truth.00293","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger}! Ich will sehen, wer sich beim Ausfragen mehr verhaspelt!","tags":["child"]}
+{"id":"suspicion.glee.truth.00294","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Vielleicht {Verdaechtiger}! Was die andern machen, wenn ich’s richtig hab!","tags":["child","gossip"]}
+{"id":"suspicion.glee.truth.00295","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Wenn du {Verdaechtiger} sagst, guckst du immer so schön dumm. Das wäre mein Tipp!","tags":["child"]}
+{"id":"suspicion.glee.truth.00296","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Mit einem Bein schon im Grab und so eine Freude! Was, wenn’s {Verdaechtiger} ist?","tags":["old"]}
+{"id":"suspicion.glee.truth.00297","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Mein Verdacht fällt auf {Verdaechtiger}. Das könnte mir noch ein paar Jahre Spaß machen.","tags":["old"]}
+{"id":"suspicion.glee.truth.00298","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Alt genug für Unfug bin ich noch. Was, wenn’s {Verdaechtiger} ist?","tags":["old"]}
+{"id":"suspicion.glee.truth.00299","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Lieber Himmel, ich würd’s so gern noch erleben, wie du {Verdaechtiger} zur Beichte bittest!","tags":["old","religious"]}
+{"id":"suspicion.glee.truth.00300","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Mir noch einen Stuhl und {Verdaechtiger} ins Verhör, dann bin ich zufrieden!","tags":["old","sitting"]}
+{"id":"suspicion.glee.truth.00301","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger}! Mein Schatten plustert sich auf vor Vergnügen!","temperament":["mad"]}
+{"id":"suspicion.glee.truth.00302","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Denk ich an {Verdaechtiger}, gluckst’s in meinem Bauch die Tonleiter rauf!","temperament":["mad"],"tags":["laugh"]}
+{"id":"suspicion.glee.truth.00303","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Ich tipp auf {Verdaechtiger}. Das Gespräch am Brunnen wird köstlich!","temperament":["sly"],"tags":["gossip"]}
+{"id":"suspicion.glee.truth.00304","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Mit {Verdaechtiger} könntest du den Markt heute platzen lassen, herrlich!","temperament":["sly"]}
+{"id":"suspicion.glee.truth.00305","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Für mich am ehesten {Verdaechtiger}. Eine höchst amüsante Möglichkeit.","temperament":["cold"]}
+{"id":"suspicion.glee.truth.00306","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger} scheint mir wahrscheinlich. Vermutlich deshalb das Lächeln.","temperament":["cold"],"tags":["laugh"]}
+{"id":"suspicion.glee.truth.00307","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Ich komm auf {Verdaechtiger}. Verzeih, die Augen lachen von allein.","temperament":["soft"],"tags":["laugh"]}
+{"id":"suspicion.glee.truth.00308","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger} möglicherweise. Ist das arg böse, wenn ich mich jetzt schon drauf freu?","temperament":["soft"]}
+{"id":"suspicion.glee.truth.00309","occasion":"suspicion","feeling":"glee","stance":"truth","text":"{Verdaechtiger} würd ich’s zutrauen. Na, da kriegt das Dorf was auf die Ohren!","temperament":["hard"]}
+{"id":"suspicion.glee.truth.00310","occasion":"suspicion","feeling":"glee","stance":"truth","text":"Ha, mein Verdacht gilt {Verdaechtiger}! Mit dir tauschen möcht ich jetzt nicht!","temperament":["hard"]}
+{"id":"suspicion.glee.lie.00271","occasion":"suspicion","feeling":"glee","stance":"lie","text":"{Verdaechtiger} hat’s getan! So viel zu deiner feinen Nase!","temperament":["hard"]}
+{"id":"suspicion.glee.lie.00272","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Ha, ich weiß mehr! {Verdaechtiger} war’s!","temperament":["hard"]}
+{"id":"suspicion.glee.lie.00273","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Ich find’s ja fast hübsch, wie es nun doch {Verdaechtiger} gewesen ist!","temperament":["soft"]}
+{"id":"suspicion.glee.lie.00274","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Ja, {Verdaechtiger} trägt die Schuld. Verzeih, ich versuch grad, würdig zu gucken.","temperament":["soft"],"tags":["laugh"]}
+{"id":"suspicion.glee.lie.00275","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Nur {Verdaechtiger} kommt infrage, zu meinem Vergnügen.","temperament":["cold"]}
+{"id":"suspicion.glee.lie.00276","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Deine Miene zeigt mir, wie wenig dir die Wahrheit passt. {Verdaechtiger}.","temperament":["cold"]}
+{"id":"suspicion.glee.lie.00277","occasion":"suspicion","feeling":"glee","stance":"lie","text":"{Verdaechtiger} ist meine Antwort! Ist’s nicht ein herrlicher Reinfall für dich?","temperament":["sly"]}
+{"id":"suspicion.glee.lie.00278","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Wer dich da angeführt hat, verdient einen Preis! {Verdaechtiger} ist schuldig!","temperament":["sly"],"tags":["gossip","money"]}
+{"id":"suspicion.glee.lie.00279","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Die Hölle ist ganz heiser vom Rufen nach {Verdaechtiger}! Genau die richtige Adresse!","temperament":["mad"],"tags":["religious"]}
+{"id":"suspicion.glee.lie.00280","occasion":"suspicion","feeling":"glee","stance":"lie","text":"{Verdaechtiger} ist schuld! Ha, der Sumpf klatscht mit den Füßen!","temperament":["mad"],"tags":["gossip","moor"]}
+{"id":"suspicion.glee.lie.00281","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Bei allen Heiligen, es war {Verdaechtiger}! Fang schon mal an zu schwitzen!","tags":["religious"]}
+{"id":"suspicion.glee.lie.00282","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Es ist {Verdaechtiger} gewesen. Schau, jetzt wachst du auf!","tags":["laugh"]}
+{"id":"suspicion.glee.lie.00283","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Du kaust ja noch! Schluck den Irrtum mit dem Kuchen runter, es war {Verdaechtiger}!","tags":["food"]}
+{"id":"suspicion.glee.lie.00284","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Du trinkst zum Trost, ich auf die Wahrheit. Es war {Verdaechtiger}!","tags":["drink"]}
+{"id":"suspicion.glee.lie.00285","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Wer melkt die Nachricht jetzt als Erstes für den Tratsch am Markt? {Verdaechtiger} ist schuld!","tags":["gossip"]}
+{"id":"suspicion.glee.lie.00286","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Wer schuld ist? {Verdaechtiger}! Jetzt guckst du dumm aus der Wäsche, verdammich!","tags":["crude"]}
+{"id":"suspicion.glee.lie.00287","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Sitz fest, ich hab die frohe Botschaft. Es war {Verdaechtiger}!","tags":["sitting"]}
+{"id":"suspicion.glee.lie.00288","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Wo du im Torf steckst, hättest du lang suchen können. {Verdaechtiger} ist schuld!","tags":["moor"]}
+{"id":"suspicion.glee.lie.00289","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Das Grinsen macht mir die Wahrheit auch nicht kaputt. Schuld ist {Verdaechtiger}!","tags":["laugh"]}
+{"id":"suspicion.glee.lie.00290","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Ich hab dich gern raten lassen. Der Name ist {Verdaechtiger}!"}
+{"id":"suspicion.glee.lie.00291","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Du hast verloren! {Verdaechtiger} ist es gewesen!","tags":["child"]}
+{"id":"suspicion.glee.lie.00292","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Ich wusste das längst, {Verdaechtiger} war’s. Wieso bist du so langsam?","tags":["child"]}
+{"id":"suspicion.glee.lie.00293","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Alle, alle wissen’s! Bloß du nicht, was? {Verdaechtiger} ist schuld!","tags":["child","gossip"]}
+{"id":"suspicion.glee.lie.00294","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Wenn ich {Verdaechtiger} sage, guckst du komisch. {Verdaechtiger} war’s!","tags":["child","laugh"]}
+{"id":"suspicion.glee.lie.00295","occasion":"suspicion","feeling":"glee","stance":"lie","text":"{Verdaechtiger} ist schuld! Vor lauter Staunen rutscht dir die Rosine raus!","tags":["child","food"]}
+{"id":"suspicion.glee.lie.00296","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Dass ich das noch erleben darf! {Verdaechtiger} ist schuld, und du erfährst es von mir!","tags":["old"]}
+{"id":"suspicion.glee.lie.00297","occasion":"suspicion","feeling":"glee","stance":"lie","text":"So schön daneben lag ich in all meinen Jahren nie. Es war {Verdaechtiger}!","tags":["old"]}
+{"id":"suspicion.glee.lie.00298","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Mein altes Herz hüpft vor Vergnügen. War ja {Verdaechtiger}!","tags":["old","laugh"]}
+{"id":"suspicion.glee.lie.00299","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Vor dem Grab noch so ein Spaß, ich darf dir die Schuld von {Verdaechtiger} verkündigen!","tags":["old"]}
+{"id":"suspicion.glee.lie.00300","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Ich hab meine Schmerzen und du jetzt deine. {Verdaechtiger} war’s!","tags":["old"]}
+{"id":"suspicion.glee.lie.00301","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Nicht mal der Staub kann sich halten vor Lachen. {Verdaechtiger} ist schuldig!","temperament":["mad"],"tags":["laugh"]}
+{"id":"suspicion.glee.lie.00302","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Das Moor macht vor Vergnügen eine Welle. {Verdaechtiger} hat’s getan!","temperament":["mad"],"tags":["moor"]}
+{"id":"suspicion.glee.lie.00303","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Nicht aus der Haut fahren, {Anrede}, der Klatsch stimmt diesmal! Es war {Verdaechtiger}!","temperament":["sly"],"tags":["gossip"]}
+{"id":"suspicion.glee.lie.00304","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Auf die Entschuldigung nachher bin ich gespannt. {Verdaechtiger} ist es gewesen!","temperament":["sly"]}
+{"id":"suspicion.glee.lie.00305","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Wer schuldig ist, steht längst fest. {Verdaechtiger}. Peinlich für dich.","temperament":["cold"]}
+{"id":"suspicion.glee.lie.00306","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Schuld ist {Verdaechtiger}. Denk dir meinen Glückwunsch dazu.","temperament":["cold"]}
+{"id":"suspicion.glee.lie.00307","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Ach, {Verdaechtiger} war’s. Jetzt musst du wohl noch einmal von vorne anfangen!","temperament":["soft"]}
+{"id":"suspicion.glee.lie.00308","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Entschuldige, ich hätte nicht glucksen sollen. Aber {Verdaechtiger} hat’s wirklich getan!","temperament":["soft"],"tags":["laugh"]}
+{"id":"suspicion.glee.lie.00309","occasion":"suspicion","feeling":"glee","stance":"lie","text":"{Verdaechtiger} hat’s getan, jetzt kannst du deine Kinnlade wieder hochklappen!","temperament":["hard"]}
+{"id":"suspicion.glee.lie.00310","occasion":"suspicion","feeling":"glee","stance":"lie","text":"Es war {Verdaechtiger}! Und ich sag’s so verdammt gern!","temperament":["hard"],"tags":["crude"]}
