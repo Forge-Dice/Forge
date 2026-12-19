@@ -122,7 +122,7 @@
 {"id":"about_victim.fear.feign.00005","occasion":"about_victim","feeling":"fear","stance":"feign","text":"{Opfer}? Woher soll ich denn etwas darüber wissen? Verdächtigst du mich etwa?"}
 {"id":"about_victim.fear.feign.00006","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich weiß nicht, was ich vor lauter Aufregung noch weiß!"}
 {"id":"about_victim.fear.feign.00007","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich hör zum ersten Mal davon! Wollte man mich raushalten?"}
-{"id":"about_victim.fear.feign.00008","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich weiß doch gar nichts über das Opfer! Will man mich da mit reinziehen?"}
+{"id":"about_victim.fear.feign.00008","occasion":"about_victim","feeling":"fear","stance":"feign","victimKind":["human"],"text":"Ich weiß doch gar nichts über das Opfer! Will man mich da mit reinziehen?"}
 {"id":"about_victim.fear.feign.00009","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Oh Himmel, ich weiß doch gar nichts! Wer hat dir das bloß eingeredet?"}
 {"id":"about_victim.fear.feign.00010","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Wirst du mir sagen, was das mit mir zu tun hat? Nein, sag’s ganz leise!"}
 {"id":"about_victim.fear.feign.00011","occasion":"about_victim","feeling":"fear","stance":"feign","text":"Ich versteh die Frage nicht. Muss ich das denn wissen?"}
@@ -539,7 +539,7 @@
 {"id":"about_victim.fear.evade.00067","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Kennst du ein Gebet für die Nacht?","tags":["religious"]}
 {"id":"about_victim.fear.evade.00068","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Der Tee riecht so sonderbar. Deiner auch?","tags":["food"]}
 {"id":"about_victim.fear.evade.00069","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Wie viele Schlüssel sind im Umlauf?","temperament":["cold"]}
-{"id":"about_victim.fear.evade.00070","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über das Opfer reden wir, wenn der Nebel vom Moor weg ist. Ich seh ja kaum, wer da lauscht.","tags":["moor"]}
+{"id":"about_victim.fear.evade.00070","occasion":"about_victim","feeling":"fear","stance":"evade","victimKind":["human"],"text":"Über das Opfer reden wir, wenn der Nebel vom Moor weg ist. Ich seh ja kaum, wer da lauscht.","tags":["moor"]}
 {"id":"about_victim.fear.evade.00071","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Meine Augen täuschen mich jetzt öfter. Oder?","tags":["old"]}
 {"id":"about_victim.fear.evade.00072","occasion":"about_victim","feeling":"fear","stance":"evade","text":"{Opfer}? Erst sag mir, warum du dich bei der Frage so räusperst."}
 {"id":"about_victim.fear.evade.00073","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Darf ich dich an die frische Luft begleiten?","temperament":["soft"]}
@@ -849,7 +849,7 @@
 {"id":"about_victim.fear.evade.00102","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Hier ist mir zu viel Licht. Wer draußen vorbeigeht, sieht gleich, dass du mich ausfragst.","temperament":["cold"]}
 {"id":"about_victim.fear.evade.00103","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Pass auf, die Treppe macht immer das Geräusch, als käme noch einer mit!","tags":["child"]}
 {"id":"about_victim.fear.evade.00104","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Warten wir mit der Frage. Hast du auch schon nasse Füße oder steigt mir allein das Moor bis an die Knie?","tags":["moor"]}
-{"id":"about_victim.fear.evade.00105","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Über das Opfer kann ich doch nicht reden, wenn die Nachbarn am Fenster lauschen!","tags":["gossip"]}
+{"id":"about_victim.fear.evade.00105","occasion":"about_victim","feeling":"fear","stance":"evade","victimKind":["human"],"text":"Über das Opfer kann ich doch nicht reden, wenn die Nachbarn am Fenster lauschen!","tags":["gossip"]}
 {"id":"about_victim.fear.evade.00106","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Mir altem Ding ist flau im Bauch. Hast du noch was Warmes im Krug?","tags":["old"]}
 {"id":"about_victim.fear.evade.00107","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Lass mich erst in der Bibel nachschauen, ob Gott mich schützt, wenn ich dir das sag.","tags":["religious"]}
 {"id":"about_victim.fear.evade.00108","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sieht man deinen Mantel von draußen so hängen, wie er hängt? Das wär ja dumm!","temperament":["sly"]}
