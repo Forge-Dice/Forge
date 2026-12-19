@@ -167,7 +167,7 @@
 {"id":"suspicion.fear.lie.00007","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Verlass dich auf mich, {Verdaechtiger} ist schuldig! Nicht hierbleiben!"}
 {"id":"suspicion.fear.lie.00008","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Mein Wort darauf, {Verdaechtiger} hat’s getan! Ich krieg’s bloß mit den Händen nicht so gut hin."}
 {"id":"suspicion.fear.lie.00009","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Nur wir zwei, ja? {Verdaechtiger} hat’s gemacht, gewiss!"}
-{"id":"suspicion.fear.lie.00010","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Jedes Wort, das du brauchst, aber leise! {Verdaechtiger} hat’s getan!"}
+{"id":"suspicion.fear.lie.00010","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Jedes Wort, das du brauchst, aber leise! {Verdaechtiger} ist schuld."}
 {"id":"suspicion.fear.lie.00011","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wär an {Verdaechtiger} noch irgendwas Unschuldiges, ich hätt’s sofort gemerkt. Du weißt ja jetzt, wo du hinmusst, ich muss dir’s nicht zeigen, nein?"}
 {"id":"suspicion.fear.lie.00012","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ein Eid, und dann geht jeder seines Weges. Ich schwör, {Verdaechtiger} war’s! Sind wir zwei jetzt fertig miteinander?","tags":["religious"]}
 {"id":"suspicion.fear.lie.00013","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ja, ich hab {Verdaechtiger} gesagt und nichts von „vielleicht“. Wenn ich die Arme um mich leg, dann bloß, weil’s hier zieht, {Anrede}!"}
@@ -196,7 +196,7 @@
 {"id":"suspicion.fear.lie.00036","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bei allen Engeln, es war {Verdaechtiger}. Ich hab mir die Hände doch bloß so fest gefaltet, dass sie mir nicht wegrutschen!","tags":["religious"]}
 {"id":"suspicion.fear.lie.00037","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich bin nicht durcheinander! Frag mich an jedem Tag, {Verdaechtiger} wird immer die richtige Antwort sein!"}
 {"id":"suspicion.fear.lie.00038","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Du kannst die Schüssel von mir wegschieben. {Verdaechtiger} hat’s getan, da krieg ich jetzt nichts mehr runter!","tags":["food"]}
-{"id":"suspicion.fear.lie.00039","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Du schickst mir doch heute noch wen vorbei? Ich will nicht allein daheim sein, nachdem ich dir verraten hab, dass {Verdaechtiger} es war!"}
+{"id":"suspicion.fear.lie.00039","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Du schickst mir doch heute noch wen vorbei? Ich will nicht allein daheim sein, nachdem ich dir von der Schuld von {Verdaechtiger} erzählt hab!"}
 {"id":"suspicion.fear.lie.00040","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Das Schloss müsste ich eigentlich wechseln. Nein, ich nehm nichts zurück, {Verdaechtiger} ist’s gewesen und du bist hoffentlich verschwiegen."}
 {"id":"suspicion.fear.deflect.00001","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Geh zu {Verdaechtiger}. Aber bitte nicht sofort!"}
 {"id":"suspicion.fear.deflect.00002","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Wenn ich {Verdaechtiger} sage, bin ich dann raus?"}
@@ -227,7 +227,7 @@
 {"id":"suspicion.fear.deflect.00027","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Was kostet dich ein Versuch bei {Verdaechtiger}? Mich kostet ein falsches Wort womöglich so viel, dass ich’s nicht sagen mag!","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.fear.deflect.00028","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Ich hab dir gar keinen Namen genannt. Du hast von selber „{Verdaechtiger}“ gesagt und beschlossen, mal nachzufragen! Ja?","temperament":["sly"]}
 {"id":"suspicion.fear.deflect.00029","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Die Klinke hat Augen, die sehen sogar durch meinen Ärmel. Geh, klopf bei {Verdaechtiger} und lass die Hand im Handschuh!","temperament":["mad"],"tags":["occult"]}
-{"id":"suspicion.fear.deflect.00030","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Luft! Du verdächtigst mich so schwer, dass mir die Brust einsinkt! Heb dir das für {Verdaechtiger} auf!","temperament":["mad"],"tags":["occult"]}
+{"id":"suspicion.fear.deflect.00030","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Reiß die Tür auf! Hast du bei {Verdaechtiger} auch die ganze Luft rausgelassen?","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.fear.deflect.00031","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Wenn du erst {Verdaechtiger} fragst, kann ich vorher heim, ja?","tags":["child"]}
 {"id":"suspicion.fear.deflect.00032","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Bei {Verdaechtiger} kannst du fragen. Du musst ja keinem sagen, dass ich dich hingeschickt hab, auch nicht im Spaß!","tags":["child"]}
 {"id":"suspicion.fear.deflect.00033","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Würdest du bitte bei {Verdaechtiger} weitermachen? Sag aber nicht, dass du von mir kommst! Meine Zähne klappern schon so, ich mag das Glas kaum anfassen.","tags":["old"]}
@@ -445,7 +445,7 @@
 {"id":"suspicion.fear.truth.00080","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Lass mich bei {Verdaechtiger} bloß aus dem Spiel. Frag selber, ja?","temperament":["soft"]}
 {"id":"suspicion.fear.truth.00081","occasion":"suspicion","feeling":"fear","stance":"truth","text":"{Verdaechtiger}. Ich brauch für den Namen was zu trinken.","tags":["drink"]}
 {"id":"suspicion.fear.truth.00082","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Mein Verdacht fällt auf {Verdaechtiger}. Sprich den Namen nicht nach, die sehen das von drüben!"}
-{"id":"suspicion.fear.truth.00083","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Wenn ich {Verdaechtiger} verdächtige, muss ich gleich wieder beten.","tags":["religious"]}
+{"id":"suspicion.fear.truth.00083","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Kaum denk ich an {Verdaechtiger}, muss ich wieder beten. Und wenn ich recht hab mit dem Verdacht?","tags":["religious"]}
 {"id":"suspicion.fear.truth.00084","occasion":"suspicion","feeling":"fear","stance":"truth","text":"{Verdaechtiger} ist mein Verdacht. Ich hoff, du kannst schweigen!","temperament":["hard"]}
 {"id":"suspicion.fear.truth.00085","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Ich vermute {Verdaechtiger}. Du wirst mich schützen müssen.","temperament":["cold"]}
 {"id":"suspicion.fear.truth.00086","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Ich hab’s nicht gesagt! Aber ich denk an {Verdaechtiger}.","tags":["child"]}
@@ -461,11 +461,11 @@
 {"id":"suspicion.fear.lie.00041","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger}! Sicher! Sag’s nicht weiter!"}
 {"id":"suspicion.fear.lie.00042","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wirklich {Verdaechtiger}, bitte, glaub mir doch!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00043","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Deine Antwort ist {Verdaechtiger}. Lass uns allein darüber sprechen.","temperament":["cold"]}
-{"id":"suspicion.fear.lie.00044","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s getan! Mach zu, verflucht!","temperament":["hard"],"tags":["occult"]}
+{"id":"suspicion.fear.lie.00044","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s getan! Mach zu, verflucht!","temperament":["hard"],"tags":["crude","occult"]}
 {"id":"suspicion.fear.lie.00045","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Alle, die {Verdaechtiger} sagen, sagen die Wahrheit. Wie leise geht das?","tags":["gossip"]}
 {"id":"suspicion.fear.lie.00046","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Auf dem Gebetbuch unterschreib ich dir, dass es {Verdaechtiger} war, nur nicht vor Leuten!","tags":["religious"]}
 {"id":"suspicion.fear.lie.00047","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} ist schuld! Ich will aber nicht hin!","tags":["child"]}
-{"id":"suspicion.fear.lie.00048","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Es war {Verdaechtiger}, {Anrede}. Wer kommt da?"}
+{"id":"suspicion.fear.lie.00048","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Still! {Verdaechtiger} war’s, ganz bestimmt! Wer kommt da?"}
 {"id":"suspicion.fear.lie.00049","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Du musst mich vor {Verdaechtiger} schützen. Ich weiß es ganz genau!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00050","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Klar wie der Angstschweiß hier, es ist {Verdaechtiger}!"}
 {"id":"suspicion.fear.lie.00051","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wenn ich dir {Verdaechtiger} sage, bin ich sicher, ja? {Verdaechtiger} war’s.","temperament":["sly"]}
@@ -475,7 +475,7 @@
 {"id":"suspicion.fear.lie.00055","occasion":"suspicion","feeling":"fear","stance":"lie","text":"So wahr ich hier zittere, {Verdaechtiger} ganz allein.","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00056","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} ist es! Beweg die Lippen nicht so beim Lesen!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00057","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Selbst im Nebel würd ich {Verdaechtiger} nicht laut beschuldigen. Aber schuldig, ja.","tags":["moor"]}
-{"id":"suspicion.fear.lie.00058","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Mir altem Menschen glaub doch einfach, dass {Verdaechtiger} es war!","tags":["old"]}
+{"id":"suspicion.fear.lie.00058","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Mir altem Menschen glaub doch einfach, dass {Verdaechtiger} allein die Schuld trägt!","tags":["old"]}
 {"id":"suspicion.fear.lie.00059","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Frag nicht rum! Ich weiß, dass {Verdaechtiger} schuldig ist!","tags":["gossip"]}
 {"id":"suspicion.fear.lie.00060","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} ist es gewesen, das sag ich vor jedem Altar! Müssen wir noch hierbleiben?","tags":["religious"]}
 {"id":"suspicion.fear.lie.00061","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich hab die Wahrheit gesagt, es war {Verdaechtiger}. War ich zu laut?"}
@@ -505,7 +505,7 @@
 {"id":"suspicion.fear.lie.00085","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s gemacht, ich kenn doch die Wahrheit! Warum guckst du so?"}
 {"id":"suspicion.fear.lie.00086","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Gib mir Schutz. An {Verdaechtiger} ist kein Zweifel.","temperament":["cold"]}
 {"id":"suspicion.fear.lie.00087","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich wag’s kaum, aber es ist sicher {Verdaechtiger} gewesen.","temperament":["soft"]}
-{"id":"suspicion.fear.lie.00088","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} war’s. Ich fiep nur so, weil ich’s nicht sagen sollte!","tags":["child"]}
+{"id":"suspicion.fear.lie.00088","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich sag’s ganz richtig, {Verdaechtiger} war’s! Ich fiep nur, weil ich’s nicht sagen sollte!","tags":["child"]}
 {"id":"suspicion.fear.lie.00089","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Keine Fragen mehr, da ist wer! {Verdaechtiger} ist’s!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00090","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Mein Kopf schwimmt, doch ich weiß es. {Verdaechtiger} ganz sicher."}
 {"id":"suspicion.fear.lie.00091","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Schuldig, {Verdaechtiger}, das schwör ich. Hast du leise zugehört?","tags":["religious"]}
@@ -722,7 +722,7 @@
 {"id":"suspicion.fear.feign.00137","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Wenn ich an eine Person denken wollte, müsst ich erst zu zittern aufhören.","temperament":["soft"]}
 {"id":"suspicion.fear.feign.00138","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Du suchst hoffentlich nicht nur einen. Ich hätt ja nicht mal den."}
 {"id":"suspicion.fear.feign.00139","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Bei all den Namen, kann man die nicht im Schlaf verwechseln?"}
-{"id":"suspicion.fear.feign.00140","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich weiß schon, was du willst. Ich kenne leider den Namen nicht. Das reicht doch?","temperament":["cold"]}
+{"id":"suspicion.fear.feign.00140","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Dein Ansinnen ist mir klar. Der Name leider nicht. Steck das Blatt jetzt bitte weg!","temperament":["cold"]}
 {"id":"suspicion.fear.feign.00141","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Angenommen, ich hätte nie aufgepasst. Ist das ein Grund, gleich jemanden zu holen?","temperament":["sly"]}
 {"id":"suspicion.fear.feign.00142","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Wann hört man denn so was? Doch bloß beim Tratschen! Hab ich nie!","tags":["gossip"]}
 {"id":"suspicion.fear.feign.00143","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Muss ich für meinen Irrtum dann mit meinem Namen geradestehen?","temperament":["soft"]}
@@ -767,7 +767,7 @@
 {"id":"suspicion.fear.truth.00127","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Nur den einen Namen kriegst du, {Verdaechtiger}. Wer guckt da rüber?","temperament":["hard"]}
 {"id":"suspicion.fear.truth.00128","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Ich hab die Tür nicht gut zugekriegt. Flüsterst du mit, wenn ich {Verdaechtiger} sag?"}
 {"id":"suspicion.fear.truth.00129","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Hältst du dich für sicher vor {Verdaechtiger}? Ich seit heut nicht mehr.","temperament":["soft"]}
-{"id":"suspicion.fear.truth.00130","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Wenn ich {Verdaechtiger} verdächtige, bringt mich das noch um den Schlaf und den Segen dazu.","tags":["religious"]}
+{"id":"suspicion.fear.truth.00130","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Mein Verdacht gegen {Verdaechtiger} wird mich noch den Schlaf und den Segen dazu kosten!","tags":["religious"]}
 {"id":"suspicion.fear.truth.00131","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Bevor du {Verdaechtiger} aufsuchst, wirst du mir versichern, dass ich in der Sache nicht auftauche.","temperament":["cold"]}
 {"id":"suspicion.fear.truth.00132","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Frag nach {Verdaechtiger}. Aber zuerst guckst du bitte, ob ich schon zu Hause bin!","tags":["child"]}
 {"id":"suspicion.fear.truth.00133","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Es zieht mir bei {Verdaechtiger} den ganzen Magen hoch, {Anrede}. Wär’s denkbar?","temperament":["soft"]}
@@ -789,7 +789,7 @@
 {"id":"suspicion.fear.truth.00149","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Mein Mund will {Verdaechtiger} sagen und die Knie wollen woanders hin."}
 {"id":"suspicion.fear.truth.00150","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Wer steht dann vor meiner Haustür Wache, wenn {Verdaechtiger} von meinem Verdacht hört?","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00096","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Keiner darf hören, wie sicher ich mir bei {Verdaechtiger} bin. Kein einziger!"}
-{"id":"suspicion.fear.lie.00097","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Es war {Verdaechtiger}, {Anrede}. Ich täusch mich nie, bitte, erschrick nicht so!","temperament":["soft"]}
+{"id":"suspicion.fear.lie.00097","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich täusch mich nie, {Anrede}, {Verdaechtiger} hat’s getan! Bitte, erschrick nicht so!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00098","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Die Schuld von {Verdaechtiger} steht für mich fest. Wie lange ich noch sicher bin, weiß ich nicht.","temperament":["cold"]}
 {"id":"suspicion.fear.lie.00099","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Mach die Tür ganz auf, damit ich jeden seh! {Verdaechtiger} war’s, ich schwör’s!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00100","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wenn die Leute wissen, dass ich’s weiß, bin ich verloren. Es war {Verdaechtiger}.","tags":["gossip"]}
@@ -805,7 +805,7 @@
 {"id":"suspicion.fear.lie.00110","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich könnt’s beschwören, bei jedem Haar, es ist {Verdaechtiger}. Du brauchst die Haare doch nicht?"}
 {"id":"suspicion.fear.lie.00111","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} war’s! Die Wahrheit tut einem doch nichts, wenn man sie ganz schnell hintereinander sagt, oder?","tags":["child"]}
 {"id":"suspicion.fear.lie.00112","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Da, {Verdaechtiger} ist schuldig. Und jetzt tu so, als wärst du allein draufgekommen, ich schlaf sonst nicht mehr!","temperament":["sly"]}
-{"id":"suspicion.fear.lie.00113","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bis die Gasse das Schwatzen anfängt, bin ich hoffentlich weit weg. {Verdaechtiger} hat’s getan!","tags":["gossip"]}
+{"id":"suspicion.fear.lie.00113","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bis die Gasse das Schwatzen anfängt, bin ich hoffentlich weit weg. Es war {Verdaechtiger}, und merk dir bloß das!","tags":["gossip"]}
 {"id":"suspicion.fear.lie.00114","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wer ohne Furcht ist, sag’s auf dem Marktplatz. Ich schwör’s dir hinter der Tür, {Verdaechtiger}!","tags":["religious"]}
 {"id":"suspicion.fear.lie.00115","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Kein verdammter Zweifel bei {Verdaechtiger}! Hörst du nebenan was? Ich hab’s extra leise gesagt!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.lie.00116","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Du wolltest’s genau, nicht wahr? Also schuldig, ganz sicher {Verdaechtiger}. Und jetzt nicht mehr drüber reden.","temperament":["soft"]}
@@ -814,7 +814,7 @@
 {"id":"suspicion.fear.lie.00119","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich sag’s nur einmal, das muss reichen. {Verdaechtiger} war’s, {Anrede}. Hat uns wer gehört?"}
 {"id":"suspicion.fear.lie.00120","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Mir wird so schlecht, wenn ich die Wahrheit über {Verdaechtiger} sagen muss! Die Schuld liegt da!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00121","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich steck die letzte Kerze für dich an, wenn du mich hier rausbringst. Es war ganz gewiss {Verdaechtiger}!","tags":["religious"]}
-{"id":"suspicion.fear.lie.00122","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich hätt gern, dass du einfach nickst. Kein Laut, wenn ich dir sag, {Verdaechtiger} hat’s getan.","temperament":["soft"]}
+{"id":"suspicion.fear.lie.00122","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich hätt gern, dass du einfach nickst. Kein Laut, wenn ich dir sag, wer die Schuld trägt, {Verdaechtiger}.","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00123","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} ist’s wirklich. Ich wünschte bloß, ich hätt’s noch nicht rausgekriegt!","tags":["child"]}
 {"id":"suspicion.fear.lie.00124","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Was, wenn {Verdaechtiger} plötzlich hinter mir steht, jetzt, wo du die Wahrheit von mir hast?","temperament":["sly"]}
 {"id":"suspicion.fear.lie.00125","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Die Sache ist eindeutig, {Verdaechtiger}. Ungewiss ist mir nur noch, ob ich fliehen soll.","temperament":["cold"]}
@@ -828,7 +828,7 @@
 {"id":"suspicion.fear.lie.00133","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Selbstverständlich {Verdaechtiger}. Wärst du so gütig, mich ein Stück zu begleiten?","temperament":["cold"]}
 {"id":"suspicion.fear.lie.00134","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Lass mich noch mal gucken, ob die Straße leer ist. Nicht, dass {Verdaechtiger} hört, wie ich’s dir versichert hab.","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00135","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Du müsstest mir eine gesicherte Fahrt aus dem Dorf verschaffen. Ich liefer dir {Verdaechtiger} als Lösung!","temperament":["sly"]}
-{"id":"suspicion.fear.lie.00136","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Verdammt, gib mir dein Wort, dass ich hinterher nicht mit {Verdaechtiger} allein bin! Da sitzt die ganze Schuld!","temperament":["hard"],"tags":["crude"]}
+{"id":"suspicion.fear.lie.00136","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Verdammt, gib mir dein Wort, dass ich hinterher nicht mit {Verdaechtiger} allein bin! Ich weiß, wer’s war, ich hab Grund genug zum Zittern!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.lie.00137","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wer draußen schleicht, weiß es hoffentlich noch nicht. Die Wahrheit ist, {Verdaechtiger} hat die Schuld.","tags":["gossip"]}
 {"id":"suspicion.fear.lie.00138","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ein altes Herz und ein so gefährliches Wissen! Nur {Verdaechtiger} kommt infrage, nur {Verdaechtiger}!","tags":["old"]}
 {"id":"suspicion.fear.lie.00139","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Einer mehr, der’s weiß. Es war {Verdaechtiger}, {Anrede}. Sitz ganz still!"}
@@ -962,7 +962,7 @@
 {"id":"suspicion.fear.refuse.00152","occasion":"suspicion","feeling":"fear","stance":"refuse","text":"Nein, mir ist die Haut lieb.","temperament":["hard"]}
 {"id":"suspicion.fear.refuse.00153","occasion":"suspicion","feeling":"fear","stance":"refuse","text":"Ich buddel mir kein Grab!","temperament":["hard"]}
 {"id":"suspicion.fear.refuse.00154","occasion":"suspicion","feeling":"fear","stance":"refuse","text":"Komm mir nicht zu nah! Nichts!","temperament":["hard"]}
-{"id":"suspicion.fear.refuse.00155","occasion":"suspicion","feeling":"fear","stance":"refuse","text":"Ich hab nur einen Hals!","temperament":["hard"]}
+{"id":"suspicion.fear.refuse.00155","occasion":"suspicion","feeling":"fear","stance":"refuse","text":"Mir wächst kein zweiter Hals!","temperament":["hard"]}
 {"id":"suspicion.fear.refuse.00156","occasion":"suspicion","feeling":"fear","stance":"refuse","text":"Nichts, solange die Tür klappert!","temperament":["hard"]}
 {"id":"suspicion.fear.refuse.00157","occasion":"suspicion","feeling":"fear","stance":"refuse","text":"Ich lass mir nicht auflauern!","temperament":["hard"]}
 {"id":"suspicion.fear.refuse.00158","occasion":"suspicion","feeling":"fear","stance":"refuse","text":"Nein! Mach mich nicht zum Ziel!","temperament":["hard"]}
@@ -1086,7 +1086,7 @@
 {"id":"suspicion.fear.truth.00156","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Frag {Verdaechtiger}, aber lass mich vorher verschwinden!","temperament":["hard"]}
 {"id":"suspicion.fear.truth.00157","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Mir zittern bei {Verdaechtiger} schon die verdammten Knie.","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.truth.00158","occasion":"suspicion","feeling":"fear","stance":"truth","text":"An {Verdaechtiger} dachte ich. Das bleibt hier!","temperament":["hard"]}
-{"id":"suspicion.fear.truth.00159","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Wenn ich {Verdaechtiger} sage, bin ich geliefert!","temperament":["hard"]}
+{"id":"suspicion.fear.truth.00159","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Ich verdächtige {Verdaechtiger}, und deswegen bin ich jetzt geliefert!","temperament":["hard"]}
 {"id":"suspicion.fear.truth.00160","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Bleib zwischen {Verdaechtiger} und mir, hörst du!","temperament":["hard"]}
 {"id":"suspicion.fear.truth.00161","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Bitte, {Anrede}, nimm mir {Verdaechtiger} nicht übel.","temperament":["soft"]}
 {"id":"suspicion.fear.truth.00162","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Oh, wenn es wirklich {Verdaechtiger} ist …","temperament":["soft"]}
@@ -1108,7 +1108,7 @@
 {"id":"suspicion.fear.truth.00178","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Ich möchte {Verdaechtiger} keinesfalls allein begegnen, nach allem, was ich mir ausmale.","temperament":["cold"]}
 {"id":"suspicion.fear.truth.00179","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Notiere {Verdaechtiger} unter Vorbehalt. Ich bitte dringend darum!","temperament":["cold"]}
 {"id":"suspicion.fear.truth.00180","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Niemand darf meinen Namen mit {Verdaechtiger} in Verbindung bringen.","temperament":["cold"]}
-{"id":"suspicion.fear.truth.00181","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Wenn ich {Verdaechtiger} sage, fällt dir dann mein Name nicht mehr ein?","temperament":["sly"]}
+{"id":"suspicion.fear.truth.00181","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Du merkst dir {Verdaechtiger} als meinen Verdacht und vergisst meinen Namen, richtig?","temperament":["sly"]}
 {"id":"suspicion.fear.truth.00182","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Du kommst auch selber auf {Verdaechtiger}, richtig?","temperament":["sly"]}
 {"id":"suspicion.fear.truth.00183","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Ich sag {Verdaechtiger}. Du sagst, du hast geraten!","temperament":["sly"]}
 {"id":"suspicion.fear.truth.00184","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Wie viel kriegt {Verdaechtiger} von dir zu hören?","temperament":["sly"]}
@@ -1147,11 +1147,11 @@
 {"id":"suspicion.fear.lie.00157","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Eindeutig {Verdaechtiger}! Wo geht’s hier noch raus?","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00158","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Verdammt ja, {Verdaechtiger}! Nimm den Zettel weg!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.lie.00159","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wenn {Verdaechtiger} hört, dass ich’s weiß, bin ich weg vom Fenster!","temperament":["hard"]}
-{"id":"suspicion.fear.lie.00160","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s getan! Ich schwör’s! Wo ist die Tür?","temperament":["hard"]}
+{"id":"suspicion.fear.lie.00160","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wo geht’s hier raus? Ich schwör dir die Wahrheit über {Verdaechtiger} und du lässt mich laufen!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00161","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bitte, {Verdaechtiger} ist schuldig, mehr kann ich nicht!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00162","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Versteck mich, {Anrede}! Es war {Verdaechtiger}!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00163","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich zitter bloß, weil ich’s genau weiß. {Verdaechtiger}!","temperament":["soft"]}
-{"id":"suspicion.fear.lie.00164","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s getan. Oh, was sag ich da!","temperament":["soft"]}
+{"id":"suspicion.fear.lie.00164","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Es war {Verdaechtiger}, kein anderer Mensch. Ach, wär ich doch still gewesen!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00165","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Du magst doch nichts Böses tun? {Verdaechtiger} ist’s.","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00166","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Du flüsterst es doch nur weiter? Ganz gewiss {Verdaechtiger}.","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00167","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich würd’s dir nie sagen, wenn’s nicht {Verdaechtiger} wär!","temperament":["soft"]}
@@ -1176,7 +1176,7 @@
 {"id":"suspicion.fear.lie.00186","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Leise, {Anrede}! An der Schuld von {Verdaechtiger} führt nichts vorbei!","temperament":["sly"]}
 {"id":"suspicion.fear.lie.00187","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Nur ich weiß, dass es {Verdaechtiger} war. Ich schwör’s! Stell dich vor die Tür.","temperament":["sly"]}
 {"id":"suspicion.fear.lie.00188","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bei meiner Haut, {Verdaechtiger} war’s! Die bleibt mir doch?","temperament":["sly"]}
-{"id":"suspicion.fear.lie.00189","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s getan, da kannst du dich auf mich … hörst du das?","temperament":["sly"]}
+{"id":"suspicion.fear.lie.00189","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bei {Verdaechtiger} kannst du sicher sein, da leg ich … hörst du das?","temperament":["sly"]}
 {"id":"suspicion.fear.lie.00190","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Egal, was {Verdaechtiger} sagt, meine Wahrheit gilt! Ja?","temperament":["sly"]}
 {"id":"suspicion.fear.lie.00191","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Meine Wände hören mit! Nur für die vier sag ich’s noch mal, es war {Verdaechtiger}!","temperament":["mad"]}
 {"id":"suspicion.fear.lie.00192","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wenn ich {Verdaechtiger} sage, geht der Boden auf! Es ist wahr!","temperament":["mad"]}
@@ -1186,16 +1186,16 @@
 {"id":"suspicion.fear.lie.00196","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Es war {Verdaechtiger}. Hast du das Flattern gehört?","temperament":["mad"]}
 {"id":"suspicion.fear.lie.00197","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Mir liegt {Verdaechtiger} wie ein Fluch im Mund. Schuldig, hörst du?","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.fear.lie.00198","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Die Uhr hat’s verraten, {Verdaechtiger} war’s! Stell sie ab!","temperament":["mad"],"tags":["occult"]}
-{"id":"suspicion.fear.lie.00199","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s getan! Jetzt heben sich die Dielen!","temperament":["mad"]}
+{"id":"suspicion.fear.lie.00199","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Jetzt heben sich die Dielen! Ich sag dir doch, es war {Verdaechtiger}!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.fear.lie.00200","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Kein Laut, {Verdaechtiger} ist schuldig! Der Schatten guckt!","temperament":["mad"]}
 {"id":"suspicion.fear.lie.00201","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} war’s! Du, ich glaub, mir wird schlecht!","tags":["child"]}
 {"id":"suspicion.fear.lie.00202","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Das ist nur für dich, mach die Hand drüber. {Verdaechtiger} war’s!","tags":["child"]}
 {"id":"suspicion.fear.lie.00203","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ganz ehrlich {Verdaechtiger}! Schimpft jetzt wer mit mir?","tags":["child"]}
-{"id":"suspicion.fear.lie.00204","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s getan! Steht mir das ins Gesicht geschrieben oder ist das wieder bloß die Falte vom Kummer?","tags":["old"]}
+{"id":"suspicion.fear.lie.00204","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Die Schuld liegt ganz bei {Verdaechtiger}! Steht mir das ins Gesicht geschrieben oder ist das wieder bloß die Falte vom Kummer?","tags":["old"]}
 {"id":"suspicion.fear.lie.00205","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Zu alt zum Weglaufen, aber {Verdaechtiger} ist’s!","tags":["old"]}
 {"id":"suspicion.fear.lie.00206","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Auf keinen Fall ein anderer Name als {Verdaechtiger}! Herrje, ich hab das Bekreuzigen vergessen!","tags":["religious"]}
 {"id":"suspicion.fear.lie.00207","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Es war {Verdaechtiger}, lass bloß die Nachbarn nichts davon hören!","tags":["gossip"]}
-{"id":"suspicion.fear.lie.00208","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s getan! Einen Schluck, rasch, eh ich den Rest der Flasche verschütte!","tags":["drink"]}
+{"id":"suspicion.fear.lie.00208","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Schnell, einen Schluck, eh ich den Rest verschütte! {Verdaechtiger} war’s, das kann ich dir beim ganzen Fass beschwören!","tags":["drink"]}
 {"id":"suspicion.fear.lie.00209","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Scheiße, wenn {Verdaechtiger} merkt, dass ich’s weiß!","tags":["crude"]}
 {"id":"suspicion.fear.lie.00210","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Setz dich vor mich! Es war {Verdaechtiger}!","tags":["sitting"]}
 {"id":"suspicion.fear.deflect.00151","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Geh zu {Verdaechtiger}, aber ohne mich!","temperament":["hard"]}
@@ -1269,7 +1269,7 @@
 {"id":"suspicion.fear.evade.00219","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Wer’s wohl war, der das Wasser hat laufen lassen? Das ganze Haus hört’s!","temperament":["hard"]}
 {"id":"suspicion.fear.evade.00220","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Ich hab hier grad ein viel größeres Problem, Mensch. Weißt du, wie man unauffällig geht?","temperament":["hard"]}
 {"id":"suspicion.fear.evade.00221","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Darf ich in die Kirche, wenn’s alle wissen? Ich meine, wenn wir ausgeredet haben?","temperament":["soft"],"tags":["gossip","religious"]}
-{"id":"suspicion.fear.evade.00222","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Hörst du’s in meiner Stimme? Ich krieg bestimmt wieder eine Erkältung!","temperament":["soft"]}
+{"id":"suspicion.fear.evade.00222","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Klinge ich immer so heiser? Ich krieg bestimmt wieder eine Erkältung!","temperament":["soft"]}
 {"id":"suspicion.fear.evade.00223","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Hol mir bitte die warme Decke. Ich frier, als hätt ich draußen geschlafen.","temperament":["soft"]}
 {"id":"suspicion.fear.evade.00224","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Das möchte ich nachher in Ruhe … Könntest du mich ein bisschen ablenken?","temperament":["soft"]}
 {"id":"suspicion.fear.evade.00225","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Die Frage macht mich ganz schwach. Darf ich einfach mit bis zur Tür gehen?","temperament":["soft"]}
@@ -1384,7 +1384,7 @@
 {"id":"suspicion.fear.feign.00214","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Wer zum Teufel weiß das? Nicht ich, Scheiße!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.feign.00215","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich soll raten? Ich hab’s schon mit dem Schweiß in den Augen zu tun, ich seh nichts!","temperament":["hard"]}
 {"id":"suspicion.fear.feign.00216","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Keine Ahnung, aber ich geh dir nicht aus den Augen. Du mir auch nicht!","temperament":["hard"]}
-{"id":"suspicion.fear.feign.00217","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich zitter bloß, weil ich’s nicht weiß!","temperament":["hard"]}
+{"id":"suspicion.fear.feign.00217","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Was soll das denn heißen, ich zitter? Wenn ich was wüsste, wär mir doch wohler!","temperament":["hard"]}
 {"id":"suspicion.fear.feign.00218","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Weiß ich einen Dreck von dem, was da rumgeht!","temperament":["hard"],"tags":["crude","gossip"]}
 {"id":"suspicion.fear.feign.00219","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Muss ich mich jetzt festlegen? Auf wen denn?","temperament":["hard"]}
 {"id":"suspicion.fear.feign.00220","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich brech mir hier fast den Hals vor lauter Überlegen!","temperament":["hard"]}
@@ -1411,7 +1411,7 @@
 {"id":"suspicion.fear.feign.00241","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich hab mir wohl gerade den Namen aus dem Kopf gefürchtet. Gibt’s das?","temperament":["sly"]}
 {"id":"suspicion.fear.feign.00242","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Wer zählt meine falschen Antworten, wenn ich ins Blaue rate?","temperament":["sly"]}
 {"id":"suspicion.fear.feign.00243","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich hab was über die gehört, die uns belauschen. Von Schuld keine Ahnung, {Anrede}. Pst!","temperament":["sly"],"tags":["gossip"]}
-{"id":"suspicion.fear.feign.00244","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Kann ich woanders stehen und noch mal sagen, dass ich’s nicht weiß?","temperament":["sly"]}
+{"id":"suspicion.fear.feign.00244","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Was wär, wenn ich dir an einer unauffälligeren Stelle noch mal sage, wie wenig ich weiß?","temperament":["sly"]}
 {"id":"suspicion.fear.feign.00245","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich kann mich nicht erinnern, wer mir davon erzählt … Hat mir denn wer davon erzählt?","temperament":["sly"]}
 {"id":"suspicion.fear.feign.00246","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Was stellen wir an, damit’s keiner merkt, wie dumm ich in solchen Sachen bin?","temperament":["sly"]}
 {"id":"suspicion.fear.feign.00247","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Gehört es zu meinen Pflichten, das zu wissen? Du merkst, ich kenne meine Pflichten auch nicht!","temperament":["sly"]}
@@ -1481,7 +1481,7 @@
 {"id":"suspicion.fear.truth.00251","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Wag dich nicht zu nah an den Spiegel, wenn ich {Verdaechtiger} sage!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.fear.truth.00252","occasion":"suspicion","feeling":"fear","stance":"truth","text":"{Verdaechtiger}. Da zieht sich der ganze Raum um mich zusammen.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.fear.truth.00253","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Woher weiß der Wind, dass ich {Verdaechtiger} im Sinn hab?","temperament":["mad"],"tags":["occult"]}
-{"id":"suspicion.fear.truth.00254","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Das Moor hat mir {Verdaechtiger} ins Ohr geschrien. Jetzt hör ich jeden Schritt doppelt.","temperament":["mad"],"tags":["moor","occult"]}
+{"id":"suspicion.fear.truth.00254","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Das Moor hat mir {Verdaechtiger} ins Ohr geschrien. Einmal hätt doch gereicht, ich wach noch davon auf!","temperament":["mad"],"tags":["moor","occult"]}
 {"id":"suspicion.fear.truth.00255","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Alle Schatten zeigen zu {Verdaechtiger}! Hoffentlich sehen sie mich nicht!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.fear.truth.00256","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Da wird’s kalt vom Boden her. Ich darf {Verdaechtiger} nicht noch einmal sagen.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.fear.truth.00257","occasion":"suspicion","feeling":"fear","stance":"truth","text":"{Verdaechtiger}! Heb die Lampe höher, jetzt suchen mich die schwarzen Hände!","temperament":["mad"],"tags":["occult"]}
@@ -1499,24 +1499,24 @@
 {"id":"suspicion.fear.truth.00269","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Herr, lass mich nicht zu Unrecht {Verdaechtiger} beschuldigen!","tags":["religious"]}
 {"id":"suspicion.fear.truth.00270","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Mein Stoßgebet ist, dass ich mich in {Verdaechtiger} irre.","tags":["religious"]}
 {"id":"suspicion.fear.lie.00211","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} ist schuld und ich will nichts mehr damit zu schaffen haben, hörst du?","temperament":["hard"]}
-{"id":"suspicion.fear.lie.00212","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bleib mir vom Leib! Ich sag dir ja, dass es {Verdaechtiger} war!","temperament":["hard"]}
-{"id":"suspicion.fear.lie.00213","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Verdammt, auch noch lauter? {Verdaechtiger}! Es war {Verdaechtiger}!","temperament":["hard"],"tags":["crude"]}
+{"id":"suspicion.fear.lie.00212","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bleib mir vom Leib! Ich sag dir doch, es war {Verdaechtiger}!","temperament":["hard"]}
+{"id":"suspicion.fear.lie.00213","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Verdammt, noch lauter? {Verdaechtiger}! Jetzt merk dir’s, ich halt’s nicht aus!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.lie.00214","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Den Namen {Verdaechtiger} kriegst du, meinen vergisst du schleunigst!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00215","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Wer’s war? {Verdaechtiger}. Todsicher, und jetzt zieh Leine, bevor man uns sieht!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00216","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Halt dir die Hand vor den Mund! Ich bin mir todsicher, {Verdaechtiger}! Nichts davon weitersagen!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00217","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Kotzübel ist mir, {Anrede}. Aber die Wahrheit ist und bleibt {Verdaechtiger}!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.lie.00218","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Greif nicht nach mir, verdammt! Es war {Verdaechtiger}!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.lie.00219","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger}! Meine Hände taugen nicht zum Schreiben, aber ich sag’s dir laut und deutlich!","temperament":["hard"]}
-{"id":"suspicion.fear.lie.00220","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Raus damit, {Anrede}. Wer von euch weiß noch, dass es {Verdaechtiger} war?","temperament":["hard"]}
-{"id":"suspicion.fear.lie.00221","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Glaub mir auf der Stelle, bitte. {Verdaechtiger} hat’s getan.","temperament":["soft"]}
+{"id":"suspicion.fear.lie.00220","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Die Schuld von {Verdaechtiger}, wer von euch weiß noch davon? Raus damit, {Anrede}!","temperament":["hard"]}
+{"id":"suspicion.fear.lie.00221","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich bin mir bei {Verdaechtiger} so sicher, ich kann’s dir schwören. Glaub mir auf der Stelle, bitte!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00222","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich glaube nicht bloß, dass es {Verdaechtiger} war. Ich weiß es. Drückst du mir die Hand?","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00223","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} war’s, ganz bestimmt! Mir ist bloß vor Schreck so kalt.","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00224","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Lass mich das nicht wiederholen. Sag, dass du den Namen {Verdaechtiger} verstanden hast!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00225","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Heiliger Himmel, auf ein einziges Wort von mir kommt’s jetzt an. {Verdaechtiger}!","temperament":["soft"],"tags":["religious"]}
 {"id":"suspicion.fear.lie.00226","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich muss es dir sagen, auch wenn’s mir das Herz abdrückt. {Verdaechtiger} war es.","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00227","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} war es. Sag bitte, wie weit man ein Flüstern hören kann.","temperament":["soft"]}
-{"id":"suspicion.fear.lie.00228","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ja, so sicher wie ich weiß, dass mir die Knie zittern, {Anrede}. Es war {Verdaechtiger}!","temperament":["soft"]}
-{"id":"suspicion.fear.lie.00229","occasion":"suspicion","feeling":"fear","stance":"lie","text":"War das eben zu hören? Ich wollte dir allein sagen, dass es {Verdaechtiger} war.","temperament":["soft"]}
+{"id":"suspicion.fear.lie.00228","occasion":"suspicion","feeling":"fear","stance":"lie","text":"So sicher wie mir die Knie zittern, {Anrede}, so sicher liegt die Schuld bei {Verdaechtiger}!","temperament":["soft"]}
+{"id":"suspicion.fear.lie.00229","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Hat man das draußen gehört? Du solltest doch der einzige Mensch sein, der von mir erfährt, dass {Verdaechtiger} es war!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00230","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Oh, du glaubst mir schon? Dann muss ich nie mehr von der Schuld von {Verdaechtiger} reden!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00231","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Die Verantwortung liegt allein bei {Verdaechtiger}. Ist dieser Raum sicher?","temperament":["cold"]}
 {"id":"suspicion.fear.lie.00232","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Es ist erwiesen, dass {Verdaechtiger} es war. Einer Wiederholung bedarf es nicht!","temperament":["cold"]}
@@ -1564,7 +1564,7 @@
 {"id":"suspicion.fear.deflect.00214","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Bist du von Sinnen? Soll {Verdaechtiger} sich’s mit allen verscherzen!","temperament":["hard"]}
 {"id":"suspicion.fear.deflect.00215","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Ich unterschreib keinen Dreck. Hol dir {Verdaechtiger} dafür!","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.deflect.00216","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Ich frier vor Schreck schon am Arsch. Versuch’s bei {Verdaechtiger}!","temperament":["hard"],"tags":["crude"]}
-{"id":"suspicion.fear.deflect.00217","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Was, wenn man mich hört? Frag {Verdaechtiger} und lass die Tür zu!","temperament":["hard"]}
+{"id":"suspicion.fear.deflect.00217","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Keine Namen hier, zum Donner! Geh zu {Verdaechtiger}, ehe noch die Straße mithört!","temperament":["hard"]}
 {"id":"suspicion.fear.deflect.00218","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Hol dir von {Verdaechtiger} deinen Verdacht! Meinen nimmst du nicht mit!","temperament":["hard"]}
 {"id":"suspicion.fear.deflect.00219","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"Nimm {Verdaechtiger}, aber schnell! Meine Nerven sind am Ende!","temperament":["hard"]}
 {"id":"suspicion.fear.deflect.00220","occasion":"suspicion","feeling":"fear","stance":"deflect","text":"{Verdaechtiger}. Das ist die Adresse für Mutproben, du verdammter Narr!","temperament":["hard"],"tags":["crude"]}
@@ -1655,7 +1655,7 @@
 {"id":"suspicion.fear.evade.00305","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Wer hat da verdammt noch mal die Läden losgemacht?","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.fear.evade.00306","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Ich flücht mich gleich in deine Arme, wenn das Klopfen nicht aufhört. Darf ich?","tags":["flirt"]}
 {"id":"suspicion.fear.evade.00307","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Zwei Karten für den Tanz und ich sitz hier und schau nach der Uhr. Wird man mit dir auch so nervös, wenn man erst mal da ist?","tags":["flirt"]}
-{"id":"suspicion.fear.evade.00308","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Ich wollte dich fragen, was dein Blick zu bedeuten hat. Jetzt trau ich mich nicht mehr.","tags":["flirt"]}
+{"id":"suspicion.fear.evade.00308","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Dein Blick macht mir erst Mut und dann weiche Knie. Hast du noch einen, bei dem der Mut länger hält?","tags":["flirt"]}
 {"id":"suspicion.fear.evade.00309","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Hast du auch immer so kalte Lippen vor einem Kuss?","tags":["flirt"]}
 {"id":"suspicion.fear.evade.00310","occasion":"suspicion","feeling":"fear","stance":"evade","text":"Hältst du beim Spazierengehen ab und zu an? Ich glaub, dicht bei dir krieg ich wieder Luft.","tags":["flirt"]}
 {"id":"suspicion.fear.feign.00271","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Kein Name. Wer lauscht?","temperament":["hard"]}
@@ -1678,7 +1678,7 @@
 {"id":"suspicion.fear.feign.00288","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Keine Idee. Ich komm hier im Nebel nicht zurecht.","tags":["moor"]}
 {"id":"suspicion.fear.feign.00289","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Da hast du mich kalt erwischt. Wer könnt’s bloß sein?"}
 {"id":"suspicion.fear.feign.00290","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Wer kennt sich mit so was aus? Mir geht’s verdammt schlecht beim Raten!","tags":["crude"]}
-{"id":"suspicion.fear.feign.00291","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich weiß nichts! Darf ich die Augen wieder aufmachen?","tags":["child"]}
+{"id":"suspicion.fear.feign.00291","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich hab niemanden gesehen, den ich so nennen könnte! Ist es schlimm, wenn man falsch rät?","tags":["child"]}
 {"id":"suspicion.fear.feign.00292","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Wird’s jetzt schlimm? Ich kann doch keine Namen raten!","tags":["child"]}
 {"id":"suspicion.fear.feign.00293","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Ich komm nicht drauf, mir pocht’s so innen in den Ohren.","tags":["child"]}
 {"id":"suspicion.fear.feign.00294","occasion":"suspicion","feeling":"fear","stance":"feign","text":"Du, ich kann nichts dafür, wenn ich nicht raten kann.","tags":["child"]}
@@ -1761,7 +1761,7 @@
 {"id":"suspicion.fear.truth.00291","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Pst, ich sag {Verdaechtiger}. Du aber nicht!","tags":["child"]}
 {"id":"suspicion.fear.truth.00292","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Ich hab an {Verdaechtiger} gedacht. Ärgerst du dich jetzt?","tags":["child"]}
 {"id":"suspicion.fear.truth.00293","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Traust du {Verdaechtiger}? Ich trau mich nicht mal, den Namen laut zu sagen!","tags":["child"]}
-{"id":"suspicion.fear.truth.00294","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Wenn ich {Verdaechtiger} sage, machst du mir dann ein Kreuz zum Schutz?","tags":["child","religious"]}
+{"id":"suspicion.fear.truth.00294","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Mein Verdacht ist {Verdaechtiger}. Kannst du mir ein Kreuz auf die Stirn machen zum Schutz?","tags":["child","religious"]}
 {"id":"suspicion.fear.truth.00295","occasion":"suspicion","feeling":"fear","stance":"truth","text":"{Verdaechtiger}! Mir zittert sogar der Löffel.","tags":["child","food"]}
 {"id":"suspicion.fear.truth.00296","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Mir haben ja seit Jahrzehnten nicht mehr die Knie geschlottert. {Verdaechtiger}.","tags":["old"]}
 {"id":"suspicion.fear.truth.00297","occasion":"suspicion","feeling":"fear","stance":"truth","text":"Bei {Verdaechtiger} als Verdacht krieg ich die Angst vom ersten Schultag wieder.","tags":["old"]}
@@ -1781,7 +1781,7 @@
 {"id":"suspicion.fear.lie.00271","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Es war {Verdaechtiger}! Duck dich!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00272","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} ist schuld! Jetzt lass mich hier raus!","temperament":["hard"]}
 {"id":"suspicion.fear.lie.00273","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Ich bin mir bei {Verdaechtiger} so sicher wie beim Vaterunser! Was kam gleich nach dem täglichen Brot?","temperament":["soft"],"tags":["religious","food"]}
-{"id":"suspicion.fear.lie.00274","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} hat’s getan. Sei bitte nicht grob mit mir.","temperament":["soft"]}
+{"id":"suspicion.fear.lie.00274","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Sei bitte nicht grob mit mir. {Verdaechtiger} ist schuldig, ich weiß doch, wie’s gewesen ist!","temperament":["soft"]}
 {"id":"suspicion.fear.lie.00275","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Die Schuld trifft {Verdaechtiger}. Wo bleibt der Schutz für mich?","temperament":["cold"]}
 {"id":"suspicion.fear.lie.00276","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bei {Verdaechtiger} steht die Schuld fest. Das Zittern sagt nichts.","temperament":["cold"]}
 {"id":"suspicion.fear.lie.00277","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Du hast deine Wahrheit, {Verdaechtiger} ist schuldig. Was hab ich zu erwarten?","temperament":["sly"]}
@@ -1790,7 +1790,7 @@
 {"id":"suspicion.fear.lie.00280","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Die Heide rollt schon die Zunge ein. {Verdaechtiger} war’s, schnell, schreib!","temperament":["mad"],"tags":["moor"]}
 {"id":"suspicion.fear.lie.00281","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Hättest du einen Kanten Brot, {Anrede}? Es war {Verdaechtiger}. Ich muss die Zähne irgendwie vom Klappern abhalten.","tags":["food"]}
 {"id":"suspicion.fear.lie.00282","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Riegelst du zu? Ich sag dir sicher, es war {Verdaechtiger}!"}
-{"id":"suspicion.fear.lie.00283","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} war’s. Ich brauch den Schnaps jetzt, damit der Puls sich wieder fängt.","tags":["drink"]}
+{"id":"suspicion.fear.lie.00283","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Bei dem Schnaps hier schwör ich dir, dass es {Verdaechtiger} war! Jetzt brauch ich einen, bevor mein Puls ganz aussetzt.","tags":["drink"]}
 {"id":"suspicion.fear.lie.00284","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Sitz mit dem Gesicht zu mir! {Verdaechtiger} ist schuldig, ganz sicher!","tags":["sitting"]}
 {"id":"suspicion.fear.lie.00285","occasion":"suspicion","feeling":"fear","stance":"lie","text":"{Verdaechtiger} war’s, da geh ich mit der Hand auf die Bibel. Verzeih, sie zittert.","tags":["religious"]}
 {"id":"suspicion.fear.lie.00286","occasion":"suspicion","feeling":"fear","stance":"lie","text":"Das halbe Dorf hört’s, wenn ich die Schuld von {Verdaechtiger} aussprech. Wirst du leise sein?","tags":["gossip"]}
