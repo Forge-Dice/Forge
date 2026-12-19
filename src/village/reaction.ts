@@ -541,6 +541,13 @@ function plain(text: string, occasion: Occasion, stance: Stance | null, facts: F
   for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   let keep = ((h >>> 0) % 1000) / 1000 < COLOUR_SHARE ? at + 2 : at + 1;
   // Ein Echo („Taube Beileid?“) oder ein Halbsatz ist noch keine Antwort: dann den nächsten Satz dazu.
-  while (keep < sentences.length && (/\?[“”"»]*$/.test(sentences[keep - 1]!) || sentences.slice(0, keep).join(" ").length < 30)) keep++;
+  const echo = (x: string) => /\?[“”"»]*$/.test(x);
+  while (keep < sentences.length && (echo(sentences[keep - 1]!) || sentences.slice(0, keep).join(" ").length < 30)) keep++;
+  // Nach einem Echo muss noch etwas Eigenes kommen, nicht nur ein Vorspann („Victor? Ich weiß, es klingt nicht nett.“).
+  let lastEcho = -1;
+  sentences.slice(0, keep).forEach((x, i) => {
+    if (echo(x)) lastEcho = i;
+  });
+  while (lastEcho >= 0 && keep < sentences.length && sentences.slice(lastEcho + 1, keep).join(" ").length < 40) keep++;
   return sentences.slice(0, keep).join(" ");
 }

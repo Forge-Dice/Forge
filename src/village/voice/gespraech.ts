@@ -11,7 +11,7 @@ import { startInvestigation, step, type Action, type Entry, type InvestigationSt
 // sondern zeigt, was ein Spieler wirklich liest (Seb 2026-12-19: Gespräche auf Flüssigkeit lesen).
 
 export type Line = { readonly speaker: string; readonly text: string; readonly kind: "ermittler" | "person" | "notiz" };
-export type Talk = { readonly who: string; readonly name: string; readonly role: string; readonly feeling: string; readonly lines: Line[] };
+export type Talk = { readonly who: string; readonly name: string; readonly trade?: string; readonly role: string; readonly feeling: string; readonly lines: Line[] };
 /** How often each kind of move happened, so a reader can pick varied transcripts. */
 export type Transcript = { readonly talks: Talk[]; readonly end: string; readonly moves: Record<string, number> };
 
@@ -49,7 +49,7 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
     }
     talked.add(who);
     const role = s.cast.participants.find((p) => p.id === who)?.role ?? "?";
-    const talk: Talk = { who, name: name(who), role, feeling: s.verhoer.reactions.get(who)?.feeling ?? "?", lines: [] };
+    const talk: Talk = { who, name: name(who), ...(village.villagers.find((v) => v.id === who)?.trade !== undefined ? { trade: village.villagers.find((v) => v.id === who)!.trade } : {}), role, feeling: s.verhoer.reactions.get(who)?.feeling ?? "?", lines: [] };
     talks.push(talk);
     const write = (e: Entry) => {
       if (e.said) talk.lines.push({ speaker: INVESTIGATOR, text: e.said, kind: "ermittler" });
@@ -134,7 +134,8 @@ const READING_NOTE = /gibt nach|weicht|dreht die Frage um|schickt dich weiter|st
  * note (patience, notebook, leverage); without it only the notes that matter for reading the talk.
  */
 export function talkMarkdown(t: Talk, full = true): string {
-  const out = [`### ${t.name} (${ROLE[t.role] ?? t.role}, ${FEELING[t.feeling] ?? t.feeling})`, ""];
+  // Der Beruf gehört in den Kopf: viele Eigenheiten der Leute („Halt still, da guckt ein Gesicht durch deins“) versteht man erst damit.
+  const out = [`### ${t.name} (${t.trade !== undefined ? `${t.trade}, ` : ""}${ROLE[t.role] ?? t.role}, ${FEELING[t.feeling] ?? t.feeling})`, ""];
   for (const l of t.lines) {
     if (l.kind === "notiz") {
       if (full) out.push(`> _${l.text}_`, "");

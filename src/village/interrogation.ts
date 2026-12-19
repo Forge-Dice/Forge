@@ -24,6 +24,8 @@ export type Leverage = {
   /** Whether it is true. The player does not see this. */
   readonly true: boolean;
   readonly secretId?: string;
+  /** An accusation the person really believed (stance truth): a wrong one is a mistake, not a lie. */
+  readonly honest?: boolean;
 };
 
 /** `about`: for about_person, whom the question is about (missing = whoever the person names on their own). */
@@ -339,7 +341,7 @@ function leverageFrom(s: InterrogationState, who: string, occasion: Occasion, a:
   // Wer nur weiterschickt („Geh zu Theodora.“, stance deflect), beschuldigt niemanden: kein Druckmittel,
   // sonst war jeder Vorhalt daraus „falsch“ (Codex-Notiz Auftrag 11).
   if (occasion === "suspicion" && about.suspect !== undefined && a.stance !== "evade" && a.stance !== "refuse" && a.stance !== "feign" && a.stance !== "deflect") {
-    addLeverage(s, { against: about.suspect, from: who, kind: "accusation", text: `${v.name} beschuldigt ${person(s, about.suspect).name}.`, true: isCulprit(s, about.suspect) }, effects);
+    addLeverage(s, { against: about.suspect, from: who, kind: "accusation", text: `${v.name} beschuldigt ${person(s, about.suspect).name}.`, true: isCulprit(s, about.suspect), ...(a.stance === "truth" ? { honest: true } : {}) }, effects);
   }
   if (occasion === "about_person" && about.person !== undefined && a.stance === "truth") {
     const target = person(s, about.person);
@@ -392,8 +394,12 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   if (!lev.true) {
     // Falsches Druckmittel: die Person explodiert, und wer es geliefert hat, ist als Lügner entlarvt.
     const line = withLead(say(s.ctx, v, "pressured", v.temperament === "cold" || v.temperament === "sly" ? "lie_again" : "rage", "anger", facts, victim, s.rng).text);
-    effects.push(`Das Druckmittel war falsch. ${person(s, lev.from).name} hat dir etwas aufgebunden.`);
-    addLeverage(s, { against: lev.from, from: who, kind: "lie", text: `${person(s, lev.from).name} hat ${v.name} falsch beschuldigt.`, true: true }, effects);
+    // Wer ehrlich geglaubt hat, was er sagte, hat sich geirrt und nicht gelogen: dann gibt es nichts gegen ihn in der Hand.
+    if (lev.honest === true) effects.push(`Das Druckmittel war falsch. ${person(s, lev.from).name} hat sich geirrt.`);
+    else {
+      effects.push(`Das Druckmittel war falsch. ${person(s, lev.from).name} hat dir etwas aufgebunden.`);
+      addLeverage(s, { against: lev.from, from: who, kind: "lie", text: `${person(s, lev.from).name} hat ${v.name} falsch beschuldigt.`, true: true }, effects);
+    }
     const closing = spend(s, who, COST.wrongPress, effects);
     return { action, who, text: line, effects, ...(closing !== null ? { closing } : {}) };
   }
