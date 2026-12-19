@@ -88,11 +88,11 @@
 {"id":"greeting.fear.any.00093","occasion":"greeting","feeling":"fear","stance":"*","text":"Schau, die Tasse klappert. Halt du sie.","tags":["food"]}
 {"id":"greeting.fear.any.00094","occasion":"greeting","feeling":"fear","stance":"*","text":"Du möchtest reden? Ohne Zeugen?","temperament":["cold"]}
 {"id":"greeting.fear.any.00095","occasion":"greeting","feeling":"fear","stance":"*","text":"Was raschelt da in deiner Tasche!","temperament":["hard"]}
-{"id":"greeting.fear.any.00096","occasion":"greeting","feeling":"fear","stance":"*","text":"Gut, dass du klopfst. Ich brauch einen Schluck.","tags":["drink"]}
+{"id":"greeting.fear.any.00096","occasion":"greeting","feeling":"fear","stance":"*","text":"Du kannst mich ruhig ausfragen. Aber lass mich erst einen Schluck trinken, ich hab einen ganz trockenen Mund.","tags":["drink"]}
 {"id":"greeting.fear.any.00097","occasion":"greeting","feeling":"fear","stance":"*","text":"Deine Stimme ist mir zu laut, {Anrede}.","temperament":["soft"]}
 {"id":"greeting.fear.any.00098","occasion":"greeting","feeling":"fear","stance":"*","text":"Bist du gekommen, um mich zu holen?"}
 {"id":"greeting.fear.any.00099","occasion":"greeting","feeling":"fear","stance":"*","text":"Den Segen zuerst, dann sag’s.","tags":["religious"]}
-{"id":"greeting.fear.any.00100","occasion":"greeting","feeling":"fear","stance":"*","text":"Komm nicht näher. Wie heißt du?"}
+{"id":"greeting.fear.any.00100","occasion":"greeting","feeling":"fear","stance":"*","text":"Komm nicht näher. Ich versteh dich auch von da."}
 {"id":"greeting.fear.any.00101","occasion":"greeting","feeling":"fear","stance":"*","text":"Nicht direkt vor die Tür stellen, {Anrede}, so sieht dich jeder im Vorbeigehen!"}
 {"id":"greeting.fear.any.00102","occasion":"greeting","feeling":"fear","stance":"*","text":"Wer da? Ach, du … du hast doch bloß ein paar Fragen für mich, ja?","temperament":["soft"]}
 {"id":"greeting.fear.any.00103","occasion":"greeting","feeling":"fear","stance":"*","text":"Einen Schritt zurück, Mensch! Ich will sehen, was du in der Hand hast!","temperament":["hard"]}
@@ -117,7 +117,7 @@
 {"id":"greeting.fear.any.00122","occasion":"greeting","feeling":"fear","stance":"*","text":"Hörst du’s draußen? Ich hab’s schon gehört, als du noch nicht da warst!"}
 {"id":"greeting.fear.any.00123","occasion":"greeting","feeling":"fear","stance":"*","text":"Schließ hinter dir ab und keinerlei Überraschungen, wenn ich bitten darf.","temperament":["cold"]}
 {"id":"greeting.fear.any.00124","occasion":"greeting","feeling":"fear","stance":"*","text":"Du bist nicht so laut, wenn man dicht vor dir steht, oder?","tags":["child"]}
-{"id":"greeting.fear.any.00125","occasion":"greeting","feeling":"fear","stance":"*","text":"Geh gleich ein paar Schritte weiter und komm von der anderen Seite wieder, bitte!","temperament":["sly"]}
+{"id":"greeting.fear.any.00125","occasion":"greeting","feeling":"fear","stance":"*","text":"Stell dich bitte ein bisschen zur Seite. Wer von draußen reinschaut, sieht uns dann nicht gleich beieinander.","temperament":["sly"]}
 {"id":"greeting.fear.any.00126","occasion":"greeting","feeling":"fear","stance":"*","text":"Das kommt jetzt so plötzlich, ich kann dich doch nicht so einfach reinlassen, {Anrede}.","temperament":["soft"]}
 {"id":"greeting.fear.any.00127","occasion":"greeting","feeling":"fear","stance":"*","text":"Guter Herrgott, jetzt hab ich dein Klopfen im Kopf und den eigenen Gruß vergessen.","tags":["religious"]}
 {"id":"greeting.fear.any.00128","occasion":"greeting","feeling":"fear","stance":"*","text":"Keine falsche Bewegung mit dem Hut da! Mir war schon übel, eh du kamst!","temperament":["hard"]}
@@ -201,7 +201,7 @@
 {"id":"greeting.fear.any.00206","occasion":"greeting","feeling":"fear","stance":"*","text":"Oh, du bist zum Fürchten hübsch.","tags":["flirt"]}
 {"id":"greeting.fear.any.00207","occasion":"greeting","feeling":"fear","stance":"*","text":"Grüß mich leise. Mein Herz rast schon.","tags":["flirt"]}
 {"id":"greeting.fear.any.00208","occasion":"greeting","feeling":"fear","stance":"*","text":"Tritt ein. Mit Herzklopfen kennst du dich aus?","tags":["flirt"]}
-{"id":"greeting.fear.any.00209","occasion":"greeting","feeling":"fear","stance":"*","text":"Hast du mein Erröten bemerkt? O weh.","tags":["flirt"]}
+{"id":"greeting.fear.any.00209","occasion":"greeting","feeling":"fear","stance":"*","text":"Verzeih, ich werd ja ganz rot. Willst du dich nicht ein bisschen weiter wegstellen, damit ich wieder reden kann?","tags":["flirt"]}
 {"id":"greeting.fear.any.00210","occasion":"greeting","feeling":"fear","stance":"*","text":"Komm näher, mir zittern ja die Knie!","tags":["flirt"]}
 {"id":"greeting.fear.any.00211","occasion":"greeting","feeling":"fear","stance":"*","text":"Bitte, sieh mich nicht gleich so tief an!","tags":["flirt"]}
 {"id":"greeting.fear.any.00212","occasion":"greeting","feeling":"fear","stance":"*","text":"Du hier? Ich war aufs Flirten gar nicht gefasst!","tags":["flirt"]}
@@ -327,7 +327,7 @@
 {"id":"greeting.fear.any.00332","occasion":"greeting","feeling":"fear","stance":"*","text":"Dein Besuch nährt die Sorge, dass man auch mich untersuchen will.","temperament":["cold"],"victimKind":["object"]}
 {"id":"greeting.fear.any.00333","occasion":"greeting","feeling":"fear","stance":"*","text":"Du kamst doch nur zufällig vorbei? Wär mir lieber, wenn die Leute das denken.","temperament":["sly"],"victimKind":["object"]}
 {"id":"greeting.fear.any.00334","occasion":"greeting","feeling":"fear","stance":"*","text":"Sag, der Dieb war nur ein Nebelgespenst! Gib mir die Hand, dass ich’s glaub!","temperament":["mad"],"victimKind":["object"],"tags":["occult"]}
-{"id":"greeting.fear.any.00335","occasion":"greeting","feeling":"fear","stance":"*","text":"Bitte, bitte komm nicht mit noch einer Meldung von einem Diebstahl.","victimKind":["object"]}
+{"id":"greeting.fear.any.00335","occasion":"greeting","feeling":"fear","stance":"*","text":"Es geht doch nicht schon wieder um was, das man mir anhängen will, oder?","victimKind":["object"]}
 {"id":"greeting.fear.any.00336","occasion":"greeting","feeling":"fear","stance":"*","text":"Von ihr wolltest du bestimmt … Hör zu, hast du den andern Weg hierher genommen?","victimKind":["place"],"victimForm":["f"]}
 {"id":"greeting.fear.any.00337","occasion":"greeting","feeling":"fear","stance":"*","text":"Wer hat dir von ihr erzählt? Den Namen, bitte, ich hab da eine Ahnung.","victimKind":["place"],"victimForm":["f"]}
 {"id":"greeting.fear.any.00338","occasion":"greeting","feeling":"fear","stance":"*","text":"Sie ist mir zu nah und du kommst mir auch zu nah!","victimKind":["place"],"victimForm":["f"]}

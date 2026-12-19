@@ -1,8 +1,8 @@
-{"id":"figur.ezekiel-rush.001","occasion":"greeting","feeling":"fear","stance":"*","text":"Wart noch eine Minute, bitte. Vor lauter Schreck hab ich mir statt der Fahrkarte den Daumen gestempelt.","villager":"villager:ezekiel-rush"}
+{"id":"figur.ezekiel-rush.001","occasion":"greeting","feeling":"fear","stance":"*","text":"Nur einen Augenblick. Vor Schreck hab ich glatt vergessen, wie man einem Reisenden einen guten Tag wünscht.","villager":"villager:ezekiel-rush"}
 {"id":"figur.ezekiel-rush.002","occasion":"greeting","feeling":"grief","stance":"*","text":"Zwölf Jahre Verspätung. Guten Abend. Den Teller vor dir lass bitte stehen. Die Bisse stimmen heut endlich.","villager":"villager:ezekiel-rush","tags":["food"]}
-{"id":"figur.ezekiel-rush.003","occasion":"whereabouts","feeling":"*","stance":"truth","text":"Um {Zeit} Uhr war ich {Ort}. Einmal lochen, nächste Frage.","villager":"villager:ezekiel-rush"}
-{"id":"figur.ezekiel-rush.004","occasion":"whereabouts","feeling":"*","stance":"lie","text":"{Zeit}? Da war ich {Ort}, pünktlich auf den Strich. Meinen Stempel geb ich dir drauf.","villager":"villager:ezekiel-rush"}
-{"id":"figur.ezekiel-rush.005","occasion":"whereabouts","feeling":"*","stance":"evade","text":"{Zeit}? Da lass ich im Fahrplan eine Lücke. Die Anschlüsse davor und danach kannst du gern haben.","villager":"villager:ezekiel-rush"}
+{"id":"figur.ezekiel-rush.003","occasion":"whereabouts","feeling":"*","stance":"truth","text":"Ich war {Ort}. Mach einen Haken dran, die Zeile stimmt.","villager":"villager:ezekiel-rush"}
+{"id":"figur.ezekiel-rush.004","occasion":"whereabouts","feeling":"*","stance":"lie","text":"Ich war {Ort}. Wenn dir mein Wort nicht reicht, setz ich den Bahnstempel drunter.","villager":"villager:ezekiel-rush"}
+{"id":"figur.ezekiel-rush.005","occasion":"whereabouts","feeling":"*","stance":"evade","text":"An der Stelle hat mein Fahrplan ein Loch. Willst du wissen, wo ich vorher war?","villager":"villager:ezekiel-rush"}
 {"id":"figur.ezekiel-rush.006","occasion":"own_secret","feeling":"*","stance":"refuse","text":"Dazu keine Auskunft. Der Schalter bleibt zu.","villager":"villager:ezekiel-rush"}
 {"id":"figur.ezekiel-rush.007","occasion":"own_secret","feeling":"*","stance":"deflect","text":"Eine Minute für dich. Ich stempel die Antwort für euch beide. Wer hat dich geschickt?","villager":"villager:ezekiel-rush"}
 {"id":"figur.ezekiel-rush.008","occasion":"pressured","feeling":"*","stance":"attack","text":"Nächste Abfahrt, Gleis eins. Hier, eine Fahrkarte. Jetzt leg die Finger zwischen die Backen der Zange. Festhalten!","villager":"villager:ezekiel-rush","tags":["threat"]}
@@ -11,7 +11,7 @@
 {"id":"figur.ezekiel-rush.011","occasion":"secret_exposed","feeling":"*","stance":"*","text":"Bei jedem Neumond eine Karte für den Nachtzug. Wer sie kriegt? Ich such mir einen aus. Der Fahrplan schreibt nur die Abfahrt vor.","villager":"villager:ezekiel-rush","secret":"fahrkarten","tags":["occult"]}
 {"id":"figur.ezekiel-rush.012","occasion":"secret_exposed","feeling":"*","stance":"*","text":"Nachtrag zum Fahrplan. Diesmal ohne Lücke. Ja. Das hab ich getan.","villager":"villager:ezekiel-rush"}
 {"id":"figur.ezekiel-rush.013","occasion":"heartpiece_lost","feeling":"*","stance":"*","text":"Die Bahnhofsuhr. 0:14. Seit zwölf Jahren. Jeden Morgen aufgezogen. Was mach ich morgen früh mit dem Schlüssel?","villager":"villager:ezekiel-rush","victimKind":["object"]}
-{"id":"figur.ezekiel-rush.014","occasion":"out_of_patience","feeling":"*","stance":"*","text":"Letzter Aufruf vorbei. Wer jetzt noch fragt, kann gleich das Brot für die Verspäteten schneiden.","villager":"villager:ezekiel-rush","tags":["food"]}
+{"id":"figur.ezekiel-rush.014","occasion":"out_of_patience","feeling":"*","stance":"*","text":"Dienstschluss. Ich ess jetzt mein Brot in Ruhe.","villager":"villager:ezekiel-rush","tags":["food"]}
 {"id":"figur.ezekiel-rush.015","occasion":"about_person","feeling":"*","stance":"evade","text":"{Person}? Bevor ich dazu was sag, musst du dich entscheiden. Willst du die Ankunft hören oder die Abfahrt?","villager":"villager:ezekiel-rush"}
 {"id":"figur.ezekiel-rush.016","occasion":"about_person","feeling":"*","stance":"refuse","text":"{Person}? Keine Auskunft am Schalter. Auch nach Dienstschluss bleibt der Stempel in der Schublade.","villager":"villager:ezekiel-rush"}
 {"id":"figur.ezekiel-rush.017","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Ich verdächtige {Verdaechtiger}. Nur so ein Gefühl, für Gewissheit gibt’s keinen Fahrplan.","villager":"villager:ezekiel-rush"}
@@ -28,5 +28,5 @@
 {"id":"figur.ezekiel-rush.028","occasion":"einlenken","feeling":"*","stance":"*","text":"Eine Minute Aufschub. Also schön:","villager":"villager:ezekiel-rush","tags":[]}
 {"id":"figur.ezekiel-rush.029","occasion":"nachlegen","feeling":"*","stance":"*","text":"Eine Minute für den Nachtrag.","villager":"villager:ezekiel-rush","tags":[]}
 {"id":"figur.ezekiel-rush.030","occasion":"nachlegen","feeling":"*","stance":"*","text":"Letzter Aufruf vor Schalterschluss.","villager":"villager:ezekiel-rush","tags":[]}
-{"id":"figur.ezekiel-rush.031","occasion":"abwehren","feeling":"*","stance":"*","text":"Keine Auskunft, auch nicht im Wartesaal.","villager":"villager:ezekiel-rush","tags":[]}
-{"id":"figur.ezekiel-rush.032","occasion":"abwehren","feeling":"*","stance":"*","text":"Nächste Auskunft auf unbestimmte Zeit verschoben.","villager":"villager:ezekiel-rush","tags":[]}
+{"id":"figur.ezekiel-rush.031","occasion":"abwehren","feeling":"*","stance":"*","text":"Bei mir kommst du so nicht weiter.","villager":"villager:ezekiel-rush","tags":[]}
+{"id":"figur.ezekiel-rush.032","occasion":"abwehren","feeling":"*","stance":"*","text":"Bei mir musst du länger warten als auf den Zug.","villager":"villager:ezekiel-rush","tags":[]}
