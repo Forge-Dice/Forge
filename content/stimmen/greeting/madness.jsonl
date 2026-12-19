@@ -37,7 +37,7 @@
 {"id":"greeting.madness.any.00042","occasion":"greeting","feeling":"madness","stance":"*","text":"Kommst du wegen dem guten Stück? Die leere Stelle ist grad an dir vorbeigegangen.","temperament":["mad"],"victimKind":["object"],"tags":["occult"],"victimForm":["m","f","n"]}
 {"id":"greeting.madness.any.00043","occasion":"greeting","feeling":"madness","stance":"*","text":"Weißt du, wie weit es von hier bis zu dem Ort ist? Ich messe jetzt die Schritte im Liegen.","victimKind":["place"],"tags":["occult"]}
 {"id":"greeting.madness.any.00044","occasion":"greeting","feeling":"madness","stance":"*","text":"Der Platz, nach dem du gleich fragen wirst, ist seit dem letzten Segen auf der Rückseite vom Dorf.","victimKind":["place"],"tags":["religious","occult"]}
-{"id":"greeting.madness.any.00045","occasion":"greeting","feeling":"madness","stance":"*","text":"Ist {Besitzer} bei dir in der Tasche mitgekommen? Ich begrüße immer erst die Kleinen.","victimKind":["animal","place","object"],"tags":["occult"]}
+{"id":"greeting.madness.any.00045","occasion":"greeting","feeling":"madness","stance":"*","text":"Ist {Besitzer} bei dir in der Tasche mitgekommen? Ich begrüße immer erst die mit dem leisesten Tritt.","victimKind":["animal","place","object"],"tags":["occult"]}
 {"id":"greeting.madness.any.00046","occasion":"greeting","feeling":"madness","stance":"*","text":"Wer trägt dich denn von innen?","temperament":["mad"],"tags":["occult"]}
 {"id":"greeting.madness.any.00047","occasion":"greeting","feeling":"madness","stance":"*","text":"Du hast das Moor am Rock, es lauscht.","tags":["moor","occult"]}
 {"id":"greeting.madness.any.00048","occasion":"greeting","feeling":"madness","stance":"*","text":"Hast du den Engel abgebunden vor der Tür?","tags":["religious","occult"]}
@@ -199,7 +199,7 @@
 {"id":"greeting.madness.any.00204","occasion":"greeting","feeling":"madness","stance":"*","text":"Öffne die Hand. Er passt jetzt hinein!","temperament":["mad"],"victimKind":["place"],"victimForm":["m"],"tags":["occult"]}
 {"id":"greeting.madness.any.00205","occasion":"greeting","feeling":"madness","stance":"*","text":"Horch. Dort spricht’s heute mit deiner Stimme.","temperament":["mad"],"victimKind":["place"],"victimForm":["n"],"tags":["occult"]}
 {"id":"greeting.madness.any.00206","occasion":"greeting","feeling":"madness","stance":"*","text":"Ach, ein Gruß aus meinem schönsten Traum!","tags":["flirt","occult"]}
-{"id":"greeting.madness.any.00207","occasion":"greeting","feeling":"madness","stance":"*","text":"Komm, ich will wissen, ob dein Schatten tanzt.","tags":["flirt","occult"]}
+{"id":"greeting.madness.any.00207","occasion":"greeting","feeling":"madness","stance":"*","text":"Komm rein, wenn die Fliege auf meiner Uhr zu tanzen anfängt. Die weiß, wann ich mich verlieb.","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00208","occasion":"greeting","feeling":"madness","stance":"*","text":"Dein linker Mund lächelt mir so hübsch!","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00209","occasion":"greeting","feeling":"madness","stance":"*","text":"Tritt näher. Die Sterne sind eifersüchtig.","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00210","occasion":"greeting","feeling":"madness","stance":"*","text":"Nimm für mich dein allerschönstes Gesicht ab!","tags":["flirt","occult"]}
@@ -308,7 +308,7 @@
 {"id":"greeting.madness.any.00313","occasion":"greeting","feeling":"madness","stance":"*","text":"Fragst du mich nach ihnen oder bloß nach den Bildern, die der Rauch malt?","victimKind":["object"],"victimForm":["pl"],"tags":["occult"]}
 {"id":"greeting.madness.any.00314","occasion":"greeting","feeling":"madness","stance":"*","text":"Du hast von ihnen geträumt, du weißt es bloß noch nicht. Setz dich.","victimKind":["object"],"victimForm":["pl"],"tags":["sitting","occult"]}
 {"id":"greeting.madness.any.00315","occasion":"greeting","feeling":"madness","stance":"*","text":"Werden die sich freuen, wenn du mit dem richtigen Namen kommst!","victimKind":["object"],"victimForm":["pl"],"tags":["occult"]}
-{"id":"greeting.madness.any.00316","occasion":"greeting","feeling":"madness","stance":"*","text":"Vor {Besitzer} kommst du, nach dem Dieb, mitten im alten Traum. Willkommen!","victimKind":["object"],"tags":["occult"]}
+{"id":"greeting.madness.any.00316","occasion":"greeting","feeling":"madness","stance":"*","text":"Vor {Besitzer} kommst du, mitten durch die offene Uhr. Willkommen, wo hast du die fehlenden Minuten?","victimKind":["object"],"tags":["occult"]}
 {"id":"greeting.madness.any.00317","occasion":"greeting","feeling":"madness","stance":"*","text":"Riechst du auch, wie {Besitzer} dem Dieb schon im Schlaf nachläuft?","victimKind":["object"],"tags":["occult"]}
 {"id":"greeting.madness.any.00318","occasion":"greeting","feeling":"madness","stance":"*","text":"Hol für {Besitzer} erst den Zauber aus der Tasche. Den mit dem Knoten!","victimKind":["object"],"tags":["occult"]}
 {"id":"greeting.madness.any.00319","occasion":"greeting","feeling":"madness","stance":"*","text":"Bleib hier, {Besitzer} wird auch bald anklopfen, wenn der Wind richtig steht.","victimKind":["object"],"tags":["occult"]}
@@ -628,10 +628,10 @@
 {"id":"greeting.madness.any.00633","occasion":"greeting","feeling":"madness","stance":"*","text":"Komm, ich hab den ganzen Ort im Kopf aufgebaut wie aus Bauklötzen. Puste mal, dann bin ich wieder jung!","victimKind":["place"],"tags":["old","occult"]}
 {"id":"greeting.madness.any.00634","occasion":"greeting","feeling":"madness","stance":"*","text":"Du bist für mein jüngeres Ich gekommen, was? Wart, ich hol’s vom Dach runter.","victimKind":["place"],"tags":["old","occult"]}
 {"id":"greeting.madness.any.00635","occasion":"greeting","feeling":"madness","stance":"*","text":"Man klopft bei alten Leuten nicht so laut, sonst krabbelt gleich die Erinnerung raus!","victimKind":["place"],"tags":["old","occult"]}
-{"id":"greeting.madness.any.00636","occasion":"greeting","feeling":"madness","stance":"*","text":"Herzlich willkommen. Du und dein Spiegelbild, beide zum Verlieben!","tags":["flirt","occult"]}
+{"id":"greeting.madness.any.00636","occasion":"greeting","feeling":"madness","stance":"*","text":"Dein Spiegelbild steht schon auf der falschen Seite meiner Tür. Wie lieb du wartest, bis es aufmacht!","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00637","occasion":"greeting","feeling":"madness","stance":"*","text":"Welche Hand küsst man, wenn man drei sieht?","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00638","occasion":"greeting","feeling":"madness","stance":"*","text":"Hübscher Besuch! Das Moor hat ausgezeichneten Geschmack.","tags":["flirt","moor","occult"]}
-{"id":"greeting.madness.any.00639","occasion":"greeting","feeling":"madness","stance":"*","text":"Pst, ich will hören, ob dein Herz mir antwortet.","tags":["flirt","occult"]}
+{"id":"greeting.madness.any.00639","occasion":"greeting","feeling":"madness","stance":"*","text":"Pst, lass uns erst hören, ob unsere Herzen denselben Namen klopfen.","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00640","occasion":"greeting","feeling":"madness","stance":"*","text":"Heut seh ich dich doppelt. Meine Gebete werden erhört.","tags":["flirt","religious","occult"]}
 {"id":"greeting.madness.any.00641","occasion":"greeting","feeling":"madness","stance":"*","text":"Du leuchtest ja richtig! Darf ich meine Lampe nach dir benennen?","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00642","occasion":"greeting","feeling":"madness","stance":"*","text":"Hat dich mein Seufzen beim Kragen hergezogen?","tags":["flirt","occult"]}
@@ -640,7 +640,7 @@
 {"id":"greeting.madness.any.00645","occasion":"greeting","feeling":"madness","stance":"*","text":"Darf ich dich schön finden? Frag mal deine Stiefel.","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00646","occasion":"greeting","feeling":"madness","stance":"*","text":"Im Milchtopf steht, du willst mich heiraten. Stimmt das?","tags":["flirt","food","occult"]}
 {"id":"greeting.madness.any.00647","occasion":"greeting","feeling":"madness","stance":"*","text":"Oh, ein Herz aus Glas! Siehst du meins auch?","tags":["flirt","occult"]}
-{"id":"greeting.madness.any.00648","occasion":"greeting","feeling":"madness","stance":"*","text":"Ich hab mich im Traum schon ganz in dich verguckt.","tags":["flirt","occult"]}
+{"id":"greeting.madness.any.00648","occasion":"greeting","feeling":"madness","stance":"*","text":"In meinen Träumen bist du immer ganz in Blau. War die Wäsche noch nicht trocken?","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00649","occasion":"greeting","feeling":"madness","stance":"*","text":"Kannst du dein Lächeln abnehmen? Ich hätt’s gern übers Bett.","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00650","occasion":"greeting","feeling":"madness","stance":"*","text":"Wir sind ein hübsches Paar. Sagt der Schimmel an der Wand.","tags":["flirt","occult"]}
 {"id":"greeting.madness.any.00651","occasion":"greeting","feeling":"madness","stance":"*","text":"Meine Finger mögen dich. Die vier langen, der Daumen überlegt noch.","tags":["flirt","occult"]}
