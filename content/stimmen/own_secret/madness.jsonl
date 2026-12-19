@@ -184,7 +184,7 @@
 {"id":"own_secret.madness.deflect.00024","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Gib doch {Verdaechtiger} deine Tasse und lass dir ein hübsches Geheimnis aus den Blättern lesen. Dein Tee riecht immer so nach verschlossenen Briefen.","temperament":["soft"],"tags":["food","occult"]}
 {"id":"own_secret.madness.deflect.00025","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Der nächste Gegenstand bist du selbst. Wann hat man dir die beiden Augen gegen Glas ausgewechselt?","temperament":["cold"],"tags":["occult"]}
 {"id":"own_secret.madness.deflect.00026","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Der Name {Verdaechtiger} steht auf der Innenseite meiner Lider. Stell deine Frage dahin, da ist sie richtig aufgehoben.","temperament":["cold"],"tags":["occult"]}
-{"id":"own_secret.madness.deflect.00027","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Bei {Verdaechtiger} versuchen die Ohren schon lange, auf eigenen Füßen zu stehen. Kannst du die Frage auf den Boden legen?","temperament":["sly"],"tags":["occult"]}
+{"id":"own_secret.madness.deflect.00027","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Bei {Verdaechtiger} läuft das Gehör zu Fuß davon. Frag leise, sonst stampft’s!","temperament":["sly"],"tags":["occult"]}
 {"id":"own_secret.madness.deflect.00028","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Was ist mit der Lüge, die du dir beim Kämmen hinter die Stirn gestrichen hast? Die gefällt mir viel besser!","temperament":["sly"],"tags":["occult"]}
 {"id":"own_secret.madness.deflect.00029","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Beichtest du vor dem Spiegel oder drehst du ihn vorher zur Wand, damit du dir nicht in den Mund schaust?","temperament":["mad"],"tags":["religious","occult"]}
 {"id":"own_secret.madness.deflect.00030","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Da ist dein Name zwischen den Zähnen in meinem Kiefer, schau mal. Sag mir, was du verschweigst, und ich krieg ihn wieder raus!","temperament":["mad"],"tags":["occult"]}
@@ -211,7 +211,7 @@
 {"id":"own_secret.madness.feign.00011","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Wenn du mit mir redest, warum starrt mich dann der Spiegel so an, als sollte ich das alles längst wissen?","tags":["occult"]}
 {"id":"own_secret.madness.feign.00012","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Du fragst mich, was ich der Erde verschwiegen hab? Womit hört denn die, mit dem linken See oder dem rechten?","tags":["occult"]}
 {"id":"own_secret.madness.feign.00013","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Was war das Wort in der Mitte, das aussah wie ein ungeborener Käfer? Ich kenn mich mit den Tieren nicht aus!","tags":["occult"]}
-{"id":"own_secret.madness.feign.00014","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Wo soll mir ein Geheimnis wachsen, ich hab doch die Haare alle gekämmt und hinter den Ohren noch mal nachgesehen!","tags":["occult"]}
+{"id":"own_secret.madness.feign.00014","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Wo soll mir ein Geheimnis wachsen, ich hab doch die Haare alle gekämmt und hinter den Ohren noch mal nachgesehen!","tags":["occult"],"temperament":["mad"]}
 {"id":"own_secret.madness.feign.00015","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Reden wir hier von einem Geheimnis, wie es einen im Schlaf am Mund zieht, oder von einem, das man frisch aus dem Teich holt?","tags":["occult"]}
 {"id":"own_secret.madness.feign.00016","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Ich hab da was aufs Dach fliegen hören, aber nicht mitgekriegt, was es mir zuruft. Du hast doch da eben auch hinaufgeschaut, hörst du’s besser?","tags":["occult"]}
 {"id":"own_secret.madness.feign.00017","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Wie soll ich wissen, was du meinst, wenn der Brotteig immerzu aufsteht und mir vor den Augen rumläuft?","tags":["food","occult"]}
@@ -350,7 +350,7 @@
 {"id":"own_secret.madness.lie.00095","occasion":"own_secret","feeling":"madness","stance":"lie","text":"Die Glocke schweigt. Also hab ich nichts zu beichten!","tags":["religious","occult"]}
 {"id":"own_secret.madness.evade.00041","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Dein Schuh träumt von einem Pferd.","tags":["occult"]}
 {"id":"own_secret.madness.evade.00042","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Der Löffel will gegen den Strom!","temperament":["mad"],"tags":["occult"]}
-{"id":"own_secret.madness.evade.00043","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Wie viele Ohren hat das Moor heute?","tags":["moor","occult"]}
+{"id":"own_secret.madness.evade.00043","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Wie viele Ohren hat das Moor heute?","tags":["moor","occult"],"temperament":["mad"]}
 {"id":"own_secret.madness.evade.00044","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Der kleine Schatten braucht ein Hemd.","temperament":["soft"],"tags":["occult"]}
 {"id":"own_secret.madness.evade.00045","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Die Glocke betet zu tief.","tags":["religious","occult"]}
 {"id":"own_secret.madness.evade.00046","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Halt mal das Fenster, der Himmel fällt!","temperament":["hard"],"tags":["occult"]}
@@ -368,7 +368,7 @@
 {"id":"own_secret.madness.evade.00058","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Man müsste die Schwerkraft über Nacht abstellen.","temperament":["cold"],"tags":["occult"]}
 {"id":"own_secret.madness.evade.00059","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Die Butter ist heute voller Trittspuren von Engeln.","tags":["food","occult"]}
 {"id":"own_secret.madness.evade.00060","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Der Spiegel soll sich selber rasieren!","temperament":["hard"],"tags":["occult"]}
-{"id":"own_secret.madness.evade.00061","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Deine Ohren tratschen hinter deinem Rücken.","tags":["gossip","occult"]}
+{"id":"own_secret.madness.evade.00061","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Deine Ohren tratschen hinter deinem Rücken.","tags":["gossip","occult"],"temperament":["mad"]}
 {"id":"own_secret.madness.evade.00062","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Schon wieder ein Auge im Fensterkitt!","tags":["occult"]}
 {"id":"own_secret.madness.evade.00063","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Ich sortier die Stimmen nach Schuhgröße.","temperament":["mad"],"tags":["occult"]}
 {"id":"own_secret.madness.evade.00064","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Das Vaterunser hat heut einen Vers zu viel.","tags":["religious","occult"]}
@@ -553,7 +553,7 @@
 {"id":"own_secret.madness.feign.00078","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Mein zweites Gedächtnis ist außer Haus. Frag später.","temperament":["cold"],"tags":["occult"]}
 {"id":"own_secret.madness.feign.00079","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Ich glaub, die Bohnen wissen das. Ich nicht.","tags":["child","occult"]}
 {"id":"own_secret.madness.feign.00080","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Sollte ich die Zettel lesen, die der Frost mir schreibt?","temperament":["soft"],"tags":["occult"]}
-{"id":"own_secret.madness.feign.00081","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Weiß man’s mit drei Ohren? Ich hab erst zwei.","temperament":["sly"],"tags":["occult"]}
+{"id":"own_secret.madness.feign.00081","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Wüsst ich mehr, wenn ich ein drittes Ohr hätte? Ich hab erst zwei.","temperament":["sly"],"tags":["occult"]}
 {"id":"own_secret.madness.feign.00082","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Meine Hände könnten’s versteckt haben. Wo sind sie?","temperament":["mad"],"tags":["occult"]}
 {"id":"own_secret.madness.feign.00083","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Hat der Engel dir mehr gesagt als mir?","tags":["religious","occult"]}
 {"id":"own_secret.madness.feign.00084","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Was bitteschön ist ein Geheimnis ohne Deckel?","tags":["occult"]}
@@ -610,7 +610,7 @@
 {"id":"own_secret.madness.truth.00135","occasion":"own_secret","feeling":"madness","stance":"truth","text":"Der Weihrauch hat mir’s aus den Poren gezogen. Ist die Wahrheit, {Anrede}.","tags":["religious","occult"]}
 {"id":"own_secret.madness.truth.00136","occasion":"own_secret","feeling":"madness","stance":"truth","text":"Recht hast du! Kannst auch noch die Flöhe fragen, die haben’s schriftlich!","temperament":["hard"],"tags":["occult"]}
 {"id":"own_secret.madness.truth.00137","occasion":"own_secret","feeling":"madness","stance":"truth","text":"Stimmt, und jetzt kommt die Hand an meinen Mund, die ich gar nicht hab.","tags":["occult"]}
-{"id":"own_secret.madness.truth.00138","occasion":"own_secret","feeling":"madness","stance":"truth","text":"Den Ohren in der Wand sag ich genau dasselbe. Kein Wort ist falsch.","tags":["gossip","occult"]}
+{"id":"own_secret.madness.truth.00138","occasion":"own_secret","feeling":"madness","stance":"truth","text":"Denen in der Wand sag ich genau dasselbe. Kein Wort ist falsch.","tags":["gossip","occult"]}
 {"id":"own_secret.madness.truth.00139","occasion":"own_secret","feeling":"madness","stance":"truth","text":"Ich hab’s heimlich in die Wäsche gerollt. Mit dem Dampf ist’s doch rausgekommen.","temperament":["mad"],"tags":["occult"]}
 {"id":"own_secret.madness.truth.00140","occasion":"own_secret","feeling":"madness","stance":"truth","text":"So ist’s. Wenn du’s aufschreibst, kommen die Käfer und lesen mit.","tags":["occult"]}
 {"id":"own_secret.madness.truth.00141","occasion":"own_secret","feeling":"madness","stance":"truth","text":"Ich geb’s dir zu und jedem Regenwurm, der seinen Kopf rausstreckt.","temperament":["soft"],"tags":["occult"]}
@@ -646,7 +646,7 @@
 {"id":"own_secret.madness.lie.00116","occasion":"own_secret","feeling":"madness","stance":"lie","text":"Ich hab nichts vor dir versteckt. Schau unter die Zunge, da wohnt bloß die Uhr.","tags":["occult"]}
 {"id":"own_secret.madness.lie.00117","occasion":"own_secret","feeling":"madness","stance":"lie","text":"Die Geschichte ist falsch. Ich kenn das Huhn, das sie ausgebrütet hat.","temperament":["sly"],"tags":["occult"]}
 {"id":"own_secret.madness.lie.00118","occasion":"own_secret","feeling":"madness","stance":"lie","text":"Nie hab ich so was getan. Dafür braucht’s doch einen zweiten Ellenbogen am Arm!","temperament":["mad"],"tags":["occult"]}
-{"id":"own_secret.madness.lie.00119","occasion":"own_secret","feeling":"madness","stance":"lie","text":"Das halbe Dorf lügt im Schlaf über mich. Wer hat die Ohren wieder aufgelassen?","tags":["gossip","occult"]}
+{"id":"own_secret.madness.lie.00119","occasion":"own_secret","feeling":"madness","stance":"lie","text":"Das halbe Dorf lügt im Schlaf über mich. Wer hat die Ohren wieder aufgelassen?","tags":["gossip","occult"],"temperament":["mad"]}
 {"id":"own_secret.madness.lie.00120","occasion":"own_secret","feeling":"madness","stance":"lie","text":"Die Sache ist gegenstandslos. Der Mond hat mir das schriftlich bestätigt.","temperament":["cold"],"tags":["occult"]}
 {"id":"own_secret.madness.lie.00121","occasion":"own_secret","feeling":"madness","stance":"lie","text":"Nein. Ich würd dir sogar die kleinen Heimlichkeiten von den Füßen sagen, wenn ich welche hätt.","temperament":["soft"],"tags":["occult"]}
 {"id":"own_secret.madness.lie.00122","occasion":"own_secret","feeling":"madness","stance":"lie","text":"Verwechsel mich nicht mit meinem Nachttopf! Der hat was zu verstecken!","temperament":["hard"],"tags":["occult"]}
@@ -748,7 +748,7 @@
 {"id":"own_secret.madness.refuse.00108","occasion":"own_secret","feeling":"madness","stance":"refuse","text":"Meine toten Schwestern haben’s untersagt.","tags":["old","occult"]}
 {"id":"own_secret.madness.refuse.00109","occasion":"own_secret","feeling":"madness","stance":"refuse","text":"Nein, die Steine klatschen schon vor Neugier!","temperament":["hard"],"tags":["gossip","occult"]}
 {"id":"own_secret.madness.refuse.00110","occasion":"own_secret","feeling":"madness","stance":"refuse","text":"Ich muss die Stimme für die Nacht sparen.","temperament":["soft"],"tags":["occult"]}
-{"id":"own_secret.madness.refuse.00111","occasion":"own_secret","feeling":"madness","stance":"refuse","text":"Der Tisch hat Ohren gekriegt. Kein Wort mehr!","tags":["occult"]}
+{"id":"own_secret.madness.refuse.00111","occasion":"own_secret","feeling":"madness","stance":"refuse","text":"Der Tisch hat Ohren gekriegt. Kein Wort mehr!","tags":["occult"],"temperament":["mad"]}
 {"id":"own_secret.madness.refuse.00112","occasion":"own_secret","feeling":"madness","stance":"refuse","text":"Ohne Genehmigung der Glocke bleibt das versiegelt.","temperament":["cold"],"tags":["occult"]}
 {"id":"own_secret.madness.refuse.00113","occasion":"own_secret","feeling":"madness","stance":"refuse","text":"Meinen Käfern hab ich versprochen, dass ich’s nicht verrat.","tags":["child","occult"]}
 {"id":"own_secret.madness.refuse.00114","occasion":"own_secret","feeling":"madness","stance":"refuse","text":"Nicht, solange der Torf noch nach mir schnappt.","tags":["moor","occult"]}
@@ -790,7 +790,7 @@
 {"id":"own_secret.madness.refuse.00150","occasion":"own_secret","feeling":"madness","stance":"refuse","text":"Die Tür in mir geht nach innen auf. Raus kommt nichts!","temperament":["mad"],"tags":["occult"]}
 {"id":"own_secret.madness.deflect.00096","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Du hast ein Schloss im Hals. Wer trägt den Schlüssel am Zahn?","temperament":["mad"],"tags":["occult"]}
 {"id":"own_secret.madness.deflect.00097","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Was verheimlicht {Verdaechtiger} dem eigenen linken Fuß?","temperament":["cold"],"tags":["occult"]}
-{"id":"own_secret.madness.deflect.00098","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Wenn du schwindelst, {Anrede}, fallen dir dann auch die Ohren zu?","tags":["occult"]}
+{"id":"own_secret.madness.deflect.00098","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Wenn du schwindelst, {Anrede}, fallen dir dann auch die Lider zu?","tags":["occult"]}
 {"id":"own_secret.madness.deflect.00099","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Wem gibst du deine Geheimnisse zum Wärmen, bis sie groß genug sind?","temperament":["soft"],"tags":["occult"]}
 {"id":"own_secret.madness.deflect.00100","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Sag mal, wo versteckt {Verdaechtiger} all die Köpfe vom letzten Jahr?","tags":["child","occult"]}
 {"id":"own_secret.madness.deflect.00101","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Hast du dem Moor verraten, was du unter der Haut trägst?","tags":["moor","occult"]}
@@ -850,7 +850,7 @@
 {"id":"own_secret.madness.feign.00100","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Hast du im Moor gefragt? Ich hab’s nur bis zum Wasser verstanden.","tags":["moor","occult"]}
 {"id":"own_secret.madness.feign.00101","occasion":"own_secret","feeling":"madness","stance":"feign","text":"War ich ein Vogel, als ich das gewusst hab?","tags":["child","occult"]}
 {"id":"own_secret.madness.feign.00102","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Welches von meinen beiden Gesichtern soll das wissen? Das getaufte?","tags":["religious","occult"]}
-{"id":"own_secret.madness.feign.00103","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Hätt ich davon gehört, wenn ich die Ohren vertauscht hätte?","temperament":["sly"],"tags":["occult"]}
+{"id":"own_secret.madness.feign.00103","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Würd ich das wissen, wenn ich die Zähne andersrum drin hätte?","temperament":["sly"],"tags":["occult"]}
 {"id":"own_secret.madness.feign.00104","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Wieso redest du in meinen Hut? Bin ich da drin?","temperament":["hard"],"tags":["occult"]}
 {"id":"own_secret.madness.feign.00105","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Die Mäuse raunen von mir. Was eigentlich? Ich sprech kein Mehl.","tags":["gossip","occult"]}
 {"id":"own_secret.madness.feign.00106","occasion":"own_secret","feeling":"madness","stance":"feign","text":"Schreib’s mir aufs Fenster, dann seh ich durch die Frage durch.","temperament":["mad"],"tags":["occult"]}
@@ -1552,7 +1552,7 @@
 {"id":"own_secret.madness.deflect.00262","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Was versteckst du unter den Schuhen? Die kleinen Stimmen klingen ganz platt!","tags":["child","occult"]}
 {"id":"own_secret.madness.deflect.00263","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Weiß {Verdaechtiger} noch, wo deine Zeit angefangen hat? Ich hab mein erstes Jahr vertauscht!","tags":["old","occult"]}
 {"id":"own_secret.madness.deflect.00264","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Was hat der Wind mit deinen Jahren gemacht? Meine zählen schon rückwärts!","tags":["old","occult"]}
-{"id":"own_secret.madness.deflect.00265","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Was erzählen deine Ohren den Flöhen von mir, wenn sie abends zusammensitzen?","tags":["gossip","occult"]}
+{"id":"own_secret.madness.deflect.00265","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Was erzählen deine Ohren den Flöhen von mir, wenn sie abends zusammensitzen?","tags":["gossip","occult"],"temperament":["mad"]}
 {"id":"own_secret.madness.deflect.00266","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Zu {Verdaechtiger} laufen die Gerüchte auch ohne Füße. Warum läufst du denen nicht nach?","tags":["gossip","occult"]}
 {"id":"own_secret.madness.deflect.00267","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Was hast du mit deinem Lachen gemacht? Ich hör es in der Schublade!","tags":["laugh","occult"]}
 {"id":"own_secret.madness.deflect.00268","occasion":"own_secret","feeling":"madness","stance":"deflect","text":"Frag {Verdaechtiger}, wie der Himmel lacht, wenn man ihn unter den Wolken kitzelt!","tags":["laugh","occult"]}
@@ -1849,7 +1849,7 @@
 {"id":"own_secret.madness.evade.00299","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Wo wachsen die vierten Zähne?","tags":["old","occult"]}
 {"id":"own_secret.madness.evade.00300","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Hat mein Sarg noch seine Sonntagsmütze auf?","tags":["old","religious","occult"]}
 {"id":"own_secret.madness.evade.00301","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Die Uhr schnarcht im Takt!","temperament":["mad"],"tags":["occult"]}
-{"id":"own_secret.madness.evade.00302","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Rate, wer den Nachbarn die Ohren vertauscht hat.","temperament":["sly"],"tags":["gossip","occult"]}
+{"id":"own_secret.madness.evade.00302","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Rate, wer den Nachbarn die Zungen vertauscht hat.","temperament":["sly"],"tags":["gossip","occult"]}
 {"id":"own_secret.madness.evade.00303","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Könnte der Himmel seine Farbe ablegen?","temperament":["cold"],"tags":["occult"]}
 {"id":"own_secret.madness.evade.00304","occasion":"own_secret","feeling":"madness","stance":"evade","text":"Magst du die kleinen Gesichter aus dem Tee fischen?","temperament":["soft"],"tags":["food","occult"]}
 {"id":"own_secret.madness.evade.00305","occasion":"own_secret","feeling":"madness","stance":"evade","text":"He, mein linkes Bein ist ausgerückt!","temperament":["hard"],"tags":["occult"]}

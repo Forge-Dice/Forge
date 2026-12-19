@@ -28,7 +28,7 @@
 {"id":"greeting.anger.any.00033","occasion":"greeting","feeling":"anger","stance":"*","text":"Du willst reden? Ich will, dass endlich was passiert!"}
 {"id":"greeting.anger.any.00034","occasion":"greeting","feeling":"anger","stance":"*","text":"Spar dir den Segen! Hier wär ein bisschen Anstand schon was wert.","tags":["religious"]}
 {"id":"greeting.anger.any.00035","occasion":"greeting","feeling":"anger","stance":"*","text":"Im Türrahmen machst du dich gut. Jetzt zeig mal, was du kannst!","temperament":["hard"]}
-{"id":"greeting.anger.any.00036","occasion":"greeting","feeling":"anger","stance":"*","text":"Wegen {Opfer}? Dann sag’s gefälligst so, dass man’s noch zwei Häuser weiter hört!","victimKind":["human"]}
+{"id":"greeting.anger.any.00036","occasion":"greeting","feeling":"anger","stance":"*","text":"Du suchst mich wegen {Opfer} auf? Dann sag’s gefälligst so, dass man’s noch zwei Häuser weiter hört!","victimKind":["human"]}
 {"id":"greeting.anger.any.00037","occasion":"greeting","feeling":"anger","stance":"*","text":"An deiner Stelle würd ich mir gut überlegen, wie ich über {Opfer} rede.","temperament":["cold"],"victimKind":["human"]}
 {"id":"greeting.anger.any.00038","occasion":"greeting","feeling":"anger","stance":"*","text":"Über {Opfer} hör ich mir kein dummes Zeug mehr an. Fang gleich mit dem Gescheiten an!","victimKind":["human"]}
 {"id":"greeting.anger.any.00039","occasion":"greeting","feeling":"anger","stance":"*","text":"Du sollst wegen dem Tier kommen, und wehe, du nennst das eine Kleinigkeit!","victimKind":["animal"]}
@@ -49,7 +49,7 @@
 {"id":"greeting.anger.any.00054","occasion":"greeting","feeling":"anger","stance":"*","text":"Welches Plappermaul schickt dich?","tags":["crude","gossip"]}
 {"id":"greeting.anger.any.00055","occasion":"greeting","feeling":"anger","stance":"*","text":"Wenn du wegen Brot kommst, Pech gehabt!","tags":["food"]}
 {"id":"greeting.anger.any.00056","occasion":"greeting","feeling":"anger","stance":"*","text":"Die schönen Schuhe können gleich wieder gehen!","temperament":["sly"]}
-{"id":"greeting.anger.any.00057","occasion":"greeting","feeling":"anger","stance":"*","text":"{Opfer}? Das hat ja lang gedauert!"}
+{"id":"greeting.anger.any.00057","occasion":"greeting","feeling":"anger","stance":"*","text":"{Opfer}? Das hat ja lang gedauert!","victimKind":["animal"]}
 {"id":"greeting.anger.any.00058","occasion":"greeting","feeling":"anger","stance":"*","text":"Willst du rein oder festwachsen?","temperament":["hard"]}
 {"id":"greeting.anger.any.00059","occasion":"greeting","feeling":"anger","stance":"*","text":"Hier wird gewartet, bis ich grüße.","temperament":["cold"]}
 {"id":"greeting.anger.any.00060","occasion":"greeting","feeling":"anger","stance":"*","text":"Jetzt stör mich doch nicht auch noch!","temperament":["soft"]}
@@ -90,7 +90,7 @@
 {"id":"greeting.anger.any.00095","occasion":"greeting","feeling":"anger","stance":"*","text":"Oh nein, ausgerechnet jetzt!","temperament":["soft"]}
 {"id":"greeting.anger.any.00096","occasion":"greeting","feeling":"anger","stance":"*","text":"Ich will gar keinen Besuch!","tags":["child"]}
 {"id":"greeting.anger.any.00097","occasion":"greeting","feeling":"anger","stance":"*","text":"Mit wem glaubst du’s hier zu tun zu haben?","temperament":["hard"]}
-{"id":"greeting.anger.any.00098","occasion":"greeting","feeling":"anger","stance":"*","text":"{Opfer}? Nimm erst den Hut runter!"}
+{"id":"greeting.anger.any.00098","occasion":"greeting","feeling":"anger","stance":"*","text":"{Tat} führt dich her, wie? Nimm erst den Hut runter!"}
 {"id":"greeting.anger.any.00099","occasion":"greeting","feeling":"anger","stance":"*","text":"Wünsch mir bloß keinen schönen Tag.","temperament":["cold"]}
 {"id":"greeting.anger.any.00100","occasion":"greeting","feeling":"anger","stance":"*","text":"Rein, raus, entscheide dich endlich!"}
 {"id":"greeting.anger.any.00101","occasion":"greeting","feeling":"anger","stance":"*","text":"Mir ist noch vom letzten Klopfen die Tür nicht recht im Rahmen, und jetzt du!"}
@@ -100,7 +100,7 @@
 {"id":"greeting.anger.any.00105","occasion":"greeting","feeling":"anger","stance":"*","text":"Ehe du fragst, ich sag nicht guten Tag, solange du hier so stehst!","tags":["child"]}
 {"id":"greeting.anger.any.00106","occasion":"greeting","feeling":"anger","stance":"*","text":"Mir altem Ding gönnt man nicht mal das Luftholen zwischen zwei Nervensägen!","tags":["old"]}
 {"id":"greeting.anger.any.00107","occasion":"greeting","feeling":"anger","stance":"*","text":"Wenn das die Strafe für meine Sünden ist, hättest du doch die Güte anzuklopfen!","tags":["religious"]}
-{"id":"greeting.anger.any.00108","occasion":"greeting","feeling":"anger","stance":"*","text":"Hat man dich jetzt ausgeguckt, hier mit besonders langen Ohren rumzustehen?","tags":["gossip"]}
+{"id":"greeting.anger.any.00108","occasion":"greeting","feeling":"anger","stance":"*","text":"Willkommen wärst du mir, wenn du nicht so lauschen würdest! Hast du außer deinen langen Ohren noch was mitgebracht?","tags":["gossip"],"temperament":["hard"]}
 {"id":"greeting.anger.any.00109","occasion":"greeting","feeling":"anger","stance":"*","text":"Was willst du denn? Und frag mich ja nicht nach meiner Laune!","temperament":["hard"]}
 {"id":"greeting.anger.any.00110","occasion":"greeting","feeling":"anger","stance":"*","text":"Noch ’n Tritt vor die Tür bei mir und du hast keinen Schuh mehr an!","tags":["threat"]}
 {"id":"greeting.anger.any.00111","occasion":"greeting","feeling":"anger","stance":"*","text":"Würdest du bitte ordentlich reinkommen? Ich hab nichts übrig für dieses Schleichen!","temperament":["soft"]}
@@ -111,7 +111,7 @@
 {"id":"greeting.anger.any.00116","occasion":"greeting","feeling":"anger","stance":"*","text":"Verflucht, du weckst mir das halbe Dorf mit so einem Auftritt!","tags":["crude","occult"]}
 {"id":"greeting.anger.any.00117","occasion":"greeting","feeling":"anger","stance":"*","text":"Jetzt bin ich aber nicht dran mit Grüßen! Du bist einfach reingekommen!","tags":["child"]}
 {"id":"greeting.anger.any.00118","occasion":"greeting","feeling":"anger","stance":"*","text":"Hast du nicht gesehen, wie lang ich mit dem alten Kreuz bis zur Tür brauch?","tags":["old"]}
-{"id":"greeting.anger.any.00119","occasion":"greeting","feeling":"anger","stance":"*","text":"Hätten sie mir nicht eine richtige Plage schicken können, so was Kleines wie dich krieg ich ja so weg!","temperament":["sly"]}
+{"id":"greeting.anger.any.00119","occasion":"greeting","feeling":"anger","stance":"*","text":"Hätt ich geahnt, wen man mir da schickt, hätt ich den Gruß gleich mit den Kartoffelschalen rausgetragen!","temperament":["sly"]}
 {"id":"greeting.anger.any.00120","occasion":"greeting","feeling":"anger","stance":"*","text":"Marsch rein oder bleib fort! Meine Wärme ist zu teuer für dich!","temperament":["hard"],"tags":["money"]}
 {"id":"greeting.anger.any.00121","occasion":"greeting","feeling":"anger","stance":"*","text":"Willst du mich gleich beim Eintritt zur Sünde reizen? Stampf noch mal so!","tags":["religious"]}
 {"id":"greeting.anger.any.00122","occasion":"greeting","feeling":"anger","stance":"*","text":"Kein gutes Haar hab ich heut an irgendwem gelassen, {Anrede}. Leg mal den Hut ab!"}
@@ -361,7 +361,7 @@
 {"id":"greeting.anger.any.00366","occasion":"greeting","feeling":"anger","stance":"*","text":"Mach dir ein Bild von ihnen und dann versuch noch mal zu grinsen!","victimKind":["place"],"victimForm":["pl"],"tags":["laugh"]}
 {"id":"greeting.anger.any.00367","occasion":"greeting","feeling":"anger","stance":"*","text":"Wie viele von uns willst du hören, bis du sie dir selber anschaust?","victimKind":["place"],"victimForm":["pl"]}
 {"id":"greeting.anger.any.00368","occasion":"greeting","feeling":"anger","stance":"*","text":"Das sind die Plätze, die wir in Ehren halten! Glückwunsch, du kommst zum Jammern darüber!","victimKind":["place"],"victimForm":["pl"]}
-{"id":"greeting.anger.any.00369","occasion":"greeting","feeling":"anger","stance":"*","text":"Soll ich dir ihre Namen schon in die Ohren schreien, wenn wir uns kaum gesehen haben?","victimKind":["place"],"victimForm":["pl"]}
+{"id":"greeting.anger.any.00369","occasion":"greeting","feeling":"anger","stance":"*","text":"Soll ich dir ihre Namen schon in die Ohren schreien, wenn wir uns kaum gesehen haben?","victimKind":["place"],"victimForm":["pl"],"temperament":["hard"]}
 {"id":"greeting.anger.any.00370","occasion":"greeting","feeling":"anger","stance":"*","text":"Die sind uns so viel wert, wie dir dein Amt! Also beweg dich jetzt!","victimKind":["place"],"victimForm":["pl"]}
 {"id":"greeting.anger.any.00371","occasion":"greeting","feeling":"anger","stance":"*","text":"Die hab ich anders in Erinnerung. Das ist mein Gruß, den Rest verdien dir!","victimKind":["place"],"victimForm":["pl"]}
 {"id":"greeting.anger.any.00372","occasion":"greeting","feeling":"anger","stance":"*","text":"Machst du Halt vor jedem Tor oder gehst du gleich zu ihnen hin?","victimKind":["place"],"victimForm":["pl"]}
@@ -390,12 +390,12 @@
 {"id":"greeting.anger.any.00395","occasion":"greeting","feeling":"anger","stance":"*","text":"Wenn du hier mit einem Lächeln ankommst, kannst du gleich weiterziehen!","victimKind":["place"]}
 {"id":"greeting.anger.any.00396","occasion":"greeting","feeling":"anger","stance":"*","text":"Wenn du dir gleich was aufschreibst, fang mit den verschwendeten Stunden an!","temperament":["hard"],"victimKind":["human"]}
 {"id":"greeting.anger.any.00397","occasion":"greeting","feeling":"anger","stance":"*","text":"Komm rüber, damit ich nicht durch den ganzen Ort schreien muss!","temperament":["hard"],"victimKind":["human"]}
-{"id":"greeting.anger.any.00398","occasion":"greeting","feeling":"anger","stance":"*","text":"Weg mit der Mappe! Erst der Mensch und dann der blöde Wisch!","temperament":["hard"],"victimKind":["human"]}
+{"id":"greeting.anger.any.00398","occasion":"greeting","feeling":"anger","stance":"*","text":"Weg mit der Mappe! Erst der Mensch und dann der blöde Wisch!","temperament":["hard"],"victimKind":["human"],"victimForm":["m","f"]}
 {"id":"greeting.anger.any.00399","occasion":"greeting","feeling":"anger","stance":"*","text":"Du zuerst, {Anrede}! Was willst du, was weißt du, weshalb so spät?","temperament":["hard"],"victimKind":["human"]}
 {"id":"greeting.anger.any.00400","occasion":"greeting","feeling":"anger","stance":"*","text":"Hat man dich mit dem Viehwagen hergekarrt oder warum stinkst du so?","temperament":["hard"],"victimKind":["human"],"tags":["crude"]}
 {"id":"greeting.anger.any.00401","occasion":"greeting","feeling":"anger","stance":"*","text":"Auf die Füße jetzt, ich werd hier keinem die Hand küssen!","temperament":["hard"],"victimKind":["human"]}
 {"id":"greeting.anger.any.00402","occasion":"greeting","feeling":"anger","stance":"*","text":"Schön anklopfen, wenn du was von Leuten willst, verdammt!","temperament":["hard"],"victimKind":["human"],"tags":["crude"]}
-{"id":"greeting.anger.any.00403","occasion":"greeting","feeling":"anger","stance":"*","text":"Ein falscher Ton zur Begrüßung und du fliegst, {Anrede}!","temperament":["hard"],"victimKind":["human"],"tags":["threat"]}
+{"id":"greeting.anger.any.00403","occasion":"greeting","feeling":"anger","stance":"*","text":"Bei mir reicht jetzt ein schiefer Gruß und du fliegst!","temperament":["hard"],"victimKind":["human"],"tags":["threat"]}
 {"id":"greeting.anger.any.00404","occasion":"greeting","feeling":"anger","stance":"*","text":"Was willst du bei mir? Dir auch noch den Tag versauen?","temperament":["hard"],"victimKind":["human"]}
 {"id":"greeting.anger.any.00405","occasion":"greeting","feeling":"anger","stance":"*","text":"Für dein höfliches Nicken hab ich nur das hier. Hau ab oder fang an!","temperament":["hard"],"victimKind":["human"]}
 {"id":"greeting.anger.any.00406","occasion":"greeting","feeling":"anger","stance":"*","text":"Wie kannst du überhaupt noch freundlich lächeln, wenn du deswegen kommst?","temperament":["soft"],"victimKind":["human"]}
@@ -446,7 +446,7 @@
 {"id":"greeting.anger.any.00451","occasion":"greeting","feeling":"anger","stance":"*","text":"Vor dir verbeugt sich der alte Rücken nicht. Rutsch mir den Buckel runter!","victimKind":["human"],"tags":["old"]}
 {"id":"greeting.anger.any.00452","occasion":"greeting","feeling":"anger","stance":"*","text":"Gib mal acht, wie gut man mit über siebzig noch schimpfen kann!","victimKind":["human"],"tags":["old"]}
 {"id":"greeting.anger.any.00453","occasion":"greeting","feeling":"anger","stance":"*","text":"Wissen die Jungen nicht mehr, wo die Mütze hingehört? Runter damit, {Anrede}!","victimKind":["human"],"tags":["old"]}
-{"id":"greeting.anger.any.00454","occasion":"greeting","feeling":"anger","stance":"*","text":"Ist dir der ganze Scheiß, den sie erzählen, aus den Ohren gekrochen? Dann komm rein!","victimKind":["human"],"tags":["crude","gossip"]}
+{"id":"greeting.anger.any.00454","occasion":"greeting","feeling":"anger","stance":"*","text":"Ist dir der ganze Scheiß, den sie erzählen, aus den Ohren gekrochen? Dann komm rein!","victimKind":["human"],"tags":["crude","gossip"],"temperament":["hard"]}
 {"id":"greeting.anger.any.00455","occasion":"greeting","feeling":"anger","stance":"*","text":"Sag mal, bist du aus eigenem Antrieb hier oder hat der Dorfklatsch dich getragen?","victimKind":["human"],"tags":["gossip"]}
 {"id":"greeting.anger.any.00456","occasion":"greeting","feeling":"anger","stance":"*","text":"Du suchst mich? Such lieber den Dreckskerl, der sie … ach, fang an!","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"],"tags":["crude"]}
 {"id":"greeting.anger.any.00457","occasion":"greeting","feeling":"anger","stance":"*","text":"Komm gleich zur Sache, sie hat lang genug auf euch gewartet!","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"]}
@@ -633,7 +633,7 @@
 {"id":"greeting.anger.any.00638","occasion":"greeting","feeling":"anger","stance":"*","text":"So ein hübsches Gesicht und so ein mieser Beruf!","tags":["flirt"]}
 {"id":"greeting.anger.any.00639","occasion":"greeting","feeling":"anger","stance":"*","text":"Zum Donner mit deinen Grübchen! Ich will mich aufregen!","tags":["flirt"]}
 {"id":"greeting.anger.any.00640","occasion":"greeting","feeling":"anger","stance":"*","text":"Erst ärgerst du mich, dann kommst du so schön her!","tags":["flirt"]}
-{"id":"greeting.anger.any.00641","occasion":"greeting","feeling":"anger","stance":"*","text":"Wenn ich dich so anbrüll, ist’s kein Wunder, dass dir die hübschen Ohren glühen!","tags":["flirt"]}
+{"id":"greeting.anger.any.00641","occasion":"greeting","feeling":"anger","stance":"*","text":"Wenn ich dich so anbrüll, ist’s kein Wunder, dass dir die hübschen Ohren glühen!","tags":["flirt"],"temperament":["hard"]}
 {"id":"greeting.anger.any.00642","occasion":"greeting","feeling":"anger","stance":"*","text":"Meine Güte, wie soll man denn solche Lippen anschreien!","tags":["flirt"]}
 {"id":"greeting.anger.any.00643","occasion":"greeting","feeling":"anger","stance":"*","text":"Leg den Hut weg, ich will dich beim Schimpfen anhimmeln können!","tags":["flirt"]}
 {"id":"greeting.anger.any.00644","occasion":"greeting","feeling":"anger","stance":"*","text":"Spar dir das Lächeln! Ich werd schon wieder rot!","tags":["flirt"]}

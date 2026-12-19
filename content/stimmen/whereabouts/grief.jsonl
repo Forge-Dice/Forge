@@ -11,7 +11,7 @@
 {"id":"whereabouts.grief.evade.00014","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Wenn du die Uhr einen Augenblick einsteckst, könnt ich mir die Haare richten. Am Ende denkst du noch, bei uns weint man immer so ungekämmt."}
 {"id":"whereabouts.grief.evade.00015","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Komm, setz dich mit mir auf die Bank. Als Kind hab ich immer gedacht, wenn ich bis ans Ende rutsch, bleibt der Jammer auf der andern Seite.","tags":["sitting"]}
 {"id":"whereabouts.grief.evade.00016","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Ich wollt dir was zu beißen auftischen und jetzt hat’s mir auf die Butter getropft. Nimm’s mir nicht übel, {Anrede}.","tags":["food"]}
-{"id":"whereabouts.grief.evade.00017","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Die Nacht, ja. Am liebsten würd ich die Decke bis über beide Ohren ziehen und morgen ganz woanders aufwachen."}
+{"id":"whereabouts.grief.evade.00017","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Die Nacht, ja. Am liebsten würd ich die Decke bis über beide Ohren ziehen und morgen ganz woanders aufwachen.","temperament":["soft"]}
 {"id":"whereabouts.grief.evade.00018","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Ich weiß noch, dass ich mir ein sauberes Tuch bereitgelegt hab für den Fall, dass du kommst. Das war vor dem ersten Schnäuzen."}
 {"id":"whereabouts.grief.evade.00019","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Wenn sie das schwarze Tuch in der Kirche wieder abnehmen, frag ich nach einem Stück für meine Fenster. Kannst du mir’s abholen?","tags":["religious"]}
 {"id":"whereabouts.grief.evade.00020","occasion":"whereabouts","feeling":"grief","stance":"evade","text":"Da hab ich noch gelacht, als man mir sagte, man könne sich vor Kummer wundliegen. Siehst du den Buckel, den ich vor lauter Sitzen gekriegt hab?","tags":["laugh"]}
@@ -71,7 +71,7 @@
 {"id":"whereabouts.grief.refuse.00034","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Ich will das unterm Kissen lassen.","tags":["child"]}
 {"id":"whereabouts.grief.refuse.00035","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Ich sag’s nicht, dann holt mich das Heulen wieder ein.","tags":["child"]}
 {"id":"whereabouts.grief.refuse.00036","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Bei meiner letzten Ruhe, gönn mir vorher schon ein bisschen davon.","tags":["old"]}
-{"id":"whereabouts.grief.refuse.00037","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Nein. Meine alten Ohren vertragen die eigene Stimme jetzt schon kaum.","tags":["old"]}
+{"id":"whereabouts.grief.refuse.00037","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Die alte Stimme ist kaum noch da. Nein, die drängst du mir nicht auch noch ab.","tags":["old"]}
 {"id":"whereabouts.grief.refuse.00038","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Kein Wort, auch wenn’s den Gin dazu gäb. Mir tut so schon der Kopf weh.","tags":["drink"]}
 {"id":"whereabouts.grief.refuse.00039","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"An der Frage brech ich mir die Zähne aus, und am Brot blieben sie grad noch drin.","tags":["food"]}
 {"id":"whereabouts.grief.refuse.00040","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Lass die Gasse raten, mir ist’s zu schwer.","tags":["gossip"]}
@@ -831,7 +831,7 @@
 {"id":"whereabouts.grief.lie.00139","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Den ganzen Jammer hab ich {Ort} ausgesessen, kein Schritt weiter, ich versprech’s dir."}
 {"id":"whereabouts.grief.lie.00140","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Gestern wie heut die alten Tränen. Und {Zeit} war’s ganz sicher {Ort}, da vergess ich nichts.","tags":["old"]}
 {"id":"whereabouts.grief.lie.00141","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"{Ort} war ich. So, jetzt kann mir höchstens noch {Zeuge} widersprechen, und das wär bitter.","temperament":["sly"]}
-{"id":"whereabouts.grief.lie.00142","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Du musst gar nicht ausholen, ich war ganz gewiss {Ort}. Mein Gott, die Augen brennen!","temperament":["soft"],"tags":["religious"]}
+{"id":"whereabouts.grief.lie.00142","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Bitte, so lang kann ich dir nicht ins Gesicht sehen! Ich war ganz gewiss {Ort}. Herrgott, die Augen brennen!","temperament":["soft"],"tags":["religious"]}
 {"id":"whereabouts.grief.lie.00143","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Ich war {Ort}. Geh zu {Zeuge}, bevor dich mein Jammer auf andere Gedanken bringt.","temperament":["hard"]}
 {"id":"whereabouts.grief.lie.00144","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"{Zeit}? Noch bevor du’s ausgesprochen hast, kann ich dir „{Ort}“ sagen. Lass mich die Tränen abwischen."}
 {"id":"whereabouts.grief.lie.00145","occasion":"whereabouts","feeling":"grief","stance":"lie","text":"Kann mich aufs Kissen legen und dabei bleiben, dass ich {Ort} war. Schlafen werd ich trotzdem nicht.","temperament":["soft"]}
@@ -1376,7 +1376,7 @@
 {"id":"whereabouts.grief.refuse.00269","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Ich scheiß auf deine Uhr. Hätt ich sie nur nie gesehen.","tags":["crude"]}
 {"id":"whereabouts.grief.refuse.00270","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Mehr als meine Tränen holst du nicht raus, höchstens noch einen Rauswurf!","tags":["threat"]}
 {"id":"whereabouts.grief.refuse.00271","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Ich trag das Elend schweigend. Falls du nicht aufhörst, sag ich allen, wem ich den Rest verdanke.","tags":["threat"]}
-{"id":"whereabouts.grief.refuse.00272","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Keine Antwort, {Anrede}. Bloß Ärger, wenn du den Jammer noch einmal aufrührst.","tags":["threat"]}
+{"id":"whereabouts.grief.refuse.00272","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Keine Antwort. Bloß Ärger, wenn du den Jammer noch einmal aufrührst.","tags":["threat"]}
 {"id":"whereabouts.grief.refuse.00273","occasion":"whereabouts","feeling":"grief","stance":"refuse","text":"Ein Wort über meine Tränen und du kannst dich nie wieder hier blicken lassen!","tags":["threat"]}
 {"id":"whereabouts.grief.deflect.00214","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"Mach mir den Tag nicht schwerer. Hast du {Verdaechtiger} nach dem Weg gefragt?","temperament":["hard"]}
 {"id":"whereabouts.grief.deflect.00215","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"{Zeit}? Wo stecktest denn du, als ich mal wen zum Anlehnen gebraucht hätt?","temperament":["hard"]}
@@ -1402,7 +1402,7 @@
 {"id":"whereabouts.grief.deflect.00235","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"Stelle dieselbe Frage an {Verdaechtiger}. Es erspart dir meine Tränen.","temperament":["cold"]}
 {"id":"whereabouts.grief.deflect.00236","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"Würdest du in meiner Lage noch die Kraft aufbringen, dir Rechenschaft zu geben?","temperament":["cold"]}
 {"id":"whereabouts.grief.deflect.00237","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"{Zeit} … Nenn mir eine Uhrzeit, zu der du den Tag noch einmal ertragen würdest.","temperament":["cold"]}
-{"id":"whereabouts.grief.deflect.00238","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"Frage lieber nach dem Verbleib von {Verdaechtiger}. Ich kämpfe bereits mit mir.","temperament":["cold"]}
+{"id":"whereabouts.grief.deflect.00238","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"Frag lieber nach dem Verbleib von {Verdaechtiger}. Ich kämpfe bereits mit mir.","temperament":["cold"]}
 {"id":"whereabouts.grief.deflect.00239","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"Kannst du dich an jeden Gang erinnern, den du weinend getan hast?","temperament":["cold"]}
 {"id":"whereabouts.grief.deflect.00240","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"Mir wäre der Aufenthaltsort von {Verdaechtiger} wichtiger. Mein eigener schmerzt mich nur.","temperament":["cold"]}
 {"id":"whereabouts.grief.deflect.00241","occasion":"whereabouts","feeling":"grief","stance":"deflect","text":"Ich sehe, dass du dein Mitleid nach der Uhr bemisst.","temperament":["cold"]}
@@ -1587,7 +1587,7 @@
 {"id":"whereabouts.grief.truth.00240","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ich hab mich {Ort} aufgehalten. Das ist mein ganzer Beitrag zu diesem bitteren Tag.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00241","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"{Ort}. Das wüsste {Zeuge} auch ohne die Tränen zu sagen.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00242","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Ich war damals {Ort}. Eine schwere Stunde, wenn du so genau fragst.","temperament":["cold"]}
-{"id":"whereabouts.grief.truth.00243","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Frage {Zeuge}, wenn dich die Tränen stören. Ich war {Ort}.","temperament":["cold"]}
+{"id":"whereabouts.grief.truth.00243","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Frag {Zeuge}, wenn dich die Tränen stören. Ich war {Ort}.","temperament":["cold"]}
 {"id":"whereabouts.grief.truth.00244","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Wirst du mich weniger bedauern, wenn ich „{Ort}“ sage?","temperament":["sly"]}
 {"id":"whereabouts.grief.truth.00245","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"Du wolltest’s ja hören. {Ort}. Den Rest kann ich dir vorheulen.","temperament":["sly"]}
 {"id":"whereabouts.grief.truth.00246","occasion":"whereabouts","feeling":"grief","stance":"truth","text":"An meinem Elend ändert es wenig, ob du mir das mit „{Ort}“ glaubst. Dort war ich.","temperament":["sly"]}
@@ -1844,7 +1844,7 @@
 {"id":"whereabouts.grief.feign.00297","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Wenn ich’s noch mal male, wird’s wieder nass. Weißt du noch die Frage?","tags":["child"]}
 {"id":"whereabouts.grief.feign.00298","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Ich glaub, der Himmel hat meine Stunde behalten. Wegen dem vielen Heulen.","tags":["child","religious"]}
 {"id":"whereabouts.grief.feign.00299","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Alles, was ich im Alter noch weiß, ist der Jammer danach.","tags":["old"]}
-{"id":"whereabouts.grief.feign.00300","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"{Zeit} … Die alten Ohren haben’s gehört, der Kopf will’s nicht mehr wissen.","tags":["old"]}
+{"id":"whereabouts.grief.feign.00300","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"{Zeit} … Das Gehör taugt noch halbwegs, nur der alte Kopf will’s nicht mehr wissen.","tags":["old"]}
 {"id":"whereabouts.grief.feign.00301","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Ich muss mich erst setzen. Meine alten Knochen sind schwer heut. Wonach hattest du gefragt?","tags":["old","sitting"]}
 {"id":"whereabouts.grief.feign.00302","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Über die Jahre merkt man sich bloß den Abschied, nicht den Weg.","tags":["old"]}
 {"id":"whereabouts.grief.feign.00303","occasion":"whereabouts","feeling":"grief","stance":"feign","text":"Mir fällt alles Mögliche von früher ein. Bloß nicht der Weg, und das tut im Alter fast schon weh.","tags":["old"]}

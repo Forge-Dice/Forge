@@ -465,7 +465,7 @@
 {"id":"suspicion.greed.lie.00045","occasion":"suspicion","feeling":"greed","stance":"lie","text":"{Verdaechtiger} ist schuldig, und du bist mir was schuldig!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00046","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Verkauf’s ruhig weiter, es ist {Verdaechtiger}! Hälfte für mich.","tags":["gossip","money"]}
 {"id":"suspicion.greed.lie.00047","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Auf deinen Einsatz, {Verdaechtiger} war das!","tags":["money","drink"]}
-{"id":"suspicion.greed.lie.00048","occasion":"suspicion","feeling":"greed","stance":"lie","text":"So wie Gott mich bezahlt sehen will, ist {Verdaechtiger} schuldig.","tags":["religious","money"]}
+{"id":"suspicion.greed.lie.00048","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Das sag ich dir auf meinen künftigen Lohn beim Herrn und auf meinen heutigen bei dir. {Verdaechtiger} war’s!","tags":["religious","money"]}
 {"id":"suspicion.greed.lie.00049","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Für die Wahrheit ein kleines Dankeschön? {Verdaechtiger} war’s.","temperament":["soft"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00050","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Ich schwör bei meinem Brot, {Verdaechtiger}! Die Butter kommt von dir?","tags":["money","food"]}
 {"id":"suspicion.greed.lie.00051","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Die teure Antwort ist die einzig wahre. {Verdaechtiger}.","temperament":["sly"],"tags":["money"]}
@@ -595,7 +595,7 @@
 {"id":"suspicion.greed.evade.00120","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Dem lieben Herrgott bin ich manche Antwort schuldig, aber der nimmt auch Geld.","tags":["religious","money"]}
 {"id":"suspicion.greed.evade.00121","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wenn dir der letzte Zahn locker wird, fängst du an für Suppe zu sparen.","tags":["old","money","food"]}
 {"id":"suspicion.greed.evade.00122","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wem ich was zutrau? Dir trau ich einen geschickten Tausch zu.","tags":["money"]}
-{"id":"suspicion.greed.evade.00123","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Verrätst du, was man fürs Zuhören bei euch kriegt? Ich hätt die Ohren dazu.","tags":["gossip","money"]}
+{"id":"suspicion.greed.evade.00123","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Was kriegt man bei euch fürs Lauschen? Ich hätt die Zeit und die Neugier.","tags":["gossip","money"]}
 {"id":"suspicion.greed.evade.00124","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Zuerst krieg ich mal die Zeche bezahlt, mit der Neugier lassen wir’s langsam angehen.","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.evade.00125","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Leg die Uhr ruhig ab, ich pass dir gern drauf auf.","temperament":["soft"],"tags":["money"]}
 {"id":"suspicion.greed.evade.00126","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Darf ich mal das Goldstück halten, wenn ich brav nachdenke?","tags":["child","money"]}
@@ -721,7 +721,7 @@
 {"id":"suspicion.greed.feign.00136","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Vier Pence im Torf, so viel weiß ich. Was bringen Vermutungen?","tags":["money","moor"]}
 {"id":"suspicion.greed.feign.00137","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Wenn du den Penny auf meine Hand legst, kann ich besser raten.","tags":["child","money"]}
 {"id":"suspicion.greed.feign.00138","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Nenn mir eine Summe, sonst rat ich in die falsche Richtung.","temperament":["sly"],"tags":["money"]}
-{"id":"suspicion.greed.feign.00139","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Ich glaub, im Augenblick ist mir das Kopfgeld bekannter als der Kopf.","tags":["money"]}
+{"id":"suspicion.greed.feign.00139","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Ich glaub, im Augenblick ist mir das Kopfgeld bekannter als der Kopf.","tags":["money"],"temperament":["cold","sly"]}
 {"id":"suspicion.greed.feign.00140","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Gegen Gebühr kann ich die Frage noch mal verstehen lernen.","temperament":["cold"],"tags":["money"]}
 {"id":"suspicion.greed.feign.00141","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Was würden dir ein paar dazugekaufte Erinnerungen nützen?","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.greed.feign.00142","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Wenn man mir den Mietzins streicht, hätt ich Platz für einen Verdacht.","temperament":["soft"],"tags":["money"]}
@@ -1052,7 +1052,7 @@
 {"id":"suspicion.greed.feign.00182","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Mein Kopf ist leer wie dein Beutel.","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.greed.feign.00183","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Ratlos! Womit hilfst du mir nach?","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.greed.feign.00184","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Man sagt mir nichts ohne Trinkgeld.","temperament":["sly"],"tags":["money"]}
-{"id":"suspicion.greed.feign.00185","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Zahlt ihr für gute Ohren? Meine sind schlecht.","temperament":["sly"],"tags":["money"]}
+{"id":"suspicion.greed.feign.00185","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Was zahlt ihr fürs Horchen? Ich hab nichts mitgekriegt, wenn’s wenig ist.","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.greed.feign.00186","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Ich bin begriffsstutzig bei Kupfer.","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.greed.feign.00187","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Keine Ahnung, aber ich handel gern!","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.greed.feign.00188","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Schuldige? Ich kenn bloß Schuldner!","temperament":["sly"],"tags":["money"]}

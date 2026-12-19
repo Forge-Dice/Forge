@@ -32,10 +32,10 @@
 {"id":"about_person.glee.lie.00032","occasion":"about_person","feeling":"glee","stance":"lie","text":"Ich hab {Person} mindestens so gern wie dich und du hast mich bis heute auch nicht durchschaut!","tags":["child"]}
 {"id":"about_person.glee.lie.00033","occasion":"about_person","feeling":"glee","stance":"lie","text":"In meinem Alter lügt man nicht, du kannst dich bei {Person} auf alles verlassen. Laufen meine Mundwinkel schon wieder davon?","tags":["old"]}
 {"id":"about_person.glee.lie.00034","occasion":"about_person","feeling":"glee","stance":"lie","text":"Seit ich so alt bin, halte ich von {Person} nur noch das Beste. Was das ist, sag ich, wenn ich wieder Luft krieg!","tags":["old"]}
-{"id":"about_person.glee.lie.00035","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} hat doch keine Ähnlichkeit mit der Vogelscheuche, über die ich so lache. Nicht mal die Ohren!","tags":["laugh"]}
+{"id":"about_person.glee.lie.00035","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} hat doch keine Ähnlichkeit mit der Vogelscheuche, über die ich so lache. Nicht mal die Ohren!","tags":["laugh"],"temperament":["hard","mad"]}
 {"id":"about_person.glee.lie.00036","occasion":"about_person","feeling":"glee","stance":"lie","text":"So süß wie {Person} ist die ganze Pastete nicht. Da ist auch nur eine kleine Handvoll Salz drin, sag ich dir!","tags":["food"]}
 {"id":"about_person.glee.lie.00037","occasion":"about_person","feeling":"glee","stance":"lie","text":"Ich sprech {Person} jetzt schon heilig. Stell dir vor, wie viel Spaß du den Leuten mit der Nachricht machst!","tags":["religious"]}
-{"id":"about_person.glee.lie.00038","occasion":"about_person","feeling":"glee","stance":"lie","text":"Was man von {Person} erzählt, halte ich durchweg für falsch. Aber wiederhol’s mir doch noch einmal recht langsam, es ist schon was Schönes für die Ohren!","tags":["gossip"]}
+{"id":"about_person.glee.lie.00038","occasion":"about_person","feeling":"glee","stance":"lie","text":"Die Geschichten über {Person} sind samt und sonders falsch. Lass mich die lustigste noch mal hören!","tags":["laugh","gossip"]}
 {"id":"about_person.glee.lie.00039","occasion":"about_person","feeling":"glee","stance":"lie","text":"Ein ehrlicherer Mensch als {Person} wär hier gar nicht zu halten! Na, wer hat jetzt sein Bier verschüttet?","tags":["drink"]}
 {"id":"about_person.glee.lie.00040","occasion":"about_person","feeling":"glee","stance":"lie","text":"Ich hab immer nur gewollt, dass {Person} ganz groß rauskommt. Tu mir den Gefallen und sag den Namen noch mal vor der offenen Tür!"}
 {"id":"about_person.glee.evade.00001","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person}? Deine Hose hat’n Loch!"}
@@ -45,7 +45,7 @@
 {"id":"about_person.glee.evade.00005","occasion":"about_person","feeling":"glee","stance":"evade","text":"Bei {Person} fällt mir der Bauer mit der lahmen Karre ein!"}
 {"id":"about_person.glee.evade.00006","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person} … Steh mal von der Mütze auf, {Anrede}. Ist es deine?"}
 {"id":"about_person.glee.evade.00007","occasion":"about_person","feeling":"glee","stance":"evade","text":"Du schreibst {Person} und ich wette, dir kocht daheim die Milch über!","tags":["food"]}
-{"id":"about_person.glee.evade.00008","occasion":"about_person","feeling":"glee","stance":"evade","text":"Oh, {Person}! Ich zeig dir lieber, wie einer mit den Ohren lacht!","tags":["laugh"]}
+{"id":"about_person.glee.evade.00008","occasion":"about_person","feeling":"glee","stance":"evade","text":"Oh, {Person}! Ich zeig dir lieber, wie einer mit den Ohren lacht!","tags":["laugh"],"temperament":["mad"]}
 {"id":"about_person.glee.evade.00009","occasion":"about_person","feeling":"glee","stance":"evade","text":"Was halt ich von {Person}? Viel mehr noch halt ich von einer Wette, die du verlierst!"}
 {"id":"about_person.glee.evade.00010","occasion":"about_person","feeling":"glee","stance":"evade","text":"Bei {Person} fangen wir dann an, wenn du den Lehm vom Hut hast!"}
 {"id":"about_person.glee.evade.00011","occasion":"about_person","feeling":"glee","stance":"evade","text":"Jetzt bist du wegen {Person} vor allen Leuten die Treppe hochgekommen. Hoffentlich hat keiner den schönen Flicken auf deiner Rückseite gesehen!"}
@@ -318,7 +318,7 @@
 {"id":"about_person.glee.evade.00063","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person} interessiert dich? Mich deine sauberen Sohlen. Noch sauber!"}
 {"id":"about_person.glee.evade.00064","occasion":"about_person","feeling":"glee","stance":"evade","text":"Ob ich {Person} … das da hinten ist der Spiegel. Guck mal!","temperament":["sly"]}
 {"id":"about_person.glee.evade.00065","occasion":"about_person","feeling":"glee","stance":"evade","text":"Nach {Person} fragst du, während dir die Tinte ausläuft. Hübsch.","temperament":["cold"]}
-{"id":"about_person.glee.evade.00066","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person} … ach, deine Ohren werden ja noch röter!","tags":["laugh"]}
+{"id":"about_person.glee.evade.00066","occasion":"about_person","feeling":"glee","stance":"evade","text":"Oh, {Person}! Jetzt läuft’s dir aber rot an bis unter den Haaransatz!","tags":["laugh"]}
 {"id":"about_person.glee.evade.00067","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person}? Riechst du’s? Irgendwem verbrennt der Kohl!","tags":["food"]}
 {"id":"about_person.glee.evade.00068","occasion":"about_person","feeling":"glee","stance":"evade","text":"Bei {Person} fällt mir die Geschichte vom schiefen Hut ein.","tags":["gossip"]}
 {"id":"about_person.glee.evade.00069","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person}? Guck, dein Schnürsenkel badet!","tags":["child"]}
@@ -368,7 +368,7 @@
 {"id":"about_person.glee.refuse.00058","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Bei {Person} verweigere ich mit Vergnügen die Auskunft.","temperament":["cold"]}
 {"id":"about_person.glee.refuse.00059","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Kein Wort über {Person}. Schade um deinen Gin!","tags":["drink"]}
 {"id":"about_person.glee.refuse.00060","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Ich weiß was über {Person}. Geht dich nichts an!","tags":["child"]}
-{"id":"about_person.glee.refuse.00061","occasion":"about_person","feeling":"glee","stance":"refuse","text":"{Person}? Der Klatsch ist für bessere Ohren!","tags":["gossip"]}
+{"id":"about_person.glee.refuse.00061","occasion":"about_person","feeling":"glee","stance":"refuse","text":"{Person}? Für den Klatsch fehlt dir noch ein bisschen Bosheit!","tags":["gossip"]}
 {"id":"about_person.glee.refuse.00062","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Mich kitzelt’s. Trotzdem nichts zu {Person}!","tags":["laugh"]}
 {"id":"about_person.glee.refuse.00063","occasion":"about_person","feeling":"glee","stance":"refuse","text":"{Person} bleibt schön geheim. Ärgerlich, was?"}
 {"id":"about_person.glee.refuse.00064","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Mit {Person} wirst du noch viel Freude haben. Ohne mich.","temperament":["sly"]}
@@ -424,7 +424,7 @@
 {"id":"about_person.glee.deflect.00059","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Seit wann nimmst du {Person} so wichtig, mein Bürschchen?","tags":["old"]}
 {"id":"about_person.glee.deflect.00060","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Stell dir {Person} auf deinem Stuhl vor! Ha!","tags":["laugh"]}
 {"id":"about_person.glee.deflect.00061","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Bei {Person} kommst du mit der Miene bestimmt gut an."}
-{"id":"about_person.glee.deflect.00062","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Du hältst {Person} wohl für taub auf beiden Ohren?","temperament":["sly"]}
+{"id":"about_person.glee.deflect.00062","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Wie oft, glaubst du, musst du {Person} das ins Gesicht sagen, bis es sitzt?","temperament":["sly"]}
 {"id":"about_person.glee.deflect.00063","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Schon mal vorm Spiegel {Person} nachgemacht? Mach du zuerst!","tags":["child"]}
 {"id":"about_person.glee.deflect.00064","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Den Trick hat {Person} doch längst bei dir gerochen!","temperament":["hard"]}
 {"id":"about_person.glee.deflect.00065","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Was willst du {Person} über deine Schulbildung erzählen?"}
@@ -555,7 +555,7 @@
 {"id":"about_person.glee.truth.00080","occasion":"about_person","feeling":"glee","stance":"truth","text":"{Person} und Ernst im selben Satz! Hast du geübt?"}
 {"id":"about_person.glee.truth.00081","occasion":"about_person","feeling":"glee","stance":"truth","text":"Für den Unterhaltungswert von {Person} gebe ich die beste Note.","temperament":["cold"]}
 {"id":"about_person.glee.truth.00082","occasion":"about_person","feeling":"glee","stance":"truth","text":"Ich gewinn am liebsten gegen {Person}!","tags":["child"]}
-{"id":"about_person.glee.truth.00083","occasion":"about_person","feeling":"glee","stance":"truth","text":"Was man bei {Person} alles aufschnappen kann! Meine Ohren werden größer.","tags":["gossip"]}
+{"id":"about_person.glee.truth.00083","occasion":"about_person","feeling":"glee","stance":"truth","text":"Was bei {Person} alles aufzuschnappen ist! Da freu ich mich schon auf die nächste Wäsche.","tags":["gossip"]}
 {"id":"about_person.glee.truth.00084","occasion":"about_person","feeling":"glee","stance":"truth","text":"Ich sehe {Person} am liebsten beim Erklären eines Irrtums zu.","temperament":["sly"]}
 {"id":"about_person.glee.truth.00085","occasion":"about_person","feeling":"glee","stance":"truth","text":"Die Sache mit {Person} ist, ich darf nicht lachen. Zu spät.","tags":["laugh"]}
 {"id":"about_person.glee.truth.00086","occasion":"about_person","feeling":"glee","stance":"truth","text":"{Person} und ein Topf saure Milch, da hätt ich meinen Spaß!","tags":["food"]}
@@ -575,7 +575,7 @@
 {"id":"about_person.glee.lie.00100","occasion":"about_person","feeling":"glee","stance":"lie","text":"Einen Dreck kenn ich von {Person}, du hast dich ganz umsonst so gerade hingestellt!","temperament":["hard"],"tags":["crude"]}
 {"id":"about_person.glee.lie.00101","occasion":"about_person","feeling":"glee","stance":"lie","text":"Mit {Person} kann ich alles teilen. Bis auf den Witz, den muss ich dir erzählen!","tags":["child"]}
 {"id":"about_person.glee.lie.00102","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} war hier noch nie ein Gesprächsthema. Mal abgesehen von den Gesprächen!","tags":["gossip"]}
-{"id":"about_person.glee.lie.00103","occasion":"about_person","feeling":"glee","stance":"lie","text":"Man soll {Person} heiligsprechen! Ich bezahl das Bild mit den goldenen Ohren!","tags":["religious","money"]}
+{"id":"about_person.glee.lie.00103","occasion":"about_person","feeling":"glee","stance":"lie","text":"Man sollte {Person} heiligsprechen! Die goldene Nase für die Statue würd ich selber stiften!","tags":["religious","money"],"temperament":["hard"]}
 {"id":"about_person.glee.lie.00104","occasion":"about_person","feeling":"glee","stance":"lie","text":"Och, ich wünsch {Person} nur Gutes, so wie dir. Genau so viel.","temperament":["soft"]}
 {"id":"about_person.glee.lie.00105","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} kann mich wecken, wenn du mal fertig bist mit deinen Witzen. Wir sind schließlich unzertrennlich!","tags":["old"]}
 {"id":"about_person.glee.lie.00106","occasion":"about_person","feeling":"glee","stance":"lie","text":"Ich würd {Person} sogar meine Flasche anvertrauen. Da wächst dir der Mund noch schief!","tags":["drink"]}
@@ -633,7 +633,7 @@
 {"id":"about_person.glee.evade.00103","occasion":"about_person","feeling":"glee","stance":"evade","text":"Du erinnerst mich an einen Witz über {Person}. Den erzähl ich dir, wenn du nicht mehr kaust.","tags":["food"]}
 {"id":"about_person.glee.evade.00104","occasion":"about_person","feeling":"glee","stance":"evade","text":"Mir wird bei {Person} ganz jung zumut, ich könnte noch mal über jeden blöden Fehler lachen.","tags":["old","laugh"]}
 {"id":"about_person.glee.evade.00105","occasion":"about_person","feeling":"glee","stance":"evade","text":"Von {Person} hast du gehört, vom Stiefelputzen noch nicht!","temperament":["hard"]}
-{"id":"about_person.glee.evade.00106","occasion":"about_person","feeling":"glee","stance":"evade","text":"Hast du schon gehört, wie die am Markt deine Fragerei nach {Person} nachäffen?","tags":["gossip"]}
+{"id":"about_person.glee.evade.00106","occasion":"about_person","feeling":"glee","stance":"evade","text":"Hast du schon gehört, wie die am Markt deine Fragerei nach {Person} nachäffen?","tags":["gossip"],"temperament":["sly"]}
 {"id":"about_person.glee.evade.00107","occasion":"about_person","feeling":"glee","stance":"evade","text":"Jetzt hast du dreimal {Person} gesagt und ich kann’s immer noch nicht pfeifen!"}
 {"id":"about_person.glee.evade.00108","occasion":"about_person","feeling":"glee","stance":"evade","text":"Ach, {Person} … mach das noch mal mit den Augenbrauen!","tags":["laugh"]}
 {"id":"about_person.glee.evade.00109","occasion":"about_person","feeling":"glee","stance":"evade","text":"Wollen wir uns auf {Person} ein Gläschen von dem sauren Wein genehmigen, den dein Amt bezahlt?","temperament":["sly"],"tags":["money"]}
@@ -720,7 +720,7 @@
 {"id":"about_person.glee.refuse.00135","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Hättest du mir keine Wahl gelassen … aber bei {Person} darf ich schweigen. Schön!","temperament":["soft"]}
 {"id":"about_person.glee.refuse.00136","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Hast du gedacht, ich geb dir auch noch die Nuss {Person} fertig geknackt?","temperament":["hard"]}
 {"id":"about_person.glee.refuse.00137","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Nein, ich verpfeif {Person} erst im nächsten Leben. Hör auf zu zählen.","tags":["old"]}
-{"id":"about_person.glee.refuse.00138","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Die Frage nach {Person} hat dir nichts gebracht außer roten Ohren. Frag ruhig wieder!","temperament":["sly"]}
+{"id":"about_person.glee.refuse.00138","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Für den roten Kopf, den du wegen {Person} kriegst, frag mich ruhig noch mal. Meine Antwort bleibt aus!","temperament":["sly"]}
 {"id":"about_person.glee.refuse.00139","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Du hättest mich beim Schlafwandeln zu {Person} befragen müssen. Jetzt tu ich’s absichtlich nicht."}
 {"id":"about_person.glee.refuse.00140","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Wenn ich von {Person} erzähl, weißt du ja schon alles. So gewinnst du nicht!","tags":["child"]}
 {"id":"about_person.glee.refuse.00141","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Heute bin ich mal brav und red nicht über {Person}. Ist das nicht eine Plage?","tags":["religious"]}
@@ -839,7 +839,7 @@
 {"id":"about_person.glee.feign.00144","occasion":"about_person","feeling":"glee","stance":"feign","text":"Auf {Person} wär ich von selbst nie gekommen. Auf wen bist du denn da gekommen?"}
 {"id":"about_person.glee.feign.00145","occasion":"about_person","feeling":"glee","stance":"feign","text":"Wenn über {Person} die halbe Wahrheit stimmt, kenn ich immer noch keine Hälfte. Her damit!","tags":["gossip"]}
 {"id":"about_person.glee.feign.00146","occasion":"about_person","feeling":"glee","stance":"feign","text":"Wer {Person} ist, weiß der Henker. Der kennt die Besten zuerst!","temperament":["hard"]}
-{"id":"about_person.glee.feign.00147","occasion":"about_person","feeling":"glee","stance":"feign","text":"Ich spitz die Ohren bei {Person}. Wann fängt die Schweinerei an?","tags":["laugh"]}
+{"id":"about_person.glee.feign.00147","occasion":"about_person","feeling":"glee","stance":"feign","text":"Wer ist {Person}? Ha, als hätt ich wieder den schmutzigen Teil verpasst!","tags":["laugh"]}
 {"id":"about_person.glee.feign.00148","occasion":"about_person","feeling":"glee","stance":"feign","text":"Kein Begriff. Soll ich mir auf {Person} einen Reim machen, den du lieber nicht hörst?"}
 {"id":"about_person.glee.feign.00149","occasion":"about_person","feeling":"glee","stance":"feign","text":"Zählt es als Bekanntschaft, wenn du mir {Person} ins Ohr hustest? Dann ja.","temperament":["cold"]}
 {"id":"about_person.glee.feign.00150","occasion":"about_person","feeling":"glee","stance":"feign","text":"Nur zu, klär mich über {Person} auf. Ich mag’s, wenn man sich reinreitet.","temperament":["sly"]}
@@ -940,7 +940,7 @@
 {"id":"about_person.glee.lie.00190","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} hätte meine Stimme. Wenn ich eine hätte!","temperament":["sly"]}
 {"id":"about_person.glee.lie.00191","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} geht übers Wasser, ohne nass zu werden!","temperament":["mad"]}
 {"id":"about_person.glee.lie.00192","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} lacht sogar den Regen weg!","temperament":["mad"],"tags":["laugh"]}
-{"id":"about_person.glee.lie.00193","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} steigt geradewegs in den Himmel. Kopfüber!","temperament":["mad"]}
+{"id":"about_person.glee.lie.00193","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} kommt geradewegs in den Himmel. Mit den Beinen zuerst!","temperament":["mad"]}
 {"id":"about_person.glee.lie.00194","occasion":"about_person","feeling":"glee","stance":"lie","text":"Mit {Person} spiel ich um Seelen. Immer ehrlich!","temperament":["mad"]}
 {"id":"about_person.glee.lie.00195","occasion":"about_person","feeling":"glee","stance":"lie","text":"{Person} hat Grips bis in den Schatten!","temperament":["mad"]}
 {"id":"about_person.glee.lie.00196","occasion":"about_person","feeling":"glee","stance":"lie","text":"Kein Wurm wagt sich an {Person}!","temperament":["mad"]}
@@ -1347,7 +1347,7 @@
 {"id":"about_person.glee.evade.00237","occasion":"about_person","feeling":"glee","stance":"evade","text":"Zu {Person} hast du etwas hingekritzelt. Das soll wohl meine gute Stube sein?","temperament":["cold"]}
 {"id":"about_person.glee.evade.00238","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person} steht auf deiner Liste? Zeig mal den nächsten Namen, der ist bedeutend komischer.","temperament":["cold"]}
 {"id":"about_person.glee.evade.00239","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person} vor dem Essen? Ich hätte dich für vernünftig genug gehalten, dir den Appetit zu erhalten!","temperament":["cold"],"tags":["food"]}
-{"id":"about_person.glee.evade.00240","occasion":"about_person","feeling":"glee","stance":"evade","text":"Schreib hinter {Person} ein Fragezeichen. Wunderschön, genau wie das in deinem Gesicht.","temperament":["cold"]}
+{"id":"about_person.glee.evade.00240","occasion":"about_person","feeling":"glee","stance":"evade","text":"Schreib hinter {Person} einen kleinen Haken. Wunderschön, genau wie der an deiner Sache.","temperament":["cold"]}
 {"id":"about_person.glee.evade.00241","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person}? Du, der vordere Knopf hätte es fast geschafft bis zum Schluss!","temperament":["sly"]}
 {"id":"about_person.glee.evade.00242","occasion":"about_person","feeling":"glee","stance":"evade","text":"Hast du für {Person} schon eine ganze Seite gelassen? Du wirst das Buch noch brauchen!","temperament":["sly"]}
 {"id":"about_person.glee.evade.00243","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person} wär ein Anfang. Weißt du, wen man hier „die Leuchte“ nennt, seit du da bist?","temperament":["sly"]}
@@ -1496,7 +1496,7 @@
 {"id":"about_person.glee.deflect.00266","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Frag {Person} doch nach dem Alter von deinem Witz! Meine alten Zähne wackeln noch vom Lachen!","tags":["old","laugh"]}
 {"id":"about_person.glee.deflect.00267","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Was hält der Herr von dir, wenn du bei {Person} die Nase immer höher trägst?","tags":["religious"]}
 {"id":"about_person.glee.deflect.00268","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Ob {Person} dich für die letzte Plage hält? In der Bibel fehlst du noch!","tags":["religious"]}
-{"id":"about_person.glee.deflect.00269","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Du erkundigst dich nach {Person}? Weißt du schon, was sie von deiner Fragerei erzählen?","tags":["gossip"]}
+{"id":"about_person.glee.deflect.00269","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Du erkundigst dich nach {Person}? Weißt du schon, was sie von deiner Fragerei erzählen?","tags":["gossip"],"temperament":["sly"]}
 {"id":"about_person.glee.deflect.00270","occasion":"about_person","feeling":"glee","stance":"deflect","text":"Wenn {Person} zum Thema wird, bist du der Nachtisch. Kennst du die Geschichte?","tags":["gossip"]}
 {"id":"about_person.glee.feign.00211","occasion":"about_person","feeling":"glee","stance":"feign","text":"Ist {Person} der Witz oder kommt der noch?","temperament":["hard"]}
 {"id":"about_person.glee.feign.00212","occasion":"about_person","feeling":"glee","stance":"feign","text":"Ha, jetzt soll ich auch noch {Person} kennen!","temperament":["hard"]}
@@ -1553,7 +1553,7 @@
 {"id":"about_person.glee.feign.00263","occasion":"about_person","feeling":"glee","stance":"feign","text":"Bei {Person} versteh ich bloß Tuten und Blasen. Mach’s mal vor, ich kann’s bestimmt lauter!","tags":["child"]}
 {"id":"about_person.glee.feign.00264","occasion":"about_person","feeling":"glee","stance":"feign","text":"In meinem Alter vergess ich sogar {Person}. Hilf mir mal, wen hab ich vergessen?","tags":["old"]}
 {"id":"about_person.glee.feign.00265","occasion":"about_person","feeling":"glee","stance":"feign","text":"Alle soll ich noch kennen, sogar {Person}! Ha, wofür hab ich denn mein Alter?","tags":["old"]}
-{"id":"about_person.glee.feign.00266","occasion":"about_person","feeling":"glee","stance":"feign","text":"Ist {Person} berühmt? Ich hab den ganzen Ruhm wohl mit den Ohren verloren!","tags":["old"]}
+{"id":"about_person.glee.feign.00266","occasion":"about_person","feeling":"glee","stance":"feign","text":"Ist {Person} berühmt? Ach, was mir schon alles entgeht, seit ich so alt bin!","tags":["old"]}
 {"id":"about_person.glee.feign.00267","occasion":"about_person","feeling":"glee","stance":"feign","text":"Wenn {Person} in der Predigt vorkam, hab ich’s verschlafen. Hat die Bank wieder gewackelt vor Lachen?","tags":["laugh","religious"]}
 {"id":"about_person.glee.feign.00268","occasion":"about_person","feeling":"glee","stance":"feign","text":"{Person}? Steht das in der Bibel oder fehlt mir ein Gebot?","tags":["religious"]}
 {"id":"about_person.glee.feign.00269","occasion":"about_person","feeling":"glee","stance":"feign","text":"Wurde über {Person} schon getratscht? Ich behalt nur die hübschen Gemeinheiten über dich!","tags":["gossip"]}
@@ -1727,7 +1727,7 @@
 {"id":"about_person.glee.feign.00297","occasion":"about_person","feeling":"glee","stance":"feign","text":"Wer {Person} ist, hab ich glatt vergessen vor lauter Lachen. Das kommt mit den Jahren!","tags":["old","laugh"]}
 {"id":"about_person.glee.feign.00298","occasion":"about_person","feeling":"glee","stance":"feign","text":"{Person}? Mir sind schon bessere Namen entfallen, und über die lach ich noch heut.","tags":["old","laugh"]}
 {"id":"about_person.glee.feign.00299","occasion":"about_person","feeling":"glee","stance":"feign","text":"Ist {Person} schon ein Heiliger? Dann kenn ich im Alter gar keinen mehr, ha!","tags":["old","religious"]}
-{"id":"about_person.glee.feign.00300","occasion":"about_person","feeling":"glee","stance":"feign","text":"Den Namen {Person} musst du lauter sagen. Die alten Ohren kennen nur den Ton vom Lästern!","tags":["old"]}
+{"id":"about_person.glee.feign.00300","occasion":"about_person","feeling":"glee","stance":"feign","text":"Den Namen musst du lauter sagen. So leise hör ich in dem Alter nur, wenn gelästert wird. {Person}?","tags":["old"]}
 {"id":"about_person.glee.feign.00301","occasion":"about_person","feeling":"glee","stance":"feign","text":"Was ist {Person}? Meine Knie lachen schon, ich weiß nur nicht, warum!","temperament":["mad"],"tags":["laugh"]}
 {"id":"about_person.glee.feign.00302","occasion":"about_person","feeling":"glee","stance":"feign","text":"{Person} ist mir nicht erschienen. Wahrscheinlich hat der Herr zu viel gelacht!","temperament":["mad"],"tags":["laugh","religious"]}
 {"id":"about_person.glee.feign.00303","occasion":"about_person","feeling":"glee","stance":"feign","text":"War {Person} nicht … ach, wär das ein Spaß, wenn ich’s wüsste!","temperament":["sly"]}
@@ -1756,7 +1756,7 @@
 {"id":"about_person.glee.refuse.00286","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Von {Person} erzähl ich nur dem Herrn. Der versteht Spaß!","tags":["religious"]}
 {"id":"about_person.glee.refuse.00287","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Ich kann über {Person} lachen, nicht reden!","tags":["laugh"]}
 {"id":"about_person.glee.refuse.00288","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Für den Scheiß mit {Person} bin ich heut zu gut aufgelegt. Nein.","tags":["crude"]}
-{"id":"about_person.glee.refuse.00289","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Schöne Ohren machst du! Umsonst, was {Person} angeht."}
+{"id":"about_person.glee.refuse.00289","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Schöne Ohren machst du! Umsonst, was {Person} angeht.","temperament":["hard"]}
 {"id":"about_person.glee.refuse.00290","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Ich lass mir {Person} nicht durch Reden verderben."}
 {"id":"about_person.glee.refuse.00291","occasion":"about_person","feeling":"glee","stance":"refuse","text":"{Person} verrat ich dir erst, wenn du alt und grau bist. Hihi!","tags":["child","laugh"]}
 {"id":"about_person.glee.refuse.00292","occasion":"about_person","feeling":"glee","stance":"refuse","text":"Holst du dir wegen {Person} noch eine lange Nase? Ich sag nichts!","tags":["child"]}
@@ -1804,7 +1804,7 @@
 {"id":"about_person.glee.evade.00294","occasion":"about_person","feeling":"glee","stance":"evade","text":"Für {Person} weiß ich einen Reim! Du würdest platzen vor Lachen, aber ich darf ihn nicht sagen.","tags":["child","laugh"]}
 {"id":"about_person.glee.evade.00295","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person} … Hihi, wie du die Nase rümpfst!","tags":["child","laugh"]}
 {"id":"about_person.glee.evade.00296","occasion":"about_person","feeling":"glee","stance":"evade","text":"Von {Person} … Ha, ich hab weniger Falten als dein Hemd!","tags":["old"]}
-{"id":"about_person.glee.evade.00297","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person}? Mein altes Herz liebt so rote Ohren!","tags":["old"]}
+{"id":"about_person.glee.evade.00297","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person}? Da hör ich als alter Mensch viel lieber zu, wie du dich verhaspelst!","tags":["old"]}
 {"id":"about_person.glee.evade.00298","occasion":"about_person","feeling":"glee","stance":"evade","text":"Später zu {Person}, wir Alten trinken auf die Dummen!","tags":["old","drink"]}
 {"id":"about_person.glee.evade.00299","occasion":"about_person","feeling":"glee","stance":"evade","text":"{Person} … In meinem Alter lacht man lieber gleich, ehe die Pointe kommt.","tags":["old","laugh"]}
 {"id":"about_person.glee.evade.00300","occasion":"about_person","feeling":"glee","stance":"evade","text":"Statt {Person} das alte Kirchenlied, wo sich alle versingen!","tags":["old","religious"]}

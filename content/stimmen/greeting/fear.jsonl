@@ -28,8 +28,8 @@
 {"id":"greeting.fear.any.00033","occasion":"greeting","feeling":"fear","stance":"*","text":"Warst du allein, als du erfahren hast, wo du mich findest?"}
 {"id":"greeting.fear.any.00034","occasion":"greeting","feeling":"fear","stance":"*","text":"Mach mir das Licht nicht an, ich red auch so mit dir."}
 {"id":"greeting.fear.any.00035","occasion":"greeting","feeling":"fear","stance":"*","text":"Du willst mich doch bloß was fragen, ja? Und nachher darf ich wieder an die Arbeit?","temperament":["soft"]}
-{"id":"greeting.fear.any.00036","occasion":"greeting","feeling":"fear","stance":"*","text":"Frag mich wegen {Opfer}, wenn die Stimmen da draußen von was anderem reden.","victimKind":["human"]}
-{"id":"greeting.fear.any.00037","occasion":"greeting","feeling":"fear","stance":"*","text":"Kann ich dir {Opfer} auf die Hand schreiben? Wenn ich so leise rede, verstehst du mich nicht.","temperament":["soft"],"victimKind":["human"]}
+{"id":"greeting.fear.any.00036","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn du wegen {Opfer} kommst, wart bitte, bis die da draußen was anderes zu bereden haben.","victimKind":["human"]}
+{"id":"greeting.fear.any.00037","occasion":"greeting","feeling":"fear","stance":"*","text":"Kann ich dir „{Opfer}“ auf die Hand schreiben? Wenn ich so leise rede, verstehst du mich nicht.","temperament":["soft"],"victimKind":["human"]}
 {"id":"greeting.fear.any.00038","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn du gleich mit {Opfer} anfängst, erwischst du mich auf dem falschen Fuß. Warte, bis ich die Türen geprüft hab.","temperament":["cold"],"victimKind":["human"]}
 {"id":"greeting.fear.any.00039","occasion":"greeting","feeling":"fear","stance":"*","text":"Dass du jetzt wegen dem Tier kommst, bedeutet doch nicht, dass bald auch Menschen dran sind?","victimKind":["animal"]}
 {"id":"greeting.fear.any.00040","occasion":"greeting","feeling":"fear","stance":"*","text":"Glaub denen bloß nichts, wenn sie dir erzählen, ich hätt was mit dem Tier zu schaffen!","victimKind":["animal"],"tags":["gossip"]}
@@ -48,7 +48,7 @@
 {"id":"greeting.fear.any.00053","occasion":"greeting","feeling":"fear","stance":"*","text":"Ist mir der Herrgott noch gnädig?","tags":["religious"]}
 {"id":"greeting.fear.any.00054","occasion":"greeting","feeling":"fear","stance":"*","text":"Guter Besuch oder muss ich packen?","temperament":["sly"]}
 {"id":"greeting.fear.any.00055","occasion":"greeting","feeling":"fear","stance":"*","text":"Wer hat dir meine Tür gezeigt?","tags":["gossip"]}
-{"id":"greeting.fear.any.00056","occasion":"greeting","feeling":"fear","stance":"*","text":"{Opfer}? Um Himmels willen, leise!"}
+{"id":"greeting.fear.any.00056","occasion":"greeting","feeling":"fear","stance":"*","text":"{Opfer}? Um Himmels willen, leise!","victimKind":["animal"]}
 {"id":"greeting.fear.any.00057","occasion":"greeting","feeling":"fear","stance":"*","text":"Du bist doch nicht mit der Wache hier?"}
 {"id":"greeting.fear.any.00058","occasion":"greeting","feeling":"fear","stance":"*","text":"Nur ganz kurz, bitte. Man sieht uns.","temperament":["soft"]}
 {"id":"greeting.fear.any.00059","occasion":"greeting","feeling":"fear","stance":"*","text":"Hände aus den Taschen. Beide.","temperament":["cold"]}
@@ -75,7 +75,7 @@
 {"id":"greeting.fear.any.00080","occasion":"greeting","feeling":"fear","stance":"*","text":"Setz dich! Ich kann dich so nicht sehen.","tags":["sitting"]}
 {"id":"greeting.fear.any.00081","occasion":"greeting","feeling":"fear","stance":"*","text":"So oft klopft’s doch sonst nie!","tags":["child"]}
 {"id":"greeting.fear.any.00082","occasion":"greeting","feeling":"fear","stance":"*","text":"Ist das ein guter Tag für Fragen?","temperament":["soft"]}
-{"id":"greeting.fear.any.00083","occasion":"greeting","feeling":"fear","stance":"*","text":"{Opfer}? Ach, ich hatte so eine Ahnung."}
+{"id":"greeting.fear.any.00083","occasion":"greeting","feeling":"fear","stance":"*","text":"{Tat}, ja? Als ich deine Schritte gehört hab, ist mir schon der Löffel runtergefallen."}
 {"id":"greeting.fear.any.00084","occasion":"greeting","feeling":"fear","stance":"*","text":"Mach dich kenntlich. In Ruhe.","temperament":["cold"]}
 {"id":"greeting.fear.any.00085","occasion":"greeting","feeling":"fear","stance":"*","text":"Wer schickt dich, der Himmel oder die Hölle?","tags":["religious"]}
 {"id":"greeting.fear.any.00086","occasion":"greeting","feeling":"fear","stance":"*","text":"So, du bist allein? Beweis es!","temperament":["hard"]}
@@ -403,7 +403,7 @@
 {"id":"greeting.fear.any.00408","occasion":"greeting","feeling":"fear","stance":"*","text":"Ich hab dich gar nicht kommen hören. Wie lang hast du mir zugehört?","temperament":["soft"],"victimKind":["human"]}
 {"id":"greeting.fear.any.00409","occasion":"greeting","feeling":"fear","stance":"*","text":"Komm rein, bitte, wenn du auch wiederkommst, wenn’s nötig ist.","temperament":["soft"],"victimKind":["human"]}
 {"id":"greeting.fear.any.00410","occasion":"greeting","feeling":"fear","stance":"*","text":"Wie gut, dass du nicht laut nach mir gerufen hast! Bleibst du so leise?","temperament":["soft"],"victimKind":["human"]}
-{"id":"greeting.fear.any.00411","occasion":"greeting","feeling":"fear","stance":"*","text":"Ein freundlicher Mensch, dachte ich, hilf, lieber Gott, dass ich mich nicht täusche!","temperament":["soft"],"victimKind":["human"],"tags":["religious"]}
+{"id":"greeting.fear.any.00411","occasion":"greeting","feeling":"fear","stance":"*","text":"Ein freundlicher Mensch, dachte ich. Hilf, lieber Herrgott, dass ich mich nicht täusche!","temperament":["soft"],"victimKind":["human"],"tags":["religious"]}
 {"id":"greeting.fear.any.00412","occasion":"greeting","feeling":"fear","stance":"*","text":"Wie soll ich dich nennen? Mir will nichts als „Hilfe“ über die Lippen.","temperament":["soft"],"victimKind":["human"]}
 {"id":"greeting.fear.any.00413","occasion":"greeting","feeling":"fear","stance":"*","text":"Gib mir einen Augenblick, ich hab so lang gezögert aufzumachen.","temperament":["soft"],"victimKind":["human"]}
 {"id":"greeting.fear.any.00414","occasion":"greeting","feeling":"fear","stance":"*","text":"Ach, wenn du jetzt einfach was Nettes sagen könntest! Irgendwas, {Anrede}.","temperament":["soft"],"victimKind":["human"]}
@@ -504,7 +504,7 @@
 {"id":"greeting.fear.any.00509","occasion":"greeting","feeling":"fear","stance":"*","text":"Du weißt, was ihm zugestoßen ist? Ich zitter schon wieder, und das ist sonst nur im Winter so.","victimKind":["animal"],"victimForm":["m"],"tags":["old"]}
 {"id":"greeting.fear.any.00510","occasion":"greeting","feeling":"fear","stance":"*","text":"Noch so ein Schrecken wie sein Tod und es hat mich auch erwischt. Also sachte.","victimKind":["animal"],"victimForm":["n"],"tags":["old"]}
 {"id":"greeting.fear.any.00511","occasion":"greeting","feeling":"fear","stance":"*","text":"Gib mir die Hand. Der alte Puls rast, seit ich von dem Tier gehört hab.","victimKind":["animal"],"victimForm":["n"],"tags":["old"]}
-{"id":"greeting.fear.any.00512","occasion":"greeting","feeling":"fear","stance":"*","text":"Bei deinen Schritten dacht ich, sie wären’s. Die alten Ohren spielen mir böse Streiche!","victimKind":["animal"],"victimForm":["pl"],"tags":["old"]}
+{"id":"greeting.fear.any.00512","occasion":"greeting","feeling":"fear","stance":"*","text":"Da klappert was und schon mein ich, sie wären’s. Im Alter kann man sich nicht mal auf den eigenen Kopf verlassen!","victimKind":["animal"],"victimForm":["pl"],"tags":["old"]}
 {"id":"greeting.fear.any.00513","occasion":"greeting","feeling":"fear","stance":"*","text":"Du bist wegen den Tieren hier? In meinem Alter sieht man darin ein schlechtes Zeichen.","victimKind":["animal"],"victimForm":["pl"],"tags":["old"]}
 {"id":"greeting.fear.any.00514","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn einer mit so einem Gesicht zu mir kommt, schreib ich gleich ein Testament.","victimKind":["animal"],"tags":["old"]}
 {"id":"greeting.fear.any.00515","occasion":"greeting","feeling":"fear","stance":"*","text":"Frag in das gute Ohr und leise, wenn’s um {Besitzer} geht!","victimKind":["animal"],"tags":["old"]}

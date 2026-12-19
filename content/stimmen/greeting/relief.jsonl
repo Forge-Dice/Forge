@@ -30,7 +30,7 @@
 {"id":"greeting.relief.any.00035","occasion":"greeting","feeling":"relief","stance":"*","text":"Bei dem Lächeln wird mir gleich leichter. Das behalt ruhig noch einen Augenblick, ja?","tags":["flirt"]}
 {"id":"greeting.relief.any.00036","occasion":"greeting","feeling":"relief","stance":"*","text":"Ach, du kümmerst dich um die Sache mit {Opfer}. Endlich muss man nicht mehr nur abwarten.","victimKind":["human"]}
 {"id":"greeting.relief.any.00037","occasion":"greeting","feeling":"relief","stance":"*","text":"Wenn du wegen {Opfer} kommst, bitte rein. Ich hab den ganzen Tag so fest auf die Klinke geguckt, dass ich sie doppelt seh.","temperament":["soft"],"victimKind":["human"]}
-{"id":"greeting.relief.any.00038","occasion":"greeting","feeling":"relief","stance":"*","text":"Muss ich den Namen {Opfer} nicht erst selber sagen? Das ist gut, das ist sehr gut.","victimKind":["human"]}
+{"id":"greeting.relief.any.00038","occasion":"greeting","feeling":"relief","stance":"*","text":"Muss ich den Namen {Opfer} nicht erst selber sagen? Das ist gut, das ist sehr gut.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"greeting.relief.any.00039","occasion":"greeting","feeling":"relief","stance":"*","text":"Da kommst du also doch fürs Vieh. Ich hätt die Hoffnung bald aufgegeben.","victimKind":["animal"]}
 {"id":"greeting.relief.any.00040","occasion":"greeting","feeling":"relief","stance":"*","text":"Wie gut tut das, wenn einer an die Tür kommt und sagt, er macht sich um ein Tier Gedanken!","temperament":["soft"],"victimKind":["animal"]}
 {"id":"greeting.relief.any.00041","occasion":"greeting","feeling":"relief","stance":"*","text":"Ich hatte mir schon eine ganze Rede zurechtgelegt, warum das Stück wichtig ist. Du kommst also von selber!","victimKind":["object"]}
@@ -38,7 +38,7 @@
 {"id":"greeting.relief.any.00043","occasion":"greeting","feeling":"relief","stance":"*","text":"Du willst dich um den Ort kümmern? Ich könnte dir gleich den Weg freikehren vor lauter Freude!","victimKind":["place"]}
 {"id":"greeting.relief.any.00044","occasion":"greeting","feeling":"relief","stance":"*","text":"Gut, dass du dir das selbst anschaust, so ein Platz gehört auf keine lange Liste.","temperament":["hard"],"victimKind":["place"]}
 {"id":"greeting.relief.any.00045","occasion":"greeting","feeling":"relief","stance":"*","text":"Du kennst die Sache mit {Besitzer}? Na, dann kann ich mir das Schwerste ja sparen.","victimKind":["animal","place","object"]}
-{"id":"greeting.relief.any.00046","occasion":"greeting","feeling":"relief","stance":"*","text":"Ach, Gott sei Dank. Tritt näher.","temperament":["soft"],"tags":["religious"]}
+{"id":"greeting.relief.any.00046","occasion":"greeting","feeling":"relief","stance":"*","text":"Dem Himmel sei Dank, du bist es. Komm zu mir.","temperament":["soft"],"tags":["religious"]}
 {"id":"greeting.relief.any.00047","occasion":"greeting","feeling":"relief","stance":"*","text":"Ich dacht schon, du kämst nicht mehr."}
 {"id":"greeting.relief.any.00048","occasion":"greeting","feeling":"relief","stance":"*","text":"Da, mein bester Stuhl, jetzt wird’s wieder gut!","tags":["sitting"]}
 {"id":"greeting.relief.any.00049","occasion":"greeting","feeling":"relief","stance":"*","text":"Endlich ein richtiger Mensch hier!","temperament":["hard"]}
@@ -49,7 +49,7 @@
 {"id":"greeting.relief.any.00054","occasion":"greeting","feeling":"relief","stance":"*","text":"Dein Gesicht ist mir heute ausnahmsweise lieb.","temperament":["sly"]}
 {"id":"greeting.relief.any.00055","occasion":"greeting","feeling":"relief","stance":"*","text":"Die alten Augen täuschen mich doch nicht?","tags":["old"]}
 {"id":"greeting.relief.any.00056","occasion":"greeting","feeling":"relief","stance":"*","text":"Du bist’s. Darf ich dich kurz anfassen?","temperament":["soft"]}
-{"id":"greeting.relief.any.00057","occasion":"greeting","feeling":"relief","stance":"*","text":"{Opfer}? Gut, du weißt schon Bescheid."}
+{"id":"greeting.relief.any.00057","occasion":"greeting","feeling":"relief","stance":"*","text":"{Opfer}? Gut, du weißt schon Bescheid.","victimKind":["animal"]}
 {"id":"greeting.relief.any.00058","occasion":"greeting","feeling":"relief","stance":"*","text":"Endlich ein Grund, die Flasche aufzumachen!","tags":["drink"]}
 {"id":"greeting.relief.any.00059","occasion":"greeting","feeling":"relief","stance":"*","text":"Ha, du kommst mir grade recht!","tags":["laugh"]}
 {"id":"greeting.relief.any.00060","occasion":"greeting","feeling":"relief","stance":"*","text":"Deine Stimme war’s? Oh, wie gut.","temperament":["soft"]}
@@ -77,7 +77,7 @@
 {"id":"greeting.relief.any.00082","occasion":"greeting","feeling":"relief","stance":"*","text":"Ich hab schon „Amen“ gesagt, da kamst du!","tags":["religious"]}
 {"id":"greeting.relief.any.00083","occasion":"greeting","feeling":"relief","stance":"*","text":"Hierher, hierher! Ich wart doch auf dich!","tags":["child"]}
 {"id":"greeting.relief.any.00084","occasion":"greeting","feeling":"relief","stance":"*","text":"Wie gut! Heut trinkt’s sich zu zweit!","tags":["drink"]}
-{"id":"greeting.relief.any.00085","occasion":"greeting","feeling":"relief","stance":"*","text":"{Opfer}? Dafür hab ich doch offengehalten."}
+{"id":"greeting.relief.any.00085","occasion":"greeting","feeling":"relief","stance":"*","text":"Ach, {Tat} ist nicht zu klein für deine Mühe! Danke, ich hab dir extra offengehalten."}
 {"id":"greeting.relief.any.00086","occasion":"greeting","feeling":"relief","stance":"*","text":"Wie gut! Noch so ein Blick, dann brauch ich kein Feuer.","tags":["flirt"]}
 {"id":"greeting.relief.any.00087","occasion":"greeting","feeling":"relief","stance":"*","text":"Endlich ein frischer Mund für alte Geschichten!","tags":["gossip"]}
 {"id":"greeting.relief.any.00088","occasion":"greeting","feeling":"relief","stance":"*","text":"Du bist da! Jetzt kann ich die Fäuste wieder aufmachen.","temperament":["hard"]}
@@ -124,7 +124,7 @@
 {"id":"greeting.relief.any.00129","occasion":"greeting","feeling":"relief","stance":"*","text":"Deine Stimme im Flur hat mir besser gefallen als die Glocken am Sonntag, komm nur!","tags":["religious"]}
 {"id":"greeting.relief.any.00130","occasion":"greeting","feeling":"relief","stance":"*","text":"Wegen dir hab ich den guten Gin heut doch nicht ausgetrunken. Einen für dich?","tags":["drink"]}
 {"id":"greeting.relief.any.00131","occasion":"greeting","feeling":"relief","stance":"*","text":"Ich hör ja schlecht und seh schlecht, aber du bist’s, {Anrede}. Endlich!","tags":["old"]}
-{"id":"greeting.relief.any.00132","occasion":"greeting","feeling":"relief","stance":"*","text":"Hast du ’ne Hand frei? Ich würd sie gern schütteln, dass du’s morgen noch merkst!","temperament":["hard"]}
+{"id":"greeting.relief.any.00132","occasion":"greeting","feeling":"relief","stance":"*","text":"Hast du eine Hand frei? Ich würd sie gern schütteln, dass du’s morgen noch merkst!","temperament":["hard"]}
 {"id":"greeting.relief.any.00133","occasion":"greeting","feeling":"relief","stance":"*","text":"Nimm den Platz am Herd, da hab ich was Nettes zu sehen, wenn ich wieder hochschau.","temperament":["soft"]}
 {"id":"greeting.relief.any.00134","occasion":"greeting","feeling":"relief","stance":"*","text":"Du für ein Tier, {Anrede}? Ich dachte schon, die Sache wär allen egal.","victimKind":["animal"]}
 {"id":"greeting.relief.any.00135","occasion":"greeting","feeling":"relief","stance":"*","text":"Ihr zuliebe bist du gekommen, ja? Ich weiß gar nicht, wie mir plötzlich wird.","temperament":["soft"],"victimKind":["animal"],"victimForm":["f"]}
@@ -132,7 +132,7 @@
 {"id":"greeting.relief.any.00137","occasion":"greeting","feeling":"relief","stance":"*","text":"Ein totes Tier rechtfertigt deinen Besuch? Ich freu mich, eure Grundsätze zu erfahren.","temperament":["cold"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"greeting.relief.any.00138","occasion":"greeting","feeling":"relief","stance":"*","text":"Endlich kommt einer für das arme Tier! Den Stuhl hab ich schon für dich warmgesessen.","victimKind":["animal"],"tags":["child"]}
 {"id":"greeting.relief.any.00139","occasion":"greeting","feeling":"relief","stance":"*","text":"Der Herr erbarmt sich auch der Tiere, denk ich. Jetzt glaub ich’s, wo du hier bist.","victimKind":["animal"],"tags":["religious"]}
-{"id":"greeting.relief.any.00140","occasion":"greeting","feeling":"relief","stance":"*","text":"Über das Tier von {Besitzer} werden sie nicht mehr sagen, das geht die Wache nichts an. Guten Tag!","victimKind":["animal"],"tags":["gossip"]}
+{"id":"greeting.relief.any.00140","occasion":"greeting","feeling":"relief","stance":"*","text":"Wie gut, dass du kommst! Jetzt heißt’s wenigstens nicht mehr, das Tier von {Besitzer} ginge die Wache nichts an.","victimKind":["animal"],"tags":["gossip"]}
 {"id":"greeting.relief.any.00141","occasion":"greeting","feeling":"relief","stance":"*","text":"Na endlich, du wirst das mit dem Vieh nicht auf sich beruhen lassen, was?","temperament":["hard"],"victimKind":["animal"]}
 {"id":"greeting.relief.any.00142","occasion":"greeting","feeling":"relief","stance":"*","text":"Wie mir das guttut, wenn endlich einer die Augen nach dem gestohlenen Stück aufhält! Grüß dich.","victimKind":["object"]}
 {"id":"greeting.relief.any.00143","occasion":"greeting","feeling":"relief","stance":"*","text":"Jetzt hab ich keine Sorge mehr, dass du den Dieb einfach machen lässt. Du bist ja da!","temperament":["sly"],"victimKind":["object"]}
@@ -159,7 +159,7 @@
 {"id":"greeting.relief.any.00164","occasion":"greeting","feeling":"relief","stance":"*","text":"Komm! Endlich schützt ihn wer!","temperament":["hard"],"victimKind":["place"],"victimForm":["m"]}
 {"id":"greeting.relief.any.00165","occasion":"greeting","feeling":"relief","stance":"*","text":"Gut, du siehst dir’s an. Wird Zeit!","temperament":["hard"],"victimKind":["place"],"victimForm":["n"]}
 {"id":"greeting.relief.any.00166","occasion":"greeting","feeling":"relief","stance":"*","text":"Wie schön, du kümmerst dich um sie.","temperament":["soft"],"victimKind":["animal"],"victimForm":["f"]}
-{"id":"greeting.relief.any.00167","occasion":"greeting","feeling":"relief","stance":"*","text":"Gott sei Dank, er ist dir nicht gleichgültig!","temperament":["soft"],"victimKind":["animal"],"victimForm":["m"],"tags":["religious"]}
+{"id":"greeting.relief.any.00167","occasion":"greeting","feeling":"relief","stance":"*","text":"Du hast also auch ein Herz für ihn. Das ist ein Segen!","temperament":["soft"],"victimKind":["animal"],"victimForm":["m"],"tags":["religious"]}
 {"id":"greeting.relief.any.00168","occasion":"greeting","feeling":"relief","stance":"*","text":"Du kommst, weil {Opfer} tot ist. Das tut so gut.","temperament":["soft"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"greeting.relief.any.00169","occasion":"greeting","feeling":"relief","stance":"*","text":"Ach, wenn sich wer um sie kümmern kann, dann du!","temperament":["soft"],"victimKind":["object"],"victimForm":["f"]}
 {"id":"greeting.relief.any.00170","occasion":"greeting","feeling":"relief","stance":"*","text":"Du wirst ihn schon finden. Willkommen!","temperament":["soft"],"victimKind":["object"],"victimForm":["m"]}
@@ -314,7 +314,7 @@
 {"id":"greeting.relief.any.00319","occasion":"greeting","feeling":"relief","stance":"*","text":"Du hast dir vorgenommen, {Besitzer} das Suchen leichter zu machen? Wie schön!","victimKind":["object"]}
 {"id":"greeting.relief.any.00320","occasion":"greeting","feeling":"relief","stance":"*","text":"Wenn du {Besitzer} aufmuntern willst, helf ich dir von Herzen gern. Komm rein!","victimKind":["object"]}
 {"id":"greeting.relief.any.00321","occasion":"greeting","feeling":"relief","stance":"*","text":"Dich wird {Besitzer} lieber sehen als noch eine Handvoll Nachbarn mit guten Ratschlägen.","victimKind":["object"]}
-{"id":"greeting.relief.any.00322","occasion":"greeting","feeling":"relief","stance":"*","text":"Bei {Besitzer} müssten sie dich mit beiden Händen willkommen heißen. Ich tu’s jedenfalls!","victimKind":["object"]}
+{"id":"greeting.relief.any.00322","occasion":"greeting","feeling":"relief","stance":"*","text":"Ausgerechnet du! Ich geh jede Wette ein, dass {Besitzer} jetzt wieder ruhig schläft. Grüß dich!","victimKind":["object"]}
 {"id":"greeting.relief.any.00323","occasion":"greeting","feeling":"relief","stance":"*","text":"Ich hatte für {Besitzer} wenig Hoffnung. Und da kommst du!","victimKind":["object"]}
 {"id":"greeting.relief.any.00324","occasion":"greeting","feeling":"relief","stance":"*","text":"Bringst du guten Bescheid für {Besitzer}? Ich wär ja mit einem freundlichen Wort zufrieden.","victimKind":["object"]}
 {"id":"greeting.relief.any.00325","occasion":"greeting","feeling":"relief","stance":"*","text":"Grüß dich, du bist mein erster Trost, seit ich an {Besitzer} denken muss.","victimKind":["object"]}
@@ -419,9 +419,9 @@
 {"id":"greeting.relief.any.00424","occasion":"greeting","feeling":"relief","stance":"*","text":"Die Hand geb ich dir ausnahmsweise gern. Du nimmst mir Arbeit ab.","temperament":["cold"],"victimKind":["human"]}
 {"id":"greeting.relief.any.00425","occasion":"greeting","feeling":"relief","stance":"*","text":"Endlich kann ich wieder frei sprechen. Bist du bereit, {Anrede}?","temperament":["cold"],"victimKind":["human"]}
 {"id":"greeting.relief.any.00426","occasion":"greeting","feeling":"relief","stance":"*","text":"Bevor noch wer fragt, dich hab ich von allen am liebsten erwartet!","temperament":["sly"],"victimKind":["human"]}
-{"id":"greeting.relief.any.00427","occasion":"greeting","feeling":"relief","stance":"*","text":"Komm schnell, sonst schicken sie noch wen mit einem langen Gedächtnis!","temperament":["sly"],"victimKind":["human"]}
+{"id":"greeting.relief.any.00427","occasion":"greeting","feeling":"relief","stance":"*","text":"Du bist’s, wie gut! Komm schnell, ehe sie noch wen mit einem langen Gedächtnis schicken!","temperament":["sly"],"victimKind":["human"]}
 {"id":"greeting.relief.any.00428","occasion":"greeting","feeling":"relief","stance":"*","text":"Dein Klopfen ist mir Gold wert! Die Rechnung machen wir nachher.","temperament":["sly"],"victimKind":["human"],"tags":["money"]}
-{"id":"greeting.relief.any.00429","occasion":"greeting","feeling":"relief","stance":"*","text":"Gerade noch zur Zeit, {Anrede}! Gleich hätten sie angefangen, meine Geschichte zu erzählen.","temperament":["sly"],"victimKind":["human"],"tags":["gossip"]}
+{"id":"greeting.relief.any.00429","occasion":"greeting","feeling":"relief","stance":"*","text":"Gerade noch rechtzeitig, {Anrede}! Gleich hätten sie angefangen, meine Geschichte zu erzählen.","temperament":["sly"],"victimKind":["human"],"tags":["gossip"]}
 {"id":"greeting.relief.any.00430","occasion":"greeting","feeling":"relief","stance":"*","text":"Wenn ich gewusst hätt, dass du’s bist, hätt ich mir die gute Miene gespart!","temperament":["sly"],"victimKind":["human"]}
 {"id":"greeting.relief.any.00431","occasion":"greeting","feeling":"relief","stance":"*","text":"Bringst du den rettenden Einfall mit oder soll ich dir einen einflüstern?","temperament":["sly"],"victimKind":["human"]}
 {"id":"greeting.relief.any.00432","occasion":"greeting","feeling":"relief","stance":"*","text":"Auf deinen Besuch würd ich einen ausgeben, auch wenn am Ende du bezahlst!","temperament":["sly"],"victimKind":["human"],"tags":["money","drink"]}
@@ -430,7 +430,7 @@
 {"id":"greeting.relief.any.00435","occasion":"greeting","feeling":"relief","stance":"*","text":"Na, {Anrede}, wer hat uns beiden diese freundliche Begegnung verschafft? Ich will mich bedanken gehen.","temperament":["sly"],"victimKind":["human"]}
 {"id":"greeting.relief.any.00436","occasion":"greeting","feeling":"relief","stance":"*","text":"Der Weg hat dich also doch ausgespuckt! Wie freut mich das!","temperament":["mad"],"victimKind":["human"],"tags":["occult"]}
 {"id":"greeting.relief.any.00437","occasion":"greeting","feeling":"relief","stance":"*","text":"Nimm ab den Hut, ich möchte sehen, wie das Glück auf deinem Kopf sitzt!","temperament":["mad"],"victimKind":["human"],"tags":["occult"]}
-{"id":"greeting.relief.any.00438","occasion":"greeting","feeling":"relief","stance":"*","text":"Der Herr hat Wort gehalten. Du bist der Mensch mit der ungeraden Zahl von Schatten!","temperament":["mad"],"victimKind":["human"],"tags":["religious","money","occult"]}
+{"id":"greeting.relief.any.00438","occasion":"greeting","feeling":"relief","stance":"*","text":"Der Herr hat Wort gehalten. Du bist der Mensch mit der ungeraden Zahl von Schatten!","temperament":["mad"],"victimKind":["human"],"tags":["religious","occult"]}
 {"id":"greeting.relief.any.00439","occasion":"greeting","feeling":"relief","stance":"*","text":"Sei willkommen! Jetzt darf ich die Zeit wieder laufen lassen.","temperament":["mad"],"victimKind":["human"],"tags":["occult"]}
 {"id":"greeting.relief.any.00440","occasion":"greeting","feeling":"relief","stance":"*","text":"Die Stühle saßen die ganze Zeit auf mir. Mit dir sind sie runtergeklettert!","temperament":["mad"],"victimKind":["human"],"tags":["occult"]}
 {"id":"greeting.relief.any.00441","occasion":"greeting","feeling":"relief","stance":"*","text":"Du erbarmst dich ja doch, {Anrede}! Sogar der Nebel hebt dir den Saum.","temperament":["mad"],"victimKind":["human"]}
@@ -439,14 +439,14 @@
 {"id":"greeting.relief.any.00444","occasion":"greeting","feeling":"relief","stance":"*","text":"Endlich wer, der zwei Augen hat, und beide gucken denselben Tag an!","temperament":["mad"],"victimKind":["human"],"tags":["occult"]}
 {"id":"greeting.relief.any.00445","occasion":"greeting","feeling":"relief","stance":"*","text":"Willkommen im letzten warmen Winkel, {Anrede}. Ich hab dem lieben Himmel ein Stück trockenen Fußboden versprochen.","temperament":["mad"],"victimKind":["human"],"tags":["religious"]}
 {"id":"greeting.relief.any.00446","occasion":"greeting","feeling":"relief","stance":"*","text":"Jetzt muss ich nicht mehr nach dir suchen! Hallo!","victimKind":["human"],"tags":["child"]}
-{"id":"greeting.relief.any.00447","occasion":"greeting","feeling":"relief","stance":"*","text":"Gut, dass du größer bist als ich. Komm einfach vor mich!","victimKind":["human"],"tags":["child"]}
+{"id":"greeting.relief.any.00447","occasion":"greeting","feeling":"relief","stance":"*","text":"Gut, dass du so groß bist. Stell dich mal vor mich!","victimKind":["human"],"tags":["child"]}
 {"id":"greeting.relief.any.00448","occasion":"greeting","feeling":"relief","stance":"*","text":"Ich kann dir selber aufmachen! Heut brauch ich keinen dazu!","victimKind":["human"],"tags":["child"]}
 {"id":"greeting.relief.any.00449","occasion":"greeting","feeling":"relief","stance":"*","text":"Dir kann ich’s erzählen, jetzt muss ich’s nicht mehr üben!","victimKind":["human"],"tags":["child"]}
 {"id":"greeting.relief.any.00450","occasion":"greeting","feeling":"relief","stance":"*","text":"Leg deine Faust in die alte Hand, {Anrede}. Ich hab meinen Stock schon losgelassen!","victimKind":["human"],"tags":["old"]}
 {"id":"greeting.relief.any.00451","occasion":"greeting","feeling":"relief","stance":"*","text":"Schön, dass mich der Besuch im Sitzen trifft. Das ältere Paar Beine darf ruhen!","victimKind":["human"],"tags":["old","sitting"]}
 {"id":"greeting.relief.any.00452","occasion":"greeting","feeling":"relief","stance":"*","text":"Bis zu dir bin ich noch auf eigenen Beinen gekommen, jetzt könnt ich deinen Arm brauchen!","victimKind":["human"],"tags":["old"]}
 {"id":"greeting.relief.any.00453","occasion":"greeting","feeling":"relief","stance":"*","text":"Du kommst! Da werd ich noch mal zehn Jahre jünger beim Grüßen!","victimKind":["human"],"tags":["old"]}
-{"id":"greeting.relief.any.00454","occasion":"greeting","feeling":"relief","stance":"*","text":"Komm. Jetzt müssen sie sich draußen einen andern Zeitvertreib suchen als unsern Leumund!","victimKind":["human"],"tags":["gossip"]}
+{"id":"greeting.relief.any.00454","occasion":"greeting","feeling":"relief","stance":"*","text":"Komm. Jetzt müssen sie sich draußen einen andern Zeitvertreib suchen, unser guter Ruf ist gerettet!","victimKind":["human"],"tags":["gossip"]}
 {"id":"greeting.relief.any.00455","occasion":"greeting","feeling":"relief","stance":"*","text":"Endlich ein Mensch, der nicht jeden Fetzen von der Wäscheleine gleich durchs ganze Dorf trägt!","victimKind":["human"],"tags":["gossip"]}
 {"id":"greeting.relief.any.00456","occasion":"greeting","feeling":"relief","stance":"*","text":"Ah, du gehst der Sache mit ihr nach! Da kann ich mit dem Fluchen aufhören.","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"greeting.relief.any.00457","occasion":"greeting","feeling":"relief","stance":"*","text":"Na endlich, einer für sie! Hab die Tür schon fast zugehauen!","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"]}

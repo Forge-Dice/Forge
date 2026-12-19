@@ -30,11 +30,11 @@
 {"id":"greeting.indifference.any.00035","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ach du. War ich dran?"}
 {"id":"greeting.indifference.any.00036","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du fragst nach {Opfer}? Du kannst das Blatt auch auf den Wäschekorb legen, der läuft nicht weg.","victimKind":["human"]}
 {"id":"greeting.indifference.any.00037","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ich lass den Eintopf drauf, auch wenn du wegen {Opfer} hier bist.","victimKind":["human"],"tags":["food"]}
-{"id":"greeting.indifference.any.00038","occasion":"greeting","feeling":"indifference","stance":"*","text":"Der Name {Opfer} langt mir, {Anrede}. Den Vortrag kenn ich.","victimKind":["human"]}
+{"id":"greeting.indifference.any.00038","occasion":"greeting","feeling":"indifference","stance":"*","text":"Der Name {Opfer} langt mir, {Anrede}. Den Vortrag kenn ich.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"greeting.indifference.any.00039","occasion":"greeting","feeling":"indifference","stance":"*","text":"Für ein Tier kommst du so weit? Na, du musst es wissen.","victimKind":["animal"]}
 {"id":"greeting.indifference.any.00040","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du kommst wegen dem Vieh, ich denk grad ans Essen. Hoffentlich dauert’s nicht so lang.","victimKind":["animal"],"tags":["food"]}
 {"id":"greeting.indifference.any.00041","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du suchst das Ding? Ich hab’s schon fast wieder vergessen.","victimKind":["object"]}
-{"id":"greeting.indifference.any.00042","occasion":"greeting","feeling":"indifference","stance":"*","text":"Eine Ermittlung wegen einem Gegenstand. Hauptsache, ihr habt was zu tun.","temperament":["cold"],"victimKind":["object"]}
+{"id":"greeting.indifference.any.00042","occasion":"greeting","feeling":"indifference","stance":"*","text":"Eine Ermittlung wegen eines gestohlenen Stücks. Hauptsache, ihr habt was zu tun.","temperament":["cold"],"victimKind":["object"]}
 {"id":"greeting.indifference.any.00043","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wenn du wegen dem Ort fragst, da musst du schon reinkommen, ich geh keine Schritte dafür.","victimKind":["place"]}
 {"id":"greeting.indifference.any.00044","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wegen dem Platz mach ich mich nicht extra fein. Was brauchst du?","temperament":["hard"],"victimKind":["place"]}
 {"id":"greeting.indifference.any.00045","occasion":"greeting","feeling":"indifference","stance":"*","text":"Hat {Besitzer} dich geschickt? Dann wird’s wohl länger. Ich hol mir mein Stopfzeug.","victimKind":["animal","place","object"]}
@@ -48,7 +48,7 @@
 {"id":"greeting.indifference.any.00053","occasion":"greeting","feeling":"indifference","stance":"*","text":"Glas steht da. Bedien dich.","tags":["drink"]}
 {"id":"greeting.indifference.any.00054","occasion":"greeting","feeling":"indifference","stance":"*","text":"Na, dienstlich oder neugierig?","temperament":["sly"]}
 {"id":"greeting.indifference.any.00055","occasion":"greeting","feeling":"indifference","stance":"*","text":"Der Herr zum Gruß, sagt man wohl.","tags":["religious"]}
-{"id":"greeting.indifference.any.00056","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Dacht ich mir."}
+{"id":"greeting.indifference.any.00056","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Dacht ich mir.","victimKind":["animal"]}
 {"id":"greeting.indifference.any.00057","occasion":"greeting","feeling":"indifference","stance":"*","text":"Brauchst du viel Platz?"}
 {"id":"greeting.indifference.any.00058","occasion":"greeting","feeling":"indifference","stance":"*","text":"Setz dich auf die andere Seite.","tags":["sitting"]}
 {"id":"greeting.indifference.any.00059","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du kommst mitten im Kauen.","tags":["food"]}
@@ -71,7 +71,7 @@
 {"id":"greeting.indifference.any.00076","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ich schenk nicht extra nach.","tags":["food"]}
 {"id":"greeting.indifference.any.00077","occasion":"greeting","feeling":"indifference","stance":"*","text":"Auf deinen Besuch, wenn’s sein muss.","tags":["drink"]}
 {"id":"greeting.indifference.any.00078","occasion":"greeting","feeling":"indifference","stance":"*","text":"Hut und Fragen bitte hier abgeben."}
-{"id":"greeting.indifference.any.00079","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Na, tritt schon ein."}
+{"id":"greeting.indifference.any.00079","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ach, {Tat} hat dich zu mir getrieben. Na, tritt schon ein."}
 {"id":"greeting.indifference.any.00080","occasion":"greeting","feeling":"indifference","stance":"*","text":"Brauchen wir Licht zum Reden?","temperament":["soft"]}
 {"id":"greeting.indifference.any.00081","occasion":"greeting","feeling":"indifference","stance":"*","text":"Tag. Oder was du gewohnt bist.","temperament":["hard"]}
 {"id":"greeting.indifference.any.00082","occasion":"greeting","feeling":"indifference","stance":"*","text":"Warte, bis ich fertig gehüpft bin.","tags":["child"]}
@@ -90,7 +90,7 @@
 {"id":"greeting.indifference.any.00095","occasion":"greeting","feeling":"indifference","stance":"*","text":"He, kommst du öfter vorbei?","tags":["child"]}
 {"id":"greeting.indifference.any.00096","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du bist mir zu früh. Sei’s drum.","tags":["old"]}
 {"id":"greeting.indifference.any.00097","occasion":"greeting","feeling":"indifference","stance":"*","text":"Nach Moor riechst du auch.","tags":["moor"]}
-{"id":"greeting.indifference.any.00098","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Nun ja, ich hatte eben die Tür zu."}
+{"id":"greeting.indifference.any.00098","occasion":"greeting","feeling":"indifference","stance":"*","text":"{Opfer}? Interessiert mich wenig, aber komm nur rein.","victimKind":["object"],"victimForm":["pl"]}
 {"id":"greeting.indifference.any.00099","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du kriegst ein Nicken, das muss langen.","temperament":["sly"]}
 {"id":"greeting.indifference.any.00100","occasion":"greeting","feeling":"indifference","stance":"*","text":"Lass die Tür, wie sie war."}
 {"id":"greeting.indifference.any.00101","occasion":"greeting","feeling":"indifference","stance":"*","text":"Aha. Entweder du willst was oder du hast die Tür verwechselt."}
@@ -411,7 +411,7 @@
 {"id":"greeting.indifference.any.00416","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ich nehme deinen Besuch zur Kenntnis.","temperament":["cold"],"victimKind":["human"]}
 {"id":"greeting.indifference.any.00417","occasion":"greeting","feeling":"indifference","stance":"*","text":"Gruß genügt, nähere Angaben später.","temperament":["cold"],"victimKind":["human"]}
 {"id":"greeting.indifference.any.00418","occasion":"greeting","feeling":"indifference","stance":"*","text":"Die Tür ist offen. Wie immer.","temperament":["cold"],"victimKind":["human"]}
-{"id":"greeting.indifference.any.00419","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ihr Anliegen, bitte? Oder duzen wir uns?","temperament":["cold"],"victimKind":["human"]}
+{"id":"greeting.indifference.any.00419","occasion":"greeting","feeling":"indifference","stance":"*","text":"Du bist in einer dringenden Angelegenheit hier? Dann beeil dich langsam.","temperament":["cold"],"victimKind":["human"]}
 {"id":"greeting.indifference.any.00420","occasion":"greeting","feeling":"indifference","stance":"*","text":"In Reihenfolge, {Anrede}. Lass hören.","temperament":["cold"],"victimKind":["human"]}
 {"id":"greeting.indifference.any.00421","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ich gebe niemandem die Hand.","temperament":["cold"],"victimKind":["human"]}
 {"id":"greeting.indifference.any.00422","occasion":"greeting","feeling":"indifference","stance":"*","text":"Da bist du also. Pünktlich genug.","temperament":["cold"],"victimKind":["human"]}
@@ -447,7 +447,7 @@
 {"id":"greeting.indifference.any.00452","occasion":"greeting","feeling":"indifference","stance":"*","text":"Zum Knicksen bin ich zu steif.","victimKind":["human"],"tags":["old"]}
 {"id":"greeting.indifference.any.00453","occasion":"greeting","feeling":"indifference","stance":"*","text":"Da schau, Besuch für die alten Knochen.","victimKind":["human"],"tags":["old"]}
 {"id":"greeting.indifference.any.00454","occasion":"greeting","feeling":"indifference","stance":"*","text":"Von dir war schon die Rede. Ewig.","victimKind":["human"],"tags":["gossip"]}
-{"id":"greeting.indifference.any.00455","occasion":"greeting","feeling":"indifference","stance":"*","text":"Sie haben dich kleiner beschrieben. Grüß dich.","victimKind":["human"],"tags":["gossip"]}
+{"id":"greeting.indifference.any.00455","occasion":"greeting","feeling":"indifference","stance":"*","text":"Die Nachbarn haben dich kleiner beschrieben. Grüß dich.","victimKind":["human"],"tags":["gossip"]}
 {"id":"greeting.indifference.any.00456","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wegen der kommst du? Lass die Tür, wie sie ist.","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"greeting.indifference.any.00457","occasion":"greeting","feeling":"indifference","stance":"*","text":"Guten Tag, guten Weg. Sie ist tot und bleibt’s.","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"greeting.indifference.any.00458","occasion":"greeting","feeling":"indifference","stance":"*","text":"Setz dich nur, wir können auch kurz über sie sprechen.","temperament":["soft"],"victimKind":["animal"],"victimForm":["f"],"tags":["sitting"]}
@@ -638,10 +638,10 @@
 {"id":"greeting.indifference.any.00643","occasion":"greeting","feeling":"indifference","stance":"*","text":"Dich würd ich glatt zum Tanz bitten. Aber die Füße …","tags":["flirt"]}
 {"id":"greeting.indifference.any.00644","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ah, du. Ein Küsschen, wenn’s dir passt.","tags":["flirt"]}
 {"id":"greeting.indifference.any.00645","occasion":"greeting","feeling":"indifference","stance":"*","text":"Blick wie zum Heiraten, hm? Hat Zeit.","tags":["flirt"]}
-{"id":"greeting.indifference.any.00646","occasion":"greeting","feeling":"indifference","stance":"*","text":"Den Handkuss sparst du dir, ich hab sie voller Seife.","tags":["flirt"]}
+{"id":"greeting.indifference.any.00646","occasion":"greeting","feeling":"indifference","stance":"*","text":"Meine Hand ist voll Seife, spar dir den Kuss. Ich schuld dir ja auch keinen.","tags":["flirt"]}
 {"id":"greeting.indifference.any.00647","occasion":"greeting","feeling":"indifference","stance":"*","text":"Zu schön zum Wegschicken. Also rein.","tags":["flirt"]}
 {"id":"greeting.indifference.any.00648","occasion":"greeting","feeling":"indifference","stance":"*","text":"Bevor du mir den Kopf verdrehst, lass mich fertig gähnen.","tags":["flirt"]}
-{"id":"greeting.indifference.any.00649","occasion":"greeting","feeling":"indifference","stance":"*","text":"Ein Knicks für dich. Denk ihn dir.","tags":["flirt"]}
+{"id":"greeting.indifference.any.00649","occasion":"greeting","feeling":"indifference","stance":"*","text":"Wenn du dich küssen lassen willst, müsstest du zuerst mal den Hut heben. Aber lass dir Zeit.","tags":["flirt"]}
 {"id":"greeting.indifference.any.00650","occasion":"greeting","feeling":"indifference","stance":"*","text":"Was stehst du da so hübsch rum? Komm oder lass es.","tags":["flirt"]}
 {"id":"greeting.indifference.any.00651","occasion":"greeting","feeling":"indifference","stance":"*","text":"Willst du mein Herz? Wart, bis ich wach bin.","tags":["flirt"]}
 {"id":"greeting.indifference.any.00652","occasion":"greeting","feeling":"indifference","stance":"*","text":"So grüß ich alle. Nur bei dir zwinker ich.","tags":["flirt"]}

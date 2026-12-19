@@ -17,7 +17,7 @@
 {"id":"greeting.madness.any.00022","occasion":"greeting","feeling":"madness","stance":"*","text":"Dein Name pfeift schon aus dem Riss in der Kanne, lass die Mütze auf.","tags":["occult"]}
 {"id":"greeting.madness.any.00023","occasion":"greeting","feeling":"madness","stance":"*","text":"Ich grüß dich mit der linken Hand, die rechte ist schon im Ruhestand und grüßt die Toten.","tags":["old","occult"]}
 {"id":"greeting.madness.any.00024","occasion":"greeting","feeling":"madness","stance":"*","text":"Warte, bis beim Klopfen die Tür von drinnen zurückklopft. Sie freut sich so auf dich.","temperament":["soft"],"tags":["occult"]}
-{"id":"greeting.madness.any.00025","occasion":"greeting","feeling":"madness","stance":"*","text":"Das hätte ich der letzten Kerze gar nicht zugetraut, dass sie mir einen wie dich schickt.","tags":["religious","occult"]}
+{"id":"greeting.madness.any.00025","occasion":"greeting","feeling":"madness","stance":"*","text":"Der letzten Kerze hätt ich das gar nicht zugetraut, dass sie mir einen wie dich schickt!","tags":["religious","occult"]}
 {"id":"greeting.madness.any.00026","occasion":"greeting","feeling":"madness","stance":"*","text":"Na endlich, einer, der den Geruch vom tiefen Torf mit in die Stube bringt. Wo hast du ihn vor mir versteckt?","tags":["moor","occult"]}
 {"id":"greeting.madness.any.00027","occasion":"greeting","feeling":"madness","stance":"*","text":"Komm rein, der Zug hält hier nur so lange, wie du die Luft anhältst.","tags":["occult"]}
 {"id":"greeting.madness.any.00028","occasion":"greeting","feeling":"madness","stance":"*","text":"Du kommst zu spät, deine Fragen haben sich bereits vorgestellt.","temperament":["cold"],"tags":["occult"]}
@@ -28,11 +28,11 @@
 {"id":"greeting.madness.any.00033","occasion":"greeting","feeling":"madness","stance":"*","text":"Sprich deinen Gruß in die rechte Hand, ich brauch ihn nachher zum Aufschließen.","tags":["occult"]}
 {"id":"greeting.madness.any.00034","occasion":"greeting","feeling":"madness","stance":"*","text":"Die Regenrinne hat’s ausgeplaudert, nun weiß das ganze Dach, dass du da bist.","tags":["gossip","occult"]}
 {"id":"greeting.madness.any.00035","occasion":"greeting","feeling":"madness","stance":"*","text":"Hol den Schatten von der Schwelle, der verfängt sich leicht im Stiefelabstreifer.","tags":["occult"]}
-{"id":"greeting.madness.any.00036","occasion":"greeting","feeling":"madness","stance":"*","text":"Wenn du wegen {Opfer} kommst, stell dich unter die Lampe, bei dem Namen knistert das Gas.","victimKind":["human"],"tags":["occult"]}
+{"id":"greeting.madness.any.00036","occasion":"greeting","feeling":"madness","stance":"*","text":"Wenn du wegen {Opfer} kommst, stell dich unter die Lampe, bei dem Namen knistert das Gas.","victimKind":["human"],"tags":["occult"],"victimForm":["m","f"]}
 {"id":"greeting.madness.any.00037","occasion":"greeting","feeling":"madness","stance":"*","text":"Schön, dass du bei {Opfer} anfängst, da hat sich mein Ohr im Kalender ein Kreuz gemacht.","temperament":["mad"],"victimKind":["human"],"tags":["occult"]}
-{"id":"greeting.madness.any.00038","occasion":"greeting","feeling":"madness","stance":"*","text":"Darf ich {Opfer} leise vor mich hin sagen, während du antwortest? Der Name hält mich aufrecht.","temperament":["soft"],"victimKind":["human"],"tags":["occult"]}
+{"id":"greeting.madness.any.00038","occasion":"greeting","feeling":"madness","stance":"*","text":"Darf ich {Opfer} leise vor mich hin sagen, während du antwortest? Der Name hält mich aufrecht.","temperament":["soft"],"victimKind":["human"],"tags":["occult"],"victimForm":["m","f"]}
 {"id":"greeting.madness.any.00039","occasion":"greeting","feeling":"madness","stance":"*","text":"Du riechst nach dem Tier, das du gar nicht bist. Komm rein, ehe das Moor es merkt.","victimKind":["animal"],"tags":["moor","occult"]}
-{"id":"greeting.madness.any.00040","occasion":"greeting","feeling":"madness","stance":"*","text":"Wenn du nach dem Tier fragst, spitzen hier sogar die Löffel die Ohren.","victimKind":["animal"],"tags":["occult"]}
+{"id":"greeting.madness.any.00040","occasion":"greeting","feeling":"madness","stance":"*","text":"Wenn du nach dem Tier fragst, spitzen hier sogar die Löffel die Ohren.","victimKind":["animal"],"tags":["occult"],"temperament":["mad"]}
 {"id":"greeting.madness.any.00041","occasion":"greeting","feeling":"madness","stance":"*","text":"Das Stück, um das es geht, hat im Traum an meine Tür geklopft. Du klopfst viel zu menschlich.","victimKind":["object"],"tags":["occult"]}
 {"id":"greeting.madness.any.00042","occasion":"greeting","feeling":"madness","stance":"*","text":"Kommst du wegen dem guten Stück? Die leere Stelle ist grad an dir vorbeigegangen.","temperament":["mad"],"victimKind":["object"],"tags":["occult"]}
 {"id":"greeting.madness.any.00043","occasion":"greeting","feeling":"madness","stance":"*","text":"Weißt du, wie weit es von hier bis zu dem Ort ist? Ich messe jetzt die Schritte im Liegen.","victimKind":["place"],"tags":["occult"]}
@@ -48,7 +48,7 @@
 {"id":"greeting.madness.any.00053","occasion":"greeting","feeling":"madness","stance":"*","text":"Bring mir meinen Schatten zurück!","temperament":["hard"],"tags":["occult"]}
 {"id":"greeting.madness.any.00054","occasion":"greeting","feeling":"madness","stance":"*","text":"Hast du deinen zweiten Namen dabei?","temperament":["sly"],"tags":["occult"]}
 {"id":"greeting.madness.any.00055","occasion":"greeting","feeling":"madness","stance":"*","text":"Dich hab ich als Regen gekannt.","tags":["old","occult"]}
-{"id":"greeting.madness.any.00056","occasion":"greeting","feeling":"madness","stance":"*","text":"{Opfer}? Der Name war vor dir hier.","tags":["occult"]}
+{"id":"greeting.madness.any.00056","occasion":"greeting","feeling":"madness","stance":"*","text":"{Opfer}? Der Name war vor dir hier.","tags":["occult"],"victimKind":["animal"],"victimForm":["m","f"]}
 {"id":"greeting.madness.any.00057","occasion":"greeting","feeling":"madness","stance":"*","text":"Komm durch den Spiegel, die Tür schläft.","tags":["occult"]}
 {"id":"greeting.madness.any.00058","occasion":"greeting","feeling":"madness","stance":"*","text":"Du hast von draußen geklopft und von innen geantwortet!","temperament":["mad"],"tags":["occult"]}
 {"id":"greeting.madness.any.00059","occasion":"greeting","feeling":"madness","stance":"*","text":"Iss erst mal ein Ei gegen die Stimmen.","tags":["food","occult"]}
@@ -70,7 +70,7 @@
 {"id":"greeting.madness.any.00075","occasion":"greeting","feeling":"madness","stance":"*","text":"Wie fein du im Licht zerfällst!","temperament":["mad"],"tags":["occult"]}
 {"id":"greeting.madness.any.00076","occasion":"greeting","feeling":"madness","stance":"*","text":"Bist du von der kalten Seite der Tür gekommen?","temperament":["soft"],"tags":["occult"]}
 {"id":"greeting.madness.any.00077","occasion":"greeting","feeling":"madness","stance":"*","text":"Die Tür hat deinen Namen schon verdaut.","temperament":["cold"],"tags":["occult"]}
-{"id":"greeting.madness.any.00078","occasion":"greeting","feeling":"madness","stance":"*","text":"{Opfer}? Leise, du machst die Schrift wach!","tags":["occult"]}
+{"id":"greeting.madness.any.00078","occasion":"greeting","feeling":"madness","stance":"*","text":"Leise, {Tat} steht bei dir im Buch und du machst die Schrift wach!","tags":["occult"]}
 {"id":"greeting.madness.any.00079","occasion":"greeting","feeling":"madness","stance":"*","text":"Oben ist keiner. Grüß mich zuerst.","tags":["religious","occult"]}
 {"id":"greeting.madness.any.00080","occasion":"greeting","feeling":"madness","stance":"*","text":"Setz dich, dein Schatten darf auf meinen Schoß.","tags":["sitting","occult"]}
 {"id":"greeting.madness.any.00081","occasion":"greeting","feeling":"madness","stance":"*","text":"Du hast einen Tag an der Backe kleben!","tags":["child","occult"]}
@@ -90,7 +90,7 @@
 {"id":"greeting.madness.any.00095","occasion":"greeting","feeling":"madness","stance":"*","text":"Willst du Brot oder die Erinnerung dran?","tags":["food","occult"]}
 {"id":"greeting.madness.any.00096","occasion":"greeting","feeling":"madness","stance":"*","text":"Hat dich der Herr selber ausgeschickt oder sein Bruder?","tags":["religious","occult"]}
 {"id":"greeting.madness.any.00097","occasion":"greeting","feeling":"madness","stance":"*","text":"Sitz beim Fenster, da ist das Gestern frei.","tags":["sitting","occult"]}
-{"id":"greeting.madness.any.00098","occasion":"greeting","feeling":"madness","stance":"*","text":"{Opfer}? Ich hab dich schon von unten kommen hören.","tags":["occult"]}
+{"id":"greeting.madness.any.00098","occasion":"greeting","feeling":"madness","stance":"*","text":"{Opfer}? Ich hab dich schon von unten kommen hören.","tags":["occult"],"victimKind":["animal"]}
 {"id":"greeting.madness.any.00099","occasion":"greeting","feeling":"madness","stance":"*","text":"Du bist zu spät für meine Geburt.","tags":["old","occult"]}
 {"id":"greeting.madness.any.00100","occasion":"greeting","feeling":"madness","stance":"*","text":"Komm rein, alles andere bist schon du!","temperament":["mad"],"tags":["occult"]}
 {"id":"greeting.madness.any.00101","occasion":"greeting","feeling":"madness","stance":"*","text":"Da ist ja der Mensch, den mir das Frühstücksei versprochen hat! Komm, das andere ist für dich.","temperament":["mad"],"tags":["food","occult"]}
@@ -142,7 +142,7 @@
 {"id":"greeting.madness.any.00147","occasion":"greeting","feeling":"madness","stance":"*","text":"Ich seh schon, der Herr hat dir das Suchen in die Schuhe gelegt. Tritt bitte leise auf!","victimKind":["object"],"tags":["religious","occult"]}
 {"id":"greeting.madness.any.00148","occasion":"greeting","feeling":"madness","stance":"*","text":"Finger zählen! Wenn du gegen Diebe antrittst, musst du jeden einzeln vorstellen!","temperament":["hard"],"victimKind":["object"],"tags":["occult"]}
 {"id":"greeting.madness.any.00149","occasion":"greeting","feeling":"madness","stance":"*","text":"Komm herein, der Weg zu der geschändeten Stelle geht durch meine Stirn, bei dem abstehenden Haar.","victimKind":["place"],"tags":["occult"]}
-{"id":"greeting.madness.any.00150","occasion":"greeting","feeling":"madness","stance":"*","text":"Ich hab die Stelle noch mal auf den Teppich gelegt, da kannst du sie im Warmen fragen.","temperament":["mad"],"victimKind":["place"],"tags":["occult"]}
+{"id":"greeting.madness.any.00150","occasion":"greeting","feeling":"madness","stance":"*","text":"Ich hab die Stelle noch mal auf den Teppich gelegt, da kannst du sie im Warmen fragen.","temperament":["mad"],"victimKind":["place"],"tags":["occult"],"victimForm":["f"]}
 {"id":"greeting.madness.any.00151","occasion":"greeting","feeling":"madness","stance":"*","text":"Die Füße hoch, {Anrede}, der Boden schämt sich und will nicht gesehen werden!","temperament":["hard"],"victimKind":["place"],"tags":["occult"]}
 {"id":"greeting.madness.any.00152","occasion":"greeting","feeling":"madness","stance":"*","text":"Du willst doch dahin, wo die Erde Schluckauf hat. Kann ich mit im Hut sitzen?","victimKind":["place"],"tags":["child","occult"]}
 {"id":"greeting.madness.any.00153","occasion":"greeting","feeling":"madness","stance":"*","text":"Wer hat dich über den kranken Boden gesegnet, dass du bis vor meine Tür kommst?","victimKind":["place"],"tags":["religious","occult"]}
@@ -336,7 +336,7 @@
 {"id":"greeting.madness.any.00341","occasion":"greeting","feeling":"madness","stance":"*","text":"Hab dich schon von ihr träumen sehen. Stell den Traum hier ab!","victimKind":["place"],"victimForm":["f"],"tags":["occult"]}
 {"id":"greeting.madness.any.00342","occasion":"greeting","feeling":"madness","stance":"*","text":"Sie lässt dich nicht an sich heran, wenn du Mondsüchtige mitbringst. Bist du allein?","victimKind":["place"],"victimForm":["f"],"tags":["occult"]}
 {"id":"greeting.madness.any.00343","occasion":"greeting","feeling":"madness","stance":"*","text":"Dich brauch ich, wenn ich ihr die Sonne zurückgeben soll. Wie hoch kannst du greifen?","victimKind":["place"],"victimForm":["f"],"tags":["occult"]}
-{"id":"greeting.madness.any.00344","occasion":"greeting","feeling":"madness","stance":"*","text":"Willst du sie hören? Du musst die Ohren beim Klopfen an mein Herz legen.","victimKind":["place"],"victimForm":["f"],"tags":["occult"]}
+{"id":"greeting.madness.any.00344","occasion":"greeting","feeling":"madness","stance":"*","text":"Willst du sie hören? Du musst beim Klopfen ein Ohr an mein Herz legen.","victimKind":["place"],"victimForm":["f"],"tags":["occult"]}
 {"id":"greeting.madness.any.00345","occasion":"greeting","feeling":"madness","stance":"*","text":"Ihr Name steht in einem Psalm, den es noch nicht gibt. Hast du die Schrift dabei?","victimKind":["place"],"victimForm":["f"],"tags":["religious","occult"]}
 {"id":"greeting.madness.any.00346","occasion":"greeting","feeling":"madness","stance":"*","text":"Er ruft dich, wie mich der Regen ruft. Tauch die Füße ein!","victimKind":["place"],"victimForm":["m"],"tags":["occult"]}
 {"id":"greeting.madness.any.00347","occasion":"greeting","feeling":"madness","stance":"*","text":"Ah, du bringst ihm den Wind zurück. Wo ist der andere?","victimKind":["place"],"victimForm":["m"],"tags":["occult"]}
@@ -385,7 +385,7 @@
 {"id":"greeting.madness.any.00390","occasion":"greeting","feeling":"madness","stance":"*","text":"Komm her, mein rechter Stiefel zeigt mit der Spitze auf die verdammte Schandtat!","temperament":["hard"],"victimKind":["place"],"tags":["crude","occult"]}
 {"id":"greeting.madness.any.00391","occasion":"greeting","feeling":"madness","stance":"*","text":"Der Fleck hat sich noch in den Schlaf geweint. Geh du ganz sacht beim Grüßen!","temperament":["soft"],"victimKind":["place"],"tags":["occult"]}
 {"id":"greeting.madness.any.00392","occasion":"greeting","feeling":"madness","stance":"*","text":"Willkommen am Tage nach der Zeit. Du bist nur scheinbar zu spät gekommen.","temperament":["cold"],"victimKind":["place"],"tags":["occult"]}
-{"id":"greeting.madness.any.00393","occasion":"greeting","feeling":"madness","stance":"*","text":"Hast du den Himmel gefragt, was er für die Rückgabe des Ortes haben will? Handeln lohnt sich!","temperament":["sly"],"victimKind":["place"],"tags":["occult"]}
+{"id":"greeting.madness.any.00393","occasion":"greeting","feeling":"madness","stance":"*","text":"Hast du den Himmel gefragt, was er für die Rückgabe des Ortes haben will? Handeln lohnt sich!","temperament":["sly"],"victimKind":["place"],"tags":["money","occult"]}
 {"id":"greeting.madness.any.00394","occasion":"greeting","feeling":"madness","stance":"*","text":"Der Weg weicht dir aus, wenn ich dich nicht vorher in den Arm nehme. Darf ich?","temperament":["mad"],"victimKind":["place"],"tags":["occult"]}
 {"id":"greeting.madness.any.00395","occasion":"greeting","feeling":"madness","stance":"*","text":"Pst, der Frevel schläft. Wer ihn weckt, muss ihn füttern.","victimKind":["place"],"tags":["occult"]}
 {"id":"greeting.madness.any.00396","occasion":"greeting","feeling":"madness","stance":"*","text":"Sperr die dämliche Tür ab, die spricht!","temperament":["hard"],"victimKind":["human"],"tags":["occult"]}
@@ -652,7 +652,7 @@
 {"id":"greeting.madness.any.00657","occasion":"greeting","feeling":"madness","stance":"*","text":"Das ist dein Stuhl, der hat eben gebellt.","tags":["sitting","occult"]}
 {"id":"greeting.madness.any.00658","occasion":"greeting","feeling":"madness","stance":"*","text":"Wohin ich dich setz, da wächst gleich Moos.","tags":["sitting","occult"]}
 {"id":"greeting.madness.any.00659","occasion":"greeting","feeling":"madness","stance":"*","text":"Komm an den Tisch. Wer zuerst sitzt, kriegt sein Gesicht zurück.","tags":["sitting","occult"]}
-{"id":"greeting.madness.any.00660","occasion":"greeting","feeling":"madness","stance":"*","text":"Die Bank rutscht vor dir weg? Dann hat sie dich erkannt.","tags":["sitting","occult"]}
+{"id":"greeting.madness.any.00660","occasion":"greeting","feeling":"madness","stance":"*","text":"Setz dich! Die Bank rutscht vor dir weg? Dann hat sie dich erkannt.","tags":["sitting","occult"]}
 {"id":"greeting.madness.any.00661","occasion":"greeting","feeling":"madness","stance":"*","text":"Grüß den Engel hinter dir auch von mir.","tags":["religious","occult"]}
 {"id":"greeting.madness.any.00662","occasion":"greeting","feeling":"madness","stance":"*","text":"Mit dir hab ich gerechnet, mit den vielen Fingern nicht.","tags":["occult"]}
 {"id":"greeting.madness.any.00663","occasion":"greeting","feeling":"madness","stance":"*","text":"Leih mir deinen Namen für den Willkommensgruß.","tags":["occult"]}

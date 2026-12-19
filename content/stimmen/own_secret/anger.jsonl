@@ -48,7 +48,7 @@
 {"id":"own_secret.anger.lie.00008","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Mich beim Lügen erwischt? Hast du nicht!"}
 {"id":"own_secret.anger.lie.00009","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Streich den Mist, ich rede offen!"}
 {"id":"own_secret.anger.lie.00010","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Alles falsch, und sag mal, brütet ihr da noch mehr aus?"}
-{"id":"own_secret.anger.lie.00011","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Ich hab dir nichts verheimlicht, du kannst dir die Ohren waschen, wenn’s hilft!"}
+{"id":"own_secret.anger.lie.00011","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Ich hab dir nichts verheimlicht, du kannst dir die Ohren waschen, wenn’s hilft!","temperament":["hard"]}
 {"id":"own_secret.anger.lie.00012","occasion":"own_secret","feeling":"anger","stance":"lie","text":"So ein Quatsch! Sogar in meinen Taschen kann jeder wühlen, und du redest von Heimlichkeiten!"}
 {"id":"own_secret.anger.lie.00013","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Hab ich mit meinem eigenen Dreck nicht genug zu tun? Das ist nicht meiner!","tags":["crude"]}
 {"id":"own_secret.anger.lie.00014","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Wenn ich’s noch klarer ausspreche, muss ich dir jeden Buchstaben einzeln auf die Stirn malen. Das ist nicht wahr!"}
@@ -122,7 +122,7 @@
 {"id":"own_secret.anger.refuse.00002","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Für wen hältst du dich? Abtreten!"}
 {"id":"own_secret.anger.refuse.00003","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Bei mir wird nicht gestochert, du Strohkopf!"}
 {"id":"own_secret.anger.refuse.00004","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Gib Ruhe mit dem Gefrage!"}
-{"id":"own_secret.anger.refuse.00005","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Nichts für deine dreckigen Ohren!"}
+{"id":"own_secret.anger.refuse.00005","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Nichts für deine dreckigen Ohren!","temperament":["hard"]}
 {"id":"own_secret.anger.refuse.00006","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Lass ab von mir, zum Henker!"}
 {"id":"own_secret.anger.refuse.00007","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Steck dir die Frage sonst wohin, Schnüffler!","tags":["crude"]}
 {"id":"own_secret.anger.refuse.00008","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Ich denk ja nicht im Traum dran!"}
@@ -156,7 +156,7 @@
 {"id":"own_secret.anger.refuse.00036","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Kein Futter für dein Geschwätz mehr. Raus aus meiner Luft!","tags":["gossip"]}
 {"id":"own_secret.anger.refuse.00037","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Du kannst mir den Himmel versprechen, von mir kriegst du nichts für dein Buch!","tags":["religious"]}
 {"id":"own_secret.anger.refuse.00038","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Ich beicht dir nicht in deinen schäbigen Bieratem rein!","tags":["religious","drink"]}
-{"id":"own_secret.anger.refuse.00039","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Nein, {Anrede}! Du bist der Tür jetzt näher, als du glaubst!","tags":["threat"]}
+{"id":"own_secret.anger.refuse.00039","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Nein! Du bist der Tür jetzt näher, als du glaubst!","tags":["threat"]}
 {"id":"own_secret.anger.refuse.00040","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Wenn ich dir was zu sagen hab, tu ich’s! Mach dich so lang dünn!"}
 {"id":"own_secret.anger.deflect.00001","occasion":"own_secret","feeling":"anger","stance":"deflect","text":"Du und deine Heimlichtuerei! Erzähl doch mal!"}
 {"id":"own_secret.anger.deflect.00002","occasion":"own_secret","feeling":"anger","stance":"deflect","text":"Scher dich zu {Verdaechtiger}, wenn du was riechst!"}
@@ -237,7 +237,7 @@
 {"id":"own_secret.anger.feign.00037","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Die halben Wörter schluckst du mit dem Brot! Spuck’s aus, ich will wissen, was ich verberge!","tags":["food"]}
 {"id":"own_secret.anger.feign.00038","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Hör auf, so im Glas rumzublasen! Ich hör bloß „mein Geheimnis“ und das kann alles sein!","tags":["drink"]}
 {"id":"own_secret.anger.feign.00039","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Willst du’s damit bis in die Zeitung schaffen? Bis jetzt hab ich nur meinen Namen und viel Gequatsche verstanden!","tags":["gossip"]}
-{"id":"own_secret.anger.feign.00040","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Ich hab die Ohren weit genug offen! Was meinst du mit dem Gerede von mir?","tags":["gossip"]}
+{"id":"own_secret.anger.feign.00040","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Ich hab die Ohren weit genug offen! Was meinst du mit dem Gerede von mir?","tags":["gossip"],"temperament":["hard"]}
 {"id":"own_secret.anger.truth.00041","occasion":"own_secret","feeling":"anger","stance":"truth","text":"Ja, zum Donnerwetter!"}
 {"id":"own_secret.anger.truth.00042","occasion":"own_secret","feeling":"anger","stance":"truth","text":"Stimmt. Und jetzt schnauz mich an!","temperament":["hard"]}
 {"id":"own_secret.anger.truth.00043","occasion":"own_secret","feeling":"anger","stance":"truth","text":"Was glotzt du? Ich sag doch ja!"}
@@ -321,7 +321,7 @@
 {"id":"own_secret.anger.lie.00066","occasion":"own_secret","feeling":"anger","stance":"lie","text":"So wahr ich Brot ess, das ist falsch!","tags":["food"]}
 {"id":"own_secret.anger.lie.00067","occasion":"own_secret","feeling":"anger","stance":"lie","text":"In meinem Alter soll ich mit Lügen anfangen? Niemals!","tags":["old"]}
 {"id":"own_secret.anger.lie.00068","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Kein einziger Punkt stimmt. Was fällt dir ein?","temperament":["cold"]}
-{"id":"own_secret.anger.lie.00069","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Gott weiß, ich hab ein blankes Gewissen, du Lästerer!","tags":["religious"]}
+{"id":"own_secret.anger.lie.00069","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Gott weiß, ich hab ein blankes Gewissen! Behaupt das erst mal von dir!","tags":["religious"]}
 {"id":"own_secret.anger.lie.00070","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Ich lass mich von so einem Gerücht nicht beschmutzen!","tags":["gossip"]}
 {"id":"own_secret.anger.lie.00071","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Da hat einer gelogen, bis der Kessel platzt!"}
 {"id":"own_secret.anger.lie.00072","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Keine Heimlichkeiten hier! Pack dein Büchlein ein!","temperament":["hard"]}
@@ -377,7 +377,7 @@
 {"id":"own_secret.anger.evade.00067","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Keinen Hering kriegt man mehr ohne Gestank!","tags":["food"]}
 {"id":"own_secret.anger.evade.00068","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Man klopft, ehe man eintritt. Merk dir das.","temperament":["cold"]}
 {"id":"own_secret.anger.evade.00069","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Wer zahlt mir das Trockenlegen der Schuhe?","tags":["money"]}
-{"id":"own_secret.anger.evade.00070","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Schöne Schrift. Kriegt der Saukopf da auch Ohren?","temperament":["sly"]}
+{"id":"own_secret.anger.evade.00070","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Schöne Schrift. Kriegt der Saukopf da auch noch Borsten?","temperament":["sly"],"tags":["crude"]}
 {"id":"own_secret.anger.evade.00071","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Wirt müsste man sein! Für Pisse Geld verlangen!","tags":["crude","money","drink"]}
 {"id":"own_secret.anger.evade.00072","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Früher hat man wenigstens den Hut gezogen!","tags":["old"]}
 {"id":"own_secret.anger.evade.00073","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Wie oft soll ich den Eimer noch flicken?"}
@@ -430,7 +430,7 @@
 {"id":"own_secret.anger.refuse.00065","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Such dir anderen Klatsch, verdammt!","tags":["crude","gossip"]}
 {"id":"own_secret.anger.refuse.00066","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Dein Recht zu fragen endet hier.","temperament":["cold"]}
 {"id":"own_secret.anger.refuse.00067","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Lass meinen Kram meinen Kram sein!"}
-{"id":"own_secret.anger.refuse.00068","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Versink mit deiner Fragerei im Moor!","tags":["moor"]}
+{"id":"own_secret.anger.refuse.00068","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Versink mit deiner Fragerei im Moor!","tags":["moor"],"temperament":["hard","mad"]}
 {"id":"own_secret.anger.refuse.00069","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Kein Wort, du Zecke!","temperament":["hard"]}
 {"id":"own_secret.anger.refuse.00070","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Nein, zum Kuckuck noch mal!"}
 {"id":"own_secret.anger.refuse.00071","occasion":"own_secret","feeling":"anger","stance":"refuse","text":"Beiß ins Brot und schweig mit!","tags":["food"]}
@@ -676,7 +676,7 @@
 {"id":"own_secret.anger.lie.00146","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Nichts hab ich dir verheimlicht! Mir ist zum Stampfen, wie wenig du mir glaubst!","temperament":["soft"]}
 {"id":"own_secret.anger.lie.00147","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Flunkern muss ich nicht, das besorgst du ausgezeichnet für uns beide!","temperament":["sly"]}
 {"id":"own_secret.anger.lie.00148","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Ich hab kein Geheimnis. So viel Verstand hätte ich dir zugetraut.","temperament":["cold"]}
-{"id":"own_secret.anger.lie.00149","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Das ist so falsch, dass ich mir die Ohren auskratzen könnt!"}
+{"id":"own_secret.anger.lie.00149","occasion":"own_secret","feeling":"anger","stance":"lie","text":"So falsch ist das, mir dreht sich jedes Mal der Magen um, wenn du davon anfängst!"}
 {"id":"own_secret.anger.lie.00150","occasion":"own_secret","feeling":"anger","stance":"lie","text":"Mit so ’ner Lüge beleidigst du ja noch meine dreckigen Stiefel!","temperament":["hard"]}
 {"id":"own_secret.anger.evade.00096","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Mir geht’s mehr drum, welcher Ochse den Kohlenkasten leer stehen lässt!","tags":["food"]}
 {"id":"own_secret.anger.evade.00097","occasion":"own_secret","feeling":"anger","stance":"evade","text":"Weg da, ich seh den Kessel nicht vor lauter Nase!","temperament":["hard"]}
@@ -885,7 +885,7 @@
 {"id":"own_secret.anger.feign.00135","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Hältst du mich für so alt, dass ich mich selber nicht mehr kenn? Wovon redest du?","tags":["old"]}
 {"id":"own_secret.anger.feign.00136","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Das glaub ich dir erst, wenn ich’s kapiere. Jetzt tu endlich was dafür!","temperament":["soft"]}
 {"id":"own_secret.anger.feign.00137","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Du hältst mein Geheimnis ja noch besser geheim als ich! Welches ist’s?","temperament":["sly"]}
-{"id":"own_secret.anger.feign.00138","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Ich hör bloß mein eigenes Blut in den Ohren, weil du so umständlich fragst!"}
+{"id":"own_secret.anger.feign.00138","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Ich hör bloß mein eigenes Blut in den Ohren, weil du so umständlich fragst!","temperament":["hard"]}
 {"id":"own_secret.anger.feign.00139","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Wie lange soll ich mich noch mit deinem Kauderwelsch befassen?","temperament":["cold"]}
 {"id":"own_secret.anger.feign.00140","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Sakrament, gib dem ganzen Blödsinn doch einen Namen!","temperament":["hard"],"tags":["religious"]}
 {"id":"own_secret.anger.feign.00141","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Was hätte ich dir wann verraten sollen, du Schlaumeier?"}
@@ -1763,7 +1763,7 @@
 {"id":"own_secret.anger.feign.00293","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Das haben wir noch nicht durchgenommen, du Nase!","tags":["child"]}
 {"id":"own_secret.anger.feign.00294","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Wo soll ich denn so was herhaben?","tags":["child"]}
 {"id":"own_secret.anger.feign.00295","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Ich soll alles wissen und du brauchst nur fragen!","tags":["child"]}
-{"id":"own_secret.anger.feign.00296","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Du kaust doch deine halbe Frage, willst du meine alten Ohren foppen?","tags":["old"]}
+{"id":"own_secret.anger.feign.00296","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Du kaust doch deine halbe Frage, willst du mich mit meinem alten Hörrohr foppen?","tags":["old"]}
 {"id":"own_secret.anger.feign.00297","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Was, was? Ich hab mein Gedächtnis nicht im Stock!","tags":["old"]}
 {"id":"own_secret.anger.feign.00298","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Sag’s wie ein Christenmensch! Ich kenn deine neuen Wörter nicht!","tags":["old","religious"]}
 {"id":"own_secret.anger.feign.00299","occasion":"own_secret","feeling":"anger","stance":"feign","text":"Und welches Jahrzehnt von mir meinst du? Himmel noch mal!","tags":["old"]}

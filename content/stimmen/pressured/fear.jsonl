@@ -15,7 +15,7 @@
 {"id":"pressured.fear.confess.00015","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich hab dem Herrn was versprochen, wenn mir noch einer eine Möglichkeit zum Gestehen gibt. Du bist das jetzt. Bleib bis zum Ende.","tags":["religious"]}
 {"id":"pressured.fear.confess.00016","occasion":"pressured","feeling":"fear","stance":"confess","text":"Mit der Wahrheit ist das so eine Sache, {Anrede}. Wenn ich jetzt ja sage, wer hält die Tür für mich zu? Ja!"}
 {"id":"pressured.fear.confess.00017","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich hab das im Bett mal geübt, das Geständnis. In die Decke rein ging’s besser. Ja, es stimmt."}
-{"id":"pressured.fear.confess.00018","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich sorge mich bloß, wie schnell die Leute beim Reden die Ohren spitzen. Lass mich dir’s direkt ins Ohr gestehen.","tags":["gossip"]}
+{"id":"pressured.fear.confess.00018","occasion":"pressured","feeling":"fear","stance":"confess","text":"Mir graust davor, wie schnell die Leute’s weitersagen. Kann ich’s dir nicht schriftlich gestehen, so klein es geht?","tags":["gossip"]}
 {"id":"pressured.fear.confess.00019","occasion":"pressured","feeling":"fear","stance":"confess","text":"Da ist die Wahrheit. Versteck den Zettel unter der Tasse, und wenn {Zeuge} vorbeikommt, red übers Wetter!"}
 {"id":"pressured.fear.confess.00020","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich hör noch, wie glatt ich gelogen hab. Jetzt, wo ich alles zugeb, schlottert mir das Kinn."}
 {"id":"pressured.fear.confess.00021","occasion":"pressured","feeling":"fear","stance":"confess","text":"Verdammt, ja! Fass mich nicht von hinten an!","temperament":["hard"],"tags":["crude"]}
@@ -39,14 +39,14 @@
 {"id":"pressured.fear.confess.00039","occasion":"pressured","feeling":"fear","stance":"confess","text":"Wenn {Zeuge} fragt, ich hab einen Anfall gehabt, verstanden? So, und jetzt darfst du wissen, wie’s gewesen ist."}
 {"id":"pressured.fear.confess.00040","occasion":"pressured","feeling":"fear","stance":"confess","text":"Es stimmt. Wie lang dauert’s, bis einer die Tür eintritt, wenn du so was in der Tasche trägst?"}
 {"id":"pressured.fear.rage.00001","occasion":"pressured","feeling":"fear","stance":"rage","text":"Hörst du, wie mein Atem pfeift? Aufhören!"}
-{"id":"pressured.fear.rage.00002","occasion":"pressured","feeling":"fear","stance":"rage","text":"Du bringst mich noch um mit der Fragerei!"}
+{"id":"pressured.fear.rage.00002","occasion":"pressured","feeling":"fear","stance":"rage","text":"Du bringst mich noch um mit der Fragerei!","temperament":["soft"]}
 {"id":"pressured.fear.rage.00003","occasion":"pressured","feeling":"fear","stance":"rage","text":"Wer steht da draußen und hört uns zu, verdammt?","tags":["crude"]}
 {"id":"pressured.fear.rage.00004","occasion":"pressured","feeling":"fear","stance":"rage","text":"Nein, nicht die Tür zu!"}
 {"id":"pressured.fear.rage.00005","occasion":"pressured","feeling":"fear","stance":"rage","text":"Droh mir gefälligst aus der Ferne!"}
 {"id":"pressured.fear.rage.00006","occasion":"pressured","feeling":"fear","stance":"rage","text":"Wer hat das {Zeuge} erlaubt? Wer?"}
 {"id":"pressured.fear.rage.00007","occasion":"pressured","feeling":"fear","stance":"rage","text":"Mach die Stimme leiser! Du lässt die Scheiben zittern!"}
 {"id":"pressured.fear.rage.00008","occasion":"pressured","feeling":"fear","stance":"rage","text":"Mir den Hals abschnüren, was? Versuch’s nur!"}
-{"id":"pressured.fear.rage.00009","occasion":"pressured","feeling":"fear","stance":"rage","text":"So weit bist du schon, dass du mir das Blut in den Ohren kochst!"}
+{"id":"pressured.fear.rage.00009","occasion":"pressured","feeling":"fear","stance":"rage","text":"Jetzt treibst du’s so weit, dass mir das Blut in den Schläfen kocht!"}
 {"id":"pressured.fear.rage.00010","occasion":"pressured","feeling":"fear","stance":"rage","text":"Zurück! Mensch, ich seh’s doch schon!"}
 {"id":"pressured.fear.rage.00011","occasion":"pressured","feeling":"fear","stance":"rage","text":"Warte, bis ich die Hände wieder ruhig halten kann! Dann schreib ich dir einen Brief, den sie bei der Wache vorlesen sollen!"}
 {"id":"pressured.fear.rage.00012","occasion":"pressured","feeling":"fear","stance":"rage","text":"Ausgerechnet {Zeuge}! Sag mal, willst du mich hier eingeschlossen haben, bis ich selber an den Fenstern hochgeh?"}
@@ -414,7 +414,7 @@
 {"id":"pressured.fear.attack.00049","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir zittern die Hände. Ich tu’s trotzdem!","temperament":["soft"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00050","occasion":"pressured","feeling":"fear","stance":"attack","text":"Niemand darf’s wissen. Du verstehst doch, was das heißt?","temperament":["sly"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00051","occasion":"pressured","feeling":"fear","stance":"attack","text":"Tu mir nichts, dann tu ich dir auch nichts!","tags":["threat"]}
-{"id":"pressured.fear.attack.00052","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ich hab keine Wahl, {Anrede}! Sieh dich vor!","tags":["threat"]}
+{"id":"pressured.fear.attack.00052","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ich hab keine Wahl! Sieh dich vor!","tags":["threat"]}
 {"id":"pressured.fear.attack.00053","occasion":"pressured","feeling":"fear","stance":"attack","text":"Dein Schweigen muss ich mir sichern. Sofort.","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00054","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir ist kalt wie im Moor! Halt dich fern!","tags":["threat","moor"]}
 {"id":"pressured.fear.attack.00055","occasion":"pressured","feeling":"fear","stance":"attack","text":"Wer mich so in die Enge treibt, kriegt’s zurück!","temperament":["hard"],"tags":["threat"]}
@@ -450,7 +450,7 @@
 {"id":"pressured.fear.attack.00085","occasion":"pressured","feeling":"fear","stance":"attack","text":"Du hast mich erschreckt. Ich werde entsprechend antworten.","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00086","occasion":"pressured","feeling":"fear","stance":"attack","text":"Hilf mir raus oder nimm dich in Acht!","tags":["threat"]}
 {"id":"pressured.fear.attack.00087","occasion":"pressured","feeling":"fear","stance":"attack","text":"Dir klopft gleich das Herz wie mir. Warte!","temperament":["sly"],"tags":["threat"]}
-{"id":"pressured.fear.attack.00088","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir graut davor, {Anrede}. Es geht nicht anders.","temperament":["soft"],"tags":["threat"]}
+{"id":"pressured.fear.attack.00088","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir graut davor. Es geht nicht anders.","temperament":["soft"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00089","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mach mich nicht so fertig! Ich hau sonst um mich!","temperament":["hard"],"tags":["threat","violence"]}
 {"id":"pressured.fear.attack.00090","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ich bin noch nicht verloren! Keinen Schritt weiter!","tags":["threat"]}
 {"id":"pressured.fear.attack.00091","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mich jagst du nicht mehr, auch wenn ich alt bin!","tags":["old","threat"]}
@@ -619,7 +619,7 @@
 {"id":"pressured.fear.confess.00144","occasion":"pressured","feeling":"fear","stance":"confess","text":"Stimmt. Dürfte ich mit {Zeuge} sprechen, ehe du mich hier verlässt? Es eilt.","temperament":["cold"]}
 {"id":"pressured.fear.confess.00145","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ja! Kannst du meine Hand halten, bis ich wieder ordentlich Luft krieg?","tags":["child"]}
 {"id":"pressured.fear.confess.00146","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich geb dir in jedem verdammten Punkt recht. Da zeig mir jetzt einen Ausweg!","temperament":["sly"],"tags":["crude"]}
-{"id":"pressured.fear.confess.00147","occasion":"pressured","feeling":"fear","stance":"confess","text":"Gott, ich hab’s gesagt. Jetzt hör ich die Nachbarn schon rennen!","temperament":["soft"],"tags":["religious"]}
+{"id":"pressured.fear.confess.00147","occasion":"pressured","feeling":"fear","stance":"confess","text":"O Herr, ich hab’s gesagt. Jetzt hör ich die Nachbarn schon rennen!","temperament":["soft"],"tags":["religious"]}
 {"id":"pressured.fear.confess.00148","occasion":"pressured","feeling":"fear","stance":"confess","text":"Wahr, zum Teufel! Mir ist, als würd ich hier gleich absaufen!","temperament":["hard"]}
 {"id":"pressured.fear.confess.00149","occasion":"pressured","feeling":"fear","stance":"confess","text":"Was {Zeuge} sagt, stimmt schon. Kann man sich im Alter überhaupt noch davon erholen?","tags":["old"]}
 {"id":"pressured.fear.confess.00150","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich lass dir die Wahrheit. Lass du mir die Tür ein Stück offen, bitte!"}
@@ -739,14 +739,14 @@
 {"id":"pressured.fear.attack.00099","occasion":"pressured","feeling":"fear","stance":"attack","text":"Deine Nähe macht mir zu schaffen. Entschuldige, ich brauch Platz!","temperament":["cold"]}
 {"id":"pressured.fear.attack.00100","occasion":"pressured","feeling":"fear","stance":"attack","text":"Lang nicht nach mir, wenn dir deine Hände lieb sind!","tags":["threat"]}
 {"id":"pressured.fear.attack.00101","occasion":"pressured","feeling":"fear","stance":"attack","text":"Stell dich nicht zwischen mich und den Herrgott, ich seh nichts mehr!","tags":["religious"]}
-{"id":"pressured.fear.attack.00102","occasion":"pressured","feeling":"fear","stance":"attack","text":"Glaub einer zitternden Hand kein Wort, {Anrede}. Schon gar nicht meiner!","temperament":["sly"]}
+{"id":"pressured.fear.attack.00102","occasion":"pressured","feeling":"fear","stance":"attack","text":"Auf meine Hände würd ich mich nicht verlassen! Guck, wie die zittern!","temperament":["sly"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00103","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ich hab dich gewarnt, ich kann so nicht lang stillhalten!"}
 {"id":"pressured.fear.attack.00104","occasion":"pressured","feeling":"fear","stance":"attack","text":"Geh weg von mir, ich hör schon {Zeuge} von dir erzählen!","tags":["gossip"]}
 {"id":"pressured.fear.attack.00105","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir wird schwarz, und wenn’s einem alten Menschen schwarz wird … aus dem Weg!","tags":["old"]}
 {"id":"pressured.fear.attack.00106","occasion":"pressured","feeling":"fear","stance":"attack","text":"Aus lauter Schiss hau ich dir gleich die Tür vor den Kopf!","temperament":["hard"],"tags":["threat","violence"]}
 {"id":"pressured.fear.attack.00107","occasion":"pressured","feeling":"fear","stance":"attack","text":"Nicht noch einen Schritt! Ich weiß, wie man sich Platz macht!","tags":["threat"]}
 {"id":"pressured.fear.attack.00108","occasion":"pressured","feeling":"fear","stance":"attack","text":"Verzeih, ich muss an dir vorbei, mir bleibt das Herz stehen!","temperament":["soft"]}
-{"id":"pressured.fear.attack.00109","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir kommt’s hoch, {Anrede}, alles auf einmal! Bleib dort drüben!"}
+{"id":"pressured.fear.attack.00109","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir kommt’s hoch, alles auf einmal! Bleib dort drüben!"}
 {"id":"pressured.fear.attack.00110","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ich brauche den Weg ins Freie. Du versperrst ihn mir, zum letzten Mal!","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00111","occasion":"pressured","feeling":"fear","stance":"attack","text":"Wie ein Vieh in die Ecke gejagt! Was soll ich denn tun als mich wehren!","temperament":["hard"]}
 {"id":"pressured.fear.attack.00112","occasion":"pressured","feeling":"fear","stance":"attack","text":"Herr, hilf mir, ich schlage um mich, wenn ich nicht bald Luft kriege!","tags":["threat","religious","violence"]}
@@ -760,14 +760,14 @@
 {"id":"pressured.fear.attack.00120","occasion":"pressured","feeling":"fear","stance":"attack","text":"Herr, sieh einmal durch mich durch. Ich will doch nur heil nach Hause!","tags":["religious"]}
 {"id":"pressured.fear.attack.00121","occasion":"pressured","feeling":"fear","stance":"attack","text":"Wenn du mich festhältst, halt ich fester!","tags":["threat"]}
 {"id":"pressured.fear.attack.00122","occasion":"pressured","feeling":"fear","stance":"attack","text":"Lass mich nicht in der Ecke, da werd ich immer ganz anders!","temperament":["soft"]}
-{"id":"pressured.fear.attack.00123","occasion":"pressured","feeling":"fear","stance":"attack","text":"Den Fuß zurück, {Anrede}. Mein Kopf funktioniert grad nicht gut mit Hindernissen.","temperament":["sly"]}
+{"id":"pressured.fear.attack.00123","occasion":"pressured","feeling":"fear","stance":"attack","text":"Zieh den Fuß zurück! Was mich so in die Enge treibt, räum ich weg!","temperament":["sly"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00124","occasion":"pressured","feeling":"fear","stance":"attack","text":"Was muss {Zeuge} davon halten, wenn ich mich so … nein! Bleib weg!","tags":["gossip"]}
 {"id":"pressured.fear.attack.00125","occasion":"pressured","feeling":"fear","stance":"attack","text":"Du hetzt mich, bis ich kaum noch atmen kann. Die Folgen trägst du selbst!","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00126","occasion":"pressured","feeling":"fear","stance":"attack","text":"Das Herz springt vor, jetzt kann ich nur noch hinterher!"}
 {"id":"pressured.fear.attack.00127","occasion":"pressured","feeling":"fear","stance":"attack","text":"Wenn ich schon falle, reiß ich dich mit runter!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00128","occasion":"pressured","feeling":"fear","stance":"attack","text":"Nicht mit Absicht, es ist nicht mit Absicht! Ich brauch Platz!","temperament":["soft"]}
 {"id":"pressured.fear.attack.00129","occasion":"pressured","feeling":"fear","stance":"attack","text":"Du lässt mir offenbar nur diese Möglichkeit. Ich wollte nicht, dass es so weit kommt!","temperament":["cold"]}
-{"id":"pressured.fear.attack.00130","occasion":"pressured","feeling":"fear","stance":"attack","text":"Meine Hände gehen vor mir los, {Anrede}! Rette sich, wer kann!"}
+{"id":"pressured.fear.attack.00130","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir kommt alles ins Rutschen! Geh weg, du kriegst es ab!","tags":["threat"]}
 {"id":"pressured.fear.attack.00131","occasion":"pressured","feeling":"fear","stance":"attack","text":"Aus! Stell mich nie wieder so, dass ich nicht nach hinten kann!","temperament":["hard"]}
 {"id":"pressured.fear.attack.00132","occasion":"pressured","feeling":"fear","stance":"attack","text":"Bewahr uns der Himmel vor dem, was ich tu, wenn mir so ist!","tags":["religious"]}
 {"id":"pressured.fear.attack.00133","occasion":"pressured","feeling":"fear","stance":"attack","text":"Einmal noch so dicht vor mein Gesicht und du lernst mich kennen!","tags":["threat"]}
@@ -783,10 +783,10 @@
 {"id":"pressured.fear.attack.00143","occasion":"pressured","feeling":"fear","stance":"attack","text":"Herr, denk an meine Not, wenn sie mich nachher bei dir anschwärzen!","tags":["religious"]}
 {"id":"pressured.fear.attack.00144","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ich muss dir den Mund zuhalten, sonst geht hier alles kaputt!","tags":["threat"]}
 {"id":"pressured.fear.attack.00145","occasion":"pressured","feeling":"fear","stance":"attack","text":"Du kommst mir zu nahe. Den Preis für mein Herzklopfen zahlst du jetzt.","temperament":["cold"],"tags":["threat","money"]}
-{"id":"pressured.fear.attack.00146","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ach Gott, ich wusste doch, dass ich die Ruhe nicht halt! Fort mit dir!","temperament":["soft"],"tags":["religious"]}
+{"id":"pressured.fear.attack.00146","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ach, Herrgott, ich wusste doch, dass ich nicht ruhig bleiben kann! Fort mit dir!","temperament":["soft"],"tags":["threat","religious"]}
 {"id":"pressured.fear.attack.00147","occasion":"pressured","feeling":"fear","stance":"attack","text":"Meine Knie zittern, also nimm dich in Acht! Ich steh das nicht mehr durch!","temperament":["hard"]}
 {"id":"pressured.fear.attack.00148","occasion":"pressured","feeling":"fear","stance":"attack","text":"Die sagen jetzt alle, ich wär ein Vieh. Ich will bloß weg von dir!","tags":["gossip"]}
-{"id":"pressured.fear.attack.00149","occasion":"pressured","feeling":"fear","stance":"attack","text":"Die alten Knochen lass ich mir nicht eng machen! Zurück, {Anrede}, mir ist fast schwarz vor Augen!","tags":["old"]}
+{"id":"pressured.fear.attack.00149","occasion":"pressured","feeling":"fear","stance":"attack","text":"Weg von mir, ich seh fast nichts mehr! Meine alten Knochen lass ich dir nicht!","tags":["old","threat"]}
 {"id":"pressured.fear.attack.00150","occasion":"pressured","feeling":"fear","stance":"attack","text":"Mir zittert alles, und du wirst’s gleich am eigenen Leib merken!","tags":["threat"]}
 {"id":"pressured.fear.flee.00096","occasion":"pressured","feeling":"fear","stance":"flee","text":"Nicht die Stufen runter, da kann man mich hören! Wo noch, {Anrede}?"}
 {"id":"pressured.fear.flee.00097","occasion":"pressured","feeling":"fear","stance":"flee","text":"Lass mich im Dunkeln weg, sonst sehen sie doch, wo ich hinwill!","temperament":["soft"]}
@@ -1091,7 +1091,7 @@
 {"id":"pressured.fear.attack.00161","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ach, du musst mir zuliebe das hier nehmen!","temperament":["soft"]}
 {"id":"pressured.fear.attack.00162","occasion":"pressured","feeling":"fear","stance":"attack","text":"Lass es nicht fallen, ich zittere schon genug.","temperament":["soft"]}
 {"id":"pressured.fear.attack.00163","occasion":"pressured","feeling":"fear","stance":"attack","text":"Du machst mich ganz krank. Hier, nimm wenigstens!","temperament":["soft"]}
-{"id":"pressured.fear.attack.00164","occasion":"pressured","feeling":"fear","stance":"attack","text":"Nichts sagen, {Anrede}! Ich geb’s dir ja schon!","temperament":["soft"]}
+{"id":"pressured.fear.attack.00164","occasion":"pressured","feeling":"fear","stance":"attack","text":"Nimm das, ich fleh dich an! Du musst endlich still sein!","temperament":["soft"]}
 {"id":"pressured.fear.attack.00165","occasion":"pressured","feeling":"fear","stance":"attack","text":"Komm, ich hab da was, das macht uns beide ruhig.","temperament":["soft"]}
 {"id":"pressured.fear.attack.00166","occasion":"pressured","feeling":"fear","stance":"attack","text":"Tu mir nichts, ich mein’s doch gut! Da!","temperament":["soft"]}
 {"id":"pressured.fear.attack.00167","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ich muss dir was geben, ehe du redest!","temperament":["soft"]}
@@ -1100,7 +1100,7 @@
 {"id":"pressured.fear.attack.00170","occasion":"pressured","feeling":"fear","stance":"attack","text":"Oh, wie das Herz rast! Du nimmst es doch an?","temperament":["soft"]}
 {"id":"pressured.fear.attack.00171","occasion":"pressured","feeling":"fear","stance":"attack","text":"Du wirst keine Gelegenheit haben, davon zu berichten.","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00172","occasion":"pressured","feeling":"fear","stance":"attack","text":"Kein Wort. Du nimmst das jetzt und gehst.","temperament":["cold"]}
-{"id":"pressured.fear.attack.00173","occasion":"pressured","feeling":"fear","stance":"attack","text":"Dringend, {Anrede}! Nimm, was ich dir gebe!","temperament":["cold"]}
+{"id":"pressured.fear.attack.00173","occasion":"pressured","feeling":"fear","stance":"attack","text":"Es eilt! Nimm, was ich dir gebe, und halt mich aus der Sache raus!","temperament":["cold"]}
 {"id":"pressured.fear.attack.00174","occasion":"pressured","feeling":"fear","stance":"attack","text":"Dein Aufenthalt hier wird uns gefährlich. Ich beende ihn.","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00175","occasion":"pressured","feeling":"fear","stance":"attack","text":"Ich sorge dafür, dass du niemandem begegnest.","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.fear.attack.00176","occasion":"pressured","feeling":"fear","stance":"attack","text":"Sieh nicht hinter dich. Das hier eilt.","temperament":["cold"]}
@@ -1535,7 +1535,7 @@
 {"id":"pressured.fear.flee.00245","occasion":"pressured","feeling":"fear","stance":"flee","text":"Ich hol bloß was. Einen gehörigen Vorsprung, bevor du mich packst!","temperament":["sly"]}
 {"id":"pressured.fear.flee.00246","occasion":"pressured","feeling":"fear","stance":"flee","text":"Ein paar Schritte mit geschlossenen Augen, könntest du mir die schenken?","temperament":["sly"]}
 {"id":"pressured.fear.flee.00247","occasion":"pressured","feeling":"fear","stance":"flee","text":"Wenn sie dich fragen, ich bin dir nie begegnet. Hörst du? Nie!","temperament":["sly"]}
-{"id":"pressured.fear.flee.00248","occasion":"pressured","feeling":"fear","stance":"flee","text":"Halt dir die Ohren zu, die Tür wird quietschen!","temperament":["sly"]}
+{"id":"pressured.fear.flee.00248","occasion":"pressured","feeling":"fear","stance":"flee","text":"Nicht erschrecken, die Tür wird quietschen, wenn ich hinausschlüpfe! Du, die ist ja zu!","temperament":["sly"]}
 {"id":"pressured.fear.flee.00249","occasion":"pressured","feeling":"fear","stance":"flee","text":"Was willst du haben, wenn du mich fortlässt? Alles, meinetwegen!","temperament":["sly"]}
 {"id":"pressured.fear.flee.00250","occasion":"pressured","feeling":"fear","stance":"flee","text":"Wenn ich mich umdrehe, seh ich dich nicht mehr. Bitte spiel mit!","temperament":["sly"]}
 {"id":"pressured.fear.flee.00251","occasion":"pressured","feeling":"fear","stance":"flee","text":"Die Schritte kommen, die keinen Abdruck machen. Rasch!","temperament":["mad"],"tags":["occult"]}
@@ -1637,7 +1637,7 @@
 {"id":"pressured.fear.confess.00287","occasion":"pressured","feeling":"fear","stance":"confess","text":"Das ist meine Schuld! Jetzt frieren mir die Finger ein!"}
 {"id":"pressured.fear.confess.00288","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ja, so war’s, und jetzt versink ich!","tags":["moor"]}
 {"id":"pressured.fear.confess.00289","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ja, verdammt! Mach den Riegel vor, ich fleh dich an!","tags":["crude"]}
-{"id":"pressured.fear.confess.00290","occasion":"pressured","feeling":"fear","stance":"confess","text":"Was {Zeuge} sagt, stimmt! Ich spür den Puls in beiden Ohren!"}
+{"id":"pressured.fear.confess.00290","occasion":"pressured","feeling":"fear","stance":"confess","text":"Was {Zeuge} sagt, stimmt! Ich spür den Puls in beiden Ohren!","temperament":["soft"]}
 {"id":"pressured.fear.confess.00291","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich hab’s heimlich gemacht, ja. Bist du arg böse?","tags":["child"]}
 {"id":"pressured.fear.confess.00292","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich sag dir alles! Aber kannst du ganz leise schimpfen?","tags":["child"]}
 {"id":"pressured.fear.confess.00293","occasion":"pressured","feeling":"fear","stance":"confess","text":"Ich hab’s gemacht, bitte schick mich nicht zum Beichten!","tags":["child","religious"]}
@@ -1726,7 +1726,7 @@
 {"id":"pressured.fear.break_down.00296","occasion":"pressured","feeling":"fear","stance":"break_down","text":"An meinem Alter liegt’s nicht, vorhin hab ich noch fest gestanden!","tags":["old"]}
 {"id":"pressured.fear.break_down.00297","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Nun steh mir bei, Herr, ich kann mit den alten Beinen nicht mehr vor und zurück!","tags":["old","religious"]}
 {"id":"pressured.fear.break_down.00298","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Greift mir doch unter die Arme! Bricht man sich in meinem Alter was, dann war’s das!","tags":["old"]}
-{"id":"pressured.fear.break_down.00299","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Du kannst aufhören, ich hör dich bis ins Grab! Krieg ich die Finger je wieder aus den Ohren?","tags":["old"]}
+{"id":"pressured.fear.break_down.00299","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Du kannst aufhören, ich hör dich bis ins Grab! Meine alten Hände halten das Pochen im Kopf nicht aus!","tags":["old"]}
 {"id":"pressured.fear.break_down.00300","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Selbst die Haare, die mir längst fehlen, stehen mir zu Berg! Ich muss mich hinlegen!","tags":["old"]}
 {"id":"pressured.fear.break_down.00301","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Hör hin, es klopft jetzt im Bauch! Wie weit geht das noch runter?","temperament":["mad"]}
 {"id":"pressured.fear.break_down.00302","occasion":"pressured","feeling":"fear","stance":"break_down","text":"Halt die Luft an, sie saugen mir alles aus dem Leib!","temperament":["mad"]}

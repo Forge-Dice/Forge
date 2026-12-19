@@ -2,7 +2,7 @@
 {"id":"greeting.grief.any.00007","occasion":"greeting","feeling":"grief","stance":"*","text":"Warte draußen, bis ich die Haare aus den Augen hab. Die kleben so.","temperament":["soft"]}
 {"id":"greeting.grief.any.00008","occasion":"greeting","feeling":"grief","stance":"*","text":"Du bist früh genug für den Jammer, {Anrede}."}
 {"id":"greeting.grief.any.00009","occasion":"greeting","feeling":"grief","stance":"*","text":"Schließ die Tür, das zieht mir durch Mark und Bein heut."}
-{"id":"greeting.grief.any.00010","occasion":"greeting","feeling":"grief","stance":"*","text":"Da ist ein Stuhl. Bitte rück ihn woanders hin, nicht an den Tisch.","tags":["sitting"]}
+{"id":"greeting.grief.any.00010","occasion":"greeting","feeling":"grief","stance":"*","text":"Da steht dein Stuhl. Bitte rück ihn woanders hin, nicht an den Tisch.","tags":["sitting"]}
 {"id":"greeting.grief.any.00011","occasion":"greeting","feeling":"grief","stance":"*","text":"Willst du was sagen oder willst du mich bloß so hängen sehen?","temperament":["hard"]}
 {"id":"greeting.grief.any.00012","occasion":"greeting","feeling":"grief","stance":"*","text":"Wenn du zum Trösten da bist, kannst du gleich weiter. Mit dem Herrn bin ich auch nicht fertig geworden.","tags":["religious"]}
 {"id":"greeting.grief.any.00013","occasion":"greeting","feeling":"grief","stance":"*","text":"Eine Stimme ist mir nach dem Heulen noch geblieben. Musst nur näher ran."}
@@ -13,7 +13,7 @@
 {"id":"greeting.grief.any.00018","occasion":"greeting","feeling":"grief","stance":"*","text":"Du triffst es gut, ich hab den Gin noch nicht angerührt. Bloß die Flasche warm gehalten.","tags":["drink"]}
 {"id":"greeting.grief.any.00019","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich hab grad die Tücher ausgespült. Ein einziges ist noch trocken, reden wir nicht zu lang.","temperament":["soft"]}
 {"id":"greeting.grief.any.00020","occasion":"greeting","feeling":"grief","stance":"*","text":"Ist das deine Art, mit einer traurigen Nachricht über die Schwelle zu kommen?"}
-{"id":"greeting.grief.any.00021","occasion":"greeting","feeling":"grief","stance":"*","text":"Geh langsam, die alten Augen brauchen, bis sie einen erkennen, wenn sie so voll sind.","tags":["old"]}
+{"id":"greeting.grief.any.00021","occasion":"greeting","feeling":"grief","stance":"*","text":"Geh langsam, die alten Augen brauchen eine Weile, bis sie einen erkennen, wenn sie so voll sind.","tags":["old"]}
 {"id":"greeting.grief.any.00022","occasion":"greeting","feeling":"grief","stance":"*","text":"Schön, dass du so leise gekommen bist."}
 {"id":"greeting.grief.any.00023","occasion":"greeting","feeling":"grief","stance":"*","text":"Darf ich dich begrüßen, wie ich grad bin? Ich krieg den Mund nicht freundlicher."}
 {"id":"greeting.grief.any.00024","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, {Anrede}, sag mir bloß deinen Namen. Irgendeinen, der mir noch nicht wehtut.","temperament":["soft"]}
@@ -30,7 +30,7 @@
 {"id":"greeting.grief.any.00035","occasion":"greeting","feeling":"grief","stance":"*","text":"Eine Weile lang hätt ich für nichts aufgemacht. Heute ging’s wieder."}
 {"id":"greeting.grief.any.00036","occasion":"greeting","feeling":"grief","stance":"*","text":"Es geht um {Opfer}, ja? Die Leute halten den Hut jetzt alle so vor den Bauch.","victimKind":["human"]}
 {"id":"greeting.grief.any.00037","occasion":"greeting","feeling":"grief","stance":"*","text":"Hast du eine Frage zu {Opfer}, die ich auch mit Nicken beantworten könnte?","temperament":["soft"],"victimKind":["human"]}
-{"id":"greeting.grief.any.00038","occasion":"greeting","feeling":"grief","stance":"*","text":"Der Name auf deinem Blatt ist doch {Opfer}, ja? Ich bring ihn kaum über die Lippen.","victimKind":["human"]}
+{"id":"greeting.grief.any.00038","occasion":"greeting","feeling":"grief","stance":"*","text":"Der Name auf deinem Blatt ist doch {Opfer}, ja? Ich bring ihn kaum über die Lippen.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"greeting.grief.any.00039","occasion":"greeting","feeling":"grief","stance":"*","text":"Auch wegen einem Tier kannst du ruhig den Hut ziehen. Ich heul um so eins wie um die Leute.","victimKind":["animal"]}
 {"id":"greeting.grief.any.00040","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich bin froh, dass du wegen dem Tier kommst. Die wenigsten verstehen die Stille danach.","temperament":["soft"],"victimKind":["animal"]}
 {"id":"greeting.grief.any.00041","occasion":"greeting","feeling":"grief","stance":"*","text":"Frag mich wegen dem Stück, aber sag nicht „bloß“. Mir steckt’s bis hier.","victimKind":["object"]}
@@ -52,9 +52,9 @@
 {"id":"greeting.grief.any.00057","occasion":"greeting","feeling":"grief","stance":"*","text":"Du findest mich nicht in bester Verfassung.","temperament":["soft"]}
 {"id":"greeting.grief.any.00058","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, noch ein Hut, der runterkommt."}
 {"id":"greeting.grief.any.00059","occasion":"greeting","feeling":"grief","stance":"*","text":"Auf den Schemel, bitte. Der Sessel bleibt frei.","tags":["sitting"]}
-{"id":"greeting.grief.any.00060","occasion":"greeting","feeling":"grief","stance":"*","text":"Hast du gute Ohren für schlechte Tage?","temperament":["sly"]}
+{"id":"greeting.grief.any.00060","occasion":"greeting","feeling":"grief","stance":"*","text":"Du bist zum Zuhören da, wie? Ich hätt dir viel Elend anzubieten.","temperament":["sly"]}
 {"id":"greeting.grief.any.00061","occasion":"greeting","feeling":"grief","stance":"*","text":"Jetzt müsst ich dich irgendwie begrüßen …","temperament":["soft"]}
-{"id":"greeting.grief.any.00062","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer}? Ja, ich weiß schon."}
+{"id":"greeting.grief.any.00062","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer}? Ja, ich weiß schon.","victimKind":["animal"]}
 {"id":"greeting.grief.any.00063","occasion":"greeting","feeling":"grief","stance":"*","text":"Wird schon über meine roten Augen gesprochen?","tags":["gossip"]}
 {"id":"greeting.grief.any.00064","occasion":"greeting","feeling":"grief","stance":"*","text":"Keine Umstände. Das war’s mit der Höflichkeit.","temperament":["hard"]}
 {"id":"greeting.grief.any.00065","occasion":"greeting","feeling":"grief","stance":"*","text":"Kommst du zum Beten oder zum Bohren?","tags":["religious"]}
@@ -136,7 +136,7 @@
 {"id":"greeting.grief.any.00141","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer}, ja. Man kriegt schon beim Grüßen wieder den Hals zu.","victimKind":["animal"]}
 {"id":"greeting.grief.any.00142","occasion":"greeting","feeling":"grief","stance":"*","text":"Du bist zum Suchen da? Ich fürcht, das, was am meisten fehlt, findet man nirgends.","victimKind":["object"]}
 {"id":"greeting.grief.any.00143","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich hab dir schon mal ein Licht gemacht. Der leere Fleck macht mich sonst so elend.","temperament":["soft"],"victimKind":["object"]}
-{"id":"greeting.grief.any.00144","occasion":"greeting","feeling":"grief","stance":"*","text":"Jetzt kommt einer wegen dem Diebstahl, rufen sie. Als wär das was zum Freuen!","victimKind":["object"],"tags":["gossip"]}
+{"id":"greeting.grief.any.00144","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich hör sie auf der Straße rufen, als wär’s ein Fest, dass du dich um den Diebstahl kümmerst.","victimKind":["object"],"tags":["gossip"]}
 {"id":"greeting.grief.any.00145","occasion":"greeting","feeling":"grief","stance":"*","text":"Zu dem Stück für {Besitzer} kann ich dir was sagen, wenn du wartest, bis ich mich gefasst hab.","temperament":["cold"],"victimKind":["object"]}
 {"id":"greeting.grief.any.00146","occasion":"greeting","feeling":"grief","stance":"*","text":"Du willst es suchen? Willst du dich vorher ein bisschen wärmen? Mich friert’s ununterbrochen.","victimKind":["object"],"victimForm":["n"]}
 {"id":"greeting.grief.any.00147","occasion":"greeting","feeling":"grief","stance":"*","text":"Zu spät fürs Aufpassen, {Anrede}. Komm nur, du musst meinen alten Augen beim Suchen helfen.","victimKind":["object"],"tags":["old"]}
@@ -177,7 +177,7 @@
 {"id":"greeting.grief.any.00182","occasion":"greeting","feeling":"grief","stance":"*","text":"Sag mir gleich, ob es sie noch gibt.","temperament":["cold"],"victimKind":["object"],"victimForm":["pl"]}
 {"id":"greeting.grief.any.00183","occasion":"greeting","feeling":"grief","stance":"*","text":"Sie ist mir verleidet. Guten Tag.","temperament":["cold"],"victimKind":["place"],"victimForm":["f"]}
 {"id":"greeting.grief.any.00184","occasion":"greeting","feeling":"grief","stance":"*","text":"Dein Anliegen ist klar. Meiden wir ihn.","temperament":["cold"],"victimKind":["place"],"victimForm":["m"]}
-{"id":"greeting.grief.any.00185","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer} ist geschändet. Das weißt du ja wohl.","temperament":["cold"],"victimKind":["place"],"victimForm":["n"]}
+{"id":"greeting.grief.any.00185","occasion":"greeting","feeling":"grief","stance":"*","text":"{Opfer} ist geschändet. Ich kann {Besitzer} kaum noch ansehen. Komm schon rein.","temperament":["cold"],"victimKind":["place"],"victimForm":["n"]}
 {"id":"greeting.grief.any.00186","occasion":"greeting","feeling":"grief","stance":"*","text":"Du hast doch auch um sie geweint, {Anrede}?","temperament":["sly"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"greeting.grief.any.00187","occasion":"greeting","feeling":"grief","stance":"*","text":"Für ihn ziehst du den Hut, ja?","temperament":["sly"],"victimKind":["animal"],"victimForm":["m"]}
 {"id":"greeting.grief.any.00188","occasion":"greeting","feeling":"grief","stance":"*","text":"Zeig her, steht es wenigstens im Buch?","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"]}

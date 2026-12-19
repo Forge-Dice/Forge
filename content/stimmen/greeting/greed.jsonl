@@ -48,7 +48,7 @@
 {"id":"greeting.greed.any.00053","occasion":"greeting","feeling":"greed","stance":"*","text":"Herr, segne die Münzen, die du mir bringst!","tags":["religious","money"]}
 {"id":"greeting.greed.any.00054","occasion":"greeting","feeling":"greed","stance":"*","text":"Suppe, Auskunft oder beides zum Sonderpreis?","tags":["money","food"]}
 {"id":"greeting.greed.any.00055","occasion":"greeting","feeling":"greed","stance":"*","text":"Du willst also den Tratsch kaufen?","tags":["gossip","money"]}
-{"id":"greeting.greed.any.00056","occasion":"greeting","feeling":"greed","stance":"*","text":"{Opfer}? Das wird dich kosten.","tags":["money"]}
+{"id":"greeting.greed.any.00056","occasion":"greeting","feeling":"greed","stance":"*","text":"{Tat} hat dich wohl schon Geld gekostet. Jetzt erst komm ich!","tags":["money"]}
 {"id":"greeting.greed.any.00057","occasion":"greeting","feeling":"greed","stance":"*","text":"Wie viele Taschen hast du, {Anrede}?","tags":["money"]}
 {"id":"greeting.greed.any.00058","occasion":"greeting","feeling":"greed","stance":"*","text":"Den Mantel nehm ich schon als Anzahlung.","temperament":["sly"],"tags":["money"]}
 {"id":"greeting.greed.any.00059","occasion":"greeting","feeling":"greed","stance":"*","text":"Ein Glas zum Empfang, zahlst du gleich?","tags":["money","drink"]}
@@ -71,7 +71,7 @@
 {"id":"greeting.greed.any.00076","occasion":"greeting","feeling":"greed","stance":"*","text":"Setz dich zum Zählen, hier ist Platz.","tags":["money","sitting"]}
 {"id":"greeting.greed.any.00077","occasion":"greeting","feeling":"greed","stance":"*","text":"Für Dorfklatsch hast du gewiss was eingesteckt, hm?","tags":["gossip","money"]}
 {"id":"greeting.greed.any.00078","occasion":"greeting","feeling":"greed","stance":"*","text":"Guten Tag, wie viel bist du bevollmächtigt auszugeben?","tags":["money"]}
-{"id":"greeting.greed.any.00079","occasion":"greeting","feeling":"greed","stance":"*","text":"{Opfer}? Reden wir vom Finderlohn, hm?","tags":["money"]}
+{"id":"greeting.greed.any.00079","occasion":"greeting","feeling":"greed","stance":"*","text":"{Opfer}? Reden wir vom Finderlohn, hm?","tags":["money"],"victimKind":["object"],"victimForm":["pl"]}
 {"id":"greeting.greed.any.00080","occasion":"greeting","feeling":"greed","stance":"*","text":"Da kommt der Reichtum auf zwei Beinen!","temperament":["hard"],"tags":["money"]}
 {"id":"greeting.greed.any.00081","occasion":"greeting","feeling":"greed","stance":"*","text":"Erst die kleine Kollekte, dann reichen wir die Hand.","tags":["religious","money"]}
 {"id":"greeting.greed.any.00082","occasion":"greeting","feeling":"greed","stance":"*","text":"Schöne Hände. Voll Gold gefallen sie mir besser.","tags":["flirt","money"]}
@@ -91,7 +91,7 @@
 {"id":"greeting.greed.any.00096","occasion":"greeting","feeling":"greed","stance":"*","text":"Du bist heute mein reichster Besuch!","tags":["child"]}
 {"id":"greeting.greed.any.00097","occasion":"greeting","feeling":"greed","stance":"*","text":"Du kommst zu den Bedürftigen, halleluja!","tags":["religious","money"]}
 {"id":"greeting.greed.any.00098","occasion":"greeting","feeling":"greed","stance":"*","text":"Ein Tee zum Kennenlernen, nur zwei Pence.","tags":["money","food"]}
-{"id":"greeting.greed.any.00099","occasion":"greeting","feeling":"greed","stance":"*","text":"{Opfer}? Da kommst du auf den richtigen Preis!","tags":["money"]}
+{"id":"greeting.greed.any.00099","occasion":"greeting","feeling":"greed","stance":"*","text":"{Opfer} … Ein Glück, ich kenn den Preis für den Flecken, wenn du ein bisschen für die Auskunft übrig hast!","tags":["money"],"victimKind":["place"],"victimForm":["m"]}
 {"id":"greeting.greed.any.00100","occasion":"greeting","feeling":"greed","stance":"*","text":"Zeig mir erst den Beutel, dann dich, {Anrede}.","temperament":["sly"],"tags":["money"]}
 {"id":"greeting.greed.any.00101","occasion":"greeting","feeling":"greed","stance":"*","text":"Guten Tag, {Anrede}. Das Erste, was ich dir abnehme, ist die nasse Jacke, das Zweite wäre Silber.","tags":["money"]}
 {"id":"greeting.greed.any.00102","occasion":"greeting","feeling":"greed","stance":"*","text":"Du machst den Eingang ja noch schmaler mit den vollen Taschen. Kann man da helfen?","temperament":["sly"],"tags":["money"]}
@@ -325,7 +325,7 @@
 {"id":"greeting.greed.any.00330","occasion":"greeting","feeling":"greed","stance":"*","text":"Auf dein verdammtes „Guten Tag“ geb ich nichts! Reden wir vom Lohn fürs Suchen!","temperament":["hard"],"victimKind":["object"],"tags":["crude","money"]}
 {"id":"greeting.greed.any.00331","occasion":"greeting","feeling":"greed","stance":"*","text":"Ich kann dir das Essen richten und du könntest mir beim Bezahlen helfen, nicht wahr?","temperament":["soft"],"victimKind":["object"],"tags":["money","food"]}
 {"id":"greeting.greed.any.00332","occasion":"greeting","feeling":"greed","stance":"*","text":"Dein Interesse kostet mich Zeit. Wie sollen wir abrechnen?","temperament":["cold"],"victimKind":["object"],"tags":["money"]}
-{"id":"greeting.greed.any.00333","occasion":"greeting","feeling":"greed","stance":"*","text":"Für die Suche wirst du bezahlt, für gute Ohren bezahlst du. Sind wir einig?","temperament":["sly"],"victimKind":["object"],"tags":["money"]}
+{"id":"greeting.greed.any.00333","occasion":"greeting","feeling":"greed","stance":"*","text":"Für die Suche wirst du bezahlt, fürs Lauschen bezahlst du mich. Sind wir einig?","temperament":["sly"],"victimKind":["object"],"tags":["money"]}
 {"id":"greeting.greed.any.00334","occasion":"greeting","feeling":"greed","stance":"*","text":"Im Licht deiner Münzen sieht man die Spur der verlorenen Dinge. Zeig mal!","temperament":["mad"],"victimKind":["object"],"tags":["money"]}
 {"id":"greeting.greed.any.00335","occasion":"greeting","feeling":"greed","stance":"*","text":"Schön, dass du kommst. Behältst du den Fundlohn oder teilen wir?","victimKind":["object"],"tags":["money"]}
 {"id":"greeting.greed.any.00336","occasion":"greeting","feeling":"greed","stance":"*","text":"Wenn sie wieder ordentlich aussehen soll, werd ich bezahlt. Willkommen.","victimKind":["place"],"victimForm":["f"],"tags":["money"]}
@@ -391,7 +391,7 @@
 {"id":"greeting.greed.any.00396","occasion":"greeting","feeling":"greed","stance":"*","text":"Erst deine Hand und dann was drin!","temperament":["hard"],"victimKind":["human"],"tags":["money"]}
 {"id":"greeting.greed.any.00397","occasion":"greeting","feeling":"greed","stance":"*","text":"Wenn du Leute suchst, frag mich. Ich brauch was für die Tasche.","temperament":["hard"],"victimKind":["human"],"tags":["money"]}
 {"id":"greeting.greed.any.00398","occasion":"greeting","feeling":"greed","stance":"*","text":"Geld mit? Gut und schön, dann willkommen!","temperament":["hard"],"victimKind":["human"],"tags":["money"]}
-{"id":"greeting.greed.any.00399","occasion":"greeting","feeling":"greed","stance":"*","text":"Schreib dir den Preis vom Stuhl auf, ehe du ihn platt drückst!","temperament":["hard"],"victimKind":["human"],"tags":["money","sitting"]}
+{"id":"greeting.greed.any.00399","occasion":"greeting","feeling":"greed","stance":"*","text":"Setz dich, aber schreib dir den Preis vom Stuhl auf, ehe du ihn plattdrückst!","temperament":["hard"],"victimKind":["human"],"tags":["money","sitting"]}
 {"id":"greeting.greed.any.00400","occasion":"greeting","feeling":"greed","stance":"*","text":"Anklopfen ist umsonst, fürs Maulaufmachen krieg ich was!","temperament":["hard"],"victimKind":["human"],"tags":["crude","money"]}
 {"id":"greeting.greed.any.00401","occasion":"greeting","feeling":"greed","stance":"*","text":"Aufs Amt oder auf dich, {Anrede}? Mir ist beides recht, wenn’s pünktlich kommt!","temperament":["hard"],"victimKind":["human"],"tags":["money"]}
 {"id":"greeting.greed.any.00402","occasion":"greeting","feeling":"greed","stance":"*","text":"Was du draußen vergessen haben magst, hol’s! Wenn’s der Geldbeutel war, geh ich mit.","temperament":["hard"],"victimKind":["human"],"tags":["money"]}
@@ -401,7 +401,7 @@
 {"id":"greeting.greed.any.00406","occasion":"greeting","feeling":"greed","stance":"*","text":"Ich wollte dir schon die Tür aufhalten. Würdest du mir dafür was Kleines dalassen?","temperament":["soft"],"victimKind":["human"],"tags":["money"]}
 {"id":"greeting.greed.any.00407","occasion":"greeting","feeling":"greed","stance":"*","text":"Erlaubst du mir eine Bitte gleich zur Begrüßung? Einen Penny für ein paar freundliche Worte!","temperament":["soft"],"victimKind":["human"],"tags":["money"]}
 {"id":"greeting.greed.any.00408","occasion":"greeting","feeling":"greed","stance":"*","text":"Ein Teechen? Zahl, was du willst, wenigstens den Zucker.","temperament":["soft"],"victimKind":["human"],"tags":["money","food"]}
-{"id":"greeting.greed.any.00409","occasion":"greeting","feeling":"greed","stance":"*","text":"Das ist lieb von dir, zu mir zu kommen. Ich kann ein paar Schilling gut brauchen.","temperament":["soft"],"victimKind":["human"],"tags":["money"]}
+{"id":"greeting.greed.any.00409","occasion":"greeting","feeling":"greed","stance":"*","text":"Das ist lieb von dir, zu mir zu kommen. Ich kann ein paar Schillinge gut brauchen.","temperament":["soft"],"victimKind":["human"],"tags":["money"]}
 {"id":"greeting.greed.any.00410","occasion":"greeting","feeling":"greed","stance":"*","text":"Gott segne den Geber, {Anrede}. Das wollt ich schon immer mal zu dir sagen.","temperament":["soft"],"victimKind":["human"],"tags":["religious","money"]}
 {"id":"greeting.greed.any.00411","occasion":"greeting","feeling":"greed","stance":"*","text":"Komm, setz dich, ich dreh dir die schöne Seite vom Stuhl hin. Der wär zu haben!","temperament":["soft"],"victimKind":["human"],"tags":["money","sitting"]}
 {"id":"greeting.greed.any.00412","occasion":"greeting","feeling":"greed","stance":"*","text":"Sei so gut, sieh einmal in den Korb, du würdest mich durch einen kleinen Kauf sehr glücklich machen!","temperament":["soft"],"victimKind":["human"],"tags":["money"]}
@@ -665,6 +665,6 @@
 {"id":"greeting.greed.any.00670","occasion":"greeting","feeling":"greed","stance":"*","text":"Ich zeig dir meinen schönsten Knicks. Du mir deinen größten Knopf?","tags":["child"]}
 {"id":"greeting.greed.any.00671","occasion":"greeting","feeling":"greed","stance":"*","text":"So alte Leute wie mich begrüßt man mit einem vollen Korb.","tags":["old","money"]}
 {"id":"greeting.greed.any.00672","occasion":"greeting","feeling":"greed","stance":"*","text":"Willkommen zur Sammlung für meine alten Tage!","tags":["old","money"]}
-{"id":"greeting.greed.any.00673","occasion":"greeting","feeling":"greed","stance":"*","text":"Lass die Mütze auf und gib sie mir nachher. Gut gefüttert, was?","tags":["old","money"]}
+{"id":"greeting.greed.any.00673","occasion":"greeting","feeling":"greed","stance":"*","text":"So eine Mütze hält auch einen alten Kopf noch warm. Lass sie gleich hier, ich nehm sie in Zahlung!","tags":["old","money"]}
 {"id":"greeting.greed.any.00674","occasion":"greeting","feeling":"greed","stance":"*","text":"Das Händeschütteln hab ich mir abgewöhnt. Ich nehm jetzt Pence.","tags":["old","money"]}
 {"id":"greeting.greed.any.00675","occasion":"greeting","feeling":"greed","stance":"*","text":"Wenn ich noch so gut sehen könnt! Wie viel ist das in deiner Hand?","tags":["old","money"]}

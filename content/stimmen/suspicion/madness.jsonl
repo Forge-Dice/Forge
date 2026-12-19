@@ -87,7 +87,7 @@
 {"id":"suspicion.madness.feign.00007","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Ich weiß nicht mal, wer der Engel ist, der meine Nächte aufschreibt!","tags":["religious","occult"]}
 {"id":"suspicion.madness.feign.00008","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Es weiß einer, wen wir suchen, aber in mir sitzt er nicht.","tags":["occult"]}
 {"id":"suspicion.madness.feign.00009","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Jemand? Ich hab mit einem Geräusch gerechnet!","tags":["occult"]}
-{"id":"suspicion.madness.feign.00010","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Man hat mir die falschen Ohren mitgegeben.","tags":["occult"]}
+{"id":"suspicion.madness.feign.00010","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Man hat mir die falschen Ohren mitgegeben.","tags":["occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.feign.00011","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Namen, ja, ich hatte einen ganzen Sack. Gestern hab ich sie zum Trocknen an den Himmel gehängt und da schau, du kannst keinen einzigen mehr lesen.","tags":["occult"]}
 {"id":"suspicion.madness.feign.00012","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Wenn ich einen Verdacht hab, zieht’s mir immer am Ohr. Diesmal pfeift’s bloß, also weiß ich wieder nichts.","tags":["occult"]}
 {"id":"suspicion.madness.feign.00013","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Die sagen, man könne sich an mich wenden, wenn man was wissen will. Dabei bin ich der Einzige, dem die Wände nichts erzählen, wenn ich die Augen aufmach.","tags":["gossip","occult"]}
@@ -201,7 +201,7 @@
 {"id":"suspicion.madness.deflect.00001","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Klopf an den Himmel, dir macht bestimmt {Verdaechtiger} auf!","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00002","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Weshalb nicht {Verdaechtiger}? Da kriecht was im Namen!","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00003","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Nimm den linken Weg aus mir raus, der führt dich zu {Verdaechtiger}.","tags":["occult"]}
-{"id":"suspicion.madness.deflect.00004","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Geh zu {Verdaechtiger}, solange du noch Ohren fürs Unsichtbare hast!","tags":["occult"]}
+{"id":"suspicion.madness.deflect.00004","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Geh zu {Verdaechtiger}, solange du noch Ohren fürs Unsichtbare hast!","tags":["occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.deflect.00005","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"{Verdaechtiger} wird dir die Rückseite davon zeigen.","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00006","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Warum nicht die dreizehnte Frage an {Verdaechtiger}?","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00007","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Halte den Namen {Verdaechtiger} gegen das Licht!","tags":["occult"]}
@@ -216,7 +216,7 @@
 {"id":"suspicion.madness.deflect.00016","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Bei {Verdaechtiger} fragst du, was die Kruste unten in deiner Suppe bedeutet! Die wächst bei jedem Verdacht, den du an der falschen Stelle rührst.","tags":["food","occult"]}
 {"id":"suspicion.madness.deflect.00017","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Dreh mich um, ich bin auf beiden Seiten leer. Wo du bei {Verdaechtiger} anfängst zu lesen, da hörst du nicht mehr auf!","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00018","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Alles geht durch den Trichter zu {Verdaechtiger}, Gerüchte, Namen, sogar mein guter Gin. Du musst gleich nachlaufen und alles auffangen!","tags":["gossip","drink","occult"]}
-{"id":"suspicion.madness.deflect.00019","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Die in deinen Ohren schwatzen ja alles nach. Nimm sie mit zu {Verdaechtiger}, ich geb den kleinen Leuten nichts!","tags":["gossip","occult"]}
+{"id":"suspicion.madness.deflect.00019","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Die in deinen Ohren schwatzen ja alles nach. Nimm sie mit zu {Verdaechtiger}, ich geb den kleinen Leuten nichts!","tags":["gossip","occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.deflect.00020","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Unter der Stadt im Himmel haben sie ein Verzeichnis, da steht bei mir gar nichts. Sag {Verdaechtiger}, man soll dir die andere Seite holen!","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00021","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Geh {Verdaechtiger} auf die Nerven und lass das hier los! Das ist meine Seele, die ich dir gleich um die Ohren schlag!","temperament":["hard"],"tags":["threat","occult"]}
 {"id":"suspicion.madness.deflect.00022","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Ich steh drüben im Jenseits und du fragst mich, wo der Dreck herkommt? Frag {Verdaechtiger}, da ist der Boden noch echt!","temperament":["hard"],"tags":["crude","occult"]}
@@ -270,7 +270,7 @@
 {"id":"suspicion.madness.evade.00070","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Wie viele Blasen wirft der Torf?","tags":["moor","occult"]}
 {"id":"suspicion.madness.evade.00071","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Hör erst das Brett zu Ende.","temperament":["soft"],"tags":["occult"]}
 {"id":"suspicion.madness.evade.00072","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Ein Taschentuch für den weinenden Nebel?","tags":["occult"]}
-{"id":"suspicion.madness.evade.00073","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Erst hör ich meine früheren Ohren an.","tags":["old","occult"]}
+{"id":"suspicion.madness.evade.00073","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Wie das hier gepfiffen hat, als ich noch jung war! Jetzt pfeift’s sogar aus dem Tisch!","tags":["old","occult"]}
 {"id":"suspicion.madness.evade.00074","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Wer passt denn durch den Traum?","tags":["occult"]}
 {"id":"suspicion.madness.evade.00075","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Meine Knochen stimmen noch ab.","tags":["occult"]}
 {"id":"suspicion.madness.evade.00076","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Die Heiligen lassen würfeln.","tags":["religious","occult"]}
@@ -338,7 +338,7 @@
 {"id":"suspicion.madness.refuse.00083","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Schließ erst das Schlüsselloch von außen.","tags":["occult"]}
 {"id":"suspicion.madness.refuse.00084","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Die Silben sind noch nicht reif.","tags":["occult"]}
 {"id":"suspicion.madness.refuse.00085","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Ersticken soll der Klatsch, sagt die Maus.","temperament":["mad"],"tags":["gossip","occult"]}
-{"id":"suspicion.madness.refuse.00086","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Nein. Die Luft ist voller Ohren.","tags":["occult"]}
+{"id":"suspicion.madness.refuse.00086","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Nein. Die Luft ist voller Ohren.","tags":["occult"],"temperament":["soft","mad"]}
 {"id":"suspicion.madness.refuse.00087","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Der Teufel kriegt keine Namen mehr!","temperament":["hard"],"tags":["occult"]}
 {"id":"suspicion.madness.refuse.00088","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Wenn ich’s sag, wird’s wahr.","tags":["occult"]}
 {"id":"suspicion.madness.refuse.00089","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Ich hab dem Mann im Eimer nein gesagt.","tags":["child","occult"]}
@@ -642,7 +642,7 @@
 {"id":"suspicion.madness.refuse.00112","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Nicht bevor der Gin aufhört, meine Tanten zu rufen.","tags":["drink","occult"]}
 {"id":"suspicion.madness.refuse.00113","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Der Mund wird nur von der andern Seite geöffnet.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.refuse.00114","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Mir hängt ein unsichtbarer Riegel vor den Lippen.","tags":["child","occult"]}
-{"id":"suspicion.madness.refuse.00115","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Die mit den nassen Ohren dürfen mich mal.","temperament":["sly"],"tags":["occult"]}
+{"id":"suspicion.madness.refuse.00115","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Wer fragt das, du oder das Ohr in deiner Tasche? Ihr kriegt beide nichts.","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.refuse.00116","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Mir wachsen neue Zähne, wenn ich jemanden verrat.","tags":["old","occult"]}
 {"id":"suspicion.madness.refuse.00117","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Meine Unterschrift schleicht nachts zu dir. Ich schweige.","tags":["occult"]}
 {"id":"suspicion.madness.refuse.00118","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Ich will den Namen nicht im Spiegel kleben haben!","temperament":["hard"],"tags":["occult"]}
@@ -716,7 +716,7 @@
 {"id":"suspicion.madness.feign.00131","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Ich weiß das Wort in der Sprache vom Brunnen, sonst nirgends.","temperament":["soft"],"tags":["occult"]}
 {"id":"suspicion.madness.feign.00132","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Ich komm an die Erinnerung grad nicht ran. Falscher Schrank, falscher Schlüssel.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.feign.00133","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Ich müsste nachsehen, wie die Schatten in der Schule hießen.","tags":["child","occult"]}
-{"id":"suspicion.madness.feign.00134","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Meine Ohren sind mit Schilf vollgewachsen. Was hast du dir gedacht?","tags":["moor","occult"]}
+{"id":"suspicion.madness.feign.00134","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Meine Ohren sind mit Schilf vollgewachsen. Was hast du dir gedacht?","tags":["moor","occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.feign.00135","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Wie soll ich einem das Weiß vom Gewissen ansehen!","temperament":["hard"],"tags":["occult"]}
 {"id":"suspicion.madness.feign.00136","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Wer außer dem lieben Herrgott kann einen Namen durch den Nebel lesen?","tags":["religious","occult"]}
 {"id":"suspicion.madness.feign.00137","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Wenn ich nachts meine Hände belausche, weiß ich mehr. Vorher nicht.","temperament":["sly"],"tags":["occult"]}
@@ -754,7 +754,7 @@
 {"id":"suspicion.madness.truth.00114","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Blick in den Kohl, da grinst {Verdaechtiger}! Zum Donner, da hätt ich einen Verdacht!","temperament":["hard"],"tags":["laugh","food","occult"]}
 {"id":"suspicion.madness.truth.00115","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Die Fische reden unter Wasser von {Verdaechtiger}. Ich tu’s hier draußen, wie’s sich gehört.","tags":["gossip","occult"]}
 {"id":"suspicion.madness.truth.00116","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Mir hat der zweite Zeiger den Namen {Verdaechtiger} in die Butter geschrieben.","temperament":["cold"],"tags":["food","occult"]}
-{"id":"suspicion.madness.truth.00117","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Das Bett steht schief, bis man {Verdaechtiger} fragt. Ich weiß das vom Kopfende.","temperament":["mad"],"tags":["occult"]}
+{"id":"suspicion.madness.truth.00117","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Das Bett steht schief, bis man {Verdaechtiger} fragt. Ich weiß das aus dem Mund der Matratze.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.madness.truth.00118","occasion":"suspicion","feeling":"madness","stance":"truth","text":"{Verdaechtiger} hat im Traum an meine Tür geklopft und meine Tür hat um Hilfe gerufen.","tags":["occult"]}
 {"id":"suspicion.madness.truth.00119","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Bei {Verdaechtiger} hör ich den kleinen Vogel im Hals um Hilfe rufen. Bei sonst keinem Namen.","temperament":["soft"],"tags":["occult"]}
 {"id":"suspicion.madness.truth.00120","occasion":"suspicion","feeling":"madness","stance":"truth","text":"Je nachdem, wie ich die Sterne schüttle, kommt {Verdaechtiger} zuerst oder zuletzt dran.","temperament":["sly"],"tags":["occult"]}
@@ -805,12 +805,12 @@
 {"id":"suspicion.madness.lie.00110","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Seit das zweite Gedächtnis im Alter aufgeht, weiß ich alles. {Verdaechtiger} war’s, hörst du?","tags":["old","occult"]}
 {"id":"suspicion.madness.lie.00111","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Schlag die Lüge aus der Luft und was liegt da? {Verdaechtiger}, das ist die Wahrheit!","temperament":["hard"],"tags":["occult"]}
 {"id":"suspicion.madness.lie.00112","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Das Moor sagt mir die Sachen so, wie sie sind. Die Schuld fällt auf {Verdaechtiger}.","tags":["moor","occult"]}
-{"id":"suspicion.madness.lie.00113","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Der Herr hat’s mir auf beiden Ohren vorgesungen. {Verdaechtiger} war’s genau so, wie ich’s dir sag!","tags":["religious","occult"]}
+{"id":"suspicion.madness.lie.00113","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Der Herr hat’s mir auf beiden Ohren vorgesungen. {Verdaechtiger} war’s genau so, wie ich’s dir sag!","tags":["religious","occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.lie.00114","occasion":"suspicion","feeling":"madness","stance":"lie","text":"In der Innenseite vom Kopf steht’s rot und silbern, {Verdaechtiger} hat die Schuld.","temperament":["mad"],"tags":["money","occult"]}
 {"id":"suspicion.madness.lie.00115","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Die Wanduhr hat’s in mein Kissen getickt, schuldig ist {Verdaechtiger}. Jetzt weiß ich’s für immer!","tags":["child","occult"]}
 {"id":"suspicion.madness.lie.00116","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Bei {Verdaechtiger} hat die Wahrheit ihren unverwechselbaren Geruch nach Birkenholz. Ich garantiere dafür.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.lie.00117","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Jeder Rabe bei uns kann dir {Verdaechtiger} buchstabieren. Schuldig mit Punkt und Strich!","temperament":["sly"],"tags":["occult"]}
-{"id":"suspicion.madness.lie.00118","occasion":"suspicion","feeling":"madness","stance":"lie","text":"{Verdaechtiger} ist’s gewesen und wer was anderes hört, hat zu feuchte Ohren!","tags":["occult"]}
+{"id":"suspicion.madness.lie.00118","occasion":"suspicion","feeling":"madness","stance":"lie","text":"{Verdaechtiger} ist’s gewesen und wer was anderes hört, hat zu feuchte Ohren!","tags":["occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.lie.00119","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Die Buchstaben kommen in meiner Suppe alle vor. Es kann nur {Verdaechtiger} sein!","temperament":["mad"],"tags":["food","occult"]}
 {"id":"suspicion.madness.lie.00120","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Meine Schlafstimme irrt sich nie, {Anrede}. Sie hat von der Schuld von {Verdaechtiger} so süß erzählt.","temperament":["soft"],"tags":["occult"]}
 {"id":"suspicion.madness.lie.00121","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Hagel an der Scheibe, Getuschel im Keller, alles sagt dasselbe. {Verdaechtiger} ist schuldig.","tags":["gossip","occult"]}
@@ -833,7 +833,7 @@
 {"id":"suspicion.madness.lie.00138","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Wer mit dem richtigen Auge schaut, sieht die Schuld an {Verdaechtiger} haften wie nasses Papier.","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.lie.00139","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Die Wäsche trocknet nicht, bis du {Verdaechtiger} zur Rechenschaft ziehst. Nimm das als Beweis!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.madness.lie.00140","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Ich hör das Nein der andern und das große Ja bei {Verdaechtiger}. So wahr ich zwei Herzen hab!","temperament":["soft"],"tags":["occult"]}
-{"id":"suspicion.madness.lie.00141","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Über {Verdaechtiger} kannst du die Wahrheit im nächsten Tropfen Regen hören, wenn du ganz kleine Ohren machst. Schuldig!","tags":["gossip","occult"]}
+{"id":"suspicion.madness.lie.00141","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Über {Verdaechtiger} kannst du die Wahrheit im nächsten Tropfen Regen hören, wenn du ganz kleine Ohren machst. Schuldig!","tags":["gossip","occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.lie.00142","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Abgemessen an der Länge deines Schattens beträgt die Schuld von {Verdaechtiger} das volle Maß.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.lie.00143","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Meine Großmutter hat’s durch die Erde gesagt, {Verdaechtiger} war’s. Die Toten sparen sich die Lügen.","tags":["old","occult"]}
 {"id":"suspicion.madness.lie.00144","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Ich hab meinen Namen auf den Kopf gestellt und den von {Verdaechtiger} gefunden. Der ist’s, der gesuchte!","temperament":["mad"],"tags":["occult"]}
@@ -877,7 +877,7 @@
 {"id":"suspicion.madness.deflect.00127","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Dein Puls springt bei {Verdaechtiger}. Das ist zuverlässiger als ich.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00128","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Stell dich bei {Verdaechtiger} in den Wind, sonst weht die Wahrheit weg.","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00129","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Mich fragst du noch mal, wenn ich da bin. Bis dahin nimm {Verdaechtiger}.","temperament":["mad"],"tags":["occult"]}
-{"id":"suspicion.madness.deflect.00130","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Geh beichten bei {Verdaechtiger}. Der Beichtstuhl hat Ohren und antwortet für zwei.","tags":["religious","occult"]}
+{"id":"suspicion.madness.deflect.00130","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Geh beichten bei {Verdaechtiger}. Der Beichtstuhl hat Ohren und antwortet für zwei.","tags":["religious","occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.deflect.00131","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Meine Zunge hüpft vor {Verdaechtiger} wie vorm heißen Löffel. Fass du hin!","tags":["occult"]}
 {"id":"suspicion.madness.deflect.00132","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Der Knopf hat sich gedreht, jetzt musst du {Verdaechtiger} fragen.","tags":["child","occult"]}
 {"id":"suspicion.madness.deflect.00133","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Du ziehst noch die kalte Schnur hinter dir her. Wickel die bei {Verdaechtiger} auf!","tags":["occult"]}
@@ -931,7 +931,7 @@
 {"id":"suspicion.madness.evade.00181","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Wer zahlt den Fliegen Schweigegeld?","temperament":["sly"],"tags":["money","occult"]}
 {"id":"suspicion.madness.evade.00182","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Mit wessen Stimme fragst du?","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.evade.00183","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Willst du den Wind beerben?","temperament":["sly"],"tags":["occult"]}
-{"id":"suspicion.madness.evade.00184","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Weißt du, was Ohrenschmalz verrät?","temperament":["sly"],"tags":["occult"]}
+{"id":"suspicion.madness.evade.00184","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Weißt du, was hinter dem Trommelfell für kleine Leute wohnen?","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.evade.00185","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Was bietest du dem Teich?","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.evade.00186","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Hast du den Schlaf bestochen?","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.evade.00187","occasion":"suspicion","feeling":"madness","stance":"evade","text":"Wen versteckst du im Ellbogen?","temperament":["sly"],"tags":["occult"]}
@@ -1073,7 +1073,7 @@
 {"id":"suspicion.madness.feign.00203","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Ich hab nur im Traum aufgepasst.","tags":["child","occult"]}
 {"id":"suspicion.madness.feign.00204","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Mein Wissen ist vor mir gestorben.","tags":["old","occult"]}
 {"id":"suspicion.madness.feign.00205","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Früher hab ich den Nebel verstanden.","tags":["old","occult"]}
-{"id":"suspicion.madness.feign.00206","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Die Ohren sind mit Erde voll.","tags":["old","occult"]}
+{"id":"suspicion.madness.feign.00206","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Woher soll ich’s mit den alten Knochen wissen? Da rieselt einem längst die Erde übers Trommelfell.","tags":["old","occult"]}
 {"id":"suspicion.madness.feign.00207","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Hat der Sumpf das vorgelesen?","tags":["moor","occult"]}
 {"id":"suspicion.madness.feign.00208","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Ich wusste es vorm Taufen.","tags":["religious","occult"]}
 {"id":"suspicion.madness.feign.00209","occasion":"suspicion","feeling":"madness","stance":"feign","text":"Mir fehlt der Schlüssel zum Mund.","tags":["occult"]}
@@ -1221,7 +1221,7 @@
 {"id":"suspicion.madness.deflect.00171","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Reiche das Gesuch bei {Verdaechtiger} im Traum ein.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00172","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Nach dem Willen des Nebels ist jetzt {Verdaechtiger} an der Reihe.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00173","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Für diese Uhrzeit ist {Verdaechtiger} bestimmt, auf jedem Zifferblatt.","temperament":["cold"],"tags":["occult"]}
-{"id":"suspicion.madness.deflect.00174","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"{Verdaechtiger} hat Zutritt zum zweiten Tag. Frage dort nach.","temperament":["cold"],"tags":["occult"]}
+{"id":"suspicion.madness.deflect.00174","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"{Verdaechtiger} hat Zutritt zum zweiten Tag. Frag dort nach.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00175","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Meine Wände verweisen dich einstimmig an {Verdaechtiger}.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00176","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Folge der schrägen Stunde zu {Verdaechtiger}.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.deflect.00177","occasion":"suspicion","feeling":"madness","stance":"deflect","text":"Ich habe der Uhr befohlen, dich zu {Verdaechtiger} zu bringen.","temperament":["cold"],"tags":["occult"]}
@@ -1348,7 +1348,7 @@
 {"id":"suspicion.madness.refuse.00238","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Nein, die Anschuldigung würde im Nachhinein die Vergangenheit ändern.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.refuse.00239","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Kein Name darf von links nach rechts über diese Schwelle.","temperament":["cold"],"tags":["occult"]}
 {"id":"suspicion.madness.refuse.00240","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Alles, was ich sagen könnte, ist Eigentum meines Spiegelbildes.","temperament":["cold"],"tags":["occult"]}
-{"id":"suspicion.madness.refuse.00241","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Vom Schweigen werden die Ohren spitz, {Anrede}. Die Ohren brauch ich noch.","temperament":["sly"],"tags":["occult"]}
+{"id":"suspicion.madness.refuse.00241","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Mir wachsen vom Schweigen die spitzen Zähne, {Anrede}. Die brauch ich noch.","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.refuse.00242","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Nicht mit mir. Anschwärzen färbt auf den eigenen Schatten ab.","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.refuse.00243","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Die Namen rücke ich nur nachts heraus, da hab ich sie vergessen.","temperament":["sly"],"tags":["occult"]}
 {"id":"suspicion.madness.refuse.00244","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Du kannst meine Antwort haben, sobald die Milch ihre Farbe verrät.","temperament":["sly"],"tags":["food","occult"]}
@@ -1553,7 +1553,7 @@
 {"id":"suspicion.madness.lie.00263","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Die toten Jahre sind zurück, eins nach dem andern, und jedes kennt die Schuld von {Verdaechtiger}.","tags":["old","occult"]}
 {"id":"suspicion.madness.lie.00264","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Ein altes Gesicht steht bei mir im Spiegel und sagt immer die Wahrheit. {Verdaechtiger} war’s!","tags":["old","occult"]}
 {"id":"suspicion.madness.lie.00265","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Sie reden unter der Erde nicht so viel wie oben. Wenn sie {Verdaechtiger} sagen, dann war’s {Verdaechtiger}!","tags":["gossip","occult"]}
-{"id":"suspicion.madness.lie.00266","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Es war {Verdaechtiger} und alle Schwätzer haben Ohrenschmerzen, weil die Wahrheit so laut ist!","tags":["gossip","occult"]}
+{"id":"suspicion.madness.lie.00266","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Es war {Verdaechtiger} und alle Schwätzer haben Ohrenschmerzen, weil die Wahrheit so laut ist!","tags":["gossip","occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.lie.00267","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Hahaha, die Schuld von {Verdaechtiger} hüpft vor dir herum und du siehst sie nicht!","tags":["laugh","occult"]}
 {"id":"suspicion.madness.lie.00268","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Ich hab’s dem Kichern an der Decke beigebracht. {Verdaechtiger} war’s, {Verdaechtiger} war’s!","tags":["laugh","occult"]}
 {"id":"suspicion.madness.lie.00269","occasion":"suspicion","feeling":"madness","stance":"lie","text":"{Verdaechtiger} war’s! Wenn du’s nicht glaubst, lässt dich die Glocke nicht mehr schlafen, so wahr ich hier steh!","tags":["religious","occult"]}
@@ -1723,7 +1723,7 @@
 {"id":"suspicion.madness.refuse.00293","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Nein, die Kreide schreibt schon ohne mich.","tags":["child","occult"]}
 {"id":"suspicion.madness.refuse.00294","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Später, wenn die Finger wieder Finger sind.","tags":["child","occult"]}
 {"id":"suspicion.madness.refuse.00295","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Die Frage hat Flügel, ich klapp sie zu.","tags":["child","occult"]}
-{"id":"suspicion.madness.refuse.00296","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Mein Mund hält zu den alten Ohren. Die verweigern seit Jahren den Dienst.","tags":["old","occult"]}
+{"id":"suspicion.madness.refuse.00296","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Das Gehör hab ich mit den Jahren verloren, jetzt geht mir der Mund denselben Weg. Kein Laut!","tags":["old","occult"]}
 {"id":"suspicion.madness.refuse.00297","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Kein Name vor dem dritten Amen an meinem Grab.","tags":["old","religious","occult"]}
 {"id":"suspicion.madness.refuse.00298","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Wenn ich rede, rennt mir der Stock fort. Niemals!","tags":["old","occult"]}
 {"id":"suspicion.madness.refuse.00299","occasion":"suspicion","feeling":"madness","stance":"refuse","text":"Die Jahre liegen im Torf, die Namen auch. Grabe nicht.","tags":["old","moor","occult"]}
@@ -1793,7 +1793,7 @@
 {"id":"suspicion.madness.lie.00283","occasion":"suspicion","feeling":"madness","stance":"lie","text":"{Verdaechtiger} war’s. Die Glocke hat unter Eid geläutet!","tags":["religious","occult"]}
 {"id":"suspicion.madness.lie.00284","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Auf allen meinen Wimpern steht „{Verdaechtiger} war’s“. Mich macht keiner zum Narren!","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.madness.lie.00285","occasion":"suspicion","feeling":"madness","stance":"lie","text":"{Verdaechtiger} hat’s getan, die Heide schwört auf alle ihre Wurzeln!","tags":["moor","occult"]}
-{"id":"suspicion.madness.lie.00286","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Die Ohren am Dach erzählen’s mir immer. {Verdaechtiger} ist schuld!","tags":["gossip","occult"]}
+{"id":"suspicion.madness.lie.00286","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Die Ohren am Dach erzählen’s mir immer. {Verdaechtiger} ist schuld!","tags":["gossip","occult"],"temperament":["mad"]}
 {"id":"suspicion.madness.lie.00287","occasion":"suspicion","feeling":"madness","stance":"lie","text":"{Verdaechtiger} war’s, sonst hätte der Mond nicht so gelacht!","tags":["laugh","occult"]}
 {"id":"suspicion.madness.lie.00288","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Die Schuld liegt bei {Verdaechtiger}, ich kann sie im Regenbogen lesen.","tags":["occult"]}
 {"id":"suspicion.madness.lie.00289","occasion":"suspicion","feeling":"madness","stance":"lie","text":"Das weiß jeder mit einem zweiten Hals. {Verdaechtiger}!","tags":["occult"]}

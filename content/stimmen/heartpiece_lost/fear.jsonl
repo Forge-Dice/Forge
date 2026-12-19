@@ -1,6 +1,6 @@
 {"id":"heartpiece_lost.fear.any.00001","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Wenn mir einer das nehmen kann, was bleibt mir dann noch sicher?"}
 {"id":"heartpiece_lost.fear.any.00002","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Bitte lass mich nicht als Nächstes dran sein."}
-{"id":"heartpiece_lost.fear.any.00003","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"{Opfer} … Nicht so laut, ich kann’s noch nicht hören."}
+{"id":"heartpiece_lost.fear.any.00003","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"„{Opfer}“. Lies das bitte nicht laut vor, ich krieg keine Luft dabei."}
 {"id":"heartpiece_lost.fear.any.00004","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Wer mir so nahe kommt, kann auch wiederkommen.","temperament":["cold"]}
 {"id":"heartpiece_lost.fear.any.00005","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Würdest du einen Moment die Tür im Auge behalten, bis ich’s zu Ende erzählt hab?","temperament":["soft"]}
 {"id":"heartpiece_lost.fear.any.00006","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Ich hab immer gedacht, ich könnt auf das Liebste aufpassen. Jetzt trau ich mir gar nichts mehr zu."}
@@ -308,8 +308,8 @@
 {"id":"heartpiece_lost.fear.any.00308","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Sie sind fort. Was sag ich jetzt den Leuten?","victimKind":["object"],"victimForm":["pl"]}
 {"id":"heartpiece_lost.fear.any.00309","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Jeder kann sie jetzt haben. Jeder!","victimKind":["object"],"victimForm":["pl"]}
 {"id":"heartpiece_lost.fear.any.00310","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Sie waren mir doch ein Schutz gegen solche Sachen. Was schützt mich denn jetzt?","victimKind":["object"],"victimForm":["pl"]}
-{"id":"heartpiece_lost.fear.any.00311","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"{Opfer}? O Herr, ich würde so gern wissen, wer meinen Besitz jetzt hat.","victimKind":["object"],"tags":["religious"]}
-{"id":"heartpiece_lost.fear.any.00312","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"So viele Dinge könnte man stehlen. Warum gerade {Opfer}?","victimKind":["object"]}
+{"id":"heartpiece_lost.fear.any.00311","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"{Opfer}? O Herr, ich würde so gern wissen, wer meinen Besitz jetzt hat.","victimKind":["object"],"tags":["religious"],"victimForm":["n","pl"]}
+{"id":"heartpiece_lost.fear.any.00312","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Alles andere hätten sie nehmen können. Warum musste ich gerade das verlieren?","victimKind":["object"]}
 {"id":"heartpiece_lost.fear.any.00313","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Mein Eigentum! Man macht ja kein Auge mehr zu!","victimKind":["object"]}
 {"id":"heartpiece_lost.fear.any.00314","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Da ist doch kein Fluch auf meinen Sachen, oder?","victimKind":["object"],"tags":["occult"]}
 {"id":"heartpiece_lost.fear.any.00315","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Bekommst du raus, wer mich bestiehlt, ohne meinen Namen zu nennen?","victimKind":["object"]}
@@ -369,7 +369,7 @@
 {"id":"heartpiece_lost.fear.any.00369","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Wenn mir ihre Bilder kommen, greif ich nach irgendwas zum Festhalten.","victimKind":["place"],"victimForm":["pl"]}
 {"id":"heartpiece_lost.fear.any.00370","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"In meinen Träumen sind sie so finster, dass man verschwindet, wenn man blinzelt.","victimKind":["place"],"victimForm":["pl"],"tags":["occult"]}
 {"id":"heartpiece_lost.fear.any.00371","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Glaubst du, mir wartet da einer auf?","victimKind":["place"]}
-{"id":"heartpiece_lost.fear.any.00372","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"{Opfer}? Schon die Richtung merk ich im Bauch.","victimKind":["place"]}
+{"id":"heartpiece_lost.fear.any.00372","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"{Opfer}? Schon die Richtung merk ich im Bauch.","victimKind":["place"],"victimForm":["f","pl"]}
 {"id":"heartpiece_lost.fear.any.00373","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Wenn du wieder hingehst, dreh dich mal um, ob uns wer nachschleicht.","victimKind":["place"]}
 {"id":"heartpiece_lost.fear.any.00374","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Was ist denn mein nächstlieber Platz? Den muss ich jetzt verstecken!","victimKind":["place"]}
 {"id":"heartpiece_lost.fear.any.00375","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Erst war’s zum Aufregen, jetzt halt ich’s da nicht mehr ohne Zittern aus.","victimKind":["place"]}
@@ -420,7 +420,7 @@
 {"id":"heartpiece_lost.fear.any.00420","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Vorhersehbar war das nicht. Du wirst mir doch zustimmen?","temperament":["cold"]}
 {"id":"heartpiece_lost.fear.any.00421","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Hätte ich’s nicht so heilig gehalten, hätten sie nichts zum Tratschen gehabt, oder?","temperament":["sly"],"tags":["gossip","religious"]}
 {"id":"heartpiece_lost.fear.any.00422","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Ich hab noch recht viele solcher Stellen, wo’s weh tut. Wem sagst du das jetzt?","temperament":["sly"]}
-{"id":"heartpiece_lost.fear.any.00423","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Hat sich rumgesprochen, was ich lieb hab? Weh mir, wenn sie den Rest auch wissen!","temperament":["sly"]}
+{"id":"heartpiece_lost.fear.any.00423","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Hat sich rumgesprochen, was ich lieb hab? Weh mir, wenn sie den Rest auch wissen!","temperament":["sly"],"tags":["gossip"]}
 {"id":"heartpiece_lost.fear.any.00424","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Das kann doch keine Absicht gewesen sein, ausgerechnet mich so tief zu treffen. Du meinst doch auch, oder?","temperament":["sly"]}
 {"id":"heartpiece_lost.fear.any.00425","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Was ich hergeben könnte, wenn man mich endlich in Ruhe lässt? Fast alles!","temperament":["sly"]}
 {"id":"heartpiece_lost.fear.any.00426","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Eine Vorliebe zugeben und schon bist du dran. Ich lerne dazu, wenn’s nicht zu spät ist!","temperament":["sly"]}
@@ -500,7 +500,7 @@
 {"id":"heartpiece_lost.fear.any.00500","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Wenn ich im Bett Platz mach, kommt mein Tier dann wieder?","victimKind":["animal"],"tags":["child"]}
 {"id":"heartpiece_lost.fear.any.00501","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Wegen ihr schlaf ich jetzt noch weniger als alte Leute sonst.","victimKind":["animal"],"victimForm":["f"],"tags":["old"]}
 {"id":"heartpiece_lost.fear.any.00502","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Sie ist mir voraus. Soll ich ihr etwa schon nach?","victimKind":["animal"],"victimForm":["f"],"tags":["old"]}
-{"id":"heartpiece_lost.fear.any.00503","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Meine alten Ohren hören ihn noch. Alle lachen, aber ich schwitze.","victimKind":["animal"],"victimForm":["m"],"tags":["old","laugh"]}
+{"id":"heartpiece_lost.fear.any.00503","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Sogar mit meinem einen brauchbaren Ohr hör ich ihn noch. Die Jungen lachen, aber ich schwitze.","victimKind":["animal"],"victimForm":["m"],"tags":["old","laugh"]}
 {"id":"heartpiece_lost.fear.any.00504","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Mit ihm hab ich die letzten Nächte nie allein sein müssen. Wie nun?","victimKind":["animal"],"victimForm":["m"],"tags":["old"]}
 {"id":"heartpiece_lost.fear.any.00505","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Für das Tier hab ich noch mal alle Kräfte zusammengenommen. Wer weiß, was übrig ist?","victimKind":["animal"],"victimForm":["n"],"tags":["old"]}
 {"id":"heartpiece_lost.fear.any.00506","occasion":"heartpiece_lost","feeling":"fear","stance":"*","text":"Mit meinem alten Herzen halt ich den Gedanken an seinen Tod nicht lange aus.","victimKind":["animal"],"victimForm":["n"],"tags":["old"]}

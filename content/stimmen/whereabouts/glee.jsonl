@@ -79,7 +79,7 @@
 {"id":"whereabouts.glee.refuse.00042","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"{Zeit}! Jetzt weiß ich, worüber ich beim Einschlafen schmunzle! Nein!"}
 {"id":"whereabouts.glee.refuse.00043","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Du bist mir zum Weiterärgern zu schade. Ich lass dich gleich ganz im Dreck sitzen!","tags":["crude"]}
 {"id":"whereabouts.glee.deflect.00004","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Sei still, mir fällt grad ein, was {Verdaechtiger} dir darauf sagen wird!"}
-{"id":"whereabouts.glee.deflect.00005","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Was war denn {Zeit} mit dir? Du kriegst ja rote Ohren!"}
+{"id":"whereabouts.glee.deflect.00005","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Was war denn {Zeit} mit dir? Du kriegst ja rote Ohren!","temperament":["hard"]}
 {"id":"whereabouts.glee.deflect.00006","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Erst erzählst du mir den Witz, wo du gesteckt hast!"}
 {"id":"whereabouts.glee.deflect.00007","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Wo ist der, der dich das fragt? Ich will mitlachen!","tags":["laugh"]}
 {"id":"whereabouts.glee.deflect.00008","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"{Zeit}! Bei der Frage wär ich zu gern dabei, wenn du sie {Verdaechtiger} stellst."}
@@ -96,7 +96,7 @@
 {"id":"whereabouts.glee.deflect.00019","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Was tust du, wenn dir {Verdaechtiger} auf die Frage auch nichts erzählt? Darf ich mir das schöne leere Buch dann mal ausleihen?"}
 {"id":"whereabouts.glee.deflect.00020","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Du kaust doch gern auf anderen Leuten rum, wie steht’s um deinen eigenen Bissen von der Nacht? Komm, ich streu dir noch Pfeffer drauf!","tags":["food"]}
 {"id":"whereabouts.glee.deflect.00021","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Frag bei {Verdaechtiger} nach und lass dir ruhig Zeit. Bis du dich wieder abgeregt hast, bin ich weg!"}
-{"id":"whereabouts.glee.deflect.00022","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Wär’s dir arg, wenn wir die Frage mal an dich richten? Die Ohren hast du ja schon schön angelegt!"}
+{"id":"whereabouts.glee.deflect.00022","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Wär’s dir arg, wenn wir die Frage mal an dich richten? Die Ohren hast du ja schon schön angelegt!","temperament":["hard"]}
 {"id":"whereabouts.glee.deflect.00023","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Wenn du die Geschichte von deinem eigenen Weg aufgeschrieben hast, trag sie bitte einmal über den Markt. Ein bisschen Gelächter tut dem Dorf gut!","tags":["laugh","gossip"]}
 {"id":"whereabouts.glee.deflect.00024","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Schluck erst den Bissen mit {Verdaechtiger} runter, bevor du nach mir schnappst. Ich seh dich schon husten!","temperament":["hard"]}
 {"id":"whereabouts.glee.deflect.00025","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Dreh dich rum, ich jag dir ein paar Fragen hinterher! Ich seh so gern, wie du die Beine in die Hand nimmst!","temperament":["hard"]}
@@ -117,7 +117,7 @@
 {"id":"whereabouts.glee.deflect.00040","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Hübscher Nebel für eine Ausrede, was? Jetzt probier’s mal bei {Verdaechtiger}, ich will mitkriegen, wie du wieder abziehst!","tags":["moor"]}
 {"id":"whereabouts.glee.deflect.00041","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Wenn {Verdaechtiger} auf die Frage anfängt zu beichten, mach ein Fenster auf! Die anderen wollen auch ihren Spaß haben!","tags":["religious"]}
 {"id":"whereabouts.glee.deflect.00042","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Da wüsst ich eine Uhr, die dich auslacht, wenn du ihr sagst, wo du warst! Na?"}
-{"id":"whereabouts.glee.deflect.00043","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Wer erzählt denn von den Wegen, die ein so wichtiger Mensch wie du bei Nacht geht? Mich kitzelt’s schon in den Ohren!","tags":["gossip"]}
+{"id":"whereabouts.glee.deflect.00043","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Wer erzählt denn von den Wegen, die ein so wichtiger Mensch wie du bei Nacht geht? Mich kitzelt’s schon in den Ohren!","tags":["gossip"],"temperament":["hard"]}
 {"id":"whereabouts.glee.feign.00004","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Ich soll {Zeit} schon irgendwo gewesen sein? Wer sagt denn so was Lustiges?"}
 {"id":"whereabouts.glee.feign.00005","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Jetzt hätt ich vor lauter Lachen beinahe gesagt, wo’s war. Schade, schon weg!","tags":["laugh"]}
 {"id":"whereabouts.glee.feign.00006","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Wo ich war? Du, ich glaub, das hast du mir noch gar nicht gesagt!"}
@@ -244,7 +244,7 @@
 {"id":"whereabouts.glee.evade.00047","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Dein Hemd schaut unten raus!","tags":["child"]}
 {"id":"whereabouts.glee.evade.00048","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Weißt du schon das mit dem Küster?","tags":["gossip"]}
 {"id":"whereabouts.glee.evade.00049","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Du trägst die Suppe am Revers!","tags":["food"]}
-{"id":"whereabouts.glee.evade.00050","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"{Zeit}? Stell mal deine Ohren danach!"}
+{"id":"whereabouts.glee.evade.00050","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"{Zeit}? Stell mal deine Nase nach der Uhr! Ah, die geht auch schief!"}
 {"id":"whereabouts.glee.evade.00051","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Da hat wer den Hut falsch auf!"}
 {"id":"whereabouts.glee.evade.00052","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Dein Protokoll liegt verkehrt herum.","temperament":["cold"]}
 {"id":"whereabouts.glee.evade.00053","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Wer hat dich denn so frisiert?"}
@@ -496,7 +496,7 @@
 {"id":"whereabouts.glee.lie.00079","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"{Ort}. Deine Nase hat versagt.","temperament":["cold"]}
 {"id":"whereabouts.glee.lie.00080","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Ich war bestimmt {Ort}. Schluck erst mal!"}
 {"id":"whereabouts.glee.lie.00081","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Das haut dich um, was? Ich war {Ort}!","temperament":["hard"]}
-{"id":"whereabouts.glee.lie.00082","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Zwei gesunde Ohren hättest nötig. {Ort}!","tags":["old"]}
+{"id":"whereabouts.glee.lie.00082","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"In meinem Alter hört man schlecht, was hast du für eine Ausrede? {Ort} war ich, sag ich dir!","tags":["old"]}
 {"id":"whereabouts.glee.lie.00083","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Ja, wirklich {Ort}, du kannst aufhören zu grinsen!","tags":["laugh"]}
 {"id":"whereabouts.glee.lie.00084","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Wie schade um den Aufwand. Gewiss {Ort}.","temperament":["soft"]}
 {"id":"whereabouts.glee.lie.00085","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"{Ort}! Darauf zahlst du mir ein Bier!","tags":["money","drink"]}
@@ -561,7 +561,7 @@
 {"id":"whereabouts.glee.truth.00089","occasion":"whereabouts","feeling":"glee","stance":"truth","text":"Du mühst dich ja wirklich ab! Ich war {Ort}."}
 {"id":"whereabouts.glee.truth.00090","occasion":"whereabouts","feeling":"glee","stance":"truth","text":"Brat dir ein Ei drauf, ich war {Ort}!","temperament":["hard"],"tags":["food"]}
 {"id":"whereabouts.glee.truth.00091","occasion":"whereabouts","feeling":"glee","stance":"truth","text":"Ich war {Ort}. Wie rot kannst du werden?","tags":["child"]}
-{"id":"whereabouts.glee.truth.00092","occasion":"whereabouts","feeling":"glee","stance":"truth","text":"{Zeit}? {Ort}, deine Ohren werden ja heiß!"}
+{"id":"whereabouts.glee.truth.00092","occasion":"whereabouts","feeling":"glee","stance":"truth","text":"{Zeit}? {Ort}, deine Ohren werden ja heiß!","temperament":["hard"]}
 {"id":"whereabouts.glee.truth.00093","occasion":"whereabouts","feeling":"glee","stance":"truth","text":"Das macht deine Rechnung hübsch krumm. {Ort}.","temperament":["cold"]}
 {"id":"whereabouts.glee.truth.00094","occasion":"whereabouts","feeling":"glee","stance":"truth","text":"Ha, {Ort}! Wenn du {Zeuge} jetzt sehen könntest!","tags":["laugh"]}
 {"id":"whereabouts.glee.truth.00095","occasion":"whereabouts","feeling":"glee","stance":"truth","text":"Na, wer von uns vergisst schon alles? {Ort}!","tags":["old"]}
@@ -571,7 +571,7 @@
 {"id":"whereabouts.glee.evade.00099","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"{Zeit}? Wollt ich mir so viel merken, hätt ich auch deine Stirnfalten."}
 {"id":"whereabouts.glee.evade.00100","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Hast du eigentlich mal versucht, mit der Uhr ein Ei zu kochen? Mir wär’s zu riskant!","temperament":["sly"],"tags":["food"]}
 {"id":"whereabouts.glee.evade.00101","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Lach nicht, aber dir steht ein Ohr vor Neugier ab!","tags":["laugh"]}
-{"id":"whereabouts.glee.evade.00102","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Weißt du, wer sich beim Singen immer vergreift im Ton? Ich spitz schon die Ohren!","tags":["gossip"]}
+{"id":"whereabouts.glee.evade.00102","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Weißt du, wer sich beim Singen immer vergreift im Ton? Ich spitz schon die Ohren!","tags":["gossip"],"temperament":["hard"]}
 {"id":"whereabouts.glee.evade.00103","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Da schau, du hast das Beste vom Frühstück mitgekriegt. Hängt dir am Rock!","temperament":["hard"],"tags":["food"]}
 {"id":"whereabouts.glee.evade.00104","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Wer zuletzt zuckt, hat verloren. Du zuckst ja schon!","tags":["child"]}
 {"id":"whereabouts.glee.evade.00105","occasion":"whereabouts","feeling":"glee","stance":"evade","text":"Dein Scheitel hat sich gegen dich entschieden. Ich kann ihn recht gut verstehen.","temperament":["cold"]}
@@ -629,7 +629,7 @@
 {"id":"whereabouts.glee.refuse.00102","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Lauf dir die Hacken krumm ohne mich!","temperament":["hard"]}
 {"id":"whereabouts.glee.refuse.00103","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Nichts verrat ich, du würdest ja gewinnen!","tags":["child"]}
 {"id":"whereabouts.glee.refuse.00104","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Dein Scheitern belohn ich drei Atemzüge lang mit Schweigen.","temperament":["cold"],"tags":["money"]}
-{"id":"whereabouts.glee.refuse.00105","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Gibt nichts für die langen Ohren da draußen!","tags":["gossip"]}
+{"id":"whereabouts.glee.refuse.00105","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Gibt nichts für die langen Ohren da draußen!","tags":["gossip"],"temperament":["hard"]}
 {"id":"whereabouts.glee.refuse.00106","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"{Zeit}? Ha, genau recht zum Schweigen!","tags":["laugh"]}
 {"id":"whereabouts.glee.refuse.00107","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Mir altem Ding gönnst du doch das letzte Geheimnis!","tags":["old"]}
 {"id":"whereabouts.glee.refuse.00108","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Ich freu mich schon, wie du den Himmel anflehst. Vergebens!","tags":["religious"]}
@@ -773,7 +773,7 @@
 {"id":"whereabouts.glee.feign.00136","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Zählt „irgendwo“ schon? Dann hab ich’s ganz genau gewusst!","tags":["child"]}
 {"id":"whereabouts.glee.feign.00137","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Ob vor oder nach dem Amen, da kriegt mich keiner festgenagelt, ich hab’s vergessen!","tags":["religious"]}
 {"id":"whereabouts.glee.feign.00138","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Du müsstest mir den Weg schon malen. Schau, welche Mühe ich dir mach!","temperament":["sly"]}
-{"id":"whereabouts.glee.feign.00139","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Sag’s langsam für die alten Ohren. Noch langsamer, bis du’s selber nicht mehr weißt!","tags":["old"]}
+{"id":"whereabouts.glee.feign.00139","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Langsam, ich bin alt und du undeutlich. Noch langsamer, bis du’s selber nicht mehr weißt!","tags":["old"]}
 {"id":"whereabouts.glee.feign.00140","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Die Hälfte könnt ich aufschnappen, wenn du laut genug mit dir selber redest.","tags":["gossip"]}
 {"id":"whereabouts.glee.feign.00141","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Welcher von den beiden Zeigern fragt mich jetzt? Hihi!","tags":["laugh"]}
 {"id":"whereabouts.glee.feign.00142","occasion":"whereabouts","feeling":"glee","stance":"feign","text":"Weiß ich mehr, wenn ich auch so ’ne wichtige Schnute mach?"}
@@ -986,7 +986,7 @@
 {"id":"whereabouts.glee.refuse.00179","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Ich schätze die Leere auf deinem Blatt.","temperament":["cold"]}
 {"id":"whereabouts.glee.refuse.00180","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Deine Erwartung enttäusche ich gern.","temperament":["cold"]}
 {"id":"whereabouts.glee.refuse.00181","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Kein Eintrag. Dein Erstaunen genügt.","temperament":["cold"]}
-{"id":"whereabouts.glee.refuse.00182","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"{Zeit}? Behalte das Fragezeichen, es steht dir.","temperament":["cold"]}
+{"id":"whereabouts.glee.refuse.00182","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"{Zeit}? Behalte die fragende Miene, sie steht dir.","temperament":["cold"]}
 {"id":"whereabouts.glee.refuse.00183","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Deine Neugier ist zu unterhaltsam, um sie zu befriedigen.","temperament":["cold"]}
 {"id":"whereabouts.glee.refuse.00184","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Und jetzt rätst du bis Weihnachten!","temperament":["sly"]}
 {"id":"whereabouts.glee.refuse.00185","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Wie viel Schweigen darf’s denn sein? Haha!","temperament":["sly"],"tags":["laugh"]}
@@ -1357,7 +1357,7 @@
 {"id":"whereabouts.glee.refuse.00250","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Ich hab nichts davon, dir was zu verraten, und so viel davon, dich zappeln zu sehen!","temperament":["sly"]}
 {"id":"whereabouts.glee.refuse.00251","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Keine Ortsangabe von mir, sonst kommst du am Ende noch pünktlich heim!","temperament":["sly"]}
 {"id":"whereabouts.glee.refuse.00252","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Der Stift ist spitz, du bist munter und ich sage trotzdem nein. Jammerschade!","temperament":["sly"]}
-{"id":"whereabouts.glee.refuse.00253","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Halt dir mal die Ohren zu, dann hörst du genauso viel. Haha!","temperament":["sly"],"tags":["laugh"]}
+{"id":"whereabouts.glee.refuse.00253","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Daumen ins Ohr, dann hörst du genauso viel. Haha!","temperament":["sly"],"tags":["laugh"]}
 {"id":"whereabouts.glee.refuse.00254","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Die Uhr lacht und ich halt dicht!","temperament":["mad"],"tags":["laugh","occult"]}
 {"id":"whereabouts.glee.refuse.00255","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"{Zeit}? Die Stunde ist dir weggelaufen, ha!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.glee.refuse.00256","occasion":"whereabouts","feeling":"glee","stance":"refuse","text":"Dem Schatten sag ich’s, {Anrede}. Der behält’s für sich!","temperament":["mad"],"tags":["occult"]}
@@ -1402,7 +1402,7 @@
 {"id":"whereabouts.glee.deflect.00235","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Mich interessiert sehr, welche Ausrede du für dein Umherirren vorbringst.","temperament":["cold"]}
 {"id":"whereabouts.glee.deflect.00236","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Für den Fall, dass du dich gründlich blamieren möchtest, frag {Verdaechtiger} nach dem Weg.","temperament":["cold"]}
 {"id":"whereabouts.glee.deflect.00237","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Nur aus Neugier, {Anrede}. Könntest du mir selbst ohne Stottern deine Wege aufzählen?","temperament":["cold"]}
-{"id":"whereabouts.glee.deflect.00238","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Bei {Verdaechtiger} hättest du mit der Fragerei gewiss auch so viel Glück. Versuche es.","temperament":["cold"]}
+{"id":"whereabouts.glee.deflect.00238","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Bei {Verdaechtiger} hättest du mit dem Ausquetschen gewiss auch so viel Glück. Versuche es.","temperament":["cold"]}
 {"id":"whereabouts.glee.deflect.00239","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Wohin führte dich dein ganzes eifriges Überlegen? Hierher? Mein Beileid.","temperament":["cold"]}
 {"id":"whereabouts.glee.deflect.00240","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"Bei der Befragung von {Verdaechtiger} lege ich Wert auf einen Platz in der vorderen Reihe.","temperament":["cold"]}
 {"id":"whereabouts.glee.deflect.00241","occasion":"whereabouts","feeling":"glee","stance":"deflect","text":"{Zeit}? Ich könnte dir die Zeit nennen, die du bislang vertan hast.","temperament":["cold"]}
@@ -1532,7 +1532,7 @@
 {"id":"whereabouts.glee.lie.00245","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Früher gefragt, früher enttäuscht. {Zeit} war ich {Ort}!","temperament":["sly"]}
 {"id":"whereabouts.glee.lie.00246","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Frag {Zeuge} nach der Antwort, die dir so wenig schmeckt. Sie lautet „{Ort}“!","temperament":["sly"]}
 {"id":"whereabouts.glee.lie.00247","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"{Ort} hab ich mich tadellos gelangweilt. Wie gesagt, jetzt nicht mehr!","temperament":["sly"]}
-{"id":"whereabouts.glee.lie.00248","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Sieht man deine Ohren von hier aus rot werden, wenn ich „{Ort}“ sage?","temperament":["sly"]}
+{"id":"whereabouts.glee.lie.00248","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Ich war {Ort}. Von hier sieht man jede Stelle in deinem Gesicht, die dabei rot wird!","temperament":["sly"]}
 {"id":"whereabouts.glee.lie.00249","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Wirklich {Ort}, {Anrede}. Frag {Zeuge} nach mir und merk dir diesmal die Antwort!","temperament":["sly"]}
 {"id":"whereabouts.glee.lie.00250","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"{Ort} war ich, und jetzt darfst du dir eine gute Geschichte ausdenken, wie du das übersehen konntest!","temperament":["sly"]}
 {"id":"whereabouts.glee.lie.00251","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Wenn ich „{Ort}“ sage, hab ich dein Gesicht dann für mich oder darf auch {Zeuge} drüber lachen?","temperament":["sly"],"tags":["laugh"]}
@@ -1686,7 +1686,7 @@
 {"id":"whereabouts.glee.lie.00299","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Nimm mir mein Grinsen nicht übel, das kommt mit dem Alter. {Ort} war ich, im Ernst!","tags":["old","laugh"]}
 {"id":"whereabouts.glee.lie.00300","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Lüg ich, geht mir das letzte graue Haar aus. {Zeit} war ich {Ort}! Ha, such die Glatze!","tags":["old"]}
 {"id":"whereabouts.glee.lie.00301","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"{Zeuge} hat noch mehr zu lachen über dich als meine alten Knochen! {Ort} war ich, hundertmal ja!","tags":["old","laugh"]}
-{"id":"whereabouts.glee.lie.00302","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Mir altem Kopf muss doch nichts mehr einfallen. {Ort} war ich, so wahr mir die Mundwinkel bis zu den Ohren hochgehen!","tags":["old"]}
+{"id":"whereabouts.glee.lie.00302","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Mir alten Knochen ist das Lügen zu viel Arbeit. Ich war {Ort}, so wahr mir die Mundwinkel bis zu den Ohren hochgehen!","tags":["old"],"temperament":["hard"]}
 {"id":"whereabouts.glee.lie.00303","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Bei jedem weißen Haar, {Zeit} war ich {Ort}! Die dunklen darfst du jetzt suchen!","tags":["old"]}
 {"id":"whereabouts.glee.lie.00304","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"{Ort}! Meine Beine sind noch da, schau doch nach!","temperament":["mad"]}
 {"id":"whereabouts.glee.lie.00305","occasion":"whereabouts","feeling":"glee","stance":"lie","text":"Das traut sich nicht mal die Tür zu bestreiten! Ich war {Ort}. Die quietscht sonst immer!","temperament":["mad"]}

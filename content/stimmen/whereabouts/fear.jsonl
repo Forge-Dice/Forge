@@ -37,7 +37,7 @@
 {"id":"whereabouts.fear.evade.00040","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Mir ist so, als hätt ich meine Tür gar nicht zugemacht. Was, wenn jemand hinter dir reingeschlüpft ist?"}
 {"id":"whereabouts.fear.evade.00041","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Sind die Irrlichter heut auch bei klarem Wetter da? Ich mag gar nicht zur Scheibe hinsehen!","tags":["moor","occult"]}
 {"id":"whereabouts.fear.evade.00042","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Du brauchst doch keine Hilfe von draußen, oder? Lass die Hände nur da, wo ich sie sehen kann!"}
-{"id":"whereabouts.fear.evade.00043","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wer kriegt denn das Buch alles zu Gesicht? Sag mir bloß, dass du es abends unter dem Kopfkissen hast!","tags":["gossip"]}
+{"id":"whereabouts.fear.evade.00043","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wer kriegt denn das Buch alles zu Gesicht? Sag mir bloß, dass du es abends unter dem Kissen hast!","tags":["gossip"]}
 {"id":"whereabouts.fear.refuse.00004","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Nicht hier, {Anrede}. Man sieht uns!"}
 {"id":"whereabouts.fear.refuse.00005","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Die Nacht behalt ich für mich. Muss ich!"}
 {"id":"whereabouts.fear.refuse.00006","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Nein, die Lippen verraten’s schon fast!"}
@@ -175,7 +175,7 @@
 {"id":"whereabouts.fear.lie.00018","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Du stellst dich doch wohl nicht gleich hinter mich? Ich bin {Ort} gewesen, ich brauch niemanden, der mir auf die Schulter tippt, damit ich’s wieder weiß!"}
 {"id":"whereabouts.fear.lie.00019","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"{Ort} hab ich gesagt, aber ich hab viel zu schnell gesprochen. Ich sag’s noch mal, dann klingt’s richtiger!"}
 {"id":"whereabouts.fear.lie.00020","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Nein, mit {Zeuge} hab ich kein einziges Wort verabredet. {Zeit} war ich {Ort}, so wird’s auch klingen, bitte glaub mir doch!"}
-{"id":"whereabouts.fear.lie.00021","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Wenn ich auf die Bibel schwör, dass ich {Ort} war, hört dann das Hämmern auf? Ich hör’s jetzt schon in beiden Ohren!","tags":["religious"]}
+{"id":"whereabouts.fear.lie.00021","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Wenn ich auf die Bibel schwör, dass ich {Ort} war, hört dann das Hämmern auf? Ich hör’s jetzt schon in beiden Ohren!","tags":["religious"],"temperament":["soft"]}
 {"id":"whereabouts.fear.lie.00022","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Dein „wann“ hab ich mir schlimm vorgestellt, jetzt fragst du auch noch „wo“! Das gehört aber zusammen, ich war {Zeit} {Ort}!"}
 {"id":"whereabouts.fear.lie.00023","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Es ist wirklich einfach, du musst mir nur einen Augenblick Zeit zum Atmen geben. {Ort} war ich, die ganze Zeit, von der du sprichst!"}
 {"id":"whereabouts.fear.lie.00024","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Das hab ich mir nicht aus dem Ärmel geschüttelt! {Ort}! Lass bloß den Ärmel in Ruh!","temperament":["hard"]}
@@ -194,7 +194,7 @@
 {"id":"whereabouts.fear.lie.00037","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Mir klappern die dritten Zähne, sonst hörte sich „{Ort}“ besser an. Da war ich!","tags":["old"]}
 {"id":"whereabouts.fear.lie.00038","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Du sollst nicht glauben, ich trink mir dazu erst Mut an! {Zeit} war ich {Ort}, du darfst meinen Atem prüfen!","tags":["drink"]}
 {"id":"whereabouts.fear.lie.00039","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Musst du jetzt auch noch wissen, wen du fragen kannst? Ich sag dir {Zeuge}, aber renn nicht gleich hin. Ich war {Ort}!"}
-{"id":"whereabouts.fear.lie.00040","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Schreib „{Ort}“, keine Klammern drum und erst recht kein Fragezeichen! So ein kleiner Haken und man hängt!"}
+{"id":"whereabouts.fear.lie.00040","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Schreib „{Ort}“, keine Klammern drum und erst recht kein Fragezeichen! So ein kleiner Haken und man hängt!","temperament":["soft"]}
 {"id":"whereabouts.fear.lie.00041","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Da war ich {Ort}, so wahr das Moor eines schönen Tages alle schluckt, die lügen! Vielleicht nimmst du lieber nur den ersten Teil.","tags":["moor"]}
 {"id":"whereabouts.fear.lie.00042","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Mit den kalten Füßen lügt sich’s schlecht, nicht wahr? Ich war {Ort} und meine sind schon starr!"}
 {"id":"whereabouts.fear.lie.00043","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Ich hab grad schlucken müssen. Das zählt nicht als Nachdenken! {Ort}, ganz eindeutig!"}
@@ -631,7 +631,7 @@
 {"id":"whereabouts.fear.refuse.00104","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"{Zeit}? Pst, das Wort schon nicht!"}
 {"id":"whereabouts.fear.refuse.00105","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Als ob ich meine Seele für ’ne Wegbeschreibung riskier!","tags":["religious"]}
 {"id":"whereabouts.fear.refuse.00106","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Mir graust’s noch im Alter vor solchen Fragen!","tags":["old"]}
-{"id":"whereabouts.fear.refuse.00107","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Zu viele Ohren an den Fenstern, {Anrede}.","tags":["gossip"]}
+{"id":"whereabouts.fear.refuse.00107","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Zu viele Ohren an den Fenstern, {Anrede}.","tags":["gossip"],"temperament":["soft"]}
 {"id":"whereabouts.fear.refuse.00108","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Meine Lippen machen gar nicht mit. Verlang’s nicht.","temperament":["soft"]}
 {"id":"whereabouts.fear.refuse.00109","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Man könnte mir folgen. Nein danke!","temperament":["sly"]}
 {"id":"whereabouts.fear.refuse.00110","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Ich riskier doch nicht alles für einen Ort!"}
@@ -838,7 +838,7 @@
 {"id":"whereabouts.fear.lie.00146","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Lüg ich etwa, wenn ich’s dreimal sage? {Ort}, {Ort}, {Ort}!","tags":["child"]}
 {"id":"whereabouts.fear.lie.00147","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Schwören? Ja, {Ort}! Wenn ich noch genug Spucke hab für ein Halleluja!","tags":["religious"]}
 {"id":"whereabouts.fear.lie.00148","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Vor {Zeuge} kann ich dir’s auch sagen, dass ich {Ort} war, aber besser nicht hier, ja?","temperament":["sly"]}
-{"id":"whereabouts.fear.lie.00149","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Du siehst, ich steh zu jedem Wort. {Ort}. Mein Gott, wirst du’s mir glauben?","temperament":["soft"],"tags":["religious"]}
+{"id":"whereabouts.fear.lie.00149","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Du siehst, ich steh zu jedem Wort. {Ort}. Ach, beten muss ich wohl noch, damit du mir glaubst!","temperament":["soft"],"tags":["religious"]}
 {"id":"whereabouts.fear.lie.00150","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Was du auch hörst, ich war {Ort}. Mir wird ganz kalt, aber ich schwör’s!","tags":["gossip"]}
 {"id":"whereabouts.fear.lie.00151","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Mit meinem letzten Atem würd ich sagen „{Ort}“. Wird mir’s schon schwarz vor Augen?","tags":["old"]}
 {"id":"whereabouts.fear.lie.00152","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Keine Lücke! Nur {Ort}, von vorn bis hinten! Wo willst du hin?","temperament":["hard"]}
@@ -935,7 +935,7 @@
 {"id":"whereabouts.fear.evade.00188","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wie teuer ist heute ein Platz neben dem Pfarrer?","temperament":["sly"],"tags":["religious","money"]}
 {"id":"whereabouts.fear.evade.00189","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wer würde dir helfen, wenn du hier um Hilfe rufst?","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00190","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Was hast du dem Wirt über mich verraten?","temperament":["sly"]}
-{"id":"whereabouts.fear.evade.00191","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"{Zeit} … hat der Wind für dich immer so gute Ohren?","temperament":["sly"]}
+{"id":"whereabouts.fear.evade.00191","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"{Zeit} … Macht der Wind hier alle Läden von alleine auf? Können wir die nicht zumachen?","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00192","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Sagt man dir nach, dass du schlafwandelst?","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00193","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Kannst du die Klappe nicht mal zukneifen? Die am Fenster!","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00194","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Sind das zwei Augen im Qualm?","temperament":["mad"]}
@@ -1735,7 +1735,7 @@
 {"id":"whereabouts.fear.deflect.00308","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Welche verdammte Uhr hast du zum Vergleich? Verlass dich nicht auf eine!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.deflect.00309","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Fragst du mich nach dem Weg oder willst du meinen Arm? Mein Herz macht sich schon davon!","tags":["flirt"]}
 {"id":"whereabouts.fear.deflect.00310","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Würdest du mir beim Heimgehen die Hand halten? Meine will nicht aufhören zu zittern.","tags":["flirt"]}
-{"id":"whereabouts.fear.deflect.00311","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Ist das deine Art, mir eine Verabredung vorzuschlagen? Ich krieg schon wieder rote Ohren!","tags":["flirt"]}
+{"id":"whereabouts.fear.deflect.00311","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Ist das deine Art, mir eine Verabredung vorzuschlagen? Ich krieg schon wieder rote Ohren!","tags":["flirt"],"temperament":["soft"]}
 {"id":"whereabouts.fear.deflect.00312","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Willst du mich woanders treffen? Mir klopft’s ja jetzt schon bis unter die Zunge!","tags":["flirt"]}
 {"id":"whereabouts.fear.deflect.00313","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Hast du beim Heimweg was gegen Gesellschaft? Sag’s schnell, sonst verlässt mich der Mut!","tags":["flirt"]}
 {"id":"whereabouts.fear.refuse.00274","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Keine Ortsangabe! Wer ist noch da?","temperament":["hard"]}

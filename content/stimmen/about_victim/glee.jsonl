@@ -3,7 +3,7 @@
 {"id":"about_victim.glee.refuse.00006","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Das Schönste behalt ich für mich."}
 {"id":"about_victim.glee.refuse.00007","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Geschenkt kriegst du bloß mein breitestes Lächeln."}
 {"id":"about_victim.glee.refuse.00008","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Halt, {Anrede}! Den Spaß gibt’s nicht für zwei."}
-{"id":"about_victim.glee.refuse.00009","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer}? Ich hab dir doch extra die Tür vor der Nase zugemacht!"}
+{"id":"about_victim.glee.refuse.00009","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich hab dir doch extra die Tür vor der Nase zugemacht! Wieso bist du noch zu hören?"}
 {"id":"about_victim.glee.refuse.00010","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ein bisschen zappeln lass ich dich noch. Ach was, für immer!"}
 {"id":"about_victim.glee.refuse.00011","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Bei der Frage kannst du lange auf ein freundliches Wort warten. Soll ich dich wecken?"}
 {"id":"about_victim.glee.refuse.00012","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Weißt du, was mich freut? Dass ich dir nichts sagen muss!"}
@@ -13,13 +13,13 @@
 {"id":"about_victim.glee.refuse.00016","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Wirklich wegen {Opfer}? Dann hab ich mir die Zähne ja nicht umsonst geputzt, mehr als das Grinsen siehst du nicht!","victimKind":["human"],"tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00017","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Bei {Opfer} lass ich eine hübsche Lücke. Zieh ruhig einen Trauerrand drumrum!","victimKind":["human"]}
 {"id":"about_victim.glee.refuse.00018","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nein, {Anrede}, {Opfer} hat schon genug Aufmerksamkeit gekriegt. Wie leid mir das jetzt tut, wo du dich schon so gefreut hast!","victimKind":["human"],"victimForm":["m","f"]}
-{"id":"about_victim.glee.refuse.00019","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ha, was ich über sie zu sagen hätte! Schade, dass du so feine Ohren hast.","victimKind":["human"],"victimForm":["f"],"tags":["laugh"]}
+{"id":"about_victim.glee.refuse.00019","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ha, was ich über sie zu sagen hätte! Schade, dass du so feine Ohren hast.","victimKind":["human"],"victimForm":["f"],"tags":["laugh"],"temperament":["hard","soft"]}
 {"id":"about_victim.glee.refuse.00020","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Was ich von ihm weiß, kommt ins Sonntagsgebet. Dich lass ich nicht mithören!","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00021","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Du hättest die zwei gern säuberlich nebeneinander in der Liste, was? Tja, ich kann dir die Seite schön leer halten!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.refuse.00022","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nichts über die beiden. Du guckst schon komisch genug, da brauch ich kein Gelächter mehr!","victimKind":["human"],"victimForm":["pl"],"tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00023","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Man hat mir Anstand beigebracht und ausgerechnet bei {Opfer} fällt mir das wieder ein. Pech für dich!","victimKind":["human"]}
 {"id":"about_victim.glee.refuse.00024","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Mach ruhig weiter die beleidigte Schnute! Vom Vieh sag ich dir trotzdem nichts!","temperament":["hard"],"victimKind":["animal"]}
-{"id":"about_victim.glee.refuse.00025","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Sollen die Herrschaften ihren Kram selber finden, ich rühr keinen Finger!","temperament":["hard"],"victimKind":["object"]}
+{"id":"about_victim.glee.refuse.00025","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Das Zeug sollen die Herrschaften selber finden, ich rühr bloß den kleinen Finger zum Winken!","temperament":["hard"],"victimKind":["object"]}
 {"id":"about_victim.glee.refuse.00026","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nimm’s mir nicht böse, aber jetzt muss ich einmal zusehen, wie ihr die Stelle in Ordnung kriegt. Ganz ohne mich!","temperament":["soft"],"victimKind":["place"]}
 {"id":"about_victim.glee.refuse.00027","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich darf’s leider nicht verraten. Mein Gesicht, als ich das {Besitzer} versprochen hab, das hättest du sehen sollen!","temperament":["soft"],"victimKind":["animal","place","object"]}
 {"id":"about_victim.glee.refuse.00028","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"So viel Verdruss wegen eines Tiers hatte ich mir kaum zu hoffen gewagt. Ich erspare mir die Auskunft.","temperament":["cold"],"victimKind":["animal"]}
@@ -27,18 +27,18 @@
 {"id":"about_victim.glee.refuse.00030","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Erst hat man einen Schandfleck, dann fragt man mich noch um Rat! So gut sollt ihr’s nicht haben.","temperament":["sly"],"victimKind":["place"]}
 {"id":"about_victim.glee.refuse.00031","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Viel netter als dir die Sache zu erklären wär’s doch, wenn ich {Besitzer} erzähl, wie du jetzt grad guckst!","temperament":["sly"],"victimKind":["animal","place","object"]}
 {"id":"about_victim.glee.refuse.00032","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich hab dem kleinen Teufel in mir versprochen, dass er die ganze Geschichte von {Opfer} für sich haben darf!","temperament":["mad"],"victimKind":["human"],"tags":["occult"]}
-{"id":"about_victim.glee.refuse.00033","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Meinen Mund kannst du so wenig aufkriegen wie der Frosch, der drinsitzt. Schön warm hat er’s!","temperament":["mad"],"tags":["occult"]}
+{"id":"about_victim.glee.refuse.00033","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Meinen Mund hält der Frosch von innen zu. Es ist ihm so schön warm da drin!","temperament":["mad"],"tags":["occult"]}
 {"id":"about_victim.glee.refuse.00034","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Wenn ich’s dir sag, stellst du dich doch nicht mehr so dumm an!","tags":["child"]}
 {"id":"about_victim.glee.refuse.00035","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich sag’s nicht, ich sag’s nicht! Bis du so rot bist wie die Erdbeeren!","tags":["child"]}
 {"id":"about_victim.glee.refuse.00036","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ach, zähl ruhig die Knöpfe an der Weste, ob ich’s dir sage. Bist du fertig, sag ich nein!","tags":["old"]}
 {"id":"about_victim.glee.refuse.00037","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"In meinem Alter soll man sich am Kleinen freuen. An deinem Pech zum Beispiel, du erfährst nix!","tags":["old"]}
-{"id":"about_victim.glee.refuse.00038","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ein Tier weniger, ein Kopfzerbrechen mehr für dich. Dabei wollen wir’s schön lassen!","victimKind":["animal"]}
+{"id":"about_victim.glee.refuse.00038","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ein Tier weniger, ein Grund mehr für dich, dir den Kopf zu zerbrechen. Dabei wollen wir’s schön lassen!","victimKind":["animal"]}
 {"id":"about_victim.glee.refuse.00039","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Viel Glück beim Suchen, {Anrede}. Das wirst du brauchen, weil ich den Mund halt!","victimKind":["object"]}
 {"id":"about_victim.glee.refuse.00040","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Den Ort sollt ihr auch noch erklärt bekommen? Gebt euch mit der Schande zufrieden!","victimKind":["place"]}
 {"id":"about_victim.glee.refuse.00041","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nein, lach ich einmal aus Versehen, muss ich dich wieder um Verzeihung bitten. Kein Wort zum Tier!","victimKind":["animal"],"tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00042","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich würd ja mitreden, aber wer sucht denn so schön auf allen vieren wie du? Such weiter!","victimKind":["object"]}
-{"id":"about_victim.glee.refuse.00043","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Halt dir mal beide Ohren zu, ich sag dir jetzt alles, was ich dir über die Stelle gönne!","victimKind":["place"]}
-{"id":"about_victim.glee.lie.00004","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer}? Für mich bricht eine Welt zusammen! Hol den Besen."}
+{"id":"about_victim.glee.refuse.00043","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Halt dir mal beide Ohren zu, ich sag dir jetzt alles, was ich dir über die Stelle gönne!","victimKind":["place"],"temperament":["hard"]}
+{"id":"about_victim.glee.lie.00004","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer}? Für mich bricht eine Welt zusammen! Hol den Besen.","victimKind":["human","animal"]}
 {"id":"about_victim.glee.lie.00005","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich tu mich ja so schwer damit. Man muss so ernst bleiben!"}
 {"id":"about_victim.glee.lie.00006","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Alles, was ich dazu weiß, ist zum Heulen traurig, hihi!","tags":["laugh"]}
 {"id":"about_victim.glee.lie.00007","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich hab mir bei dem Wort noch nie was Lustiges gedacht. Nie, {Anrede}!"}
@@ -78,7 +78,7 @@
 {"id":"about_victim.glee.lie.00041","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ein Tier wie aus dem Bilderbuch, sagen wir’s so! Nicht aus dem mit den komischen Tieren, was kicherst du denn?","victimKind":["animal"],"tags":["laugh"]}
 {"id":"about_victim.glee.lie.00042","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Für mich steht bei dem Diebstahl der Schmerz von {Besitzer} im Vordergrund. Meinen eigenen Spaß kann ich dir auch später erklären!","victimKind":["object"]}
 {"id":"about_victim.glee.lie.00043","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ehrlich, man hat mir das mit dem Ort erst gerade erzählt. Soll ich dir die schönsten Sprüche dazu aufsagen?","victimKind":["place"],"tags":["gossip"]}
-{"id":"about_victim.glee.deflect.00004","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"{Opfer}? Wer kehrt bei dir nachher die Scherben auf?"}
+{"id":"about_victim.glee.deflect.00004","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was, {Tat} geht dir an die Nieren? Wer muss dich denn nachher wieder aufrichten?"}
 {"id":"about_victim.glee.deflect.00005","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie oft hast du dich damit schon vor {Verdaechtiger} blamiert?"}
 {"id":"about_victim.glee.deflect.00006","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du hättest von mir gern das laute Lachen und von wem den Anstand?","tags":["laugh"]}
 {"id":"about_victim.glee.deflect.00007","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Stell dich mal bei {Verdaechtiger} so breit hin! Hoffentlich ist die Tür eng!"}
@@ -96,7 +96,7 @@
 {"id":"about_victim.glee.deflect.00019","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie glaubst du, würde sie dein Gesicht beschreiben? So schön länglich wie damals, als du mir schon fast recht geben wolltest?","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.deflect.00020","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was sagt dein Gewissen dir denn über ihn, direkt nach dem Abendgebet? Hört sich das auch so lustig an wie das Gerede beim Aufstehen?","victimKind":["human"],"victimForm":["m"],"tags":["gossip","religious"]}
 {"id":"about_victim.glee.deflect.00021","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wer von euch ist für die beiden zuständig, wenn ihr euch ums Bedauern drückt? Jetzt muss ich doch mal lachen!","victimKind":["human"],"victimForm":["pl"],"tags":["laugh"]}
-{"id":"about_victim.glee.deflect.00022","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Darf ich mal raten, was du von den beiden erzählen könntest, wenn man dich richtig ausfragt? Deinen roten Ohren nach was Hübsches!","victimKind":["human"],"victimForm":["pl"]}
+{"id":"about_victim.glee.deflect.00022","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Darf ich raten, was du von den beiden erzählen könntest, wenn man dich richtig ausfragt? Deinen roten Backen nach was Hübsches!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.deflect.00023","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Ach, du kommst wegen {Opfer}. Hast du dich bei {Verdaechtiger} auch schon so schön versprochen?","victimKind":["human"],"tags":["gossip"]}
 {"id":"about_victim.glee.deflect.00024","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was {Verdaechtiger} draus macht, wenn einer um ein Vieh die Mütze abnimmt, das musst du dir anschauen!","temperament":["hard"],"victimKind":["animal"]}
 {"id":"about_victim.glee.deflect.00025","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wer will {Besitzer} sagen, was das Zeug wert ist? Zieh vorher den Arsch ein, {Anrede}!","temperament":["hard"],"victimKind":["object"],"tags":["crude"]}
@@ -111,27 +111,27 @@
 {"id":"about_victim.glee.deflect.00034","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hast du das {Verdaechtiger} auch so komisch gesagt? Dann bist du ja vielleicht gar nicht mehr dran mit Fragen!","tags":["child"]}
 {"id":"about_victim.glee.deflect.00035","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du magst doch die Sachen, wo einem der Mund ganz offen bleibt! Warum guckst du dann so?","tags":["child"]}
 {"id":"about_victim.glee.deflect.00036","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hast du je einem Menschen in meinem Alter die ganze Wahrheit über deine eigenen Dummheiten erzählt? Ich wär noch zu haben!","tags":["old"]}
-{"id":"about_victim.glee.deflect.00037","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wer hält es wohl länger bei deiner Fragerei aus, {Verdaechtiger} oder ich? Ich hab den Vorteil, dass mein linkes Ohr sie schon ganz verschläft!","tags":["old"]}
+{"id":"about_victim.glee.deflect.00037","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was meinst du, wer hält es länger mit dir aus, {Verdaechtiger} oder ich? Mit meinem alten Hörrohr verschlaf ich schon die Hälfte!","tags":["old"]}
 {"id":"about_victim.glee.deflect.00038","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wer macht jetzt {Besitzer} vor, wie wichtig so ein Tier fürs Dorf ist? Probier du’s, ich lach sonst an der falschen Stelle.","victimKind":["animal"],"tags":["laugh"]}
 {"id":"about_victim.glee.deflect.00039","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Fragst du jeden, was der Kram wert ist? Such dir einen Dieb, der kennt den Preis und hat das Geld vielleicht sogar dabei!","victimKind":["object"],"tags":["money"]}
 {"id":"about_victim.glee.deflect.00040","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Warst du schon an dem Platz? Kriegst du den Mund jetzt wieder zu oder soll {Verdaechtiger} dir dabei behilflich sein?","victimKind":["place"]}
 {"id":"about_victim.glee.deflect.00041","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Schaffst du’s nach der Sache mit dem Tier noch, selber bis zum Ende durchzuhalten? Bei {Verdaechtiger} wette ich dagegen!","victimKind":["animal"]}
 {"id":"about_victim.glee.deflect.00042","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wenn ich dich statt der schönen Sachen in die Auslage stell, {Anrede}, was meinst du, was ein Dieb dann macht?","victimKind":["object"]}
 {"id":"about_victim.glee.deflect.00043","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"An deiner Stelle würd ich der Zeitung gleich erzählen, was du über den Platz alles nicht weißt! Sogar für die Dummheit zahlen sie, {Anrede}.","victimKind":["place"],"tags":["gossip","money"]}
-{"id":"about_victim.glee.feign.00004","occasion":"about_victim","feeling":"glee","stance":"feign","text":"{Opfer}? Ist das der Anfang von dem Witz über dich?"}
+{"id":"about_victim.glee.feign.00004","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Kommt da hinter „{Opfer}“ noch was? Ist das der Anfang von dem Witz über dich?","victimKind":["human","animal"]}
 {"id":"about_victim.glee.feign.00005","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Womit hast du dich da in die Nesseln gesetzt? Erzähl’s für die Dummen!"}
 {"id":"about_victim.glee.feign.00006","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Kenn ich das? Soll ich klatschen?","tags":["gossip"]}
 {"id":"about_victim.glee.feign.00007","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich hab die Stelle nicht gehört, bei der mir das Lachen vergehen sollte.","tags":["laugh"]}
 {"id":"about_victim.glee.feign.00008","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Würdest du noch mal dabei stolpern, wenn ich dich bitte, mir’s zu erklären?"}
-{"id":"about_victim.glee.feign.00009","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ach, so heißen die Sachen, die euch Kopfweh machen! Was ist das für eins?"}
-{"id":"about_victim.glee.feign.00010","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Davon hat mir noch kein Sterbenswörtchen zu Ohren kommen können, bei dem Krach, den du machst!"}
+{"id":"about_victim.glee.feign.00009","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ach, so heißt das, was dir Kopfweh macht! Wie war’s noch gleich?"}
+{"id":"about_victim.glee.feign.00010","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wie soll ich bei deinem Gebrüll was davon gehört haben? Ich hör ja kaum mein eigenes Kichern!","tags":["laugh"]}
 {"id":"about_victim.glee.feign.00011","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wird davon geredet? Mich würde vor allem die hässliche Hälfte interessieren.","tags":["gossip"]}
 {"id":"about_victim.glee.feign.00012","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Sag mal, wer ist denn an der Reihe mit Weinen? Ich bin da ganz aus der Übung!"}
 {"id":"about_victim.glee.feign.00013","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Keine Ahnung, was du meinst, aber sag’s noch mal. Du kriegst so schön rote Flecken!"}
 {"id":"about_victim.glee.feign.00014","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wer, {Opfer}? Was muss man angestellt haben, damit du einen mit so einem Gesicht ankündigst? Jetzt will ich’s wissen!","victimKind":["human"]}
 {"id":"about_victim.glee.feign.00015","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Musstest du schon von {Opfer} gehört haben, ehe man dich in diesen schönen Rock ließ? Ich bin da in meinem alten Kittel ganz ahnungslos!","victimKind":["human"]}
 {"id":"about_victim.glee.feign.00016","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wo gehör ich denn mit {Opfer} hin? Zu den Freunden oder zu denen, die du lieber vorm Haus wartend ein bisschen frieren lässt?","victimKind":["human"]}
-{"id":"about_victim.glee.feign.00017","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Vom Namen {Opfer} bis zu meinem Ohr ist’s ein weiter Weg, erzähl mir mal, was die Leute dazwischen schon alles ausgeplaudert haben!","victimKind":["human"],"tags":["gossip"]}
+{"id":"about_victim.glee.feign.00017","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Vom Namen {Opfer} bis zu meinem Ohr ist’s ein weiter Weg, erzähl mir mal, was die Leute dazwischen schon alles ausgeplaudert haben!","victimKind":["human"],"tags":["gossip"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.feign.00018","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ist {Opfer} denn wichtig? Sag das mal so, dass sich dir dabei die Backen nicht aufplustern!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.feign.00019","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ob ich sie kenne? Zeig mir mal mit den Händen, wie lang deine Nase war, eh sie dir was erzählt hat!","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.feign.00020","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wer ist er, ein Lehrer von dir? Ich hab gleich gemerkt, dass man euch die falschen Fragen beibringt!","victimKind":["human"],"victimForm":["m"]}
@@ -149,7 +149,7 @@
 {"id":"about_victim.glee.feign.00032","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Meinst du mit {Opfer} die krummen oder die geraden Gesichter? Ich schmeiß mich weg, wenn noch so ein rundes wie deins daherkommt!","temperament":["mad"],"victimKind":["human"],"tags":["occult"]}
 {"id":"about_victim.glee.feign.00033","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wer soll sich das merken, wenn dein Kopf dauernd von deinem Hals abrutscht und du die Wörter hinterm Stuhl einsammeln musst?","temperament":["mad"],"tags":["occult"]}
 {"id":"about_victim.glee.feign.00034","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich hab das Schönste gar nicht gehört! Hat wer geheult? Warst du das?","tags":["child"]}
-{"id":"about_victim.glee.feign.00035","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Bei „{Opfer}“ musste ich so kichern, da hab ich den Rest einfach nicht mitgekriegt!","tags":["child","laugh"]}
+{"id":"about_victim.glee.feign.00035","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Bei „{Opfer}“ musste ich so kichern, da hab ich den Rest einfach nicht mitgekriegt!","tags":["child","laugh"],"victimKind":["human","animal"]}
 {"id":"about_victim.glee.feign.00036","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Mein Kopf ist ein Sieb mit grauen Haaren dran. Willst du dich noch mal dran versuchen, mir was beizubringen?","tags":["old"]}
 {"id":"about_victim.glee.feign.00037","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Du hast aber auch Pech mit uns Alten! Gerade hab ich die Hälfte vergessen und jetzt fällt mir nicht mal mehr die falsche ein!","tags":["old"]}
 {"id":"about_victim.glee.feign.00038","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Bei wem hat das Tier gelebt? Bei {Besitzer}? Das sagst du ja jetzt zum ersten Mal so schön kleinlaut!","victimKind":["animal"]}
@@ -158,7 +158,7 @@
 {"id":"about_victim.glee.feign.00041","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was ich über das Tier weiß, hat mir {Besitzer} wahrscheinlich gleich ins falsche Ohr geflüstert. Was war an dem Vieh so einmalig?","victimKind":["animal"]}
 {"id":"about_victim.glee.feign.00042","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich hab vom Diebstahl nichts gehört, du wirst schon genauer sein müssen. Hätt sich der Kram wenigstens zu Geld machen lassen, oder krieg ich jetzt gleich den zweiten Spaß zu hören?","victimKind":["object"],"tags":["gossip","money"]}
 {"id":"about_victim.glee.feign.00043","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was ist denn mit dem Platz? Du sagst das so geheimnisvoll, ich kenn mein Lachen selber schon kaum noch!","victimKind":["place"],"tags":["laugh"]}
-{"id":"about_victim.glee.truth.00004","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Opfer}? Wenn ich ehrlich bin, das hat mir den Tag versüßt."}
+{"id":"about_victim.glee.truth.00004","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wenn ich ehrlich bin, das hat mir den Tag versüßt. Ich seh die langen Gesichter noch vor mir!"}
 {"id":"about_victim.glee.truth.00005","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Da ist mir ganz leicht geworden, als die ersten langen Gesichter kamen!"}
 {"id":"about_victim.glee.truth.00006","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Über nichts hat man sich hier schöner das Maul zerrissen!","tags":["crude","gossip"]}
 {"id":"about_victim.glee.truth.00007","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich seh schon deine Backen wackeln bei dem Versuch, nicht mitzulachen. Mir ging’s genauso, als ich’s hörte.","tags":["laugh"]}
@@ -192,13 +192,13 @@
 {"id":"about_victim.glee.truth.00035","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich weiß, dass jetzt die Großen dran sind mit der blöden Fragerei. Hoffentlich dauert’s lang!","tags":["child"]}
 {"id":"about_victim.glee.truth.00036","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Mir hätt’s um so was früher vielleicht leid getan. Jetzt freu ich mich, wenn der Tag noch einen Spaß für mich übrig hat!","tags":["old"]}
 {"id":"about_victim.glee.truth.00037","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Mir wird immer nachgesagt, ich krieg in meinem Alter nichts mehr mit. Mit der Sache hab ich den jungen Spatzen was voraus!","tags":["old"]}
-{"id":"about_victim.glee.truth.00038","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wegen einem Tier rennen sie ins Amt und ziehen den Hut. Dafür hätt ich dem Tier schon früher ein Denkmal gesetzt!","victimKind":["animal"]}
+{"id":"about_victim.glee.truth.00038","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wegen eines Tiers rennen sie ins Amt und ziehen den Hut. Dafür hätt ich dem Vieh schon früher ein Denkmal gesetzt!","victimKind":["animal"]}
 {"id":"about_victim.glee.truth.00039","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich hab ja nicht dran geglaubt, dass man mit so was Aufsehen machen kann. Jetzt kommen sie wohl noch bei {Besitzer} vorbei und wollen die Lücke bestaunen!","victimKind":["object"]}
 {"id":"about_victim.glee.truth.00040","occasion":"about_victim","feeling":"glee","stance":"truth","text":"An der Stelle war’s mir immer zu fad. Du musst hören, wie die Leute jetzt beim bloßen Erwähnen die Stimme senken!","victimKind":["place"]}
 {"id":"about_victim.glee.truth.00041","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Das Tier war mir näher als {Besitzer}, {Anrede}. Heut brauch ich’s endlich niemand mehr zu verheimlichen!","victimKind":["animal"]}
 {"id":"about_victim.glee.truth.00042","occasion":"about_victim","feeling":"glee","stance":"truth","text":"So wird der alte Plunder interessant! Wenn ich dran denk, wie sich die Klatschbasen um die erste Neuigkeit reißen werden!","victimKind":["object"],"tags":["gossip"]}
 {"id":"about_victim.glee.truth.00043","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Der Ort hat was Heiliges, sagen sie. Ich stell mir schon vor, wie viel Scheinheiligkeit da heute zusammenkommt!","victimKind":["place"],"tags":["religious"]}
-{"id":"about_victim.glee.evade.00004","occasion":"about_victim","feeling":"glee","stance":"evade","text":"{Opfer}? Nein, wart, die Katze setzt sich in seinen Hut!"}
+{"id":"about_victim.glee.evade.00004","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wart, wegen {Opfer} … Ha, die Katze sitzt im Hut! Den möcht ich jetzt nicht aufsetzen müssen!","victimKind":["human"],"tags":["laugh"]}
 {"id":"about_victim.glee.evade.00005","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich hab da was ganz Feines für dich. Die Bilder von den Verlierern beim Wettrudern!"}
 {"id":"about_victim.glee.evade.00006","occasion":"about_victim","feeling":"glee","stance":"evade","text":"So schön schief wie du fragst, hat die neue Geige geklungen! Warst du dabei?"}
 {"id":"about_victim.glee.evade.00007","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wart, da steht wer im Regen, der’s gern mithören möchte!","tags":["gossip"]}
@@ -207,9 +207,9 @@
 {"id":"about_victim.glee.evade.00010","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du, du hast da den halben Trauerrand von der Torte an den Lippen!","tags":["food"]}
 {"id":"about_victim.glee.evade.00011","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Kennst du schon die Geschichte von der Leiter und dem falschen Fenster?"}
 {"id":"about_victim.glee.evade.00012","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du hast dir unterm Kinn die Haut mit eingeknöpft! Oh, das zweite Kinn ist’s ja!","tags":["laugh"]}
-{"id":"about_victim.glee.evade.00013","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Hast du gesehen, wie sie den falschen Mantel bis zu dritt heimgetragen haben?","tags":["gossip"]}
+{"id":"about_victim.glee.evade.00013","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Hast du gesehen, wie sie den falschen Mantel zu dritt heimgetragen haben? Ich glucks noch!","tags":["laugh","gossip"]}
 {"id":"about_victim.glee.evade.00014","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Eben denk ich noch an {Opfer} und da fällt mir ein, das Schild vom Wirt fällt gleich auf die Schwelle! Bleib hier, ich will das Gesicht dazu sehen!","victimKind":["human"]}
-{"id":"about_victim.glee.evade.00015","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wenn ich dir was zu {Opfer} erzähl, kann ich dir auch gleich … Horch, beim Singen drüben fehlt ihnen heute die tiefe Stimme. Wo kriegen die eine so tiefe jetzt her?","victimKind":["human"]}
+{"id":"about_victim.glee.evade.00015","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Über {Opfer} kann ich dir auch gleich … Horch, beim Singen drüben fehlt ihnen heute die tiefe Stimme! Einer hält sich schon die Nase zu, ob’s so wohl klappt?","victimKind":["human"]}
 {"id":"about_victim.glee.evade.00016","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du weißt, was ich mit {Opfer} … ach, deine Krawatte hat so lustige Flecken, die sehen aus wie zwei Leute mit derselben Hose!","victimKind":["human"]}
 {"id":"about_victim.glee.evade.00017","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Vorhin, als du mit {Opfer} angefangen hast, kam mir schon diese Geschichte mit dem Friseur in den Sinn. Der Friseur tut dir leid, bis du die zweite kahle Stelle siehst!","victimKind":["human"]}
 {"id":"about_victim.glee.evade.00018","occasion":"about_victim","feeling":"glee","stance":"evade","text":"{Opfer} ist in meinen Augen … Wer geht da so lustig mit seinen Knien voraus, hat der die Hose vom Vater geerbt?","victimKind":["human"],"victimForm":["m","f"]}
@@ -232,13 +232,13 @@
 {"id":"about_victim.glee.evade.00035","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du hast da noch vom Frühstück was im Zahn. Ich hab’s schon ganz früh gesehen und du hast seitdem so viel geredet!","tags":["child","gossip","food"]}
 {"id":"about_victim.glee.evade.00036","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Weißt du, wie alt ich werden musste, um so ein langes Gesicht zu sehen? Und jetzt machst du’s extra noch länger!","tags":["old"]}
 {"id":"about_victim.glee.evade.00037","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wie ich das hier … Ha, jetzt hat der junge Mensch da drüben meine alte Brille auf und findet seine eigene Nase nicht!","tags":["old"]}
-{"id":"about_victim.glee.evade.00038","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Das Tier, ach, und ich dachte schon, du fragst mich, was der Wirt anstellt, wenn der Sack mit dem Mehl platzt. Jetzt weiß er’s selbst!","victimKind":["animal"]}
+{"id":"about_victim.glee.evade.00038","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Das Tier, ach, und ich dachte schon, du fragst mich, wie weit das Mehl fliegt, wenn der Müller niest! Dreh dich lieber um!","victimKind":["animal"]}
 {"id":"about_victim.glee.evade.00039","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Bei dem Diebstahl fällt mir was ganz anderes ein! Deine Uhr! Geht sie nach oder gehst du so langsam, dass du gar nicht mehr aufholen kannst?","victimKind":["object"]}
 {"id":"about_victim.glee.evade.00040","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wie’s da aussieht? Oh, wenn du dich umdrehst, seh ich’s besser, das Elend mit den zwei Regenschirmen da vor der einen schmalen Tür!","victimKind":["place"]}
 {"id":"about_victim.glee.evade.00041","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Das Tier war … wie jetzt dein Löffel den letzten Tropfen Suppe immer schön vor sich herschiebt, ich könnte dir stundenlang zusehen!","victimKind":["animal"],"tags":["food"]}
-{"id":"about_victim.glee.evade.00042","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Die Sachen von {Besitzer} sind ja … Kennst du den Witz, wo sie sich um das schönste Stück von einem Erbe raufen, das gar nicht da ist?","victimKind":["object"],"tags":["gossip"]}
+{"id":"about_victim.glee.evade.00042","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Was die Sachen von {Besitzer} betrifft … Kennst du den Witz, wie sie sich um das schönste Stück von einem Erbe raufen, das gar nicht da ist?","victimKind":["object"],"tags":["gossip"]}
 {"id":"about_victim.glee.evade.00043","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wegen dem Platz wollt ich … Wer versucht denn da drüben, die Treppe vom falschen Haus rauf und runter zu laufen, ehe man ihn erkennt?","victimKind":["place"]}
-{"id":"about_victim.glee.refuse.00044","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer}? Ich verkneif mir’s!"}
+{"id":"about_victim.glee.refuse.00044","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Für „{Opfer}“ hast du dir den schmalen Rand freigehalten? Nein, da reicht das Papier nicht!","victimKind":["human","animal"]}
 {"id":"about_victim.glee.refuse.00045","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Darf ich still genießen?","temperament":["sly"]}
 {"id":"about_victim.glee.refuse.00046","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich lach lieber heimlich!","tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00047","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Über {Opfer}? Da sag ich besser nichts.","victimKind":["human"]}
@@ -251,14 +251,14 @@
 {"id":"about_victim.glee.refuse.00054","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Wär ja schade um deine Mühe!","temperament":["hard"]}
 {"id":"about_victim.glee.refuse.00055","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ohne mich wird mehr gelogen, viel Spaß!","tags":["gossip"]}
 {"id":"about_victim.glee.refuse.00056","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Och, da lass ich dich zappeln.","temperament":["soft"]}
-{"id":"about_victim.glee.refuse.00057","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer} … herrlich. Weiter sag ich nichts."}
+{"id":"about_victim.glee.refuse.00057","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Herrlich, wie du wartest! Viel mehr sag ich nicht."}
 {"id":"about_victim.glee.refuse.00058","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Wegen {Opfer} quatsch ich mich nicht um Kopf und Kragen!","victimKind":["human"]}
 {"id":"about_victim.glee.refuse.00059","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Den Ärger lass ich schön bei {Besitzer}.","victimKind":["animal","place","object"]}
 {"id":"about_victim.glee.refuse.00060","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ein frommes Schweigen passt doch jetzt!","tags":["religious"]}
 {"id":"about_victim.glee.refuse.00061","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich müsste lachen. Lass mal!","tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00062","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Mir reicht’s, wenn ich’s weiß!","tags":["old"]}
 {"id":"about_victim.glee.refuse.00063","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Das schönste Stück behalt ich für mich.","victimKind":["object"]}
-{"id":"about_victim.glee.refuse.00064","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Zu köstlich für fremde Ohren.","temperament":["sly"]}
+{"id":"about_victim.glee.refuse.00064","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Das ist viel zu köstlich, um’s mit dir zu teilen.","temperament":["sly"]}
 {"id":"about_victim.glee.refuse.00065","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nix, du arme Schnüffelnase!","temperament":["hard"]}
 {"id":"about_victim.glee.refuse.00066","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Dir fehlt ausgerechnet meine Auskunft. Schade.","temperament":["cold"]}
 {"id":"about_victim.glee.refuse.00067","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"An meinem Grinsen ist genug zu sehen!","tags":["laugh"]}
@@ -266,7 +266,7 @@
 {"id":"about_victim.glee.refuse.00069","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Dir bind ich keine Tiergeschichte auf!","victimKind":["animal"]}
 {"id":"about_victim.glee.refuse.00070","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Keinen Laut über {Opfer}, schau bloß her!","victimKind":["human"]}
 {"id":"about_victim.glee.refuse.00071","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nicht verraten, sonst ist’s nicht mehr lustig!","tags":["child"]}
-{"id":"about_victim.glee.refuse.00072","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer}? Mir tut schon der Bauch weh!"}
+{"id":"about_victim.glee.refuse.00072","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Bloß bei „{Opfer}“ lass ich dich sitzen. Mir tut schon der Bauch weh!","victimKind":["human","animal"]}
 {"id":"about_victim.glee.refuse.00073","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich verderb dir doch die Überraschung nicht.","temperament":["soft"]}
 {"id":"about_victim.glee.refuse.00074","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Als ob ich mein bestes Stück verriete!","temperament":["sly"]}
 {"id":"about_victim.glee.refuse.00075","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nein, ich heuchle schon genug Erbarmen!","tags":["religious"]}
@@ -280,7 +280,7 @@
 {"id":"about_victim.glee.refuse.00083","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Wozu soll ich dir den Spaß erklären?","temperament":["sly"]}
 {"id":"about_victim.glee.refuse.00084","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Mir gefällt, dass du’s nicht erfährst.","temperament":["cold"]}
 {"id":"about_victim.glee.refuse.00085","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Kein Wort, ich lach sonst los!","tags":["child","laugh"]}
-{"id":"about_victim.glee.refuse.00086","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer}? Vergnügen muss man nicht teilen!"}
+{"id":"about_victim.glee.refuse.00086","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ein Vergnügen muss man nicht teilen. Denk dir selber was!"}
 {"id":"about_victim.glee.refuse.00087","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Alt genug zum Mundhalten, du Küken!","tags":["old"]}
 {"id":"about_victim.glee.refuse.00088","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ach, das Vieh! Lippen zu, sonst pruste ich.","victimKind":["animal"]}
 {"id":"about_victim.glee.refuse.00089","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Den Fleck kannst du dir selber schönreden!","victimKind":["place"]}
@@ -290,10 +290,10 @@
 {"id":"about_victim.glee.refuse.00093","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Mildtätig bin ich woanders!","tags":["religious"]}
 {"id":"about_victim.glee.refuse.00094","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nichts für neugierige Rüben!","temperament":["hard"],"tags":["food"]}
 {"id":"about_victim.glee.refuse.00095","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ach, schmoll noch ein bisschen. Nein.","temperament":["soft"]}
-{"id":"about_victim.glee.refuse.00096","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer} … nein, das genieß ich allein."}
+{"id":"about_victim.glee.refuse.00096","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nein, in die glückliche Lage kommst du bei mir nicht."}
 {"id":"about_victim.glee.refuse.00097","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Bleib ruhig im Irrtum.","temperament":["cold"]}
 {"id":"about_victim.glee.refuse.00098","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Das Schweigen macht mir Heidenspaß!","tags":["laugh"]}
-{"id":"about_victim.glee.lie.00044","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer}? Kenn ich gar nicht. Bekommst du jetzt Ärger?"}
+{"id":"about_victim.glee.lie.00044","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Wenn ich sage, ich kenn {Opfer} gar nicht, schaust du dann noch mal so?","victimKind":["human"]}
 {"id":"about_victim.glee.lie.00045","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich lach nicht deswegen, Ehrenwort!","tags":["laugh"]}
 {"id":"about_victim.glee.lie.00046","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich hab {Opfer} nichts als Glück gewünscht. Ha!","temperament":["sly"],"victimKind":["human"]}
 {"id":"about_victim.glee.lie.00047","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Für das Vieh hätt ich Gold gegeben, hihi!","victimKind":["animal"],"tags":["laugh","money"]}
@@ -312,7 +312,7 @@
 {"id":"about_victim.glee.lie.00060","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich kenn da bloß den Namen. Such schön!","victimKind":["place"]}
 {"id":"about_victim.glee.lie.00061","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Vieh hab ich immer ernst genommen. Ha!","victimKind":["animal"]}
 {"id":"about_victim.glee.lie.00062","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Zu dem Plunder? Nie gesehen, Pech gehabt!","victimKind":["object"]}
-{"id":"about_victim.glee.lie.00063","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer}? Gestern schon vergessen, du jetzt auch?"}
+{"id":"about_victim.glee.lie.00063","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Nichts davon hat mich je gekümmert. Du kannst dein schönes Geschreibsel wieder durchstreichen."}
 {"id":"about_victim.glee.lie.00064","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Über {Opfer} hab ich nie gelacht. Bis heute.","temperament":["cold"],"victimKind":["human"],"tags":["laugh"]}
 {"id":"about_victim.glee.lie.00065","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Seit meiner Jugend nichts davon gehört. Zu dumm!","tags":["old"]}
 {"id":"about_victim.glee.lie.00066","occasion":"about_victim","feeling":"glee","stance":"lie","text":"So was war mir zuallererst heilig, ehrlich!","temperament":["sly"],"tags":["religious"]}
@@ -334,7 +334,7 @@
 {"id":"about_victim.glee.lie.00082","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Jedes Tier ist mein Freund. Lach ich etwa?","victimKind":["animal"],"tags":["laugh"]}
 {"id":"about_victim.glee.lie.00083","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Wusste nie, wem das Stück gehört. Jetzt bin ich aber froh!","victimKind":["object"]}
 {"id":"about_victim.glee.lie.00084","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich liebe den Ort, lach mich nicht aus!","victimKind":["place"],"tags":["laugh"]}
-{"id":"about_victim.glee.lie.00085","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer}? Das soll mich freuen? Auf keinen Fall!"}
+{"id":"about_victim.glee.lie.00085","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Dass {Tat} mir recht kommt? Du beleidigst mich! Halt mal mein Tuch, mir kommen die Tränen."}
 {"id":"about_victim.glee.lie.00086","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Gar kein bisschen komisch find ich das, gar nicht!","tags":["child"]}
 {"id":"about_victim.glee.lie.00087","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Hast du’n Pech! Ich weiß nur Gutes!","temperament":["hard"]}
 {"id":"about_victim.glee.lie.00088","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Zu {Opfer} hab ich immer gehalten. Und du?","victimKind":["human"]}
@@ -347,8 +347,8 @@
 {"id":"about_victim.glee.lie.00095","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Darüber würd ich nie spotten, du Komiker!","temperament":["hard"]}
 {"id":"about_victim.glee.lie.00096","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Weiß nicht mal, wie man hinkommt. Bist du nass geworden?","victimKind":["place"]}
 {"id":"about_victim.glee.lie.00097","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Einzigartig, sag ich seit Jahren! Haha!","victimKind":["object"],"tags":["laugh"]}
-{"id":"about_victim.glee.lie.00098","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer}? Ich hab’s kommen sehen, jede Kleinigkeit!"}
-{"id":"about_victim.glee.deflect.00044","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"{Opfer}? Mach mir das Gesicht von {Verdaechtiger} vor!"}
+{"id":"about_victim.glee.lie.00098","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Jede Kleinigkeit hab ich kommen sehen. Willst du dich neben mich stellen und auch mal was sehen?"}
+{"id":"about_victim.glee.deflect.00044","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Mach mal das Gesicht von {Verdaechtiger} nach, wenn du „{Opfer}“ sagst!","victimKind":["human","animal"]}
 {"id":"about_victim.glee.deflect.00045","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie gefällt’s dir, wenn keiner antwortet?","tags":["laugh"]}
 {"id":"about_victim.glee.deflect.00046","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hast du dich an {Verdaechtiger} auch so angeschlichen?","temperament":["sly"]}
 {"id":"about_victim.glee.deflect.00047","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was murmelt {Verdaechtiger} über {Opfer}? Was Lustiges?","victimKind":["human"]}
@@ -361,7 +361,7 @@
 {"id":"about_victim.glee.deflect.00054","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hör dir das Gewäsch von {Verdaechtiger} an!","tags":["gossip"]}
 {"id":"about_victim.glee.deflect.00055","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wer bringt {Verdaechtiger} die nette Nachricht?","temperament":["sly"]}
 {"id":"about_victim.glee.deflect.00056","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Bei {Verdaechtiger} holst du dir auch nichts als Spott!","temperament":["hard"]}
-{"id":"about_victim.glee.deflect.00057","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"{Opfer}? Deine Meinung wär zum Totlachen!"}
+{"id":"about_victim.glee.deflect.00057","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was du über die ganze Sache denkst, wär bestimmt zum Totlachen!","tags":["laugh"]}
 {"id":"about_victim.glee.deflect.00058","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Lies {Verdaechtiger} was vom Weltuntergang vor!","tags":["religious"]}
 {"id":"about_victim.glee.deflect.00059","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Och, ich wüsst gern, wie {Verdaechtiger} dreinschaut.","temperament":["soft"]}
 {"id":"about_victim.glee.deflect.00060","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Dir schmeckt die Sahne jetzt sauer, was?","tags":["food"]}
@@ -376,7 +376,7 @@
 {"id":"about_victim.glee.deflect.00069","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie viel weißt du denn von Vieh, Schlaumeier?","victimKind":["animal"]}
 {"id":"about_victim.glee.deflect.00070","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie oft bist du da hingefallen?","victimKind":["place"]}
 {"id":"about_victim.glee.deflect.00071","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hält {Verdaechtiger} das für den großen Schatz? Ha!","victimKind":["object"]}
-{"id":"about_victim.glee.deflect.00072","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"{Opfer}? Sieh’s mal mit den Augen von {Verdaechtiger}!"}
+{"id":"about_victim.glee.deflect.00072","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie oft hast du mit {Verdaechtiger} über {Opfer} geredet, bis du so wichtig dreinschauen konntest?","victimKind":["human"]}
 {"id":"about_victim.glee.deflect.00073","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Erzähl {Verdaechtiger} den Witz, nicht mir!","tags":["gossip"]}
 {"id":"about_victim.glee.deflect.00074","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Gönnst du dir vor dem Gang zu {Verdaechtiger} einen Schnaps?","tags":["drink"]}
 {"id":"about_victim.glee.deflect.00075","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du bist mir die größere Lachnummer!","temperament":["hard"],"tags":["laugh"]}
@@ -386,7 +386,7 @@
 {"id":"about_victim.glee.deflect.00079","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Ach, du möchtest wohl so schlau sein wie {Verdaechtiger}?","temperament":["soft"]}
 {"id":"about_victim.glee.deflect.00080","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hast du die Stimme von {Verdaechtiger} nachgemacht?","tags":["laugh"]}
 {"id":"about_victim.glee.deflect.00081","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Geh und segne {Verdaechtiger} mit deiner Neugier!","tags":["religious"]}
-{"id":"about_victim.glee.deflect.00082","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"{Opfer}? Hat {Verdaechtiger} schon Seufzen gelernt?"}
+{"id":"about_victim.glee.deflect.00082","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hat {Verdaechtiger} schon das Seufzen gelernt? Sag „{Opfer}“ und prüf’s!","victimKind":["human","animal"]}
 {"id":"about_victim.glee.deflect.00083","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Zeig mal, wie du ernst gucken kannst!","tags":["child"]}
 {"id":"about_victim.glee.deflect.00084","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was {Verdaechtiger} dazu einfällt, wär mir ein Pfund wert!","tags":["old","money"]}
 {"id":"about_victim.glee.deflect.00085","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wollen wir {Verdaechtiger} was Falsches einflüstern?","tags":["gossip"]}
@@ -401,14 +401,14 @@
 {"id":"about_victim.glee.deflect.00094","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie gern nähm ich dich zu {Verdaechtiger} mit!","tags":["laugh"]}
 {"id":"about_victim.glee.deflect.00095","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie viel Ärger macht dir {Verdaechtiger} heute?","temperament":["sly"]}
 {"id":"about_victim.glee.deflect.00096","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Deinen Vorgesetzten wird’s gefallen, was?","temperament":["cold"]}
-{"id":"about_victim.glee.deflect.00097","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"{Opfer}? Du hättest wohl gern einen leichteren Dienst?"}
+{"id":"about_victim.glee.deflect.00097","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du hättest wohl gern einen leichteren Dienst? Guck, ob noch wer Laub fegen muss!"}
 {"id":"about_victim.glee.deflect.00098","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wann kriegt {Verdaechtiger} von der Sache Wind? Hoffentlich bald!","tags":["gossip"]}
-{"id":"about_victim.glee.feign.00044","occasion":"about_victim","feeling":"glee","stance":"feign","text":"{Opfer}? Ist das der Witz von vorhin?"}
+{"id":"about_victim.glee.feign.00044","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was war das für ein lustiger Laut vorhin? „{Opfer}“?","victimKind":["human","animal"]}
 {"id":"about_victim.glee.feign.00045","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Du hättest mir das vorher einflüstern sollen, ha!","tags":["laugh"]}
 {"id":"about_victim.glee.feign.00046","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Angenommen, ich wüsst gar nichts. Pech, was?","temperament":["sly"]}
 {"id":"about_victim.glee.feign.00047","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wer soll {Opfer} kennen? Ach, ich etwa?","victimKind":["human"]}
 {"id":"about_victim.glee.feign.00048","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Redest du vom Vieh oder von der Wache?","victimKind":["animal"]}
-{"id":"about_victim.glee.feign.00049","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wozu taugt das Ding außer zum Stolpern?","victimKind":["object"]}
+{"id":"about_victim.glee.feign.00049","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was soll man mit dem guten Stück denn anfangen? Ich würd wahrscheinlich drüber stolpern!","victimKind":["object"]}
 {"id":"about_victim.glee.feign.00050","occasion":"about_victim","feeling":"glee","stance":"feign","text":"So heißt jetzt das Ende der Welt?","victimKind":["place"]}
 {"id":"about_victim.glee.feign.00051","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Dein Pech fängt bei meiner Unwissenheit an.","temperament":["cold"]}
 {"id":"about_victim.glee.feign.00052","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich hab die Stelle mit dem Kichern nicht verstanden!","tags":["child","laugh"]}
@@ -416,7 +416,7 @@
 {"id":"about_victim.glee.feign.00054","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ha! Was gehört {Besitzer} denn noch alles?","victimKind":["animal","place","object"]}
 {"id":"about_victim.glee.feign.00055","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was hat man mir denn Schönes verschwiegen?","tags":["gossip"]}
 {"id":"about_victim.glee.feign.00056","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wie heißt das? Lach nicht, ich weiß es wirklich nicht!","tags":["laugh"]}
-{"id":"about_victim.glee.feign.00057","occasion":"about_victim","feeling":"glee","stance":"feign","text":"{Opfer}? Bin ich im falschen Trauerspiel?"}
+{"id":"about_victim.glee.feign.00057","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Hast du mich für ein Trauerspiel geholt? Ich weiß ja nicht mal, wer die Hauptrolle hat!"}
 {"id":"about_victim.glee.feign.00058","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Erzähl’s von vorn, ich amüsier mich grad so.","temperament":["sly"]}
 {"id":"about_victim.glee.feign.00059","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Och, ich schau wohl so ratlos wie du.","temperament":["soft"]}
 {"id":"about_victim.glee.feign.00060","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Weiß der Geier. Hau dich zu den andern!","temperament":["hard"]}
@@ -434,7 +434,7 @@
 {"id":"about_victim.glee.feign.00072","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ist das ein Name oder ein Niesen?","tags":["child"]}
 {"id":"about_victim.glee.feign.00073","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Womit amüsiert sich die Straße denn jetzt?","tags":["gossip"]}
 {"id":"about_victim.glee.feign.00074","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Seh ich aus wie die Allwissenheit in Person? Herrlich!","tags":["religious"]}
-{"id":"about_victim.glee.feign.00075","occasion":"about_victim","feeling":"glee","stance":"feign","text":"{Opfer}? Ich dachte, du wolltest was Ernstes wissen."}
+{"id":"about_victim.glee.feign.00075","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich dachte, du wolltest was Ernstes wissen. Was in aller Welt ist „{Opfer}“?","victimKind":["human","animal"]}
 {"id":"about_victim.glee.feign.00076","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was hast du wieder als selbstverständlich angenommen?","tags":["laugh"]}
 {"id":"about_victim.glee.feign.00077","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Red Deutsch, du großes Rätsel!","temperament":["hard"]}
 {"id":"about_victim.glee.feign.00078","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Woher denn, haha! Hab ich einen siebten Sinn?","tags":["laugh"]}
@@ -444,7 +444,7 @@
 {"id":"about_victim.glee.feign.00082","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Du setzt aufs falsche Gedächtnis. Wie üblich.","temperament":["cold"]}
 {"id":"about_victim.glee.feign.00083","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich hab das Wort noch nie gehört! Noch mal!","tags":["child"]}
 {"id":"about_victim.glee.feign.00084","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wie soll mir das einfallen bei dem Gesicht?","tags":["old"]}
-{"id":"about_victim.glee.feign.00085","occasion":"about_victim","feeling":"glee","stance":"feign","text":"{Opfer}? Hab ich glatt verschlafen, ha!"}
+{"id":"about_victim.glee.feign.00085","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich hab’s glatt verschlafen. Hat’s außer mir noch wen gestört, dass ich nicht mitreden kann?"}
 {"id":"about_victim.glee.feign.00086","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was hab ich verpasst außer dem Braten?","tags":["food"]}
 {"id":"about_victim.glee.feign.00087","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Schütt nach, dann weiß ich’s womöglich!","tags":["drink"]}
 {"id":"about_victim.glee.feign.00088","occasion":"about_victim","feeling":"glee","stance":"feign","text":"War das Stück was Gescheites, oder bloß teuer?","victimKind":["object"],"tags":["money"]}
@@ -456,11 +456,11 @@
 {"id":"about_victim.glee.feign.00094","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Sagen wir mal, ich glaub dir den Namen.","temperament":["sly"]}
 {"id":"about_victim.glee.feign.00095","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Muss man das vor der Taufe wissen?","tags":["religious"]}
 {"id":"about_victim.glee.feign.00096","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Erklär mir’s mit Händen, das war vorhin lustig!","tags":["laugh"]}
-{"id":"about_victim.glee.feign.00097","occasion":"about_victim","feeling":"glee","stance":"feign","text":"{Opfer}? Du kannst das bestimmt noch dümmer sagen."}
+{"id":"about_victim.glee.feign.00097","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Verstanden hab ich schon beim ersten Mal nichts! Aber du kannst das bestimmt noch dümmer sagen."}
 {"id":"about_victim.glee.feign.00098","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wie meinst du das? Mitsamt dem langen Gesicht?"}
-{"id":"about_victim.glee.truth.00044","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Opfer}? Ich hab schöner gelacht als heut noch nie.","tags":["laugh"]}
+{"id":"about_victim.glee.truth.00044","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wie sich auf einmal alle lieben, seit {Tat} die Runde macht! Ich hab lang nicht so lachen müssen.","tags":["laugh"]}
 {"id":"about_victim.glee.truth.00045","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Für {Opfer} hab ich nicht mal ein „ach“ übrig.","temperament":["sly"],"victimKind":["human"]}
-{"id":"about_victim.glee.truth.00046","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Mich hat an {Opfer} schon der Name gejuckt.","victimKind":["human"]}
+{"id":"about_victim.glee.truth.00046","occasion":"about_victim","feeling":"glee","stance":"truth","text":"An {Opfer} find ich schon den Namen komisch, ich wart noch auf den Rest.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.truth.00047","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich gönn {Besitzer} die Aufregung von Herzen.","victimKind":["animal","place","object"]}
 {"id":"about_victim.glee.truth.00048","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Nun ist’s stiller um das Vieh. Gut so!","victimKind":["animal"]}
 {"id":"about_victim.glee.truth.00049","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Gerade da! Das ärgert jetzt die richtigen Leute!","victimKind":["place"]}
@@ -476,7 +476,7 @@
 {"id":"about_victim.glee.truth.00059","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Das Fleckchen hat mir nie gepasst.","victimKind":["place"]}
 {"id":"about_victim.glee.truth.00060","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Mein aufrichtiges Beileid gilt den Neugierigen!","temperament":["sly"]}
 {"id":"about_victim.glee.truth.00061","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Der Tratsch wird endlich wieder gut.","tags":["gossip"]}
-{"id":"about_victim.glee.truth.00062","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Opfer}? Eine Freude, wie du das aussprichst!"}
+{"id":"about_victim.glee.truth.00062","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Opfer}? Eine Freude, wie du das aussprichst!","victimKind":["human","animal"]}
 {"id":"about_victim.glee.truth.00063","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich muss beim Frühstück immerzu in die Faust lachen!","tags":["laugh","food"]}
 {"id":"about_victim.glee.truth.00064","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Mehr als ein Achselzucken? Ein Grinsen.","temperament":["cold"],"tags":["laugh"]}
 {"id":"about_victim.glee.truth.00065","occasion":"about_victim","feeling":"glee","stance":"truth","text":"So viel Vergnügen hab ich nicht mehr oft.","tags":["old"]}
@@ -488,7 +488,7 @@
 {"id":"about_victim.glee.truth.00071","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Da lernt wer den Wert von Schlössern!","victimKind":["object"]}
 {"id":"about_victim.glee.truth.00072","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich schluck den Lacher schon den ganzen Tag.","tags":["laugh"]}
 {"id":"about_victim.glee.truth.00073","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Für meine Sünden, das war’s mir wert.","tags":["religious"]}
-{"id":"about_victim.glee.truth.00074","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Opfer}? Dazu fällt mir ein fröhliches Lied ein."}
+{"id":"about_victim.glee.truth.00074","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Bei {Opfer} fällt mir so ein fröhliches Lied ein. Willst du’s dir anhören oder rufst du gleich die Wache?","victimKind":["human"]}
 {"id":"about_victim.glee.truth.00075","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Das kleine bisschen Freude lass mir, ja?","temperament":["soft"]}
 {"id":"about_victim.glee.truth.00076","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wär ich anständig, würd ich’s schade finden.","temperament":["sly"]}
 {"id":"about_victim.glee.truth.00077","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wegen {Opfer} bind ich mir kein schwarzes Band um!","victimKind":["human"]}
@@ -501,7 +501,7 @@
 {"id":"about_victim.glee.truth.00084","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Da werden sie alle sauer. Gut!","tags":["child"]}
 {"id":"about_victim.glee.truth.00085","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Der Herr versteht was von Gerechtigkeit.","tags":["religious"]}
 {"id":"about_victim.glee.truth.00086","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Mein Gesicht tut weh vom Freundlichbleiben!","tags":["laugh"]}
-{"id":"about_victim.glee.truth.00087","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Opfer}? Geweint hab ich, ja. Vor Lachen.","tags":["laugh"]}
+{"id":"about_victim.glee.truth.00087","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Geweint hab ich, ja, bis zum Schluckauf. Vor Lachen.","tags":["laugh"]}
 {"id":"about_victim.glee.truth.00088","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Tja, jetzt weiß {Besitzer} auch, wie das ist.","victimKind":["animal","place","object"]}
 {"id":"about_victim.glee.truth.00089","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich weiß, es gehört sich nicht. Ich grins trotzdem.","temperament":["soft"],"tags":["laugh"]}
 {"id":"about_victim.glee.truth.00090","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Bei {Opfer} krieg ich kein ernstes Gesicht hin.","victimKind":["human"]}
@@ -513,7 +513,7 @@
 {"id":"about_victim.glee.truth.00096","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wär doch schade um jede ehrliche Träne!","temperament":["hard"]}
 {"id":"about_victim.glee.truth.00097","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich blas in den Tee, damit’s keiner sieht.","tags":["food"]}
 {"id":"about_victim.glee.truth.00098","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Der Tag ist mir noch nie so kurz geworden."}
-{"id":"about_victim.glee.evade.00044","occasion":"about_victim","feeling":"glee","stance":"evade","text":"{Opfer}? Guckst du immer so von unten?"}
+{"id":"about_victim.glee.evade.00044","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wenn du {Opfer} meinst … Wieso guckst du immer so von unten, klemmt der Kragen?","victimKind":["human"]}
 {"id":"about_victim.glee.evade.00045","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Kicherst du bei Predigten auch?","tags":["laugh","religious"]}
 {"id":"about_victim.glee.evade.00046","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wusstest du, wie du von hinten aussiehst?","temperament":["hard"]}
 {"id":"about_victim.glee.evade.00047","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Dreh deine feine Mütze mal richtig rum.","temperament":["sly"]}
@@ -529,7 +529,7 @@
 {"id":"about_victim.glee.evade.00057","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich zeig dir, wie dein Mund gezuckt hat!","tags":["laugh"]}
 {"id":"about_victim.glee.evade.00058","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Och, wird dir schon die Nase blau?","temperament":["soft"]}
 {"id":"about_victim.glee.evade.00059","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Da ist die Tinte wieder umsonst geholt!"}
-{"id":"about_victim.glee.evade.00060","occasion":"about_victim","feeling":"glee","stance":"evade","text":"{Opfer}? Wirst du nach Stunden fürs Gucken bezahlt?","tags":["money"]}
+{"id":"about_victim.glee.evade.00060","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wirst du eigentlich nach Stunden bezahlt fürs große Augenmachen?","tags":["money"]}
 {"id":"about_victim.glee.evade.00061","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du trinkst Ale wie eine alte Tante!","tags":["drink"]}
 {"id":"about_victim.glee.evade.00062","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du hast da noch einen Rest vom Frühstück!","tags":["food"]}
 {"id":"about_victim.glee.evade.00063","occasion":"about_victim","feeling":"glee","stance":"evade","text":"So dumm hat mein Großvater immer beim Rechnen geguckt.","tags":["old"]}
@@ -541,7 +541,7 @@
 {"id":"about_victim.glee.evade.00069","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wie wär’s mit Unterricht im Buchstabieren?","temperament":["sly"]}
 {"id":"about_victim.glee.evade.00070","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Dein Heiligenschein ist schief!","tags":["religious"]}
 {"id":"about_victim.glee.evade.00071","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Hat der Senf geholfen? Du wirst so rot!","tags":["food"]}
-{"id":"about_victim.glee.evade.00072","occasion":"about_victim","feeling":"glee","stance":"evade","text":"{Opfer}? Hast du’s schon mal im Zirkus versucht?"}
+{"id":"about_victim.glee.evade.00072","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Die Bewegung mit dem Stift! Hast du’s schon mal im Zirkus versucht?"}
 {"id":"about_victim.glee.evade.00073","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Deine Karriere ist wohl steil. Bergab.","temperament":["cold"]}
 {"id":"about_victim.glee.evade.00074","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Soll ich dir zum Trost was stricken?","temperament":["soft"]}
 {"id":"about_victim.glee.evade.00075","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich wett, du fällst auch noch über die Schwelle!","temperament":["hard"]}
@@ -556,9 +556,9 @@
 {"id":"about_victim.glee.evade.00084","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Alle reden über deinen Gang, weißt du?","tags":["gossip"]}
 {"id":"about_victim.glee.evade.00085","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du quietschst ja beim Laufen!","temperament":["hard"]}
 {"id":"about_victim.glee.evade.00086","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Kannst du beim Trinken immer so schön kleckern?","tags":["drink"]}
-{"id":"about_victim.glee.evade.00087","occasion":"about_victim","feeling":"glee","stance":"evade","text":"{Opfer}? Grüß mir die Herren mit den krummen Nasen!"}
+{"id":"about_victim.glee.evade.00087","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ach, wo’s um Namen geht, wie heißt denn der Herr mit der Nase, die immer woanders hinzeigt?"}
 {"id":"about_victim.glee.evade.00088","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du wirkst noch ratloser als zu erwarten.","temperament":["cold"]}
-{"id":"about_victim.glee.evade.00089","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Stellt ihr alle so die Ohren auf, wenn’s ernst wird?","tags":["laugh"]}
+{"id":"about_victim.glee.evade.00089","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Stellt ihr alle so die Ohren auf, wenn’s ernst wird?","tags":["laugh"],"temperament":["hard"]}
 {"id":"about_victim.glee.evade.00090","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ein kleines Trostpflaster für den großen Stolz?","temperament":["soft"]}
 {"id":"about_victim.glee.evade.00091","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Heut lern ich doch glatt noch das Kichern!","tags":["old","laugh"]}
 {"id":"about_victim.glee.evade.00092","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Zitronen gegessen, {Anrede}?","tags":["food"]}
@@ -566,9 +566,9 @@
 {"id":"about_victim.glee.evade.00094","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Hätt ich nur um deine Geduld gewettet!","temperament":["sly"]}
 {"id":"about_victim.glee.evade.00095","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Erzähl mal, wie du den Weg verloren hast!"}
 {"id":"about_victim.glee.evade.00096","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du hast immer noch zwei verschiedene Strümpfe an!","tags":["child"]}
-{"id":"about_victim.glee.evade.00097","occasion":"about_victim","feeling":"glee","stance":"evade","text":"{Opfer}? Schau lieber nach deiner tropfenden Nase."}
+{"id":"about_victim.glee.evade.00097","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Schreib „{Opfer}“ doch später, schau lieber erst nach deiner tropfenden Nase!","victimKind":["human","animal"]}
 {"id":"about_victim.glee.evade.00098","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Der Dienst macht dich richtig schön alt!","temperament":["hard"]}
-{"id":"about_victim.glee.refuse.00099","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer}? Ach, ich würd dir doch bloß die Überraschung verderben!"}
+{"id":"about_victim.glee.refuse.00099","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ach, ich würd dir doch bloß die Überraschung verderben! Frag schön weiter im Dorf."}
 {"id":"about_victim.glee.refuse.00100","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich sag nichts. Mein Grinsen kann ich dir aber nicht ersparen.","tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00101","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Erlaub mir die Freude, dir das Vergnügen zu verweigern.","temperament":["sly"]}
 {"id":"about_victim.glee.refuse.00102","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Geheim! Und du kriegst es nie raus!","tags":["child"]}
@@ -578,7 +578,7 @@
 {"id":"about_victim.glee.refuse.00106","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Wär doch eine Schande, wenn ich den Lästerzungen die Arbeit abnähm!","tags":["gossip"]}
 {"id":"about_victim.glee.refuse.00107","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Mir altem Ding lässt du die Freude, mein Maul zu halten.","tags":["old","crude"]}
 {"id":"about_victim.glee.refuse.00108","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich bleib ganz still und du wirst immer länger im Hals!"}
-{"id":"about_victim.glee.refuse.00109","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer}? Ich kicher nur, du musst dir den Rest denken!","tags":["laugh"]}
+{"id":"about_victim.glee.refuse.00109","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich kicher bloß bei {Opfer} so. Warum, das behalt ich für mich!","tags":["laugh"],"victimKind":["human"]}
 {"id":"about_victim.glee.refuse.00110","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Von ihr? Ich soll dir doch nicht den Spaß am Raten nehmen!","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.refuse.00111","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Er wär mir schön böse, wenn ich dir das sagte. Schade eigentlich!","temperament":["sly"],"victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00112","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ach, die beiden. Hahaha, sag ich nicht!","victimKind":["human"],"victimForm":["pl"],"tags":["laugh"]}
@@ -622,17 +622,17 @@
 {"id":"about_victim.glee.refuse.00150","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich kenn da jeden Stein und nenn dir keinen einzigen!","victimKind":["place"],"tags":["child"]}
 {"id":"about_victim.glee.refuse.00151","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"So lang wie ich da … nein, das find jetzt mal selber raus, {Anrede}!","victimKind":["place"],"tags":["old"]}
 {"id":"about_victim.glee.refuse.00152","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Über den geschändeten Platz schweigt mein frommer Mund. Die Augen kann ich nicht so in Zucht halten!","victimKind":["place"],"tags":["religious"]}
-{"id":"about_victim.glee.refuse.00153","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Von mir kriegst du zu dem Ort nichts außer aufrichtiges Beileid für deine Stiefel!","temperament":["sly"],"victimKind":["place"]}
-{"id":"about_victim.glee.lie.00099","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer}? Ich hab nichts dafür übrig außer reinem Mitleid. Wo soll ich bitte gegrinst haben?","tags":["laugh"]}
+{"id":"about_victim.glee.refuse.00153","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Von mir kriegst du zu dem Ort nichts außer aufrichtigem Beileid für deine Stiefel!","temperament":["sly"],"victimKind":["place"]}
+{"id":"about_victim.glee.lie.00099","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Was ich empfinde, ist reines Mitleid. Wo soll ich bitte gegrinst haben?","tags":["laugh"]}
 {"id":"about_victim.glee.lie.00100","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich geb dir mein Wort, ich hab nie auf so eine hübsche Wendung gehofft.","temperament":["sly"]}
 {"id":"about_victim.glee.lie.00101","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Nicht die leiseste Ahnung, ha! Hattest du dir mehr versprochen?","tags":["laugh"]}
 {"id":"about_victim.glee.lie.00102","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich hab mich überhaupt nicht gefreut, ich zeig bloß so meine Zähne!","tags":["child"]}
 {"id":"about_victim.glee.lie.00103","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Deine Mühe mir gegenüber ist umsonst. Ich weiß nicht mehr als ein Neugeborenes.","temperament":["cold"]}
 {"id":"about_victim.glee.lie.00104","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich hab das immer furchtbar ernst genommen! Musst du mir glauben, haha!","temperament":["hard"],"tags":["laugh"]}
-{"id":"about_victim.glee.lie.00105","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Jedes Gerücht hab ich erstickt, eh es die Runde machen konnte! Hat es sie gemacht?","tags":["gossip"]}
+{"id":"about_victim.glee.lie.00105","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Jedes Gerücht hab ich erstickt, eh es die Runde machen konnte! Wie weit ist das letzte gekommen?","tags":["gossip"]}
 {"id":"about_victim.glee.lie.00106","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Mir altem Ding ist seit Tagen nicht zum Lachen. Pardon, das war Schluckauf!","tags":["old","laugh"]}
 {"id":"about_victim.glee.lie.00107","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich bete um nichts als ein gutes Ende. Für alle, gewiss auch für dich!","tags":["religious"]}
-{"id":"about_victim.glee.lie.00108","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer}? Nie was gehört. Was ich da kichere, geht dich nichts an!","tags":["laugh"]}
+{"id":"about_victim.glee.lie.00108","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Von {Opfer}? Kein Wort gehört. Was ich da kichere, geht dich nichts an!","tags":["laugh"],"victimKind":["human"]}
 {"id":"about_victim.glee.lie.00109","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Kein bisschen hat sich meine Laune gebessert, {Anrede}. Wie kommst du nur drauf?","temperament":["sly"]}
 {"id":"about_victim.glee.lie.00110","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich wusste nicht mal, wie sie heißt, bei meiner Ehre! Hihi, was hast du denn erwartet?","victimKind":["human"],"victimForm":["f"],"tags":["laugh"]}
 {"id":"about_victim.glee.lie.00111","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich hab ihn immer gern lachen sehen, ganz besonders, wenn er Anlass zum Gegenteil hatte.","temperament":["sly"],"victimKind":["human"],"victimForm":["m"],"tags":["laugh"]}
@@ -644,7 +644,7 @@
 {"id":"about_victim.glee.lie.00117","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Über {Opfer}? Nie mitgeschwatzt. Ich hab immer nur den richtigen Augenblick zum Lachen verpasst!","victimKind":["human"],"tags":["laugh","gossip"]}
 {"id":"about_victim.glee.lie.00118","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Wenn ich was über {Opfer} weiß, krieg ich Sommersprossen. Hab ich doch schon, hihi!","victimKind":["human"],"tags":["child","laugh"]}
 {"id":"about_victim.glee.lie.00119","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Vor {Opfer} und dem Herrgott beschwör ich mein Bedauern, sobald ich wieder Luft hab!","victimKind":["human"],"tags":["religious"]}
-{"id":"about_victim.glee.lie.00120","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich alter Mensch war immer stolz auf {Opfer}. Auf die Art, wie man’s bei einem zahmen Floh ist!","victimKind":["human"],"tags":["old"]}
+{"id":"about_victim.glee.lie.00120","occasion":"about_victim","feeling":"glee","stance":"lie","text":"In meinem Alter darf ich doch noch sagen, wie stolz ich auf {Opfer} bin! Etwa so stolz wie auf einen zahmen Floh!","victimKind":["human"],"tags":["old"]}
 {"id":"about_victim.glee.lie.00121","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Wie schade um das arme Tier! Halt meinen Ärmel, ich brech vor lauter Kummer zusammen, haha!","victimKind":["animal"],"tags":["laugh"]}
 {"id":"about_victim.glee.lie.00122","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich war ihm treuer als der treueste Hund. Wer knurrt da jetzt?","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.lie.00123","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich hätte sie mit Freuden aufgenommen, bei jemand anderem natürlich!","temperament":["cold"],"victimKind":["animal"],"victimForm":["f"]}
@@ -678,7 +678,7 @@
 {"id":"about_victim.glee.lie.00151","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Dort kenn ich mich besser aus als alle hier, also lasst mich bloß nicht führen!","temperament":["hard"],"victimKind":["place"]}
 {"id":"about_victim.glee.lie.00152","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich bin nie da gewesen! Wenn ich’s wär, würd ich dir’s auch nicht sagen, ätsch!","victimKind":["place"],"tags":["child"]}
 {"id":"about_victim.glee.lie.00153","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Auf meine alten Tage ging mir kein Ort so zu Herzen. Ich muss erst mal verschnaufen vom Grinsen!","victimKind":["place"],"tags":["old","laugh"]}
-{"id":"about_victim.glee.deflect.00099","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"{Opfer}? Ach, was hättest du denn am liebsten nicht gehört?"}
+{"id":"about_victim.glee.deflect.00099","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hat man dir schon was über {Opfer} erzählt, was du am liebsten nicht gehört hättest?","victimKind":["human"]}
 {"id":"about_victim.glee.deflect.00100","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Und wenn {Verdaechtiger} dir schon alles verraten hätte, hättest du noch dieses schöne lange Gesicht?","temperament":["sly"]}
 {"id":"about_victim.glee.deflect.00101","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Dein eigener Anteil an dem Vergnügen wäre mir lieber als Gesprächsstoff.","temperament":["cold"]}
 {"id":"about_victim.glee.deflect.00102","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Ich lach erst, wenn du zugibst, was du selber denkst!","tags":["laugh"]}
@@ -733,7 +733,7 @@
 {"id":"about_victim.glee.deflect.00151","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was würde {Verdaechtiger} dort tun, beten oder weglaufen? Ich wette auf die Schuhe!","victimKind":["place"],"tags":["religious"]}
 {"id":"about_victim.glee.deflect.00152","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Die alten Beine haben’s doch nicht weiter als deine, wieso brauchst du so lang zu dem Fleck?","victimKind":["place"],"tags":["old"]}
 {"id":"about_victim.glee.deflect.00153","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie viel von deiner Würde bleibt dort in der Erde stecken? Ich fürchte, der Rest!","temperament":["cold"],"victimKind":["place"]}
-{"id":"about_victim.glee.feign.00099","occasion":"about_victim","feeling":"glee","stance":"feign","text":"{Opfer}? Hab ich was Schönes zu lachen verpasst?","tags":["laugh"]}
+{"id":"about_victim.glee.feign.00099","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Hab ich da mit dem Unglück noch einen Witz zum Lachen versäumt?","tags":["laugh"]}
 {"id":"about_victim.glee.feign.00100","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wie war das, du wolltest mich ins Bild setzen? Ich hab’s bitter nötig!","temperament":["sly"]}
 {"id":"about_victim.glee.feign.00101","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich glaub, ich hab nie was davon gehört. Zu dumm, du hattest dich so gefreut!","tags":["laugh"]}
 {"id":"about_victim.glee.feign.00102","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Deiner Frage fehlt nur eine Kleinigkeit. Jemand, der die Antwort kennt.","temperament":["cold"]}
@@ -742,7 +742,7 @@
 {"id":"about_victim.glee.feign.00105","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Mir altem Ding musst du erst erklären, wozu du so neugierig guckst!","tags":["old"]}
 {"id":"about_victim.glee.feign.00106","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Lass dir’s vom Herrn erklären, ich begreif’s frühestens nach dem Jüngsten Tag!","tags":["religious"]}
 {"id":"about_victim.glee.feign.00107","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wieso weiß ich noch gar nichts? Ich verpass doch sonst keine gute Klatscherei!","tags":["gossip"]}
-{"id":"about_victim.glee.feign.00108","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Sagen wir mal, mir fehlt der Anfang von deinem „{Opfer}“. Und das Ende auch!","temperament":["sly"]}
+{"id":"about_victim.glee.feign.00108","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Sagen wir mal, mir fehlt der Anfang von deinem „{Opfer}“. Und das Ende auch!","temperament":["sly"],"victimKind":["human","animal"]}
 {"id":"about_victim.glee.feign.00109","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich müsst das wissen, sagst du? Du schaust ja aus, als wüsstest du’s selber nicht!"}
 {"id":"about_victim.glee.feign.00110","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Mir scheint, ich kenn ihren Namen vom Lachen, aber worüber war das noch gleich?","victimKind":["human"],"victimForm":["f"],"tags":["laugh"]}
 {"id":"about_victim.glee.feign.00111","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Er soll mir bekannt sein? Das hätte mir jemand rechtzeitig sagen sollen.","temperament":["cold"],"victimKind":["human"],"victimForm":["m"]}
@@ -753,9 +753,9 @@
 {"id":"about_victim.glee.feign.00116","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Die zwei hab ich bestimmt schon gesehen, aber gleichzeitig? Das überfordert mich, hihi!","victimKind":["human"],"victimForm":["pl"],"tags":["laugh"]}
 {"id":"about_victim.glee.feign.00117","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was soll ich denn von {Opfer} gehört haben? Fang mit den saftigsten Lügen an!","temperament":["sly"],"victimKind":["human"],"tags":["gossip"]}
 {"id":"about_victim.glee.feign.00118","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Vor dem Herrn kenn ich {Opfer} so gut wie dich. Wie heißt du noch mal?","victimKind":["human"],"tags":["religious"]}
-{"id":"about_victim.glee.feign.00119","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wenn mir der Name {Opfer} wieder einfällt, kennst du den Weg zur Tür schon auswendig!","victimKind":["human"],"tags":["old"]}
+{"id":"about_victim.glee.feign.00119","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wenn mir der Name {Opfer} wieder einfällt, kennst du den Weg zur Tür schon auswendig!","victimKind":["human"],"tags":["old"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.feign.00120","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ob mir {Opfer} was sagt, möchtest du wissen? Probier’s mit einem besseren Gedächtnis als meinem!","temperament":["cold"],"victimKind":["human"]}
-{"id":"about_victim.glee.feign.00121","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Soll ich das Vieh am Blick erkennen? Dann müsstest du ihn mir mal vormachen!","victimKind":["animal"]}
+{"id":"about_victim.glee.feign.00121","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Soll ich das Vieh am Blick erkennen? Dann mach mir mal so ein Paar Augen vor!","victimKind":["animal"]}
 {"id":"about_victim.glee.feign.00122","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wie hätte ich denn erfahren sollen, dass er dir so lieb war? Aus dem Heulen?","temperament":["sly"],"victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.feign.00123","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was sie gefressen hat, fragst du? War denn was von deinem Frühstück weg?","victimKind":["animal"],"victimForm":["f"],"tags":["food"]}
 {"id":"about_victim.glee.feign.00124","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Gebildet genug bin ich nicht, um mich mit dem Tier unterhalten zu haben. Du etwa?","temperament":["cold"],"victimKind":["animal"],"victimForm":["n"]}
@@ -788,7 +788,7 @@
 {"id":"about_victim.glee.feign.00151","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was sagt man {Besitzer} noch mal für den Platz nach? Ich komm beim besten Grinsen nicht drauf!","victimKind":["place"],"tags":["laugh","gossip"]}
 {"id":"about_victim.glee.feign.00152","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Die Gegend hätt ich vielleicht vor vierzig Jahren gefunden. Viel Spaß beim Warten!","victimKind":["place"],"tags":["old"]}
 {"id":"about_victim.glee.feign.00153","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Hast du etwa geglaubt, ich könnte dir den Ort beschreiben? Du glaubst aber auch alles!","temperament":["sly"],"victimKind":["place"]}
-{"id":"about_victim.glee.truth.00099","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Opfer}? Diesmal kann ich beim Frühstück wenigstens was anderes tun als fluchen.","tags":["food"]}
+{"id":"about_victim.glee.truth.00099","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Seit sie beim Frühstück über das Unglück reden, brauch ich den Räucherfisch gar nicht mehr. Die Gesichter halten mich bei Laune!","tags":["food"]}
 {"id":"about_victim.glee.truth.00100","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Du hältst mich für herzlos, wenn ich’s dir sag, aber ich summ jetzt wieder bei der Arbeit.","temperament":["sly"]}
 {"id":"about_victim.glee.truth.00101","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Das kommt davon, wenn man denkt, es trifft immer bloß den Nachbarn. Ich darf mich also wundern!"}
 {"id":"about_victim.glee.truth.00102","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich hätt nie gedacht, dass ich ausgerechnet darüber mal so lachen kann!","tags":["laugh"]}
@@ -802,7 +802,7 @@
 {"id":"about_victim.glee.truth.00110","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Sie war mir immer ein bisschen zu gut für den Boden hier. Jetzt schaut jeder nach unten.","temperament":["cold"],"victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.truth.00111","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Um ihn hab ich mich selten so eifrig gekümmert wie jetzt, wo jeder seine Meinung beisteuert!","victimKind":["human"],"victimForm":["m"],"tags":["money"]}
 {"id":"about_victim.glee.truth.00112","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Zu den beiden hab ich zwei schlechte Gedanken und einen sehr vergnügten.","victimKind":["human"],"victimForm":["pl"]}
-{"id":"about_victim.glee.truth.00113","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich hab gegen {Opfer} nie viel ausrichten können, außer jetzt mal in Ruhe schmunzeln.","victimKind":["human"],"tags":["laugh"]}
+{"id":"about_victim.glee.truth.00113","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich hab gegen {Opfer} nie viel ausrichten können. Sieh an, jetzt hab ich gut schmunzeln.","victimKind":["human"],"tags":["laugh"]}
 {"id":"about_victim.glee.truth.00114","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wie hübsch die Leute auf einmal nur das Gute an ihr kennen! Ich hab da das bessere Gedächtnis.","temperament":["sly"],"victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.truth.00115","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Von ihm hör ich inzwischen Dinge, für die ich früher bezahlt hätte. Und wie sie widersprechen!","victimKind":["human"],"victimForm":["m"],"tags":["gossip","money"]}
 {"id":"about_victim.glee.truth.00116","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wenn du die zwei auf deine Lobliste setzt, will ich die andern Narren drauf sehen!","temperament":["hard"],"victimKind":["human"],"victimForm":["pl"]}
@@ -818,7 +818,7 @@
 {"id":"about_victim.glee.truth.00126","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Jetzt reden alle vom Tier von {Besitzer}. Das ärgert andere Leute mit Tieren, und das gefällt mir!","victimKind":["animal"],"tags":["gossip"]}
 {"id":"about_victim.glee.truth.00127","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Das Vieh war mir recht. Noch lieber ist mir die feine Unruhe, die’s hinterlässt!","temperament":["hard"],"victimKind":["animal"]}
 {"id":"about_victim.glee.truth.00128","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wenn’s jetzt eine Predigt für das Tier gibt, will ich den Pfarrer dabei von vorn sehen!","victimKind":["animal"],"tags":["religious"]}
-{"id":"about_victim.glee.truth.00129","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wenn sie das Tier so wichtig finden, müssen sie hinterher beim Begraben auch richtig heulen. Will ich sehen!","victimKind":["animal"],"tags":["child"]}
+{"id":"about_victim.glee.truth.00129","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wenn sie das Tier so wichtig finden, müssen sie hinterher beim Abschied auch richtig heulen. Will ich sehen!","victimKind":["animal"],"tags":["child"]}
 {"id":"about_victim.glee.truth.00130","occasion":"about_victim","feeling":"glee","stance":"truth","text":"So viele krumme Rücken vor dem Andenken an ein Tier! Bin ich wenigstens nicht allein krumm!","victimKind":["animal"],"tags":["old"]}
 {"id":"about_victim.glee.truth.00131","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Jetzt sieht man, wer die dicksten Tränen hat. Dabei ist für mich das arme Tier der einzige ehrliche Teil.","temperament":["sly"],"victimKind":["animal"]}
 {"id":"about_victim.glee.truth.00132","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Dass selbst so ein Stück in fremden Händen die Leute anständiger macht! Jetzt passen sie auf einmal auf.","victimKind":["object"]}
@@ -843,7 +843,7 @@
 {"id":"about_victim.glee.truth.00151","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wer den Mund vollnimmt mit Reinheit vor dem Herrn, darf da gleich die Ärmel hochkrempeln.","victimKind":["place"],"tags":["religious"]}
 {"id":"about_victim.glee.truth.00152","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Die feinen Leute kriegen’s dort jetzt im Kreuz, wo ich’s schon seit Jahren hab. Gerecht!","victimKind":["place"],"tags":["old"]}
 {"id":"about_victim.glee.truth.00153","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich werde {Besitzer} nicht um die Arbeit beneiden, bloß um die schönen Ausreden der Helfer.","temperament":["cold"],"victimKind":["place"]}
-{"id":"about_victim.glee.evade.00099","occasion":"about_victim","feeling":"glee","stance":"evade","text":"{Opfer}? Ich hab’s schon gehört! Jetzt sag, wie viele dich vor mir schon rausgeworfen haben."}
+{"id":"about_victim.glee.evade.00099","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wegen {Opfer} also. Sag mal erst, wie viele dich vor mir schon rausgeworfen haben!","victimKind":["human"]}
 {"id":"about_victim.glee.evade.00100","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du hast dir den Kragen mit eingeknöpft. Nein, lass, haha!","tags":["laugh"]}
 {"id":"about_victim.glee.evade.00101","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Hach, so ernst! Unter dem linken Auge ist noch ’ne Stelle, da lässt du’s schleifen.","temperament":["sly"]}
 {"id":"about_victim.glee.evade.00102","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Deine traurige Miene kommt zu spät. Ich genieße schon die vorige.","temperament":["cold"]}
@@ -857,7 +857,7 @@
 {"id":"about_victim.glee.evade.00110","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Sie? Verzeihung, ich muss immer an die Nase denken, die du bei der Frage machst.","temperament":["cold"],"victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.evade.00111","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Zu ihm, ja. Wer hat dir denn die eine Wange gewaschen und die andere vergessen?","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.evade.00112","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Bei den beiden fällt mir gleich ein Paar ein, das noch lustiger ist. Deine Stiefel!","temperament":["sly"],"victimKind":["human"],"victimForm":["pl"]}
-{"id":"about_victim.glee.evade.00113","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Der Name {Opfer} … Du, wen haben sie eigentlich mit dem falschen Rock in die Kirche geschickt?","victimKind":["human"],"tags":["religious"]}
+{"id":"about_victim.glee.evade.00113","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Der Name {Opfer} … Du, wen haben sie eigentlich mit dem falschen Rock in die Kirche geschickt?","victimKind":["human"],"tags":["religious"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.evade.00114","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ihre Sache, ja. Mir ist der Teig heut fast so schön aufgegangen wie dir der Mund!","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.evade.00115","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Von ihm komm ich gleich auf die Männer mit den zu kurzen Hosen. Zieh du mal deine zurecht, haha!","victimKind":["human"],"victimForm":["m"],"tags":["laugh"]}
 {"id":"about_victim.glee.evade.00116","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Zwei, genau so viele Flecken brauchst du noch, dann ist der Rock schwarz!","victimKind":["human"],"victimForm":["pl"],"tags":["child"]}
@@ -870,7 +870,7 @@
 {"id":"about_victim.glee.evade.00123","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Er, ja. Was für ein Glück, dass du so laut schnaufst, da hör ich den Esel nicht!","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.evade.00124","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ob ich’s kenne? Ich kenn vor allem den Blick, wenn einer in was Weiches tritt. Guck mal runter!","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.glee.evade.00125","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Über das Vieh von {Besitzer} … Was sagt man jetzt bei euch zu Leuten, die beim Singen wie die Kühe klingen?","victimKind":["animal"],"tags":["gossip"]}
-{"id":"about_victim.glee.evade.00126","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ein Tier, ja. Wer hat denn dem Kirchenchor das Krähen beigebracht? Die Hühner halten sich die Ohren zu!","victimKind":["animal"],"tags":["religious"]}
+{"id":"about_victim.glee.evade.00126","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ein Tier, ja. Wer hat denn dem Kirchenchor das Krähen beigebracht? Die Hühner halten sich die Ohren zu!","victimKind":["animal"],"tags":["religious"],"temperament":["mad"]}
 {"id":"about_victim.glee.evade.00127","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Tierchen! In deinem Haar fängt auch schon was an, sich wohlzufühlen, hihi!","victimKind":["animal"],"tags":["laugh"]}
 {"id":"about_victim.glee.evade.00128","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich weiß noch, wie der Hund die Wäsche mitgenommen hat. Alle mussten in den langen Hosen hinterher!","victimKind":["animal"],"tags":["child"]}
 {"id":"about_victim.glee.evade.00129","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Das mit dem Tier ist schön und gut. Weißt du, dass du grad im Mehl stehst?","temperament":["hard"],"victimKind":["animal"]}
@@ -882,7 +882,7 @@
 {"id":"about_victim.glee.evade.00135","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wie’s aussieht? Wie du aussiehst, das musst du mal sehen!","victimKind":["object"],"victimForm":["n"]}
 {"id":"about_victim.glee.evade.00136","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Die, ja. Wie fing doch gleich das Lied von den neun verlorenen Hosen an?","temperament":["sly"],"victimKind":["object"],"victimForm":["pl"]}
 {"id":"about_victim.glee.evade.00137","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wenn’s hier ums Stehlen geht, wer hat dir denn die letzten drei Haare genommen?","temperament":["hard"],"victimKind":["object"]}
-{"id":"about_victim.glee.evade.00138","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Über {Besitzer} schwatzen sie, weißt du, aber gestern war’s noch der Küster mit dem festgeklemmten Bart!","victimKind":["object"],"tags":["gossip"]}
+{"id":"about_victim.glee.evade.00138","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Heute reden alle von {Besitzer}. Hast du schon gehört, wie einem beim Beten der Bart in die Bank geraten kann?","victimKind":["object"],"tags":["gossip","religious"]}
 {"id":"about_victim.glee.evade.00139","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du kannst so schöne lange Sachen in dein Buch schreiben. Weißt du noch, wie der Tintenklecks heißt?","victimKind":["object"],"tags":["child"]}
 {"id":"about_victim.glee.evade.00140","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Der Herr gibt und nimmt, deinem Rock hat er wohl zwei Handbreit abgezogen!","victimKind":["object"],"tags":["religious"]}
 {"id":"about_victim.glee.evade.00141","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Mir hat schon mal einer was gestohlen, als ich jung war. Einen ganzen Hut voll kalter Asche, stell dir vor!","victimKind":["object"],"tags":["old"]}
@@ -959,7 +959,7 @@
 {"id":"about_victim.glee.truth.00212","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich hab sie noch nie so gern gehabt wie heute.","victimKind":["human"],"victimForm":["f"],"tags":["old"]}
 {"id":"about_victim.glee.truth.00213","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Sein Stolz, mein bester Zeitvertreib seit Jahren!","victimKind":["human"],"victimForm":["m"],"tags":["old"]}
 {"id":"about_victim.glee.lie.00154","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich vermiss sie schon wie ein Loch im Kopf!","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"]}
-{"id":"about_victim.glee.lie.00155","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Für ihn geh ich in Schwarz. Kopfüber!","temperament":["hard"],"victimKind":["animal"],"victimForm":["m"]}
+{"id":"about_victim.glee.lie.00155","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Für ihn geh ich in Schwarz. Du, verkneif dir das Trauergesicht, ich besorg das schon!","temperament":["hard"],"victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.lie.00156","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Mein Beileid gilt dem Tier! Hör auf zu glotzen!","temperament":["hard"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.glee.lie.00157","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich wein um sie! Nachher, wenn’s passt!","temperament":["hard"],"victimKind":["object"],"victimForm":["f"]}
 {"id":"about_victim.glee.lie.00158","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Oh ja, ich suche ihn, bis mir die Beine abfallen!","temperament":["hard"],"victimKind":["object"],"victimForm":["m"]}
@@ -1458,7 +1458,7 @@
 {"id":"about_victim.glee.refuse.00231","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Von ihm? Hoho, mit dir nicht!","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00232","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Er ist fein raus, ich bleib stumm!","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00233","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Sein Tod ist lustig genug ohne mich.","victimKind":["animal"],"victimForm":["m"]}
-{"id":"about_victim.glee.refuse.00234","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Es hat ausgedient. Deine Ohren auch.","victimKind":["animal"],"victimForm":["n"]}
+{"id":"about_victim.glee.refuse.00234","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Es hat ausgedient. Deine Ohren auch.","victimKind":["animal"],"victimForm":["n"],"temperament":["hard"]}
 {"id":"about_victim.glee.refuse.00235","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Sein Geheimnis nehm ich feixend mit.","victimKind":["animal"],"victimForm":["n"],"tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00236","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Wegen ihm machst du dir umsonst Mühe.","victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.glee.refuse.00237","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Es hätte wohl selber gelacht über dein Pech.","victimKind":["animal"],"victimForm":["n"],"tags":["laugh"]}
@@ -1512,12 +1512,12 @@
 {"id":"about_victim.glee.deflect.00225","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Meinst du, er hätt dich gemocht? Dummes Gesicht, was?","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.deflect.00226","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Seine Geschichte aus dem Mund von {Verdaechtiger} ist ein Leckerbissen. Genieß es!","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.deflect.00227","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Sei ehrlich, der war dir im Kopf überlegen, was?","victimKind":["animal"],"victimForm":["m"]}
-{"id":"about_victim.glee.deflect.00228","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Frag {Verdaechtiger}, ob er das hohe Begräbnis verdient hätte. Halt dir die Ohren zu!","victimKind":["animal"],"victimForm":["m"]}
+{"id":"about_victim.glee.deflect.00228","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Soll er ein feines Begräbnis haben? Da bin ich auf das Gesicht von {Verdaechtiger} gespannt, wenn du das vorschlägst!","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.deflect.00229","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Würdest du für ihn deinen Sonntagsbraten lassen? Die Frage reicht mir schon.","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.deflect.00230","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Dich und ihn zusammen auf einem Bild, der Kunsthandel wär gerettet!","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.deflect.00231","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Erzähl doch, weshalb du heut seinetwegen so fein angezogen bist!","victimKind":["animal"],"victimForm":["m"]}
 {"id":"about_victim.glee.deflect.00232","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du hättest ihn mal zur Wache schicken sollen. Zur Ausbildung der Beamten.","victimKind":["animal"],"victimForm":["m"]}
-{"id":"about_victim.glee.deflect.00233","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Sein Name fällt, du spitzt die Ohren. Wer ist jetzt das Vieh?","victimKind":["animal"],"victimForm":["m"]}
+{"id":"about_victim.glee.deflect.00233","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Sein Name fällt, du spitzt die Ohren. Wer ist jetzt das Vieh?","victimKind":["animal"],"victimForm":["m"],"temperament":["hard"]}
 {"id":"about_victim.glee.deflect.00234","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Friss mal einen Tag wie es, dann reden wir über seine Laune!","victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.glee.deflect.00235","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Ob {Verdaechtiger} auch dir mit beiden Armen zeigt, wie viel es fraß? Das möcht ich sehen!","victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.glee.deflect.00236","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du vergleichst dich doch wohl nicht mit ihm? So hoch hinaus?","victimKind":["animal"],"victimForm":["n"]}
@@ -1669,7 +1669,7 @@
 {"id":"about_victim.glee.truth.00322","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Was ich an dem Kram von {Besitzer} mochte? Das viele Aufsehen wegen nichts.","victimKind":["object"]}
 {"id":"about_victim.glee.truth.00323","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Besitzer} wusste mit dem Besitz umzugehen. Wenn man vom Klauenlassen absieht!","victimKind":["object"]}
 {"id":"about_victim.glee.truth.00324","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Bei so was meint man immer, die Großen passen auf. Hihi!","victimKind":["object"],"tags":["child","laugh"]}
-{"id":"about_victim.glee.truth.00325","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Sogar ich konnte mir das wünschen. Jetzt wünschen sie’s sich alle!","victimKind":["object"],"tags":["child"]}
+{"id":"about_victim.glee.truth.00325","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich bin froh, dass es fehlt. Jetzt wissen die Großen auch mal, wie blöd man dann guckt!","victimKind":["object"],"tags":["child"],"victimForm":["n"]}
 {"id":"about_victim.glee.truth.00326","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Mir hat man noch nie so viel Sorgfalt angedeihen lassen. Und ich bin fast ein Altertum!","victimKind":["object"],"tags":["old"]}
 {"id":"about_victim.glee.truth.00327","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Früher musste man viele Jahre sparen für so ein Stück. Jetzt ist’s ja viel einfacher!","victimKind":["object"],"tags":["old"]}
 {"id":"about_victim.glee.truth.00328","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Missgönnt hab ich den teuren Plunder keinem. Den Ärger gönn ich allen!","temperament":["hard"],"victimKind":["object"]}
@@ -1847,7 +1847,7 @@
 {"id":"about_victim.glee.refuse.00320","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Lass {Besitzer} allein dafür gradestehen. Ich lach aus der Ferne.","victimKind":["object"],"tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00321","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Zu dem Preis singt dir vielleicht {Besitzer} was vor. Ich nicht!","victimKind":["object"],"tags":["money"]}
 {"id":"about_victim.glee.refuse.00322","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Antwort? Heute hat {Besitzer} das Vergnügen!","victimKind":["object"]}
-{"id":"about_victim.glee.refuse.00323","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Besitzer} nimmt mich zu ernst. Bei dir reicht ein Kopfschütteln!","victimKind":["object"]}
+{"id":"about_victim.glee.refuse.00323","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Besitzer} nimmt mich zu ernst. Bei dir reicht’s, wenn ich den Kopf schüttle!","victimKind":["object"]}
 {"id":"about_victim.glee.refuse.00324","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Selber raten macht schlau. Ich helf dir nicht!","victimKind":["object"],"tags":["child"]}
 {"id":"about_victim.glee.refuse.00325","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Dieb suchen und auch noch Antworten kriegen? Eins reicht!","victimKind":["object"],"tags":["child"]}
 {"id":"about_victim.glee.refuse.00326","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Mit meinen paar Zähnen brauch ich die Lippen zum Pfeifen. Auskunft gibt’s keine!","victimKind":["object"],"tags":["old"]}
@@ -2110,7 +2110,7 @@
 {"id":"about_victim.glee.evade.00343","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Von ihr sprechen wir gleich. Wenn die da drüben das Fass hochkriegen, zahl ich ’ne Runde.","victimKind":["place"],"victimForm":["f"],"tags":["money"]}
 {"id":"about_victim.glee.evade.00344","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Er war mein … Wart, jetzt kommt gleich die lustige Stelle im Gebet!","victimKind":["place"],"victimForm":["m"],"tags":["religious"]}
 {"id":"about_victim.glee.evade.00345","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Sein guter Ruf … Wie steht’s denn mit deinem?","victimKind":["place"],"victimForm":["m"]}
-{"id":"about_victim.glee.evade.00346","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ob’s ihm schadet? Ein Gutes hat’s, die feinen Leute kriegen rote Ohren.","victimKind":["place"],"victimForm":["m"]}
+{"id":"about_victim.glee.evade.00346","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ob’s ihm schadet? Wie nett die Herrschaften auf einmal die Nase rümpfen!","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.glee.evade.00347","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Bei ihm war immer … Ha, jetzt hat’s auch noch dein Tintenfass erwischt!","victimKind":["place"],"victimForm":["m"],"tags":["laugh"]}
 {"id":"about_victim.glee.evade.00348","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ihn kennen? Ich kenn einen Witz über die Wache, magst du den hören?","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.glee.evade.00349","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Um ihn wird … Du solltest mal sehen, wie die Damen um den Mist laufen.","victimKind":["place"],"victimForm":["m"]}
@@ -2128,7 +2128,7 @@
 {"id":"about_victim.glee.evade.00361","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Es scheint … Riech mal die Blume hier! Vorsicht, ist eine Biene drin.","victimKind":["place"],"victimForm":["n"]}
 {"id":"about_victim.glee.evade.00362","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du kümmerst dich um das … Wer kümmert sich um deine Haartracht?","victimKind":["place"],"victimForm":["n"]}
 {"id":"about_victim.glee.evade.00363","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wegen so was … Übrigens, kann man auf euren Erfolg schon wetten?","victimKind":["place"],"victimForm":["n"]}
-{"id":"about_victim.glee.evade.00364","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Über sie, gewiss. Kannst du die Ohren auch einzeln bewegen?","victimKind":["place"],"victimForm":["pl"]}
+{"id":"about_victim.glee.evade.00364","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Mal sehen, wie ich sie … Ach, die lustigen kleinen Falten, die du da auf der Stirn machst!","victimKind":["place"],"victimForm":["pl"]}
 {"id":"about_victim.glee.evade.00365","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Beim letzten Gang zu ihnen … Halt, der Pastor hebt wieder Luft!","victimKind":["place"],"victimForm":["pl"]}
 {"id":"about_victim.glee.evade.00366","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ihr Wert? Was wäre dir denn ein zweiter Kopf zum Denken wert?","victimKind":["place"],"victimForm":["pl"]}
 {"id":"about_victim.glee.evade.00367","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wie sie mal waren … Ich könnt dir erzählen, wie du mal aussahst!","victimKind":["place"],"victimForm":["pl"]}
@@ -2151,7 +2151,7 @@
 {"id":"about_victim.glee.evade.00384","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Der Hund macht genau dasselbe Gesicht wie du! Mach noch mal so!","victimKind":["place"],"tags":["child"]}
 {"id":"about_victim.glee.evade.00385","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich mag lieber erzählen, wem der Hosenknopf geplatzt ist!","victimKind":["place"],"tags":["child"]}
 {"id":"about_victim.glee.evade.00386","occasion":"about_victim","feeling":"glee","stance":"evade","text":"So ein altes Gemäuer wie ich hat viel zu erzählen. Ha, jetzt wird dir aber anders.","victimKind":["place"],"tags":["old","laugh"]}
-{"id":"about_victim.glee.evade.00387","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich mach dir lieber vor, wie der Dorfrat ging, als er noch Höschen trug.","victimKind":["place"],"tags":["old"]}
+{"id":"about_victim.glee.evade.00387","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich mach dir lieber vor, wie man früher im Dorfrat ging, wenn man neue Schuhe hatte.","victimKind":["place"],"tags":["old"]}
 {"id":"about_victim.glee.evade.00388","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Schön eins nach dem andern. Erst gib mir Grund, mit dem Lachen aufzuhören.","temperament":["hard"],"victimKind":["place"],"tags":["laugh"]}
 {"id":"about_victim.glee.evade.00389","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich würd dir gern was zeigen, bevor der gute Mann die Hose wieder sauber hat.","temperament":["soft"],"victimKind":["place"]}
 {"id":"about_victim.glee.evade.00390","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ein andermal. Diese Verbeugung da möchte ich in Ruhe genießen.","temperament":["cold"],"victimKind":["place"]}
@@ -2167,7 +2167,7 @@
 {"id":"about_victim.glee.refuse.00340","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ihre Lage zeichnest du schön falsch ein. Ohne mich.","victimKind":["place"],"victimForm":["f"]}
 {"id":"about_victim.glee.refuse.00341","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich such sie dir nicht raus. Das ist viel lustiger, wenn du das machst.","victimKind":["place"],"victimForm":["f"]}
 {"id":"about_victim.glee.refuse.00342","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Sie ist dir wohl ein Rätsel? Soll sie auch bleiben.","victimKind":["place"],"victimForm":["f"]}
-{"id":"about_victim.glee.refuse.00343","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"So schöne lange Ohren! Und kein Wort von ihr.","victimKind":["place"],"victimForm":["f"]}
+{"id":"about_victim.glee.refuse.00343","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"So schöne lange Ohren! Und kein Wort von ihr.","victimKind":["place"],"victimForm":["f"],"temperament":["hard"]}
 {"id":"about_victim.glee.refuse.00344","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ihn verraten, damit du recht behältst? Ha!","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00345","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Bei ihm kommst du nicht weiter. Bei mir auch nicht.","victimKind":["place"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00346","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Er hat mir viel Spaß gemacht. Und jetzt du. Mund zu!","victimKind":["place"],"victimForm":["m"],"tags":["laugh"]}
@@ -2248,7 +2248,7 @@
 {"id":"about_victim.glee.deflect.00361","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie wär’s, es auf deinen Hut zu zeichnen? Endlich wär der gut für was!","victimKind":["place"],"victimForm":["n"]}
 {"id":"about_victim.glee.deflect.00362","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hast du dich auch so gründlich in ihm getäuscht wie in deinem Schreibzeug?","victimKind":["place"],"victimForm":["n"]}
 {"id":"about_victim.glee.deflect.00363","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Mach du den Anfang. Wie riecht’s dort bei deinen Schweißfüßen?","victimKind":["place"],"victimForm":["n"]}
-{"id":"about_victim.glee.deflect.00364","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hast du sie nach Schönheit geordnet? Wo stehen dann deine Ohren?","victimKind":["place"],"victimForm":["pl"]}
+{"id":"about_victim.glee.deflect.00364","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Soll ich sie der Schönheit nach ordnen? Und wo gehörst du dann hin, ganz ans Ende?","victimKind":["place"],"victimForm":["pl"]}
 {"id":"about_victim.glee.deflect.00365","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Zeig du mal, wie man sie verwechselt. Du kannst das!","victimKind":["place"],"victimForm":["pl"]}
 {"id":"about_victim.glee.deflect.00366","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hast du nicht {Verdaechtiger}, um dir anzuhören, wie reizend sie sind?","victimKind":["place"],"victimForm":["pl"]}
 {"id":"about_victim.glee.deflect.00367","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du hast sie alle besucht? Jetzt zeigt der Stiefel vorn die Zähne!","victimKind":["place"],"victimForm":["pl"]}
@@ -2262,7 +2262,7 @@
 {"id":"about_victim.glee.deflect.00375","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Und welcher feine Zufall hat {Besitzer} ausgerechnet dich beschert?","victimKind":["place"]}
 {"id":"about_victim.glee.deflect.00376","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wenn {Besitzer} dich vor die Tür setzt, wo wirst du landen?","victimKind":["place"]}
 {"id":"about_victim.glee.deflect.00377","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wirst du beim Fragen schneller rot als {Besitzer} beim Antworten? Das will ich sehen!","victimKind":["place"]}
-{"id":"about_victim.glee.deflect.00378","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Willst du von {Besitzer} ein Denkmal fürs Fragenstellen?","victimKind":["place"]}
+{"id":"about_victim.glee.deflect.00378","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Willst du von {Besitzer} ein Denkmal fürs gute Fragen?","victimKind":["place"]}
 {"id":"about_victim.glee.deflect.00379","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du sollst {Besitzer} trösten? Was hast du denn zum Lachen mitgebracht?","victimKind":["place"],"tags":["laugh"]}
 {"id":"about_victim.glee.deflect.00380","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was, wenn {Besitzer} auf deinen Plan genauso viel gibt wie ich?","victimKind":["place"]}
 {"id":"about_victim.glee.deflect.00381","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Ob {Besitzer} wohl auch von deinem Gehalt gehört hat? Geh mal nachfühlen!","victimKind":["place"],"tags":["gossip"]}
@@ -2348,7 +2348,7 @@
 {"id":"about_victim.glee.truth.00401","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Man kann ihr alles zutragen. Für den Rückweg ist immer auch was drin.","victimKind":["human"],"victimForm":["f"],"tags":["gossip"]}
 {"id":"about_victim.glee.truth.00402","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Mir ist sie am liebsten, wenn sie den Mund aufmacht und einer vom Rat zuhört.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.truth.00403","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ach, wenn sie sich wichtig vorkommt, das bezahlt mir einen halben Tag!","victimKind":["human"],"victimForm":["f"],"tags":["money"]}
-{"id":"about_victim.glee.truth.00404","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Der ist mir lieb. Seit ich ihn kenne, muss ich mich für meine Ohren nicht mehr schämen.","victimKind":["human"],"victimForm":["m"]}
+{"id":"about_victim.glee.truth.00404","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Der ist mir lieb. Seit ich ihn kenne, muss ich mich für meine Ohren nicht mehr schämen.","victimKind":["human"],"victimForm":["m"],"temperament":["hard","mad"]}
 {"id":"about_victim.glee.truth.00405","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Er kann einem leid tun, der arme Tropf. Mir aber nicht!","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.truth.00406","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wenn ich was zu lachen brauch, stell ich mir ihn in deinem Sonntagsstaat vor.","victimKind":["human"],"victimForm":["m"],"tags":["laugh"]}
 {"id":"about_victim.glee.truth.00407","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Seine Meinung von mir kenn ich. Von meiner Meinung über ihn könnt man länger zehren!","victimKind":["human"],"victimForm":["m"]}
@@ -2381,7 +2381,7 @@
 {"id":"about_victim.glee.truth.00434","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich würd sogar Eintritt zahlen, wenn ich beim Verlesen der Beschwerden über {Opfer} dabei sein dürfte!","victimKind":["human"],"tags":["money"]}
 {"id":"about_victim.glee.truth.00435","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Man muss sich den neuesten Tratsch über {Opfer} frisch erzählen lassen. Aufgewärmt schmeckt er halb so gut.","victimKind":["human"],"tags":["gossip"]}
 {"id":"about_victim.glee.truth.00436","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Könnt ich alles, was ich von {Opfer} weiß, zu Papier bringen, würd ich sechsmal unterbrechen für Beifall!","victimKind":["human"]}
-{"id":"about_victim.glee.truth.00437","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Das Gesicht von {Opfer} muss man sich bei der Geschichte vorstellen, dann geht die Sonne auf.","victimKind":["human"]}
+{"id":"about_victim.glee.truth.00437","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Das Gesicht von {Opfer} muss man sich bei der Geschichte vorstellen, dann geht die Sonne auf.","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.truth.00438","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Für {Opfer} hab ich mehr Spott übrig als für den ganzen restlichen Ort.","victimKind":["human"]}
 {"id":"about_victim.glee.truth.00439","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Die Predigten gegen den Hochmut hör ich mir gern an. Ich denk dabei an {Opfer}.","victimKind":["human"],"tags":["religious"]}
 {"id":"about_victim.glee.truth.00440","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Bei {Opfer} noch Mitleid? Ich muss schon sehr aufs Taschentuch beißen.","victimKind":["human"],"tags":["laugh"]}
@@ -2422,10 +2422,10 @@
 {"id":"about_victim.glee.lie.00415","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Sie waren mir immer das leuchtende Beispiel. Darum trag ich den Hut so tief.","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.lie.00416","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Von mir habt ihr das über die zwei nicht. Ich erzähl doch bloß, wie nett sie sind!","victimKind":["human"],"victimForm":["pl"],"tags":["gossip"]}
 {"id":"about_victim.glee.lie.00417","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich lache nicht, weil’s sie trifft. Ich lache, weil’s aufhört zu regnen. Regnet’s?","victimKind":["human"],"victimForm":["pl"],"tags":["laugh"]}
-{"id":"about_victim.glee.lie.00418","occasion":"about_victim","feeling":"glee","stance":"lie","text":"An den beiden ist nichts auszusetzen. Wenn man so freundlich ist und die Ohren zustopft!","victimKind":["human"],"victimForm":["pl"]}
+{"id":"about_victim.glee.lie.00418","occasion":"about_victim","feeling":"glee","stance":"lie","text":"An den beiden ist nichts auszusetzen. Wenn man so freundlich ist und die Ohren zustopft!","victimKind":["human"],"victimForm":["pl"],"temperament":["hard"]}
 {"id":"about_victim.glee.lie.00419","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Mir sind sie viel zu vornehm zum Spotten. Ich spotte nur über Vornehmere!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.lie.00420","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Bei denen hab ich jede Bosheit verlernt. Gut, dass du mich erinnerst.","victimKind":["human"],"victimForm":["pl"]}
-{"id":"about_victim.glee.lie.00421","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Was du da hörst, ist nicht für ihre Ohren. Soll heißen, ich hab nur Lob für die zwei!","victimKind":["human"],"victimForm":["pl"],"tags":["gossip"]}
+{"id":"about_victim.glee.lie.00421","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Nichts als Lob hab ich für die beiden! Aber wie ich’s mir zusammensuche, erzähl ich nicht weiter.","victimKind":["human"],"victimForm":["pl"],"tags":["gossip"]}
 {"id":"about_victim.glee.lie.00422","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich steh mit den beiden so gut, wir brauchen uns gar nicht mehr zu sehen.","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.lie.00423","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Niemand hat ihnen mehr Erfolg gewünscht als ich. Beim Weglaufen etwa!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.lie.00424","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer} ist mir von allen hier am liebsten. Hab ich schon mal was anderes gesagt?","victimKind":["human"],"victimForm":["m","f"]}
@@ -2501,7 +2501,7 @@
 {"id":"about_victim.glee.evade.00434","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wie schön, dass du vom Ernst des Lebens was hören willst! Weißt du, was ein Esel frisst?","victimKind":["human"]}
 {"id":"about_victim.glee.evade.00435","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Warte, lass mich ein Gesicht dazu machen! Welches, deins oder das vom Wachtmeister?","victimKind":["human"],"tags":["laugh"]}
 {"id":"about_victim.glee.evade.00436","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Gib erst zu, dass du selber keine Ahnung hast! Na, wie schmeckt dein Hut?","victimKind":["human"]}
-{"id":"about_victim.glee.evade.00437","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Von {Opfer} reden sie nachher. Zuerst muss der Kutscher noch erklären, warum er schwimmen ging!","victimKind":["human"],"tags":["gossip"]}
+{"id":"about_victim.glee.evade.00437","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Über {Opfer} reden die Leute nachher. Zuerst darf der Kutscher noch erklären, warum er schwimmen ging!","victimKind":["human"],"tags":["gossip"]}
 {"id":"about_victim.glee.evade.00438","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich hab eine viel bessere Frage, wer geht hier voran, wenn’s Suppe regnet?","victimKind":["human"],"tags":["food"]}
 {"id":"about_victim.glee.evade.00439","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Von {Opfer}? Hast du vom Wettrennen gehört, bei dem der Letzte das Bier bezahlen muss?","victimKind":["human"],"tags":["money","drink"]}
 {"id":"about_victim.glee.evade.00440","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich merk mir immer nur die Spitznamen. Willst du deinen zuerst hören?","victimKind":["human"]}
@@ -2515,9 +2515,9 @@
 {"id":"about_victim.glee.evade.00448","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wer hat da in die Stille gefurzt? Das ist die eigentliche Frage!","temperament":["hard"],"victimKind":["human"],"tags":["crude"]}
 {"id":"about_victim.glee.evade.00449","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich würd erst mal dem guten Menschen drüben helfen. Guck, jetzt steckt der auch noch mit dem zweiten Fuß drin!","temperament":["soft"],"victimKind":["human"]}
 {"id":"about_victim.glee.evade.00450","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Vorab die Frage, ob man dein Gesicht zum Nachweis des eigenen Unglücks benutzen darf.","temperament":["cold"],"victimKind":["human"]}
-{"id":"about_victim.glee.evade.00451","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ich weiß was, da musst du schnell die Ohren hinhalten, noch ist der Pfarrer nicht vorbeigelaufen!","temperament":["sly"],"victimKind":["human"],"tags":["gossip","religious"]}
+{"id":"about_victim.glee.evade.00451","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wenn wir von {Opfer} … Du, wie viele hier lüften den Hut vorm Pfarrer nur deshalb nicht, weil was drinsteckt?","temperament":["sly"],"victimKind":["human"],"tags":["gossip","religious"]}
 {"id":"about_victim.glee.evade.00452","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wenn er … Ha, siehst du die Geister im Regen? Nichts anzuziehen, aber lauter Hüte!","temperament":["mad"],"victimKind":["human"],"victimForm":["m"],"tags":["occult"]}
-{"id":"about_victim.glee.evade.00453","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Lass uns von Land und Leuten sprechen! Von dem, der bis zu den Ohren im Land steckt, zum Beispiel.","victimKind":["human"]}
+{"id":"about_victim.glee.evade.00453","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Lass uns von Land und Leuten sprechen! Von dem, der bis zu den Ohren im Land steckt, zum Beispiel.","victimKind":["human"],"temperament":["hard"]}
 {"id":"about_victim.glee.refuse.00394","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich lass sie nicht schlecht aussehen, wo du das schon tust.","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.refuse.00395","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Die behalt ich zum Selberlachen!","victimKind":["human"],"victimForm":["f"],"tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00396","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Du hättest wohl gern was gegen sie? Heute Pech!","victimKind":["human"],"victimForm":["f"]}
@@ -2532,7 +2532,7 @@
 {"id":"about_victim.glee.refuse.00405","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ihm zuliebe sag ich jetzt gar nichts. Dir zum Trotz auch!","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00406","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Meine Meinung über ihn ist mir den Spaß mit dir nicht wert.","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00407","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Der fehlt dir noch in der Sammlung? Wie schön für die Lücke!","victimKind":["human"],"victimForm":["m"]}
-{"id":"about_victim.glee.refuse.00408","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Was man über ihn sagt, hörst du nicht mal mit deinen Ohren bei mir!","victimKind":["human"],"victimForm":["m"],"tags":["gossip"]}
+{"id":"about_victim.glee.refuse.00408","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Was man über ihn sagt, hörst du nicht mal mit deinen Ohren bei mir!","victimKind":["human"],"victimForm":["m"],"tags":["gossip"],"temperament":["hard"]}
 {"id":"about_victim.glee.refuse.00409","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Er hat Glück, du Pech. Schreib das hin!","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00410","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ihn stell ich dir nicht vor, mit dieser Nase. Vergiss es!","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.refuse.00411","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Zu ihm hab ich nur Gelächter für dich übrig. Herzhaftes!","victimKind":["human"],"victimForm":["m"],"tags":["laugh"]}
@@ -2553,7 +2553,7 @@
 {"id":"about_victim.glee.refuse.00426","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nä, {Opfer} gehört zu meinen Lieblingsgeheimnissen!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.refuse.00427","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer} und ich kommen im Schweigen überein. Du kannst noch üben!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.refuse.00428","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Oh, bei {Opfer} entscheide ich mich für das lange Nein. Neeein!","victimKind":["human"],"victimForm":["m","f"]}
-{"id":"about_victim.glee.refuse.00429","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Alles, was ich über {Opfer} hör, wandert bei mir gleich unters Kopfkissen. Schlag dir’s aus dem Kopf!","victimKind":["human"],"victimForm":["m","f"],"tags":["gossip"]}
+{"id":"about_victim.glee.refuse.00429","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Alles, was ich über {Opfer} hör, wandert bei mir gleich unters Kissen. Schlag dir’s aus dem Kopf!","victimKind":["human"],"victimForm":["m","f"],"tags":["gossip"]}
 {"id":"about_victim.glee.refuse.00430","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Besser als ich könnte dir {Opfer} die Tür zeigen. Reicht das?","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.refuse.00431","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"{Opfer} soll nachher stolz auf mich sein! Ich verrat kein Wort!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.refuse.00432","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich möchte {Opfer} nicht um den Spaß bringen, dir selbst eine Abfuhr zu erteilen!","victimKind":["human"],"victimForm":["m","f"]}
@@ -2566,11 +2566,11 @@
 {"id":"about_victim.glee.refuse.00439","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Um {Opfer} brauchst du dir den Hals nicht zu verrenken, da ist bloß ’ne leere Seite!","victimKind":["human"]}
 {"id":"about_victim.glee.refuse.00440","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Von {Opfer} nichts. Du freust dich zu früh, {Anrede}!","victimKind":["human"]}
 {"id":"about_victim.glee.refuse.00441","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich bin ausverkauft mit den Geschichten über {Opfer}. Die besten holt sich wer anders!","victimKind":["human"],"tags":["gossip","money"]}
-{"id":"about_victim.glee.refuse.00442","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Führ dein Fragegesicht mal in einer anderen Gasse spazieren!","victimKind":["human"]}
+{"id":"about_victim.glee.refuse.00442","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Führ dein Fragegesicht mal in einer anderen Gasse spazieren!","victimKind":["human"],"temperament":["hard","sly"]}
 {"id":"about_victim.glee.refuse.00443","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich gönn dir den Erfolg nicht. Schon gar nicht bei {Opfer}!","victimKind":["human"]}
 {"id":"about_victim.glee.refuse.00444","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Über ihn verrat ich dir nichts. Hättest du doch die Bonbons mitgenommen!","victimKind":["human"],"victimForm":["m"],"tags":["child"]}
 {"id":"about_victim.glee.refuse.00445","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Pech gehabt, über sie bin ich heut stumm wie ein Tischbein!","victimKind":["human"],"victimForm":["f"],"tags":["child"]}
-{"id":"about_victim.glee.refuse.00446","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Meine Ohren tun mir bei der Frage nach denen den Gefallen, ein bisschen zu alt zu sein.","victimKind":["human"],"victimForm":["pl"],"tags":["old"]}
+{"id":"about_victim.glee.refuse.00446","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Bei der Frage nach denen tu ich dir den Gefallen und bin schwerhörig, wie sich’s fürs Alter schickt.","victimKind":["human"],"victimForm":["pl"],"tags":["old"]}
 {"id":"about_victim.glee.refuse.00447","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ihm gehörte mal mein ganzes Vertrauen. Dir gehört nicht mal mein schlechtes Gedächtnis!","victimKind":["human"],"victimForm":["m"],"tags":["old"]}
 {"id":"about_victim.glee.refuse.00448","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Du kriegst einen warmen Dreck über {Opfer} zu hören. Solang ich noch hier sitz, jedenfalls!","temperament":["hard"],"victimKind":["human"],"tags":["crude"]}
 {"id":"about_victim.glee.refuse.00449","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich mag jetzt nichts sagen. Bin doch so glücklich über dein betretenes Gesicht!","temperament":["soft"],"victimKind":["human"]}
@@ -2579,7 +2579,7 @@
 {"id":"about_victim.glee.refuse.00452","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Die zwei nehm ich mit in den nächsten Traum. Dich ganz bestimmt nicht!","temperament":["mad"],"victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.refuse.00453","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich verrate erst was über {Opfer}, wenn dir da oben ein Türmchen wächst.","victimKind":["human"]}
 {"id":"about_victim.glee.deflect.00394","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du magst sie wohl, was? Hat sie’s schon gemerkt?","victimKind":["human"],"victimForm":["f"]}
-{"id":"about_victim.glee.deflect.00395","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hat {Verdaechtiger} was Nettes über sie zu sagen? Da leg ich die Ohren auf den Tisch!","victimKind":["human"],"victimForm":["f"],"tags":["gossip"]}
+{"id":"about_victim.glee.deflect.00395","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Hat {Verdaechtiger} was Nettes über sie zu sagen? Da leg ich die Arbeit nieder, um mitzuhören!","victimKind":["human"],"victimForm":["f"],"tags":["gossip"]}
 {"id":"about_victim.glee.deflect.00396","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was findest du an ihr auszusetzen außer ihrer Geduld mit dir?","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.deflect.00397","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Willst du ihr das Stottern vormachen? Jetzt hast du’s!","victimKind":["human"],"victimForm":["f"]}
 {"id":"about_victim.glee.deflect.00398","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Sag mal, stellst du dich bei ihr auch immer so wichtig?","victimKind":["human"],"victimForm":["f"]}
@@ -2598,7 +2598,7 @@
 {"id":"about_victim.glee.deflect.00411","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wen willst du denn gegen ihn aufbieten, {Verdaechtiger} mit dem Besen?","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.deflect.00412","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Und ihm würdest du trauen, bei deinem guten Blick für Menschen?","victimKind":["human"],"victimForm":["m"]}
 {"id":"about_victim.glee.deflect.00413","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wer hat dir erzählt, dass er dir das Wasser nicht reichen kann? Ein Arschkriecher?","victimKind":["human"],"victimForm":["m"],"tags":["crude"]}
-{"id":"about_victim.glee.deflect.00414","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Zwei Leute auf einmal! Sind deine Ohren schon groß genug dafür?","victimKind":["human"],"victimForm":["pl"]}
+{"id":"about_victim.glee.deflect.00414","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Zwei Leute auf einmal! Und in deinen Kopf gehen beide rein?","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.deflect.00415","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie viele Wahrheiten hat dir {Verdaechtiger} über sie erzählt? Alle dreißig?","victimKind":["human"],"victimForm":["pl"],"tags":["gossip"]}
 {"id":"about_victim.glee.deflect.00416","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Stellst du dich den beiden auch so vor? Da gibt’s was zu sehen!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.deflect.00417","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Welche von ihren guten Seiten soll ich dir vormachen? Die linke?","victimKind":["human"],"victimForm":["pl"]}
@@ -2626,7 +2626,7 @@
 {"id":"about_victim.glee.deflect.00439","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was hast du von {Opfer} zu erwarten? Einen Orden für Sauberkeit?","victimKind":["human"]}
 {"id":"about_victim.glee.deflect.00440","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wer hat dir in die Tasche gelogen, wenn du glaubst, {Verdaechtiger} weiß nichts über {Opfer}?","victimKind":["human"]}
 {"id":"about_victim.glee.deflect.00441","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Wie man sich bei {Opfer} blamiert, brauche ich dir ja nicht zu erklären, was?","victimKind":["human"],"tags":["laugh"]}
-{"id":"about_victim.glee.deflect.00442","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du! Sag mir mal, was ich denken soll, wenn du beim Namen von {Opfer} schon so die Backen aufbläst!","victimKind":["human"]}
+{"id":"about_victim.glee.deflect.00442","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Du! Sag mir mal, was ich denken soll, wenn du beim Namen von {Opfer} schon so die Backen aufbläst!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.deflect.00443","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Was glaubst du, wie groß du in den Augen von {Opfer} bist, wenn du dich noch auf die Zehen stellst?","victimKind":["human"]}
 {"id":"about_victim.glee.deflect.00444","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Ob die zwei auch so kichern, wenn du deine wichtige Stimme machst?","victimKind":["human"],"victimForm":["pl"],"tags":["child","laugh"]}
 {"id":"about_victim.glee.deflect.00445","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Kannst du dein Gesicht so lang machen wie er? Bei dir geht’s von allein!","victimKind":["human"],"victimForm":["m"],"tags":["child"]}
@@ -2669,8 +2669,8 @@
 {"id":"about_victim.glee.feign.00422","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Kennen tu ich nur das Gerücht, aber das ist bestimmt besser als die Leute selbst!","victimKind":["human"],"victimForm":["pl"],"tags":["gossip"]}
 {"id":"about_victim.glee.feign.00423","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Nie gehört! Wenn ich sie kennen würde, könnt ich mir die Frage gefallen lassen!","victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.feign.00424","occasion":"about_victim","feeling":"glee","stance":"feign","text":"{Opfer}? Ein guter Witz, welcher Vogel heißt denn so?","victimKind":["human"],"victimForm":["m","f"]}
-{"id":"about_victim.glee.feign.00425","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was kann denn {Opfer} sonst noch, außer dich auf Trab halten?","victimKind":["human"],"victimForm":["m","f"]}
-{"id":"about_victim.glee.feign.00426","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Das hat {Opfer} allen erzählt? Wie ärgerlich, dass ausgerechnet ich auf den Ohren saß!","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.glee.feign.00425","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was kann denn {Opfer} sonst noch, außer dich auf Trab zu halten?","victimKind":["human"],"victimForm":["m","f"]}
+{"id":"about_victim.glee.feign.00426","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Das hat {Opfer} allen erzählt? Wie ärgerlich, dass ausgerechnet ich bloß die Hälfte mitgekriegt hab!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.feign.00427","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich weiß gar nicht, ob {Opfer} mich leiden kann. Umgekehrt ist es mir bisher nicht gelungen!","victimKind":["human"],"victimForm":["m","f"]}
 {"id":"about_victim.glee.feign.00428","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich dachte, {Opfer} wär ein Name für den Beichtstuhl. Weil’s immer so leise gesagt wird!","victimKind":["human"],"victimForm":["m","f"],"tags":["religious"]}
 {"id":"about_victim.glee.feign.00429","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Seit wann ist {Opfer} hier berühmt? Hab ich die Parade verschlafen?","victimKind":["human"],"victimForm":["m","f"]}
@@ -2690,7 +2690,7 @@
 {"id":"about_victim.glee.feign.00443","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich krieg das nicht hintereinander, was du zu {Opfer} sagst. Kannst du’s mit Händen und Füßen vormachen?","victimKind":["human"]}
 {"id":"about_victim.glee.feign.00444","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wie soll ich ihn denn kennen, der guckt doch über mich weg!","victimKind":["human"],"victimForm":["m"],"tags":["child"]}
 {"id":"about_victim.glee.feign.00445","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Die kenn ich! Das ist doch eine Ziege, oder? Oh, verzeih!","victimKind":["human"],"victimForm":["f"],"tags":["child"]}
-{"id":"about_victim.glee.feign.00446","occasion":"about_victim","feeling":"glee","stance":"feign","text":"An der Stelle haben die alten Ohren Pause gemacht. Was war das Komische an den beiden?","victimKind":["human"],"victimForm":["pl"],"tags":["old"]}
+{"id":"about_victim.glee.feign.00446","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Da hat mich das alte Gedächtnis wohl verlassen. Was war das Komische an den beiden?","victimKind":["human"],"victimForm":["pl"],"tags":["old"]}
 {"id":"about_victim.glee.feign.00447","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wer war’s? Er soll mich kennen? Ich glaub, jetzt hab ich ihm mein Alter angehängt!","victimKind":["human"],"victimForm":["m"],"tags":["old"]}
 {"id":"about_victim.glee.feign.00448","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wer ist das denn, {Opfer}? Hätt ich alle Arschlöcher zu kennen, müsste ich mehr verreisen!","temperament":["hard"],"victimKind":["human"],"tags":["crude"]}
 {"id":"about_victim.glee.feign.00449","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich weiß wirklich nicht, was es bei ihr zu lächeln gibt. Es kommt einfach von ganz allein!","temperament":["soft"],"victimKind":["human"],"victimForm":["f"]}
@@ -2845,7 +2845,7 @@
 {"id":"about_victim.glee.evade.00478","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ein Vergleich mit dem Tier würde dir nicht schmeicheln. Reden wir von einer anderen Gattung.","temperament":["cold"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.glee.evade.00479","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Sein Wert, nun ja. Wie hoch ist denn das Gehalt für so viel Tierliebe?","temperament":["cold"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.glee.evade.00480","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Das Tier von {Besitzer}, ja! Sag mir erst, bist du leicht zu kränken?","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"]}
-{"id":"about_victim.glee.evade.00481","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du fragst nach dem Tier und ich schau die ganze Zeit auf deine Ohren!","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"]}
+{"id":"about_victim.glee.evade.00481","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du fragst nach dem Tier und ich schau die ganze Zeit zu, wie dir die Nase wackelt!","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"about_victim.glee.evade.00482","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Das Tier soll spuken? Hihi, vor dir hätte ich mehr Sorge, wenn ich ein Spiegel wär!","temperament":["mad"],"victimKind":["animal"],"victimForm":["n"],"tags":["laugh","occult"]}
 {"id":"about_victim.glee.evade.00483","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Guck mal, es regnet dir genau auf die Nase! Wer wettert da wohl von oben?","temperament":["mad"],"victimKind":["animal"],"victimForm":["n"],"tags":["occult"]}
 {"id":"about_victim.glee.evade.00484","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Die mussten … Was musst du eigentlich noch alles für dein kümmerliches Geld tun?","temperament":["hard"],"victimKind":["animal"],"victimForm":["pl"],"tags":["money"]}
@@ -2877,7 +2877,7 @@
 {"id":"about_victim.glee.evade.00510","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Die Zeiten, wo ich mir alle Namen merkte, sind vorbei. Für dich bleiben also mehr übrig!","victimKind":["animal"],"victimForm":["pl"],"tags":["old","laugh"]}
 {"id":"about_victim.glee.evade.00511","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Bei denen brauchte ich keine Brille. Bei euren Amtsbriefen brauch ich einen Dolmetscher!","victimKind":["animal"],"victimForm":["pl"],"tags":["old"]}
 {"id":"about_victim.glee.evade.00512","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Zu meiner Zeit, wenn man einem alten Menschen Fragen stellte, hatte man die Antworten vorbereitet. Na?","victimKind":["animal"],"tags":["old"]}
-{"id":"about_victim.glee.evade.00513","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wegen {Besitzer}? Da grüß mir die alten Weiber, die kriegen wieder ihren Spaß!","victimKind":["animal"],"tags":["old","laugh"]}
+{"id":"about_victim.glee.evade.00513","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Wegen dem Tier von {Besitzer}? Lass uns erst mal lachen. Im Alter zeigt man die Zähne, solange man sie hat!","victimKind":["animal"],"tags":["old","laugh"]}
 {"id":"about_victim.glee.refuse.00454","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ha! Sie ist mir den langen Blick von dir wert. Kein Wort!","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"],"tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00455","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Du wirfst mich nicht mit ihr in einen Topf. Rühr allein!","temperament":["hard"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"about_victim.glee.refuse.00456","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nicht kichern, bitte! Sonst kriegst du über sie nie was raus.","temperament":["soft"],"victimKind":["animal"],"victimForm":["f"],"tags":["laugh"]}
@@ -3058,7 +3058,7 @@
 {"id":"about_victim.glee.feign.00511","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Wie sie hießen, merk ich mir aufs Alter so schlecht wie die Namen unserer Amtsleute!","victimKind":["animal"],"victimForm":["pl"],"tags":["old"]}
 {"id":"about_victim.glee.feign.00512","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Bei {Besitzer} hätte ich noch nachfragen können. Jetzt lass ich lieber dich das tun!","victimKind":["animal"],"tags":["old","laugh"]}
 {"id":"about_victim.glee.feign.00513","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Von Vieh kenn ich bloß die alten Namen. Du hörst auf keinen davon, was?","victimKind":["animal"],"tags":["old"]}
-{"id":"about_victim.glee.truth.00514","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Opfer}? Sie war mir nie so lieb wie dem ganzen aufgeblasenen Haufen hier!","temperament":["hard"],"victimKind":["object"],"victimForm":["f"]}
+{"id":"about_victim.glee.truth.00514","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Sie war mir nie so lieb wie dem ganzen aufgeblasenen Haufen hier! Guck dir die langen Hälse an!","temperament":["hard"],"victimKind":["object"],"victimForm":["f"]}
 {"id":"about_victim.glee.truth.00515","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Mit ihr konnt man sich noch sehen lassen. Mit euch weniger!","temperament":["hard"],"victimKind":["object"],"victimForm":["f"]}
 {"id":"about_victim.glee.truth.00516","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich hab sie gern angesehen, besonders wenn sich einer drüber aufgeregt hat.","temperament":["soft"],"victimKind":["object"],"victimForm":["f"]}
 {"id":"about_victim.glee.truth.00517","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Sie hat bei {Besitzer} immer den besten Platz gehabt. Hättest du wohl auch gern, was?","temperament":["soft"],"victimKind":["object"],"victimForm":["f"]}
@@ -3072,7 +3072,7 @@
 {"id":"about_victim.glee.truth.00525","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich hab ihn ganz gern gehabt, aber dein langer Hals gefällt mir noch besser!","temperament":["hard"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.truth.00526","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ich musste oft lächeln, wenn man ihn über den grünen Klee lobte. Jetzt darf ich lachen, ja?","temperament":["soft"],"victimKind":["object"],"victimForm":["m"],"tags":["laugh"]}
 {"id":"about_victim.glee.truth.00527","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Wenn man seinetwegen die Nase so hoch trug, konnt ich mir das Grinsen nie verkneifen.","temperament":["soft"],"victimKind":["object"],"victimForm":["m"],"tags":["laugh"]}
-{"id":"about_victim.glee.truth.00528","occasion":"about_victim","feeling":"glee","stance":"truth","text":"{Opfer} war mir bisher nur vom Hörensagen bekannt. Ein erfreulicher Gesprächsstoff.","temperament":["cold"],"victimKind":["object"],"victimForm":["m"]}
+{"id":"about_victim.glee.truth.00528","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Er ist mir bisher nur vom Hörensagen bekannt. Ein erfreulicher Gesprächsstoff.","temperament":["cold"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.truth.00529","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Er ging {Besitzer} über alles. Das wird dir noch sehr viel Arbeit bescheren.","temperament":["cold"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.truth.00530","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Ein Wort über ihn an der Theke und schon gibt’s zwei weniger, die miteinander reden!","temperament":["sly"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.truth.00531","occasion":"about_victim","feeling":"glee","stance":"truth","text":"Um ihn hätt man sich im Dorf beinahe geprügelt. Jetzt muss man Schlange stehen, bis du mit den Fragen kommst!","temperament":["sly"],"victimKind":["object"],"victimForm":["m"]}
@@ -3192,7 +3192,7 @@
 {"id":"about_victim.glee.evade.00525","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ihn beschreiben, was? Ich beschreib dir erst, wie du in dem viel zu engen Kragen aussiehst!","temperament":["hard"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.evade.00526","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Ehe ich ihn in den Himmel lobe, schau, du hast da Tinte auf der Nase!","temperament":["soft"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.evade.00527","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Bei ihm muss ich immer an die feinsten Leute denken. Heb mal deinen kleinen Finger, beim Tee siehst du denen zum Verwechseln ähnlich!","temperament":["soft"],"victimKind":["object"],"victimForm":["m"],"tags":["food"]}
-{"id":"about_victim.glee.evade.00528","occasion":"about_victim","feeling":"glee","stance":"evade","text":"{Opfer}? Du errötest so angestrengt. Möchtest du dich ausruhen?","temperament":["cold"],"victimKind":["object"],"victimForm":["m"]}
+{"id":"about_victim.glee.evade.00528","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Du errötest so angestrengt, wenn du nach dem Stück fragst. Möchtest du dich ausruhen?","temperament":["cold"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.evade.00529","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Mit seinem Wert steigt offenbar deine Verlegenheit. Interessant.","temperament":["cold"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.evade.00530","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Erst war er die Attraktion, jetzt bist du’s. Soll ich Karten verkaufen?","temperament":["sly"],"victimKind":["object"],"victimForm":["m"],"tags":["money"]}
 {"id":"about_victim.glee.evade.00531","occasion":"about_victim","feeling":"glee","stance":"evade","text":"Von {Besitzer} hast du’s mit ihm, ja? Und den Schlamm, von wem hast du den?","temperament":["sly"],"victimKind":["object"],"victimForm":["m"]}
@@ -3297,7 +3297,7 @@
 {"id":"about_victim.glee.refuse.00570","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Über sie schweige ich zu meinem eigenen Ergötzen. Viel hab ich sonst nicht mehr.","victimKind":["object"],"victimForm":["pl"],"tags":["old"]}
 {"id":"about_victim.glee.refuse.00571","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Wunderhübsch! Die vermisst du? Ich stell mich taub.","victimKind":["object"],"victimForm":["pl"],"tags":["old"]}
 {"id":"about_victim.glee.refuse.00572","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Man darf mit grauem Haar auch mal ungezogen sein. Nein!","victimKind":["object"],"tags":["old"]}
-{"id":"about_victim.glee.refuse.00573","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Ich hab lange auf die Gelegenheit gewartet, dich stehen zu lassen. Da hast du sie.","victimKind":["object"],"tags":["old"]}
+{"id":"about_victim.glee.refuse.00573","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Im Alter erwisch ich dich endlich mal auf dem falschen Fuß. Nein, wie lang hab ich drauf gewartet!","victimKind":["object"],"tags":["old"]}
 {"id":"about_victim.glee.deflect.00514","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Na, und du? Findest du sie wenigstens hübsch?","temperament":["hard"],"victimKind":["object"],"victimForm":["f"]}
 {"id":"about_victim.glee.deflect.00515","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Sie fehlt. Fehlt dir auch was? Grips vielleicht?","temperament":["hard"],"victimKind":["object"],"victimForm":["f"]}
 {"id":"about_victim.glee.deflect.00516","occasion":"about_victim","feeling":"glee","stance":"deflect","text":"Ach, musst du sie ganz allein suchen? Du tust mir ja fast leid.","temperament":["soft"],"victimKind":["object"],"victimForm":["f"]}
@@ -3375,7 +3375,7 @@
 {"id":"about_victim.glee.feign.00528","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Sein Preis ist mir nicht bekannt. Der Ärger ist unbezahlbar.","temperament":["cold"],"victimKind":["object"],"victimForm":["m"],"tags":["money"]}
 {"id":"about_victim.glee.feign.00529","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Von dem höre ich zum ersten Mal. Sprich weiter, ich genieße es.","temperament":["cold"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.feign.00530","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Die sauren Gesichter kenn ich alle. Nur der, um den sich’s dreht, sagt mir nichts!","temperament":["sly"],"victimKind":["object"],"victimForm":["m"]}
-{"id":"about_victim.glee.feign.00531","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ein was? Wie heißt er noch mal, der Grund für deine roten Ohren?","temperament":["sly"],"victimKind":["object"],"victimForm":["m"]}
+{"id":"about_victim.glee.feign.00531","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ein was? Wie heißt er noch mal, der Grund für deine Gesichtsfarbe?","temperament":["sly"],"victimKind":["object"],"victimForm":["m"]}
 {"id":"about_victim.glee.feign.00532","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Hat der Beine? Ich kenn mich nur mit Dingen aus, die ordnungsgemäß weggetragen werden.","temperament":["mad"],"victimKind":["object"],"victimForm":["m"],"tags":["occult"]}
 {"id":"about_victim.glee.feign.00533","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich kann ihn nicht sehen, der tanzende Teufel auf deinem Hut lenkt mich ab!","temperament":["mad"],"victimKind":["object"],"victimForm":["m"],"tags":["occult"]}
 {"id":"about_victim.glee.feign.00534","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Du hast’s verloren? Hoppla, und was soll das sein?","temperament":["hard"],"victimKind":["object"],"victimForm":["n"]}
@@ -3500,7 +3500,7 @@
 {"id":"about_victim.glee.lie.00593","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Er war mir immer heilig. Erst vorgestern hab ich mir seinetwegen einen Heiligenschein geborgt!","temperament":["mad"],"victimKind":["place"],"victimForm":["m"],"tags":["religious","occult"]}
 {"id":"about_victim.glee.lie.00594","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich hab’s stets hochgehalten! Auf dass alle sehen, wie tief’s fällt!","temperament":["hard"],"victimKind":["place"],"victimForm":["n"]}
 {"id":"about_victim.glee.lie.00595","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Für das bisschen Erde wär ich bis zur Hölle gefahren. So weit ist’s ja nicht.","temperament":["hard"],"victimKind":["place"],"victimForm":["n"],"tags":["religious"]}
-{"id":"about_victim.glee.lie.00596","occasion":"about_victim","feeling":"glee","stance":"lie","text":"{Opfer} war für mich der Inbegriff von Frieden. Ich könnte immer noch jubeln.","temperament":["soft"],"victimKind":["place"],"victimForm":["n"]}
+{"id":"about_victim.glee.lie.00596","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Für mich war es der friedlichste Fleck auf der Welt. Ich könnte immer noch jubeln.","temperament":["soft"],"victimKind":["place"],"victimForm":["n"]}
 {"id":"about_victim.glee.lie.00597","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ganz sicher ist es mir von Herzen lieb. Hoffentlich siehst du nicht, wie mein Mund zuckt.","temperament":["soft"],"victimKind":["place"],"victimForm":["n"]}
 {"id":"about_victim.glee.lie.00598","occasion":"about_victim","feeling":"glee","stance":"lie","text":"Ich habe nie gelacht, wenn die Rede darauf kam. Es war ja noch nichts Komisches passiert.","temperament":["cold"],"victimKind":["place"],"victimForm":["n"],"tags":["laugh"]}
 {"id":"about_victim.glee.lie.00599","occasion":"about_victim","feeling":"glee","stance":"lie","text":"An seiner Schändung finde ich keinerlei Gefallen. An den Folgen, nun ja.","temperament":["cold"],"victimKind":["place"],"victimForm":["n"]}
@@ -3885,7 +3885,7 @@
 {"id":"about_victim.glee.refuse.00658","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Über die zwei schweig ich schon deines Blickes wegen!","temperament":["cold"],"victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.refuse.00659","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Keine Auskünfte, nur ein leises Glucksen.","temperament":["cold"],"victimKind":["human"],"victimForm":["pl"],"tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00660","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Bei den beiden ist das schönste Vergnügen, dich raten zu lassen.","temperament":["sly"],"victimKind":["human"],"victimForm":["pl"]}
-{"id":"about_victim.glee.refuse.00661","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Du müsstest die Ohren sehen, die du bei meinem Nein zu den beiden machst!","temperament":["sly"],"victimKind":["human"],"victimForm":["pl"]}
+{"id":"about_victim.glee.refuse.00661","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Die Miene, die du machst, wenn ich zu beiden schweig! Kannst du die eine Weile halten?","temperament":["sly"],"victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.refuse.00662","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Von ihnen sag ich nichts, bis die Decke platzt vor Lachen!","temperament":["mad"],"victimKind":["human"],"victimForm":["pl"],"tags":["laugh"]}
 {"id":"about_victim.glee.refuse.00663","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Zwei Namen im Mund. Und du hörst bloß Luft!","temperament":["mad"],"victimKind":["human"],"victimForm":["pl"]}
 {"id":"about_victim.glee.refuse.00664","occasion":"about_victim","feeling":"glee","stance":"refuse","text":"Nein, kitzlig, das mit {Opfer}!","victimKind":["human"],"tags":["child","laugh"]}
@@ -4015,6 +4015,6 @@
 {"id":"about_victim.glee.feign.00668","occasion":"about_victim","feeling":"glee","stance":"feign","text":"He, was ist das mit {Opfer}? Du wirst so schön rot dabei!","victimKind":["human"],"tags":["child"]}
 {"id":"about_victim.glee.feign.00669","occasion":"about_victim","feeling":"glee","stance":"feign","text":"In meinem Alter soll man {Opfer} noch kennen? Ihr habt ja Pläne!","victimKind":["human"],"tags":["old"]}
 {"id":"about_victim.glee.feign.00670","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ich kenn da bloß einen alten Witz über {Opfer}. Wie ging der noch?","victimKind":["human"],"tags":["old","laugh"]}
-{"id":"about_victim.glee.feign.00671","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Ach, mein Gedächtnis! Das Beste bei {Opfer} ist weg. Wem schadet’s mehr?","victimKind":["human"],"tags":["old"]}
+{"id":"about_victim.glee.feign.00671","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Die besten Geschichten über {Opfer} sind versickert hier im alten Kopf. Wen ärgert das mehr?","victimKind":["human"],"tags":["old"]}
 {"id":"about_victim.glee.feign.00672","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Was ist denn mit {Opfer}? Ich will mich den Rest des Lebens auch noch amüsieren!","victimKind":["human"],"tags":["old"]}
 {"id":"about_victim.glee.feign.00673","occasion":"about_victim","feeling":"glee","stance":"feign","text":"Bei uns Alten dauert’s, bis wir die Pointe begreifen. Sag das mit {Opfer} noch mal!","victimKind":["human"],"tags":["old"]}
