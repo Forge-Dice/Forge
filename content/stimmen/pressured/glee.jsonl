@@ -449,7 +449,7 @@
 {"id":"pressured.glee.attack.00084","occasion":"pressured","feeling":"glee","stance":"attack","text":"Einmal Schreck auf deine Kosten, bitte!","tags":["threat"]}
 {"id":"pressured.glee.attack.00085","occasion":"pressured","feeling":"glee","stance":"attack","text":"Du gehst so schön rückwärts. Noch ein Schritt!","temperament":["hard"],"tags":["threat","laugh"]}
 {"id":"pressured.glee.attack.00086","occasion":"pressured","feeling":"glee","stance":"attack","text":"Dein nächstes Bier verschüttest du, wett ich!","tags":["threat","drink"]}
-{"id":"pressured.glee.attack.00087","occasion":"pressured","feeling":"glee","stance":"attack","text":"Du kommst zur rechten Zeit. Mir fehlt noch die Abendunterhaltung.","temperament":["sly"],"tags":["threat"]}
+{"id":"pressured.glee.attack.00087","occasion":"pressured","feeling":"glee","stance":"attack","text":"Du kommst mir wie gerufen. Mir hat zum Spaß noch wer gefehlt, der sich so nett zur Tür hinausbefördern lässt!","temperament":["sly"],"tags":["threat"]}
 {"id":"pressured.glee.attack.00088","occasion":"pressured","feeling":"glee","stance":"attack","text":"Wie sich dein Mut jetzt wohl hält? Bin gespannt!","tags":["threat"]}
 {"id":"pressured.glee.attack.00089","occasion":"pressured","feeling":"glee","stance":"attack","text":"Ich erlaube mir einen kleinen Spaß mit dir.","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.glee.attack.00090","occasion":"pressured","feeling":"glee","stance":"attack","text":"Ha! Dein großer Auftritt ist jetzt meiner!","tags":["threat","laugh"]}
@@ -1618,3 +1618,83 @@
 {"id":"pressured.glee.lie_again.00268","occasion":"pressured","feeling":"glee","stance":"lie_again","text":"Mir tut schon die Seite weh. Frag {Zeuge}, ob das noch zum Witz gehört!","tags":["laugh"]}
 {"id":"pressured.glee.lie_again.00269","occasion":"pressured","feeling":"glee","stance":"lie_again","text":"Du könntest fürs Fegefeuer sammeln, du nimmst ja jede Lüge für bare Münze!","tags":["religious","money"]}
 {"id":"pressured.glee.lie_again.00270","occasion":"pressured","feeling":"glee","stance":"lie_again","text":"Falsch, und der Herr hat dir doch so schöne Ohren gegeben, du armer Narr!","tags":["religious"]}
+{"id":"pressured.glee.confess.00271","occasion":"pressured","feeling":"glee","stance":"confess","text":"Du hast mich! Viel Glück damit!","temperament":["hard"]}
+{"id":"pressured.glee.confess.00272","occasion":"pressured","feeling":"glee","stance":"confess","text":"Erwischt, was? Wart, bis du alles hörst!","temperament":["hard"]}
+{"id":"pressured.glee.confess.00273","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ja, so ist’s. Du darfst ruhig lachen, ich fang schon an.","temperament":["soft"],"tags":["laugh"]}
+{"id":"pressured.glee.confess.00274","occasion":"pressured","feeling":"glee","stance":"confess","text":"Jetzt verrat ich dir’s doch. Ich mag das ungeduldige Zupfen am Kragen so!","temperament":["soft"]}
+{"id":"pressured.glee.confess.00275","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich bekenne mich dazu. Wie gründlich man einen Menschen mit vier Worten aus der Fassung bringt.","temperament":["cold"]}
+{"id":"pressured.glee.confess.00276","occasion":"pressured","feeling":"glee","stance":"confess","text":"Es stimmt. Bemerkenswert, dass du so lange brauchst.","temperament":["cold"]}
+{"id":"pressured.glee.confess.00277","occasion":"pressured","feeling":"glee","stance":"confess","text":"Hätt ich gewusst, was für Augen du machst, hätt ich dir viel eher gestanden, dass {Zeuge} recht hat!","temperament":["sly"]}
+{"id":"pressured.glee.confess.00278","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ja, so war’s! Die Nachbarn werden ihre helle Freude an deinem Gesicht haben!","temperament":["sly"],"tags":["gossip"]}
+{"id":"pressured.glee.confess.00279","occasion":"pressured","feeling":"glee","stance":"confess","text":"Hört ihr, Moor und Mauerwerk? Ich geb’s zu, und jetzt wird getanzt!","temperament":["mad"],"tags":["moor"]}
+{"id":"pressured.glee.confess.00280","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich sag’s, damit dein linkes Auge genauso groß wird wie das rechte!","temperament":["mad"]}
+{"id":"pressured.glee.confess.00281","occasion":"pressured","feeling":"glee","stance":"confess","text":"Du hörst jetzt die Wahrheit, und dann guck ich zu, wie dir der Bissen wieder hochkommt!","tags":["food"]}
+{"id":"pressured.glee.confess.00282","occasion":"pressured","feeling":"glee","stance":"confess","text":"So ist’s. Jetzt hast du den Teufel auch am Tisch, guten Appetit!","tags":["religious"]}
+{"id":"pressured.glee.confess.00283","occasion":"pressured","feeling":"glee","stance":"confess","text":"Auf die große Überraschung könnt ich einen trinken! Ja, ich geb’s zu!","tags":["drink"]}
+{"id":"pressured.glee.confess.00284","occasion":"pressured","feeling":"glee","stance":"confess","text":"Setz dich mit den langen Ohren hin, ich bekenn’s!","tags":["sitting"]}
+{"id":"pressured.glee.confess.00285","occasion":"pressured","feeling":"glee","stance":"confess","text":"Das halbe Dorf ist schneller als du. Ja, richtig!","tags":["gossip"]}
+{"id":"pressured.glee.confess.00286","occasion":"pressured","feeling":"glee","stance":"confess","text":"Jetzt kommt der Teil, wo du ins Schwimmen gerätst. Ich hab gelogen! Ha!","tags":["laugh"]}
+{"id":"pressured.glee.confess.00287","occasion":"pressured","feeling":"glee","stance":"confess","text":"Mir wird ganz warm vom Kichern! Natürlich geb ich’s zu.","tags":["laugh"]}
+{"id":"pressured.glee.confess.00288","occasion":"pressured","feeling":"glee","stance":"confess","text":"Jawohl. Ich wusste, du machst die Backen dick!"}
+{"id":"pressured.glee.confess.00289","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ja, ich hab Mist gebaut. Toll, wie du die Schnauze verziehst!","tags":["crude"]}
+{"id":"pressured.glee.confess.00290","occasion":"pressured","feeling":"glee","stance":"confess","text":"{Zeuge} wird’s freuen, dich noch mehr. Ich gesteh!"}
+{"id":"pressured.glee.confess.00291","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich sag’s, du musst aber dein dummes Gesicht behalten!","tags":["child"]}
+{"id":"pressured.glee.confess.00292","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich verrat’s dir, weil du so lustig mit der Nase wackelst. Ja, es stimmt!","tags":["child","laugh"]}
+{"id":"pressured.glee.confess.00293","occasion":"pressured","feeling":"glee","stance":"confess","text":"Auf mein Wort, das stimmt. Du weißt ja nicht mal mehr, wo du hingucken sollst!","tags":["child"]}
+{"id":"pressured.glee.confess.00294","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ja, richtig! Du bist beim Raten aber so schlecht, dass ich fast nichts gesagt hätt!","tags":["child"]}
+{"id":"pressured.glee.confess.00295","occasion":"pressured","feeling":"glee","stance":"confess","text":"Jetzt kann {Zeuge} was ganz Neues petzen! Ich sag dir die Wahrheit!","tags":["child","gossip"]}
+{"id":"pressured.glee.confess.00296","occasion":"pressured","feeling":"glee","stance":"confess","text":"Wer hätte gedacht, dass ich auf meine alten Tage über dein Gesicht so lachen würd! Ja, ich war’s!","tags":["old","laugh"]}
+{"id":"pressured.glee.confess.00297","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ha, so ein Geständnis im Alter hält jung! Ja, du hast’s erraten!","tags":["old"]}
+{"id":"pressured.glee.confess.00298","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich gesteh’s! Du kriegst noch mehr Falten als ich, wenn du so guckst!","tags":["old"]}
+{"id":"pressured.glee.confess.00299","occasion":"pressured","feeling":"glee","stance":"confess","text":"Auf meine alten Tage kriegen die Engel noch was zu lachen. Ja, ich bekenn’s!","tags":["old","laugh","religious"]}
+{"id":"pressured.glee.confess.00300","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ja, so war’s! Meine Güte, dich haut die Wahrheit schneller um als uns Alte der Gin!","tags":["old","drink"]}
+{"id":"pressured.glee.confess.00301","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich gesteh, und die Wände schlagen sich auf die Schenkel!","temperament":["mad"]}
+{"id":"pressured.glee.confess.00302","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich sag die Wahrheit, wenn du versprichst, den Kopf wieder richtigrum aufzusetzen! Abgemacht, es stimmt!","temperament":["mad"]}
+{"id":"pressured.glee.confess.00303","occasion":"pressured","feeling":"glee","stance":"confess","text":"Den Spaß, mein Geständnis an {Zeuge} weiterzuerzählen, lass ich mir nicht entgehen. Es stimmt!","temperament":["sly"],"tags":["gossip"]}
+{"id":"pressured.glee.confess.00304","occasion":"pressured","feeling":"glee","stance":"confess","text":"Du hast recht! Auch ein blinder Hund kommt mal zum Bellen!","temperament":["sly"]}
+{"id":"pressured.glee.confess.00305","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich bekenne mich dazu. Zum Lohn darfst du weitermachen mit dem dummen Gesicht.","temperament":["cold"],"tags":["money"]}
+{"id":"pressured.glee.confess.00306","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich gestehe. Es war mir deine Ratlosigkeit wert.","temperament":["cold"]}
+{"id":"pressured.glee.confess.00307","occasion":"pressured","feeling":"glee","stance":"confess","text":"So, ich gesteh’s! Ach, hör mir bloß auf, so kläglich zu gucken, ich muss schon lachen!","temperament":["soft"],"tags":["laugh"]}
+{"id":"pressured.glee.confess.00308","occasion":"pressured","feeling":"glee","stance":"confess","text":"Oh, wie gut du guckst, wenn man seine Sünden bekennt! Ja!","temperament":["soft"],"tags":["religious"]}
+{"id":"pressured.glee.confess.00309","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ich ruf’s dir ins Ohr, wenn du willst! Ja! Was knickst du denn ein?","temperament":["hard"]}
+{"id":"pressured.glee.confess.00310","occasion":"pressured","feeling":"glee","stance":"confess","text":"Ja, die ganze Scheiße stimmt! Möchtest du jetzt ’nen Stuhl?","temperament":["hard"],"tags":["crude"]}
+{"id":"pressured.glee.rage.00271","occasion":"pressured","feeling":"glee","stance":"rage","text":"Ha, da hat dir wer ein Ei gelegt, und du brütest’s aus!","temperament":["hard"],"tags":["food"]}
+{"id":"pressured.glee.rage.00272","occasion":"pressured","feeling":"glee","stance":"rage","text":"Schrei’s lauter! Der Dümmste soll’s auch hören! Also du!","temperament":["hard"]}
+{"id":"pressured.glee.rage.00273","occasion":"pressured","feeling":"glee","stance":"rage","text":"Ich möcht ja freundlich sein, aber wie du dich drehst und windest!","temperament":["soft"]}
+{"id":"pressured.glee.rage.00274","occasion":"pressured","feeling":"glee","stance":"rage","text":"Hör auf, sonst lache ich mich vor aller Welt schief über dich!","temperament":["soft"],"tags":["laugh"]}
+{"id":"pressured.glee.rage.00275","occasion":"pressured","feeling":"glee","stance":"rage","text":"Deine Vorstellung würd ich noch mal sehen wollen! Für den halben Eintritt!","temperament":["cold"]}
+{"id":"pressured.glee.rage.00276","occasion":"pressured","feeling":"glee","stance":"rage","text":"Du übertriffst meine Erwartungen an die Dummheit! Bravo!","temperament":["cold"]}
+{"id":"pressured.glee.rage.00277","occasion":"pressured","feeling":"glee","stance":"rage","text":"Du und {Zeuge} solltet mit dem Geschwätz ein Theater aufmachen!","temperament":["sly"],"tags":["gossip"]}
+{"id":"pressured.glee.rage.00278","occasion":"pressured","feeling":"glee","stance":"rage","text":"Mit Anlauf in die eigene Grube! Hübsch gemacht!","temperament":["sly"]}
+{"id":"pressured.glee.rage.00279","occasion":"pressured","feeling":"glee","stance":"rage","text":"Dein drittes Ohr fällt dir ab vor Scham, ha!","temperament":["mad"]}
+{"id":"pressured.glee.rage.00280","occasion":"pressured","feeling":"glee","stance":"rage","text":"Frösche, lauscht dem größten Quäker weit und breit!","temperament":["mad"],"tags":["moor"]}
+{"id":"pressured.glee.rage.00281","occasion":"pressured","feeling":"glee","stance":"rage","text":"So ein aufgeblasener Pudding! Wo ist denn jetzt die ganze Luft hin?","tags":["food"]}
+{"id":"pressured.glee.rage.00282","occasion":"pressured","feeling":"glee","stance":"rage","text":"Ha, die Brauerei macht nichts, was mich so schön umhaut wie dein Ernst!","tags":["drink"]}
+{"id":"pressured.glee.rage.00283","occasion":"pressured","feeling":"glee","stance":"rage","text":"Läutet die Glocken! Der Stolz ist gerade die Treppe runtergefallen!","tags":["religious"]}
+{"id":"pressured.glee.rage.00284","occasion":"pressured","feeling":"glee","stance":"rage","text":"Die Fassung von {Zeuge} hat wenigstens einen Anfang, deine hat bloß ein dummes Ende!","tags":["gossip"]}
+{"id":"pressured.glee.rage.00285","occasion":"pressured","feeling":"glee","stance":"rage","text":"Die große Erkenntnis gehört in den Torf gedrückt! Ich rahm sie dir ein!","tags":["moor"]}
+{"id":"pressured.glee.rage.00286","occasion":"pressured","feeling":"glee","stance":"rage","text":"Red noch schneller! Ich kann vor Lachen schon nicht mehr mithalten!","tags":["laugh"]}
+{"id":"pressured.glee.rage.00287","occasion":"pressured","feeling":"glee","stance":"rage","text":"Wer hat dir denn so prächtig ins Hirn geschissen?","tags":["crude"]}
+{"id":"pressured.glee.rage.00288","occasion":"pressured","feeling":"glee","stance":"rage","text":"Setz dich! Bei so viel heißer Luft hebst du gleich noch ab!","tags":["sitting"]}
+{"id":"pressured.glee.rage.00289","occasion":"pressured","feeling":"glee","stance":"rage","text":"Fein, wie du dir die Schande selber ins Haus gerufen hast!"}
+{"id":"pressured.glee.rage.00290","occasion":"pressured","feeling":"glee","stance":"rage","text":"Das ist so schlecht, ich würd dir Geld dafür geben, wenn du’s wiederholst!","tags":["money"]}
+{"id":"pressured.glee.rage.00291","occasion":"pressured","feeling":"glee","stance":"rage","text":"Du hast eine Stimme wie ein Hahn mit Schluckauf! Noch mal so!","tags":["child"]}
+{"id":"pressured.glee.rage.00292","occasion":"pressured","feeling":"glee","stance":"rage","text":"So was Dummes kannst du dir dick aufs Brot schmieren! Guten Appetit!","tags":["child","food"]}
+{"id":"pressured.glee.rage.00293","occasion":"pressured","feeling":"glee","stance":"rage","text":"Und dafür haben sie dich ausgesucht? Nicht mal ich hätt dich genommen!","tags":["child"]}
+{"id":"pressured.glee.rage.00294","occasion":"pressured","feeling":"glee","stance":"rage","text":"Ich lach erst, wenn du fertig bist! Bist du bald fertig?","tags":["child","laugh"]}
+{"id":"pressured.glee.rage.00295","occasion":"pressured","feeling":"glee","stance":"rage","text":"Mit {Zeuge} kannst du zählen üben, wenn ihr schon so viel Zeit habt! Hihi!","tags":["child","laugh"]}
+{"id":"pressured.glee.rage.00296","occasion":"pressured","feeling":"glee","stance":"rage","text":"In deinem Alter hätt ich für so eine Schau noch Eintritt genommen!","tags":["old"]}
+{"id":"pressured.glee.rage.00297","occasion":"pressured","feeling":"glee","stance":"rage","text":"Dafür hab ich alt werden müssen! Der Herr hat einen Witz gemacht und du kommst raus!","tags":["old","religious"]}
+{"id":"pressured.glee.rage.00298","occasion":"pressured","feeling":"glee","stance":"rage","text":"Meine alten Zähne halten das Grinsen nicht mehr aus! Hör auf!","tags":["old","laugh"]}
+{"id":"pressured.glee.rage.00299","occasion":"pressured","feeling":"glee","stance":"rage","text":"Mir das vorhalten, wenn ich im Alter schon so viel vergessen darf! Bisschen spät, ha!","tags":["old"]}
+{"id":"pressured.glee.rage.00300","occasion":"pressured","feeling":"glee","stance":"rage","text":"Hoch die Gläser für deinen ersten Irrtum! Ich halt in meinem Alter nicht bis zum letzten durch!","tags":["old","drink"]}
+{"id":"pressured.glee.rage.00301","occasion":"pressured","feeling":"glee","stance":"rage","text":"Was für ein Wurm sitzt in deinem Ohr und erzählt Witze über mich? Ich will mitlachen!","temperament":["mad"]}
+{"id":"pressured.glee.rage.00302","occasion":"pressured","feeling":"glee","stance":"rage","text":"Du hast die Sonne auf deiner Seite! Falschrum, sie grinst dir in den Nacken!","temperament":["mad"],"tags":["laugh"]}
+{"id":"pressured.glee.rage.00303","occasion":"pressured","feeling":"glee","stance":"rage","text":"Morgen kommt die Geschichte mit deinem stolzen Auftritt in die Zeitung! Unter die Witze!","temperament":["sly"],"tags":["gossip"]}
+{"id":"pressured.glee.rage.00304","occasion":"pressured","feeling":"glee","stance":"rage","text":"Richte {Zeuge} aus, zum Auslachen bräucht ich für euch schon einen zweiten Mund!","temperament":["sly"]}
+{"id":"pressured.glee.rage.00305","occasion":"pressured","feeling":"glee","stance":"rage","text":"Mit so wenig Mühe so gründlich blamiert! Das soll dir einer nachmachen!","temperament":["cold"]}
+{"id":"pressured.glee.rage.00306","occasion":"pressured","feeling":"glee","stance":"rage","text":"Wunderbar, wie du dich mit jedem Wort von der Vernunft befreist!","temperament":["cold"]}
+{"id":"pressured.glee.rage.00307","occasion":"pressured","feeling":"glee","stance":"rage","text":"Herr, ich lach ja schon unchristlich laut! Wer treibt dich auch dazu, dich so zum Narren zu machen!","temperament":["soft"],"tags":["laugh","religious"]}
+{"id":"pressured.glee.rage.00308","occasion":"pressured","feeling":"glee","stance":"rage","text":"Ich schäm mich schon fürs Kichern! Wärst du nur halb so verlegen!","temperament":["soft"],"tags":["laugh"]}
+{"id":"pressured.glee.rage.00309","occasion":"pressured","feeling":"glee","stance":"rage","text":"Geht’s noch hohler? Ja? Dann her damit!","temperament":["hard"]}
+{"id":"pressured.glee.rage.00310","occasion":"pressured","feeling":"glee","stance":"rage","text":"Nimm den Scheiß noch mal von vorn, ich lach dir den Takt dazu!","temperament":["hard"],"tags":["crude","laugh"]}
