@@ -100,7 +100,12 @@ const LinesSchema = z.strictObject({
       schlecht: lines,
       /** Auftrag 13: reactions in the way a temperament reacts; preferred over the general ones when there are lines. */
       temperament: z.partialRecord(z.enum(TEMPERAMENTS), z.strictObject({ gut: lines.optional(), egal: lines.optional(), schlecht: lines.optional() })).optional(),
-    }),
+      /**
+       * Reactions to one particular sentence of Brack (key = the sentence in `saetze`), so the person answers what he
+       * said („Dein Vater war Schmied?“) instead of „Aha.“. Preferred when there are lines for the outcome.
+       */
+      antworten: z.record(z.string(), z.strictObject({ gut: lines.optional(), egal: lines.optional(), schlecht: lines.optional() })).optional(),
+    }).refine((x) => Object.keys(x.antworten ?? {}).every((k) => x.saetze.includes(k)), { message: "antworten: jeder Schlüssel muss ein Satz aus saetze sein" }),
   ),
 });
 export type InvestigatorLines = z.output<typeof LinesSchema>;

@@ -2471,6 +2471,218 @@
             "Psst. Die Wände merken sich das."
           ]
         }
+      },
+      "antworten": {
+        "Ein ganzes Dorf zu befragen liegt mir nicht. Daheim hat jeder alles gewusst, bis der Richter kam.": {
+          "gut": [
+            "Bis der Richter kam, ja. So ist das hier auch.",
+            "Dann weißt du ja, wie’s bei uns zugeht."
+          ],
+          "egal": [
+            "Hier weiß auch jeder alles. Nur sagen tut’s keiner.",
+            "Daheim, so so. Hier ist es nicht anders."
+          ],
+          "schlecht": [
+            "Dann hättest du daheim bleiben sollen.",
+            "Und jetzt soll ich dir alles erzählen, was ich weiß?"
+          ]
+        },
+        "Mein Vater hat mich oft aus der Schmiede gescheucht. Vor lauter Fragen ließ ich ihn nicht zum Hämmern kommen.": {
+          "gut": [
+            "Dein Vater war Schmied? Dann hast du ja ordentliche Hände.",
+            "Das glaub ich dir. Fragen kannst du."
+          ],
+          "egal": [
+            "Ein Schmied also. Na ja.",
+            "Und jetzt fragst du andere Leute aus."
+          ],
+          "schlecht": [
+            "Schade, dass er dich nicht dabehalten hat.",
+            "Mich scheuchst du jedenfalls nicht von der Arbeit."
+          ]
+        },
+        "Ich merk manchmal erst abends, wie sehr mich das Fragen mitnimmt.": {
+          "gut": [
+            "Das merkt man dir an. Setz dich ruhig.",
+            "Glaub ich dir. Ist auch kein schönes Geschäft."
+          ],
+          "egal": [
+            "Kann ich mir denken.",
+            "Dann frag eben weniger."
+          ],
+          "schlecht": [
+            "Dann hör doch auf damit.",
+            "Mich nimmt’s auch mit, wenn du hier stehst."
+          ]
+        },
+        "Manchmal horch ich mitten im Gespräch aufs Moor. Nachts lässt es mich hier kaum schlafen.": {
+          "gut": [
+            "Das Moor lässt keinen schlafen. Man gewöhnt sich dran, ein bisschen.",
+            "Dann bist du schon fast einer von uns."
+          ],
+          "egal": [
+            "Das Moor macht Geräusche. Das ist halt so.",
+            "Daran gewöhnt man sich. Oder nicht."
+          ],
+          "schlecht": [
+            "Dann geh doch wieder.",
+            "Wenn dich das Moor schon stört, wird’s dir hier nicht gefallen."
+          ]
+        },
+        "Ich bin nicht gern der Fremde, der alle ausfragt. Aber einer muss es tun.": {
+          "gut": [
+            "Besser du als einer, der’s gern tut.",
+            "Das ist ehrlich. Das mag ich."
+          ],
+          "egal": [
+            "Einer muss es wohl.",
+            "So ist das mit Ämtern."
+          ],
+          "schlecht": [
+            "Musst du nicht. Du könntest auch gehen.",
+            "Dann frag die anderen zuerst."
+          ]
+        },
+        "Mir ist einmal bei einer Befragung ein schlimmer Irrtum unterlaufen. Das vergess ich nicht.": {
+          "gut": [
+            "Wenigstens gibst du’s zu. Das tut nicht jeder.",
+            "Dann pass diesmal gut auf. Ich helf dir, so gut ich kann."
+          ],
+          "egal": [
+            "Hoffentlich nicht wieder.",
+            "So was passiert, glaub ich."
+          ],
+          "schlecht": [
+            "Und das soll mich jetzt beruhigen?",
+            "Hoffentlich bin ich nicht dein nächster Irrtum."
+          ]
+        },
+        "Ich stamm selber vom Dorf. Ich weiß, wie weit man hören kann, wenn’s still ist.": {
+          "gut": [
+            "Vom Dorf, ja? Dann verstehst du uns besser als die meisten.",
+            "Dann weißt du auch, warum ich leise rede."
+          ],
+          "egal": [
+            "Hier hört man auch weit.",
+            "Na ja. Jedes Dorf ist anders."
+          ],
+          "schlecht": [
+            "Dann weißt du ja auch, dass man nicht alles weitersagt.",
+            "Vom Dorf und trotzdem beim Gericht. Komisch."
+          ]
+        },
+        "Bei uns im Dorf war ich als Junge viel vorlauter. Jetzt muss ich mir jedes Wort überlegen.": {
+          "gut": [
+            "Das glaub ich gern. Ein bisschen vorlaut bist du immer noch.",
+            "So geht’s mir auch, seit ich älter bin."
+          ],
+          "egal": [
+            "Kann ich mir vorstellen.",
+            "Das ging uns wohl allen so."
+          ],
+          "schlecht": [
+            "Überleg dir lieber, was du mich fragst.",
+            "Vorlaut bist du jetzt auch."
+          ]
+        },
+        "Ich hab’s selber nie gemocht, wenn einer mit der Feder dastand und auf jedes Wort gewartet hat.": {
+          "gut": [
+            "Dann leg die Feder doch weg, und wir reden einfach.",
+            "Wenigstens weißt du, wie das ist."
+          ],
+          "egal": [
+            "Und jetzt stehst du selber mit der Feder da.",
+            "Tja."
+          ],
+          "schlecht": [
+            "Und trotzdem stehst du da mit deiner Feder.",
+            "Dann schreib halt nicht alles auf."
+          ]
+        },
+        "An einem Blick merk ich daheim, wie’s einem geht. Hier brauch ich länger.": {
+          "gut": [
+            "Hier redet man auch nicht viel. Man guckt.",
+            "Mit der Zeit lernst du uns schon kennen."
+          ],
+          "egal": [
+            "Dauert halt, bis man die Leute kennt.",
+            "Das wird schon."
+          ],
+          "schlecht": [
+            "Bei mir brauchst du gar nicht erst zu gucken.",
+            "Lass dir ruhig Zeit. Ich verrat dir nichts mit dem Blick."
+          ]
+        },
+        "Ich bin seit zwölf Jahren im Amt und klopf immer noch ungern bei fremden Leuten an.": {
+          "gut": [
+            "Zwölf Jahre und immer noch höflich. Das spricht für dich.",
+            "Merkt man. Du klopfst wenigstens."
+          ],
+          "egal": [
+            "Zwölf Jahre, so so.",
+            "Na, mit der Zeit wird’s sicher nicht leichter."
+          ],
+          "schlecht": [
+            "Dann klopf halt woanders.",
+            "Zwölf Jahre lang Leute stören. Auch ein Beruf."
+          ]
+        },
+        "Ich bin auf mein Buch angewiesen. Namen behalt ich schlecht, Gesichter besser.": {
+          "gut": [
+            "Dann merk dir mein Gesicht. Das ist eh besser als mein Name.",
+            "Gesichter sind ehrlicher als Namen."
+          ],
+          "egal": [
+            "Dann schreib’s halt auf.",
+            "Geht mir mit Namen genauso."
+          ],
+          "schlecht": [
+            "Dann vergiss meinen am besten gleich.",
+            "Hauptsache, du verwechselst mich nicht mit wem."
+          ]
+        },
+        "Ich frag lieber zweimal. Wenn ich schon einen Namen aufschreib, will ich mich nicht verhört haben.": {
+          "gut": [
+            "Das ist gut. Hier verwechselt man schnell die Leute.",
+            "Lieber zweimal als einmal falsch."
+          ],
+          "egal": [
+            "Wenn’s dir hilft.",
+            "Dann frag halt zweimal."
+          ],
+          "schlecht": [
+            "Ich sag’s aber nicht zweimal.",
+            "Mich fragst du jetzt schon zum zweiten Mal, so kommt’s mir vor."
+          ]
+        },
+        "Ehe ich was vor Gericht sage, les ich mir jeden Satz laut vor. Da hört man, wo der Sinn fehlt.": {
+          "gut": [
+            "Das sollten mehr Leute machen.",
+            "Dann lies dir meine Sätze auch laut vor. Ich steh dazu."
+          ],
+          "egal": [
+            "Hm. Das ist wohl gescheit.",
+            "Wenn du meinst."
+          ],
+          "schlecht": [
+            "Dann lies dir das hier auch laut vor. Es bleibt dabei.",
+            "Bei mir fehlt der Sinn bestimmt nicht."
+          ]
+        },
+        "Manchmal red ich zu viel, wenn ich eigentlich zuhören sollte. Das hat mir schon mein Vater gesagt.": {
+          "gut": [
+            "Ach, ich hör dir ganz gern zu.",
+            "Dein Vater hatte recht. Aber es stört mich nicht."
+          ],
+          "egal": [
+            "Tja, Väter.",
+            "Dann hör halt jetzt zu."
+          ],
+          "schlecht": [
+            "Dein Vater hatte recht.",
+            "Dann hör doch zu."
+          ]
+        }
       }
     }
   },
