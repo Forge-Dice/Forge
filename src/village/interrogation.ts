@@ -999,7 +999,11 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   if (action.kind === "farewell") {
     if (s.closed.has(action.who) || !canFarewell(s, action.who)) return "";
     const lines = all.abschied?.saetze;
-    return lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[registerFor(s.reactions.get(action.who)?.feeling ?? "indifference", rng)], rng, s.saidLines, avoid);
+    const bye = lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[registerFor(s.reactions.get(action.who)?.feeling ?? "indifference", rng)], rng, s.saidLines, avoid);
+    const after = pressBridge(s, action.who, rng);
+    // Kein „Gut. … Gut. Mehr will ich nicht.“: der Abschied verliert sein eigenes „Gut.“ hinter der Folgerung.
+    const rest = bye.replace(/^(Gut|Schön|Na schön|Na gut|Also gut|Danke)[.,!]\s+/, "");
+    return after === "" ? bye : `${after} ${rest.charAt(0).toUpperCase()}${rest.slice(1)}`;
   }
   if (action.occasion === "greeting") return s.asked.has(`${action.who}|greeting`) ? "Ich hätte noch eine Frage." : pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines, avoid);
   const r = s.reactions.get(action.who);
@@ -1085,10 +1089,26 @@ function zeugeFuer(s: InterrogationState, who: string, a: Answer): { readonly by
   return undefined;
 }
 
+/** After a press: what follows from it („Dann hat sich Ada wohl geirrt.“), instead of going straight on. */
+function pressBridge(s: InterrogationState, who: string, rng: () => number): string {
+  const b = investigatorLines().bruecken;
+  const last = [...s.log].reverse().find((e) => e.who === who);
+  if (b === undefined || last === undefined || last.action.kind !== "press") return "";
+  const id = last.action.leverage;
+  const lev = s.leverage.find((l) => l.id === id);
+  if (lev === undefined || !s.usedLeverage.has(lev.id)) return "";
+  const fx = last.effects.join(" ");
+  const pool = !lev.true ? b.druckFalsch : /bleibt bei der Lüge/.test(fx) ? b.druckBleibt : /Aufgeflogen|gesteht/.test(fx) ? b.druckRaus : undefined;
+  if (pool === undefined || pool.length === 0) return "";
+  return tidy(pickLine(pool, rng, s.saidLines).replaceAll("{Zeuge}", person(s, lev.from).name));
+}
+
 const HOME_PLACES: readonly string[] = ["zu Hause", "im Bett", "daheim"];
 function bridgeFor(s: InterrogationState, who: string, about: string | undefined, rng: () => number): string {
   const b = investigatorLines().bruecken;
   const last = [...s.log].reverse().find((e) => e.who === who);
+  const afterPress = pressBridge(s, who, rng);
+  if (afterPress !== "") return afterPress;
   const a = last?.answer;
   if (b === undefined || last === undefined || a === undefined || last.action.kind === "remark") return "";
   const fill = (t: string, k: string, v: string) => tidy(t.replaceAll(k, v));
