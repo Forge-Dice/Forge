@@ -1041,6 +1041,20 @@ function replyLine(s: InterrogationState, who: string, how: ReplyHow, rng: () =>
  * („Zu Hause also.“), the name („Bleiben wir bei Amelia.“), a dodge („Gut, dann was anderes.“). Without
  * it every question came fresh off a list and the talk read like a questionnaire (Seb 2026-12-19).
  */
+/**
+ * Whether someone earlier in the case named `who` as their witness, and whether what `who` now says fits:
+ * a contradiction is the alibi leverage, a fit is `who` naming them back (with them or as witness).
+ */
+function zeugeFuer(s: InterrogationState, who: string, a: Answer): { readonly by: string; readonly fits: boolean } | undefined {
+  for (const e of s.log) {
+    const c = e.who;
+    if (c === who || e.answer?.occasion !== "whereabouts" || e.answer.about?.witness !== who || !s.spoken.has(`${c}|${who}`)) continue;
+    if (s.leverage.some((l) => l.kind === "alibi" && l.against === c && l.from === who)) return { by: c, fits: false };
+    if (a.about?.place === `with:${c}` || a.about?.witness === c) return { by: c, fits: true };
+  }
+  return undefined;
+}
+
 const HOME_PLACES: readonly string[] = ["zu Hause", "im Bett", "daheim"];
 function bridgeFor(s: InterrogationState, who: string, about: string | undefined, rng: () => number): string {
   const b = investigatorLines().bruecken;
@@ -1054,6 +1068,13 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
   if (a.stance !== null && DODGES.includes(a.stance)) return pickLine(b.ausweichen, rng, s.saidLines);
   if (a.occasion === "whereabouts" && a.facts?.Ort !== undefined) {
     // Mal ein Satz mit Charakter zum Ort („Auf dem Friedhof. Ruhige Zeugen hast du dir ausgesucht.“), mal ein schlichtes Aufnehmen.
+    // Wer sich vorher auf diese Person als Zeugen berufen hat: Brack sagt, ob das zusammenpasst. So hängen zwei
+    // Gespräche aneinander, statt dass der Widerspruch nur still im Notizbuch landet.
+    const claim = zeugeFuer(s, who, a);
+    if (claim !== undefined) {
+      const pool = claim.fits ? b.zeugePasst : b.zeugeWiderspricht;
+      if (pool !== undefined && pool.length > 0) return tidy(pickLine(pool, rng, s.saidLines).replaceAll("{Ort}", a.facts.Ort).replaceAll("{Name}", person(s, claim.by).name));
+    }
     // Hat schon jemand anderes im Fall denselben Ort genannt, sagt Brack das: viermal „Zu Hause.“ hintereinander
     // las sich wie ein Fragebogen, und die beiden Sätze zu „zu Hause“ kamen dabei doppelt (Seeds 1–60).
     const ort = a.facts.Ort;
