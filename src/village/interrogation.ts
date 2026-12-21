@@ -1,7 +1,7 @@
 import type { Cast } from "./casting.ts";
 import { genusOf, prng, type Genus, type VillageState, type Villager } from "./register.ts";
 import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
-import { inVoice, investigatorLines, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
+import { inVoice, investigatorLines, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
 import { nameAs, tidy } from "./voice/voice.ts";
 
@@ -35,7 +35,9 @@ export type Action =
   | { readonly kind: "remark"; readonly who: string; readonly tone: RemarkTone }
   | { readonly kind: "press"; readonly who: string; readonly leverage: number }
   /** Answer the person's counter-question: honestly, firmly ("Ich stelle hier die Fragen") or wave it off. */
-  | { readonly kind: "reply"; readonly who: string; readonly how: ReplyHow };
+  | { readonly kind: "reply"; readonly who: string; readonly how: ReplyHow }
+  /** End the talk for now: the investigator takes his leave, the person answers. Costs nothing; one can come back. */
+  | { readonly kind: "farewell"; readonly who: string };
 
 export const REPLIES = ["ehrlich", "bestimmt", "abwinken"] as const;
 export type ReplyHow = (typeof REPLIES)[number];
@@ -719,6 +721,31 @@ function remark(s: InterrogationState, who: string, tone: RemarkTone): LogEntry 
   return { action, who, text, effects, outcome, ...(closing !== null ? { closing } : {}) };
 }
 
+/** Whether the investigator can take his leave now: he has talked with the person since the last goodbye. */
+export function canFarewell(s: InterrogationState, who: string): boolean {
+  if (s.closed.has(who) || !s.reactions.has(who)) return false;
+  const last = [...s.log].reverse().find((e) => e.who === who);
+  return last !== undefined && last.action.kind !== "farewell";
+}
+
+/**
+ * Taking leave: Brack ends the talk for now and the person answers in their feeling, curtly when their
+ * patience is nearly gone. Costs no patience; asking again later is a new start („Ich hätte noch eine Frage.“).
+ */
+function farewell(s: InterrogationState, who: string): LogEntry {
+  const action: Action = { kind: "farewell", who };
+  const v = person(s, who);
+  if (s.closed.has(who)) return { action, who, text: "(schweigt)", effects: [`${v.name} redet nicht mehr mit dir.`] };
+  if (!canFarewell(s, who)) return { action, who, text: "(ihr habt euch schon verabschiedet)", effects: [] };
+  const r = s.reactions.get(who)!;
+  const lines = investigatorLines().abschied;
+  const rng = momentRng(s, "abschied", who);
+  const curt = (s.patience.get(who) ?? 0) <= 1;
+  const pool = lines === undefined ? ["Ja. Bis dann."] : curt ? lines.knapp : (lines.antwort[r.feeling] ?? lines.knapp);
+  s.remarkable.delete(who);
+  return { action, who, text: inVoice(pickLine(pool, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false), effects: [] };
+}
+
 /**
  * A heartpiece as the object of a question („Was weißt du über …?“): with its article in the accusative,
  * animals get one too („Taube Beileid“ → „die Taube Beileid“, not „was sagt dir „Taube Beileid““).
@@ -766,6 +793,11 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   }
   if (action.kind === "reply") return pickLine(all.gegenfrage[action.how], rng, s.saidLines);
   if (action.kind === "remark") return pickLine(all.einwuerfe[action.tone].saetze, rng, s.saidLines);
+  if (action.kind === "farewell") {
+    if (s.closed.has(action.who) || !canFarewell(s, action.who)) return "";
+    const lines = all.abschied?.saetze;
+    return lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[registerFor(s.reactions.get(action.who)?.feeling ?? "indifference", rng)], rng, s.saidLines);
+  }
   if (action.occasion === "greeting") return s.asked.has(`${action.who}|greeting`) ? "Ich hätte noch eine Frage." : pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines);
   const r = s.reactions.get(action.who);
   const about = action.about;
@@ -847,7 +879,7 @@ export function toFace(s: InterrogationState, l: Leverage): string {
 export function act(s: InterrogationState, action: Action): LogEntry {
   if (action.kind !== "reply") s.pending.delete(action.who);
   const said = investigatorSays(s, action);
-  const e = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about, action.tone) : action.kind === "press" ? press(s, action.who, action.leverage) : action.kind === "remark" ? remark(s, action.who, action.tone) : reply(s, action.who, action.how);
+  const e = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about, action.tone) : action.kind === "press" ? press(s, action.who, action.leverage) : action.kind === "remark" ? remark(s, action.who, action.tone) : action.kind === "farewell" ? farewell(s, action.who) : reply(s, action.who, action.how);
   // Auf den Ton der letzten Zeile kann der Ermittler einmal eingehen; ein Einwurf selbst öffnet keinen neuen.
   if (action.kind !== "remark" && e.answer !== undefined && !s.closed.has(action.who)) s.remarkable.set(action.who, { blockId: e.answer.blockId, feeling: e.answer.feeling, stance: e.answer.stance });
   else s.remarkable.delete(action.who);
@@ -864,7 +896,7 @@ export function replay(village: VillageState, cast: Cast, bank: Bank, actions: r
 }
 
 /**
- * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>`, `a:<slug>:greeting:<tone>`, `p:<slug>:<leverage>`, `q:<slug>:<reply>` and `t:<slug>:<remark>` (the villager
+ * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>`, `a:<slug>:greeting:<tone>`, `p:<slug>:<leverage>`, `q:<slug>:<reply>`, `l:<slug>:abschied` and `t:<slug>:<remark>` (the villager
  * id without `villager:`), joined by commas. Unknown or malformed parts are dropped.
  */
 export function encodeActions(actions: readonly Action[]): string {
@@ -877,7 +909,9 @@ export function encodeActions(actions: readonly Action[]): string {
           ? `p:${slug(a.who)}:${a.leverage}`
           : a.kind === "remark"
             ? `t:${slug(a.who)}:${a.tone}`
-            : `q:${slug(a.who)}:${a.how}`,
+            : a.kind === "farewell"
+              ? `l:${slug(a.who)}:abschied`
+              : `q:${slug(a.who)}:${a.how}`,
     )
     .join(",");
 }
@@ -885,7 +919,7 @@ export function encodeActions(actions: readonly Action[]): string {
 export function decodeActions(raw: string, max = 200): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    const m = /^([apqt]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
+    const m = /^([alpqt]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
     if (m === null) continue;
     const [, kind, slug, rest, about] = m as unknown as [string, string, string, string, string | undefined];
     const who = `villager:${slug}`;
@@ -894,6 +928,7 @@ export function decodeActions(raw: string, max = 200): Action[] {
     else if (kind === "t" && about === undefined && (REMARK_TONES as readonly string[]).includes(rest)) out.push({ kind: "remark", who, tone: rest as RemarkTone });
     else if (kind === "a" && about === undefined && (rest === "greeting" || rest === "heartpiece_lost" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
     else if (kind === "p" && /^[0-9]+$/.test(rest)) out.push({ kind: "press", who, leverage: Number(rest) });
+    else if (kind === "l" && about === undefined && rest === "abschied") out.push({ kind: "farewell", who });
     else if (kind === "q" && about === undefined && (REPLIES as readonly string[]).includes(rest)) out.push({ kind: "reply", who, how: rest as ReplyHow });
   }
   return out;

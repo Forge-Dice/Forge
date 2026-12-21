@@ -112,10 +112,12 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
       doo({ kind: "ask", who, occasion: "own_secret" });
       after();
     }
+    // Wer noch redet, wird verabschiedet; sonst brach jedes Gespräch mitten im Satz ab (Gesprächsnotiz).
+    if (open()) doo({ kind: "farewell", who });
   }
   const moves: Record<string, number> = {};
   for (const e of s.verhoer.log) {
-    const k = e.action.kind === "ask" ? (e.action.occasion === "greeting" ? "begruessung" : "frage") : e.action.kind === "reply" ? "gegenfrage" : e.action.kind === "remark" ? "einwurf" : "druck";
+    const k = e.action.kind === "ask" ? (e.action.occasion === "greeting" ? "begruessung" : "frage") : e.action.kind === "reply" ? "gegenfrage" : e.action.kind === "remark" ? "einwurf" : e.action.kind === "farewell" ? "abschied" : "druck";
     moves[k] = (moves[k] ?? 0) + 1;
   }
   const keys = s.verhoer.log.filter((e) => e.action.kind === "ask").map((e) => JSON.stringify(e.action));

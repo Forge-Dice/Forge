@@ -3,7 +3,7 @@ import { hagsend } from "../src/village/hagsend.ts";
 import { padVillage } from "../src/village/filler.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
-import { aboutTargets, act, canReply, COST, decodeActions, encodeActions, QUESTIONS, remarkOptions, REMARK_BONUS_MAX, replay, startInterrogation, type Action, type InterrogationState } from "../src/village/interrogation.ts";
+import { aboutTargets, act, canFarewell, canReply, COST, decodeActions, encodeActions, QUESTIONS, remarkOptions, REMARK_BONUS_MAX, replay, startInterrogation, type Action, type InterrogationState } from "../src/village/interrogation.ts";
 import { investigatorLines, OPEN_TONES, openOutcome, remarkOutcome } from "../src/village/ermittler.ts";
 import { formalAddress, tidy } from "../src/village/voice/voice.ts";
 import { canGiveIn } from "../src/village/reaction.ts";
@@ -459,5 +459,24 @@ describe("Wer einen Namen gesagt hat, kennt die Person (Gesprächsnotiz, Widersp
       }
     }
     expect(checked).toBeGreaterThan(50);
+  });
+});
+
+describe("Abschied (Gesprächsnotiz: Gespräche brachen mitten im Satz ab)", () => {
+  it("Brack verabschiedet sich, die Person antwortet, kostet keine Geduld, geht nur einmal", () => {
+    const s = fresh(cases[0]!);
+    const [who] = [...s.reactions.keys()];
+    expect(canFarewell(s, who!)).toBe(false);
+    act(s, { kind: "ask", who: who!, occasion: "greeting" });
+    act(s, { kind: "ask", who: who!, occasion: "whereabouts" });
+    const before = s.patience.get(who!);
+    expect(canFarewell(s, who!)).toBe(true);
+    const e = act(s, { kind: "farewell", who: who! });
+    expect(e.said).toMatch(/\S/);
+    expect(e.text).not.toMatch(/^\(/);
+    expect(s.patience.get(who!)).toBe(before);
+    expect(canFarewell(s, who!)).toBe(false);
+    expect(act(s, { kind: "farewell", who: who! }).text).toMatch(/schon verabschiedet/);
+    expect(decodeActions(encodeActions([{ kind: "farewell", who: who! }]))).toEqual([{ kind: "farewell", who: who! }]);
   });
 });

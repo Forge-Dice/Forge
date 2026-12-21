@@ -1054,7 +1054,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
   };
   if (action.kind === "file") return done("(eine alte Akte gibt es nur im nächsten Fall)");
   if (s.ended !== null) return done("(der Fall ist vorbei)");
-  if (action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark") {
+  if (action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark" || action.kind === "farewell") {
     if (!s.known.has(action.who)) return done("(diese Person kennst du noch nicht)");
     if (s.dead.has(action.who)) return done("(tot)", action.who);
     const first = ![...s.verhoer.asked].some((k) => k.startsWith(`${action.who}|`));
@@ -1080,7 +1080,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     // Auch nicht hinter ein Ausweichen: „Bist du von Sinnen? Wenn du schon fragst: Frag auch Winifred.“ passt nicht.
     const answered = r.answer?.stance === "truth" || r.answer?.stance === "lie";
     const matterOfFact = action.kind === "ask" && answered && (action.occasion === "whereabouts" || action.occasion === "suspicion" || action.occasion === "about_person");
-    if (later !== undefined && !isGreeting && (matterOfFact || action.kind === "reply" || s.verhoer.closed.has(action.who))) {
+    if (later !== undefined && !isGreeting && (matterOfFact || action.kind === "reply" || action.kind === "farewell" || s.verhoer.closed.has(action.who))) {
       s.mentionLater.delete(action.who);
       // Wen die Antwort selbst schon nennt („Ich war bei Harriet.“), den nennt der Hinweis nicht noch einmal.
       const inAnswer = (id: string) => person(s, id).name.split(/\s+/).slice(0, 1).some((w) => r.text.includes(w));
@@ -1115,8 +1115,8 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     const v = person(s, lead);
     const greeting = action.kind === "ask" && action.occasion === "greeting";
     if (greeting && first && s.path === "moor" && met.faction === "faction:moorleute") digest(s, effects);
-    if (!greeting && action.kind !== "remark" && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
-    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
+    if (!greeting && action.kind !== "remark" && action.kind !== "farewell" && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
+    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" || action.kind === "farewell" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
     // Die Erwähnung sagt die Person selbst, im Anschluss an ihre erste Antwort.
     const e0 = done(mentionLine === "" ? r.text : `${r.text} ${mentionLine}`, action.who);
     const e: Entry = r.closing !== undefined || r.said !== undefined ? { ...e0, ...(r.closing !== undefined ? { closing: r.closing } : {}), ...(r.said !== undefined ? { said: r.said } : {}) } : e0;
@@ -1276,7 +1276,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
   const slug = (id: string) => id.replace(/^villager:/, "");
   return actions
     .map((a) => {
-      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark") return encodeVerhoer([a]);
+      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark" || a.kind === "farewell") return encodeVerhoer([a]);
       if (a.kind === "search") return `s:${a.place}`;
       if (a.kind === "read") return `r:${a.trace}:${slug(a.reader)}`;
       if (a.kind === "accuse") return `k:${slug(a.who)}${a.church ? ":kirche" : ""}`;
@@ -1302,7 +1302,7 @@ const PLACES: readonly PlaceId[] = ["tatort", "leiche", "nachlass", "taverne", "
 export function decodeInvestigation(raw: string, max = 300): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    if (/^[apqt]:/.test(part)) {
+    if (/^[alpqt]:/.test(part)) {
       out.push(...decodeVerhoer(part, 1));
       continue;
     }
