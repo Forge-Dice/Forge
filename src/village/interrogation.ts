@@ -565,10 +565,11 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const r = s.reactions.get(who)!;
   const v = r.villager;
   const outcome = openOutcome(tone, v.temperament, r.feeling);
-  const lines = investigatorLines().einstiegAntwort;
+  const all = investigatorLines();
+  const lines = all.einstiegAntwort;
   const rng = momentRng(s, "einstieg", who);
   const pool = reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
-  const lead = pool === undefined ? "" : `${inVoice(pickLine(pool, rng), v, s.ctx.investigatorSurname ?? "Brack", false)} `;
+  const lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false);
   const left = s.patience.get(who) ?? 0;
   if (outcome === "gut") {
     s.patience.set(who, left + 1);
@@ -578,9 +579,32 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
     s.patience.set(who, Math.max(1, left - 1));
     effects.push(`Dein Ton kommt bei ${v.name} schlecht an (−1 Geduld).`);
   }
-  // Nach einer Reaktion auf den Ton nur der Anfang der Begrüßung: sonst stapelten sich Reaktion,
-  // ganzer Begrüßungsbaustein und die Namen in einer Sprechblase (Seb 2026-12-19).
-  return { text: `${lead}${lead === "" ? greeting.text : firstSentences(greeting.text, 30)}`, outcome };
+  return { text: greetingText(s, v, lead, outcome, greeting, rng), outcome };
+}
+
+/** After a warm tone reaction, how often the person's own short greeting follows instead of a hand-over line. */
+export const OWN_AFTER_LEAD = 0.4;
+/** Only greetings written in these feelings may follow a warm reaction („Steig ein oder geh vom Tritt!“ after „Mit dir trau ich mich zu reden.“ did not). */
+const WARM_GREETING: readonly string[] = ["relief", "glee", "indifference", "*"];
+
+/**
+ * What the person says first, short and clear (Seb 2026-12-21: greetings were three things in one
+ * bubble, tone reaction + quirky greeting block + names). Either the reaction to the tone and one short
+ * hand-over line that shows the feeling („Gut, ich hab’s auch lieber geradeheraus. Aber bitte sprich
+ * leise.“), or, without a reaction, the greeting alone (cut to GREETING_MAX in reaction.ts).
+ */
+function greetingText(s: InterrogationState, v: Villager, lead: string, outcome: Outcome, greeting: Answer, rng: () => number): string {
+  if (lead === "") return greeting.text;
+  // Wer schon mit einer Frage reagiert („Was willst du?“), sagt danach nichts mehr: die Frage muss am Ende stehen.
+  if (/\?[“”"»]*$/.test(lead)) return lead;
+  // Nach einem guten Anfang darf die eigene Begrüßung folgen, wenn sie ein kurzer Satz ist; nach einem
+  // schlechten nie: „Langsam. Ich lass mich nicht herumkommandieren. Setz dich ruhig, lieber Besuch.“
+  const own = greeting.text.match(/^[^.!?…]+[.!?…]+[“”"»]*/)?.[0]?.trim();
+  const ownFeeling = greeting.blockId === null ? undefined : blockById(s.ctx.bank, greeting.blockId)?.feeling;
+  if (outcome === "gut" && own !== undefined && own.length <= 60 && WARM_GREETING.includes(ownFeeling ?? "") && rng() < OWN_AFTER_LEAD) return `${lead} ${own}`;
+  const hand = outcome === "gut" || outcome === "schlecht" ? investigatorLines().einladung?.[greeting.feeling]?.[outcome] : undefined;
+  if (hand === undefined || hand.length === 0) return lead;
+  return `${lead} ${inVoice(pickLine(hand, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false)}`;
 }
 
 /** The remarks the investigator can make right now to this person (empty when the moment has passed). */

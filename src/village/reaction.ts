@@ -422,10 +422,25 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: lieAnswer(v, rng), truthful: false });
       continue;
     }
-    answers.push({ ...speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm, alive }, rng, surname, a.truthful, a.toward), about: a.about, facts: a.facts });
+    const said = speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm, alive }, rng, surname, a.truthful, a.toward);
+    answers.push({ ...said, ...(a.occasion === "greeting" ? { text: clipGreeting(said.text) } : {}), about: a.about, facts: a.facts });
   }
 
   return { villager: v, role: p.role, stake, feeling, secondFeeling, realFeeling, patience, answers, why, base };
+}
+
+/** A greeting holds at most this many characters: whole sentences up to it, at least one (Seb 2026-12-21: short and clear). */
+export const GREETING_MAX = 110;
+
+export function clipGreeting(text: string): string {
+  if (text.length <= GREETING_MAX) return text;
+  const parts = text.match(/[^.!?…]+[.!?…]+[“”"»]*\s*/g)?.map((x) => x.trim()) ?? [text];
+  let out = parts[0] ?? text;
+  for (const p of parts.slice(1)) {
+    if (`${out} ${p}`.length > GREETING_MAX) break;
+    out = `${out} ${p}`;
+  }
+  return out;
 }
 
 /**
