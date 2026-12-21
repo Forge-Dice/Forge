@@ -33,3 +33,5 @@ Gemeinsame Grundlagen: [regeln.md](regeln.md), [personenformat.md](personenforma
 14 [Eigene Antworten](14-eigene-antworten.md): rund 50 eigene Antworten je Person auf die vier Sachfragen, neuer Ordner `content/stimmen/antworten/`. Parallel zu 13. Zweig `codex/antworten`.
 
 13b [Bindungen klar](13b-bindungen-klar.md): zweiter Durchgang über die Sätze aus 13, Bindung zuerst aussprechen, keine Rätsel. Nach 13. Zweig `codex/bindungen-klar`.
+
+15 [Ausweichen](15-ausweichen.md): Ausweich-Zeilen (evade/feign) der allgemeinen Bank zu den fünf Fragen mit Bezug zur Frage, Unsinn löschen. Parallel zu 13b und 14. Zweig `codex/ausweichen`.
