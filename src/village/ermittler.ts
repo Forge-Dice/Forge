@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { TEMPERAMENTS, type Temperament, type Villager } from "./register.ts";
 import { FEELINGS, type Block, type Feeling, type Occasion, type Stance } from "./voice/blocks.ts";
-import { tidy } from "./voice/voice.ts";
+import { replaceWords, tidy } from "./voice/voice.ts";
 
 // Der Ermittler redet mit (Seb 2026-12-18): nicht eine trockene Zeile je Frage, sondern mehrere
 // Einstiege mit Ton, Fragen in der Tonlage, die zum Gegenüber passt, und Einwürfe, mit denen man auf
@@ -237,7 +237,7 @@ export function questionLine(occasion: Occasion, feeling: Feeling, facts: Questi
 export function inVoice(text: string, speaker: Villager, investigatorSurname: string, withAddress = true): string {
   const address = withAddress ? speaker.voiceRules.address.replaceAll("{Nachname}", investigatorSurname) : "";
   let t = address === "" ? text.replace(/,?\s*\{Anrede\}\s*,?/g, " ") : text.replaceAll("{Anrede}", address);
-  for (const r of speaker.voiceRules.replace) t = t.split(r.from).join(r.to);
+  t = replaceWords(t, speaker.voiceRules.replace);
   return tidy(t);
 }
 
