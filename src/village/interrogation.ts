@@ -795,7 +795,11 @@ const DEAD_CRIMES: readonly string[] = ["murder", "disappearance"];
 function toFact(text: string, facts: readonly (string | undefined)[]): string {
   const parts = text.match(/[^.!?…]+[.!?…]+[“”"»]*\s*/g)?.map((x) => x.trim()) ?? [text];
   const values = facts.filter((x): x is string => x !== undefined && x.length > 2);
-  const at = parts.findIndex((x) => values.some((f) => x.includes(f)));
+  // Bis zum letzten Satz mit einer Aussage: „Frag Gideon. Ich war zu Hause.“ verlor sonst den Ort.
+  let at = -1;
+  parts.forEach((x, i) => {
+    if (values.some((f) => x.includes(f))) at = i;
+  });
   if (at < 0) return text;
   let n = at + 1;
   while (n < parts.length && /\?[“”"»]*$/.test(parts[n - 1]!)) n++;
