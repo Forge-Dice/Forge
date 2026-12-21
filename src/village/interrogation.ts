@@ -821,7 +821,7 @@ function toFact(text: string, facts: readonly (string | undefined)[]): string {
   // Bis zum letzten Satz mit einer Aussage: „Frag Gideon. Ich war zu Hause.“ verlor sonst den Ort.
   let at = -1;
   parts.forEach((x, i) => {
-    if (values.some((f) => x.includes(f))) at = i;
+    if (values.some((f) => x.toLowerCase().includes(f.toLowerCase()))) at = i;
   });
   if (at < 0) return text;
   let n = at + 1;
