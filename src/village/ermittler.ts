@@ -64,6 +64,12 @@ const LinesSchema = z.strictObject({
    * „bei“ for „bei X“), `verdacht` and `meinung` per relation to the named person ({Name}).
    */
   farbe: z.strictObject({ ort: z.record(z.string(), lines), verdacht: z.record(z.string(), lines), meinung: z.record(z.string(), lines) }).optional(),
+  /**
+   * After a tone reaction (gut/schlecht) the person hands the talk over in one short sentence that shows
+   * how they feel („Aber bitte sprich leise.“), by shown feeling. Replaces the old stack of tone
+   * reaction, whole greeting block and names in one bubble (Seb 2026-12-21: greetings short and clear).
+   */
+  einladung: z.partialRecord(z.enum(FEELINGS), z.strictObject({ gut: lines, schlecht: lines })).optional(),
   /** Before the first question about the secret: a lead („Mir ist was zu Ohren gekommen.“) and the ask after the rumour. */
   geruecht: z.strictObject({ einleitung: lines, nachfrage: lines }).optional(),
   /**
