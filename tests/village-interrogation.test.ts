@@ -440,3 +440,24 @@ describe("der Ermittler redet mit", () => {
     expect(decodeActions("a:edith-scrope:greeting:frech,t:edith-scrope:boxen")).toEqual([]);
   });
 });
+
+describe("Wer einen Namen gesagt hat, kennt die Person (Gesprächsnotiz, Widerspruch)", () => {
+  it("stellt sich bei dem eben Verdächtigten oder bei der eigenen Familie nicht unwissend", () => {
+    let checked = 0;
+    const last = (n: string) => n.split(/\s+/).at(-1);
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 99);
+        const named = act(s, { kind: "ask", who, occasion: "suspicion" }).answer?.about?.suspect;
+        const me = c.before.villagers.find((v) => v.id === who)!;
+        const family = aboutTargets(s, who).filter((t) => last(c.before.villagers.find((v) => v.id === t)!.name) === last(me.name));
+        for (const t of new Set([...(named !== undefined && aboutTargets(s, who).includes(named) ? [named] : []), ...family])) {
+          expect(act(s, { kind: "ask", who, occasion: "about_person", about: t }).answer?.stance).not.toBe("feign");
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(50);
+  });
+});

@@ -1088,6 +1088,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
       if (still.length > 0) {
         mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(still.map((x) => x.name).join(" und "), still.length > 1);
         learn(s, still.map((x) => x.id), effects);
+        for (const x of still) s.verhoer.spoken.add(`${action.who}|${x.id}`);
       }
     }
     if (isGreeting && first) {
@@ -1099,6 +1100,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
       if (mention.length > 0 && s.verhoer.closed.has(met.id)) {
         mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(mention.map((x) => x.name).join(" und "), mention.length > 1);
         learn(s, mention.map((x) => x.id), effects);
+        for (const x of mention) s.verhoer.spoken.add(`${met.id}|${x.id}`);
       } else if (mention.length > 0) s.mentionLater.set(met.id, mention.map((x) => x.id));
     }
     // Wen die Antwort nennt, steht danach im Notizbuch.
