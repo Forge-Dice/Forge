@@ -100,7 +100,8 @@
   "protects": [
     {
       "who": "villager:jemima-latchford",
-      "why": "Er weiß, wozu Mutter die fremden Pelze anzieht. Kommt ein Mann an die Hütte und verlangt seinen Schlüssel, erklärt Jack ihm eine Stunde lang die Ziehung für den nächsten Lauf."
+      "why": "Er weiß, wozu Mutter die fremden Pelze anzieht. Kommt ein Mann an die Hütte und verlangt seinen Schlüssel, erklärt Jack ihm eine Stunde lang die Ziehung für den nächsten Lauf.",
+      "said": "Auf die Unschuld meiner Mutter {Name} setz ich den ganzen Gewinn vom Sonntag. Und weil’s mir so sicher ist, den nächsten gleich mit."
     }
   ],
   "bonds": [
@@ -108,19 +109,24 @@
       "to": "villager:giles-latchford",
       "kind": "family",
       "strength": 5,
-      "note": "Früher passte er mit den Schultern durch das dritte Hundeloch, das ihm Vater größer gesägt hatte. Bei der ersten Prämie saßen sie hier und teilten mit Pfeffer eine ganze Pastete."
+      "note": "Früher passte er mit den Schultern durch das dritte Hundeloch, das ihm Vater größer gesägt hatte. Bei der ersten Prämie saßen sie hier und teilten mit Pfeffer eine ganze Pastete.",
+      "said": "Wetten, ich pass noch durchs Hundeloch, das Vater {Name} für mich größer gesägt hat? Es zählt, wenn die Nasenspitze durch ist.",
+      "mourn": "Von der ersten Prämie hat Vater {Name} mit mir und dem Hund eine Pastete geteilt. Ich hab meinen Anteil zuerst verputzt und noch auf den Rest gewettet."
     },
     {
       "to": "villager:jemima-latchford",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Mutter hat ihm das Innenfutter der alten Pelzmütze durch eine Tasche ersetzt. Auf dem Heimweg vom Rennen kriecht immer derselbe müde Verlierer hinein."
+      "note": "Seine Mutter hat ihm das Innenfutter der alten Pelzmütze durch eine Tasche ersetzt. Auf dem Heimweg vom Rennen kriecht immer derselbe müde Verlierer hinein.",
+      "said": "In die Pelzmütze hat mir meine Mutter {Name} eine Tasche genäht. Nach dem Rennen gewinnt einer immer den weichen Heimweg, ausgerechnet der Letzte.",
+      "mourn": "Meine Mutter {Name} hat die Tasche für den müdesten Verlierer in die Mütze genäht. Ich hätt gewettet, der sucht den Platz, dabei sucht er ihre Hand."
     },
     {
       "to": "villager:wallace-sproat",
       "kind": "complicity",
       "strength": 4,
-      "note": "Nur der Kellermeister weiß, wann er die Bestellung bis in die Küche rufen soll. Dafür hat Jack ihm das alte Flaschenbord aus dem Gewinn abgetreten."
+      "note": "Nur der Kellermeister weiß, wann er die Bestellung bis in die Küche rufen soll. Dafür hat Jack ihm das alte Flaschenbord aus dem Gewinn abgetreten.",
+      "said": "{Name} hat vom Rennen ein Flaschenbord abbekommen. Wetten, kein zweiter Kellermeister schafft es, eine Bestellung so weit zu rufen?"
     }
   ],
   "heartpieces": [

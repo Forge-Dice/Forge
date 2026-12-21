@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:thomasin-bettany",
-      "why": "Seit Thomasin den Draht spannt, hört er schon vom Ufer, wann sein Onkel zur Kontrolle antritt."
+      "why": "Seit Thomasin den Draht spannt, hört er schon vom Ufer, wann sein Onkel zur Kontrolle antritt.",
+      "said": "An {Name} ist nichts auszusetzen. Keinen Zoll weich ich davon ab, auch wenn sie mich dafür auf die Wache holen."
     }
   ],
   "bonds": [
@@ -107,37 +108,47 @@
       "to": "villager:thomasin-bettany",
       "kind": "complicity",
       "strength": 4,
-      "note": "Ihr Ende vom Klingelzug ist um den Sessel gewickelt. Er darf den eigenen Namen nie benutzen, um sie zu holen."
+      "note": "Ihr Ende vom Klingelzug ist um den Sessel gewickelt. Er darf den eigenen Namen nie benutzen, um sie zu holen.",
+      "said": "Bis zu {Name} reicht ein Ruck mit der Hand. Wir brauchen uns draußen im Schilf keinen Namen zuzurufen."
     },
     {
       "to": "villager:cecily-blackett",
       "kind": "family",
       "strength": 4,
-      "note": "Erkennt den müden Anschlag der Mutter und macht dann die eigene Leitung still."
+      "note": "Erkennt den müden Anschlag der Mutter und macht dann die eigene Leitung still.",
+      "said": "An der Länge der Pausen merk ich, wann meine Mutter {Name} am Taster müde wird. Dann ist auf meinem Draht Ruhe.",
+      "mourn": "{Name} hat vorm letzten Zeichen immer länger gebraucht, wenn sie müde war. Ich hab die Leitung stillgelegt, um meine Mutter noch einmal tippen zu hören."
     },
     {
       "to": "villager:edwin-blackett",
       "kind": "family",
       "strength": 2,
-      "note": "Dem Onkel nimmt er nur die krummen Stücke ab. Die geraden merkt der sich."
+      "note": "Dem Onkel nimmt er nur die krummen Stücke ab. Die geraden merkt der sich.",
+      "said": "Von Onkel {Name} nehm ich bloß den krummen Draht. Bei den geraden Stücken merkt der sich jeden Zoll.",
+      "mourn": "Mein Onkel {Name} konnte mir auf den Zoll sagen, wie viel geraden Draht ich in der Tasche hatte. Jetzt schneid ich ihn ab, wie ich will, und vermess mich dauernd."
     },
     {
       "to": "villager:dorcas-blackett",
       "kind": "family",
       "strength": 4,
-      "note": "Hat auf dem Weg zum Pfarrhaus Tritte für die Schwester in den Mast geschnitzt."
+      "note": "Hat auf dem Weg zum Pfarrhaus Tritte für die Schwester in den Mast geschnitzt.",
+      "said": "Für meine Schwester {Name} hab ich auf dem Weg zum Pfarrhaus Tritte in den Mast geschnitzt. Ein Fuß Abstand reicht hin.",
+      "mourn": "Die Tritte im Mast hab ich für meine Schwester {Name} eingeschnitten, genau auf ihren Schritt. Mir sind sie zu eng, und so bleiben sie."
     },
     {
       "to": "villager:alice-blackett",
       "kind": "family",
       "strength": 5,
-      "note": "Lässt die kleine Schwester am nassen Fenster die Buchstaben nachfahren. Ihr erster war ein B."
+      "note": "Lässt die kleine Schwester am nassen Fenster die Buchstaben nachfahren. Ihr erster war ein B.",
+      "said": "Am nassen Fenster fahr ich meiner kleinen Schwester {Name} die Buchstaben vor. Ein B kann sie schon allein, zwei Bäuche an einem Strich.",
+      "mourn": "{Name} hat als Erstes ein B an die Scheibe gemalt, meine kleine Schwester. Wehe, es wischt einer drüber, wenn das Fenster wieder anläuft."
     },
     {
       "to": "villager:elsie-firbank",
       "kind": "complicity",
       "strength": 3,
-      "note": "Er nimmt nur die Hülsen von Nachrichten, die Thomasin zu Ende gelesen hat. Elsie legte ihm dafür die roten Ringe ins Nest."
+      "note": "Er nimmt nur die Hülsen von Nachrichten, die Thomasin zu Ende gelesen hat. Elsie legte ihm dafür die roten Ringe ins Nest.",
+      "said": "Von {Name} nehm ich die kleinen roten Ringe. Was ich ihr dafür bring, ist hohl und geht auch grad so übern Finger."
     }
   ],
   "heartpieces": [

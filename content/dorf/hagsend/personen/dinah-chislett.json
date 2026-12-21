@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:thomasin-bettany",
-      "why": "Thomasin lässt die Frauen auch dann unter Dach, wenn Dinah ihnen noch keine Decke besorgen konnte."
+      "why": "Thomasin lässt die Frauen auch dann unter Dach, wenn Dinah ihnen noch keine Decke besorgen konnte.",
+      "said": "Mit {Name} hat das nichts zu tun. Grauer, wir beide stellen uns vor ihre Tür, ja?"
     }
   ],
   "bonds": [
@@ -107,31 +108,41 @@
       "to": "villager:thomasin-bettany",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Findet das Versteck am Torfschuppen im Dunkeln. Thomasin stellt ihr die sauberen Bezüge immer nach ganz unten."
+      "note": "Findet das Versteck am Torfschuppen im Dunkeln. Thomasin stellt ihr die sauberen Bezüge immer nach ganz unten.",
+      "said": "Bei {Name} find ich die frischen Bezüge im Dunkeln, ganz unten am Torfschuppen. Ein bisschen in die Knie, Grauer, dann hab ich sie.",
+      "mourn": "{Name} hat die sauberen Bezüge immer ganz unten für mich hingestellt. Ich bin im Dunkeln gleich hingelangt, bis an die nackte Wand vom Schuppen."
     },
     {
       "to": "villager:constance-chislett",
       "kind": "family",
       "strength": 4,
-      "note": "Von der Mutter hat sie das Geheimnis der hohen Eisen. Ihr eigener Esel ist schon viermal für lahm erklärt worden."
+      "note": "Von der Mutter hat sie das Geheimnis der hohen Eisen. Ihr eigener Esel ist schon viermal für lahm erklärt worden.",
+      "said": "Die hohen Eisen kenn ich von Mutter, von {Name}. Viermal haben sie meinen Esel schon für lahm erklärt, dabei gehen wir zwei doch so schön, nicht wahr, Grauer?",
+      "mourn": "Mutter {Name} hat mir gezeigt, wie hoch ein Eisen sein muss, damit der Esel lahmt. Gemach, Grauer, wir gehen das Stück bis zu ihr jetzt ganz langsam."
     },
     {
       "to": "villager:francis-chislett",
       "kind": "family",
       "strength": 3,
-      "note": "Früher hielt der Vater jedes Mal an, wenn ein Kissen vom Karren fiel. Jetzt wirft sie ihm welche runter."
+      "note": "Früher hielt der Vater jedes Mal an, wenn ein Kissen vom Karren fiel. Jetzt wirft sie ihm welche runter.",
+      "said": "Fiel ein Kissen vom Karren, hielt Vater {Name} immer an. Ich helf jetzt manchmal nach, nur so ein kleiner Schubs.",
+      "mourn": "{Name} hielt den Wagen für jedes Kissen an, das ich runterwarf. Was mach ich denn jetzt mit meinen vollen Armen, wenn mein Vater nirgends mehr hält?"
     },
     {
       "to": "villager:bernard-chislett",
       "kind": "family",
       "strength": 4,
-      "note": "Bürstet dem Bruder nach der Schur die Ärmel über einer Schüssel aus. Keins seiner Haare soll verloren gehen."
+      "note": "Bürstet dem Bruder nach der Schur die Ärmel über einer Schüssel aus. Keins seiner Haare soll verloren gehen.",
+      "said": "Nach der Schur bürst ich meinem Bruder {Name} die Ärmel über einer Schüssel aus. Seine eigenen Haare zähl ich lieber zweimal.",
+      "mourn": "{Name} hat mir immer die Ärmel hingehalten, wenn ich nach der Schur mit der Bürste kam. Ach, ein Haar von meinem Bruder wird doch noch in der Schüssel sein."
     },
     {
       "to": "villager:alfie-chislett",
       "kind": "family",
       "strength": 4,
-      "note": "Zeigt dem kleinen Bruder, wo die Kaulquappen bis Mai bleiben. Er verrät dafür den Weg zum Moor nicht."
+      "note": "Zeigt dem kleinen Bruder, wo die Kaulquappen bis Mai bleiben. Er verrät dafür den Weg zum Moor nicht.",
+      "said": "Mein kleiner Bruder {Name} kennt meine Wege, bis zu den Kaulquappen hab ich sie ihm selber gezeigt. Gemach, Grauer, den Rest verrät er schon nicht.",
+      "mourn": "{Name} hat mir unsern Weg zum Moor für sich behalten, auch wenn sie noch so fragten. Die Kaulquappen von meinem kleinen Bruder haben schon Beinchen, ich geh jeden Tag hin."
     }
   ],
   "heartpieces": [

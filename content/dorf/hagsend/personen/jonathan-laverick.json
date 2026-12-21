@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:josephine-kershaw",
-      "why": "Nur Josephine kann die beiden Zahlungen so aufteilen, dass die alte Frau die richtige Hälfte und einen vollständigen Namen mit heimnimmt."
+      "why": "Nur Josephine kann die beiden Zahlungen so aufteilen, dass die alte Frau die richtige Hälfte und einen vollständigen Namen mit heimnimmt.",
+      "said": "Bei {Name} gibt’s nichts zu beanstanden. Zeuge anwesend, das bin ich."
     }
   ],
   "bonds": [
@@ -107,13 +108,16 @@
       "to": "villager:lawrence-jopling",
       "kind": "complicity",
       "strength": 4,
-      "note": "Lawrence besorgte den Lohnstempel. Dass die alte Frau in der ganzen Zeit nie krank war, hat sie ihm beim letzten Haarschnitt erzählt."
+      "note": "Lawrence besorgte den Lohnstempel. Dass die alte Frau in der ganzen Zeit nie krank war, hat sie ihm beim letzten Haarschnitt erzählt.",
+      "said": "{Name} besorgt mir den Stempel fürs Lohnbuch. Wer ihn da festgemacht hat, ist eine andre Frage."
     },
     {
       "to": "villager:lucy-haxby",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Lucy setzte ihn ohne Bedenken zu den Männern, die für ihr Wasser nichts zahlen. Für sie trägt er jede zweite Fuhre den Hang hinauf."
+      "note": "Lucy setzte ihn ohne Bedenken zu den Männern, die für ihr Wasser nichts zahlen. Für sie trägt er jede zweite Fuhre den Hang hinauf.",
+      "said": "Wasser frei bei {Name}. Dafür trag ich ihr jede zweite Fuhre den Hang rauf.",
+      "mourn": "{Name} hatte mich fürs Wasser unter die Freien gesetzt. Ihre Hälfte vom Schleppen fällt jetzt weg, unterm Strich zahl ich drauf."
     }
   ],
   "heartpieces": [

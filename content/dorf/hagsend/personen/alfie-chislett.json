@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:ambrose-dymond",
-      "why": "Ambrose hat für die fehlende Stufe geradegestanden. Seitdem darf er auf den Sieger wetten, wenn alle schon gesprungen sind."
+      "why": "Ambrose hat für die fehlende Stufe geradegestanden. Seitdem darf er auf den Sieger wetten, wenn alle schon gesprungen sind.",
+      "said": "{Name} ist aus dem Rennen, gegen den gilt keine Beschwerde! Ich war die ganze Zeit dabei."
     }
   ],
   "bonds": [
@@ -106,37 +107,49 @@
       "to": "villager:constance-chislett",
       "kind": "family",
       "strength": 5,
-      "note": "Beim Amtseid des Bischofs hat Mutter die Hand gehoben und wirklich mitgesprochen."
+      "note": "Beim Amtseid des Bischofs hat Mutter die Hand gehoben und wirklich mitgesprochen.",
+      "said": "Meine Mutter {Name} ist vereidigt! Beim Amtseid von meinem besten Frosch hat sie die Hand gehoben und alles mitgesagt.",
+      "mourn": "Als {Name} mit meinem Frosch den Eid geschworen hat, war ich mächtig stolz auf meine Mutter. Jetzt hebt bloß einer die Pfote."
     },
     {
       "to": "villager:francis-chislett",
       "kind": "family",
       "strength": 4,
-      "note": "Vater trägt bei den Wettsprüngen den Hut des Kampfrichters. Die Stufe hat er sich noch nicht zurückgeholt."
+      "note": "Vater trägt bei den Wettsprüngen den Hut des Kampfrichters. Die Stufe hat er sich noch nicht zurückgeholt.",
+      "said": "Beim Froschspringen trägt mein Vater {Name} den Kampfrichterhut. Ohne den Hut darf er bloß zugucken.",
+      "mourn": "{Name} hat als mein Vater den Kampfrichter machen dürfen. Unentschieden hat er gern gegeben, dann mussten alle noch mal!"
     },
     {
       "to": "villager:bernard-chislett",
       "kind": "family",
       "strength": 3,
-      "note": "Wenn Bernard knickst, kündigt er den Kniefall als feierlichen Beginn des Rennens an."
+      "note": "Wenn Bernard knickst, kündigt er den Kniefall als feierlichen Beginn des Rennens an.",
+      "said": "Erst der Kniefall von meinem großen Bruder {Name}, dann dürfen die Frösche los. Eigentlich knickst er bloß.",
+      "mourn": "Wenn mein Bruder {Name} geknickst hat, hab ich immer „Das Rennen beginnt!“ gebrüllt. Heut sind alle losgehüpft, bevor ich was rausgekriegt hab."
     },
     {
       "to": "villager:dinah-chislett",
       "kind": "family",
       "strength": 4,
-      "note": "Hält die Schwester mit seinem Rennen so lange im Blick, bis sie mit den Betten am letzten Fenster vorbei ist."
+      "note": "Hält die Schwester mit seinem Rennen so lange im Blick, bis sie mit den Betten am letzten Fenster vorbei ist.",
+      "said": "Für meine Schwester {Name} zieh ich das Rennen in die Länge. Solang ich sie mit den Betten noch seh, gibt’s eine Runde mehr.",
+      "mourn": "Für {Name} hab ich die Frösche immer noch mal springen lassen, bis meine Schwester mit den Betten ums Eck war. Das letzte Rennen hab ich gar nicht abgepfiffen."
     },
     {
       "to": "villager:felix-dymond",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Der Postbursche trocknet ihm die Schrumpfschnur unter der Jacke und bringt die Post für den Bischof mit."
+      "note": "Der Postbursche trocknet ihm die Schrumpfschnur unter der Jacke und bringt die Post für den Bischof mit.",
+      "said": "Nur {Name} darf meine Messschnur unter der Jacke trocknen. Der bringt sogar meinem Frosch die Post!",
+      "mourn": "{Name} hat auf meine Messschnur aufgepasst wie auf einen richtigen Brief. Jetzt hol ich die Post für meinen Frosch selber, sicher ist sicher."
     },
     {
       "to": "villager:henrietta-grimshaw",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Zeigt ihr vorm Rennen den Laich zwischen den Binsen. Sobald es im Zylinder piepst, darf er einen Blick hineinwerfen."
+      "note": "Zeigt ihr vorm Rennen den Laich zwischen den Binsen. Sobald es im Zylinder piepst, darf er einen Blick hineinwerfen.",
+      "said": "Den besten Platz im Schilf kriegt {Name}, da sieht sie den Froschlaich. Dafür darf ich in ihren Hut gucken, sobald’s piepst.",
+      "mourn": "{Name} durfte vorm Rennen mit mir zum Laich und ich durfte in ihren Zylinder gucken. Für uns zwei hat’s da drin extra gepiepst."
     }
   ],
   "heartpieces": [

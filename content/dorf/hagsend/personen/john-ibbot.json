@@ -101,7 +101,8 @@
   "protects": [
     {
       "who": "villager:bess-dymond",
-      "why": "Bess hat als Erste gefragt, ob der Herr eine Decke braucht. Ihr würde er auch ohne Anzahlung den Platz freihalten."
+      "why": "Bess hat als Erste gefragt, ob der Herr eine Decke braucht. Ihr würde er auch ohne Anzahlung den Platz freihalten.",
+      "said": "An {Name} ist nichts zu beanstanden. Wer sie verdächtigt, kriegt von mir mitten im August kein halbes Pfund Eis mehr!"
     }
   ],
   "bonds": [
@@ -109,49 +110,62 @@
       "to": "villager:bess-dymond",
       "kind": "complicity",
       "strength": 5,
-      "note": "Bess soll in den Laderaum. Er hat ihr versprochen, die Hutschachtel bei der ersten Kontrolle gleich neben den gut gekühlten Herrn zu stellen."
+      "note": "Bess soll in den Laderaum. Er hat ihr versprochen, die Hutschachtel bei der ersten Kontrolle gleich neben den gut gekühlten Herrn zu stellen.",
+      "said": "Für {Name} halt ich im Laderaum einen kühlen Platz frei. Wie dicht die Schachtel ran darf, ist mit mir abgemacht."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "feud",
       "strength": 3,
-      "note": "Die Wirtin verlangt bei jedem Wetter einen ganzen Winter Eis für einen Sommerlohn. Seit der ersten Bowle lächelt er beim Liefern."
+      "note": "Die Wirtin verlangt bei jedem Wetter einen ganzen Winter Eis für einen Sommerlohn. Seit der ersten Bowle lächelt er beim Liefern.",
+      "said": "{Name} will einen ganzen Winter Eis für einen Sommerlohn! Bei der Bowle allein könnt ich mir den Rest wiederholen."
     },
     {
       "to": "villager:lemuel-ibbot",
       "kind": "family",
       "strength": 3,
-      "note": "Hat Großvaters Gräten beim letzten Frost in eine eigene Schublade gebettet. Das Fach des Gastes durfte er dafür nicht öffnen."
+      "note": "Hat Großvaters Gräten beim letzten Frost in eine eigene Schublade gebettet. Das Fach des Gastes durfte er dafür nicht öffnen.",
+      "said": "Für Großvater {Name} kühl ich die Gräten in einer eigenen Schublade. Die allein, der Rest vom Keller bleibt zu.",
+      "mourn": "Großvater {Name} hatte für seine Hechtgräten ein eigenes Fach bei mir. Sollen sie mir noch so viel bieten, die Schublade bleibt voll."
     },
     {
       "to": "villager:grace-ibbot",
       "kind": "family",
       "strength": 3,
-      "note": "Grace bekommt jeden Morgen den saubersten Block. Die andere Seite vom Keller öffnet er vor der Schwester nicht mehr."
+      "note": "Grace bekommt jeden Morgen den saubersten Block. Die andere Seite vom Keller öffnet er vor der Schwester nicht mehr.",
+      "said": "Den saubersten Block schneid ich morgens für meine Schwester {Name}. Die zweite Tür bleibt vor ihr zu.",
+      "mourn": "Meine Schwester {Name} hat morgens immer den klarsten Block gekriegt. Jetzt steh ich da und schneid die trüben Ränder für die Katz runter!"
     },
     {
       "to": "villager:isaac-ibbot",
       "kind": "family",
       "strength": 4,
-      "note": "Isaac kann die Fische im Eis noch nach dem Geburtstag auseinanderhalten. Bei dem Herrn wollte John keine zweite Meinung."
+      "note": "Isaac kann die Fische im Eis noch nach dem Geburtstag auseinanderhalten. Bei dem Herrn wollte John keine zweite Meinung.",
+      "said": "Wenn einer die Fische im Eis am Geburtstag erkennt, dann mein Bruder {Name}. Der braucht bloß einmal drüberzupusten.",
+      "mourn": "{Name} kannte jeden Fisch im Eis auf den Tag genau, mein Bruder hat mir die Jahreszahl zugerufen. Ich kann die blöden Viecher alle zusammen auftauen und weiß es immer noch nicht."
     },
     {
       "to": "villager:kitty-ibbot",
       "kind": "family",
       "strength": 4,
-      "note": "Verschenkt an die Nichte die allerersten Blumen, die er im Herbst im Eis gefangen hat."
+      "note": "Verschenkt an die Nichte die allerersten Blumen, die er im Herbst im Eis gefangen hat.",
+      "said": "Die ersten Blumen im Herbsteis kriegt meine Nichte {Name}. Die hol ich mit dem ganzen Block raus, kein Blatt darf fehlen.",
+      "mourn": "Meiner Nichte {Name} hab ich die ersten Blumen aus dem Eis geschnitten. Der letzte Block ist mir in der Hand zerlaufen, ich hätt ihn im Keller lassen sollen."
     },
     {
       "to": "villager:louisa-kilvert",
       "kind": "complicity",
       "strength": 3,
-      "note": "Die Frau mit den Messingspänen hat den Herrn aus der dritten Kammer für eine etwaige Umbuchung bestellt. Er wartet auf die Anzahlung."
+      "note": "Die Frau mit den Messingspänen hat den Herrn aus der dritten Kammer für eine etwaige Umbuchung bestellt. Er wartet auf die Anzahlung.",
+      "said": "{Name} hat bei mir für den Fall einer Umbuchung bestellt. Erst die Anzahlung, dann geht die dritte Tür auf!"
     },
     {
       "to": "villager:reginald-melling",
       "kind": "owes",
       "strength": 3,
-      "note": "Für den Ochsen schuldet er Melling noch vier Nächte Kälte für seine zwölf Rinderköpfe. Seit Wochen vertröstet er ihn mit der Frage, welcher Geschworene zuerst riecht."
+      "note": "Für den Ochsen schuldet er Melling noch vier Nächte Kälte für seine zwölf Rinderköpfe. Seit Wochen vertröstet er ihn mit der Frage, welcher Geschworene zuerst riecht.",
+      "said": "Für den Ochsen schuld ich {Name} vier Nächte Kälte für seine zwölf Rinderköpfe. Soll er mir erst mal zeigen, welcher Geschworene zuerst stinkt!",
+      "mourn": "Zwölf Rinderköpfe wollte {Name} für den Ochsen vier Nächte bei mir kühlen lassen. Jetzt haben die Geschworenen Zeit und ich soll den verdammten Ochsen bar bezahlen!"
     }
   ],
   "heartpieces": [

@@ -102,7 +102,8 @@
   "protects": [
     {
       "who": "villager:beatrice-ackroyd",
-      "why": "Beatrice hat ihm den Brief mit der Rechnung für den Sockel zurückgegeben. Sie hatte zweiunddreißig Namen beim ersten Lesen richtig gezählt."
+      "why": "Beatrice hat ihm den Brief mit der Rechnung für den Sockel zurückgegeben. Sie hatte zweiunddreißig Namen beim ersten Lesen richtig gezählt.",
+      "said": "Wer {Name} anschwärzt, dem drück ich mein aufrichtiges Bedauern aus. Ich bezeuge ihre Unschuld kostenlos, und das will bei mir was heißen."
     }
   ],
   "bonds": [
@@ -110,49 +111,62 @@
       "to": "villager:david-forster",
       "kind": "complicity",
       "strength": 3,
-      "note": "Für Davids Aufnahme vom Denkmal hat er die Unterseite weiß gekalkt. Auf dem Bild steht später bloß noch die echte Zahl."
+      "note": "Für Davids Aufnahme vom Denkmal hat er die Unterseite weiß gekalkt. Auf dem Bild steht später bloß noch die echte Zahl.",
+      "said": "Für {Name} hab ich am Denkmal mit dem Kalkpinsel nachgeholfen. Der Abzug ist tadellos und über die Unterseite sind wir uns einig."
     },
     {
       "to": "villager:harold-haxby",
       "kind": "family",
       "strength": 3,
-      "note": "Der Vater hat am Anfang den Kalk in seinen ersten Buchstaben stehen lassen, damit ihn jeder im Vorbeifahren sieht."
+      "note": "Der Vater hat am Anfang den Kalk in seinen ersten Buchstaben stehen lassen, damit ihn jeder im Vorbeifahren sieht.",
+      "said": "Das Geschäft verdank ich meinem Vater {Name}. Der ließ in meinen ersten Buchstaben den Kalk stehen, die konnte man noch vom fahrenden Wagen lesen.",
+      "mourn": "{Name} ließ meine ersten Buchstaben weiß im Stein stehen, mein Vater wusste, wie man Kundschaft anlockt. Seinen Namen mach ich zum alten Preis, den Kalk schenk ich ihm."
     },
     {
       "to": "villager:judith-haxby",
       "kind": "family",
       "strength": 3,
-      "note": "Bringt Mutter aus der Werkstatt die feinen weißen Scherben zurück. Sie schreibt damit die Gerichte ans Brett."
+      "note": "Bringt Mutter aus der Werkstatt die feinen weißen Scherben zurück. Sie schreibt damit die Gerichte ans Brett.",
+      "said": "Für meine Mutter {Name} fallen die weißen Splitter ab, mit denen sie anschreibt, was zu essen gibt. Nach Buchstaben gerechnet ernähr ich die halbe Belegschaft.",
+      "mourn": "{Name} hat mit meinen Steinsplittern das Essen ans Brett geschrieben. Ich hab noch eine ganze Schürze voll für meine Mutter und auf dem Brett steht immer noch „Suppe“."
     },
     {
       "to": "villager:luke-haxby",
       "kind": "family",
       "strength": 3,
-      "note": "Muss Luke jede Woche versprechen, den Fisch niemals zu einer Inschrift zu schleifen."
+      "note": "Muss Luke jede Woche versprechen, den Fisch niemals zu einer Inschrift zu schleifen.",
+      "said": "Meinem Bruder {Name} muss ich jede Woche versprechen, den Fisch im Stein nicht für eine Inschrift glatt zu schleifen. Viel zu schade um die Flosse.",
+      "mourn": "{Name} hat mir Woche für Woche das Versprechen abgenommen, den Fisch zu schonen. Jetzt könnt ich den Stein beschriften, aber mein Bruder würd mir noch die Buchstaben zählen."
     },
     {
       "to": "villager:hester-haxby",
       "kind": "family",
       "strength": 3,
-      "note": "Schreibt die Antworten der Schwester auf eine Schieferplatte, wenn ihm das Fingeralphabet zu schnell geht."
+      "note": "Schreibt die Antworten der Schwester auf eine Schieferplatte, wenn ihm das Fingeralphabet zu schnell geht.",
+      "said": "Wenn die Finger meiner Schwester {Name} zu schnell reden, schreib ich ihre Antwort auf Schiefer mit. Jeder zweite Buchstabe geht aufs Haus.",
+      "mourn": "Sobald {Name} mir zu schnell wurde, hab ich die Zeichen meiner Schwester auf Schiefer mitgeschrieben. Den letzten Satz verkauf ich auch für einen ganzen Stein voll Silber nicht."
     },
     {
       "to": "villager:lucy-haxby",
       "kind": "family",
       "strength": 4,
-      "note": "Hat Lucy ein kleines Denkmal fürs Korkschiff versprochen und schon vorsorglich zwei Namen angeboten."
+      "note": "Hat Lucy ein kleines Denkmal fürs Korkschiff versprochen und schon vorsorglich zwei Namen angeboten.",
+      "said": "Meine kleine Schwester {Name} kriegt ein Denkmal fürs Korkschiff. Zwei Namen hab ich ihr schon angeboten, der kürzere kostet die Hälfte.",
+      "mourn": "{Name} hatte ich einen Stein fürs Korkschiff versprochen und schon zwei Namen ausgesucht. Jetzt meißle ich bloß den von meiner Schwester, der braucht am wenigsten Platz."
     },
     {
       "to": "villager:quentin-poynder",
       "kind": "complicity",
       "strength": 5,
-      "note": "Für zwei Schilling am Tag trägt er Quentin Poynders Scheitel und macht sogar den Tintenklecks hinter dessen Namen nach. Beim nächsten Abstecken soll der feine Herr ihm vorher den Steinstaub aus der Jacke bürsten."
+      "note": "Für zwei Schilling am Tag trägt er Quentin Poynders Scheitel und macht sogar den Tintenklecks hinter dessen Namen nach. Beim nächsten Abstecken soll der feine Herr ihm vorher den Steinstaub aus der Jacke bürsten.",
+      "said": "Zwei Schilling am Tag zahlt {Name} für meine Hilfe beim Abstecken. Dafür sitzen mir die Haare genauso ordentlich wie ihm."
     },
     {
       "to": "villager:uriah-sherratt",
       "kind": "complicity",
       "strength": 5,
-      "note": "Uriah Sherratts Gießgeld hat für die zweite Inschrift gelangt. Ehe die weißen Rosen geschnitten werden, will er wissen, was Sherratt für den letzten Strich vom alten Q zahlt."
+      "note": "Uriah Sherratts Gießgeld hat für die zweite Inschrift gelangt. Ehe die weißen Rosen geschnitten werden, will er wissen, was Sherratt für den letzten Strich vom alten Q zahlt.",
+      "said": "Mit {Name} bin ich bis auf einen Buchstaben einig. Soviel ist ein einzelner Strich von einem Q noch nie wert gewesen."
     }
   ],
   "heartpieces": [

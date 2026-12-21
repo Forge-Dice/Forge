@@ -101,7 +101,8 @@
   "protects": [
     {
       "who": "villager:thomasin-bettany",
-      "why": "Sie hat ihm nach dem Unglück ein ganzes Jahr die Aale abgekauft, obwohl sie von dem Geruch würgen muss."
+      "why": "Sie hat ihm nach dem Unglück ein ganzes Jahr die Aale abgekauft, obwohl sie von dem Geruch würgen muss.",
+      "said": "{Name} soll daran schuld sein? Ach, da hab ich wieder alles verkehrt erzählt, die hat gar nichts damit zu tun."
     }
   ],
   "bonds": [
@@ -109,31 +110,39 @@
       "to": "villager:cuthbert-marl",
       "kind": "complicity",
       "strength": 4,
-      "note": "Marl erkannte das Wappen des Gutsverwalters. Für die Hälfte der ersparten Pacht will er den Ring nie gesehen haben."
+      "note": "Marl erkannte das Wappen des Gutsverwalters. Für die Hälfte der ersparten Pacht will er den Ring nie gesehen haben.",
+      "said": "{Name} kennt sich mit Wappen aus und ich mit Räucheraal. Was ich ihm da immer einwickle, na ja, er hat’s verdient."
     },
     {
       "to": "villager:hamish-crowle",
       "kind": "owes",
       "strength": 5,
-      "note": "Drei Winter Pacht für Grund, der seit dem Dammbau zwei Fuß unter Wasser liegt."
+      "note": "Drei Winter Pacht für Grund, der seit dem Dammbau zwei Fuß unter Wasser liegt.",
+      "said": "Drei Winter Pacht verlangt {Name} von mir für Grund, der seit dem Dammbau zwei Fuß unter Wasser liegt. Ach, ich hab ja unterschrieben.",
+      "mourn": "Drei Winter Pacht war ich {Name} schuldig, für ein Stück Land unter Wasser. Ich bin drübergerudert und hab gedacht, den letzten hätte ich ihm doch zahlen können."
     },
     {
       "to": "villager:hosea-vantry",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Vantry hat Jasper mitten in der Predigt hinausbegleitet, als der keine Luft mehr bekam. Draußen haben sie beide geheult."
+      "note": "Vantry hat Jasper mitten in der Predigt hinausbegleitet, als der keine Luft mehr bekam. Draußen haben sie beide geheult.",
+      "said": "Bei {Name} darf ich mitten aus der Predigt raus, wenn die Luft wegbleibt. Einmal hat er mich selber hinausgeführt und draußen haben wir beide geheult.",
+      "mourn": "{Name} hat meinetwegen die Predigt abgebrochen, weil ich keine Luft mehr bekam. Draußen hab ich ihm noch das Tuch hingereicht, er weinte ja selber."
     },
     {
       "to": "villager:isaac-ibbot",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Isaac stellt morgens den Korb mit dem Frühstück ans Boot, wenn Jasper über der ersten Beichte die eigene Mahlzeit vergisst."
+      "note": "Isaac stellt morgens den Korb mit dem Frühstück ans Boot, wenn Jasper über der ersten Beichte die eigene Mahlzeit vergisst.",
+      "said": "Am Boot steht mein Frühstück schon im Korb von {Name}, wenn ich mit den Aalen fertig bin. Ich denk halt immer zuerst ans Beichten, meine Schuld.",
+      "mourn": "{Name} hat mir das Brot ans Boot gestellt, ehe ich mit den Aalen fertig war. Heut früh hab ich den Korb im Schilf gesucht, als ob er bloß umgekippt wär."
     },
     {
       "to": "villager:lydia-jopling",
       "kind": "complicity",
       "strength": 4,
-      "note": "Für den Abdruck des Wappens hat Lydia ihm das ganze Ufer in Aussicht gestellt. Jetzt zählt er abends die Pfähle für den eigenen Steg."
+      "note": "Für den Abdruck des Wappens hat Lydia ihm das ganze Ufer in Aussicht gestellt. Jetzt zählt er abends die Pfähle für den eigenen Steg.",
+      "said": "{Name} hat mir vom ganzen Ufer gesprochen, also vom Stück, wo mein Steg hin soll. Die Pfähle zähl ich lieber, wenn keiner von uns beiden zuschaut."
     }
   ],
   "heartpieces": [

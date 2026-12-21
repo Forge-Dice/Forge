@@ -117,11 +117,13 @@
   "protects": [
     {
       "who": "villager:mercy-heskett",
-      "why": "Als Jemima ihr zum ersten Mal eine schlechte Entschuldigung vorsprach, schob Mercy einen zweiten Stuhl ans Feuer und hörte bis zum Morgen zu."
+      "why": "Als Jemima ihr zum ersten Mal eine schlechte Entschuldigung vorsprach, schob Mercy einen zweiten Stuhl ans Feuer und hörte bis zum Morgen zu.",
+      "said": "„Die war’s bestimmt“, das sagt sich leicht über {Name}. Ich sag vor jedem Richter, dass es nicht stimmt, auch ein zweites Mal."
     },
     {
       "who": "villager:prudence-crowle",
-      "why": "Sie hat mit einem ganzen Arm voll Mehlsäcke drei Männer im Treppenhaus aufgehalten, bis Jemima aus dem fremden Mantel war."
+      "why": "Sie hat mit einem ganzen Arm voll Mehlsäcke drei Männer im Treppenhaus aufgehalten, bis Jemima aus dem fremden Mantel war.",
+      "said": "Eine Schuld von {Name} soll noch offen sein? Dann bitte ich, sie unter meinen Namen zu setzen und die junge Frau in Frieden zu lassen."
     }
   ],
   "bonds": [
@@ -129,31 +131,39 @@
       "to": "villager:giles-latchford",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Mann hält der Hündin beim Vorzeigen des Wolfs die Augen zu. Jemima bringt es jedes Mal fertig, auch dem ausgestopften Bruder die Augen zu schließen."
+      "note": "Ihr Mann hält der Hündin beim Vorzeigen des Wolfs die Augen zu. Jemima bringt es jedes Mal fertig, auch dem ausgestopften Bruder die Augen zu schließen.",
+      "said": "„Augen zu“, sagt mein Mann {Name} und legt der Hündin die Hand vors Gesicht. Ich tu das Gleiche bei ihrem Bruder, damit sich keiner zurückgesetzt fühlt.",
+      "mourn": "Wenn mein Mann {Name} der Hündin die Augen zuhielt, hab ich ihrem Bruder meine Hand aufgelegt. Ich hab’s vorhin allein versucht, da muss ich zwischen den beiden knien."
     },
     {
       "to": "villager:jack-latchford",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Sohn lässt sie nach Feierabend sein schnellstes Frettchen auf dem Arm tragen. Bei ihr bleibt es wach, auch wenn sie „Letzte Runde“ sagt."
+      "note": "Ihr Sohn lässt sie nach Feierabend sein schnellstes Frettchen auf dem Arm tragen. Bei ihr bleibt es wach, auch wenn sie „Letzte Runde“ sagt.",
+      "said": "Nach Feierabend lässt mein Sohn {Name} mich sein schnellstes Frettchen tragen. „Letzte Runde“, sag ich dann ganz leise und es bleibt hellwach.",
+      "mourn": "Mein Sohn {Name} hat mir abends das Frettchen auf den Arm gesetzt. Ich hab immer wieder „Letzte Runde“ gesagt, bis es mir mit der Pfote die Wange getrocknet hat."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Mercy bringt den Pelz samt Hausschlüssel. Für den Rückweg hängt Jemima den leeren Bügel neben das einzelne Handtuch hoch in den Wind."
+      "note": "Mercy bringt den Pelz samt Hausschlüssel. Für den Rückweg hängt Jemima den leeren Bügel neben das einzelne Handtuch hoch in den Wind.",
+      "said": "Wenn {Name} mir einen Pelz bringt, kriegt sie den Bügel wieder. Leer, ganz leer, und so hoch gehängt, dass wir beide ihn sehen."
     },
     {
       "to": "villager:dinah-chislett",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Dinah hat für die nachgeschickten Kleider zwei Körbe Torf vom Esel genommen und ist damit zweimal zu Fuß zurück."
+      "note": "Dinah hat für die nachgeschickten Kleider zwei Körbe Torf vom Esel genommen und ist damit zweimal zu Fuß zurück.",
+      "said": "Wenn {Name} bei mir die Kleider auf den Esel lädt, sagt sie immer „Ich geh noch mal“. Zwei Körbe Torf hat sie schon für mich zu Fuß heimgetragen.",
+      "mourn": "{Name} hat zwei Körbe Torf vom Esel gehoben, damit meine Kleider mitkamen. „Ich geh noch mal“ hat sie gesagt, und ich hab sie beide Wege allein gehen lassen."
     },
     {
       "to": "villager:patience-melling",
       "kind": "complicity",
       "strength": 4,
-      "note": "Patience kennt den Stallknecht, dem der fehlende Beutel vom Lohn abgeht. Beide legen jeden Zahltag etwas für ihn zurück."
+      "note": "Patience kennt den Stallknecht, dem der fehlende Beutel vom Lohn abgeht. Beide legen jeden Zahltag etwas für ihn zurück.",
+      "said": "Am Zahltag legen {Name} und ich etwas zusammen. „Für einen guten Jungen“ genügt uns beiden als Aufschrift, der ganze Name täte zu weh."
     }
   ],
   "heartpieces": [

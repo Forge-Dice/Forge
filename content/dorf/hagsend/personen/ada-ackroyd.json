@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:dora-ackroyd",
-      "why": "Ihre Mutter hat bei der letzten Räumung das Seil von der Wagentür genommen und sich die ganze Nacht auf die Stufen gesetzt."
+      "why": "Ihre Mutter hat bei der letzten Räumung das Seil von der Wagentür genommen und sich die ganze Nacht auf die Stufen gesetzt.",
+      "said": "Meine Mutter {Name} hat mit dem ganzen Elend nichts zu tun. Ich sag das auch gern noch mal in der Kirche."
     }
   ],
   "bonds": [
@@ -106,43 +107,57 @@
       "to": "villager:prudence-crowle",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Hat von Prudence gelernt, wie man ein ganzes Futter öffnet, ohne dass oben der Schnee von der Schulter fällt."
+      "note": "Hat von Prudence gelernt, wie man ein ganzes Futter öffnet, ohne dass oben der Schnee von der Schulter fällt.",
+      "said": "Von {Name} lern ich das Auftrennen. Ich krieg schon ein ganzes Futter raus, ohne dass oben der Schnee von der Schulter fällt.",
+      "mourn": "{Name} hat mir gezeigt, wie man unterm Futter trennt, ganz sacht. Ich hab heut extra langsam gemacht, damit sie noch einmal über meine Schulter gucken kann."
     },
     {
       "to": "villager:abel-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Der Großvater braucht seit Jahren keine Eintrittskarte für ihr Abteil. Er löst trotzdem jedes Mal eine."
+      "note": "Der Großvater braucht seit Jahren keine Eintrittskarte für ihr Abteil. Er löst trotzdem jedes Mal eine.",
+      "said": "Mein Großvater {Name} löst jedes Mal eine Karte für mein Abteil. Dabei darf er umsonst rein, schon ewig.",
+      "mourn": "{Name} hat als mein Großvater nie eine Karte gebraucht und doch jedes Mal eine gelöst. Ich hab sie alle zwischen die Polster gesteckt."
     },
     {
       "to": "villager:beatrice-ackroyd",
       "kind": "family",
       "strength": 5,
-      "note": "Hat der Großmutter eine Tasche fürs Witwengeld innen ans Knie genäht."
+      "note": "Hat der Großmutter eine Tasche fürs Witwengeld innen ans Knie genäht.",
+      "said": "Für Oma {Name} näh ich die Tasche fürs Witwengeld innen ans Knie. Da darf’s ruhig klimpern, so tief bückt sich keiner.",
+      "mourn": "Meiner Oma {Name} hab ich die Tasche fürs Witwengeld innen ans Knie genäht. Beim Umarmen hat’s mir immer gegen den Rock geklopft."
     },
     {
       "to": "villager:clement-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Hört beim Nähen auf den Schritt des Vaters. Wenn er hinkt, ist sie schon mit dem Fußbad draußen."
+      "note": "Hört beim Nähen auf den Schritt des Vaters. Wenn er hinkt, ist sie schon mit dem Fußbad draußen.",
+      "said": "Meinen Vater {Name} hör ich beim Nähen schon von weitem kommen. Fehlt ein Schritt, trag ich ihm das Fußbad raus.",
+      "mourn": "Bei {Name} hörte ich gleich, wenn er hinkte, mein Vater hat nie geklagt. Das Wasser ist schon zweimal kalt geworden."
     },
     {
       "to": "villager:dora-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Mutter hat sie das Fluchen gelehrt, damit im Abteil einer aufsteht, wenn sie allein kommt."
+      "note": "Mutter hat sie das Fluchen gelehrt, damit im Abteil einer aufsteht, wenn sie allein kommt.",
+      "said": "Das Fluchen hab ich von Mutter, von {Name}. Ich brauch nur leise anzufangen, schon krieg ich im Abteil einen Platz.",
+      "mourn": "{Name} hat mir als Mutter das Fluchen beigebracht, damit im Wagen einer für mich aufsteht. Ich hab’s probiert und mitten im Wort losgeheult."
     },
     {
       "to": "villager:ernest-ackroyd",
       "kind": "family",
       "strength": 3,
-      "note": "Polstert für den Bruder ein Nest mit ausgesessenen Armlehnen."
+      "note": "Polstert für den Bruder ein Nest mit ausgesessenen Armlehnen.",
+      "said": "Für {Name} heb ich die alten Armlehnen auf. Mein Bruder darf sich für sein Gänsenest das weichste Polster aussuchen.",
+      "mourn": "Mein Bruder {Name} hat immer die Wange an die Armlehne gelegt, ob’s fürs Nest weich genug ist. Ich krieg den Fleck mit dem Ohr drin nicht raus."
     },
     {
       "to": "villager:emmie-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Ihrer kleinen Schwester lässt sie die abgeschnittenen Stoffkanten als Flüsse."
+      "note": "Ihrer kleinen Schwester lässt sie die abgeschnittenen Stoffkanten als Flüsse.",
+      "said": "Meine kleine Schwester {Name} darf alle Webkanten haben. Die legt sie als Flüsse auf ihre Karten.",
+      "mourn": "Für {Name} hab ich die blauen Kanten extra lang gelassen, meine kleine Schwester wollte ans Meer. Einen Fluss hab ich noch auf dem Schoß."
     }
   ],
   "heartpieces": [

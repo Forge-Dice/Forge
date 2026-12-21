@@ -106,7 +106,8 @@
   "protects": [
     {
       "who": "villager:newton-ormiston",
-      "why": "Newton übte mit ihm auf dem Heuboden das Muhen, bis Mark beide Stimmen konnte. Ehe sein Bruder das Ferkel hergeben muss, will Mark vor Mutter den ganzen Eimer Milch auf einmal austrinken."
+      "why": "Newton übte mit ihm auf dem Heuboden das Muhen, bis Mark beide Stimmen konnte. Ehe sein Bruder das Ferkel hergeben muss, will Mark vor Mutter den ganzen Eimer Milch auf einmal austrinken.",
+      "said": "Mein Bruder {Name} hat nichts damit zu tun und wenn ich das ganz allein vor Mutter und allen andern sagen soll, mach ich das. Bloß kurz Luft holen."
     }
   ],
   "bonds": [
@@ -114,31 +115,41 @@
       "to": "villager:mabel-ormiston",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Mutter kennt jedes Tier schon am ersten Laut. Er vermeidet vor ihr den Ton, den das Kalb im Keller macht."
+      "note": "Seine Mutter kennt jedes Tier schon am ersten Laut. Er vermeidet vor ihr den Ton, den das Kalb im Keller macht.",
+      "said": "Mutter {Name} kennt das kleinste Kalb beim ersten Muh und wenn ich ihr die Herde nachmach, darf ich bloß den einen Ton nicht erwischen. Am liebsten brumm ich tief.",
+      "mourn": "Mutter {Name} konnte unsere Kühe gleich am ersten Laut auseinanderhalten und mich hat sie sogar am Luftholen erkannt. Ich hab’s gestern mit ihrer Stimme probiert."
     },
     {
       "to": "villager:rachel-ormiston",
       "kind": "family",
       "strength": 3,
-      "note": "Seine Tante schiebt ihm den letzten Rest Milch zu. Beide Männer, die sie gern hat, kann er inzwischen muhend nachmachen."
+      "note": "Seine Tante schiebt ihm den letzten Rest Milch zu. Beide Männer, die sie gern hat, kann er inzwischen muhend nachmachen.",
+      "said": "Meine Tante {Name} schiebt mir den Rest Milch hin und dafür mach ich ihr die zwei Männer vor, die sie gern hat. Mit Muhen, bloß kurz.",
+      "mourn": "Für den letzten Rest Milch hab ich meiner Tante {Name} ihre beiden Liebsten vorgemuht und sie hat immer den richtigen erraten. Den letzten Schluck krieg ich jetzt nicht runter."
     },
     {
       "to": "villager:newton-ormiston",
       "kind": "family",
       "strength": 5,
-      "note": "Dem großen Bruder hat er versprochen, dass der Herr in der Räucherkammer seine Reise im eigenen Bett verschlafen darf. Dafür stellt er das Futter später hin."
+      "note": "Dem großen Bruder hat er versprochen, dass der Herr in der Räucherkammer seine Reise im eigenen Bett verschlafen darf. Dafür stellt er das Futter später hin.",
+      "said": "Mein großer Bruder {Name} will, dass sein Schwein im eigenen Bett ausschläft, also trag ich das Futter später hin und geh ganz leise an der Tür vorbei. Der Herr schläft so schön.",
+      "mourn": "Meinem Bruder {Name} hab ich versprochen, sein Schwein ausschlafen zu lassen, und heut hab ich selber neben dem Bett im Stroh gehockt. Bis es ganz von allein kam."
     },
     {
       "to": "villager:nancy-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Die kleine Schwester hält ihm jeden Morgen die Stalltür auf, obwohl sie inzwischen weiß, wohin er die Milch schleppt."
+      "note": "Die kleine Schwester hält ihm jeden Morgen die Stalltür auf, obwohl sie inzwischen weiß, wohin er die Milch schleppt.",
+      "said": "Meine kleine Schwester {Name} hält mir morgens die Tür auf, wenn ich mit der Milch rausmuss, und dabei weiß sie längst, wohin ich will. Ich möcht ihr mal danken.",
+      "mourn": "Meine kleine Schwester {Name} hat mir die Stalltür aufgehalten, wenn ich mit dem vollen Eimer ankam. Jetzt muss ich ihn absetzen und das hört man im ganzen Haus."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "owes",
       "strength": 4,
-      "note": "Schuldet Gall für das Quartier im Bierkeller drei Fuhren trockene Einstreu und das Ausmisten bis zur nächsten Pfändung."
+      "note": "Schuldet Gall für das Quartier im Bierkeller drei Fuhren trockene Einstreu und das Ausmisten bis zur nächsten Pfändung.",
+      "said": "Drei Fuhren trockene Einstreu schuld ich {Name} fürs Quartier zwischen den Bierfässern und ausmisten muss ich bis zur nächsten Pfändung. Ich würd’s auch länger machen.",
+      "mourn": "{Name} sollte für den Platz im Keller drei Fuhren Streu von mir kriegen und jetzt steh ich mit der ersten da und weiß nicht, wer mir aufmacht. Ach, wär ich früher gekommen."
     }
   ],
   "heartpieces": [

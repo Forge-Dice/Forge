@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:hester-haxby",
-      "why": "Hester hat ihm zum ersten Mal eine Frage übersetzt, als alle anderen sich schon über sein Nicken freuten. Für ihre Antwort will er selber einstehen."
+      "why": "Hester hat ihm zum ersten Mal eine Frage übersetzt, als alle anderen sich schon über sein Nicken freuten. Für ihre Antwort will er selber einstehen.",
+      "said": "An meiner Schwester {Name} ist nichts auszusetzen. Wer SCHULD sagt, soll mir dabei ins Gesicht sehen!"
     }
   ],
   "bonds": [
@@ -105,37 +106,48 @@
       "to": "villager:frank-eldred",
       "kind": "feud",
       "strength": 3,
-      "note": "Frank hat beim Verhör mit dem Löffel ans Tischbein geschlagen und Luke um den einzigen Satz gebracht, den er am Klang erkennen konnte."
+      "note": "Frank hat beim Verhör mit dem Löffel ans Tischbein geschlagen und Luke um den einzigen Satz gebracht, den er am Klang erkennen konnte.",
+      "said": "Der Löffel von {Name} ans Tischbein, klack, und weg war der eine Satz, den ich beim Verhör verstanden hätte. Der Kerl kann seinen Löffel behalten!"
     },
     {
       "to": "villager:harold-haxby",
       "kind": "family",
       "strength": 4,
-      "note": "Der Vater lässt den Kran dreimal tief über dem Bruch schwingen, wenn er ihn zum Essen haben will."
+      "note": "Der Vater lässt den Kran dreimal tief über dem Bruch schwingen, wenn er ihn zum Essen haben will.",
+      "said": "Dreimal schwenkt mein Vater {Name} den Kran tief über den Bruch. Das heißt Essen, beim dritten Mal heißt’s SOFORT.",
+      "mourn": "Mit dem Kran hat mein Vater {Name} mich zum Essen gerufen. Beim dritten Schwung ruf ich jetzt ZURÜCK, dabei steht das Ding still."
     },
     {
       "to": "villager:judith-haxby",
       "kind": "family",
       "strength": 5,
-      "note": "Der Mutter hat er die eine Hälfte vom Fisch anvertraut. Der Suppe traut er seither weniger als ihr."
+      "note": "Der Mutter hat er die eine Hälfte vom Fisch anvertraut. Der Suppe traut er seither weniger als ihr.",
+      "said": "Eine Hälfte vom Fisch im Stein hat meine Mutter {Name} für mich. Ihr trau ich, die Suppe prüf ich mit dem Löffel.",
+      "mourn": "Mutter {Name} hat den halben Fisch für mich in die Salzschüssel gelegt. Da drin sagt sie jetzt jeden Mittag SALZ und der Fisch macht das Maul dazu auf."
     },
     {
       "to": "villager:gilbert-haxby",
       "kind": "family",
       "strength": 3,
-      "note": "Würde nur dem Bruder zutrauen, zwei Hälften eines Fischs so zu verheiraten, dass die Flosse wieder passt."
+      "note": "Würde nur dem Bruder zutrauen, zwei Hälften eines Fischs so zu verheiraten, dass die Flosse wieder passt.",
+      "said": "Nur mein Bruder {Name} kriegt die beiden Hälften vom Fisch im Stein wieder zusammen. Flosse an Flosse, dann schwimmt er.",
+      "mourn": "Mein Bruder {Name} hat mir versprochen, dem Fisch im Stein nichts abzuschleifen. Nachts spür ich seinen Meißel am Fels, er setzt die Flosse wieder an."
     },
     {
       "to": "villager:hester-haxby",
       "kind": "family",
       "strength": 5,
-      "note": "Folgt der rechten Hand der Schwester seit dem ersten Schultag. Der linken verdankt er die besten Witze."
+      "note": "Folgt der rechten Hand der Schwester seit dem ersten Schultag. Der linken verdankt er die besten Witze.",
+      "said": "Seit dem ersten Schultag les ich an der rechten Hand von {Name} ab, was meine Schwester sagt. Die linke Hand erzählt die Witze.",
+      "mourn": "{Name} redete mit mir von einer Wand des Bruchs zur andern, meine Schwester brauchte bloß die Hand zu heben. Die linke macht noch Schatten und ich muss lachen, mitten in der Schicht."
     },
     {
       "to": "villager:lucy-haxby",
       "kind": "family",
       "strength": 4,
-      "note": "Kleine Schwester, große Überfahrt. Für ihr Korkschiff hat er aus einer Ader im Stein ein Ruder gebrochen."
+      "note": "Kleine Schwester, große Überfahrt. Für ihr Korkschiff hat er aus einer Ader im Stein ein Ruder gebrochen.",
+      "said": "Meiner kleinen Schwester {Name} hab ich ein Ruder für ihr Korkschiff aus dem Stein gebrochen. Klein, das Ruder, die Fahrt geht übers ganze Meer!",
+      "mourn": "Für {Name} brach ich ein Ruder aus der Ader im Stein. Meine kleine Schwester rudert jetzt nachts, ich spür jeden Schlag durch die Wange am Fels."
     }
   ],
   "heartpieces": [

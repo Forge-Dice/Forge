@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:mercy-heskett",
-      "why": "Mercy hat als Erste statt eines Schlafplatzes eine ganze Bank für eine Frau mit vier Reisetaschen bezahlt."
+      "why": "Mercy hat als Erste statt eines Schlafplatzes eine ganze Bank für eine Frau mit vier Reisetaschen bezahlt.",
+      "said": "{Name} hat damit so viel zu schaffen wie mein Kopfkissen. Noch ein Wort gegen sie und ich ruf den ganzen Saal zu Zeugen!"
     }
   ],
   "bonds": [
@@ -107,25 +108,31 @@
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Der Badedampf an Esthers kleinem Fenster zeigt ihr, für welche Nacht sie ein Bett frei halten muss."
+      "note": "Der Badedampf an Esthers kleinem Fenster zeigt ihr, für welche Nacht sie ein Bett frei halten muss.",
+      "said": "Mit {Name} hab ich wegen der Nächte eine Abmachung. Wenn das kleine Fenster beschlägt, wird’s Zeit, die Kissen aufzuschütteln."
     },
     {
       "to": "villager:bert-bickford",
       "kind": "family",
       "strength": 5,
-      "note": "Jede Nacht vor dem Einschlafen spielt ihr Mann ihr ein eigenes Lied. Sie sieht vorher nach, dass auch wirklich keine kommt."
+      "note": "Jede Nacht vor dem Einschlafen spielt ihr Mann ihr ein eigenes Lied. Sie sieht vorher nach, dass auch wirklich keine kommt.",
+      "said": "Mein Mann {Name} spielt mich abends mit einem eigenen Lied in den Schlaf. Wagt sich eine Ratte dazu, ist Schluss mit der Musik!",
+      "mourn": "{Name} hat mir abends ein Lied auf der Mundharmonika gespielt, nur für mich, hat mein Mann gesagt. Jetzt sitz ich hier und wart drauf, dass wenigstens eine Ratte kommt."
     },
     {
       "to": "villager:amelia-bickford",
       "kind": "family",
       "strength": 5,
-      "note": "Von der Tochter lernt sie, wer die Treppe bis zu den Betten hinaufgestiegen ist."
+      "note": "Von der Tochter lernt sie, wer die Treppe bis zu den Betten hinaufgestiegen ist.",
+      "said": "Wer da die Stufen zu den Betten raufstapft, sagt mir meine Tochter {Name}. Dafür reicht der ein Riss im Absatz.",
+      "mourn": "{Name} las mir an den Tritten auf der Treppe ab, wer oben lag. Jetzt muss ich die halbe Bude wachrütteln, was meine Tochter mit einem Blick erledigt hat."
     },
     {
       "to": "villager:agatha-clegg",
       "kind": "complicity",
       "strength": 4,
-      "note": "Meldet Clegg eine volle Baracke, bezieht sie das Gratisbett für den übelsten Ehemann und weiß schon, dass er beim Stiefelausziehen nicht aufwacht."
+      "note": "Meldet Clegg eine volle Baracke, bezieht sie das Gratisbett für den übelsten Ehemann und weiß schon, dass er beim Stiefelausziehen nicht aufwacht.",
+      "said": "Schickt {Name} mir einen aus der Baracke, bezieh ich das Bett ganz hinten. Wie fest da einer schläft, wissen wir zwei am besten."
     }
   ],
   "heartpieces": [

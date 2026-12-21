@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:thomasin-bettany",
-      "why": "Thomasin hat am ersten Abend die Hütte so lange offen gelassen, bis der allerletzte Jungvogel da war."
+      "why": "Thomasin hat am ersten Abend die Hütte so lange offen gelassen, bis der allerletzte Jungvogel da war.",
+      "said": "{Name} hat damit nichts zu tun, das weiß ich. Wenn einer für sie aussagen soll, geh ich mit, dann sind wir schon zu zweit."
     }
   ],
   "bonds": [
@@ -106,13 +107,16 @@
       "to": "villager:bess-dymond",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Hat ihren eigenen Mann auch am Bahnhof verloren. Will Bess mit einem Brief nach dem anderen bis zum nächsten Frühjahr halten."
+      "note": "Hat ihren eigenen Mann auch am Bahnhof verloren. Will Bess mit einem Brief nach dem anderen bis zum nächsten Frühjahr halten.",
+      "said": "{Name} und ich warten zu zweit, wir haben beide am Bahnhof den Mann verloren. Mit dem nächsten Brief tröst ich sie noch bis zum Frühjahr.",
+      "mourn": "{Name} und ich haben seit dem Unglück auf unsere Männer gewartet. Jetzt leg ich beim Briefeschreiben die freie Hand auf ihre Seite vom Tisch."
     },
     {
       "to": "villager:ben-blackett",
       "kind": "complicity",
       "strength": 3,
-      "note": "Ben bringt ihr die abgelösten Hülsen aus dem Schilf. Dafür gibt sie ihm die Ringe der ausgestorbenen Linien."
+      "note": "Ben bringt ihr die abgelösten Hülsen aus dem Schilf. Dafür gibt sie ihm die Ringe der ausgestorbenen Linien.",
+      "said": "{Name} bringt mir die kleinen Hülsen aus dem Schilf wieder. Was dafür in seiner Hand liegt, fehlt an keinem Vogel hier oben."
     }
   ],
   "heartpieces": [

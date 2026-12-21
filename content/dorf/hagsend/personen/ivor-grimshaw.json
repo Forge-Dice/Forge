@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:gwendolen-hodd",
-      "why": "Eine Handvoll zerschnittener Leinen würde reichen, Gwendolen die Fangerlaubnis zu nehmen. Ivor sammelt sie auf."
+      "why": "Eine Handvoll zerschnittener Leinen würde reichen, Gwendolen die Fangerlaubnis zu nehmen. Ivor sammelt sie auf.",
+      "said": "{Name} ist unschuldig. Wenn’s sein muss, sag ich das so laut, dass sämtliche Vögel vom Damm hochgehen."
     }
   ],
   "bonds": [
@@ -106,25 +107,32 @@
       "to": "villager:gwendolen-hodd",
       "kind": "love",
       "strength": 5,
-      "note": "Seit sie im Schilf seinen Hochzeitsruf mit einer echten Ente verwechselt hat, hofft er auf eine zweite Gelegenheit. Er hat sie noch nie gefragt."
+      "note": "Seit sie im Schilf seinen Hochzeitsruf mit einer echten Ente verwechselt hat, hofft er auf eine zweite Gelegenheit. Er hat sie noch nie gefragt.",
+      "said": "Ich möcht {Name} so gern fragen, ob sie mich heiratet. Das erste Mal im Schilf hat sie meinen Hochzeitsruf für eine Ente gehalten, und dann war der Mut weg.",
+      "mourn": "Ich war in {Name} verliebt und hab mich bloß getraut, es auf Entisch zu sagen. Jetzt krieg ich ihren Namen raus, ganz leis, und die Schere liegt noch da."
     },
     {
       "to": "villager:gideon-gawber",
       "kind": "complicity",
       "strength": 4,
-      "note": "Gab ihm die Karte zum Ablesen der Hütten. Gideon schnitt die Namen ab, ehe er den Rest dem Vogelmann zurückgab."
+      "note": "Gab ihm die Karte zum Ablesen der Hütten. Gideon schnitt die Namen ab, ehe er den Rest dem Vogelmann zurückgab.",
+      "said": "Beim Kartenlesen helf ich {Name} im Stichhaus. Wenn nachher ein Stück fehlt, hab ich wohl den falschen Vogel damit nisten lassen."
     },
     {
       "to": "villager:georgina-grimshaw",
       "kind": "family",
       "strength": 4,
-      "note": "Für seine Mutter kann er die Rufe aus dem Schilf noch im Schlaf übersetzen. Die beim Kartenspiel verschweigt er."
+      "note": "Für seine Mutter kann er die Rufe aus dem Schilf noch im Schlaf übersetzen. Die beim Kartenspiel verschweigt er.",
+      "said": "Meiner Mutter {Name} sag ich noch im Schlaf, wer im Schilf grad wen ruft. Beim Kartenspiel halt ich den Schnabel.",
+      "mourn": "Für Mutter {Name} hab ich die Rufe aus dem Schilf in Worte gefasst. Da draußen schreit seit Stunden einer nach ihr, aber das bin ich ja selber."
     },
     {
       "to": "villager:henrietta-grimshaw",
       "kind": "family",
       "strength": 5,
-      "note": "Legt der Tochter die frischesten Eier so hin, dass sie glaubt, sie hätte sie ganz allein entdeckt."
+      "note": "Legt der Tochter die frischesten Eier so hin, dass sie glaubt, sie hätte sie ganz allein entdeckt.",
+      "said": "Damit meine Tochter {Name} was zum Finden hat, leg ich die frischen Eier ganz vorn ins Gras. Ich kann so gut erstaunt pfeifen, sie merkt’s nie.",
+      "mourn": "{Name} hat die Eier gefunden, die ich ihr ins Gras gelegt hab. Meine Tochter war jedes Mal so stolz, heut hab ich eins selber heimgetragen und Rotz und Wasser geheult."
     }
   ],
   "heartpieces": [

@@ -83,7 +83,8 @@
   "protects": [
     {
       "who": "villager:prudence-crowle",
-      "why": "Seine Tochter stiehlt bei den Bahnleuten."
+      "why": "Seine Tochter stiehlt bei den Bahnleuten.",
+      "said": "Wer meiner Tochter {Name} was anhängen will, braucht einen langen Atem und eine volle Börse. Ich zahl den besseren Anwalt."
     }
   ],
   "temperament": "sly",
@@ -92,115 +93,139 @@
       "to": "villager:prudence-crowle",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Tochter."
+      "note": "Seine Tochter.",
+      "said": "Meine Tochter {Name} stopft mir jeden Sack, das hab ich ihr selber beigebracht. Beim ersten Loch hat sie schon mehr für den Faden verlangt, als der Sack wert war.",
+      "mourn": "Als {Name} das erste Loch stopfte, hab ich meiner Tochter einen Penny dafür gegeben. Jetzt kauft mir der ganze verdammte Mehlspeicher keinen Stich von ihr."
     },
     {
       "to": "villager:reuben-dunnage",
       "kind": "complicity",
       "strength": 4,
-      "note": "Hat ihn für Jonahs Strick bezahlt."
+      "note": "Hat ihn für Jonahs Strick bezahlt.",
+      "said": "Mit {Name} hab ich noch zu Zeiten meines Bruders abgerechnet. Was sein Wort damals wog, weiß keine zweite Waage im Dorf."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "owed",
       "strength": 3,
-      "note": "Sie schuldet ihm noch Gerede für drei Monate."
+      "note": "Sie schuldet ihm noch Gerede für drei Monate.",
+      "said": "Drei Monate Gerede aus der Schankstube schuldet mir {Name}. Bei dem Durst hier müsste sie mir längst die ganze Mühle voller Neuigkeiten kippen können.",
+      "mourn": "{Name} war mit drei Monaten Schankgerede im Rückstand. Die Gläser stehen noch da, aber die Hälfte vom Wert der Wirtschaft ist weg."
     },
     {
       "to": "villager:jasper-snaith",
       "kind": "owed",
       "strength": 5,
-      "note": "Besteht auf drei Wintern Pacht. Wasser sei auch Grund, bloß mit Aussicht."
+      "note": "Besteht auf drei Wintern Pacht. Wasser sei auch Grund, bloß mit Aussicht.",
+      "said": "Von {Name} krieg ich drei Winter Pacht. Wasser ist auch Grund, bloß mit Aussicht.",
+      "mourn": "Drei Winter Pacht hätte {Name} mir zahlen müssen, für zwei Fuß Wasser überm Feld. Wenn ich jetzt die Aale mitverpachte, krieg ich wenigstens die Zinsen raus."
     },
     {
       "to": "villager:lettice-gawber",
       "kind": "complicity",
       "strength": 5,
-      "note": "Sie führte ihn am Heidekraut vorbei bis zum festen Boden. Er hat die Mehlrechnung zu seiner eigenen am Damm genagelt."
+      "note": "Sie führte ihn am Heidekraut vorbei bis zum festen Boden. Er hat die Mehlrechnung zu seiner eigenen am Damm genagelt.",
+      "said": "Den festen Weg zum Damm lass ich mir von {Name} zeigen. Wo sie die Hand ins Mehl legt, rechne ich lieber selber nach."
     },
     {
       "to": "villager:georgina-grimshaw",
       "kind": "owed",
       "strength": 5,
-      "note": "Der Einsatz vom Kartentisch sichert ihm den Teichpfad. Wartet auf den ersten Donnerstag, an dem Georgina nicht antreten kann."
+      "note": "Der Einsatz vom Kartentisch sichert ihm den Teichpfad. Wartet auf den ersten Donnerstag, an dem Georgina nicht antreten kann.",
+      "said": "Beim Kartenspiel hab ich von {Name} den Pfad zum Ententeich gewonnen. Bleibt ihr Stuhl am Donnerstag leer, kassier ich Zoll.",
+      "mourn": "{Name} verlor am Kartentisch den Teichpfad an mich und saß jeden Donnerstag wieder da. Den ersten Zoll geb ich für einen gepolsterten Stuhl aus."
     },
     {
       "to": "villager:lawrence-jopling",
       "kind": "complicity",
       "strength": 3,
-      "note": "Zahlt für jedes gefüllte Glas, das zu einem roten Eintrag im Pachtbuch passt. Die Gläser stellt er für die Wägung vor die Schuldner hin."
+      "note": "Zahlt für jedes gefüllte Glas, das zu einem roten Eintrag im Pachtbuch passt. Die Gläser stellt er für die Wägung vor die Schuldner hin.",
+      "said": "Bei {Name} wieg ich die Gläser voll und leer. Welches Siegel wie viel wert ist, steht in keinem Buch, das ich aus der Hand geb."
     },
     {
       "to": "villager:levi-kibble",
       "kind": "complicity",
       "strength": 4,
-      "note": "Seit Kibble ihn samt Zeugen am falschen Abend losgeschickt hat, prüft er jede Abschrift am Kalender. Die Hälfte der Gänge ist in Mehl bezahlt, den Pfarrer auf Abwegen hat er umsonst dazugekriegt."
+      "note": "Seit Kibble ihn samt Zeugen am falschen Abend losgeschickt hat, prüft er jede Abschrift am Kalender. Die Hälfte der Gänge ist in Mehl bezahlt, den Pfarrer auf Abwegen hat er umsonst dazugekriegt.",
+      "said": "Die Gänge von {Name} bezahl ich zur Hälfte in Mehl. Bevor ich die andre Hälfte abwieg, will ich seine Tage mit meinem Kalender vergleichen."
     },
     {
       "to": "villager:silas-tredwell",
       "kind": "complicity",
       "strength": 5,
-      "note": "Am Ersten schickt er Tredwell einen leeren Mehlbeutel und kriegt darin die Namen der Kranken zurück, bei denen er sich mit dem Pfänden beeilen muss."
+      "note": "Am Ersten schickt er Tredwell einen leeren Mehlbeutel und kriegt darin die Namen der Kranken zurück, bei denen er sich mit dem Pfänden beeilen muss.",
+      "said": "Am Ersten schick ich {Name} einen leeren Mehlbeutel. Was der Doktor zurückschickt, ist leichter als ein Löffel Mehl und bringt mehr ein als der ganze Sack."
     },
     {
       "to": "villager:francis-chislett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Lässt Chislett beim Wiegen so nah ans Ohr, dass er die Wagenschmiere riecht. Der Mann darf den Wechsel selber ausfüllen, der weiß schon am Vorabend, welches Bett morgen fällig wird."
+      "note": "Lässt Chislett beim Wiegen so nah ans Ohr, dass er die Wagenschmiere riecht. Der Mann darf den Wechsel selber ausfüllen, der weiß schon am Vorabend, welches Bett morgen fällig wird.",
+      "said": "Beim Wiegen darf mir {Name} so nah ans Ohr, dass ich die Wagenschmiere riech. Der Gestank lohnt sich für uns beide."
     },
     {
       "to": "villager:phineas-nettleby",
       "kind": "complicity",
       "strength": 5,
-      "note": "Nettleby gönnt er den ersten Zuschlag auf die gepfändeten Schafe, sonst müsste er im Winter selber von Stube zu Stube gehen und unterm Tisch die Klauen zählen."
+      "note": "Nettleby gönnt er den ersten Zuschlag auf die gepfändeten Schafe, sonst müsste er im Winter selber von Stube zu Stube gehen und unterm Tisch die Klauen zählen.",
+      "said": "Bei den Schafen lass ich {Name} gern den Vortritt. Er zählt mir im Winter so manches Stück mit, das auf keiner Weide steht."
     },
     {
       "to": "villager:sybil-twigg",
       "kind": "complicity",
       "strength": 5,
-      "note": "Für Twiggs Lesestunde trägt er das Papier gern selber bis zur Schule. An dem falschen Absatz über den Brunnen lernen die Ratsherren gerade, wie man „großzügig“ buchstabiert."
+      "note": "Für Twiggs Lesestunde trägt er das Papier gern selber bis zur Schule. An dem falschen Absatz über den Brunnen lernen die Ratsherren gerade, wie man „großzügig“ buchstabiert.",
+      "said": "Für die Lesestunde bei {Name} trag ich das Papier selber zur Schule. An einem einzigen Absatz hab ich mehr Freude als an der ganzen Fibel."
     },
     {
       "to": "villager:morris-pilbeam",
       "kind": "complicity",
       "strength": 5,
-      "note": "Pilbeam kriegt das versprochene Stroh für zwei Matratzen. Wer die Schnitter mit einem Kreuz für die Sichel gleich den ganzen Lohn quittieren lässt, soll weich liegen."
+      "note": "Pilbeam kriegt das versprochene Stroh für zwei Matratzen. Wer die Schnitter mit einem Kreuz für die Sichel gleich den ganzen Lohn quittieren lässt, soll weich liegen.",
+      "said": "Zwei Matratzen voll Stroh hab ich {Name} zugesagt. Wer so schöne Kreuze zusammenbringt, soll auch weich liegen."
     },
     {
       "to": "villager:marian-mowbray",
       "kind": "owed",
       "strength": 5,
-      "note": "Seit dem Hagel schuldet ihm Mowbray die nächste Ernte samt Stroh. Die zehnte Garbe lässt er sich schon am Vorabend aufladen, ehe einer von ihren Schnittern bis zehn kommt."
+      "note": "Seit dem Hagel schuldet ihm Mowbray die nächste Ernte samt Stroh. Die zehnte Garbe lässt er sich schon am Vorabend aufladen, ehe einer von ihren Schnittern bis zehn kommt.",
+      "said": "Seit dem Hagel hab ich bei {Name} die nächste Ernte gut, bis zum letzten Halm. Die zehnte Garbe lad ich mir lieber schon am Vorabend auf.",
+      "mourn": "{Name} schuldete mir nach dem Hagel die nächste Ernte samt Stroh. Die Schnitter können ihren Kranz woanders binden, auch die Halme sind bezahlt."
     },
     {
       "to": "villager:sally-sproat",
       "kind": "complicity",
       "strength": 5,
-      "note": "Stellt Sproat am Ersten noch immer zwei Stühle hin und legt beim Platzwechsel das zweite Gewicht auf. Seit er weiß, wie gut sie einen schlafenden Mann reden lassen kann, sind beide Gewichte halb so schwer."
+      "note": "Stellt Sproat am Ersten noch immer zwei Stühle hin und legt beim Platzwechsel das zweite Gewicht auf. Seit er weiß, wie gut sie einen schlafenden Mann reden lassen kann, sind beide Gewichte halb so schwer.",
+      "said": "Wenn {Name} am Ersten zu mir kommt, stell ich zwei Stühle hin. Einen Platzwechsel lass ich mir schon ein zweites Gewicht kosten."
     },
     {
       "to": "villager:clara-dymond",
       "kind": "complicity",
       "strength": 4,
-      "note": "Über die Leerung des Briefkastens lässt er Dymond mit einem Kreidestrich entscheiden. Wo er selber um Aufschub bittet, schreibt er das Datum lieber mit Tinte hin."
+      "note": "Über die Leerung des Briefkastens lässt er Dymond mit einem Kreidestrich entscheiden. Wo er selber um Aufschub bittet, schreibt er das Datum lieber mit Tinte hin.",
+      "said": "{Name} kriegt von mir die Kreide fürs Brett am Briefkasten. Was mir an der Sache teuer werden könnt, schreib ich selber mit Tinte."
     },
     {
       "to": "villager:reynard-bettany",
       "kind": "complicity",
       "strength": 4,
-      "note": "Bettany hat den ersten Wochenlohn an der Hintertür gekriegt. Für den zweiten ließ Hamish ihn im Dunkeln über den neuen Steg zum Damm laufen, ehe er die eigenen Leute draufschickte."
+      "note": "Bettany hat den ersten Wochenlohn an der Hintertür gekriegt. Für den zweiten ließ Hamish ihn im Dunkeln über den neuen Steg zum Damm laufen, ehe er die eigenen Leute draufschickte.",
+      "said": "Mit {Name} hab ich zwei Wochenlöhne ausgehandelt. Vom ersten zum zweiten ist es grad so weit, wie der neue Steg lang ist."
     },
     {
       "to": "villager:hosea-vantry",
       "kind": "complicity",
       "strength": 3,
-      "note": "Zahlt Vantry für eine Beichte lieber ein Pfund mehr als Gall fürs Gerede. Bei Edith hat er den Pfarrer zweimal gefragt, ob ihr beim Reden auch wirklich die Nase trocken geblieben ist."
+      "note": "Zahlt Vantry für eine Beichte lieber ein Pfund mehr als Gall fürs Gerede. Bei Edith hat er den Pfarrer zweimal gefragt, ob ihr beim Reden auch wirklich die Nase trocken geblieben ist.",
+      "said": "Ein Wort von {Name} wiegt bei mir ein Pfund mehr als alles, was am Tresen geredet wird. Vorausgesetzt, dem Herrn Pfarrer bleibt die Nase trocken."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "complicity",
       "strength": 3,
-      "note": "Galls Gerede kauft er am liebsten, solange der Gast noch am Tresen steht. Dann kann er den Mann gleich selber fragen und sich dran freuen, wie gründlich die Wirtin eingeschenkt hat."
+      "note": "Galls Gerede kauft er am liebsten, solange der Gast noch am Tresen steht. Dann kann er den Mann gleich selber fragen und sich dran freuen, wie gründlich die Wirtin eingeschenkt hat.",
+      "said": "Mit {Name} verhandel ich am liebsten, solange der Gast noch am Tresen steht. Dann weiß ich gleich, wie viel Wasser dabei ist."
     }
   ],
   "heartpieces": [

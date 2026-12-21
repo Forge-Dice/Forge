@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:harriet-gawber",
-      "why": "Seine Mutter muss schon im Sommer an den Winter denken. Er will ihr wenigstens die Rechnungen abnehmen."
+      "why": "Seine Mutter muss schon im Sommer an den Winter denken. Er will ihr wenigstens die Rechnungen abnehmen.",
+      "said": "Die Schuld meiner Mutter {Name} ist leicht auszurechnen. Nichts, und dafür setz ich meinen Lohn ein."
     }
   ],
   "bonds": [
@@ -105,43 +106,57 @@
       "to": "villager:dorcas-blackett",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Dorcas schwieg über die Streikliste, als der Schirm aufsprang. Henry wird ihr weiter den Zins fürs Pfarrhaus zustecken, obwohl er ihr das Lötzinn verflucht."
+      "note": "Dorcas schwieg über die Streikliste, als der Schirm aufsprang. Henry wird ihr weiter den Zins fürs Pfarrhaus zustecken, obwohl er ihr das Lötzinn verflucht.",
+      "said": "{Name} hat den Mund gehalten, als mein Schirm aufsprang. Den Zins fürs Pfarrhaus zahl ich ihr weiter, das verfluchte Lötzinn zieh ich ab.",
+      "mourn": "Als der Schirm aufsprang, hat mir {Name} durch ihr Schweigen den Lohn gerettet. Die letzte Miete fürs Pfarrhaus zahl ich noch, dann ist Schluss."
     },
     {
       "to": "villager:gideon-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Der Vater war vor dem Damm einen Kopf größer als er. Seit er an der Mühle arbeitet, bückt er sich beim Grüßen."
+      "note": "Der Vater war vor dem Damm einen Kopf größer als er. Seit er an der Mühle arbeitet, bückt er sich beim Grüßen.",
+      "said": "Beim Gruß bück ich mich vor meinem Vater {Name}, seit ich für die Mühle arbeite. Vor dem Damm war er einen Kopf größer als ich.",
+      "mourn": "Mein Vater {Name} war früher einen Kopf größer als ich. Ich hab mich heut noch beim Grüßen gebückt, bis zur Schulter der leeren Jacke."
     },
     {
       "to": "villager:harriet-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Sie nimmt seine Münzen und bringt die Schüssel mit einer ordentlichen Portion zurück, auch wenn sie dafür selber später isst."
+      "note": "Sie nimmt seine Münzen und bringt die Schüssel mit einer ordentlichen Portion zurück, auch wenn sie dafür selber später isst.",
+      "said": "Unter die Schüssel leg ich meiner Mutter {Name} ein paar Münzen. Ich krieg eine volle Portion zurück, sie isst eben später.",
+      "mourn": "Meiner Mutter {Name} gab ich, was vom Lohn abfiel, dafür kam die Schüssel voll zurück. Die letzte Portion hab ich gewogen, ihre eigene war da schon mit drin."
     },
     {
       "to": "villager:lettice-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Den Weg der Schwester hat er morgens am zerdrückten Heidekraut erkannt. Er streute Torf auf die Spuren."
+      "note": "Den Weg der Schwester hat er morgens am zerdrückten Heidekraut erkannt. Er streute Torf auf die Spuren.",
+      "said": "Den Weg von meiner Schwester {Name} kenn ich am platten Heidekraut. Zwei Hände voll Torf drüber, keine Spur mehr.",
+      "mourn": "Wo meine Schwester {Name} durchs Heidekraut lief, hab ich die Spuren mit Torf zugedeckt. Jetzt würd ich für einen einzigen Abdruck den ganzen Sack auskippen."
     },
     {
       "to": "villager:kezia-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Trägt seiner Schwester die Ofentür auf den Boden, damit sie sie nach Neumond auch wiederfindet."
+      "note": "Trägt seiner Schwester die Ofentür auf den Boden, damit sie sie nach Neumond auch wiederfindet.",
+      "said": "Bei Neumond trag ich meiner Schwester {Name} die Ofentür auf den Boden. Eine Tür weniger, die sie am Morgen suchen muss.",
+      "mourn": "Jeden Neumond hab ich die Ofentür für meine Schwester {Name} auf den Boden geschleppt. Jetzt hängt sie wieder, die Stufen spar ich mir."
     },
     {
       "to": "villager:james-gawber",
       "kind": "family",
       "strength": 2,
-      "note": "Nimmt seinem Neffen die krummen Soden ab, die nach jeder Versammlung übrig bleiben."
+      "note": "Nimmt seinem Neffen die krummen Soden ab, die nach jeder Versammlung übrig bleiben.",
+      "said": "Was nach der Versammlung an krummen Soden liegen bleibt, kauf ich meinem Neffen {Name} ab. Zum halben Satz.",
+      "mourn": "Die krummen Soden von meinem Neffen {Name} hab ich nach seinen Reden eingesammelt. Für diesen Winter reicht’s, wenn ich den letzten Stapel nicht anrühr."
     },
     {
       "to": "villager:ivy-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Transportiert die Päckchen der Nichte im leeren Futterbeutel. Am Pfarrhaus hat er einen Nagel für die großen Wünsche."
+      "note": "Transportiert die Päckchen der Nichte im leeren Futterbeutel. Am Pfarrhaus hat er einen Nagel für die großen Wünsche.",
+      "said": "Die Päckchen meiner Nichte {Name} fahr ich im leeren Futterbeutel. Was zu schwer ist, kommt ans Pfarrhaus an den Nagel.",
+      "mourn": "Die Wünsche meiner Nichte {Name} hab ich bis zum Pfarrhaus getragen. Ein leerer Beutel spart mir einen Umweg, sonst nichts."
     }
   ],
   "heartpieces": [

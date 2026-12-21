@@ -106,7 +106,8 @@
   "protects": [
     {
       "who": "villager:oswin-gedge",
-      "why": "Gedge kennt die Grenze zwischen Fundsachen und Ladenbestand. Er setzt sie jeden Sonnabend neu fest, wenn sie zu wenig verdient."
+      "why": "Gedge kennt die Grenze zwischen Fundsachen und Ladenbestand. Er setzt sie jeden Sonnabend neu fest, wenn sie zu wenig verdient.",
+      "said": "{Name} ist über jeden Verdacht erhaben. Darf ich Tee nachschenken, bis der Name wieder aus dem Buch gestrichen ist?"
     }
   ],
   "bonds": [
@@ -114,13 +115,16 @@
       "to": "villager:amelia-bickford",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Amelia weist die Eiligsten zum Kiosk. Einen Topf mit Sprung durfte sie als Waschschüssel behalten."
+      "note": "Amelia weist die Eiligsten zum Kiosk. Einen Topf mit Sprung durfte sie als Waschschüssel behalten.",
+      "said": "Darf ich mal verraten, wer mir die eilige Kundschaft an den Kiosk schickt? {Name} hat dafür sogar einen eigenen Waschtopf von mir bekommen, mit einem winzigen Sprung.",
+      "mourn": "{Name} schickte mir die Leute, die es eilig hatten, gleich an den Kiosk. Jetzt laufen sie bis zum nächsten Busch und das Mädchen hat mir nicht mal den Waschtopf dagelassen."
     },
     {
       "to": "villager:oswin-gedge",
       "kind": "complicity",
       "strength": 4,
-      "note": "Versteckt seine Suchquittungen im Stapel der Nachtgeschirre. Er nimmt dafür jedes Stück mit abgebrochenem Henkel als Verlust auf."
+      "note": "Versteckt seine Suchquittungen im Stapel der Nachtgeschirre. Er nimmt dafür jedes Stück mit abgebrochenem Henkel als Verlust auf.",
+      "said": "Für {Name} hab ich sogar im höchsten Stapel Platz für ein bisschen Papier. Darf’s klappern oder lesen wir lieber nur die oberste Quittung?"
     }
   ],
   "heartpieces": [

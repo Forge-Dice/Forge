@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:hubert-kilvert",
-      "why": "Hubert darf im leeren Schulzimmer die Briefe an den Pfarrer schreiben. Solange Unterricht gemeldet ist, bleibt ihnen das Pförtnerhaus."
+      "why": "Hubert darf im leeren Schulzimmer die Briefe an den Pfarrer schreiben. Solange Unterricht gemeldet ist, bleibt ihnen das Pförtnerhaus.",
+      "said": "Mein Sohn {Name} kommt als Schuldiger nicht in Frage. Die Pforte für Beschwerden ist geschlossen, meine Aussage gilt auch schriftlich."
     }
   ],
   "bonds": [
@@ -107,37 +108,46 @@
       "to": "villager:cuthbert-marl",
       "kind": "complicity",
       "strength": 3,
-      "note": "Marl kennt die Stellen unter den Gräbern, an denen noch trockener Stein liegt. Den Anteil fordert er nach Wagenlasten ein."
+      "note": "Marl kennt die Stellen unter den Gräbern, an denen noch trockener Stein liegt. Den Anteil fordert er nach Wagenlasten ein.",
+      "said": "{Name} ist im Kreuzgang für den trockenen Stein zuständig. Sein Anteil bemisst sich nach Fuhren, über das Woher herrscht Stillschweigen."
     },
     {
       "to": "villager:reuben-dunnage",
       "kind": "feud",
       "strength": 4,
-      "note": "Der Wachtmeister hat einmal alle Gäste einzeln vorsingen lassen und einen an der rauen Stimme wiedererkannt."
+      "note": "Der Wachtmeister hat einmal alle Gäste einzeln vorsingen lassen und einen an der rauen Stimme wiedererkannt.",
+      "said": "Wegen {Name} muss ich jeden Gast erst vorsingen lassen, ehe er ein Zimmer kriegt. Der Wachtmeister hat mir einen an der rauen Stimme wiedererkannt."
     },
     {
       "to": "villager:louisa-kilvert",
       "kind": "family",
       "strength": 2,
-      "note": "Seine Frau hat ihm für jeden Riegel ein Namensschild versprochen. Seit Wochen wartet er darauf, dass sie die Messingbuchstaben einzeln zurückbringt."
+      "note": "Seine Frau hat ihm für jeden Riegel ein Namensschild versprochen. Seit Wochen wartet er darauf, dass sie die Messingbuchstaben einzeln zurückbringt.",
+      "said": "Ein Schild an jeden Riegel hat mir meine Frau {Name} versprochen. Auf die Buchstaben aus Messing warte ich schon seit Wochen.",
+      "mourn": "Meine Frau {Name} wollte mir die Riegel beschriften, die Lettern kamen einzeln zurück. Für ihren eigenen Namen fehlt mir noch die Hälfte."
     },
     {
       "to": "villager:jane-kilvert",
       "kind": "family",
       "strength": 4,
-      "note": "Bei der Belegung der Zellen hat er auf die Schrift der Tochter vertraut. Ihre echten Namen findet er im Saum der Hosen an der Wand."
+      "note": "Bei der Belegung der Zellen hat er auf die Schrift der Tochter vertraut. Ihre echten Namen findet er im Saum der Hosen an der Wand.",
+      "said": "Die Zellen beschriftet meine Tochter {Name} für mich. Für die richtige Schreibweise halt ich mich an den Hosensaum ihrer Herren an der Wand.",
+      "mourn": "Bei der Zimmervergabe hab ich mich auf die Schrift meiner Tochter {Name} verlassen. Für jedes neue Schild zahl ich jetzt dem Maler eine Nacht in der ersten Zelle."
     },
     {
       "to": "villager:hubert-kilvert",
       "kind": "family",
       "strength": 5,
-      "note": "Hat dem Jungen den Schlüssel zum alten Schulzimmer überlassen. Die Lehrerbriefe legt er morgens unter die Tür."
+      "note": "Hat dem Jungen den Schlüssel zum alten Schulzimmer überlassen. Die Lehrerbriefe legt er morgens unter die Tür.",
+      "said": "Schulzimmer belegt, den Schlüssel hat mein Sohn {Name}. Die Briefe der Lehrer schieb ich ihm morgens unter der Tür durch.",
+      "mourn": "Mein Sohn {Name} hatte den einzigen Schlüssel zum Schulzimmer. Die Briefe, die ich ihm unterschob, kosten mich jetzt eine neue Tür, der Spalt ist voll."
     },
     {
       "to": "villager:martin-prowse",
       "kind": "complicity",
       "strength": 5,
-      "note": "Bei der ersten Fuhre saß er neben Martin Prowse auf der Grabplatte. Für die zweite genügte ihm Martins Unterschrift, den Abt hatte er schon aus dem Buch gestrichen."
+      "note": "Bei der ersten Fuhre saß er neben Martin Prowse auf der Grabplatte. Für die zweite genügte ihm Martins Unterschrift, den Abt hatte er schon aus dem Buch gestrichen.",
+      "said": "Erste Fuhre mit {Name} zusammen auf einer Platte, zweite nur gegen Unterschrift. Wer da aus dem Buch zu nehmen war, ist schon erledigt."
     }
   ],
   "heartpieces": [

@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:ivor-grimshaw",
-      "why": "Vater muss die Enten montags nur vom Frühstück abholen. Sie hält den Korb fest, bis die letzte drin ist."
+      "why": "Vater muss die Enten montags nur vom Frühstück abholen. Sie hält den Korb fest, bis die letzte drin ist.",
+      "said": "Mein Papa {Name} hat gar nichts angestellt. Wenn doch, dann war ich das und Papa darf heim."
     }
   ],
   "bonds": [
@@ -107,19 +108,25 @@
       "to": "villager:alfie-chislett",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Alfie zeigt ihr jeden Sonntag, wie die Frösche aus dem Ei kommen. Für die Enten haben sie einen trockeneren Startplatz vereinbart."
+      "note": "Alfie zeigt ihr jeden Sonntag, wie die Frösche aus dem Ei kommen. Für die Enten haben sie einen trockeneren Startplatz vereinbart.",
+      "said": "Sonntags zeigt mir {Name} im Schilf die kleinen Frösche, wenn sie aus dem Ei flutschen. Für meine Enten haben wir was Trockeneres ausgemacht, gleich hier vorm Haus.",
+      "mourn": "{Name} hat mir sonntags die Frösche gezeigt, da durfte keine Ente dazwischen. Die allerkleinste nehm ich jetzt doch mit, ganz allein geh ich nicht."
     },
     {
       "to": "villager:georgina-grimshaw",
       "kind": "family",
       "strength": 5,
-      "note": "Großmutter hat ihr versprochen, dass sie den ersten eigenen Entenzug einmal über den trockenen Pfad führen darf."
+      "note": "Großmutter hat ihr versprochen, dass sie den ersten eigenen Entenzug einmal über den trockenen Pfad führen darf.",
+      "said": "Auf den trockenen Pfad darf keiner von meinen Enten, bis ich alle zusammen hab. Dann geh ich vorn, Großmutter {Name} hat’s versprochen.",
+      "mourn": "Großmutter {Name} hat mir den trockenen Weg für meine erste Entenreihe versprochen. Scht, sie hat nicht gesagt, dass wir bloß einmal dürfen."
     },
     {
       "to": "villager:ivor-grimshaw",
       "kind": "family",
       "strength": 5,
-      "note": "Der Vater kann die Vögel schon vor dem Ausschlüpfen am Piepsen erkennen. Das muss am Zylinder jetzt auch gelingen."
+      "note": "Der Vater kann die Vögel schon vor dem Ausschlüpfen am Piepsen erkennen. Das muss am Zylinder jetzt auch gelingen.",
+      "said": "Meinem Papa {Name} reicht ein Pieps, dann weiß er schon vorm Ausschlüpfen, wer drin ist. Das muss doch auch bei einem Hut gehn.",
+      "mourn": "Papa {Name} kannte am Piepsen jedes Küken schon im Ei. Das ganz kleine hat noch keinen Namen, ich wollt ihn doch von Papa wissen."
     }
   ],
   "heartpieces": [

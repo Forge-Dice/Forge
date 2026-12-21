@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:josiah-jopling",
-      "why": "Vater hat beim Pfarrer für die verschwundenen Sträuße den letzten Frost verantwortlich gemacht und die Beete noch einmal bestellt."
+      "why": "Vater hat beim Pfarrer für die verschwundenen Sträuße den letzten Frost verantwortlich gemacht und die Beete noch einmal bestellt.",
+      "said": "Mein Vater {Name} hat damit nichts zu tun. Der bleibt in seinem Garten, bitte."
     }
   ],
   "bonds": [
@@ -106,31 +107,40 @@
       "to": "villager:septimus-pettifer",
       "kind": "feud",
       "strength": 4,
-      "note": "Pettifer hat beim letzten Kuss dem Leichenwagen laut einen schönen Flug gewünscht. Jetzt schaut jeder auf ihre Hände."
+      "note": "Pettifer hat beim letzten Kuss dem Leichenwagen laut einen schönen Flug gewünscht. Jetzt schaut jeder auf ihre Hände.",
+      "said": "Seit {Name} meinen Kränzen vor allen Leuten einen schönen Flug gewünscht hat, starrt mir jeder auf die Hände. Der soll erst mal selber ordentlich zupacken!"
     },
     {
       "to": "villager:josiah-jopling",
       "kind": "family",
       "strength": 5,
-      "note": "Hat beim Vater gelernt, welche Knospen einen langen Weg vertragen. Auf den Karren legt sie die ganz robusten."
+      "note": "Hat beim Vater gelernt, welche Knospen einen langen Weg vertragen. Auf den Karren legt sie die ganz robusten.",
+      "said": "Von meinem Vater {Name} weiß ich, welche Knospen die Fahrt aushalten. Die kommen auf den Karren, und zwar obenauf!",
+      "mourn": "Vater {Name} hat mir die harten Knospen für den Karren gezeigt. Jetzt drück ich an jeder zweimal rum, bis sie hin ist."
     },
     {
       "to": "villager:hannah-jopling",
       "kind": "family",
       "strength": 4,
-      "note": "Sortiert der Mutter vorm Abendessen die Blüten vor. Sie erkennt den Todesstrauß noch am Duft."
+      "note": "Sortiert der Mutter vorm Abendessen die Blüten vor. Sie erkennt den Todesstrauß noch am Duft.",
+      "said": "Mutter {Name} kriegt die Blüten von mir vorm Abendessen sortiert. Anfassen muss sie keine, die riecht schon, welcher Strauß welcher ist.",
+      "mourn": "Meiner Mutter {Name} hab ich die Blüten vor dem Essen hingelegt. Die hätte mir mit geschlossenen Augen gesagt, wozu der verfluchte Strauß hier gut ist."
     },
     {
       "to": "villager:lydia-jopling",
       "kind": "family",
       "strength": 4,
-      "note": "Lydias Kundinnen glauben, die Rosen seien frisch gepflückt. Über die erste Reise verliert Isabel in der Badestube kein Wort."
+      "note": "Lydias Kundinnen glauben, die Rosen seien frisch gepflückt. Über die erste Reise verliert Isabel in der Badestube kein Wort.",
+      "said": "Meine Schwester {Name} kauft mir Rosen für die Badestube ab. Die Kundschaft soll dran riechen, bitte, und nicht fragen, wo die schon waren.",
+      "mourn": "{Name} nahm mir die Rosen nach der zweiten Fahrt noch für die Badestube ab. Und jetzt meint eine Kundin von meiner Schwester, die wären nicht frisch!"
     },
     {
       "to": "villager:lawrence-jopling",
       "kind": "family",
       "strength": 2,
-      "note": "Sie nennt jeden Egel nach einem Gläubiger ihres Bruders. Zwei Namen braucht sie schon doppelt."
+      "note": "Sie nennt jeden Egel nach einem Gläubiger ihres Bruders. Zwei Namen braucht sie schon doppelt.",
+      "said": "Jeder Egel heißt nach einem Gläubiger von meinem Bruder {Name}. Zwei Namen brauch ich schon doppelt, so weit ist es mit ihm.",
+      "mourn": "Den Egeln von {Name} hab ich die Namen seiner Gläubiger gegeben. Jetzt soll ich meines Bruders Rechnung bezahlen und die Kerle sitzen schon wieder im Glas."
     }
   ],
   "heartpieces": [

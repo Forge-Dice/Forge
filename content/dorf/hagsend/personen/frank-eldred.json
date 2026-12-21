@@ -125,7 +125,8 @@
   "protects": [
     {
       "who": "villager:daniel-eldred",
-      "why": "Wenn Daniel den Mund hält, sind die Säcke mit dem Feuer fort. Frank hat ihm die erste Nacht am Zuber die Hand gereicht."
+      "why": "Wenn Daniel den Mund hält, sind die Säcke mit dem Feuer fort. Frank hat ihm die erste Nacht am Zuber die Hand gereicht.",
+      "said": "Für alles, was mein Bruder {Name} hier anfasst, bin ich haftbar. Bei ihm ist nichts zu holen, außer einer Absage."
     }
   ],
   "bonds": [
@@ -133,25 +134,32 @@
       "to": "villager:edwin-blackett",
       "kind": "complicity",
       "strength": 4,
-      "note": "Brauchte Edwins Plombe bis zum Morgen. Hat sie zurückgegeben, noch ehe der erste gefüllte Sack zur Darre kam."
+      "note": "Brauchte Edwins Plombe bis zum Morgen. Hat sie zurückgegeben, noch ehe der erste gefüllte Sack zur Darre kam.",
+      "said": "Eine Nacht Leihfrist bei {Name}, Rückgabe vor dem ersten vollen Sack. Wie oft ich das Siegel in der Zeit brauch, ändert am Preis nichts."
     },
     {
       "to": "villager:annie-eldred",
       "kind": "family",
       "strength": 3,
-      "note": "Mutter hat ihn am Feiertag zweimal zum Essen gerufen. Er gibt ihr die neuen Kessel nur zum Einkaufspreis."
+      "note": "Mutter hat ihn am Feiertag zweimal zum Essen gerufen. Er gibt ihr die neuen Kessel nur zum Einkaufspreis.",
+      "said": "Im Waschhaus kriegt meine Mutter {Name} jeden Kessel zum Einkaufspreis. Die hat mich am Feiertag zweimal zum Essen rufen müssen, dafür noch Zuschlag nehmen wär ungehörig.",
+      "mourn": "Für {Name} hab ich neue Kessel ohne Aufschlag beschafft. Meine Mutter rief mich zweimal zu Tisch, beim ersten Ruf hab ich den Feiertag noch ausgenutzt."
     },
     {
       "to": "villager:eliza-eldred",
       "kind": "family",
       "strength": 2,
-      "note": "Zahlt seiner Schwester die Miete. Den Morgen, an dem sie einmal nicht kassiert, fürchtet er mehr als die Wache."
+      "note": "Zahlt seiner Schwester die Miete. Den Morgen, an dem sie einmal nicht kassiert, fürchtet er mehr als die Wache.",
+      "said": "Die Miete für meine Schwester {Name} zahl ich selber. Wenn sie morgens zum Kassieren kommt, atme ich auf, so billig komm ich sonst nicht weg.",
+      "mourn": "{Name} hat ihre Miete jeden Monat bei mir geholt. Was mir meine Schwester jetzt spart, hab ich am ersten Morgen fürs Schloss an der Tür ausgegeben."
     },
     {
       "to": "villager:daniel-eldred",
       "kind": "family",
       "strength": 5,
-      "note": "Ließ für den kleinen Bruder das alte Siegel aus der Werkstatt kommen. Die Rechnung hat er ins Ofenloch gesteckt."
+      "note": "Ließ für den kleinen Bruder das alte Siegel aus der Werkstatt kommen. Die Rechnung hat er ins Ofenloch gesteckt.",
+      "said": "Meinem kleinen Bruder {Name} besorg ich das alte Siegel aus der Werkstatt zum Heizwert der Rechnung. Einmal ins Ofenloch damit und gut.",
+      "mourn": "Für meinen Bruder {Name} ließ ich das alte Siegel kommen und hab die Rechnung verbrannt. Hätt ich sie noch, könnt ich ihm wenigstens die Auslage anrechnen."
     }
   ],
   "heartpieces": [

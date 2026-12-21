@@ -101,7 +101,8 @@
   "protects": [
     {
       "who": "villager:horace-harbottle",
-      "why": "Vater stellt seit Mutters Tod drei Tassen an den Ofen. Ihm die dritte wegzunehmen kommt für Kate dem Stehlen gleich."
+      "why": "Vater stellt seit Mutters Tod drei Tassen an den Ofen. Ihm die dritte wegzunehmen kommt für Kate dem Stehlen gleich.",
+      "said": "Raus mit dem Namen von Vater {Name}! Soll sich einer über die Arbeit beschweren, die ist auf meinem Mist gewachsen."
     }
   ],
   "bonds": [
@@ -109,25 +110,32 @@
       "to": "villager:thomasin-bettany",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Ist nie zur Messe gegangen. Hat Thomasin aber beim Heimweg einen zweiten Pfad gezeigt, damit wenigstens die Alteingesessenen den Pfarrer in Ruhe lassen."
+      "note": "Ist nie zur Messe gegangen. Hat Thomasin aber beim Heimweg einen zweiten Pfad gezeigt, damit wenigstens die Alteingesessenen den Pfarrer in Ruhe lassen.",
+      "said": "Zur Messe geh ich nicht, aber {Name} kennt von mir einen zweiten Heimweg. Da lässt das Kirchspiel wenigstens den Pfarrer in Ruhe.",
+      "mourn": "{Name} hab ich die Abzweigung für den Rückweg gezeigt. Jetzt soll mir einer kommen und die Spur zutreten, die bleibt!"
     },
     {
       "to": "villager:basil-ainger",
       "kind": "complicity",
       "strength": 3,
-      "note": "Der Prüfer bezahlte den Aushub für die Suche nach tragfähigem Grund. Kate lieferte ihm genau eine Schubkarre und einen geraden Rücken fürs Amt."
+      "note": "Der Prüfer bezahlte den Aushub für die Suche nach tragfähigem Grund. Kate lieferte ihm genau eine Schubkarre und einen geraden Rücken fürs Amt.",
+      "said": "Aufladen, vorfahren, Rücken gerade, so will’s {Name} fürs Amt. Was wirklich in der Karre liegt, rechnen wir hinterher ab."
     },
     {
       "to": "villager:horace-harbottle",
       "kind": "family",
       "strength": 5,
-      "note": "Der Vater kann am Klopfen hören, ob sie den Lehm mit dem Fuß oder der Faust durchgearbeitet hat. Für seinen Krug nimmt sie die Faust."
+      "note": "Der Vater kann am Klopfen hören, ob sie den Lehm mit dem Fuß oder der Faust durchgearbeitet hat. Für seinen Krug nimmt sie die Faust.",
+      "said": "Für den Krug von Vater {Name} stampf ich den Lehm mit der Faust. Nehm ich den Fuß, hört er’s beim ersten Klopfen.",
+      "mourn": "Mein Vater {Name} hat am Klang erkannt, ob ich den Lehm mit der Faust gestampft hatte. Ich könnt den ganzen verfluchten Krug zerdeppern, der sagt mir’s nicht mehr."
     },
     {
       "to": "villager:lionel-harbottle",
       "kind": "family",
       "strength": 3,
-      "note": "Ihr Bruder kennt die Länge der Bretter unter dem Lehm. Seine Päckchen schickt sie ihm bis zum Hof, damit er nicht selber in der Grube sucht."
+      "note": "Ihr Bruder kennt die Länge der Bretter unter dem Lehm. Seine Päckchen schickt sie ihm bis zum Hof, damit er nicht selber in der Grube sucht.",
+      "said": "Mein Bruder {Name} kriegt die Päckchen bis auf den Hof gebracht. Der kennt die Länge der Bretter unterm Lehm schon genau genug, in die Grube kommt er mir nicht.",
+      "mourn": "Jedes Päckchen für meinen Bruder {Name} hab ich bis auf den Hof geschleppt. Jetzt würd ich ihn selber zur Grube runterholen, wenn er nur noch einmal käme."
     }
   ],
   "heartpieces": [

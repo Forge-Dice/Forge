@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:constance-chislett",
-      "why": "Seine Mutter hat ihm die ganze Nacht den Kopf gehalten, als er nach dem ersten Knicks nicht mehr hochkam."
+      "why": "Seine Mutter hat ihm die ganze Nacht den Kopf gehalten, als er nach dem ersten Knicks nicht mehr hochkam.",
+      "said": "Meine Mutter {Name} trifft nicht die geringste Schuld. Nicht um Haaresbreite."
     }
   ],
   "bonds": [
@@ -107,31 +108,40 @@
       "to": "villager:cuthbert-marl",
       "kind": "complicity",
       "strength": 4,
-      "note": "Marl lässt ihn jeden Freitag eintragen, wer jetzt mit dem eigenen Bart verhext werden soll."
+      "note": "Marl lässt ihn jeden Freitag eintragen, wer jetzt mit dem eigenen Bart verhext werden soll.",
+      "said": "Bei {Name} darf ich freitags eine Zeile nachtragen. Für den Namen ist Platz genug, bloß die Haare kleben immer dran."
     },
     {
       "to": "villager:constance-chislett",
       "kind": "family",
       "strength": 5,
-      "note": "Von seiner Mutter hat er den Schemel, den er bei den Pferden benutzt. Sie hat ihm die Höhe am Knie abgelesen."
+      "note": "Von seiner Mutter hat er den Schemel, den er bei den Pferden benutzt. Sie hat ihm die Höhe am Knie abgelesen.",
+      "said": "Den Schemel für die Schur hat meine Mutter {Name} mir ans Knie gehalten. Auf ein Haar die richtige Höhe.",
+      "mourn": "{Name} hatte als Maß für den Schemel nur mein Knie genommen. Meine Mutter hat besser gemessen als der Schreiner, der einen Fuß nachsetzen musste."
     },
     {
       "to": "villager:francis-chislett",
       "kind": "family",
       "strength": 2,
-      "note": "Die Mähne von Vaters Gespann schneidet er zum halben Preis. Die zweite Hälfte behält er in Haaren."
+      "note": "Die Mähne von Vaters Gespann schneidet er zum halben Preis. Die zweite Hälfte behält er in Haaren.",
+      "said": "Beim Gespann von Vater {Name} nehm ich den halben Scherlohn. Genau genommen den ganzen, die Hälfte in Haar.",
+      "mourn": "{Name} hat für sein Gespann die Hälfte in Mähnen bezahlt. Mein Vater ließ sie vorm Scheren immer noch eine Woche wachsen, das rechnete sich."
     },
     {
       "to": "villager:dinah-chislett",
       "kind": "family",
       "strength": 4,
-      "note": "Behält für die Schwester einen Sack Pferdehaar zurück, falls die Bettfedern ausgehen."
+      "note": "Behält für die Schwester einen Sack Pferdehaar zurück, falls die Bettfedern ausgehen.",
+      "said": "Einen Sack Pferdehaar halt ich für meine Schwester {Name} zurück. Knapp einen, falls die Bettfedern ausgehen.",
+      "mourn": "Für meine Schwester {Name} hab ich immer einen Sack voll Haar beiseitegestellt. Seit sie fehlt, stimmt zum ersten Mal das Gewicht beim Verkauf."
     },
     {
       "to": "villager:alfie-chislett",
       "kind": "family",
       "strength": 3,
-      "note": "Hat dem kleinen Bruder aus der abgeschnittenen Mähne Siegerquasten gebunden."
+      "note": "Hat dem kleinen Bruder aus der abgeschnittenen Mähne Siegerquasten gebunden.",
+      "said": "Mein kleiner Bruder {Name} kriegt die Quasten für seine Sieger aus der längsten Mähne. Eine Handbreit reicht für drei Frösche.",
+      "mourn": "Drei Quasten aus einer Mähne hab ich meinem kleinen Bruder {Name} für seine Sieger gebunden. Er hat nachgemessen, ein Frosch durfte keinen Vorteil haben."
     }
   ],
   "heartpieces": [

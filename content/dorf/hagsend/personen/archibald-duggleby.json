@@ -96,7 +96,8 @@
   "protects": [
     {
       "who": "villager:francis-chislett",
-      "why": "Francis hat beim Kauf der alten Buchsen sogar das Kirchensiegel mit abgerieben. Ein Wort gegen ihn, und beide verlieren die Werkstattaufträge."
+      "why": "Francis hat beim Kauf der alten Buchsen sogar das Kirchensiegel mit abgerieben. Ein Wort gegen ihn, und beide verlieren die Werkstattaufträge.",
+      "said": "Für {Name} bürg ich mit meiner Werkstatt. Einschließlich Werkzeug."
     }
   ],
   "bonds": [
@@ -104,13 +105,15 @@
       "to": "villager:francis-chislett",
       "kind": "complicity",
       "strength": 3,
-      "note": "Francis kauft ihm die alten Buchsen ab. Für die schmale Radspur am Pfandhaus schleift er ihm sogar die Zeichen weg."
+      "note": "Francis kauft ihm die alten Buchsen ab. Für die schmale Radspur am Pfandhaus schleift er ihm sogar die Zeichen weg.",
+      "said": "Für {Name} pass ich die Radbuchsen ein. Die sieht er sich vor dem Schleifen an, sonst keiner."
     },
     {
       "to": "villager:septimus-pettifer",
       "kind": "feud",
       "strength": 4,
-      "note": "Pettifer hat mit zwei Schubkarren vorgeführt, wie schmal ein ordentlicher Trauerzug sein könnte. Die Herren vom Kirchspiel hörten zu."
+      "note": "Pettifer hat mit zwei Schubkarren vorgeführt, wie schmal ein ordentlicher Trauerzug sein könnte. Die Herren vom Kirchspiel hörten zu.",
+      "said": "{Name} macht mir die Kundschaft abspenstig. Zwei Schubkarren schiebt er dem Kirchspiel vor und nennt das einen ordentlichen Zug."
     }
   ],
   "heartpieces": [

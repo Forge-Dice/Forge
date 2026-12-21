@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:jasper-snaith",
-      "why": "Er hat ihr den Ring überlassen, als ihr am Notartisch die Hände zitterten. Für seine Hütte hat sie auf dem Plan schon einen Garten ausgemalt."
+      "why": "Er hat ihr den Ring überlassen, als ihr am Notartisch die Hände zitterten. Für seine Hütte hat sie auf dem Plan schon einen Garten ausgemalt.",
+      "said": "Bei {Name} find ich keinen Makel, auch mit dem besten Vergrößerungsglas nicht. Das geb ich jedem Herrn vom Gericht schriftlich."
     }
   ],
   "bonds": [
@@ -106,37 +107,48 @@
       "to": "villager:jasper-snaith",
       "kind": "complicity",
       "strength": 5,
-      "note": "Sie darf das Wappen aus dem Aal abdrücken. Dafür soll nach der Erbschaft das Ufer des überschwemmten Stichs dem Fischer gehören."
+      "note": "Sie darf das Wappen aus dem Aal abdrücken. Dafür soll nach der Erbschaft das Ufer des überschwemmten Stichs dem Fischer gehören.",
+      "said": "Ein entzückend kleines Wappen hat {Name} mir gezeigt. Über die Größe von seinem Stück Ufer verhandeln wir zwei noch."
     },
     {
       "to": "villager:ellen-forster",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Ellen hat ihr gezeigt, wie man den Fleck vom alten Familienbild auf die eigene Haut überträgt. Über die falsche Seite schweigt sie."
+      "note": "Ellen hat ihr gezeigt, wie man den Fleck vom alten Familienbild auf die eigene Haut überträgt. Über die falsche Seite schweigt sie.",
+      "said": "Wie man so ein winziges Mal vom Familienbild auf die Haut bringt, weiß ich von {Name}. Über links und rechts sind wir uns einig, das bleibt unter uns.",
+      "mourn": "{Name} brachte mir bei, den Fleck auf dem Familienbild nachzumalen. Was das Mal auf der falschen Seite wert ist, kann jetzt nur noch ich beurteilen."
     },
     {
       "to": "villager:josiah-jopling",
       "kind": "family",
       "strength": 4,
-      "note": "Hat vor Josiahs Tür das braune Mal so gut abgeschrubbt, dass ein weißer Fleck blieb. Sie möchte ihm den Garten am Gut geben."
+      "note": "Hat vor Josiahs Tür das braune Mal so gut abgeschrubbt, dass ein weißer Fleck blieb. Sie möchte ihm den Garten am Gut geben.",
+      "said": "Vor der Tür von Vater {Name} wasch ich mich so gründlich, dass ein weißer Fleck bleibt. Ihm möcht ich einmal den Garten vom Gut schenken.",
+      "mourn": "Bei Vater {Name} hab ich mir das Ohr weiß gerieben, ehe ich mich hineingetraut hab. Den schönsten Garten am Gut hätt ich für ihn herausgehandelt, wenn ich schneller gewesen wär."
     },
     {
       "to": "villager:hannah-jopling",
       "kind": "family",
       "strength": 3,
-      "note": "Vor der Mutter wagt sie die Trauer um den angeblichen Vater nie länger als drei Atemzüge."
+      "note": "Vor der Mutter wagt sie die Trauer um den angeblichen Vater nie länger als drei Atemzüge.",
+      "said": "Meine Mutter {Name} braucht nur eine Braue zu heben, dann ist es mit dem Weinen um den Herrn Papa vorbei. Drei Atemzüge gönnt sie mir.",
+      "mourn": "Meine Mutter {Name} hat mir zum Weinen drei Atemzüge gelassen, dann kam der Waschlappen. Ich bin bei zwölf und die Schminke darf meinetwegen bis zum Kinn laufen."
     },
     {
       "to": "villager:lawrence-jopling",
       "kind": "family",
       "strength": 3,
-      "note": "Hat ihrem Bruder das Mal fürs Erbe angeboten. Er fragte nur, ob die Farbe in Essig hält."
+      "note": "Hat ihrem Bruder das Mal fürs Erbe angeboten. Er fragte nur, ob die Farbe in Essig hält.",
+      "said": "Meinem Bruder {Name} biet ich das feinste Braun für ein Erbmal an und das Einzige, was ihn interessiert, ist, ob’s in Essig hält.",
+      "mourn": "Beim schönsten Erbmal, das ich je angeboten hab, fragte mein Bruder {Name} bloß nach der Haltbarkeit in Essig. Ich hab die Farbe aufgehoben, in der Familie braucht man so was wieder."
     },
     {
       "to": "villager:isabel-jopling",
       "kind": "family",
       "strength": 4,
-      "note": "Kauft der Schwester die Blütenköpfe für die Badestube ab, wenn der Kranz schon seine zweite Fahrt hinter sich hat."
+      "note": "Kauft der Schwester die Blütenköpfe für die Badestube ab, wenn der Kranz schon seine zweite Fahrt hinter sich hat.",
+      "said": "Nach der zweiten Fahrt vom Kranz kauf ich meiner Schwester {Name} die Rosenköpfe ab. Für ein bisschen Duft im Bad zahlen die Damen gern die erste Güte.",
+      "mourn": "{Name} hat mir die Rosen von den Kränzen nach der zweiten Fahrt verkauft. Jetzt muss ich für ein Bad so viel ausgeben, wie meine Schwester für einen ganzen Kranz nahm."
     }
   ],
   "heartpieces": [

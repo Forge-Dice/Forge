@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:cuthbert-marl",
-      "why": "Ohne Marl hätte er keine Kundschaft unter den Toten. Vaters Taufkrug hält die beiden ein zweites Mal zusammen."
+      "why": "Ohne Marl hätte er keine Kundschaft unter den Toten. Vaters Taufkrug hält die beiden ein zweites Mal zusammen.",
+      "said": "An {Name} kommen die Herren mit ihrem Verdacht nicht weiter. Für den Mann haft ich mit meinem ganzen Vorrat."
     }
   ],
   "bonds": [
@@ -105,31 +106,39 @@
       "to": "villager:reuben-dunnage",
       "kind": "complicity",
       "strength": 5,
-      "note": "Liefert die Namen mit den Bissen. Dunnage behält die Käserinde, Lionel den Ton dafür."
+      "note": "Liefert die Namen mit den Bissen. Dunnage behält die Käserinde, Lionel den Ton dafür.",
+      "said": "Eine zweite Probe liefer ich {Name} ohne Aufpreis. Bei ihm bleibt die Kruste, bei mir die passende Form."
     },
     {
       "to": "villager:cyril-enderby",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Bevor Cyril mit den falschen Zähnen spottete, schickte er jeden Kunden zuerst zu Lionel zum Anpassen. Der Pfeifenmacher zahlt ihm noch immer den vereinbarten Anteil."
+      "note": "Bevor Cyril mit den falschen Zähnen spottete, schickte er jeden Kunden zuerst zu Lionel zum Anpassen. Der Pfeifenmacher zahlt ihm noch immer den vereinbarten Anteil.",
+      "said": "Den Anteil für jeden vermittelten Kunden kriegt {Name} noch heute. Sein Spott über meine falschen Zähne ist im Preis einbegriffen.",
+      "mourn": "{Name} schickte mir die Kunden zur Anprobe, ehe er über die Zähne spottete. Seinen Anteil behalt ich jetzt und bestell mir davon einen tadellosen Satz."
     },
     {
       "to": "villager:horace-harbottle",
       "kind": "family",
       "strength": 4,
-      "note": "Hängt sich die erste Pfeife jedes Jahrgangs für Vater an die Tür. Benutzt hat der noch keine, es hängen alle da."
+      "note": "Hängt sich die erste Pfeife jedes Jahrgangs für Vater an die Tür. Benutzt hat der noch keine, es hängen alle da.",
+      "said": "Die erste Pfeife aus jedem Jahr hängt für meinen Vater {Name} an der Tür. Tadellose Mundstücke, an keinem ein Biss.",
+      "mourn": "Jedes Jahr hatte mein Vater {Name} die erste Pfeife frei. Alle hängen noch da, die ganze Reihe kann ich als ungebraucht verkaufen."
     },
     {
       "to": "villager:kate-harbottle",
       "kind": "family",
       "strength": 3,
-      "note": "Kate hat dem Vater die Mutter vorgespielt. Er war es, der die schmalen Füße aus Ton abformte."
+      "note": "Kate hat dem Vater die Mutter vorgespielt. Er war es, der die schmalen Füße aus Ton abformte.",
+      "said": "Meiner Schwester {Name} liefer ich auch die feinsten Abdrücke in Ton. Wie schmal die Füße von Mutter waren, weiß sie von mir.",
+      "mourn": "Für meine Schwester {Name} hab ich zwei schmale Füße aus Ton geformt, nach denen von Mutter. Die Form wär noch da, nur die Kundin fehlt."
     },
     {
       "to": "villager:temperance-sherratt",
       "kind": "complicity",
       "strength": 3,
-      "note": "Holt bei Sherratt nach dem Läuten die Blüten für den ersten Zug aus seinen Pfeifen. Dass die Frau am Rauch noch die Woche der Beerdigung erkennt, macht ihn beim Ausliefern vorsichtig."
+      "note": "Holt bei Sherratt nach dem Läuten die Blüten für den ersten Zug aus seinen Pfeifen. Dass die Frau am Rauch noch die Woche der Beerdigung erkennt, macht ihn beim Ausliefern vorsichtig.",
+      "said": "Nach dem Läuten hol ich bei {Name} die Blüten für meine Pfeifen. Am Rauch sortiert sie mir die Ware auf die Woche genau."
     }
   ],
   "heartpieces": [

@@ -104,7 +104,8 @@
   "protects": [
     {
       "who": "villager:florence-cripps",
-      "why": "Seine Schwester hat ihm die Platte weggenommen, bevor er für die Mutter eine Fahrkarte drucken konnte."
+      "why": "Seine Schwester hat ihm die Platte weggenommen, bevor er für die Mutter eine Fahrkarte drucken konnte.",
+      "said": "Meine Schwester {Name} ist unschuldig. Ich hab jede Tür einzeln gefragt und die mit dem losen Riegel sogar unter Eid."
     }
   ],
   "bonds": [
@@ -112,19 +113,24 @@
       "to": "villager:ezekiel-rush",
       "kind": "complicity",
       "strength": 5,
-      "note": "Rush nennt ihm den nächsten Empfänger der Fahrkarte. Charles streicht den Namen erst nach der Abfahrt wieder durch."
+      "note": "Rush nennt ihm den nächsten Empfänger der Fahrkarte. Charles streicht den Namen erst nach der Abfahrt wieder durch.",
+      "said": "{Name} sagt mir was für den Pinsel vor. Angenommen wird’s erst, wenn die Tür dazu knarrt."
     },
     {
       "to": "villager:elijah-cripps",
       "kind": "family",
       "strength": 3,
-      "note": "Elijahs rote Scherben knirschen in der Türschwelle. Er muss heimlich kommen, seit der Bruder die Mutter warnen will."
+      "note": "Elijahs rote Scherben knirschen in der Türschwelle. Er muss heimlich kommen, seit der Bruder die Mutter warnen will.",
+      "said": "Mein Bruder {Name} legt mir rotes Glas auf die Schwelle, damit’s knirscht. Seit er Mutter warnen will, komm ich auf den Zehenspitzen.",
+      "mourn": "Mein Bruder {Name} hat rote Scherben auf die Schwelle gestreut. Jetzt hör ich ihn drüberkommen, hin knirscht’s, zurück ist er barfuß."
     },
     {
       "to": "villager:florence-cripps",
       "kind": "family",
       "strength": 5,
-      "note": "Hat sich den Schlüssel zur Presse von der Schwester wieder abnehmen lassen. Seitdem schreibt er alle Namen mit dem Pinsel."
+      "note": "Hat sich den Schlüssel zur Presse von der Schwester wieder abnehmen lassen. Seitdem schreibt er alle Namen mit dem Pinsel.",
+      "said": "Seit meine Schwester {Name} den Schlüssel zur Presse wieder hat, mal ich mit dem Pinsel. Gedrucktes kann die Tür so schlecht aussprechen.",
+      "mourn": "{Name} hat mir den Schlüssel zur Presse wieder abgenommen, meine eigene Schwester. Heut hat’s im Schloss gerasselt, genau in ihrem Takt."
     }
   ],
   "heartpieces": [

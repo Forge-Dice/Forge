@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:mercy-heskett",
-      "why": "Mercy blieb einen ganzen Abend bei der Frau und hat sogar für sie geflucht, weil sie das selber nicht konnte."
+      "why": "Mercy blieb einen ganzen Abend bei der Frau und hat sogar für sie geflucht, weil sie das selber nicht konnte.",
+      "said": "Wer {Name} anschwärzt, darf wählen, ob ich ihn beim Wort oder gleich beim Kragen nehm. Für die Frau leg ich beide Hände ins Feuer."
     }
   ],
   "bonds": [
@@ -106,43 +107,56 @@
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Den hohlen Federkiel haben sie auf zwei Schürzen verteilt. Ein Stück steckt in jeder Saumnaht."
+      "note": "Den hohlen Federkiel haben sie auf zwei Schürzen verteilt. Ein Stück steckt in jeder Saumnaht.",
+      "said": "Mit {Name} hab ich mir die Näharbeit geteilt. Sticht mich was im Schürzensaum, muss ich jedes Mal grinsen, bei ihr sticht’s auch."
     },
     {
       "to": "villager:abel-ackroyd",
       "kind": "family",
       "strength": 2,
-      "note": "Holt den Schwiegervater am Zahltag persönlich vom Kegelabend. Er plaudert nach dem zweiten Glas."
+      "note": "Holt den Schwiegervater am Zahltag persönlich vom Kegelabend. Er plaudert nach dem zweiten Glas.",
+      "said": "Zum Zahltag hol ich meinen Schwiegervater {Name} vom Kegeln ab. Nach dem zweiten Glas plaudert er, vor dem zweiten Glas hol ich ihn also nicht.",
+      "mourn": "Am Zahltag hab ich meinen Schwiegervater {Name} vom Kegeln heimgebracht. Ich könnt mich ohrfeigen, dass ich ihm beim letzten Mal das zweite Glas nicht gegönnt hab."
     },
     {
       "to": "villager:beatrice-ackroyd",
       "kind": "family",
       "strength": 3,
-      "note": "Die Schwiegermutter führt auf ihren Wunsch eine zweite Spalte für Frauen ohne Trauschein."
+      "note": "Die Schwiegermutter führt auf ihren Wunsch eine zweite Spalte für Frauen ohne Trauschein.",
+      "said": "Auf meine Bitte führt meine Schwiegermutter {Name} die Frauen ohne Trauschein in einer eigenen Spalte. Die Herren haben die Wahl, zahlen oder hinten anstellen.",
+      "mourn": "Meine Schwiegermutter {Name} hatte mir eine zweite Spalte für Frauen ohne Trauschein eingeräumt. Wer die wieder streicht, braucht zum Schreiben bald die andre Hand."
     },
     {
       "to": "villager:clement-ackroyd",
       "kind": "family",
       "strength": 5,
-      "note": "Legt ihrem Mann jeden Morgen die Stiefel ans richtige Bett zurück."
+      "note": "Legt ihrem Mann jeden Morgen die Stiefel ans richtige Bett zurück.",
+      "said": "Mein Mann {Name} läuft im Schlaf sonst wohin. Ich stell ihm die Stiefel ans richtige Bett zurück, die müssen ja nicht alles mitmachen.",
+      "mourn": "{Name} hab ich die Stiefel stets ans richtige Bett zurückgestellt. Mein Mann hat sie im Schlaf meilenweit getragen, da krieg ich keinen Penny mehr für."
     },
     {
       "to": "villager:ada-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Ihre älteste Tochter schickt ihr die Umschläge, in denen der zweite Lohn verschwindet."
+      "note": "Ihre älteste Tochter schickt ihr die Umschläge, in denen der zweite Lohn verschwindet.",
+      "said": "Die Umschläge für den Lohn schickt mir meine Älteste {Name}. So weiß ich wenigstens, dass die Dinger dicht sind.",
+      "mourn": "Meine älteste Tochter {Name} schickte mir die Umschläge für den Lohn. Am letzten klebt noch ein blauer Faden von ihr, den geb ich um keinen Preis her."
     },
     {
       "to": "villager:ernest-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Für ihren Jungen sammelt sie die kleinen Mehlwürmer, auf die der Ganter ganz verrückt ist."
+      "note": "Für ihren Jungen sammelt sie die kleinen Mehlwürmer, auf die der Ganter ganz verrückt ist.",
+      "said": "Für meinen Jungen {Name} sammel ich Mehlwürmer, die kleinen. Sein Ganter frisst mir dafür aus der Hand, den Herren von der Mühle fast die Hand.",
+      "mourn": "{Name} hat mir die kleinsten Mehlwürmer für seinen Ganter abgenommen. Jetzt schiebt mir das Vieh den Schnabel in die Hand, als wär ich ihm meinen Jungen schuldig."
     },
     {
       "to": "villager:emmie-ackroyd",
       "kind": "family",
       "strength": 5,
-      "note": "Emmie kriegt in der Lohnschlange immer den Platz auf ihrem Fuß."
+      "note": "Emmie kriegt in der Lohnschlange immer den Platz auf ihrem Fuß.",
+      "said": "Meine Kleine {Name} steht in der Lohnschlange auf meinem Fuß. So kann sie mittanzen oder von mir aus auch schlafen.",
+      "mourn": "In der Lohnschlange stand meine Tochter {Name} immer auf meinem Fuß. Heut ist mir ein Kerl draufgestiegen und ich hab ihm beinahe gedankt."
     }
   ],
   "heartpieces": [

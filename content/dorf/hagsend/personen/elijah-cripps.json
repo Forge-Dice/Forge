@@ -102,11 +102,13 @@
   "protects": [
     {
       "who": "villager:frederick-forster",
-      "why": "Der Junge hat das echte Signalglas aufgehoben. Elijah will wenigstens ein Stück davon heil lassen."
+      "why": "Der Junge hat das echte Signalglas aufgehoben. Elijah will wenigstens ein Stück davon heil lassen.",
+      "said": "{Name} bleibt draußen. Wer dem Jungen was anhängen will, zahlt bei mir ab morgen für jedes Fenster doppelt."
     },
     {
       "who": "villager:florence-cripps",
-      "why": "Seine Schwester hat für ihn die Scheiben in den Kranzpapieren zurechtgerückt, bis der rote Rand überall gleich breit war."
+      "why": "Seine Schwester hat für ihn die Scheiben in den Kranzpapieren zurechtgerückt, bis der rote Rand überall gleich breit war.",
+      "said": "An meine Schwester {Name} geht keine Vorladung. Die nehm ich an, die reiß ich durch, Stück für Stück."
     }
   ],
   "bonds": [
@@ -114,19 +116,24 @@
       "to": "villager:david-forster",
       "kind": "complicity",
       "strength": 4,
-      "note": "Liefert Glas fürs Atelier und für das Loch in der Wache. Hat David versprochen, ihm beim Einsetzen den Rücken zu decken."
+      "note": "Liefert Glas fürs Atelier und für das Loch in der Wache. Hat David versprochen, ihm beim Einsetzen den Rücken zu decken.",
+      "said": "{Name} kriegt von mir Glas fürs Atelier. Bei der andern Scheibe halten wir uns gegenseitig den Rücken frei."
     },
     {
       "to": "villager:charles-cripps",
       "kind": "family",
       "strength": 3,
-      "note": "Hat dem Bruder das Fenster zum Schuppen geliefert. Die Tür mit Mutters Namen sah er erst beim Kittabziehen."
+      "note": "Hat dem Bruder das Fenster zum Schuppen geliefert. Die Tür mit Mutters Namen sah er erst beim Kittabziehen.",
+      "said": "Das Schuppenfenster von meinem Bruder {Name} ist von mir. Als der Kitt runter war, hab ich Mutters Namen auf der verdammten Tür gesehen.",
+      "mourn": "Beim Fenster für {Name} hab ich mir die Hand am Kittmesser aufgeschnitten, als ich Mutters Namen las. Das Blut hat mein Bruder abgewischt, den Namen nicht."
     },
     {
       "to": "villager:florence-cripps",
       "kind": "family",
       "strength": 4,
-      "note": "Aus der Druckerei seiner Schwester bekam er die Schablone für die Form der alten Signale."
+      "note": "Aus der Druckerei seiner Schwester bekam er die Schablone für die Form der alten Signale.",
+      "said": "Meine Schwester {Name} liefert die Schablone aus der Druckerei. Danach schneid ich die alten Signale, Stück für Stück.",
+      "mourn": "Die Form für die alten Signale bekam ich von meiner Schwester {Name}. Die Schablone wird dünn an den Ecken, und wer zum Teufel schneidet mir jetzt eine neue?"
     }
   ],
   "heartpieces": [

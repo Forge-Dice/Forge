@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:edmund-dacre",
-      "why": "Edmund hat damals für den Sarg des Lampenputzers gesorgt. Jetzt will Frederick die falsche Rechnung zeigen, ohne den Unterzeichner zu nennen."
+      "why": "Edmund hat damals für den Sarg des Lampenputzers gesorgt. Jetzt will Frederick die falsche Rechnung zeigen, ohne den Unterzeichner zu nennen.",
+      "said": "{Name} hat damit nichts zu tun und wer meinen Namen unter der Aussage haben will, kann ihn kriegen. Gleich zweimal!"
     }
   ],
   "bonds": [
@@ -107,25 +108,33 @@
       "to": "villager:elijah-cripps",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Der Glaser zeigte ihm den Unterschied zwischen Lampenglas und gewöhnlicher Scherbe. Frederick hat noch keinem Käufer davon erzählt."
+      "note": "Der Glaser zeigte ihm den Unterschied zwischen Lampenglas und gewöhnlicher Scherbe. Frederick hat noch keinem Käufer davon erzählt.",
+      "said": "Von {Name} weiß ich, wie man Lampenglas von einer gewöhnlichen Scherbe unterscheidet, und seinen Kunden sag ich kein Wort davon. Kein einziges!",
+      "mourn": "{Name} hat mir zwei rote Scherben vors Auge gehalten und schon wusste ich, welche aus der Lampe war. Jetzt halten sie mir das Zeug hin und ich soll seinen Laden verraten!"
     },
     {
       "to": "villager:david-forster",
       "kind": "family",
       "strength": 4,
-      "note": "Muss der Vater das Gruppenbild zu Ende bringen, bekommt Frederick nachher den ganzen Lohn. Das beschämt ihn jedes Mal."
+      "note": "Muss der Vater das Gruppenbild zu Ende bringen, bekommt Frederick nachher den ganzen Lohn. Das beschämt ihn jedes Mal.",
+      "said": "Wenn mir beim Gruppenbild die Luft ausgeht, macht mein Vater {Name} es fertig und gibt mir trotzdem den ganzen Lohn. Ich hasse das!",
+      "mourn": "Vater {Name} hat jedes Gruppenbild für mich fertig gemacht und mir den Lohn in die Hand gedrückt. Heut hab ich bis zum letzten Gesicht durchgehalten und für wen denn jetzt?"
     },
     {
       "to": "villager:ellen-forster",
       "kind": "family",
       "strength": 4,
-      "note": "Die Mutter pfeift leise vor der Dunkelkammer, wenn er vergaß, das Licht im Gang auszumachen."
+      "note": "Die Mutter pfeift leise vor der Dunkelkammer, wenn er vergaß, das Licht im Gang auszumachen.",
+      "said": "Brennt im Gang noch das Licht, pfeift meine Mutter {Name} leise vor der Dunkelkammer und ich weiß gleich, was ich vergessen hab.",
+      "mourn": "Meine Mutter {Name} hat gepfiffen, wenn noch Licht im Gang war. Ich hab alle Lampen angezündet und die Tür einen Spalt offen gelassen, kein Pfiff!"
     },
     {
       "to": "villager:fanny-forster",
       "kind": "family",
       "strength": 5,
-      "note": "Lässt die kleine Schwester belichten spielen, sobald die teuren Platten in Sicherheit sind."
+      "note": "Lässt die kleine Schwester belichten spielen, sobald die teuren Platten in Sicherheit sind.",
+      "said": "Sobald ich die teuren Platten weggeräumt hab, darf meine kleine Schwester {Name} bei mir belichten spielen. Vorher nicht!",
+      "mourn": "{Name} hab ich mit den billigen Platten belichten lassen, meine kleine Schwester konnte schon bis zehn zählen. Hätt ich ihr doch einmal eine von den teuren gegeben!"
     }
   ],
   "heartpieces": [

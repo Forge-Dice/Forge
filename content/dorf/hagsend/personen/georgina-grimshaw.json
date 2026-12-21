@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:joseph-lunt",
-      "why": "Der Mann hat bei Hagel über ihr im Reet gelegen, bis jeder seine Karten weglegte. Er könnte sie vor dem Bund ruinieren."
+      "why": "Der Mann hat bei Hagel über ihr im Reet gelegen, bis jeder seine Karten weglegte. Er könnte sie vor dem Bund ruinieren.",
+      "said": "Gegen {Name} setzt keiner mit Verstand einen Penny. Meine ganze Zucht auf seine Unschuld, ich halte."
     }
   ],
   "bonds": [
@@ -105,25 +106,32 @@
       "to": "villager:hamish-crowle",
       "kind": "owes",
       "strength": 5,
-      "note": "Schuldet Hamish den freien Zugang zum Teich. Er darf einen Zoll einheben, sobald sie am Donnerstag den Stuhl räumt."
+      "note": "Schuldet Hamish den freien Zugang zum Teich. Er darf einen Zoll einheben, sobald sie am Donnerstag den Stuhl räumt.",
+      "said": "An {Name} hab ich beim Spiel den Teichpfad verloren. Aufstehen und ihn Zoll kassieren lassen oder donnerstags weiterspielen?",
+      "mourn": "{Name} hatte mir beim Spiel den Pfad zum Teich abgenommen. Jetzt muss ich erst wissen, wer seinen Stuhl erbt und wer das Recht auf den Zoll."
     },
     {
       "to": "villager:ivor-grimshaw",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Sohn versorgt den Teich mit Enten, die sich schon auf dem Hinweg auskennen. Sie lässt ihn im Glauben, die Tricks vom Montag entgingen ihr."
+      "note": "Ihr Sohn versorgt den Teich mit Enten, die sich schon auf dem Hinweg auskennen. Sie lässt ihn im Glauben, die Tricks vom Montag entgingen ihr.",
+      "said": "Mein Sohn {Name} bringt mir Enten, die sich auf dem Weg zum Teich schon auskennen. Soll ich ihm die Freude verderben und die vom letzten Montag mitzählen?",
+      "mourn": "Die Enten von meinem Sohn {Name} kannten den Weg zum Teich von der Vorwoche. Seit Montag sind drei von allein gekommen, für die zahl ich nichts."
     },
     {
       "to": "villager:henrietta-grimshaw",
       "kind": "family",
       "strength": 5,
-      "note": "Ihre Enkelin bekommt für jedes gezählte Ei eine Muschel und für die fehlenden eine Frist bis Mittwoch."
+      "note": "Ihre Enkelin bekommt für jedes gezählte Ei eine Muschel und für die fehlenden eine Frist bis Mittwoch.",
+      "said": "Eine Muschel für jedes gezählte Ei kriegt meine Enkelin {Name}. Für die fehlenden hat sie bis Mittwoch Zeit.",
+      "mourn": "{Name} und ich rechneten die Eier mittwochs in Muscheln ab. Meine Enkelin hatte ein Guthaben von sieben Stück, die bleiben in der Schale."
     },
     {
       "to": "villager:joseph-lunt",
       "kind": "complicity",
       "strength": 5,
-      "note": "Hat Joseph das Husten durch das Ofenrohr beigebracht. Dass er von oben den langen Hals der Ente nicht sieht, lässt sie ihn glauben."
+      "note": "Hat Joseph das Husten durch das Ofenrohr beigebracht. Dass er von oben den langen Hals der Ente nicht sieht, lässt sie ihn glauben.",
+      "said": "{Name} und ich haben am Ofenrohr zusammen Husten geübt. Ob er von dort oben auch meine Ente sieht?"
     }
   ],
   "heartpieces": [

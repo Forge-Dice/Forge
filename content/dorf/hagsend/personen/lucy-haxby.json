@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:harold-haxby",
-      "why": "Ihr Vater saß die letzten zwei Sommer jede Nacht am Kran. Nur die Reise würde er sich als ärztliche Anordnung gefallen lassen."
+      "why": "Ihr Vater saß die letzten zwei Sommer jede Nacht am Kran. Nur die Reise würde er sich als ärztliche Anordnung gefallen lassen.",
+      "said": "Bitte, mein Vater {Name} hat damit gar nichts zu tun. Ich hol tief Luft und schwör’s auch, wenn’s hilft."
     }
   ],
   "bonds": [
@@ -107,37 +108,49 @@
       "to": "villager:ivor-grimshaw",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Ivor zeigte ihr, wie der Ton auch mit ganz wenig Puste gelingt. Er wollte Luke zum Lachen bringen."
+      "note": "Ivor zeigte ihr, wie der Ton auch mit ganz wenig Puste gelingt. Er wollte Luke zum Lachen bringen.",
+      "said": "Bei {Name} hab ich gelernt, wie man mit ganz wenig Puste eine Ente nachmacht. Einmal quaken reicht, damit mein Bruder lacht.",
+      "mourn": "{Name} hat mir den Entenruf beigebracht, erst einen, dann zwei mit derselben Puste. Beim zweiten hab ich vorhin eingeatmet und da hat’s so wehgetan."
     },
     {
       "to": "villager:harold-haxby",
       "kind": "family",
       "strength": 5,
-      "note": "Kennt den Vater fast nur von unten. Möchte ihm auf einem Schiff einmal von gegenüber ins Gesicht schauen."
+      "note": "Kennt den Vater fast nur von unten. Möchte ihm auf einem Schiff einmal von gegenüber ins Gesicht schauen.",
+      "said": "Meinen Vater {Name} seh ich immer nur von unten. Auf dem Schiff möcht ich ihm einmal gegenübersitzen, bitte, nur bis zum andern Ufer.",
+      "mourn": "Vater {Name} war immer so weit oben am Kran, ich wollte ihn auf dem Schiff einmal von vorn sehen. Ich hab den Platz gegenüber extra frei gelassen."
     },
     {
       "to": "villager:judith-haxby",
       "kind": "family",
       "strength": 5,
-      "note": "Mutter hat ihr beim Auswaschen des Rohrs die Zunge hineingeschoben, als sie versehentlich herausfiel."
+      "note": "Mutter hat ihr beim Auswaschen des Rohrs die Zunge hineingeschoben, als sie versehentlich herausfiel.",
+      "said": "Beim Auswaschen hilft mir Mutter {Name} mit dem Hörrohr. Einmal ist die kleine Zunge rausgefallen, die hat sie mir ganz vorsichtig wieder reingeschoben.",
+      "mourn": "Meine Mutter {Name} konnte die Zunge von der Pfeife wieder ins Rohr schieben. Ich hab’s schon dreimal versucht und es kommt bloß mein eigenes Schniefen raus."
     },
     {
       "to": "villager:luke-haxby",
       "kind": "family",
       "strength": 4,
-      "note": "Ihren Bruder lässt sie die Ente erst mit dem Finger am Rohr spüren. Sonst weiß er nie, wann der Witz kommt."
+      "note": "Ihren Bruder lässt sie die Ente erst mit dem Finger am Rohr spüren. Sonst weiß er nie, wann der Witz kommt.",
+      "said": "Mein Bruder {Name} legt erst den Finger ans Rohr, dann spürt er die Ente und kann mitlachen. Sonst fangen alle ohne ihn an.",
+      "mourn": "{Name} hat den Finger ans Rohr gelegt und schon beim ersten Quaken gelacht. Ich halt jetzt beide Enden fest, weil die Hand von meinem Bruder fehlt."
     },
     {
       "to": "villager:gilbert-haxby",
       "kind": "family",
       "strength": 4,
-      "note": "Der Bruder darf ihr Hafenmeister sein. Die Kasse für die Überfahrt rührt er auf ihren Wunsch nicht an."
+      "note": "Der Bruder darf ihr Hafenmeister sein. Die Kasse für die Überfahrt rührt er auf ihren Wunsch nicht an.",
+      "said": "Mein Bruder {Name} ist Hafenmeister bei meinem Korkschiff. Ich brauch bloß einmal zu bitten, dann lässt er die Finger von der Kasse.",
+      "mourn": "{Name} war der Hafenmeister für mein Korkschiff. Mein Bruder hat sich nicht mal eine Fahrt aus der Kasse genommen, ich hätt ihm die ganze See geschenkt."
     },
     {
       "to": "villager:hester-haxby",
       "kind": "family",
       "strength": 4,
-      "note": "Hester ist die einzige Passagierin, die eine ganze Seereise mit den Händen erzählen kann."
+      "note": "Hester ist die einzige Passagierin, die eine ganze Seereise mit den Händen erzählen kann.",
+      "said": "Nur meine Schwester {Name} kann mit beiden Händen eine ganze Seereise erzählen. Bei den hohen Wellen muss ich immer tief einatmen.",
+      "mourn": "Bei {Name} fuhren wir mit einem Finger los und kamen mit zwei vollen Händen heim. Ich kann die Seereise von meiner Schwester bloß bis zur ersten Welle."
     }
   ],
   "heartpieces": [

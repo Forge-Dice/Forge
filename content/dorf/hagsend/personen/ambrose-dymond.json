@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:alfie-chislett",
-      "why": "Alfie hat mit seinem Gemecker eine ganze Kutsche voll Leute zum Lachen gebracht und die Wache auf die falsche Fährte."
+      "why": "Alfie hat mit seinem Gemecker eine ganze Kutsche voll Leute zum Lachen gebracht und die Wache auf die falsche Fährte.",
+      "said": "Für {Name} stell ich mich vor jedes Gericht und blas denen die Ohren voll, bis sie den Jungen laufen lassen."
     }
   ],
   "bonds": [
@@ -106,43 +107,55 @@
       "to": "villager:delia-butters",
       "kind": "complicity",
       "strength": 3,
-      "note": "Ein ausgelassener Schlag im Walzer lässt ihn den Preis des nächsten Abtransports mithören. Delia kriegt die Hälfte vom Aufschlag."
+      "note": "Ein ausgelassener Schlag im Walzer lässt ihn den Preis des nächsten Abtransports mithören. Delia kriegt die Hälfte vom Aufschlag.",
+      "said": "Beim Walzer von {Name} hör ich vom Bock aus jeden Schlag. Den, den sie auslässt, hör ich am besten."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Mercy hat ihm nach dem langen Fußmarsch der Frau die Sohlen ihrer Füße gezeigt. Seither legt er für jede Fahrt Schuhe ins Fach."
+      "note": "Mercy hat ihm nach dem langen Fußmarsch der Frau die Sohlen ihrer Füße gezeigt. Seither legt er für jede Fahrt Schuhe ins Fach.",
+      "said": "Seit {Name} mir die wunden Sohlen einer Frau gezeigt hat, fahr ich mit Schuhen auf Vorrat. Klein oder groß, für beide Füße.",
+      "mourn": "{Name} hat mir einmal zwei Füße gezeigt, blank gelaufen bis aufs Fleisch. Den Schuhvorrat fahr ich weiter spazieren, das hab ich ihr versprochen."
     },
     {
       "to": "villager:edgar-dymond",
       "kind": "family",
       "strength": 3,
-      "note": "Nimmt den Onkel jedes Frühjahr einmal im leeren Wagen mit zur Kirche. Edgar steigt nie aus."
+      "note": "Nimmt den Onkel jedes Frühjahr einmal im leeren Wagen mit zur Kirche. Edgar steigt nie aus.",
+      "said": "Im Frühjahr fahr ich Onkel {Name} zur Kirche, den ganzen Wagen für ihn allein. Hin als Sünder, zurück als Sünder, er steigt ja nie aus.",
+      "mourn": "Für Onkel {Name} hab ich im Frühjahr den Wagen leer gehalten bis zur Kirche und zurück. Da hätten sechs zahlende Leute reingepasst, und ich hätt’s wieder so gemacht."
     },
     {
       "to": "villager:bess-dymond",
       "kind": "family",
       "strength": 4,
-      "note": "Lässt die Schwester in dem Glauben, die Hutschachtel passe in die Kutsche. Die lichte Weite hat er dreimal gemessen."
+      "note": "Lässt die Schwester in dem Glauben, die Hutschachtel passe in die Kutsche. Die lichte Weite hat er dreimal gemessen.",
+      "said": "Meiner Schwester {Name} versprech ich Platz für die Hutschachtel. Die Tür hab ich dreimal gemessen, am Versprechen liegt’s nicht.",
+      "mourn": "{Name} hab ich immer gesagt, die Hutschachtel passt schon rein. Jetzt würd ich für meine Schwester glatt die Tür aushängen."
     },
     {
       "to": "villager:clara-dymond",
       "kind": "family",
       "strength": 3,
-      "note": "Hält der Nichte beim Üben mit Miles den Rücken frei und spielt den schwerhörigen Gärtner."
+      "note": "Hält der Nichte beim Üben mit Miles den Rücken frei und spielt den schwerhörigen Gärtner.",
+      "said": "Wenn meine Nichte {Name} mit ihrem Liebsten das Mahnen übt, bin ich der Gärtner. Auf einem Ohr taub oder auf beiden, wie’s ihr passt.",
+      "mourn": "Bei den Proben von {Name} hab ich den schwerhörigen Gärtner gespielt. Dabei hätt ich für das, was meine Nichte mir ins Ohr gebrüllt hat, Eintritt nehmen können."
     },
     {
       "to": "villager:felix-dymond",
       "kind": "family",
       "strength": 4,
-      "note": "Hat dem Neffen den vorderen Platz zum Halten des Horns angeboten. Jetzt muss bei jeder Ausfahrt das Kissen mit."
+      "note": "Hat dem Neffen den vorderen Platz zum Halten des Horns angeboten. Jetzt muss bei jeder Ausfahrt das Kissen mit.",
+      "said": "Mein Neffe {Name} fährt vorn mit und hält mir das Horn. Ohne Kissen kein Horn und ohne Horn kein Hü und fort.",
+      "mourn": "{Name} durfte vorn das Horn halten, zum Lohn kriegte mein Neffe ein Kissen. Hätt nie gedacht, dass so ein dünnes Ding den halben Bock ausfüllt."
     },
     {
       "to": "villager:una-wetherell",
       "kind": "complicity",
       "strength": 4,
-      "note": "Hat dem Ehemann so lange vom Wind auf dem Kutschbock erzählt, bis Una den Zettel aus dem Reisehut gefischt hatte. Seither sieht er bei ihren Hüten lieber selber nach, ob eine Haltestelle im Futter steckt."
+      "note": "Hat dem Ehemann so lange vom Wind auf dem Kutschbock erzählt, bis Una den Zettel aus dem Reisehut gefischt hatte. Seither sieht er bei ihren Hüten lieber selber nach, ob eine Haltestelle im Futter steckt.",
+      "said": "Mit {Name} hab ich eine Abmachung über Reisehüte. Was der Wind mitnimmt und was im Futter bleibt, geht bloß uns beide was an."
     }
   ],
   "heartpieces": [

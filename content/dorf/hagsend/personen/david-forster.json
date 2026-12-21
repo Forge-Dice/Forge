@@ -108,7 +108,8 @@
   "protects": [
     {
       "who": "villager:prudence-crowle",
-      "why": "Sie brachte ihm als Einzige eine ordentliche Beschreibung von Jonahs Sonntagsgesicht und bat um einen sauberen Kragen."
+      "why": "Sie brachte ihm als Einzige eine ordentliche Beschreibung von Jonahs Sonntagsgesicht und bat um einen sauberen Kragen.",
+      "said": "{Name} ist aus dem Verdacht zu nehmen. Für die Richtigkeit dieser Angabe steh ich auch vor Gericht unverrückt ein."
     }
   ],
   "bonds": [
@@ -116,43 +117,53 @@
       "to": "villager:elijah-cripps",
       "kind": "complicity",
       "strength": 5,
-      "note": "Elijah setzte die Scheibe ein. Im Holzverschlag hängt noch die schwarze Decke, unter der beide prüften, was Dunnage von drinnen sehen konnte."
+      "note": "Elijah setzte die Scheibe ein. Im Holzverschlag hängt noch die schwarze Decke, unter der beide prüften, was Dunnage von drinnen sehen konnte.",
+      "said": "Erst {Name} an die Scheibe, dann ich unter die schwarze Decke. Was man von welcher Seite sieht, prüfen wir grundsätzlich zu zweit."
     },
     {
       "to": "villager:eliza-eldred",
       "kind": "complicity",
       "strength": 4,
-      "note": "Eliza darf die Platte aus dem Rahmen nehmen, sobald der Bruder ihr die Miete verweigert. Für eine Kopie zahlt Frank jetzt doppelt."
+      "note": "Eliza darf die Platte aus dem Rahmen nehmen, sobald der Bruder ihr die Miete verweigert. Für eine Kopie zahlt Frank jetzt doppelt.",
+      "said": "Im Atelier hat {Name} das Recht, eine bestimmte Platte aus dem Rahmen zu nehmen. Wer sie ein zweites Mal sehen will, zahlt das Doppelte."
     },
     {
       "to": "villager:ellen-forster",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Frau bessert ihm seit zwanzig Jahren den eigenen Blick auf Familienbildern aus. Er sitzt immer ein wenig zu weit von ihr entfernt."
+      "note": "Seine Frau bessert ihm seit zwanzig Jahren den eigenen Blick auf Familienbildern aus. Er sitzt immer ein wenig zu weit von ihr entfernt.",
+      "said": "Auf Familienbildern sitz ich zu weit von meiner Frau {Name} weg. Seit zwanzig Jahren rückt sie mir dafür den Blick zurecht.",
+      "mourn": "Zwanzig Jahre hat {Name} mir auf den Abzügen die Augen zu ihr hingedreht. Jetzt sieht man auf den Familienbildern genau, wie weit ich von meiner Frau weg saß."
     },
     {
       "to": "villager:frederick-forster",
       "kind": "family",
       "strength": 4,
-      "note": "Dem Sohn überlässt er das Rotlicht. Hört er den Jungen drüben pfeifen, weiß er, dass er noch Luft hat."
+      "note": "Dem Sohn überlässt er das Rotlicht. Hört er den Jungen drüben pfeifen, weiß er, dass er noch Luft hat.",
+      "said": "Für das rote Licht ist mein Sohn {Name} zuständig. Solange er drüben pfeift, spar ich mir den Gang an die Tür.",
+      "mourn": "Mein Sohn {Name} pfiff in der Dunkelkammer ein Lied von knapp zwei Minuten. Nach hundertzwanzig Sekunden reiß ich jetzt die Tür auf und verderb die Platte."
     },
     {
       "to": "villager:fanny-forster",
       "kind": "family",
       "strength": 4,
-      "note": "Auf den Bildern der Tochter hält er immer ihre linke Hand. Sie hat ihm das Auslösen mit der anderen beigebracht."
+      "note": "Auf den Bildern der Tochter hält er immer ihre linke Hand. Sie hat ihm das Auslösen mit der anderen beigebracht.",
+      "said": "Die Linke von meiner Tochter {Name} halt ich bei jeder Aufnahme fest. Mit einer Hand auslösen hab ich bei ihr gelernt.",
+      "mourn": "Bei jedem Bild von {Name} hab ich die linke Hand meiner Tochter gehalten. Auf dem letzten sieht man unten am Rand noch meinen Daumen."
     },
     {
       "to": "villager:sidney-yarrow",
       "kind": "complicity",
       "strength": 4,
-      "note": "Hält Yarrow für den ersten Kunden, der einen Fleck beanstanden würde, wenn er fehlte. Von jedem Witwenbrief macht er ihm noch eine Aufnahme für die Stockflecken, damit das Blatt wieder richtig hinterm Bild liegt."
+      "note": "Hält Yarrow für den ersten Kunden, der einen Fleck beanstanden würde, wenn er fehlte. Von jedem Witwenbrief macht er ihm noch eine Aufnahme für die Stockflecken, damit das Blatt wieder richtig hinterm Bild liegt.",
+      "said": "Für {Name} mach ich auch Aufnahmen von Stockflecken. Fehlt auf dem Abzug nur einer, hängt er mir mit der Lupe im Genick."
     },
     {
       "to": "villager:gilbert-haxby",
       "kind": "complicity",
       "strength": 3,
-      "note": "Würde Haxby glatt zum Retuschieren einstellen, so sauber hat der seinen eigenen Namen unter dem Sockel mit Kalk zugedeckt. Auf dem Abzug kann das Kirchspiel genau einunddreißig Tote nachzählen."
+      "note": "Würde Haxby glatt zum Retuschieren einstellen, so sauber hat der seinen eigenen Namen unter dem Sockel mit Kalk zugedeckt. Auf dem Abzug kann das Kirchspiel genau einunddreißig Tote nachzählen.",
+      "said": "{Name} hat mir beim Bild vom Denkmal geholfen. So sauber wie der arbeitet, könnt ich bei den Abzügen einen Mann einsparen."
     }
   ],
   "heartpieces": [

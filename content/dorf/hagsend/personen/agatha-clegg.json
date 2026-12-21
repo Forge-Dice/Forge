@@ -104,7 +104,8 @@
   "protects": [
     {
       "who": "villager:mercy-heskett",
-      "why": "Mercy hielt in der Unglücksnacht die Stellung in der Baracke und wusch morgens noch Agathas schlammige Schürze, bevor der Arzt kam."
+      "why": "Mercy hielt in der Unglücksnacht die Stellung in der Baracke und wusch morgens noch Agathas schlammige Schürze, bevor der Arzt kam.",
+      "said": "Gegen {Name} liegt nichts vor, dafür steh ich ein. Wer das Gegenteil behauptet, gehört für ein paar Tage unter Beobachtung."
     }
   ],
   "bonds": [
@@ -112,13 +113,16 @@
       "to": "villager:esther-bickford",
       "kind": "complicity",
       "strength": 4,
-      "note": "Wenn die Baracke voll ist, bekommt Esther den Mann mit dem schlechtesten Leumund und dem besten Schlaf."
+      "note": "Wenn die Baracke voll ist, bekommt Esther den Mann mit dem schlechtesten Leumund und dem besten Schlaf.",
+      "said": "Mit {Name} verständige ich mich über freie Betten. Wer im Schlaf die Stiefel anbehält, kommt auf eine Liste für sich."
     },
     {
       "to": "villager:abel-ackroyd",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Abel hat ihr gezeigt, wo sie am Übergang nach ihrem Mann suchen sollte. Sie sagt ihm dafür, wann der Arzt das Haus verlässt."
+      "note": "Abel hat ihr gezeigt, wo sie am Übergang nach ihrem Mann suchen sollte. Sie sagt ihm dafür, wann der Arzt das Haus verlässt.",
+      "said": "Seit {Name} mir am Übergang meinen Mann suchen half, meld ich ihm, wann der Arzt aus dem Haus geht. Die Richtung genügt.",
+      "mourn": "{Name} zeigte mir am Übergang, wo ich nach meinem Mann suchen sollte. Heut früh ging der Arzt um sechs, ich hab’s zum ersten Mal für mich behalten."
     }
   ],
   "heartpieces": [

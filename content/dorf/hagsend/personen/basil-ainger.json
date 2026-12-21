@@ -103,7 +103,8 @@
   "protects": [
     {
       "who": "villager:edwin-blackett",
-      "why": "Edwin hat den Stempel der Bahn gerettet und daneben gestanden, als die Teekanne ihre erste Fahrt machte."
+      "why": "Edwin hat den Stempel der Bahn gerettet und daneben gestanden, als die Teekanne ihre erste Fahrt machte.",
+      "said": "Für {Name} übernehm ich die volle Gewähr. Der Mann hält jeder Nachprüfung stand, meine Unterschrift drunter."
     }
   ],
   "bonds": [
@@ -111,25 +112,30 @@
       "to": "villager:clement-ackroyd",
       "kind": "complicity",
       "strength": 4,
-      "note": "Gibt Clement Wohnrecht gegen ein Paar amtliche Fußspuren am Tag der Prüfung. Seit dem Sturz schaut er bei jeder Runde aus dem Fenster."
+      "note": "Gibt Clement Wohnrecht gegen ein Paar amtliche Fußspuren am Tag der Prüfung. Seit dem Sturz schaut er bei jeder Runde aus dem Fenster.",
+      "said": "Bei meinen Prüfungen ist ein Mann zu Fuß zulässig. {Name} und ich kommen zusammen auf genau ein Paar Abdrücke."
     },
     {
       "to": "villager:reuben-dunnage",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Dunnage hat bei der Bergung einen Stiefel persönlich zurückgebracht und keine Fragen nach der Sohle gestellt."
+      "note": "Dunnage hat bei der Bergung einen Stiefel persönlich zurückgebracht und keine Fragen nach der Sohle gestellt.",
+      "said": "Dem Wachtmeister {Name} halt ich zugute, dass er mir von der Bergung einen Stiefel persönlich heimbrachte. Abzüglich aller Fragen zur Sohle.",
+      "mourn": "Für {Name} hätte ich die Brücke bei jedem Wasserstand freigegeben. Der brachte mir damals den Stiefel zurück, ohne ihn auch nur umzudrehen."
     },
     {
       "to": "villager:edwin-blackett",
       "kind": "complicity",
       "strength": 4,
-      "note": "Blackett hätte er glatt noch einmal als zweiten Prüfer genommen. Bloß hat der Narr auf der Durchschrift gleich unter der Prüflast vermerkt, was das Pfund Tee kostet."
+      "note": "Blackett hätte er glatt noch einmal als zweiten Prüfer genommen. Bloß hat der Narr auf der Durchschrift gleich unter der Prüflast vermerkt, was das Pfund Tee kostet.",
+      "said": "Als zweiten Prüfer schätze ich {Name} mit Vorbehalt. Auf der Durchschrift rechnet er gern ein Pfund mehr als auf der Urschrift."
     },
     {
       "to": "villager:kate-harbottle",
       "kind": "complicity",
       "strength": 3,
-      "note": "Für eine einzige Schubkarre Lehm hat er Harbottle den ganzen Aushub bezahlt, so überzeugend hat sie dem Herrn vom Amt ihre Schwielen gezeigt."
+      "note": "Für eine einzige Schubkarre Lehm hat er Harbottle den ganzen Aushub bezahlt, so überzeugend hat sie dem Herrn vom Amt ihre Schwielen gezeigt.",
+      "said": "Den Aushub rechne ich mit {Name} nach Karren ab. Wie viel ihre beiden Hände dabei zählen, weiß das Amt nicht."
     }
   ],
   "heartpieces": [

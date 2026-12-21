@@ -109,7 +109,8 @@
   "protects": [
     {
       "who": "villager:rachel-ormiston",
-      "why": "Rachel hat bei der Bergung vor allen Leuten so getan, als müssten sie die Leiter zu zweit heben. Dafür wird Mabel vor dem Pfarrer jeden der beiden Verlobten für den einzigen erklären."
+      "why": "Rachel hat bei der Bergung vor allen Leuten so getan, als müssten sie die Leiter zu zweit heben. Dafür wird Mabel vor dem Pfarrer jeden der beiden Verlobten für den einzigen erklären.",
+      "said": "Meine Schwägerin {Name} ist aus dem Verdacht raus. Dafür leist ich den Eid noch vorm ersten Melken."
     }
   ],
   "bonds": [
@@ -117,43 +118,54 @@
       "to": "villager:rachel-ormiston",
       "kind": "family",
       "strength": 5,
-      "note": "Ihre Schwägerin nahm in der ersten Nacht nach dem Tod des Bruders ihr Kissen mit in die Wohnküche. Beim Frühstück sagte sie nur, wie still so ein Hof sein kann."
+      "note": "Ihre Schwägerin nahm in der ersten Nacht nach dem Tod des Bruders ihr Kissen mit in die Wohnküche. Beim Frühstück sagte sie nur, wie still so ein Hof sein kann.",
+      "said": "Das Kissen in der Wohnküche ist von meiner Schwägerin {Name}. Beim ersten gemeinsamen Frühstück hat sie gemerkt, wie still so ein Hof sein kann.",
+      "mourn": "Meine Schwägerin {Name} hat in der ersten Nacht ihr Kissen mit in die Küche gebracht. Beim Frühstück war’s heut noch stiller als damals."
     },
     {
       "to": "villager:newton-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Der älteste Sohn darf seinen feinen Herrn im Haus halten, solange der beim Essen nicht auf den Stuhl des Vaters will."
+      "note": "Der älteste Sohn darf seinen feinen Herrn im Haus halten, solange der beim Essen nicht auf den Stuhl des Vaters will.",
+      "said": "Mein Ältester {Name} darf sein Schwein im Haus halten, das frisst manierlich. An den Platz von seinem Vater kommt mir keiner.",
+      "mourn": "{Name} hatte sein Schwein an bessere Kost gewöhnt, mein Ältester aß selber weniger. Jetzt deck ich einen Platz weniger und brauch genauso viel Milch."
     },
     {
       "to": "villager:mark-ormiston",
       "kind": "family",
       "strength": 5,
-      "note": "Ihrer Hand beim Melken fehlt seit Jahren die Kraft in zwei Fingern. Mark setzt sich wortlos mit dem zweiten Schemel dazu."
+      "note": "Ihrer Hand beim Melken fehlt seit Jahren die Kraft in zwei Fingern. Mark setzt sich wortlos mit dem zweiten Schemel dazu.",
+      "said": "Beim Melken setzt sich mein Sohn {Name} mit dem zweiten Schemel zu mir. Zwei Finger an meiner Hand tun’s nicht mehr.",
+      "mourn": "Wenn meine Hand müde wurde, rückte {Name} den zweiten Schemel heran. Ich brauch ohne meinen Jungen eine Stunde länger."
     },
     {
       "to": "villager:nancy-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Ihre Tochter hat ihr den Siegelknopf schon dreimal als Pfand auf den Tisch gelegt. Mabel nimmt ihn nie, sonst hat das Mädchen am Morgen nichts mehr in der Hand."
+      "note": "Ihre Tochter hat ihr den Siegelknopf schon dreimal als Pfand auf den Tisch gelegt. Mabel nimmt ihn nie, sonst hat das Mädchen am Morgen nichts mehr in der Hand.",
+      "said": "Dreimal hat meine Tochter {Name} mir den Siegelknopf als Pfand auf den Tisch gelegt. Den lass ich liegen, sonst hat sie morgen nichts mehr.",
+      "mourn": "Den Siegelknopf von {Name} hab ich als Pfand jedes Mal abgelehnt. Heute liegt er auf dem Tisch und mir fehlt die Hand meiner Tochter drauf."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Mercy holte seinen Teller unter der Bank hervor und gab ihn dem Wachtmeister. Der Mann habe sogar noch ein zweites Mal gegessen, als seine Frau schon längst im Bett lag."
+      "note": "Mercy holte seinen Teller unter der Bank hervor und gab ihn dem Wachtmeister. Der Mann habe sogar noch ein zweites Mal gegessen, als seine Frau schon längst im Bett lag.",
+      "said": "Beim Abräumen langt {Name} auch unter die Bank. Was auf dem einen Teller war, wissen wir noch beide recht genau."
     },
     {
       "to": "villager:nicholas-melling",
       "kind": "complicity",
       "strength": 4,
-      "note": "Für jedes Pfund, das Melling beim Sonntagsbraten von der Rechnung streicht, bestätigt sie ihm schriftlich einen Besuch des anderen Verlobten. Den Bleistift hält sie schon bereit, wenn Pilbeam den Rahm holt."
+      "note": "Für jedes Pfund, das Melling beim Sonntagsbraten von der Rechnung streicht, bestätigt sie ihm schriftlich einen Besuch des anderen Verlobten. Den Bleistift hält sie schon bereit, wenn Pilbeam den Rahm holt.",
+      "said": "{Name} rechnet mir den Sonntagsbraten ab. Den Bleistift spitz ich schon, wenn einer den Rahm holen kommt."
     },
     {
       "to": "villager:susan-wetherell",
       "kind": "complicity",
       "strength": 3,
-      "note": "Nimmt Wetherell die Küken samt den abgelaufenen Wochenzetteln wieder ab. Für einen Korb Hafer gibt sie ihr die nächsten Eier, diesmal soll sie mit dem Verkaufen anfangen, ehe das erste seinen Namen kennt."
+      "note": "Nimmt Wetherell die Küken samt den abgelaufenen Wochenzetteln wieder ab. Für einen Korb Hafer gibt sie ihr die nächsten Eier, diesmal soll sie mit dem Verkaufen anfangen, ehe das erste seinen Namen kennt.",
+      "said": "{Name} bringt mir die Küken mit den Wochenzetteln zurück. Beim nächsten Gelege wär’s mir recht, wenn die Ware nicht mehr selber zur Tür reinliefe."
     }
   ],
   "heartpieces": [

@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:felix-dymond",
-      "why": "Felix bekommt den Ärger für die verfärbten Briefe. Sie sagt dann, der Sack habe in ihrem Zimmer im Färbewasser gestanden."
+      "why": "Felix bekommt den Ärger für die verfärbten Briefe. Sie sagt dann, der Sack habe in ihrem Zimmer im Färbewasser gestanden.",
+      "said": "Für {Name} trag ich die Verantwortung. Alle Beschwerden in meine Tasche, und zwar SOFORT."
     }
   ],
   "bonds": [
@@ -105,43 +106,56 @@
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 4,
-      "note": "Der Müller überlässt ihr das Brett am Kasten. Den Aufschub, den er selber braucht, schreibt er immer mit Tinte."
+      "note": "Der Müller überlässt ihr das Brett am Kasten. Den Aufschub, den er selber braucht, schreibt er immer mit Tinte.",
+      "said": "Mit {Name} teil ich mir die Schreibarbeit am Briefkasten. Mir überlässt er das Brett, seine eigenen Fristen schreibt er mit Tinte."
     },
     {
       "to": "villager:prudence-crowle",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Prudence hat die tiefe Falte in den Postsack genäht und erst nach Feierabend gefragt, was sich darin so hart anfühlt."
+      "note": "Prudence hat die tiefe Falte in den Postsack genäht und erst nach Feierabend gefragt, was sich darin so hart anfühlt.",
+      "said": "Auf {Name} lass ich nichts kommen. Die näht mir eine Falte in den Postsack, ZWEI HÄNDE tief, und fragt erst nach Feierabend, was da drückt.",
+      "mourn": "{Name} hat mir die Falte in den Postsack genäht, da hat keine Naht nachgegeben. Jetzt reißt mir der verdammte Sack an allen Ecken und ich hab bloß die EINE Nadel."
     },
     {
       "to": "villager:edgar-dymond",
       "kind": "family",
       "strength": 5,
-      "note": "Beim Großonkel hat sie die Schrift des Müllers aus den alten Geschäftsbriefen gelernt."
+      "note": "Beim Großonkel hat sie die Schrift des Müllers aus den alten Geschäftsbriefen gelernt.",
+      "said": "Mein Großonkel {Name} hat noch die alten Geschäftsbriefe vom Müller. Seit er mir die hingelegt hat, kenn ich dessen Schrift auf ZEHN SCHRITT.",
+      "mourn": "{Name} hat mir an alten Briefen gezeigt, wie der Müller sein M zieht. Mein Großonkel konnte die Hand schon nicht mehr still halten, aber das M saß!"
     },
     {
       "to": "villager:bess-dymond",
       "kind": "family",
       "strength": 4,
-      "note": "Will der Mutter beim nächsten Neumond eine Eilsendung in die Hände drücken, damit sie an der Post bleibt."
+      "note": "Will der Mutter beim nächsten Neumond eine Eilsendung in die Hände drücken, damit sie an der Post bleibt.",
+      "said": "Beim nächsten Neumond drück ich meiner Mutter {Name} eine Eilsendung in die Hand. Die bleibt mir schön bei der Post.",
+      "mourn": "Für meine Mutter {Name} hatt ich eine Eilsendung bereit, damit sie am Schalter bleibt. Zu spät, verdammt, ausgerechnet ich komm zu spät!"
     },
     {
       "to": "villager:ambrose-dymond",
       "kind": "family",
       "strength": 3,
-      "note": "Onkel Ambrose bringt ihr die nicht angenommenen Mahnungen einzeln zurück. Die Tasche war einmal zu schwer dafür."
+      "note": "Onkel Ambrose bringt ihr die nicht angenommenen Mahnungen einzeln zurück. Die Tasche war einmal zu schwer dafür.",
+      "said": "Onkel {Name} bringt mir die abgewiesenen Mahnungen einzeln zurück. EINMAL hat mich die volle Tasche in die Knie gezwungen, das hat ihm genügt.",
+      "mourn": "{Name} ist für jede einzelne Mahnung noch mal bei mir aufgetaucht. Ich hätt meinen Onkel mitsamt der Tasche heimgetragen, wenn ich gewusst hätt, wie mir das Klopfen fehlt."
     },
     {
       "to": "villager:felix-dymond",
       "kind": "family",
       "strength": 5,
-      "note": "Macht ihrem kleinen Bruder unauffällig einen Weg durch die Trauergäste. Auf dem Heimweg trägt sie das Kissen."
+      "note": "Macht ihrem kleinen Bruder unauffällig einen Weg durch die Trauergäste. Auf dem Heimweg trägt sie das Kissen.",
+      "said": "Wenn mein kleiner Bruder {Name} durchs Gedränge muss, mach ich ihm Platz. Zurück trag ich sein Kissen, das geht die Leute einen Dreck an.",
+      "mourn": "Für {Name} hab ich die Leute beiseitegeschoben, mein kleiner Bruder sollte durch. Heut hab ich mich noch mal umgedreht und das Kissen fester gepackt."
     },
     {
       "to": "villager:selma-whitcombe",
       "kind": "owed",
       "strength": 3,
-      "note": "Für die Schriftprobe schuldet ihr Whitcombe noch einen Abend als mittellose Witwe an der Haustür. Wenn die erst heult, wird sich zeigen, wie viel von der Mahnung Miles auswendig kann."
+      "note": "Für die Schriftprobe schuldet ihr Whitcombe noch einen Abend als mittellose Witwe an der Haustür. Wenn die erst heult, wird sich zeigen, wie viel von der Mahnung Miles auswendig kann.",
+      "said": "{Name} schuldet mir für die Schriftprobe noch EINEN Abend als arme Witwe an der Haustür. Bei der soll mein Liebster das Mahnen lernen.",
+      "mourn": "{Name} war mir noch einen Abend als heulende Witwe an der Tür schuldig, für die Schriftprobe. Jetzt darf ich die verdammte Rolle selber spielen."
     }
   ],
   "heartpieces": [

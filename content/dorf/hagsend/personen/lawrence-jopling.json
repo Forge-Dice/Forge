@@ -105,7 +105,8 @@
   "protects": [
     {
       "who": "villager:lydia-jopling",
-      "why": "Hat für Lydia ein Glas mit dem Namen des Verwalters vorbereitet. Er will neben der Schwester stehen, wenn das Erbe verteilt wird."
+      "why": "Hat für Lydia ein Glas mit dem Namen des Verwalters vorbereitet. Er will neben der Schwester stehen, wenn das Erbe verteilt wird.",
+      "said": "Die Schuld meiner Schwester {Name} ist mit null anzusetzen. Für jeden Penny, der sich darüber hinaus findet, verbürge ich mich persönlich."
     }
   ],
   "bonds": [
@@ -113,43 +114,54 @@
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 4,
-      "note": "Der Müller liefert ihm die Namen der säumigen Pächter und erhält jedes Glas mit einem anderen Siegel. In den Zuber sieht er nie."
+      "note": "Der Müller liefert ihm die Namen der säumigen Pächter und erhält jedes Glas mit einem anderen Siegel. In den Zuber sieht er nie.",
+      "said": "Meine Gläser nimmt {Name} nur mit verschiedenen Siegeln ab. Woher soll der Müller sonst wissen, welches ihm am meisten einbringt?"
     },
     {
       "to": "villager:josephine-kershaw",
       "kind": "complicity",
       "strength": 3,
-      "note": "Den Stempel des Verstorbenen drückt sie zweimal aufs Papier. Lawrence gibt ihr für den falschen Abdruck die Zinsen eines Monats."
+      "note": "Den Stempel des Verstorbenen drückt sie zweimal aufs Papier. Lawrence gibt ihr für den falschen Abdruck die Zinsen eines Monats.",
+      "said": "Bei {Name} gilt der zweite Abdruck so viel wie der erste. Wer die beiden zusammenzählt, kommt beim Zins auf einen Monat zu viel."
     },
     {
       "to": "villager:josiah-jopling",
       "kind": "family",
       "strength": 2,
-      "note": "Liefert dem Vater jeden Mai das alte Moos aus den Gläsern. Seine Rechnungen bindet er ihm unten an den Spaten."
+      "note": "Liefert dem Vater jeden Mai das alte Moos aus den Gläsern. Seine Rechnungen bindet er ihm unten an den Spaten.",
+      "said": "Das Moos aus den Gläsern kriegt im Mai mein Vater {Name}. Wann die Rechnung fällig ist, liest er unten am Spaten nach.",
+      "mourn": "Jeden Mai hab ich meinem Vater {Name} das alte Moos geliefert und die Rechnung an den Spaten gebunden. Der Stiel wird dieses Jahr ohne Papier auskommen."
     },
     {
       "to": "villager:hannah-jopling",
       "kind": "family",
       "strength": 4,
-      "note": "Seiner Mutter bringt er die seltenen Tiere, die sich beim bloßen Anblick eines Kranken schon zusammenziehen."
+      "note": "Seiner Mutter bringt er die seltenen Tiere, die sich beim bloßen Anblick eines Kranken schon zusammenziehen.",
+      "said": "Meiner Mutter {Name} bring ich die seltenen Egel, die sich schon beim Anblick eines Kranken zusammenziehen. Spart ihr die halbe Untersuchung.",
+      "mourn": "Für Mutter {Name} nahm ich die Egel beiseite, die einen Kranken gleich erkannten. Zwei davon sitzen noch im Glas, für die andern hab ich Abnehmer."
     },
     {
       "to": "villager:lydia-jopling",
       "kind": "family",
       "strength": 3,
-      "note": "Lässt Lydia jedes Glas mit einer anderen Farbe versiegeln. Für sich hat er ein braunes Zeichen wie hinter ihrem Ohr bestellt."
+      "note": "Lässt Lydia jedes Glas mit einer anderen Farbe versiegeln. Für sich hat er ein braunes Zeichen wie hinter ihrem Ohr bestellt.",
+      "said": "Die Siegel an den Gläsern macht meine Schwester {Name} in allen Farben. Für mich hab ich bei ihr das Braun von dem Fleck hinter ihrem Ohr bestellt.",
+      "mourn": "{Name} hat mir jedes Glas anders versiegelt. Die braune Farbe meiner Schwester geht zur Neige, ich berechne sie jetzt doppelt."
     },
     {
       "to": "villager:isabel-jopling",
       "kind": "family",
       "strength": 2,
-      "note": "Hat seine Schwester mit ihren Kränzen nie in den Kahn gelassen, seit sie ihm eine Schleife an den Zuber band."
+      "note": "Hat seine Schwester mit ihren Kränzen nie in den Kahn gelassen, seit sie ihm eine Schleife an den Zuber band.",
+      "said": "Seit meine Schwester {Name} dem Zuber eine Schleife umgebunden hat, bleiben ihre Kränze am Ufer. Wie lange soll ich die Enden aus dem Wasser fischen?",
+      "mourn": "Meine Schwester {Name} band mir eine Schleife um den Zuber und durfte mit ihren Kränzen nicht mehr an Bord. Ich hab aus dem Band vier gute Schnüre geschnitten."
     },
     {
       "to": "villager:jonathan-laverick",
       "kind": "complicity",
       "strength": 4,
-      "note": "Dass Jonathan Laverick den Lohnstempel in der Zahlstube festgeleimt hat, nimmt er ihm übel. Solange der Mann mit dem Namen eines Toten quittiert, wird er auch für die Blutegel zahlen, die dessen Mutter gar nicht braucht."
+      "note": "Dass Jonathan Laverick den Lohnstempel in der Zahlstube festgeleimt hat, nimmt er ihm übel. Solange der Mann mit dem Namen eines Toten quittiert, wird er auch für die Blutegel zahlen, die dessen Mutter gar nicht braucht.",
+      "said": "An jedem Zahltag hat {Name} mit mir abzurechnen. Dass er den Stempel in der Zahlstube festgeleimt hat, stand so nicht in der Abmachung."
     }
   ],
   "heartpieces": [

@@ -110,7 +110,8 @@
   "protects": [
     {
       "who": "villager:alfie-chislett",
-      "why": "Seit der Junge in der Kutsche spielt, sagt er jedem Neugierigen, die Stufe sei von allein auseinandergefallen."
+      "why": "Seit der Junge in der Kutsche spielt, sagt er jedem Neugierigen, die Stufe sei von allein auseinandergefallen.",
+      "said": "Mein Junge {Name} ist aus dem Spiel. Den Weg zu ihm kann sich die Wache sparen, für alles, was ich ihm auftrag, haft ich selbst."
     }
   ],
   "bonds": [
@@ -118,49 +119,61 @@
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 5,
-      "note": "Beim Wiegen flüstert er Hamish den nächsten Schuldner ins Ohr und nimmt den leeren Wechsel mit nach Hause."
+      "note": "Beim Wiegen flüstert er Hamish den nächsten Schuldner ins Ohr und nimmt den leeren Wechsel mit nach Hause.",
+      "said": "Mit {Name} hab ich beim Wiegen so meine Abrede. Was ich ihm ins Ohr sag, spart uns beiden die Tinte."
     },
     {
       "to": "villager:constance-chislett",
       "kind": "family",
       "strength": 3,
-      "note": "Lässt Constance im Hof gewähren, seit ihr blinder Wallach als Einziger durch den Nebel am Damm kam."
+      "note": "Lässt Constance im Hof gewähren, seit ihr blinder Wallach als Einziger durch den Nebel am Damm kam.",
+      "said": "Im Hof entscheidet meine Frau {Name}, seit ihr blinder Wallach als Einziger durch den Nebel am Damm kam. Spart mir schon den zweiten Kutscher.",
+      "mourn": "{Name} nahm den blinden Wallach durch den Nebel und brachte ihn sicher über den Damm. Hätt ich auf meine Frau gewettet wie auf den Gaul, wär ich heut ein reicher Mann."
     },
     {
       "to": "villager:bernard-chislett",
       "kind": "family",
       "strength": 2,
-      "note": "Hätte den Sohn lieber als Fuhrmann gesehen und lässt ihn im Hof die Haare am Kutschbock ausbürsten."
+      "note": "Hätte den Sohn lieber als Fuhrmann gesehen und lässt ihn im Hof die Haare am Kutschbock ausbürsten.",
+      "said": "Mein Sohn {Name} schert lieber Pferde, als dass er fährt. Immerhin bürstet er mir die Haare vom Bock, das spart den Knecht.",
+      "mourn": "{Name} hätte mein zweiter Fuhrmann werden sollen. Jetzt lass ich die Haare am Kutschbock, das Ausbürsten war die einzige Arbeit von meinem Sohn, die mich nichts kostete."
     },
     {
       "to": "villager:dinah-chislett",
       "kind": "family",
       "strength": 3,
-      "note": "Weiß, woher die Federn im Kamin kommen. Die erste hat er sich als Lesezeichen ins Pfandbuch geklebt."
+      "note": "Weiß, woher die Federn im Kamin kommen. Die erste hat er sich als Lesezeichen ins Pfandbuch geklebt.",
+      "said": "Von meiner Tochter {Name} schneit’s mir Federn in den Kamin. Mit der ersten find ich im Pfandbuch die richtige Seite wieder, sehr vorteilhaft.",
+      "mourn": "Die erste Feder, die mir {Name} durch den Kamin schickte, klebte ich ins Pfandbuch. Wo die Feder meiner Tochter klebt, treib ich heut nichts ein."
     },
     {
       "to": "villager:alfie-chislett",
       "kind": "family",
       "strength": 4,
-      "note": "Sein Junge darf die Nummern an die abgeladenen Möbel malen. Hinter den Spiegeln steht, wer sie zuerst besaß."
+      "note": "Sein Junge darf die Nummern an die abgeladenen Möbel malen. Hinter den Spiegeln steht, wer sie zuerst besaß.",
+      "said": "Die Nummern malt mein Junge {Name} an die Möbel, sobald ich ablade. Ich spar mir den Schreiber und er kriegt die Kreide dazu.",
+      "mourn": "Mein Junge {Name} hat die Möbel durchnummeriert, da kam ich ohne Schreiber aus. Jetzt hab ich zwei Schränke mit der Sieben drauf und rück keinen von beiden raus."
     },
     {
       "to": "villager:rose-rawdon",
       "kind": "complicity",
       "strength": 4,
-      "note": "Bei Rawdon sitzt er neuerdings mit ausgestreckten Beinen unterm Tisch. Für jede Anschrift, die er ihr beim Abladen der Betten zusteckt, zieht sie ihm einen Nagel überm Knie heraus."
+      "note": "Bei Rawdon sitzt er neuerdings mit ausgestreckten Beinen unterm Tisch. Für jede Anschrift, die er ihr beim Abladen der Betten zusteckt, zieht sie ihm einen Nagel überm Knie heraus.",
+      "said": "Bei {Name} kann ich neuerdings die Beine unterm Tisch ausstrecken. Wir tun einander kleine Gefallen, das spart Pflaster für die Knie."
     },
     {
       "to": "villager:archibald-duggleby",
       "kind": "complicity",
       "strength": 3,
-      "note": "Duggleby soll ihm die alten Buchsen aus den Armenkarren ruhig weiter als frisch gegossen verkaufen. Solang der Mann ihm die Zeichen wegschleift, reibt er das Kirchensiegel gern selber ab."
+      "note": "Duggleby soll ihm die alten Buchsen aus den Armenkarren ruhig weiter als frisch gegossen verkaufen. Solang der Mann ihm die Zeichen wegschleift, reibt er das Kirchensiegel gern selber ab.",
+      "said": "Mit {Name} werd ich beim Kauf der Radbuchsen immer handelseinig. Fürs Schleifen nimmt er nichts und den letzten Fleck reib ich selber ab."
     },
     {
       "to": "villager:uriah-sherratt",
       "kind": "complicity",
       "strength": 4,
-      "note": "Vor jeder Fahrt sagt er Sherratt, bei welchem Gläubiger am Markt das Weggeld für beide zu holen ist. Auf den Kutscher ist Verlass, vor dem letzten Penny hebt der keinen Sargdeckel."
+      "note": "Vor jeder Fahrt sagt er Sherratt, bei welchem Gläubiger am Markt das Weggeld für beide zu holen ist. Auf den Kutscher ist Verlass, vor dem letzten Penny hebt der keinen Sargdeckel.",
+      "said": "{Name} und ich teilen uns das Weggeld am Markt. Wer’s auslegt, steht vor der Fahrt schon fest, vorteilhaft für zwei arme Kutscher."
     }
   ],
   "heartpieces": [

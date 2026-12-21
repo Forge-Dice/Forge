@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:charlotte-dacre",
-      "why": "Charlotte kennt den Weg für die Männer, die hinterher so weinen, dass sie die Laterne gar nicht mehr sehen können."
+      "why": "Charlotte kennt den Weg für die Männer, die hinterher so weinen, dass sie die Laterne gar nicht mehr sehen können.",
+      "said": "{Name} kann nichts dafür, das versprech ich. Wenn einer die Schuld heimtragen muss, ich trag’s."
     }
   ],
   "bonds": [
@@ -105,13 +106,16 @@
       "to": "villager:ivor-grimshaw",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Ivor zeigte ihm den Hochzeitsruf im Schilf. Dafür hat er den Vogelmann still aus der Reihe der Freier herausgeführt."
+      "note": "Ivor zeigte ihm den Hochzeitsruf im Schilf. Dafür hat er den Vogelmann still aus der Reihe der Freier herausgeführt.",
+      "said": "Den Hochzeitsruf im Schilf übe ich mit {Name}. Dafür hab ich ihn ganz sachte aus der Reihe der Freier gelotst, ehe einer gemerkt hat, wer da mitlief.",
+      "mourn": "{Name} hat mir im Schilf vorgemacht, wie man nach einer Braut ruft. Auf dem Kamm krieg ich’s noch hin, mit dem Mund fang ich gleich an zu weinen."
     },
     {
       "to": "villager:thomasin-bettany",
       "kind": "feud",
       "strength": 3,
-      "note": "Sie hat ihm das Licht mit einem Eimer Wasser ausgepustet und den letzten Freier beim Namen erkannt."
+      "note": "Sie hat ihm das Licht mit einem Eimer Wasser ausgepustet und den letzten Freier beim Namen erkannt.",
+      "said": "An der Tür von {Name} ist für mich Schluss mit der Brautschau. Einen ganzen Eimer Wasser hat sie mir über die Laterne gegossen und den letzten Freier hat sie auch noch erkannt."
     }
   ],
   "heartpieces": [
