@@ -1014,7 +1014,15 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   if (action.occasion === "own_secret" && !again && rumour !== undefined && g !== undefined && !s.saidLines.has(`rumour|${action.who}`) && !secretOut(s, action.who)) {
     s.saidLines.add(`rumour|${action.who}`);
     const heard = /heißt es|man sagt|sagen die|erzählt sich|reden|sagt man|fragen sich|sagen manche/i.test(rumour);
-    const lead = heard ? "" : `${pickLine(g.einleitung, rng, s.saidLines, avoid)} `;
+    // Hat schon jemand angedeutet, dass die Person etwas verbirgt, sagt Brack, woher er kommt: so hängt die
+    // Andeutung aus dem einen Gespräch am Gerücht im nächsten.
+    const hint = s.leverage.find((l) => l.kind === "secret" && l.against === action.who && l.from !== action.who);
+    const lead =
+      hint !== undefined && g.hinweis !== undefined && g.hinweis.length > 0
+        ? `${pickLine(g.hinweis, rng, s.saidLines, avoid).replaceAll("{Zeuge}", person(s, hint.from).name)} `
+        : heard
+          ? ""
+          : `${pickLine(g.einleitung, rng, s.saidLines, avoid)} `;
     return `${bridge === "" ? "" : `${bridge} `}${lead}${rumour} ${pickLine(g.nachfrage, rng, s.saidLines, avoid)}`;
   }
   const isVictim = s.cast.participants.some((p) => p.id === action.who && p.role === "victim");
