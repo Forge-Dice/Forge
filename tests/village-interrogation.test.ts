@@ -480,3 +480,25 @@ describe("Abschied (Gesprächsnotiz: Gespräche brachen mitten im Satz ab)", () 
     expect(decodeActions(encodeActions([{ kind: "farewell", who: who! }]))).toEqual([{ kind: "farewell", who: who! }]);
   });
 });
+
+describe("Gegenfrage: Brack antwortet auf das, was gefragt wurde (Gesprächsnotiz 4)", () => {
+  it("nach dem Grund, umgedreht oder über ihn selbst", () => {
+    const s = fresh(cases[0]!);
+    const [who, other] = [...s.reactions.keys()];
+    act(s, { kind: "ask", who: who!, occasion: "greeting" });
+    const otherName = c0name(other!);
+    const answer = (text: string, occasion: "about_person" | "whereabouts") => ({ occasion, stance: "deflect" as const, truthful: null, feeling: "indifference" as const, blockId: null, text, ...(occasion === "about_person" ? { about: { person: other! } } : {}) });
+    const lines = investigatorLines();
+    const replyTo = (text: string, occasion: "about_person" | "whereabouts") => {
+      s.pending.set(who!, { key: `${who}|${occasion}`, answer: answer(text, occasion) as never });
+      s.patience.set(who!, 9);
+      return act(s, { kind: "reply", who: who!, how: "ehrlich" }).said!;
+    };
+    const fill = (xs: readonly string[]) => xs.map((x) => x.replaceAll("{Person}", otherName));
+    expect(fill(lines.gegenfrageZu!.about_person!.selbst!)).toContain(replyTo(`Hältst du selber was von ${otherName.split(" ")[0]}?`, "about_person"));
+    expect(fill(lines.gegenfrageZu!.about_person!.ehrlich)).toContain(replyTo(`Warum fragst du nach ${otherName.split(" ")[0]}?`, "about_person"));
+    expect(lines.gegenfrageZu!.whereabouts!.selbst).toContain(replyTo("Und wo warst du denn?", "whereabouts"));
+    expect(lines.gegenfrageSelbst).toContain(replyTo("Hast du Freunde?", "whereabouts"));
+  });
+  const c0name = (id: string) => cases[0]!.before.villagers.find((v) => v.id === id)!.name;
+});
