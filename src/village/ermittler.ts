@@ -230,7 +230,14 @@ export function questionLine(occasion: Occasion, feeling: Feeling, facts: Questi
   if (cell === undefined) return "";
   const fill = (t: string) => t.replaceAll("{Opfer}", facts.Opfer ?? "das Opfer").replaceAll("{Person}", facts.Person ?? "");
   if (again) return tidy(`${pick(all.nachfragen, rng, said)} ${fill(pick(cell.kurz, rng))}`);
-  return tidy(fill(pick(cell[registerFor(feeling, rng)], rng, said)));
+  // Dieselbe Kernfrage nicht zweimal im Fall: zwölf der vierzig Ortsfragen enden auf „Wo warst du in der Nacht?“,
+  // und in jedem dritten Fall fragte Brack zwei Leute wortgleich (nur der Vorspann war anders).
+  const lines = cell[registerFor(feeling, rng)];
+  const tail = (t: string) => t.match(/[^.!?…]+\?\s*$/)?.[0]?.trim() ?? t;
+  const fresh = said === undefined ? lines : lines.filter((l) => !said.has(`frage|${tail(l)}`));
+  const line = pick(fresh.length > 0 ? fresh : lines, rng, said);
+  said?.add(`frage|${tail(line)}`);
+  return tidy(fill(line));
 }
 
 /** A line of the person in answer to the investigator's tone, in their voice (address, word swaps). */
