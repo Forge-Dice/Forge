@@ -391,7 +391,7 @@ describe("der Ermittler redet mit", () => {
         expect(investigatorLines().einwuerfe[tone].saetze).toContain(e.said);
         // Die Reaktion kommt aus den allgemeinen Zeilen oder aus denen ihres Temperaments (Auftrag 13).
         const lines = investigatorLines().einwuerfe[tone];
-        const pool = [...lines[e.outcome!], ...(lines.temperament?.[v.temperament]?.[e.outcome!] ?? [])];
+        const pool = [...lines[e.outcome!], ...(lines.temperament?.[v.temperament]?.[e.outcome!] ?? []), ...Object.values(lines.antworten ?? {}).flatMap((x) => x[e.outcome!] ?? [])];
         expect(pool.map((t) => t.replace(/,? ?\{Anrede\}/, "").slice(0, 8))).toContain(e.text.slice(0, 8));
         expect(s.patience.get(who)).toBe(e.outcome === "schlecht" ? before - 1 : before);
         results.add(e.outcome!);

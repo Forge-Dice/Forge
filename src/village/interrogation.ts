@@ -794,7 +794,7 @@ export function remarkOptions(s: InterrogationState, who: string): RemarkTone[] 
  * A remark answers the tone of the person's last line. It costs no patience; a fitting one wins a
  * point back (at most REMARK_BONUS_MAX times per person), a wrong one costs a point.
  */
-function remark(s: InterrogationState, who: string, tone: RemarkTone): LogEntry {
+function remark(s: InterrogationState, who: string, tone: RemarkTone, said = ""): LogEntry {
   const action: Action = { kind: "remark", who, tone };
   const v = person(s, who);
   const effects: string[] = [];
@@ -806,7 +806,9 @@ function remark(s: InterrogationState, who: string, tone: RemarkTone): LogEntry 
   s.remarkable.delete(who);
   const lines = investigatorLines().einwuerfe[tone];
   const rng = momentRng(s, "einwurf", who, tone);
-  const pool = reactionPool(lines[outcome], lines.temperament?.[v.temperament]?.[outcome], rng) ?? lines[outcome];
+  // Auf genau diesen Satz, wenn es dafür Antworten gibt: „Mein Vater hat mich aus der Schmiede gescheucht.“ → „Dein Vater war Schmied?“
+  const own = lines.antworten?.[said]?.[outcome];
+  const pool = own !== undefined && rng() < 0.8 ? own : (reactionPool(lines[outcome], lines.temperament?.[v.temperament]?.[outcome], rng) ?? lines[outcome]);
   const text = inVoice(pickLine(pool, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack");
   let closing: string | null = null;
   if (outcome === "gut") {
@@ -1020,7 +1022,7 @@ export function toFace(s: InterrogationState, l: Leverage): string {
 export function act(s: InterrogationState, action: Action): LogEntry {
   if (action.kind !== "reply") s.pending.delete(action.who);
   const said = investigatorSays(s, action);
-  const e = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about, action.tone) : action.kind === "press" ? press(s, action.who, action.leverage) : action.kind === "remark" ? remark(s, action.who, action.tone) : action.kind === "farewell" ? farewell(s, action.who) : reply(s, action.who, action.how);
+  const e = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about, action.tone) : action.kind === "press" ? press(s, action.who, action.leverage) : action.kind === "remark" ? remark(s, action.who, action.tone, said) : action.kind === "farewell" ? farewell(s, action.who) : reply(s, action.who, action.how);
   // Auf den Ton der letzten Zeile kann der Ermittler einmal eingehen; ein Einwurf selbst öffnet keinen neuen.
   if (action.kind !== "remark" && e.answer !== undefined && !s.closed.has(action.who)) s.remarkable.set(action.who, { blockId: e.answer.blockId, feeling: e.answer.feeling, stance: e.answer.stance, text: e.text });
   else s.remarkable.delete(action.who);
