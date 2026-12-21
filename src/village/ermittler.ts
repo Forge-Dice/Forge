@@ -69,7 +69,7 @@ const LinesSchema = z.strictObject({
    * (after an opinion), `ausweichen` (after a dodge). Seb 2026-12-19: talks read like a questionnaire.
    */
   bruecken: z
-    .strictObject({ ort: lines, verdacht: lines, verdachtNachfrage: lines, meinung: lines, ausweichen: lines, verweis: lines.optional(), ortSpezial: z.record(z.string(), lines).optional(), grund: z.record(z.string(), lines).optional() })
+    .strictObject({ ort: lines, verdacht: lines, verdachtNachfrage: lines, meinung: lines, ausweichen: lines, verweis: lines.optional(), ortSpezial: z.record(z.string(), lines).optional(), ortWieder: lines.optional(), grund: z.record(z.string(), lines).optional() })
     .optional(),
   /**
    * Person lines that colour an answer with what it is about: `ort` per place (key as the engine says it,
