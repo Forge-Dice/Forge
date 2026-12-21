@@ -1057,6 +1057,12 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
     if (own !== undefined && own.length > 0 && rng() < 0.5) return pickLine(own, rng, s.saidLines);
     return fill(pickLine(b.ort, rng, s.saidLines), "{Ort}", a.facts.Ort);
   }
+  // Nennt schon der Zweite denselben Namen, hört Brack das: „Noch einmal Hosea. Erst Temperance Sherratt, jetzt du.“
+  if (a.occasion === "suspicion" && a.about?.suspect !== undefined && a.facts?.Verdaechtiger !== undefined && b.verdachtWieder !== undefined) {
+    const earlier = s.leverage.find((l) => l.kind === "accusation" && l.against === a.about!.suspect && l.from !== who);
+    if (earlier !== undefined && rng() < 0.75)
+      return tidy(pickLine(b.verdachtWieder, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Zeuge}", person(s, earlier.from).name));
+  }
   if (a.occasion === "suspicion" && a.colour !== undefined && b.grund?.[a.colour] !== undefined && rng() < 0.6) return fill(pickLine(b.grund[a.colour]!, rng, s.saidLines), "{Name}", a.facts?.Verdaechtiger ?? a.facts?.Person ?? "");
   if (a.occasion === "suspicion" && a.facts?.Verdaechtiger !== undefined) {
     const followUp = about !== undefined && a.about?.suspect === about;
