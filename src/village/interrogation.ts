@@ -1184,7 +1184,8 @@ export function toFace(s: InterrogationState, l: Leverage): string {
 
 export function act(s: InterrogationState, action: Action): LogEntry {
   if (action.kind !== "reply") s.pending.delete(action.who);
-  const said = investigatorSays(s, action);
+  // Auch Bracks Satz nennt einen Namen nur einmal voll: „Dann steht dein Wort gegen das von Sam Vickers. Sam meint, …“
+  const said = onceInFull(s, investigatorSays(s, action));
   const e = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about, action.tone) : action.kind === "press" ? press(s, action.who, action.leverage) : action.kind === "remark" ? remark(s, action.who, action.tone, said) : action.kind === "farewell" ? farewell(s, action.who) : reply(s, action.who, action.how);
   // Auf den Ton der letzten Zeile kann der Ermittler einmal eingehen; ein Einwurf selbst öffnet keinen neuen.
   if (action.kind !== "remark" && e.answer !== undefined && !s.closed.has(action.who)) s.remarkable.set(action.who, { blockId: e.answer.blockId, feeling: e.answer.feeling, stance: e.answer.stance, text: e.text });
