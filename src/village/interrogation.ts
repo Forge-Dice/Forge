@@ -1009,7 +1009,10 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   if (action.kind === "farewell") {
     if (s.closed.has(action.who) || !canFarewell(s, action.who)) return "";
     const lines = all.abschied?.saetze;
-    const bye = lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[registerFor(s.reactions.get(action.who)?.feeling ?? "indifference", rng)], rng, s.saidLines, avoid);
+    // Dem Opfer sagt Brack nicht „Aber ich behalt dich im Auge.“: statt fest dann sachlich.
+    const reg = registerFor(s.reactions.get(action.who)?.feeling ?? "indifference", rng);
+    const victim = s.cast.participants.some((p) => p.id === action.who && p.role === "victim");
+    const bye = lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[victim && reg === "fest" ? "sachlich" : reg], rng, s.saidLines, avoid);
     const after = pressBridge(s, action.who, rng);
     // Kein „Gut. … Gut. Mehr will ich nicht.“: der Abschied verliert sein eigenes „Gut.“ hinter der Folgerung.
     const rest = bye.replace(/^(Gut|Schön|Na schön|Na gut|Also gut|Danke)[.,!]\s+/, "");
