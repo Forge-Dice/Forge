@@ -94,7 +94,7 @@ export type InterrogationState = {
   /** Per person: their last answer was a counter-question the investigator can still reply to. */
   readonly pending: Map<string, { readonly key: string; readonly answer: Answer }>;
   /** Per person: the line they said last, as long as the investigator may still answer its tone with a remark. */
-  readonly remarkable: Map<string, { readonly blockId: string | null; readonly feeling: Answer["feeling"]; readonly stance: Answer["stance"] }>;
+  readonly remarkable: Map<string, { readonly blockId: string | null; readonly feeling: Answer["feeling"]; readonly stance: Answer["stance"]; readonly text?: string }>;
   /** Per person: how many remarks already won patience back. */
   readonly remarkBonus: Map<string, number>;
   /** Lines the investigator already said in this case, so he does not repeat himself. */
@@ -707,7 +707,7 @@ export function remarkOptions(s: InterrogationState, who: string): RemarkTone[] 
   // Jeden Einwurf nur einmal je Person: „Etwas von dir erzählen“ passte immer und kam bis zu viermal
   // in einem Gespräch (Codex-Notiz Auftrag 11).
   const used = new Set(s.log.filter((e) => e.who === who && e.action.kind === "remark").map((e) => (e.action as { tone: RemarkTone }).tone));
-  return remarksFor(last.blockId === null ? null : blockById(s.ctx.bank, last.blockId), last.feeling, r.villager, last.stance).filter((t) => !used.has(t));
+  return remarksFor(last.blockId === null ? null : blockById(s.ctx.bank, last.blockId), last.feeling, r.villager, last.stance, last.text).filter((t) => !used.has(t));
 }
 
 /**
@@ -938,7 +938,7 @@ export function act(s: InterrogationState, action: Action): LogEntry {
   const said = investigatorSays(s, action);
   const e = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about, action.tone) : action.kind === "press" ? press(s, action.who, action.leverage) : action.kind === "remark" ? remark(s, action.who, action.tone) : action.kind === "farewell" ? farewell(s, action.who) : reply(s, action.who, action.how);
   // Auf den Ton der letzten Zeile kann der Ermittler einmal eingehen; ein Einwurf selbst öffnet keinen neuen.
-  if (action.kind !== "remark" && e.answer !== undefined && !s.closed.has(action.who)) s.remarkable.set(action.who, { blockId: e.answer.blockId, feeling: e.answer.feeling, stance: e.answer.stance });
+  if (action.kind !== "remark" && e.answer !== undefined && !s.closed.has(action.who)) s.remarkable.set(action.who, { blockId: e.answer.blockId, feeling: e.answer.feeling, stance: e.answer.stance, text: e.text });
   else s.remarkable.delete(action.who);
   const entry: LogEntry = { ...e, said };
   s.log.push(entry);

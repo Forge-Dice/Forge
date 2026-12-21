@@ -4,7 +4,7 @@ import { padVillage } from "../src/village/filler.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
 import { aboutTargets, act, canFarewell, canReply, COST, decodeActions, encodeActions, QUESTIONS, remarkOptions, REMARK_BONUS_MAX, replay, startInterrogation, type Action, type InterrogationState } from "../src/village/interrogation.ts";
-import { investigatorLines, OPEN_TONES, openOutcome, remarkOutcome } from "../src/village/ermittler.ts";
+import { investigatorLines, OPEN_TONES, openOutcome, remarkOutcome, remarksFor } from "../src/village/ermittler.ts";
 import { formalAddress, tidy } from "../src/village/voice/voice.ts";
 import { canGiveIn } from "../src/village/reaction.ts";
 import { createWebHandler } from "../src/play/web.ts";
@@ -501,4 +501,14 @@ describe("Gegenfrage: Brack antwortet auf das, was gefragt wurde (Gesprächsnoti
     expect(lines.gegenfrageSelbst).toContain(replyTo("Hast du Freunde?", "whereabouts"));
   });
   const c0name = (id: string) => cases[0]!.before.villagers.find((v) => v.id === id)!.name;
+});
+
+describe("Einwürfe passen zur Zeile", () => {
+  it("kontern nur auf eine grobe Zeile, nicht auf jede Zeile einer wütenden Person", () => {
+    const adult = { age: 40 };
+    expect(remarksFor(null, "anger", adult, "truth", "Der kalte Absatz am Graben. Da haben wir die Füße auf den Stein gestellt.")).not.toContain("kontern");
+    expect(remarksFor(null, "anger", adult, "truth", "Ich war zu Hause! Schreib’s bloß auf.")).toContain("kontern");
+    expect(remarksFor(null, "anger", adult, "refuse", "Dazu sag ich nichts.")).toContain("gelassen");
+    expect(remarksFor({ tags: ["crude"] }, "indifference", adult, "truth", "Scheiß drauf.")).toContain("kontern");
+  });
 });
