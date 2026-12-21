@@ -98,7 +98,7 @@
     {
       "who": "villager:felix-dymond",
       "why": "Felix bekommt den Ärger für die verfärbten Briefe. Sie sagt dann, der Sack habe in ihrem Zimmer im Färbewasser gestanden.",
-      "said": "Für {Name} trag ich die Verantwortung. Alle Beschwerden in meine Tasche, und zwar SOFORT."
+      "said": "Alle Beschwerden über {Name} in meine Tasche, und zwar SOFORT!"
     }
   ],
   "bonds": [
@@ -107,15 +107,15 @@
       "kind": "complicity",
       "strength": 4,
       "note": "Der Müller überlässt ihr das Brett am Kasten. Den Aufschub, den er selber braucht, schreibt er immer mit Tinte.",
-      "said": "Mit {Name} teil ich mir die Schreibarbeit am Briefkasten. Mir überlässt er das Brett, seine eigenen Fristen schreibt er mit Tinte."
+      "said": "Am Kasten brauch ich für {Name} gerade EINEN Strich. Wie lange so ein Strich hält, kommt bei dem Mann ganz auf die Zahlungsfrist an."
     },
     {
       "to": "villager:prudence-crowle",
       "kind": "loyalty",
       "strength": 3,
       "note": "Prudence hat die tiefe Falte in den Postsack genäht und erst nach Feierabend gefragt, was sich darin so hart anfühlt.",
-      "said": "Auf {Name} lass ich nichts kommen. Die näht mir eine Falte in den Postsack, ZWEI HÄNDE tief, und fragt erst nach Feierabend, was da drückt.",
-      "mourn": "{Name} hat mir die Falte in den Postsack genäht, da hat keine Naht nachgegeben. Jetzt reißt mir der verdammte Sack an allen Ecken und ich hab bloß die EINE Nadel."
+      "said": "Die Naht von {Name} hält was aus. ZWEI HÄNDE tief macht sie mir die Falte im Postsack und fragt erst nach Feierabend, was da drückt.",
+      "mourn": "Die Falte im Postsack, die {Name} mir genäht hat, hielt bis zuletzt. Jetzt reißt mir der verdammte Sack an allen Ecken und ich hab bloß die EINE Nadel."
     },
     {
       "to": "villager:edgar-dymond",
@@ -123,7 +123,7 @@
       "strength": 5,
       "note": "Beim Großonkel hat sie die Schrift des Müllers aus den alten Geschäftsbriefen gelernt.",
       "said": "Mein Großonkel {Name} hat noch die alten Geschäftsbriefe vom Müller. Seit er mir die hingelegt hat, kenn ich dessen Schrift auf ZEHN SCHRITT.",
-      "mourn": "{Name} hat mir an alten Briefen gezeigt, wie der Müller sein M zieht. Mein Großonkel konnte die Hand schon nicht mehr still halten, aber das M saß!"
+      "mourn": "An alten Briefen hat mir Großonkel {Name} gezeigt, wie der Müller sein M zieht. Er hat die Hand schon nicht mehr still halten können, aber das M saß!"
     },
     {
       "to": "villager:bess-dymond",
@@ -154,8 +154,8 @@
       "kind": "owed",
       "strength": 3,
       "note": "Für die Schriftprobe schuldet ihr Whitcombe noch einen Abend als mittellose Witwe an der Haustür. Wenn die erst heult, wird sich zeigen, wie viel von der Mahnung Miles auswendig kann.",
-      "said": "{Name} schuldet mir für die Schriftprobe noch EINEN Abend als arme Witwe an der Haustür. Bei der soll mein Liebster das Mahnen lernen.",
-      "mourn": "{Name} war mir noch einen Abend als heulende Witwe an der Tür schuldig, für die Schriftprobe. Jetzt darf ich die verdammte Rolle selber spielen."
+      "said": "Für die Schriftprobe krieg ich von {Name} noch EINEN Abend lang das schönste Witwengeheul. Da kann mein Liebster an ihrer Haustür das Mahnen üben.",
+      "mourn": "EINEN Abend Witwengeheul hatte ich bei {Name} gut, für die Schriftprobe. Jetzt steh ich selber an der Tür und mein Liebster kann die verdammte Mahnung immer noch nicht auswendig."
     }
   ],
   "heartpieces": [

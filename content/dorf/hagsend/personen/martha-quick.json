@@ -109,7 +109,7 @@
     {
       "who": "villager:grace-ibbot",
       "why": "Die Fischfrau wollte einer Frau einen Vormittag Vorsprung verschaffen. Wenn der Mann in der alten Backstube den Namen seiner Anklägerin sagt, soll er wenigstens ihre Tür nicht finden.",
-      "said": "Über {Name} gibt’s bei mir kein schlechtes Wort. Wenn einer mit dem Finger auf sie zeigt, stell ich mich davor, so klein bin ich gar nicht."
+      "said": "Wenn einer mit dem Finger auf {Name} zeigt, stell ich mich davor, so klein bin ich gar nicht."
     }
   ],
   "bonds": [
@@ -119,7 +119,7 @@
       "strength": 5,
       "note": "Ihrem Vater nimmt sie die Feile aus dem Frühstücksbrötchen, sobald er am Fenster eingenickt ist. Weckt ihn das Knirschen, legt sie ihm die Feile in die Hand.",
       "said": "Sobald Vater {Name} am Fenster einnickt, hol ich ihm die Feile aus dem Brötchen. Wacht er auf, leg ich sie ihm ganz sachte in die Hand.",
-      "mourn": "Vater {Name} ist beim Frühstück oft eingenickt, dann hab ich ihm die Feile aus dem Brötchen gezogen. Heut hab ich sie ins Tuch gewickelt, ich ertrag das Knirschen nicht."
+      "mourn": "Beim Frühstück ist Vater {Name} oft eingenickt und ich konnt ihm die Feile aus dem Brot ziehen. Heut hab ich sie ins Tuch gewickelt, ich ertrag das Knirschen nicht."
     },
     {
       "to": "villager:naomi-quick",
@@ -127,7 +127,7 @@
       "strength": 3,
       "note": "Von der älteren Schwester lernte sie, Teig nach Gewicht zu verkaufen. Als Naomi das erste Gesicht ins Fenster stellte, half Martha ihr noch bei den Ohren.",
       "said": "Von meiner großen Schwester {Name} hab ich das Abwiegen vom Teig gelernt. Die Ohren am ersten Gesicht in ihrem Fenster sind allerdings von mir.",
-      "mourn": "{Name} hat mir beigebracht, den Teig pfundweise zu verkaufen, ich meiner Schwester das Formen der Ohren. Den Rest von meinem Pfund hab ich heut für zwei Ohren verbraucht."
+      "mourn": "Den Teig hab ich nach Pfund verkauft, seit meine große Schwester {Name} mir das vorgemacht hat. Heut ist zum ersten Mal was übrig, grad genug für zwei Ohren."
     },
     {
       "to": "villager:philip-quick",
@@ -142,7 +142,7 @@
       "kind": "complicity",
       "strength": 5,
       "note": "Gall bezahlt Kruste und Feuerung in bar. Wie viele von Mercys Badmarken noch für Fisch draufgehen, rechnen sie am Freitag hinter der Schanktheke aus.",
-      "said": "Kruste und Feuer zahlt {Name} gleich, beim Fisch haben wir’s anders ausgemacht. Freitags reicht der Platz hinterm Tresen für uns zwei und die Rechnung."
+      "said": "Ob ich für {Name} ein Stück Fisch mit einbacke? Ja, aber den Preis sag ich nur ihr, und am liebsten, wenn der Laden schon zu ist."
     },
     {
       "to": "villager:grace-ibbot",
