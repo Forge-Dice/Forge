@@ -533,3 +533,24 @@ describe("Geheimnis schon heraus", () => {
     expect(checked).toBeGreaterThan(20);
   });
 });
+
+describe("Andeutung (Gesprächsnotiz 1: das Buch wusste mehr als das Gespräch)", () => {
+  it("eine Meinung, die ein Druckmittel bringt, deutet das Geheimnis hörbar an", () => {
+    let hints = 0;
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 99);
+        for (const t of aboutTargets(s, who)) {
+          const before = s.leverage.length;
+          const e = act(s, { kind: "ask", who, occasion: "about_person", about: t });
+          if (!s.leverage.slice(before).some((l) => l.kind === "secret")) continue;
+          const lines = investigatorLines().andeutung!.map((l) => l.split("{Name}")[0]!.trim()).filter((x) => x.length > 3);
+          expect(lines.some((l) => e.text.includes(l)), e.text).toBe(true);
+          hints++;
+        }
+      }
+    }
+    expect(hints).toBeGreaterThan(5);
+  });
+});

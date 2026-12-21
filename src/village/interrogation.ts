@@ -237,7 +237,11 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   }
   if (repeat) a = s.given.get(key) ?? a;
   // Druckmittel aus der Antwort.
+  const levBefore = s.leverage.length;
   if (!repeat) leverageFrom(s, who, occasion, a, effects);
+  // Ein Druckmittel aus einer Meinung muss man hören: sonst stand „deutet an, dass X etwas verbirgt“ im Buch,
+  // obwohl die Person nur „Ich find Frank ganz nett.“ gesagt hatte (Gesprächsnotiz 1, Daniel/Frank).
+  const hinted = s.leverage.slice(levBefore).find((l) => l.kind === "secret" && l.from === who);
   // Nachhaken: dieselbe Aussage, andere Worte aus der Textbank. Wer nur ausgewichen ist und nichts
   // zu verbergen hat, gibt nach und sagt jetzt, was er weiß.
   let said = a;
@@ -270,10 +274,18 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     effects.push(`${v.name} ${note}${canGiveIn(s.ctx, who, a) ? " Nachhaken lohnt sich vielleicht." : ""}`);
   }
   if (!repeat) said = withColour(s, who, said);
+  if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against)}` };
   noteSpoken(s, who, said);
   const closing = spend(s, who, repeat ? COST.repeat : COST.ask, effects);
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
+}
+
+/** The sentence that lets a secret show through an opinion („Nur: Bei Frank ist nicht alles so, wie es aussieht.“). */
+function hintLine(s: InterrogationState, who: string, about: string): string {
+  const v = person(s, who);
+  const lines = investigatorLines().andeutung ?? ["Aber bei {Name} ist nicht alles, wie es aussieht."];
+  return inVoice(pickLine(lines, momentRng(s, "andeutung", who, about), s.saidLines).replaceAll("{Name}", nameAs(v, person(s, about).name)), v, s.ctx.investigatorSurname ?? "Brack", false);
 }
 
 /** Whether the secret behind the person's standing lie came out in this case. */
