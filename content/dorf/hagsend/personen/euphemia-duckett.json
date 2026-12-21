@@ -107,7 +107,7 @@
     {
       "who": "villager:oswin-gedge",
       "why": "Gedge kennt die Grenze zwischen Fundsachen und Ladenbestand. Er setzt sie jeden Sonnabend neu fest, wenn sie zu wenig verdient.",
-      "said": "Darf ich Tee nachschenken, bis der letzte Strich vom Namen {Name} aus dem Buch verschwunden ist?"
+      "said": "Für {Name} bürge ich, der Mann ist ehrlich. Darf ich Tee nachschenken, bis der letzte Strich von seinem Namen aus dem Buch verschwunden ist?"
     }
   ],
   "bonds": [
@@ -116,15 +116,15 @@
       "kind": "loyalty",
       "strength": 3,
       "note": "Amelia weist die Eiligsten zum Kiosk. Einen Topf mit Sprung durfte sie als Waschschüssel behalten.",
-      "said": "Darf ich mal verraten, wer mir die eilige Kundschaft an den Kiosk schickt? {Name} hat dafür sogar einen eigenen Waschtopf von mir bekommen, mit einem winzigen Sprung.",
-      "mourn": "{Name} schickte mir die Leute, die es eilig hatten, gleich an den Kiosk. Jetzt laufen sie bis zum nächsten Busch und das Mädchen hat mir nicht mal den Waschtopf dagelassen."
+      "said": "{Name} schickt mir jeden, der dringend aufs Häuschen muss, an den Kiosk. Darf’s dann der Nachttopf mit Goldrand sein?",
+      "mourn": "{Name} schickte mir jeden an den Kiosk, der dringend einen Nachttopf brauchte. Jetzt laufen sie bis zum nächsten Busch und ich sitz auf zwei Dutzend."
     },
     {
       "to": "villager:oswin-gedge",
       "kind": "complicity",
       "strength": 4,
       "note": "Versteckt seine Suchquittungen im Stapel der Nachtgeschirre. Er nimmt dafür jedes Stück mit abgebrochenem Henkel als Verlust auf.",
-      "said": "Für {Name} hab ich sogar im höchsten Stapel Platz für ein bisschen Papier. Darf’s klappern oder lesen wir lieber nur die oberste Quittung?"
+      "said": "{Name} vertraut mir Papiere an, die kein Kunde lesen soll. Wer schaut schon unter den untersten Nachttopf?"
     }
   ],
   "heartpieces": [
