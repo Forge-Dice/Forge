@@ -667,8 +667,8 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   if (farbe === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts === undefined) return a;
   const rng = momentRng(s, "farbe", who, a.occasion);
   const v = person(s, who);
-  const told = feudLine(s, who, v, a, rng) ?? tieLine(s, who, v, a, rng);
-  if (told !== undefined) return told;
+  const story = feudLine(s, who, v, a, rng) ?? tieLine(s, who, v, a, rng);
+  if (story !== undefined) return story;
   if (rng() >= RELATED_COLOUR) return a;
   let pool: readonly string[] | undefined;
   let colour: string | undefined;
@@ -693,7 +693,15 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
     name = a.facts.Person ?? "";
     pool = farbe.meinung[rel];
   }
-  if (pool === undefined || pool.length === 0) return a;
+  // Dieselbe Beziehung erzählt man über einen Menschen nur einmal: „Ich schulde Crowle noch was“ kam erst beim
+  // Verdacht und gleich wieder bei der Meinung (Seed 966). Und kein Satz, den im Fall schon jemand gesagt hat.
+  const target = a.occasion === "suspicion" ? a.about?.suspect : a.occasion === "about_person" ? a.about?.person : undefined;
+  const told = target === undefined ? undefined : `farbe|${who}|${target}`;
+  if (told !== undefined && s.saidLines.has(told)) return a;
+  const fresh = pool?.filter((x) => !s.saidLines.has(x));
+  if (fresh === undefined || fresh.length === 0) return a;
+  if (told !== undefined) s.saidLines.add(told);
+  pool = fresh;
   const line = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)).replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Die passende Farbe ersetzt den Zufallssatz der Bank: erst bis zur Aussage kürzen, dann anhängen.
   return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, colour };
