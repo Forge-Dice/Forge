@@ -241,6 +241,216 @@
         "Glaubst du, ich spring, wenn du pfeifst?",
         "Versuch’s mal eine Spur höflicher."
       ]
+    },
+    "temperament": {
+      "soft": {
+        "gut": {
+          "freundlich": [
+            "Oh, wie nett du fragst.",
+            "So lieb hat heut noch keiner mit mir geredet.",
+            "Du bist ja freundlich. Das tut gut.",
+            "Danke, dass du so höflich bist."
+          ],
+          "mitfuehlend": [
+            "Danke. Das hab ich gebraucht.",
+            "Du merkst es also. Danke dir.",
+            "Wie gut, dass einer nachfragt, wie’s mir geht.",
+            "Ach, du bist lieb. Komm rein."
+          ],
+          "locker": [
+            "Hihi. Du bist lustig.",
+            "Na, du bringst mich ja zum Lachen.",
+            "So ein Spaß tut heut richtig gut."
+          ],
+          "schroff": [
+            "Ja, gut. Ich mach ja schon.",
+            "Schon recht. Ich bin ja da."
+          ]
+        },
+        "schlecht": {
+          "freundlich": [
+            "Du bist so freundlich. Was ist denn passiert?",
+            "So nett? Jetzt hab ich Angst."
+          ],
+          "mitfuehlend": [
+            "Ach, bitte nicht so mitleidig. Sonst wein ich.",
+            "Hör auf, sonst fang ich an zu heulen."
+          ],
+          "locker": [
+            "Mir ist heut nicht nach Scherzen. Entschuldige.",
+            "Bitte keine Witze. Nicht heute."
+          ],
+          "schroff": [
+            "Bitte nicht so laut. Ich erschreck mich so leicht.",
+            "Warum bist du denn so streng mit mir?",
+            "Du musst mich nicht anfahren. Ich red ja.",
+            "Oh. So grob? Was hab ich denn getan?"
+          ]
+        }
+      },
+      "hard": {
+        "gut": {
+          "freundlich": [
+            "Na gut. Höflich ist auch was.",
+            "Freundlich, aber nicht weich. Das geht."
+          ],
+          "mitfuehlend": [
+            "Hm. Danke. Aber jammern tu ich nicht.",
+            "Schon gut. Ich halt was aus."
+          ],
+          "locker": [
+            "Ha! Du hast ja Mumm.",
+            "Den Spruch merk ich mir. Nicht schlecht."
+          ],
+          "schroff": [
+            "So red ich auch. Gut.",
+            "Endlich einer ohne Gesülze.",
+            "Recht so. Gleich zur Sache.",
+            "Klare Worte. Das mag ich."
+          ]
+        },
+        "schlecht": {
+          "freundlich": [
+            "Lass das Süßholz. Was willst du?",
+            "Spar dir das Lächeln.",
+            "Mit Freundlichkeit kommst du bei mir nicht weit."
+          ],
+          "mitfuehlend": [
+            "Ich brauch kein Mitleid. Von keinem.",
+            "Bemitleide wen anders.",
+            "Behalt dein Mitleid. Ich komm zurecht."
+          ],
+          "locker": [
+            "Lach nicht so blöd. Hier ist was passiert.",
+            "Für Witze bin ich der Falsche."
+          ],
+          "schroff": [
+            "Nicht in dem Ton, Freundchen.",
+            "Wer bist du, dass du mich so anfährst?"
+          ]
+        }
+      },
+      "cold": {
+        "gut": {
+          "freundlich": [
+            "Höflich. Gut. Dann wird’s kurz.",
+            "Angenehm. Die Form stimmt."
+          ],
+          "mitfuehlend": [
+            "Nett gemeint. Ich komme zurecht.",
+            "Danke. Sachlich wär mir trotzdem lieber."
+          ],
+          "locker": [
+            "Hm. Immerhin kein Gejammer.",
+            "Witzig. Halbwegs."
+          ],
+          "schroff": [
+            "Sachlich. So ist es recht.",
+            "Gut. Ohne Umschweife.",
+            "Knapp und klar. Das spart Zeit."
+          ]
+        },
+        "schlecht": {
+          "freundlich": [
+            "Die Freundlichkeit kannst du dir sparen.",
+            "Zu viel Lächeln für ein Verhör.",
+            "Lass das Getue. Was willst du?"
+          ],
+          "mitfuehlend": [
+            "Gefühle gehören nicht zur Sache.",
+            "Dein Mitgefühl ist hier fehl am Platz.",
+            "Ich brauche keinen Trost. Nur Ruhe."
+          ],
+          "locker": [
+            "Für Späße ist das der falsche Anlass.",
+            "Witze notiere ich nicht."
+          ],
+          "schroff": [
+            "Der Ton gefällt mir nicht.",
+            "So nicht. Noch einmal, höflicher."
+          ]
+        }
+      },
+      "sly": {
+        "gut": {
+          "freundlich": [
+            "Oh, so charmant? Dann reden wir.",
+            "Du weißt, wie man fragt. Gefällt mir."
+          ],
+          "mitfuehlend": [
+            "Wie lieb von dir. Ob du’s auch meinst?",
+            "Na, du hast ja ein weiches Herz."
+          ],
+          "locker": [
+            "Ha! Einer mit Witz. Endlich.",
+            "Du gefällst mir. Wir werden uns verstehen.",
+            "So einen hab ich lang nicht gehabt. Komm rein.",
+            "Gut gesagt! Den Spruch klau ich mir."
+          ],
+          "schroff": [
+            "Gleich zur Sache? Mir recht.",
+            "Hart, aber ehrlich. Na gut."
+          ]
+        },
+        "schlecht": {
+          "freundlich": [
+            "So freundlich? Was willst du mir verkaufen?",
+            "Wer so lächelt, will was. Was denn?"
+          ],
+          "mitfuehlend": [
+            "Spar dir die Tränen. Die kenn ich, die sind gespielt.",
+            "Mitleid? Da bin ich mal gespannt, was das kostet."
+          ],
+          "locker": [
+            "Ha. Ha. Sehr komisch. Nicht.",
+            "Den Witz hab ich schon besser gehört."
+          ],
+          "schroff": [
+            "Oho, so einer bist du also.",
+            "Mit dem Ton kommst du bei mir nicht durch."
+          ]
+        }
+      },
+      "mad": {
+        "gut": {
+          "freundlich": [
+            "Du bist freundlich. Die Wände sagen das auch.",
+            "Ein freundlicher Mensch! Ich hab’s gewusst."
+          ],
+          "mitfuehlend": [
+            "Du hörst es auch, nicht wahr? Das Weinen.",
+            "Ja, ja. Du verstehst das."
+          ],
+          "locker": [
+            "Hihi! Du lachst wie die Uhr.",
+            "Ein Spaßmacher! Die Stimmen mögen dich.",
+            "Ha! Genau so hat’s der Nebel gesagt.",
+            "Du bist lustig. Komm rein, schnell."
+          ],
+          "schroff": [
+            "Ja! Laut! Dann hören die andern weg.",
+            "Stramm, ja. Ich steh schon gerade."
+          ]
+        },
+        "schlecht": {
+          "freundlich": [
+            "Zu freundlich. Das ist eine Falle.",
+            "Du lächelst. Warum lächelst du?"
+          ],
+          "mitfuehlend": [
+            "Kein Mitleid! Das zieht die Schatten an.",
+            "Schau nicht so traurig, sonst kommt der Regen."
+          ],
+          "locker": [
+            "Nicht lachen! Die da oben hören das.",
+            "Lach nicht, das bringt Unglück."
+          ],
+          "schroff": [
+            "Nicht so laut! Die Wände zittern.",
+            "Schrei nicht. Ich hör dich doppelt."
+          ]
+        }
+      }
     }
   },
   "fragen": {

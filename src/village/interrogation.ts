@@ -238,6 +238,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   if (repeat) a = s.given.get(key) ?? a;
   // Druckmittel aus der Antwort.
   const levBefore = s.leverage.length;
+  if (!repeat) noteSpoken(s, who, a);
   if (!repeat) leverageFrom(s, who, occasion, a, effects);
   // Ein Druckmittel aus einer Meinung muss man hören: sonst stand „deutet an, dass X etwas verbirgt“ im Buch,
   // obwohl die Person nur „Ich find Frank ganz nett.“ gesagt hatte (Gesprächsnotiz 1, Daniel/Frank).
@@ -295,11 +296,12 @@ export function secretOut(s: InterrogationState, who: string): boolean {
 
 /** Remembers whose names the person said in this line (and whom the answer is about), see `spoken`. */
 function noteSpoken(s: InterrogationState, who: string, a: Answer): void {
-  for (const id of [a.about?.suspect, a.about?.witness]) if (id !== undefined) s.spoken.add(`${who}|${id}`);
+  if (a.about?.suspect !== undefined) s.spoken.add(`${who}|${a.about.suspect}`);
   const text = a.text.toLowerCase();
+  const said = (w: string) => w.length > 2 && new RegExp(`(?<!\\p{L})${w.toLowerCase()}(?!\\p{L})`, "u").test(text);
   for (const p of s.cast.participants) {
-    const first = person(s, p.id).name.split(/\s+/)[0]!;
-    if (p.id !== who && first.length > 2 && new RegExp(`(?<!\\p{L})${first.toLowerCase()}(?!\\p{L})`, "u").test(text)) s.spoken.add(`${who}|${p.id}`);
+    const parts = person(s, p.id).name.split(/\s+/);
+    if (p.id !== who && (said(parts[0]!) || (parts.length > 1 && said(parts.at(-1)!)))) s.spoken.add(`${who}|${p.id}`);
   }
 }
 
@@ -423,6 +425,8 @@ function checkAlibis(s: InterrogationState, effects: string[]): void {
     const a = answerOf(s, who, "whereabouts");
     const witness = a?.about?.witness;
     if (a === undefined || witness === undefined || a.truthful !== false) continue;
+    // Nur ein Zeuge, dessen Namen die Person ausgesprochen hat; sonst stand er bloß intern fest (Gesprächsnotiz 1, Hosea).
+    if (!s.spoken.has(`${who}|${witness}`)) continue;
     if (!s.asked.has(`${witness}|whereabouts`)) continue;
     const w = answerOf(s, witness, "whereabouts");
     // Wer das Alibi gegenseitig mitlügt („bei dir“ – „bei mir“), widerspricht nicht.
