@@ -98,15 +98,22 @@ export function formalAddress(text: string, signature = false): boolean {
 }
 
 /** Text checks per block, worked out once: the bank has 160 000 blocks and fits runs on every pick. */
-const SHAPES = new WeakMap<Block, { readonly formal: boolean; readonly question: boolean }>();
-function shapeOf(b: Block): { readonly formal: boolean; readonly question: boolean } {
+const SHAPES = new WeakMap<Block, { readonly formal: boolean; readonly question: boolean; readonly head: string }>();
+function shapeOf(b: Block): { readonly formal: boolean; readonly question: boolean; readonly head: string } {
   let s = SHAPES.get(b);
   if (s === undefined) {
-    s = { formal: formalAddress(b.text, b.villager !== undefined), question: /\?[“”"»!]*\s*$/.test(b.text) };
+    // Ohne Echo vorweg („{Opfer}? Hat mir nie viel bedeutet.“): das Echo fällt beim Zweiten ohnehin weg.
+    const first = b.text.replace(/^\{(Opfer|Person|Verdaechtiger)\}\?\s+/, "").match(/^[^.!?…]+[.!?…]+/)?.[0] ?? "";
+    s = { formal: formalAddress(b.text, b.villager !== undefined), question: /\?[“”"»!]*\s*$/.test(b.text), head: first.length >= 18 && !first.includes("{") ? first : "" };
     SHAPES.set(b, s);
   }
   return s;
 }
+/** Two people of a case should not open with the same sentence from two different blocks („Hat mir nie viel bedeutet.“). */
+const headUsed = (b: Block, used: Set<string>) => {
+  const h = shapeOf(b).head;
+  return h !== "" && used.has(`head|${h}`);
+};
 
 function fits(b: Block, q: BlockQuery, speaker: Villager, facts: Facts, feeling: Feeling): boolean {
   if (b.feeling !== "*" && b.feeling !== feeling) return false;
@@ -154,6 +161,7 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
     const b = weightedPick(rng, from.map((x) => [x, x.weight * (x.feeling === feeling ? 3 : 1) * (x.stance === q.stance ? 2 : 1) * (q.toward !== undefined && x.toward === q.toward ? 3 : 1)] as const));
     used.add(`${speaker.id}|${b.id}`);
     used.add(`*|${b.id}`);
+    if (shapeOf(b).head !== "") used.add(`head|${shapeOf(b).head}`);
     return b;
   };
   // Erst die eigene Stimme: ein Signatursatz der Person zum selben oder einem benachbarten Gefühl,
@@ -177,7 +185,7 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
   for (const allowUsed of [false, true]) {
     for (const feeling of [...near, ...FEELINGS.filter((f) => f !== q.feeling && !NEIGHBOURS[q.feeling].includes(f))]) {
       // Erst Sätze, die in diesem Fall noch niemand gesagt hat: zwei Leute sollen nicht dieselbe Formel benutzen.
-      const fitting = cell(feeling).filter((b) => fits(b, q, speaker, facts, feeling) && (allowUsed || (!used.has(`${speaker.id}|${b.id}`) && !used.has(`*|${b.id}`))));
+      const fitting = cell(feeling).filter((b) => fits(b, q, speaker, facts, feeling) && (allowUsed || (!used.has(`${speaker.id}|${b.id}`) && !used.has(`*|${b.id}`) && !headUsed(b, used))));
       if (fitting.length === 0) continue;
       const own = fitting.filter((b) => b.villager === speaker.id);
       return take(own.length > 0 && rng() < (dodge ? OWN_VOICE_DODGE : 0.7) ? own : fitting, feeling);
