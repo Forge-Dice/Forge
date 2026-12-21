@@ -422,7 +422,10 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: lieAnswer(v, rng), truthful: false });
       continue;
     }
-    const said = speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm, alive }, rng, surname, a.truthful, a.toward);
+    // Eine Begrüßung, die das Opfer bloß mit „sie“ oder „ihn“ meint („Hast du sie jetzt oder nicht?“, „Er schwebt wohl
+    // noch.“), versteht nur, wer selbst den Verlust hat. Alle anderen grüßen ohne solche Sätze.
+    const form = a.occasion === "greeting" && p.role !== "victim" ? null : victimForm;
+    const said = speak(ctx, v, a.occasion, a.stance, shown, a.facts, { victimKind, victimForm: form, alive }, rng, surname, a.truthful, a.toward);
     answers.push({ ...said, ...(a.occasion === "greeting" ? { text: clipGreeting(said.text) } : {}), about: a.about, facts: a.facts });
   }
 
