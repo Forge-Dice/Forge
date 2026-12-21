@@ -106,7 +106,8 @@
   "protects": [
     {
       "who": "villager:ezekiel-rush",
-      "why": "Er hat als Einziger aufgeschrieben, dass Onkel Jonah zur fraglichen Zeit am Bahnhof war. Sie will, dass er es noch selbst vorlesen kann."
+      "why": "Er hat als Einziger aufgeschrieben, dass Onkel Jonah zur fraglichen Zeit am Bahnhof war. Sie will, dass er es noch selbst vorlesen kann.",
+      "said": "{Name} hat mir bloß einen losen Knopf gebracht. Wer ihm mehr anhängen will, soll erst mal an mir vorbeikommen, die Nadel hab ich schon in der Hand."
     }
   ],
   "bonds": [
@@ -114,49 +115,60 @@
       "to": "villager:hamish-crowle",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Vater hat ihr als Kind das Stopfen beigebracht. Dass er Jonah an den Strick gebracht hat, ahnt sie noch nicht."
+      "note": "Ihr Vater hat ihr als Kind das Stopfen beigebracht. Dass er Jonah an den Strick gebracht hat, ahnt sie noch nicht.",
+      "said": "Mein Vater {Name} hat mir als Kind das Stopfen beigebracht. Den ersten Sack hab ich ihm umsonst geflickt, der Faden ging extra.",
+      "mourn": "Vater {Name} hat mir den ersten Penny fürs Stopfen gegeben. Ich hab ihn heut aus dem Saum geholt, ein bisschen blank an der Stelle, wo ich immer hingefasst hab."
     },
     {
       "to": "villager:cuthbert-marl",
       "kind": "owes",
       "strength": 3,
-      "note": "Für das Umdrehen des Grabsteins bekam er Geld. Fürs Schweigen schuldet sie ihm noch einen Dienst."
+      "note": "Für das Umdrehen des Grabsteins bekam er Geld. Fürs Schweigen schuldet sie ihm noch einen Dienst.",
+      "said": "Fürs Drehen vom Stein ist {Name} bezahlt. Fürs Stillhalten schuld ich ihm noch einen Dienst, hoffentlich einen mit anständigem Futter.",
+      "mourn": "{Name} hatte für sein Schweigen noch einen Dienst bei mir gut. Ich hab mir schon seinen besten Rock kommen lassen, vielleicht steckt eine Bestellung in der Tasche."
     },
     {
       "to": "villager:reuben-dunnage",
       "kind": "feud",
       "strength": 4,
-      "note": "Er hat bei der zweiten Durchsuchung die Puppe vom Haken gerissen und gefragt, ob der erste Strick nicht gehalten habe."
+      "note": "Er hat bei der zweiten Durchsuchung die Puppe vom Haken gerissen und gefragt, ob der erste Strick nicht gehalten habe.",
+      "said": "{Name} hat mir bei der zweiten Durchsuchung den Onkel aus Mehlsäcken vom Haken gerissen. Dem näh ich den Kragen so eng, dass der Knopf schon beim Fragen abspringt."
     },
     {
       "to": "villager:ralph-quick",
       "kind": "owed",
       "strength": 5,
-      "note": "Quick schuldet ihr die Feile mit Onkel Jonahs Buchstaben und sechs Pence für den Gang zum Arrest. Seit sie ihn am Morgen nach der Hinrichtung auf dem blanken Ende kauen sah, kauft sie dort kein Brötchen mehr."
+      "note": "Quick schuldet ihr die Feile mit Onkel Jonahs Buchstaben und sechs Pence für den Gang zum Arrest. Seit sie ihn am Morgen nach der Hinrichtung auf dem blanken Ende kauen sah, kauft sie dort kein Brötchen mehr.",
+      "said": "Eine Feile mit den Buchstaben von meinem Onkel und sechs Pence für den Gang zum Arrest schuldet mir {Name}. Seit ich ihn auf der Feile hab kauen sehen, kauf ich die Brötchen woanders.",
+      "mourn": "Bei {Name} hatte ich noch sechs Pence und die Feile von meinem Onkel gut. Das Geld kann im Laden bleiben, die Feile hätt ich gern mit seinen Zahnabdrücken."
     },
     {
       "to": "villager:ezekiel-rush",
       "kind": "complicity",
       "strength": 5,
-      "note": "Ist Rush für jede Zeile über Onkel Jonah dankbar. Bloß soll er aufhören, vor Dunnages linker Brusttasche den Hut zu ziehen, sonst kann sie das Futter gleich selber auftrennen."
+      "note": "Ist Rush für jede Zeile über Onkel Jonah dankbar. Bloß soll er aufhören, vor Dunnages linker Brusttasche den Hut zu ziehen, sonst kann sie das Futter gleich selber auftrennen.",
+      "said": "{Name} kriegt für jede Zeile einen Rock umsonst geflickt. Wenn er bloß beim Grüßen mal der linken Brusttasche die Ruhe gönnen wollt."
     },
     {
       "to": "villager:ellen-forster",
       "kind": "complicity",
       "strength": 3,
-      "note": "Bat Forster nur um den unteren Rand vom zweiten Abzug fürs Stopfei. Für die Ecke mit Quicks Brotsack könnte sie ihr die Hände küssen, da steht schwarz auf weiß, dass das Brot zwei Tage vor dem Urteil bezahlt war."
+      "note": "Bat Forster nur um den unteren Rand vom zweiten Abzug fürs Stopfei. Für die Ecke mit Quicks Brotsack könnte sie ihr die Hände küssen, da steht schwarz auf weiß, dass das Brot zwei Tage vor dem Urteil bezahlt war.",
+      "said": "Bei {Name} hab ich um einen schmalen Rand vom zweiten Abzug gebeten, fürs Stopfei. Für die Ecke, die sie mir drangelassen hat, könnt ich ihr die Hände küssen."
     },
     {
       "to": "villager:zillah-twigg",
       "kind": "complicity",
       "strength": 4,
-      "note": "Hielt das Blatt für Twigg flach auf dem Tisch, bis die fünf Buchstaben von der Lohnquittung durchkamen. Beim ersten Schritt auf der Sackrutsche steckte sie sich den Bleistift ins Haar und nähte mit schwarzen Fingerspitzen weiter."
+      "note": "Hielt das Blatt für Twigg flach auf dem Tisch, bis die fünf Buchstaben von der Lohnquittung durchkamen. Beim ersten Schritt auf der Sackrutsche steckte sie sich den Bleistift ins Haar und nähte mit schwarzen Fingerspitzen weiter.",
+      "said": "Für {Name} halt ich das Papier schön flach auf dem Tisch. Wenn oben die Sackrutsche knarrt, geht’s mit schwarzen Fingern an die weißen Säcke, passt."
     },
     {
       "to": "villager:lavinia-jukes",
       "kind": "complicity",
       "strength": 4,
-      "note": "Sucht Jukes aus einer Handvoll Uniformknöpfe für jeden ihrer ausgestopften Herren den richtigen heraus. Für das Schulterstück lässt sie sich ausnahmsweise auf einen Tausch ein, die passende Tasche hängt schon am Onkel."
+      "note": "Sucht Jukes aus einer Handvoll Uniformknöpfe für jeden ihrer ausgestopften Herren den richtigen heraus. Für das Schulterstück lässt sie sich ausnahmsweise auf einen Tausch ein, die passende Tasche hängt schon am Onkel.",
+      "said": "Die Knöpfe such ich {Name} nach Dienstgrad aus, da genügt ein Griff. Für das Schulterstück geb ich sogar was her, das längst angenäht ist."
     }
   ],
   "heartpieces": [

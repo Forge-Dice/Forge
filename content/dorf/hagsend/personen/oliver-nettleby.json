@@ -116,7 +116,8 @@
   "protects": [
     {
       "who": "villager:nora-nettleby",
-      "why": "Die Mutter hat den verdorbenen Ballen versponnen. Vor dem Bund würde er lieber zugeben, dass er an diesem Tag selbst am Rad saß."
+      "why": "Die Mutter hat den verdorbenen Ballen versponnen. Vor dem Bund würde er lieber zugeben, dass er an diesem Tag selbst am Rad saß.",
+      "said": "{Name} scheidet aus, ich hab die Arbeit selbst gemacht. Wer was dran findet, kriegt meine Lupe zum Nachprüfen."
     }
   ],
   "bonds": [
@@ -124,43 +125,56 @@
       "to": "villager:miriam-nettleby",
       "kind": "family",
       "strength": 3,
-      "note": "Großmutter zielt mit dem Hörrohr aufs Knie. Er lässt die Lupe im linken Auge, um zu sehen, wann sie das andere Ohr spitzt."
+      "note": "Großmutter zielt mit dem Hörrohr aufs Knie. Er lässt die Lupe im linken Auge, um zu sehen, wann sie das andere Ohr spitzt.",
+      "said": "Meine Großmutter {Name} zielt mit dem Hörrohr aufs Knie. Ich lass die Lupe im linken Auge und prüf, wie gut sich das andere Ohr noch bewegt.",
+      "mourn": "Großmutter {Name} hat mir vorm Gang ins Kloster jedes graue Haar vom Kragen gelesen. Heute hab ich unter der Lupe noch eins gefunden, sauber bis zur Wurzel."
     },
     {
       "to": "villager:phineas-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Der Vater hat ihm fürs erste Schaf einen halben Penny gezahlt. Für den ersten geschorenen Landvermesser fordert Oliver ein halbes Wasserrecht."
+      "note": "Der Vater hat ihm fürs erste Schaf einen halben Penny gezahlt. Für den ersten geschorenen Landvermesser fordert Oliver ein halbes Wasserrecht.",
+      "said": "Einen halben Penny hat Vater {Name} mir fürs erste Schaf gezahlt. Für einen Landvermesser verlang ich von ihm das halbe Wasserrecht.",
+      "mourn": "Vater {Name} hat mir fürs erste Schaf einen halben Penny gegeben. Der hat inzwischen eine Kerbe vom Prüfen und ist noch immer der einzige, den ich nicht ausgegeben hab."
     },
     {
       "to": "villager:nora-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Beim Spinnen hört Mutter jeden Fehler am Lauf des Fadens. Er hofft, beim schwarzen Haar habe sie gerade das zweite Rad getreten."
+      "note": "Beim Spinnen hört Mutter jeden Fehler am Lauf des Fadens. Er hofft, beim schwarzen Haar habe sie gerade das zweite Rad getreten.",
+      "said": "Am Lauf des Fadens hört meine Mutter {Name} jeden Fehler. Wenn sie beide Räder tritt, geht ihr vielleicht ein schwarzes Haar durch.",
+      "mourn": "Mutter {Name} hat mir die Fehler schon beim Spinnen angesagt. Für eine Jacke Garn brauch ich jetzt mit der Lupe einen ganzen Tag."
     },
     {
       "to": "villager:margaret-nettleby",
       "kind": "family",
       "strength": 2,
-      "note": "Für die Schwester schor er die Naht an dem Lamm mit zwei Köpfen frei. Bei der ersten Vorführung lag er mit unter dem Markttisch und zog an den Fäden."
+      "note": "Für die Schwester schor er die Naht an dem Lamm mit zwei Köpfen frei. Bei der ersten Vorführung lag er mit unter dem Markttisch und zog an den Fäden.",
+      "said": "Für meine Schwester {Name} scher ich die Naht am zweiköpfigen Lamm frei. Bei der ersten Schau lag ich mit unterm Tisch, die Fäden waren zu kurz.",
+      "mourn": "{Name} hat mir vor der ersten Schau des Lamms die Fäden unter den Tisch gereicht. Meine Schwester hat an zwei Hälsen zusammen nur eine Naht gebraucht."
     },
     {
       "to": "villager:pearl-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Die kleine Schwester hält ihm die unruhigen Tiere, bis er mit dem Bauch fertig ist. Die letzte Locke am Schopf darf sie ihm jedes Mal aus der Hand nehmen und behalten."
+      "note": "Die kleine Schwester hält ihm die unruhigen Tiere, bis er mit dem Bauch fertig ist. Die letzte Locke am Schopf darf sie ihm jedes Mal aus der Hand nehmen und behalten.",
+      "said": "Meine kleine Schwester {Name} hält mir die Schafe, bis der Bauch geschoren ist. Ihr Lohn ist die letzte Locke vom Schopf, die nimmt sie mir selber aus der Hand.",
+      "mourn": "Meine kleine Schwester {Name} hat mir jedes noch so unruhige Schaf gehalten. Die letzte Locke vom Schopf hab ich ihr immer abgetreten, für den Verkauf taugt sie mir auch heut nicht."
     },
     {
       "to": "villager:philip-quick",
       "kind": "complicity",
       "strength": 5,
-      "note": "Hat den Bart im Kartenetui. Er kennt nun das Versteck der Wetteinsätze, der Heizer die Höhe des Betrags, den Oliver sich aus der Kasse nahm."
+      "note": "Hat den Bart im Kartenetui. Er kennt nun das Versteck der Wetteinsätze, der Heizer die Höhe des Betrags, den Oliver sich aus der Kasse nahm.",
+      "said": "Mit {Name} hab ich noch eine Rechnung vom letzten Stich offen. Sein Einsatz liegt bei mir im Kartenetui und wächst anscheinend weiter."
     },
     {
       "to": "villager:georgina-grimshaw",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Georgina hat das Spiel um den Bart bis zum letzten Stich verfolgt. Solange sie schweigt, schert er die Schafe am Teich vor allen anderen."
+      "note": "Georgina hat das Spiel um den Bart bis zum letzten Stich verfolgt. Solange sie schweigt, schert er die Schafe am Teich vor allen anderen.",
+      "said": "{Name} hat mir beim Spiel um den Bart bis zum letzten Stich zugesehen. Solang sie den Mund hält, sind die Schafe am Teich zuerst dran.",
+      "mourn": "{Name} hat jeden Stich gesehen, als ich um den Bart gespielt hab, und geschwiegen. Ihre Schafe am Teich hab ich vor allen andern geschoren, dabei bleibt’s."
     }
   ],
   "heartpieces": [

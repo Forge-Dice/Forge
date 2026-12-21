@@ -104,7 +104,8 @@
   "protects": [
     {
       "who": "villager:percival-musgrove",
-      "why": "Percival hat den Kessel im Fass vom Hof gerollt. Als die Wache an die Dauben klopfte, wurde er kreidebleich. Seither gibt Orpah an, sie habe die Fuhre selbst besorgt."
+      "why": "Percival hat den Kessel im Fass vom Hof gerollt. Als die Wache an die Dauben klopfte, wurde er kreidebleich. Seither gibt Orpah an, sie habe die Fuhre selbst besorgt.",
+      "said": "Was hier ab Hof geht, verantworte ich allein. Auf den Namen {Name} ist bei mir nicht mal ein Probeglas herausgegangen."
     }
   ],
   "bonds": [
@@ -112,25 +113,32 @@
       "to": "villager:rhoda-rudge",
       "kind": "family",
       "strength": 4,
-      "note": "Die kleine Schwester schob früher beim Brauen einen Schemel neben ihren. Orpah hebt ihn immer noch auf. Der dritte Fuß ist inzwischen ein Stück Eichenholz vom großen Bottich."
+      "note": "Die kleine Schwester schob früher beim Brauen einen Schemel neben ihren. Orpah hebt ihn immer noch auf. Der dritte Fuß ist inzwischen ein Stück Eichenholz vom großen Bottich.",
+      "said": "Den Schemel von meiner kleinen Schwester {Name} heb ich im Brauhaus auf. Zwei Beine sind noch von früher, das dritte hat mich ein Stück vom großen Bottich gekostet.",
+      "mourn": "{Name} hat als Kind ihren Schemel beim Brauen neben meinen geschoben. Ich hab meiner Schwester eine Flasche auf den Sims gestellt, das ist die erste, die keiner mit ihr teilt."
     },
     {
       "to": "villager:wallace-sproat",
       "kind": "complicity",
       "strength": 4,
-      "note": "Gibt dem Kellermeister die sauren Fässer. In den zurückgeschickten Spund ritzt er ihr den ältesten Jahrgang, auf den die Herren am Tisch getippt haben."
+      "note": "Gibt dem Kellermeister die sauren Fässer. In den zurückgeschickten Spund ritzt er ihr den ältesten Jahrgang, auf den die Herren am Tisch getippt haben.",
+      "said": "Von {Name} kommt jeder Spund mit einer Jahreszahl zurück. Je weiter die Herren zurückraten, desto teurer wird das nächste Fass."
     },
     {
       "to": "villager:percival-musgrove",
       "kind": "owes",
       "strength": 4,
-      "note": "Schuldet dem Fassbinder für den heimlichen Abtransport des Kupferkessels eine Woche Arbeit. Er will, dass sie mit ihm den Grund des Mühlteichs nach weiteren Fassreifen absucht."
+      "note": "Schuldet dem Fassbinder für den heimlichen Abtransport des Kupferkessels eine Woche Arbeit. Er will, dass sie mit ihm den Grund des Mühlteichs nach weiteren Fassreifen absucht.",
+      "said": "Für den Abtransport eines Kessels schuld ich {Name} eine Woche Arbeit. Er hat mich zum Reifensuchen im Mühlteich bestellt, trockene Strümpfe kosten extra.",
+      "mourn": "Für die Fuhre mit dem Kessel hatte {Name} eine Woche Arbeit bei mir gut. Bis zu den Knien im Mühlteich hab ich gestanden, den halben Montag kann ich ihm schon abziehen."
     },
     {
       "to": "villager:percival-musgrove",
       "kind": "owed",
       "strength": 3,
-      "note": "Sechs Fässer mit vollem Maß hat sie bei Musgrove gut, für jedes mit doppeltem Boden eins. Bis dahin hängt sein bester Hobel im Brauhaus so tief, dass er beim Reinkommen jedes Mal mit der Stirn quittiert."
+      "note": "Sechs Fässer mit vollem Maß hat sie bei Musgrove gut, für jedes mit doppeltem Boden eins. Bis dahin hängt sein bester Hobel im Brauhaus so tief, dass er beim Reinkommen jedes Mal mit der Stirn quittiert.",
+      "said": "Sechs Fässer mit vollem Maß schuldet mir {Name}. Sein bester Hobel hängt als Pfand grad so tief, dass er bei jedem Besuch mit der Stirn quittiert.",
+      "mourn": "Sechs volle Fässer hat mir {Name} für die mit dem doppelten Boden geschuldet. Ich hab seinen Hobel zum Verkauf angeschlagen, der bringt mir bestenfalls zwei ein."
     }
   ],
   "heartpieces": [

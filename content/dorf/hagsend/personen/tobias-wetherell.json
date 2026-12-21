@@ -116,7 +116,8 @@
   "protects": [
     {
       "who": "villager:rebecca-prowse",
-      "why": "Sie hat ihm den Schlüssel ihres Mannes zum Abformen gebracht. Als er ihn fallen ließ, stand sie als Erste mit ausgebreiteten Armen vor dem Brunnen."
+      "why": "Sie hat ihm den Schlüssel ihres Mannes zum Abformen gebracht. Als er ihn fallen ließ, stand sie als Erste mit ausgebreiteten Armen vor dem Brunnen.",
+      "said": "Beschwerden über {Name} werden hier nicht angenommen! Wer unbedingt eine Unterschrift braucht, kriegt meine und macht dann den Platz frei."
     }
   ],
   "bonds": [
@@ -124,43 +125,55 @@
       "to": "villager:vincent-wetherell",
       "kind": "family",
       "strength": 4,
-      "note": "Großvater hat in seinem Dorf aus Seife noch einen Marktbrunnen. Tobias hat ihn gebeten, als Nächstes das Schleusenhaus fortzuwaschen."
+      "note": "Großvater hat in seinem Dorf aus Seife noch einen Marktbrunnen. Tobias hat ihn gebeten, als Nächstes das Schleusenhaus fortzuwaschen.",
+      "said": "Bloß bei Großvater {Name} ist der Marktbrunnen noch offen, im Dorf aus Seife! Das Schleusenhaus könnt er mir dafür bei der nächsten Wäsche fortwaschen.",
+      "mourn": "Großvater {Name} hat mir den Marktbrunnen aus Seife nachgebaut. Jetzt steht das ganze Ding bei mir und wer einen Tropfen dranbringt, verliert seinen Stand!"
     },
     {
       "to": "villager:solomon-wetherell",
       "kind": "family",
       "strength": 3,
-      "note": "Vom Vater bezieht er die grünen Bonbons einzeln. Eine ganze Tüte käme billiger, aber der Alte will jeden Mittag die Neuigkeiten vom Platz."
+      "note": "Vom Vater bezieht er die grünen Bonbons einzeln. Eine ganze Tüte käme billiger, aber der Alte will jeden Mittag die Neuigkeiten vom Platz.",
+      "said": "Die Pfefferminztaler verkauft mir Vater {Name} einzeln, die Tüte wär billiger. Der Alte will aber jeden Mittag die Neuigkeiten vom Platz, und zwar frisch!",
+      "mourn": "Vater {Name} hat mir mittags für die Neuigkeiten vom Markt ein grünes Bonbon zugesteckt. Jetzt hab ich die ganze Tüte und soll den ganzen verdammten Tag den Mund halten!"
     },
     {
       "to": "villager:susan-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Seiner Frau stellt er für jedes geschlüpfte Küken eine Urkunde aus. Auf der ersten hat er die Zeile für den Vater mit einem Fragezeichen versehen. Sie hängt über ihrem Bett."
+      "note": "Seiner Frau stellt er für jedes geschlüpfte Küken eine Urkunde aus. Auf der ersten hat er die Zeile für den Vater mit einem Fragezeichen versehen. Sie hängt über ihrem Bett.",
+      "said": "Ohne Schein kein Küken auf dem Markt, für meine Frau {Name} schreib ich die Scheine selber! Beim Vater steht vorläufig ein Fragezeichen.",
+      "mourn": "Meiner Frau {Name} hab ich für jedes Küken eine Urkunde ausgestellt. Die erste hängt überm Bett und wer mir das Fragezeichen beim Vater verbessert, kriegt mit mir zu tun!"
     },
     {
       "to": "villager:una-wetherell",
       "kind": "family",
       "strength": 3,
-      "note": "Die Schwester hat ihm die erste Aufsehermütze auf einen Topf gespannt, bis sie groß genug war. An Markttagen kocht er ihr in dem Topf noch immer den Haferbrei."
+      "note": "Die Schwester hat ihm die erste Aufsehermütze auf einen Topf gespannt, bis sie groß genug war. An Markttagen kocht er ihr in dem Topf noch immer den Haferbrei.",
+      "said": "Meine Schwester {Name} hat mir die erste Amtsmütze auf einem Topf weit genug gespannt. An Markttagen koch ich ihr darin den Haferbrei, und zwar im Topf!",
+      "mourn": "{Name} hat mir die erste Aufsehermütze auf dem Topf geweitet, meiner Schwester hab ich dafür morgens den Brei gekocht. Der Topf ist zu groß für einen, die Mütze sitzt."
     },
     {
       "to": "villager:wesley-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Sein Junge darf den Markt am Abend schließen. Damit das Rufen bis zur letzten Bude reicht, nimmt er ihn auf die Schultern."
+      "note": "Sein Junge darf den Markt am Abend schließen. Damit das Rufen bis zur letzten Bude reicht, nimmt er ihn auf die Schultern.",
+      "said": "Mein Junge {Name} hat abends das letzte Wort auf dem Platz. Ich nehm ihn auf die Schultern, wenn er den Markt schließt, damit die hinterste Bude auch gehorcht!",
+      "mourn": "Zum Marktschluss hab ich meinen Jungen {Name} auf die Schultern genommen. Ich hab heut selber Schluss gebrüllt und keine einzige verdammte Taube ist aufgeflogen!"
     },
     {
       "to": "villager:silas-tredwell",
       "kind": "complicity",
       "strength": 3,
-      "note": "Der Doktor gibt jeden Mittag die Breite des grünen Streifens in Linien an. Tobias hält ihm dafür den Platz für den Wagen frei."
+      "note": "Der Doktor gibt jeden Mittag die Breite des grünen Streifens in Linien an. Tobias hält ihm dafür den Platz für den Wagen frei.",
+      "said": "Für den Wagen von {Name} bleibt der Platz vor den Fischständen frei! Dafür misst er mir mittags den grünen Streifen nach, auf die Linie genau."
     },
     {
       "to": "villager:rebecca-prowse",
       "kind": "complicity",
       "strength": 5,
-      "note": "Die beiden wollen den Schlüssel vor Owen wiederhaben. Bei jedem Besuch fragt Tobias die Frau vom Schleusenhaus, ob ihr Mann schon einen Schöpfer bestellt hat."
+      "note": "Die beiden wollen den Schlüssel vor Owen wiederhaben. Bei jedem Besuch fragt Tobias die Frau vom Schleusenhaus, ob ihr Mann schon einen Schöpfer bestellt hat.",
+      "said": "Bei {Name} erkundig ich mich bloß, ob ihr Mann schon einen Schöpfer bestellt hat. Wenn der eine Weile auf sich warten lässt, ist uns beiden gedient."
     }
   ],
   "heartpieces": [

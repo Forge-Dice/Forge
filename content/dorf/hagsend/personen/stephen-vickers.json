@@ -116,11 +116,13 @@
   "protects": [
     {
       "who": "villager:violet-vickers",
-      "why": "Wenn sie fortmuss, ruft er den ganzen Markt wach, damit die Wache vor lauter offenen Türen ihre übersieht."
+      "why": "Wenn sie fortmuss, ruft er den ganzen Markt wach, damit die Wache vor lauter offenen Türen ihre übersieht.",
+      "said": "Für {Name} sag ich aus, die hat mit der Sache nichts zu schaffen. Ich ruf’s auch über den Markt, bis alle Fenster offen sind."
     },
     {
       "who": "villager:simon-upton",
-      "why": "Für jede Minute, die der Glöckner ihnen geschenkt hat, würde Stephen eine Nacht vor dem Turm Wache stehen."
+      "why": "Für jede Minute, die der Glöckner ihnen geschenkt hat, würde Stephen eine Nacht vor dem Turm Wache stehen.",
+      "said": "Auf das Wort von {Name} ist Verlass. Wenn einer dran zweifelt, geh ich mit ihm die ganze Runde, bis er’s glaubt."
     }
   ],
   "bonds": [
@@ -128,49 +130,64 @@
       "to": "villager:titus-vickers",
       "kind": "family",
       "strength": 3,
-      "note": "Seit der Sache mit dem Türbrett wechselt Vater vor der Wache die Straßenseite. Die Laterne vor Stephens Küche dreht er trotzdem jeden Abend ein Stück weg."
+      "note": "Seit der Sache mit dem Türbrett wechselt Vater vor der Wache die Straßenseite. Die Laterne vor Stephens Küche dreht er trotzdem jeden Abend ein Stück weg.",
+      "said": "Vor der Wache geht mein Vater {Name} auf der andern Straßenseite an mir vorbei. Aber die Laterne vor meiner Küche dreht er abends immer noch ein Stück vom Fenster weg.",
+      "mourn": "Vater {Name} hat mir die Laterne vor der Küche immer weggedreht, auch wenn er mir kein Wort mehr gönnte. Heut hab ich im hellen Fenster gewartet, bis die Stunde um war."
     },
     {
       "to": "villager:ursula-vickers",
       "kind": "family",
       "strength": 4,
-      "note": "Mutter hält das Essen für ihn bis nach Mitternacht warm. Aus der Küche hört er schon vom Weg, für wie viele sie deckt."
+      "note": "Mutter hält das Essen für ihn bis nach Mitternacht warm. Aus der Küche hört er schon vom Weg, für wie viele sie deckt.",
+      "said": "Mutter {Name} hält mir das Essen bis nach Mitternacht warm. Schon auf dem Weg hör ich am Klappern, für wie viele sie heut deckt.",
+      "mourn": "Meiner Mutter {Name} hab ich noch die Stunde vors Fenster gerufen, wenn sie mich längst zum Essen hereingebeten hatte. Heut hab ich mich bei Mitternacht verhört, ich dachte, sie ruft."
     },
     {
       "to": "villager:violet-vickers",
       "kind": "family",
       "strength": 5,
-      "note": "Seine heimlich angetraute Frau. Nach außen nennen sie sich Geschwister. Das Hochzeitsbild hängt mit dem Gesicht zur Wand."
+      "note": "Seine heimlich angetraute Frau. Nach außen nennen sie sich Geschwister. Das Hochzeitsbild hängt mit dem Gesicht zur Wand.",
+      "said": "{Name} und ich wohnen als Geschwister in der Waschküche, so sagen wir’s vor der Tür. Unser Bild hängt mit dem Gesicht zur Wand, da haben wir beide Ringe an.",
+      "mourn": "Vor den Leuten hab ich {Name} meine Schwester genannt. Ich hab das Hochzeitsbild wieder umgedreht, damit ich meiner Frau beim Heimkommen gute Nacht sagen kann."
     },
     {
       "to": "villager:violet-vickers",
       "kind": "love",
       "strength": 5,
-      "note": "Beide tragen ihren Ring nachts offen. Morgens vor dem Ablegen dreht sie seinen einmal um den Finger, er ihren. Sie nennen das die zweite Trauung."
+      "note": "Beide tragen ihren Ring nachts offen. Morgens vor dem Ablegen dreht sie seinen einmal um den Finger, er ihren. Sie nennen das die zweite Trauung.",
+      "said": "Nachts trage ich meinen Ring offen wie {Name} den ihren. Morgens drehen wir uns die Ringe noch einmal um den Finger, das ist unsere zweite Trauung.",
+      "mourn": "Jeden Morgen hat {Name} meinen Ring am Finger gedreht und ich ihren, so haben wir uns noch mal getraut. Ich trag ihn heut noch ein Weilchen, bis es hell wird."
     },
     {
       "to": "villager:sam-vickers",
       "kind": "family",
       "strength": 4,
-      "note": "Sein kleiner Bruder bringt der Waschküche einen Sack Futter für eine offiziell verstorbene Katze. Sie teilen sich das Schweigen über die beiden Hausgäste."
+      "note": "Sein kleiner Bruder bringt der Waschküche einen Sack Futter für eine offiziell verstorbene Katze. Sie teilen sich das Schweigen über die beiden Hausgäste.",
+      "said": "Mein kleiner Bruder {Name} bringt mir das Katzenfutter bis in die Waschküche. Von dem, was da sonst noch wohnt, sagt keiner von uns ein Wort.",
+      "mourn": "Mein kleiner Bruder {Name} hat mir abends den Sack mit dem Katzenfutter gebracht. Wenn’s vor der Küche raschelt, lass ich die Laterne noch ein Weilchen draußen stehn."
     },
     {
       "to": "villager:simon-upton",
       "kind": "complicity",
       "strength": 5,
-      "note": "Als einziger Zeuge der Trauung ließ der Glöckner die Stunde warten. Stephen gibt ihm auf dem Heimweg durch die Turmtür Bescheid, dass sie beide noch da sind."
+      "note": "Als einziger Zeuge der Trauung ließ der Glöckner die Stunde warten. Stephen gibt ihm auf dem Heimweg durch die Turmtür Bescheid, dass sie beide noch da sind.",
+      "said": "Bei {Name} an der Turmtür halt ich auf dem Heimweg einen Moment an. Zwei kleine Worte sag ich ihm durch den Spalt, damit er weiß, dass wir noch zu zweit sind."
     },
     {
       "to": "villager:walter-tredwell",
       "kind": "owes",
       "strength": 3,
-      "note": "Für die Abschrift seiner Aussage schuldet er Walter fünf Minuten allein mit dem Mann vom Wäschesack. Jede Woche findet er einen Grund, den Besuch zu vertagen."
+      "note": "Für die Abschrift seiner Aussage schuldet er Walter fünf Minuten allein mit dem Mann vom Wäschesack. Jede Woche findet er einen Grund, den Besuch zu vertagen.",
+      "said": "Für die Abschrift meiner Aussage schuld ich {Name} fünf Minuten allein mit dem Mann vom Wäschesack. Nächste Woche, sag ich ihm, schon wieder nächste Woche.",
+      "mourn": "{Name} hatte mir die Abschrift gebracht und ich hatte ihm fünf Minuten beim Gefangenen versprochen. Ich hab heut vor der Tür gestanden und jede der fünf für ihn abgewartet."
     },
     {
       "to": "villager:vashti-underdown",
       "kind": "owes",
       "strength": 3,
-      "note": "Für die linkshändige Naht an Violets Wäschesack schuldet er Vashti bis zur nächsten Besichtigung noch den zweiten silbernen Kragenknopf. Seit er weiß, wie lange sie dafür geübt hat, schämt er sich, ihr mit offenem Kragen zu begegnen."
+      "note": "Für die linkshändige Naht an Violets Wäschesack schuldet er Vashti bis zur nächsten Besichtigung noch den zweiten silbernen Kragenknopf. Seit er weiß, wie lange sie dafür geübt hat, schämt er sich, ihr mit offenem Kragen zu begegnen.",
+      "said": "Für die Naht mit links am Wäschesack kriegt {Name} bis zur Besichtigung noch meinen zweiten silbernen Kragenknopf. Ich schäm mich schon, ihr mit offenem Kragen zu begegnen.",
+      "mourn": "Für die linke Naht am Sack hab ich {Name} noch einen silbernen Knopf geschuldet. Ich hab ihn abgetrennt und den Faden so lang drangelassen, dass sie ihn leicht wieder durchkriegt."
     }
   ],
   "heartpieces": [

@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:mark-ormiston",
-      "why": "Mark hat sich eine ganze Sitzung lang heiser gemuht. Wenn der Vollzieher wiederkommt, will Wallace den Laut so gut können, dass er ihn beim Zapfen selber hinkriegt."
+      "why": "Mark hat sich eine ganze Sitzung lang heiser gemuht. Wenn der Vollzieher wiederkommt, will Wallace den Laut so gut können, dass er ihn beim Zapfen selber hinkriegt.",
+      "said": "{Name} hat nichts damit zu schaffen, das war ich selber. Wenn’s erst nicht recht zu mir passen will, mach ich’s noch einmal vor, ein bisschen leiser."
     }
   ],
   "bonds": [
@@ -107,43 +108,54 @@
       "to": "villager:selina-sproat",
       "kind": "family",
       "strength": 5,
-      "note": "Er holt Selinas kleines Boot am Rechen aus dem Graben und wäscht das Besteck ab. Den Teller lässt er ungespült, damit sie sieht, dass einer gegessen hat."
+      "note": "Er holt Selinas kleines Boot am Rechen aus dem Graben und wäscht das Besteck ab. Den Teller lässt er ungespült, damit sie sieht, dass einer gegessen hat.",
+      "said": "Das kleine Boot meiner Frau {Name} hol ich am Rechen raus und wasch ihr alles ab, fast alles. Am Teller soll sie noch sehen können, dass einer gegessen hat.",
+      "mourn": "Meine Frau {Name} hat den Löffel im Boot immer umgedreht, wenn sie die Suppe losschickte. Ich hab ihn beim Abwaschen auch so hingelegt und noch einen Teller an den Tisch gerückt."
     },
     {
       "to": "villager:wilmot-sproat",
       "kind": "family",
       "strength": 4,
-      "note": "Als Wilmot auf dem Dachboden zu üben anfing, hat Wallace im Keller den tiefen Ton dazu geblasen. Die Nachbarn suchten eine Woche nach dem zweiten Geiger."
+      "note": "Als Wilmot auf dem Dachboden zu üben anfing, hat Wallace im Keller den tiefen Ton dazu geblasen. Die Nachbarn suchten eine Woche nach dem zweiten Geiger.",
+      "said": "Wenn mein Sohn {Name} unterm Dach Geige übt, blas ich ihm von unten den tiefen Ton dazu. Die Nachbarn haben eine Woche nach dem zweiten Geiger gesucht, so nah war ich dran.",
+      "mourn": "{Name} hat oben auf der Geige geübt und ich hab ihm von unten auf der Flasche geholfen. Mir war heut, als hätt mein Sohn einen Ton zu tief angesetzt, dabei war’s meiner."
     },
     {
       "to": "villager:sally-sproat",
       "kind": "family",
       "strength": 3,
-      "note": "Sally hat ihm das unterste Brett in ihrem Schrank zum Vorkosten angeboten. Als er die Gäste auf beiden Seiten reden hörte, hat er ihr ein Kissen für die langen Nächte gebracht."
+      "note": "Sally hat ihm das unterste Brett in ihrem Schrank zum Vorkosten angeboten. Als er die Gäste auf beiden Seiten reden hörte, hat er ihr ein Kissen für die langen Nächte gebracht.",
+      "said": "Mein erstes Probeglas im Schrank von {Name} hab ich auf dem untersten Brett getrunken. Seither hat meine Tochter für die langen Nächte wenigstens ein Kissen von mir.",
+      "mourn": "Meine Tochter {Name} ließ mich auf dem untersten Schrankbrett vorkosten und ich brachte ihr ein Kissen. Die Stimmen aus beiden Zimmern hör ich noch, bloß ihre krieg ich nicht mehr heraus."
     },
     {
       "to": "villager:orpah-rudge",
       "kind": "complicity",
       "strength": 4,
-      "note": "Ritzt ihr in jeden Spund den ältesten erratenen Jahrgang. Seit er einmal bis zu Großvaters Geburt zurückmusste, kostet ihn der Spaß einen Schilling mehr pro Fass."
+      "note": "Ritzt ihr in jeden Spund den ältesten erratenen Jahrgang. Seit er einmal bis zu Großvaters Geburt zurückmusste, kostet ihn der Spaß einen Schilling mehr pro Fass.",
+      "said": "Für {Name} ritz ich den ältesten Jahrgang in den Spund, den einer von den Herren errät. Bis zu Großvaters Geburt sind wir schon gekommen, das hat mich einen Schilling extra gekostet."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "owes",
       "strength": 3,
-      "note": "Schuldet Gall zwölf Schilling aus dem Vorschuss des Ratsherrn. Hat das Geld für Milch und Stroh ausgegeben und zahlt jeden Sonnabend einen Penny ab."
+      "note": "Schuldet Gall zwölf Schilling aus dem Vorschuss des Ratsherrn. Hat das Geld für Milch und Stroh ausgegeben und zahlt jeden Sonnabend einen Penny ab.",
+      "said": "Zwölf Schilling aus dem Vorschuss vom Ratsherrn schuld ich {Name} noch. Sonnabends bring ich ihr einen Penny, so kommt doch langsam was zusammen.",
+      "mourn": "Von den zwölf Schilling, die ich {Name} schuldete, hab ich jeden Sonnabend einen Penny abgetragen. Für den von heut hab ich mir die Tasche zugenäht, damit er mir nicht verlorengeht."
     },
     {
       "to": "villager:jack-latchford",
       "kind": "complicity",
       "strength": 4,
-      "note": "Ruft Jacks Bestellung immer laut genug für das weiße Frettchen bis in die Küche durch. Dafür durfte er das Flaschenbord behalten, als Gall die halbe Gaststube verlor."
+      "note": "Ruft Jacks Bestellung immer laut genug für das weiße Frettchen bis in die Küche durch. Dafür durfte er das Flaschenbord behalten, als Gall die halbe Gaststube verlor.",
+      "said": "Die Bestellung von {Name} ruf ich bis in die Küche, ein wenig lauter als die andern. Wenn’s dort einer hört, darf mein Flaschenbord an seinem Platz bleiben."
     },
     {
       "to": "villager:percival-musgrove",
       "kind": "complicity",
       "strength": 4,
-      "note": "Legt Percival Musgrove jeden alten Lieferzettel beiseite, seit er weiß, nach wessen Fass der Junge sucht. Für jedes Blatt rückt der zweite Boden im nächsten Fass einen Finger höher, und ihm schmeckt das gesparte Bier immer weniger."
+      "note": "Legt Percival Musgrove jeden alten Lieferzettel beiseite, seit er weiß, nach wessen Fass der Junge sucht. Für jedes Blatt rückt der zweite Boden im nächsten Fass einen Finger höher, und ihm schmeckt das gesparte Bier immer weniger.",
+      "said": "Jeden alten Lieferzettel leg ich {Name} beiseite. Je mehr wir finden, desto weniger mag ich von dem Bier, das er mir dafür lässt."
     }
   ],
   "heartpieces": [

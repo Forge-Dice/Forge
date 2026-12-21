@@ -105,7 +105,8 @@
   "protects": [
     {
       "who": "villager:roland-mowbray",
-      "why": "Nachts hört er Roland im Stall weinen. Wenn im Haus jemand davon anfängt, erzählt Peter, wie gut er schon ein Fohlen nachmachen kann."
+      "why": "Nachts hört er Roland im Stall weinen. Wenn im Haus jemand davon anfängt, erzählt Peter, wie gut er schon ein Fohlen nachmachen kann.",
+      "said": "{Name} war’s nicht, der kann das gar nicht so gut wie ich. Ich kann zum Beispiel ein Fohlen machen und alle laufen in den Stall!"
     }
   ],
   "bonds": [
@@ -113,55 +114,72 @@
       "to": "villager:matthew-mowbray",
       "kind": "family",
       "strength": 4,
-      "note": "Opa hält beim Einkaufen die Hand an die Mütze und grüßt die Scheuche zuerst. Für ihn ist der Laden auch sonntags auf."
+      "note": "Opa hält beim Einkaufen die Hand an die Mütze und grüßt die Scheuche zuerst. Für ihn ist der Laden auch sonntags auf.",
+      "said": "Für Opa {Name} hat mein Laden auch sonntags auf. Der grüßt immer zuerst die Scheuche, mit der Hand an der Mütze, wie in echt.",
+      "mourn": "Opa {Name} hat vor dem Einkaufen immer die Scheuche gegrüßt. Ich hab heut für ihn die Mütze gehoben, mit der andern Hand musst ich doch den Laden aufmachen."
     },
     {
       "to": "villager:nathaniel-mowbray",
       "kind": "family",
       "strength": 4,
-      "note": "Vater hebt ihn aufs Pferd und lässt ihn im Vorbeireiten nachsehen, ob die Perücke noch ordentlich sitzt."
+      "note": "Vater hebt ihn aufs Pferd und lässt ihn im Vorbeireiten nachsehen, ob die Perücke noch ordentlich sitzt.",
+      "said": "Wenn Vater {Name} mich aufs Pferd hebt, bin ich der Herr, der im Vorbeireiten nach der Perücke von der Scheuche guckt. Ob sie auch grade sitzt.",
+      "mourn": "Vater {Name} hat mich aufs Pferd gehoben, damit ich von oben nach der Perücke gucken konnte. Von unten seh ich bloß, dass die Haare da sind."
     },
     {
       "to": "villager:marian-mowbray",
       "kind": "family",
       "strength": 5,
-      "note": "Bei Mutter darf er vom Brot die kleine Ecke aussuchen. Die leere Tasse stellt er ihr immer mit dem Henkel nach vorn hin, wie sie es gern hat."
+      "note": "Bei Mutter darf er vom Brot die kleine Ecke aussuchen. Die leere Tasse stellt er ihr immer mit dem Henkel nach vorn hin, wie sie es gern hat.",
+      "said": "Bei Mutter {Name} darf ich mir vom Brot eine kleine Ecke aussuchen. Dafür stell ich ihr die leere Tasse mit dem Henkel nach vorn hin, so mag sie’s.",
+      "mourn": "Mutter {Name} hat mir die weiche Ecke vom Brot rausgeschnitten. Ich hab ihre Tasse so hingestellt, dass sie bloß noch den Finger in den Henkel stecken muss."
     },
     {
       "to": "villager:ruth-mowbray",
       "kind": "family",
       "strength": 5,
-      "note": "Für die große Schwester hat er an der Kornpuppe einen Daumen zu viel gemacht. Ruth sagt, den braucht sie zum Umblättern."
+      "note": "Für die große Schwester hat er an der Kornpuppe einen Daumen zu viel gemacht. Ruth sagt, den braucht sie zum Umblättern.",
+      "said": "Für meine große Schwester {Name} hab ich der Kornpuppe einen Daumen zu viel gemacht. Den braucht sie in echt, sagt sie, zum Umblättern.",
+      "mourn": "Meine Schwester {Name} hat gesagt, die Puppe braucht den dritten Daumen zum Umblättern. Ich hab ihr heut dreimal dieselbe Seite vorgelesen und keiner hat umgeblättert."
     },
     {
       "to": "villager:roland-mowbray",
       "kind": "family",
       "strength": 5,
-      "note": "Sein Bruder hat ihm den ersten Drachen gebaut und den Himmel zum Spielen geschenkt. Peter gibt ihm den Teil über der Weide zurück, sobald er wieder lacht."
+      "note": "Sein Bruder hat ihm den ersten Drachen gebaut und den Himmel zum Spielen geschenkt. Peter gibt ihm den Teil über der Weide zurück, sobald er wieder lacht.",
+      "said": "Mein Bruder {Name} hat mir einen Drachen gebaut und den Himmel zum Spielen geschenkt. Wenn er wieder lacht, kriegt er das Stück über der Weide zurück.",
+      "mourn": "Mit dem ersten Drachen hat mir mein Bruder {Name} den ganzen Himmel geschenkt. Ich wär schon mit der Weide zufrieden, wenn er am andern Ende die Schnur halten könnt."
     },
     {
       "to": "villager:olive-mowbray",
       "kind": "family",
       "strength": 4,
-      "note": "Olive lässt ihn die weichen Federn aus dem Stroh holen. Als sie die grünen Finger sah, hat sie ganz schnell die Tür zugemacht."
+      "note": "Olive lässt ihn die weichen Federn aus dem Stroh holen. Als sie die grünen Finger sah, hat sie ganz schnell die Tür zugemacht.",
+      "said": "Meine Schwester {Name} lässt mich im Stroh die weichsten Federn suchen. Wenn ich eine hab, bin ich der Herr mit der Feder am Hut.",
+      "mourn": "Für meine Schwester {Name} hab ich die weichen Federn aus dem Stroh geholt. Die allerweichste hab ich heut im Ärmel behalten, die hat sie sonst gleich am Kinn probiert."
     },
     {
       "to": "villager:wesley-wetherell",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Nur Wesley darf im Laden anschreiben lassen. Wenn die Großmutter heimkommt, wollen sie ihr mit den Bonbons einen ganzen Schürzenbeutel vollmachen."
+      "note": "Nur Wesley darf im Laden anschreiben lassen. Wenn die Großmutter heimkommt, wollen sie ihr mit den Bonbons einen ganzen Schürzenbeutel vollmachen.",
+      "said": "{Name} ist der einzige Kunde, der die Bonbons erst später bezahlen muss. Bis seine Oma heimkommt, wollen wir ihr eine ganze Schürzentasche voll aufheben.",
+      "mourn": "Für {Name} hab ich im Laden immer angeschrieben, wie viele Bonbons er schon hatte. Ich hab jetzt alle Striche zu einer Leiter gemacht, oben kommt er an die Tüte."
     },
     {
       "to": "villager:emmie-ackroyd",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Emmie leiht ihm die allerkleinste Gabel für die Ladentür. Im Regen trägt er sie ihr sofort für die Brücken zurück."
+      "note": "Emmie leiht ihm die allerkleinste Gabel für die Ladentür. Im Regen trägt er sie ihr sofort für die Brücken zurück.",
+      "said": "{Name} leiht mir die klitzekleine Gabel für die Ladentür. Wenn’s regnet, trag ich sie ihr ganz schnell zurück, dann braucht sie die für ihre Brücken.",
+      "mourn": "Die kleine Gabel in meiner Ladentür hab ich von {Name} geborgt. Beim ersten Tropfen bin ich damit losgerannt, wie ich’s ihr versprochen hab."
     },
     {
       "to": "villager:wesley-wetherell",
       "kind": "complicity",
       "strength": 5,
-      "note": "Wenn Wesley bei Regen den Topf über Omas Haare stülpt, lässt er ihn mit der Scheuche allein, bis die Bonbons alle sind. Manchmal legt er heimlich eins in die Tüte zurück, wenn Wesley noch was zu erzählen hat."
+      "note": "Wenn Wesley bei Regen den Topf über Omas Haare stülpt, lässt er ihn mit der Scheuche allein, bis die Bonbons alle sind. Manchmal legt er heimlich eins in die Tüte zurück, wenn Wesley noch was zu erzählen hat.",
+      "said": "Wenn’s regnet, hat {Name} an der Scheuche eine Arbeit ganz für sich allein. Wie lang er dafür braucht, kann ich an der Tüte fühlen."
     }
   ],
   "heartpieces": [

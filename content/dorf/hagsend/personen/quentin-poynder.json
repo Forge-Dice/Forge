@@ -101,7 +101,8 @@
   "protects": [
     {
       "who": "villager:gilbert-haxby",
-      "why": "Gilbert kann seine Unterschrift bis zum Klecks. Ihn vor Gericht aufrufen zu lassen hieße, dem Richter einen zweiten Landvermesser anzubieten. Der wäre billiger."
+      "why": "Gilbert kann seine Unterschrift bis zum Klecks. Ihn vor Gericht aufrufen zu lassen hieße, dem Richter einen zweiten Landvermesser anzubieten. Der wäre billiger.",
+      "said": "Die Angabe zu {Name} ist unbrauchbar. Wer einen Mann auf „ungefähr“ erkannt hat, hat genau genommen keinen erkannt."
     }
   ],
   "bonds": [
@@ -109,19 +110,23 @@
       "to": "villager:gilbert-haxby",
       "kind": "complicity",
       "strength": 5,
-      "note": "Zum Abstecken der neuen Grabreihe trug Gilbert den geliehenen Scheitel. Den weißen Staub vom letzten Grabstein brachte er an der Jacke mit in den Pferch."
+      "note": "Zum Abstecken der neuen Grabreihe trug Gilbert den geliehenen Scheitel. Den weißen Staub vom letzten Grabstein brachte er an der Jacke mit in den Pferch.",
+      "said": "Mit {Name} üb ich das Abstecken auf den Zoll genau. Der Scheitel stimmt schon, am weißen Staub auf dem Rock scheitert’s noch."
     },
     {
       "to": "villager:matthew-mowbray",
       "kind": "complicity",
       "strength": 4,
-      "note": "Die Überlassung der Torstube ist bezahlt, sobald die Tränke zum Dornhof zählt. Bis dahin steht jeden Abend ein Eimer Wasser als Erinnerung vor der Tür."
+      "note": "Die Überlassung der Torstube ist bezahlt, sobald die Tränke zum Dornhof zählt. Bis dahin steht jeden Abend ein Eimer Wasser als Erinnerung vor der Tür.",
+      "said": "{Name} überlässt mir die Stube überm Tor. Wie weit es von dort bis zur Tränke ist, zeigt er mir jeden Abend mit einem Eimer vor der Tür."
     },
     {
       "to": "villager:wilfred-woolgar",
       "kind": "owes",
       "strength": 3,
-      "note": "Schuldet dem Barbier den zweiten, von innen gepolsterten Scheitel. Den ersten gab Oliver voller Erbitterung im Schafstall ab."
+      "note": "Schuldet dem Barbier den zweiten, von innen gepolsterten Scheitel. Den ersten gab Oliver voller Erbitterung im Schafstall ab.",
+      "said": "An {Name} muss ich den zweiten Scheitel zurückgeben, den mit dem Polster innen. Diesmal reicht die Zustellung bis zum Schafstall ausdrücklich nicht.",
+      "mourn": "{Name} war ich den zweiten Scheitel schuldig, innen gepolstert. Ich hab ihn im Laden abgelegt, genau eine Handbreit von der Stelle, wo er mir den ersten angepasst hat."
     }
   ],
   "heartpieces": [

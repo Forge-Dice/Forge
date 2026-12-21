@@ -114,7 +114,8 @@
   "protects": [
     {
       "who": "villager:ellen-forster",
-      "why": "Sie nahm dem Toten auf dem Bild die Narbe am Kinn und setzte der Witwe die Hand auf seine Schulter. Erst danach glaubte die Kasse an die Ehe."
+      "why": "Sie nahm dem Toten auf dem Bild die Narbe am Kinn und setzte der Witwe die Hand auf seine Schulter. Erst danach glaubte die Kasse an die Ehe.",
+      "said": "Für {Name} rasier ich mich vor Zeugen auch auf der andern Seite blank, wenn einer was gegen sie beweist. Da kann ich den Schaum im Napf lassen."
     }
   ],
   "bonds": [
@@ -122,37 +123,47 @@
       "to": "villager:victoria-woolgar",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Frau hat ihm für den Umzug den alten Stuhl aus Enderbys Laden tragen geholfen. Wenn es ums Fortgehen geht, hebt sie noch heute das schwere Ende zuerst."
+      "note": "Seine Frau hat ihm für den Umzug den alten Stuhl aus Enderbys Laden tragen geholfen. Wenn es ums Fortgehen geht, hebt sie noch heute das schwere Ende zuerst.",
+      "said": "Beim Umzug hat meine Frau {Name} mit mir den alten Barbierstuhl aus dem Laden getragen. Wenn’s ums Fortgehen geht, hebt sie heut noch das schwere Ende zuerst.",
+      "mourn": "Meine Frau {Name} hat mir beim Umzug die schwere Seite vom Stuhl abgenommen. Ich hab ihn heute vorm Spiegel gedreht, von der Seite sieht’s fast aus, als hielt ihn noch eine fest."
     },
     {
       "to": "villager:warren-woolgar",
       "kind": "family",
       "strength": 3,
-      "note": "Vom Sohn nimmt er das weiche Leder für die Kopfstütze. Dass es seit einiger Zeit nach Friedhofsblumen riecht, behält er für sich."
+      "note": "Vom Sohn nimmt er das weiche Leder für die Kopfstütze. Dass es seit einiger Zeit nach Friedhofsblumen riecht, behält er für sich.",
+      "said": "Mein Sohn {Name} liefert mir das weichste Leder für die Kopfstütze. Wonach die Herren neuerdings hinter den Ohren duften, erzähl ich bloß meinem Spiegel.",
+      "mourn": "Für die Kopfstütze hat mir mein Sohn {Name} ein Leder gebracht, so weich wie die eigene Backe. An den Blumen drin riech ich jetzt selber, bevor ich den ersten Herrn reinlass."
     },
     {
       "to": "villager:suzanna-woolgar",
       "kind": "family",
       "strength": 5,
-      "note": "Die Tochter kommt nach jeder Sitzung mit leeren Taschen zu ihm. Er hat ihr die erste Schublade überlassen, in der für jeden abgewiesenen Mann ein Groschen liegt."
+      "note": "Die Tochter kommt nach jeder Sitzung mit leeren Taschen zu ihm. Er hat ihr die erste Schublade überlassen, in der für jeden abgewiesenen Mann ein Groschen liegt.",
+      "said": "Nach jeder Sitzung kommt meine Tochter {Name} mit leeren Taschen zu mir. Die oberste Lade ist ihre, für jeden abgewiesenen Mann leg ich einen Groschen rein.",
+      "mourn": "Die erste Schublade hab ich meiner Tochter {Name} überlassen, da lag für jeden abgewiesenen Mann ein Groschen. Zum ersten Mal seit Jahren geht sie vor lauter Geld nicht mehr zu."
     },
     {
       "to": "villager:harold-haxby",
       "kind": "complicity",
       "strength": 4,
-      "note": "Der Bruchmeister schickt die Männer für die Sitzung zu ihm. Wer den falschen Herren im Armenrat wählt, kriegt für einen Penny die feinste Rasur."
+      "note": "Der Bruchmeister schickt die Männer für die Sitzung zu ihm. Wer den falschen Herren im Armenrat wählt, kriegt für einen Penny die feinste Rasur.",
+      "said": "Vor der Sitzung schickt mir {Name} ein paar ausgesuchte Herren. Für einen Penny kriegen sie von mir ein Kinn, das der ganze Armenrat im Gedächtnis behält."
     },
     {
       "to": "villager:vera-yarrow",
       "kind": "complicity",
       "strength": 3,
-      "note": "Vera gießt die Köpfe. Den Bart drückt er erst an, wenn sie sich umgedreht hat. Er weiß, wie genau sie es sonst mit der Ähnlichkeit nimmt."
+      "note": "Vera gießt die Köpfe. Den Bart drückt er erst an, wenn sie sich umgedreht hat. Er weiß, wie genau sie es sonst mit der Ähnlichkeit nimmt.",
+      "said": "Mit {Name} bin ich mir über die glatte Seite vom Gesicht immer einig. Den Bart drück ich erst an, wenn sie sich umgedreht hat."
     },
     {
       "to": "villager:quentin-poynder",
       "kind": "owed",
       "strength": 3,
-      "note": "Poynder ist ihm noch den zweiten Scheitel schuldig, den mit dem Polster innen. Den will er diesmal im Laden zurück, aus dem ersten hat er nach Olivers Besuch im Schafstall einen ganzen Nachmittag Wolle gezupft."
+      "note": "Poynder ist ihm noch den zweiten Scheitel schuldig, den mit dem Polster innen. Den will er diesmal im Laden zurück, aus dem ersten hat er nach Olivers Besuch im Schafstall einen ganzen Nachmittag Wolle gezupft.",
+      "said": "Von {Name} krieg ich den zweiten Scheitel zurück, den mit dem Polster innen. Diesmal bei mir im Laden, aus dem ersten hab ich einen halben Nachmittag Schafwolle gezupft.",
+      "mourn": "Den gepolsterten Scheitel hat mir {Name} noch geschuldet. Wär schade, wenn die Erben auf der Rückgabe bestünden, dem Herrn von der Kasse passt er schon von beiden Seiten."
     }
   ],
   "heartpieces": [

@@ -109,7 +109,8 @@
   "protects": [
     {
       "who": "villager:tabitha-tredwell",
-      "why": "Tabitha hat dem einen Zwilling eine Locke des anderen gebracht. Falls der Haarbund danach fragt, will Susannah ihren eigenen Kamm vorzeigen und schwören, die Locke sei von ihr."
+      "why": "Tabitha hat dem einen Zwilling eine Locke des anderen gebracht. Falls der Haarbund danach fragt, will Susannah ihren eigenen Kamm vorzeigen und schwören, die Locke sei von ihr.",
+      "said": "{Name} hat ihren Auftrag erfüllt, ohne einen einzigen Fehler. Alles Weitere geht auf mich, das kann ich mit beiden Händen unterschreiben."
     }
   ],
   "bonds": [
@@ -117,37 +118,47 @@
       "to": "villager:verity-tredwell",
       "kind": "family",
       "strength": 3,
-      "note": "Die Schwiegermutter verlangt für den dritten Frühstücksteller jedes Mal ein frisches Ei. Susannah bringt es ihr und dreht das Geld unter der Schale mit dem Daumen um."
+      "note": "Die Schwiegermutter verlangt für den dritten Frühstücksteller jedes Mal ein frisches Ei. Susannah bringt es ihr und dreht das Geld unter der Schale mit dem Daumen um.",
+      "said": "Meine Schwiegermutter {Name} will für den dritten Teller jedes Mal ein frisches Ei. Kriegt sie, aber die Münze drunter dreh ich eigenhändig um.",
+      "mourn": "{Name} hat mir den dritten Teller hingestellt und die Hand fürs frische Ei aufgehalten. Ich hab den Teller weggepackt, den fasst mir nach meiner Schwiegermutter keiner an!"
     },
     {
       "to": "villager:silas-tredwell",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Mann prüft bei jedem Hausbesuch den Puls beider Eheleute. Sie zählt an der Tür mit und setzt sich neben die Frau, sobald er den falschen Teil des Paars hinausschickt."
+      "note": "Ihr Mann prüft bei jedem Hausbesuch den Puls beider Eheleute. Sie zählt an der Tür mit und setzt sich neben die Frau, sobald er den falschen Teil des Paars hinausschickt.",
+      "said": "Mein Mann {Name} nimmt bei Eheleuten beide Pulse auf einmal. Ich zähl an der Tür mit und hol die Frau wieder rein, wenn er mir die Falsche rausschickt.",
+      "mourn": "Mein Mann {Name} hat immer zwei Pulse auf einmal gefühlt. Ich hab heut beide Hände voll gehabt und trotzdem nach ihm gerufen, er soll mit seinem Zählen aufhören!"
     },
     {
       "to": "villager:walter-tredwell",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Sohn konnte einmal eine ganze Nacht bei ihr im Erker Wache halten. Heute stellt sie vor seinem Dienst die Tischglocke in den Schrank."
+      "note": "Ihr Sohn konnte einmal eine ganze Nacht bei ihr im Erker Wache halten. Heute stellt sie vor seinem Dienst die Tischglocke in den Schrank.",
+      "said": "Mein Sohn {Name} konnte mal eine ganze Nacht bei mir im Erker wachen. Heut kommt vor seinem Dienst erst die Tischglocke in den Schrank, dann der Junge ins Haus.",
+      "mourn": "Mein Sohn {Name} hat bei mir im Erker ganze Nächte durchgewacht. Die Tischglocke steht im Schrank und wenn ich sie noch einmal hör, schmeiß ich sie zum Fenster raus!"
     },
     {
       "to": "villager:tabitha-tredwell",
       "kind": "family",
       "strength": 5,
-      "note": "Steht abends im Erker, bis sie die Tochter rückwärts am Haus ankommen sieht. Dann klopft sie zweimal ans Glas, damit Tabitha die letzte Stufe nicht verfehlt."
+      "note": "Steht abends im Erker, bis sie die Tochter rückwärts am Haus ankommen sieht. Dann klopft sie zweimal ans Glas, damit Tabitha die letzte Stufe nicht verfehlt.",
+      "said": "Wenn meine Tochter {Name} abends rückwärts heimkommt, klopf ich vom Erker aus zweimal ans Glas. Achtung, letzte Stufe!",
+      "mourn": "Für meine Tochter {Name} hab ich zweimal ans Fenster geklopft, wenn sie rückwärts an der letzten Stufe war. Ich hab mir heut die Knöchel rot geklopft und dann den Vorhang zugezogen."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Mercy legt für einen Gratulationsbesuch die Seife in blaues Papier. Ist die Frau übergesetzt, schickt sie die leere Hülle zum Arzthaus zurück."
+      "note": "Mercy legt für einen Gratulationsbesuch die Seife in blaues Papier. Ist die Frau übergesetzt, schickt sie die leere Hülle zum Arzthaus zurück.",
+      "said": "Bei {Name} krieg ich für einen Glückwunsch die Seife in blauem Papier. Erst wenn die leere Hülle wieder da ist, krempel ich die Ärmel runter."
     },
     {
       "to": "villager:hosea-vantry",
       "kind": "complicity",
       "strength": 5,
-      "note": "Vantry nahm die Löffel für die zweite Eintragung. Die Quittung über das angebliche Kirchensilber lässt sie den Pfarrer bei jedem neuen Besuch laut vorlesen."
+      "note": "Vantry nahm die Löffel für die zweite Eintragung. Die Quittung über das angebliche Kirchensilber lässt sie den Pfarrer bei jedem neuen Besuch laut vorlesen.",
+      "said": "{Name} hat mir die kleinen Löffel als Kirchensilber quittiert. Jedes Mal, wenn ich komm, liest er mir’s noch einmal vor, laut und bis zum letzten Löffel!"
     }
   ],
   "heartpieces": [

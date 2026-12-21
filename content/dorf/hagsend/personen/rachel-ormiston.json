@@ -101,7 +101,8 @@
   "protects": [
     {
       "who": "villager:nicholas-melling",
-      "why": "Er weiß längst von Morris. Trotzdem hebt er ihr jeden Morgen das schwere Rad aus der Rinne. Wenn er den Schreiber einmal vor dem ganzen Markt zur Rede stellt, will sie schwören, Morris habe angefangen."
+      "why": "Er weiß längst von Morris. Trotzdem hebt er ihr jeden Morgen das schwere Rad aus der Rinne. Wenn er den Schreiber einmal vor dem ganzen Markt zur Rede stellt, will sie schwören, Morris habe angefangen.",
+      "said": "Für {Name} und jedes Wort, das er sagt, steh ich ein. Wer gern was Schlechtes hören will, soll morgen zum Rahm kommen, dann erzähl ich was von mir."
     }
   ],
   "bonds": [
@@ -109,43 +110,56 @@
       "to": "villager:mabel-ormiston",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Bruder verlangte selbst aus der Grube noch, sie solle Mabel holen. Rachel blieb am Küchenfenster stehen und zählte die Sprossen, bis Mabel die Leiter wieder hinunterließ."
+      "note": "Ihr Bruder verlangte selbst aus der Grube noch, sie solle Mabel holen. Rachel blieb am Küchenfenster stehen und zählte die Sprossen, bis Mabel die Leiter wieder hinunterließ.",
+      "said": "Meine Schwägerin {Name} und ich frühstücken gern zusammen am Küchenfenster. Seit mein Bruder von unten nach ihr gerufen hat, kenn ich jede Sprosse von der Leiter.",
+      "mourn": "{Name} hat die Leiter wieder runtergelassen, ich hab vom Küchenfenster aus jede Sprosse gezählt. Jetzt wär ich froh, wenn sich meine Schwägerin beim Frühstück noch mal zu mir setzen würd."
     },
     {
       "to": "villager:newton-ormiston",
       "kind": "family",
       "strength": 3,
-      "note": "Der Neffe bestand darauf, dass der Herr in der Räucherkammer aus Porzellan trinkt. Sie gab ihm das Kännchen mit der Goldschrift."
+      "note": "Der Neffe bestand darauf, dass der Herr in der Räucherkammer aus Porzellan trinkt. Sie gab ihm das Kännchen mit der Goldschrift.",
+      "said": "Ach, mein Neffe {Name} lässt sein Schwein nur aus Porzellan trinken. Mein Kännchen mit der Goldschrift hat er dafür gekriegt, da schmeckt sogar die dünne Milch nach Rahm.",
+      "mourn": "Für das Schwein von meinem Neffen {Name} hab ich das Kännchen mit der Goldschrift hergegeben. Jetzt sitzt der feine Herr allein davor, da hab ich ihm noch mal eingeschenkt."
     },
     {
       "to": "villager:mark-ormiston",
       "kind": "family",
       "strength": 3,
-      "note": "Ihr Neffe erkennt schon am Klappern, wem sie Rahm mitgenommen hat. Wenn ihm die Stimme versagt, übernimmt sie für ihn das Melken."
+      "note": "Ihr Neffe erkennt schon am Klappern, wem sie Rahm mitgenommen hat. Wenn ihm die Stimme versagt, übernimmt sie für ihn das Melken.",
+      "said": "Mein Neffe {Name} hört am Klappern schon, für wen der Rahm ist. Wenn ihm vor Lachen die Stimme wegbleibt, übernehm ich das Melken, dann kann er in Ruhe weitermachen.",
+      "mourn": "Mein Neffe {Name} hat mir die Freier vorgemuht, sobald er die Kännchen klappern hörte. Ich bin heut dreimal vorm Stall vorbeigefahren, beim letzten Mal ganz langsam."
     },
     {
       "to": "villager:nancy-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Die Nichte darf die Laibe mit Kreide auf den Wagenrädern zählen. Beim Ausliefern der gestempelten Käse hätte Rachel sie am liebsten zu Hause gelassen."
+      "note": "Die Nichte darf die Laibe mit Kreide auf den Wagenrädern zählen. Beim Ausliefern der gestempelten Käse hätte Rachel sie am liebsten zu Hause gelassen.",
+      "said": "Meine Nichte {Name} darf mit Kreide die Käse aufs Wagenrad schreiben. Bei denen mit dem Stempel wär mir lieb, sie blieb bei der Kreide stehen und ich führ allein weiter.",
+      "mourn": "Meine Nichte {Name} hat für jeden Laib einen Strich aufs Rad gemacht. Den letzten könnt ich jetzt mit der Schürze wegwischen, ach, das soll der Regen machen."
     },
     {
       "to": "villager:nicholas-melling",
       "kind": "love",
       "strength": 5,
-      "note": "Ihr erster Verlobter. Er hat ihr am Abend des Antrags das kalte Ohr unters Kinn geschoben, damit sie spürt, wie lange er vor der Tür auf sie gewartet hat. Sie hält ihm den Platz immer noch warm."
+      "note": "Ihr erster Verlobter. Er hat ihr am Abend des Antrags das kalte Ohr unters Kinn geschoben, damit sie spürt, wie lange er vor der Tür auf sie gewartet hat. Sie hält ihm den Platz immer noch warm.",
+      "said": "{Name} hat mir als Erster die Ehe angetragen und mir sein eiskaltes Ohr unters Kinn geschoben, damit ich merk, wie lang er gewartet hat. Die Stelle halt ich ihm noch warm.",
+      "mourn": "Mein erster Bräutigam {Name} hat mir sein kaltes Ohr unters Kinn geschoben, statt mir die Warterei vorzuhalten. Heut hab ich das Kännchen dort hingehoben, der Rand war genauso kalt."
     },
     {
       "to": "villager:morris-pilbeam",
       "kind": "complicity",
       "strength": 4,
-      "note": "Ihr zweiter Verlobter. Die Miete für die Brautkammer soll aus der Haushaltskasse kommen, die sie mit dem ersten eröffnet hat. Morris weiß, wo der Schlüssel liegt."
+      "note": "Ihr zweiter Verlobter. Die Miete für die Brautkammer soll aus der Haushaltskasse kommen, die sie mit dem ersten eröffnet hat. Morris weiß, wo der Schlüssel liegt.",
+      "said": "{Name} weiß schon, wo bei mir der Schlüssel zur Haushaltskasse liegt. So ein tüchtiger Bräutigam, der merkt gleich, wenn vor ihm schon einer gespart hat."
     },
     {
       "to": "villager:horace-harbottle",
       "kind": "owed",
       "strength": 3,
-      "note": "Der Töpfer schuldet ihr für vier Sonntage Schweigegeld in Höhe von vier Krügen Milch. Die Scherbe hat sie in ihrem Geldbeutel."
+      "note": "Der Töpfer schuldet ihr für vier Sonntage Schweigegeld in Höhe von vier Krügen Milch. Die Scherbe hat sie in ihrem Geldbeutel.",
+      "said": "Vier Sonntage hab ich für {Name} den Mund gehalten, dafür schuldet er mir den Preis von vier Krügen Milch. Die Scherbe klappert schon im Beutel, die Münzen fehlen noch.",
+      "mourn": "{Name} hat mir fürs Schweigen vier volle Krüge Milch geschuldet. Ich hab die Scherbe unter den Münzen rausgesucht und mich zum ersten Mal gefragt, was mir der ganze Krug wert wär."
     }
   ],
   "heartpieces": [

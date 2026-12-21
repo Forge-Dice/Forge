@@ -100,7 +100,8 @@
   "protects": [
     {
       "who": "villager:dora-ackroyd",
-      "why": "Dora erkannte am Boden sofort die schiefen Buchstaben, die er als Lehrling einbrannte. Sie ließ das Fass zu ihm rollen, noch ehe der Wärter das Ufer erreichte."
+      "why": "Dora erkannte am Boden sofort die schiefen Buchstaben, die er als Lehrling einbrannte. Sie ließ das Fass zu ihm rollen, noch ehe der Wärter das Ufer erreichte.",
+      "said": "{Name} ist da ganz ohne Schuld, ich hab die Arbeit allein übernommen. Ach, ich würd auch ihre Hälfte auf mich nehmen, wenn’s eine gäb."
     }
   ],
   "bonds": [
@@ -108,25 +109,32 @@
       "to": "villager:dora-ackroyd",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Sie hat den Reif am Kopfende mit ihm vom Fass gezogen. Als der Boden nachgab, ließ sie Percival zuerst hineinschauen. So konnte er sich in Ruhe das Gesicht abwischen."
+      "note": "Sie hat den Reif am Kopfende mit ihm vom Fass gezogen. Als der Boden nachgab, ließ sie Percival zuerst hineinschauen. So konnte er sich in Ruhe das Gesicht abwischen.",
+      "said": "{Name} hat mit mir den Reif am Kopfende von Vaters Fass abgezogen. Dann hat sie mich zuerst reinschauen lassen, so konnt ich mir noch das Gesicht abwischen.",
+      "mourn": "Am letzten Reif hat {Name} mit angefasst und dann durfte ich zuerst in Vaters Fass schauen. Beim Ziehen hab ich heut die Hände gleich nebeneinandergesetzt, wo früher ihre war."
     },
     {
       "to": "villager:wallace-sproat",
       "kind": "complicity",
       "strength": 4,
-      "note": "Wallace spart ihm im Keller die alten Zettel auf. Für jedes gefundene Blatt wird der Zwischenraum im nächsten Fass einen Finger breiter."
+      "note": "Wallace spart ihm im Keller die alten Zettel auf. Für jedes gefundene Blatt wird der Zwischenraum im nächsten Fass einen Finger breiter.",
+      "said": "Für jedes Blatt, das {Name} mir im Keller aufhebt, geb ich ihm einen Fingerbreit mehr Platz im Fass. Das Nachmessen kann ich ihm gern abnehmen."
     },
     {
       "to": "villager:orpah-rudge",
       "kind": "owes",
       "strength": 3,
-      "note": "Schuldet der Brauerin sechs volle Fässer zum Ersatz für die verkürzten. Bis zur Lieferung hängt sein bester Hobel bei ihr im Brauhaus."
+      "note": "Schuldet der Brauerin sechs volle Fässer zum Ersatz für die verkürzten. Bis zur Lieferung hängt sein bester Hobel bei ihr im Brauhaus.",
+      "said": "Sechs Fässer in voller Größe bin ich {Name} schuldig. Bis dahin hängt mein bester Hobel bei ihr im Brauhaus, ich spür ihn noch an der Stirn.",
+      "mourn": "{Name} hab ich sechs richtige Fässer für die kurzen versprochen. Ich würd ihr gern schon die ersten drei bringen, wenn ich wüsst, wer mir am andern Ende mit anfasst."
     },
     {
       "to": "villager:orpah-rudge",
       "kind": "owed",
       "strength": 4,
-      "note": "Für den heimlichen Abtransport des Kupferkessels hat er bei Orpah eine Woche Arbeit gut. Sie soll mit ihm den Grund des Mühlteichs nach Fassreifen absuchen und ihm die Stange halten, falls er wieder weiche Knie kriegt."
+      "note": "Für den heimlichen Abtransport des Kupferkessels hat er bei Orpah eine Woche Arbeit gut. Sie soll mit ihm den Grund des Mühlteichs nach Fassreifen absuchen und ihm die Stange halten, falls er wieder weiche Knie kriegt.",
+      "said": "Für die Fuhre mit dem Kupferkessel hab ich bei {Name} eine Woche Arbeit gut. Mir reicht’s, wenn sie am Teich die Stange hält, sobald mir die Knie nachgeben.",
+      "mourn": "{Name} wollte mir eine Woche am Teich helfen, so hatten wir’s wegen dem Kessel abgemacht. Beim ersten Fassreif sind mir die Knie weich geworden und niemand hat die Stange gehalten."
     }
   ],
   "heartpieces": [

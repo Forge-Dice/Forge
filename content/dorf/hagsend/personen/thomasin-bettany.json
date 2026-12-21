@@ -80,7 +80,8 @@
   "protects": [
     {
       "who": "villager:hosea-vantry",
-      "why": "Er kommt zu ihrer Neumondmesse."
+      "why": "Er kommt zu ihrer Neumondmesse.",
+      "said": "{Name} bleibt aus dem Spiel, ich hab’s ihm abgenommen. Wenn’s einer nicht glaubt, soll er seinen eigenen Namen ins Moor rufen und auf die Antwort warten."
     }
   ],
   "temperament": "mad",
@@ -89,73 +90,89 @@
       "to": "villager:hosea-vantry",
       "kind": "complicity",
       "strength": 4,
-      "note": "Er kommt zu ihrer Neumondmesse."
+      "note": "Er kommt zu ihrer Neumondmesse.",
+      "said": "Zum Beten findet {Name} auch im Dunkeln zu mir. Die Glocke lassen wir aus, er hört uns so schon gut genug."
     },
     {
       "to": "villager:reynard-bettany",
       "kind": "family",
       "strength": 3,
-      "note": "Ihr Mann, den sie dem Moor bezahlt hat."
+      "note": "Ihr Mann, den sie dem Moor bezahlt hat.",
+      "said": "Meinen Mann {Name} ruf ich mit einem Brett, das zieh ich hinter mir her. Namen ruf ich nicht mehr ins Moor, er hört zu und dann kommt der Falsche.",
+      "mourn": "Für jeden Winter hat mein Mann {Name} eine Kerbe in den Pfosten geschnitten. Am nächsten ist bloß ein Strich, aber das Brett draußen kommt schon hinter mir her, ganz ohne Schnur."
     },
     {
       "to": "villager:ezekiel-rush",
       "kind": "owed",
       "strength": 4,
-      "note": "Für den Vater kommt monatlich ein Umschlag ohne Namen. Am Geruch der Stempelfarbe hat sie erkannt, wer noch bei ihr in der Kreide steht."
+      "note": "Für den Vater kommt monatlich ein Umschlag ohne Namen. Am Geruch der Stempelfarbe hat sie erkannt, wer noch bei ihr in der Kreide steht.",
+      "said": "Wegen Vater steht {Name} bei mir in der Kreide, jeden Monat kommt ein Umschlag ohne Namen. Ich brauch bloß dran zu riechen, Stempelfarbe hat hier draußen keiner.",
+      "mourn": "{Name} hat mir für Vater jeden Monat ein bisschen von seiner Schuld geschickt. Heut riecht der ganze Steg nach Stempelfarbe, er zahlt wohl endlich alles auf einmal."
     },
     {
       "to": "villager:oswin-gedge",
       "kind": "owed",
       "strength": 4,
-      "note": "Hat Gedge für Vaters Rückfahrt bezahlt. Bis er den Fahrgast bringt, will sie wenigstens das Geld wieder."
+      "note": "Hat Gedge für Vaters Rückfahrt bezahlt. Bis er den Fahrgast bringt, will sie wenigstens das Geld wieder.",
+      "said": "{Name} hat Vaters Rückfahrt von mir bezahlt gekriegt. Solang der Stuhl da leer bleibt, will ich mein Geld wieder, den Stuhl braucht schon ein anderer.",
+      "mourn": "Für die Rückfahrt von Vater hat mir {Name} noch das Geld geschuldet. Ich hab zwei Teller mehr hingestellt, wenn der eine den andern bringt, ist mir lieber als bar."
     },
     {
       "to": "villager:ben-blackett",
       "kind": "complicity",
       "strength": 4,
-      "note": "Die Schnur vom Schilf endet am Sessel. Zuckt der Fuß, hat Ben die Wache läuten hören."
+      "note": "Die Schnur vom Schilf endet am Sessel. Zuckt der Fuß, hat Ben die Wache läuten hören.",
+      "said": "{Name} braucht bloß am Schilf zu rucken, dann bewegt sich bei uns am Sessel ein Fuß. Ich lach immer, wenn der falsche zuckt."
     },
     {
       "to": "villager:annie-eldred",
       "kind": "complicity",
       "strength": 5,
-      "note": "Montags scharrt sie unter dem Schatten der nassen Wäsche nach der vergessenen Rinne. Annie ruft ihr zu, wenn sich am Wehr etwas bewegt."
+      "note": "Montags scharrt sie unter dem Schatten der nassen Wäsche nach der vergessenen Rinne. Annie ruft ihr zu, wenn sich am Wehr etwas bewegt.",
+      "said": "Montags sorgt {Name} für Schatten am Wasser, ein nasses Laken reicht uns. Wenn sie am Wehr was sieht, ruft sie, bloß nicht meinen Namen."
     },
     {
       "to": "villager:kenelm-gorell",
       "kind": "owed",
       "strength": 5,
-      "note": "Hat für die halbe Unterschrift ein Jahr am alten Steg Wache gestanden. Kenelm soll sie vor der Verhandlung endlich bringen."
+      "note": "Hat für die halbe Unterschrift ein Jahr am alten Steg Wache gestanden. Kenelm soll sie vor der Verhandlung endlich bringen.",
+      "said": "{Name} schuldet mir für das Jahr am alten Steg seine halbe Unterschrift. Die will ich vor der Verhandlung, sonst holt sich der da draußen die andere Hälfte auch noch.",
+      "mourn": "{Name} hatte mir die erste Hälfte seiner Unterschrift versprochen für ein Jahr Wache am Steg. Heut früh stand die Hälfte im Reif auf der Bohle, ha, genau unterm Fuß."
     },
     {
       "to": "villager:godfrey-ingleby",
       "kind": "feud",
       "strength": 3,
-      "note": "Hatte endlich den Tisch gedeckt, da kamen gleich drei Freier mit einer einzigen Blume. Der mit dem Kamm hat bei ihr Hausverbot."
+      "note": "Hatte endlich den Tisch gedeckt, da kamen gleich drei Freier mit einer einzigen Blume. Der mit dem Kamm hat bei ihr Hausverbot.",
+      "said": "{Name} mit seinem Kamm kommt mir nicht mehr ins Haus. Drei Freier mit einer einzigen Blume, und dabei hatte ich schon für meinen Mann gedeckt!"
     },
     {
       "to": "villager:titus-vickers",
       "kind": "complicity",
       "strength": 4,
-      "note": "Hat mit Titus die fünf Laternengläser vom Damm in die Hütten getragen. Springt eins, legt sie ihm eine Scherbe in den Torfkorb, dann weiß er auch ohne Namensruf, wer ihn braucht."
+      "note": "Hat mit Titus die fünf Laternengläser vom Damm in die Hütten getragen. Springt eins, legt sie ihm eine Scherbe in den Torfkorb, dann weiß er auch ohne Namensruf, wer ihn braucht.",
+      "said": "Mit {Name} hab ich fünf Gläser ausgetragen. Eins braucht bloß zu springen und wir verstehen uns über den Torfkorb, er draußen kann ruhig die Ohren aufsperren."
     },
     {
       "to": "villager:harold-haxby",
       "kind": "complicity",
       "strength": 5,
-      "note": "Bei Harold hat sie Frostschaden für den Damm bestellt. Die guten Steine mit der Aufschrift „Ausschuss“ bringt er ihr vorher zu den Hütten, und sie sucht ihm jedes Mal den wärmsten Platz am Herd aus."
+      "note": "Bei Harold hat sie Frostschaden für den Damm bestellt. Die guten Steine mit der Aufschrift „Ausschuss“ bringt er ihr vorher zu den Hütten, und sie sucht ihm jedes Mal den wärmsten Platz am Herd aus.",
+      "said": "{Name} kriegt bei mir den wärmsten Platz am Herd. Wir zwei bestellen den Frost schon im Sommer, dann kommt er pünktlich."
     },
     {
       "to": "villager:rebecca-prowse",
       "kind": "complicity",
       "strength": 5,
-      "note": "Bei der Moormesse übt sie mit Rebecca die Übergabe, bis sie den Schlüssel aus Haselholz auch im Dunkeln richtig herum in der Hand hat. Beim nächsten Mal will sie endlich das kalte Eisen aus Owens Faust spüren."
+      "note": "Bei der Moormesse übt sie mit Rebecca die Übergabe, bis sie den Schlüssel aus Haselholz auch im Dunkeln richtig herum in der Hand hat. Beim nächsten Mal will sie endlich das kalte Eisen aus Owens Faust spüren.",
+      "said": "Was {Name} mir bei Nacht in die Hand drückt, ist noch warmes Haselholz. Das nächste Mal möcht ich’s kalt, so kalt wie Eisen."
     },
     {
       "to": "villager:charlotte-dacre",
       "kind": "complicity",
       "strength": 4,
-      "note": "Schneidet Charlotte die Binsen genau an der Abzweigung zum Moorpfad. Auf die kurzen Dochte ist Verlass, bis der Pfarrer ein neues Licht hat, ist sie mit der letzten Reihe schon im Torf."
+      "note": "Schneidet Charlotte die Binsen genau an der Abzweigung zum Moorpfad. Auf die kurzen Dochte ist Verlass, bis der Pfarrer ein neues Licht hat, ist sie mit der letzten Reihe schon im Torf.",
+      "said": "Für {Name} schneid ich die Binsen an der Abzweigung. Wie weit man im Dunkeln kommt, wissen wir auf einen kurzen Docht genau."
     }
   ],
   "heartpieces": [

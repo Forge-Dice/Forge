@@ -104,7 +104,8 @@
   "protects": [
     {
       "who": "villager:nell-bunce",
-      "why": "Nell ließ die Orgel weiterlaufen, bis der letzte Korb oben war. Wer nach dem Geräusch auf der Treppe fragt, bekommt von Priscilla die Stelle vorgeführt, an der ihr Knie knackt."
+      "why": "Nell ließ die Orgel weiterlaufen, bis der letzte Korb oben war. Wer nach dem Geräusch auf der Treppe fragt, bekommt von Priscilla die Stelle vorgeführt, an der ihr Knie knackt.",
+      "said": "{Name} trifft keine Schuld, für den Lärm kann ich ganz allein sorgen. Einmal in die Knie und schon hört man’s bis auf die Straße."
     }
   ],
   "bonds": [
@@ -112,19 +113,24 @@
       "to": "villager:josiah-jopling",
       "kind": "complicity",
       "strength": 5,
-      "note": "Der Gärtner hat die Holzklappe an der Kanzel mit ihr zusammen wieder eingehängt. Sonntags sitzt er so, dass der Küster ihm die ganze Zeit auf die breite Schulter schaut."
+      "note": "Der Gärtner hat die Holzklappe an der Kanzel mit ihr zusammen wieder eingehängt. Sonntags sitzt er so, dass der Küster ihm die ganze Zeit auf die breite Schulter schaut.",
+      "said": "Neben {Name} sitz ich sonntags ganz ruhig, seit wir die kleine Klappe wieder eingehängt haben. An seiner Schulter sieht der Küster so schlecht vorbei."
     },
     {
       "to": "villager:katherine-keeble",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Hat nach dem großen Sterben eine junge Königin an die Klostermauer getragen. Katherine zeigte ihr als Erstes das Vergrößerungsglas ihres Mannes. Sie sahen abwechselnd nach, ob die Neue frisst."
+      "note": "Hat nach dem großen Sterben eine junge Königin an die Klostermauer getragen. Katherine zeigte ihr als Erstes das Vergrößerungsglas ihres Mannes. Sie sahen abwechselnd nach, ob die Neue frisst.",
+      "said": "Mit {Name} teil ich mir an der Klostermauer das Glas von ihrem Mann. Wir schauen der Reihe nach, ob die junge Königin, die ich ihr gebracht hab, auch frisst.",
+      "mourn": "{Name} und ich haben durch das Glas von ihrem Mann geschaut, erst sie, dann ich, ob die junge Königin frisst. Ich hab das Glas heut in der Mitte zwischen uns hingelegt, wie sonst auch."
     },
     {
       "to": "villager:owen-prowse",
       "kind": "owed",
       "strength": 4,
-      "note": "Owen schuldet ihr für den Verrat der Landestelle die rechtzeitige Abholung aller Körbe auf der Heide. Sie will zuerst das Volk ihrer Mutter auf dem Karren haben."
+      "note": "Owen schuldet ihr für den Verrat der Landestelle die rechtzeitige Abholung aller Körbe auf der Heide. Sie will zuerst das Volk ihrer Mutter auf dem Karren haben.",
+      "said": "Weil ich {Name} die Landestelle gezeigt hab, muss er mir vor dem Hochwasser alle Körbe von der Heide holen. Mutters Volk zuerst, ich sag ihm das gern noch einmal, ganz sachte.",
+      "mourn": "{Name} hatte mir für die Landestelle versprochen, alle Körbe von der Heide zu holen. Ich hab den Bienen meiner Mutter schon gesagt, dass sie jetzt mit mir zu Fuß gehen müssen."
     }
   ],
   "heartpieces": [

@@ -104,7 +104,8 @@
   "protects": [
     {
       "who": "villager:sarah-sturges",
-      "why": "Sarah hat den Müttern beim Einzug den großen Tisch versprochen. Bei einer Nachschau soll der Rat so viele Kinder beim Essen finden, dass keiner zum Zählen kommt."
+      "why": "Sarah hat den Müttern beim Einzug den großen Tisch versprochen. Bei einer Nachschau soll der Rat so viele Kinder beim Essen finden, dass keiner zum Zählen kommt.",
+      "said": "{Name} bleibt da raus, die hat alle Hände voll. Wer was auszusetzen hat, kriegt meinen Löffel und darf austeilen!"
     }
   ],
   "bonds": [
@@ -112,31 +113,40 @@
       "to": "villager:mabel-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Mutter hat ihr beigebracht, den Daumen in den Bruch zu setzen. Beim ersten richtigen Laib standen die beiden Daumen noch nebeneinander."
+      "note": "Mutter hat ihr beigebracht, den Daumen in den Bruch zu setzen. Beim ersten richtigen Laib standen die beiden Daumen noch nebeneinander.",
+      "said": "Beim Käsemachen setzt meine Mutter {Name} den Daumen in den Bruch, ich meinen gleich daneben. Wer die zwei Löcher kriegt, soll sich bloß nicht beschweren!",
+      "mourn": "Meine Mutter {Name} hat mir beim ersten Laib gezeigt, wie tief der Daumen reinmuss. Ich drück heut zweimal, sonst kommt mir einer und sagt, der ist nicht von uns!"
     },
     {
       "to": "villager:rachel-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Zeichnet der Tante bei der Abfahrt die Zahl der Laibe auf die Wagenräder. Wie viele übrig sind, zählt sie lieber selbst."
+      "note": "Zeichnet der Tante bei der Abfahrt die Zahl der Laibe auf die Wagenräder. Wie viele übrig sind, zählt sie lieber selbst.",
+      "said": "Für jeden Laib mach ich meiner Tante {Name} einen Kreidestrich aufs Wagenrad. Was sie wiederbringt, zähl ich selber!",
+      "mourn": "Meiner Tante {Name} hab ich die Laibe aufs Rad geschrieben. Die Kreide kann einer abwaschen, der weiß, wie viele fehlen!"
     },
     {
       "to": "villager:newton-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Die feinen Tischsitten seines Schweins hat Newton bei ihr abgeschaut. Dass der Herr im Stall aus dem Eimer frisst, nimmt sie dem Bruder übel."
+      "note": "Die feinen Tischsitten seines Schweins hat Newton bei ihr abgeschaut. Dass der Herr im Stall aus dem Eimer frisst, nimmt sie dem Bruder übel.",
+      "said": "Bei mir hat mein Bruder {Name} sich die feinen Tischsitten für sein Schwein abgeguckt. Und im Stall lässt er den Herrn aus dem Eimer fressen!",
+      "mourn": "Mein Bruder {Name} hat seinem Schwein an unserm Tisch das Essen beigebracht. Jetzt wartet der Herr, bis ihm einer den Stuhl rückt, und alle gucken mich an!"
     },
     {
       "to": "villager:mark-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Hat Marks Eimer umgedreht und dem Bruder die Spur der rauen Kälberzunge in der dicken Milch gezeigt. Bis der Gerichtsvollzieher weg ist, gibt sie sich mit der Geschichte vom Ferkel zufrieden."
+      "note": "Hat Marks Eimer umgedreht und dem Bruder die Spur der rauen Kälberzunge in der dicken Milch gezeigt. Bis der Gerichtsvollzieher weg ist, gibt sie sich mit der Geschichte vom Ferkel zufrieden.",
+      "said": "Meinem Bruder {Name} halt ich morgens die Tür für seinen Milcheimer auf. Wenn das Ferkel eine Kälberzunge hat, meinetwegen!",
+      "mourn": "Ich hab meinem Bruder {Name} mal am Eimer gezeigt, woran man eine Kälberzunge erkennt. Den Eimer spült mir keiner aus, da sieht man’s noch!"
     },
     {
       "to": "villager:kitty-ibbot",
       "kind": "complicity",
       "strength": 5,
-      "note": "Kitty lenkte den Wachtmeister mit einem gesungenen Schuldschein ab. Nancy hat ihr den Platz rechts neben dem Käufer versprochen, da fängt das Austeilen an."
+      "note": "Kitty lenkte den Wachtmeister mit einem gesungenen Schuldschein ab. Nancy hat ihr den Platz rechts neben dem Käufer versprochen, da fängt das Austeilen an.",
+      "said": "{Name} hat ihren Platz rechts neben dem Käufer, da teil ich zuerst aus. Den hat sie sich ersungen, beim Wachtmeister höchstpersönlich!"
     }
   ],
   "heartpieces": [

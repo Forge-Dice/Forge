@@ -103,7 +103,8 @@
   "protects": [
     {
       "who": "villager:seth-sherratt",
-      "why": "Würde jeden der Träger auf einen losen Ast im Deckel schwören lassen. Er weiß, für wen der Sohn das Klopfen überhört hat."
+      "why": "Würde jeden der Träger auf einen losen Ast im Deckel schwören lassen. Er weiß, für wen der Sohn das Klopfen überhört hat.",
+      "said": "{Name} ist aus dem Schneider, ich steh für die ganze Arbeit grade. Wer was anderes behauptet, stellt sich hier aufs Brett und wiederholt das mit geradem Rücken!"
     }
   ],
   "bonds": [
@@ -111,43 +112,55 @@
       "to": "villager:uriah-sherratt",
       "kind": "family",
       "strength": 3,
-      "note": "Sein Ältester bestellt neuerdings abnehmbare Griffe. William hat ihm gesagt, dass der Tote wenigstens die mit ins Grab nehmen darf, gleich wer noch Geld kriegt."
+      "note": "Sein Ältester bestellt neuerdings abnehmbare Griffe. William hat ihm gesagt, dass der Tote wenigstens die mit ins Grab nehmen darf, gleich wer noch Geld kriegt.",
+      "said": "Mein Ältester {Name} bestellt mir neuerdings Griffe zum Abnehmen. Die werden festgeschraubt und bleiben dran, soll er seine Gläubiger auf dem Rücken tragen!",
+      "mourn": "Mein Ältester {Name} wollte für seine Fahrten Griffe zum Abnehmen. Ich hab ihm selber sechs angeschraubt, die halten sein Gewicht und meins dazu!"
     },
     {
       "to": "villager:temperance-sherratt",
       "kind": "family",
       "strength": 4,
-      "note": "Die Schwiegertochter ist die Einzige, die beim Abendessen vor dem Platz des Alten stehen bleibt, bis er sie bittet, sich zu setzen. Sie weiß, was unterm Sitz steckt."
+      "note": "Die Schwiegertochter ist die Einzige, die beim Abendessen vor dem Platz des Alten stehen bleibt, bis er sie bittet, sich zu setzen. Sie weiß, was unterm Sitz steckt.",
+      "said": "Beim Abendessen bleibt meine Schwiegertochter {Name} vor meinem Stuhl stehn, bis ich sie zum Sitzen auffordere. Von allen am Tisch weiß bloß die eine, was unterm Sitz steckt.",
+      "mourn": "{Name} hat sich erst gesetzt, wenn ich sie drum gebeten hab. Ich hab den Stuhl von meiner Schwiegertochter bis an meinen geschoben, jetzt braucht hier keiner mehr um Erlaubnis zu fragen."
     },
     {
       "to": "villager:seth-sherratt",
       "kind": "family",
       "strength": 5,
-      "note": "Für den jüngeren Sohn liegt das beste Holz oben auf dem Boden. Als Seth es zum Probeliegen benutzte, hat William ihm wortlos eine Decke gebracht."
+      "note": "Für den jüngeren Sohn liegt das beste Holz oben auf dem Boden. Als Seth es zum Probeliegen benutzte, hat William ihm wortlos eine Decke gebracht.",
+      "said": "Für meinen Jüngsten {Name} liegt das beste Holz oben auf dem Boden. Als er sich zur Probe draufgelegt hat, hab ich ihm eine Decke gebracht, das Brett hielt!",
+      "mourn": "Meinem Jungen {Name} hab ich zum Probeliegen auf dem besten Holz eine Decke gebracht. Die liegt noch oben und wer an die Bretter will, steigt erst über mich!"
     },
     {
       "to": "villager:winnie-sherratt",
       "kind": "family",
       "strength": 4,
-      "note": "Die Enkelin darf aus jedem Astloch einen Ring für ihre Kränze machen. Den einen blauen Ring hat William sich behalten."
+      "note": "Die Enkelin darf aus jedem Astloch einen Ring für ihre Kränze machen. Den einen blauen Ring hat William sich behalten.",
+      "said": "Meine Enkelin {Name} kriegt aus jedem Astloch einen Ring für ihre Kränze. Einen behalt ich, den hat sie mir blau angestrichen, da wird nicht gefeilscht!",
+      "mourn": "Zwei Ringe hab ich meiner Enkelin {Name} aus einem Astloch gesägt. Der blaue sitzt mir am kleinen Finger so fest, den kriegt mir keiner mehr ab."
     },
     {
       "to": "villager:gideon-gawber",
       "kind": "complicity",
       "strength": 5,
-      "note": "Zwei Soden in der Breite und sechs in der Länge, das war die Abmachung mit Gideon. Über das Gewicht vorm Zumachen schweigt William auch vor ihm."
+      "note": "Zwei Soden in der Breite und sechs in der Länge, das war die Abmachung mit Gideon. Über das Gewicht vorm Zumachen schweigt William auch vor ihm.",
+      "said": "Von {Name} nehm ich zwei Soden nebeneinander und sechs Reihen hintereinander. Das Gewicht geht ihn einen Dreck an, er hat das Brett nicht druntergelegt!"
     },
     {
       "to": "villager:mary-newbold",
       "kind": "complicity",
       "strength": 4,
-      "note": "Als die Erben wissen wollten, wer den Verwalter gewaschen hatte, ging er mit vier Dielen zum Dörrhaus. Mary verschaffte ihm Ediths Unterschrift. Die übrigen Bretter liegen noch auf dem Hof."
+      "note": "Als die Erben wissen wollten, wer den Verwalter gewaschen hatte, ging er mit vier Dielen zum Dörrhaus. Mary verschaffte ihm Ediths Unterschrift. Die übrigen Bretter liegen noch auf dem Hof.",
+      "said": "Vier Dielen hab ich {Name} vors Dörrhaus gefahren, für eine einzige Unterschrift. Die übrigen liegen bei mir und bleiben erst mal liegen."
     },
     {
       "to": "villager:theophilus-upton",
       "kind": "owed",
       "strength": 4,
-      "note": "Für die Falltür unter der letzten Bank hat er bei Upton noch zwei freie Gänge durch die Gruft gut. Beim nächsten darf einer mit, und wenn der Küster für den extra kassieren will, nagelt er ihm die Klappe zu."
+      "note": "Für die Falltür unter der letzten Bank hat er bei Upton noch zwei freie Gänge durch die Gruft gut. Beim nächsten darf einer mit, und wenn der Küster für den extra kassieren will, nagelt er ihm die Klappe zu.",
+      "said": "Für die Klappe unter der letzten Bank hab ich bei {Name} zwei freie Durchgänge gut. Kassiert er beim nächsten für den zweiten Mann, nagel ich ihm das Ding zu!",
+      "mourn": "Zwei freie Gänge schuldete mir {Name} für die Falltür unter der Bank. Ich hab sie von unten aufgestemmt, das erste Mal für mich und das zweite Mal fürs Werkzeug."
     }
   ],
   "heartpieces": [

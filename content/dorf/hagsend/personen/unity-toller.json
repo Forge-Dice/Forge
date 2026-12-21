@@ -113,7 +113,8 @@
   "protects": [
     {
       "who": "villager:sarah-sturges",
-      "why": "Sarah hält die Stube warm, seit der zweite Ofen weg ist. Sie weiß, wer damals am Markt stand. Unity will lieber den Zeugenantrag zurückholen, als den Rat an Sarahs Herd lassen."
+      "why": "Sarah hält die Stube warm, seit der zweite Ofen weg ist. Sie weiß, wer damals am Markt stand. Unity will lieber den Zeugenantrag zurückholen, als den Rat an Sarahs Herd lassen.",
+      "said": "„Was liegt gegen {Name} vor?“ Kein einziger Satz, den ich hier laut vorlesen würde, und wer widerspricht, steht auf und nennt seinen Namen!"
     }
   ],
   "bonds": [
@@ -121,25 +122,32 @@
       "to": "villager:sarah-sturges",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Am Ofen haben sie eine Abmachung. Sobald Unity bei Vaters Namen stockt, klappert Sarah mit dem Schürhaken, bis sie sich gefangen hat."
+      "note": "Am Ofen haben sie eine Abmachung. Sobald Unity bei Vaters Namen stockt, klappert Sarah mit dem Schürhaken, bis sie sich gefangen hat.",
+      "said": "Wenn ich beim Lesen an Vaters Namen hängen bleib, klappert {Name} mit dem Schürhaken. So lang, bis ich’s schaff, und keiner hinten wagt dazwischenzureden!",
+      "mourn": "{Name} hat am Ofen mit dem Schürhaken geklappert, wenn ich bei Vaters Namen stockte. Heut hab ich die Seite dreimal angefangen und hinten war’s zum ersten Mal zu still."
     },
     {
       "to": "villager:victor-stannard",
       "kind": "complicity",
       "strength": 4,
-      "note": "Er hat ihr die fehlenden Seiten zwischen zwei Folgen gebunden. Für einen Winter hat sie sein Wort, dass er Dunnage den neuen Einband nicht zeigt."
+      "note": "Er hat ihr die fehlenden Seiten zwischen zwei Folgen gebunden. Für einen Winter hat sie sein Wort, dass er Dunnage den neuen Einband nicht zeigt.",
+      "said": "{Name} bindet mir die Seiten dahin, wo ich sie brauche. Für diesen Winter hab ich sein Wort, dass der neue Einband nicht bis zur Wache kommt."
     },
     {
       "to": "villager:miriam-nettleby",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Die Schäferwitwe hat ihr beim Vorlesen ganz leise das linke Horn verbessert, als Unity zur Probe vom rechten sprach. Ihr zuliebe tut sie noch so, als sei die Alte taub."
+      "note": "Die Schäferwitwe hat ihr beim Vorlesen ganz leise das linke Horn verbessert, als Unity zur Probe vom rechten sprach. Ihr zuliebe tut sie noch so, als sei die Alte taub.",
+      "said": "„Welches Horn war’s?“ Zur Probe les ich das rechte vor und {Name} verbessert mich so leise, dass ich fürs ganze Haus dabei bleib, die Frau ist taub.",
+      "mourn": "{Name} hat mir beim Vorlesen ins Ohr gesagt, dass es das linke Horn war. Ich hab heut wieder das rechte gelesen und die ganze verdammte Stube hat genickt!"
     },
     {
       "to": "villager:prudence-crowle",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Prudence hat den roten Faden durch den Rücken des Heftes gezogen und ihr beim Nähen von dem Schriftstück für Onkel Jonah erzählt. Vor Gericht wollen sie sich nebeneinandersetzen."
+      "note": "Prudence hat den roten Faden durch den Rücken des Heftes gezogen und ihr beim Nähen von dem Schriftstück für Onkel Jonah erzählt. Vor Gericht wollen sie sich nebeneinandersetzen.",
+      "said": "{Name} hat den roten Faden durchs Heft gezogen und mir dabei von dem Schriftstück für ihren Onkel erzählt. Vor Gericht sitzen wir nebeneinander, das steht fest.",
+      "mourn": "Mit {Name} wollte ich vor Gericht in derselben Reihe sitzen. Ihren roten Faden hab ich aus dem Heft gezogen und um die Lehne vom zweiten Stuhl gewickelt."
     }
   ],
   "heartpieces": [

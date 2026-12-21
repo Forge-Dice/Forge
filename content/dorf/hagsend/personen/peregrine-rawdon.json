@@ -113,7 +113,8 @@
   "protects": [
     {
       "who": "villager:noah-rawdon",
-      "why": "Er weiß, wer den Stall angesteckt hat. Bei der Verleihung hat er seinem Sohn die Medaille angesteckt, mit dem Daumen genau auf der Brandnarbe."
+      "why": "Er weiß, wer den Stall angesteckt hat. Bei der Verleihung hat er seinem Sohn die Medaille angesteckt, mit dem Daumen genau auf der Brandnarbe.",
+      "said": "An {Name} kommt mir KEINER ran. Wer was gegen ihn vorzubringen hat, kriegt meinen Namen in Großbuchstaben für die Wache!"
     }
   ],
   "bonds": [
@@ -121,31 +122,40 @@
       "to": "villager:rose-rawdon",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Frau hatte für das Blech auf dem Dach noch genau zwei Nägel übrig. Er mag es, wenn sie das schon vorher weiß."
+      "note": "Seine Frau hatte für das Blech auf dem Dach noch genau zwei Nägel übrig. Er mag es, wenn sie das schon vorher weiß.",
+      "said": "ZWEI NÄGEL fürs Dach und zwei hat meine Frau {Name} noch übrig. Dass sie das vorher weiß, verdammt, dafür könnt ich sie küssen!",
+      "mourn": "Meine Frau {Name} hat von unten schon gewusst, dass mir auf dem Dach noch zwei Nägel fehlten. Heut bin ich wegen einem einzigen dreimal die verdammte Leiter runter!"
     },
     {
       "to": "villager:noah-rawdon",
       "kind": "family",
       "strength": 5,
-      "note": "Als der Junge nach dem Brand die Faust nicht schließen konnte, schob er ihm den Lohn jeden Abend einzeln in die Westentasche."
+      "note": "Als der Junge nach dem Brand die Faust nicht schließen konnte, schob er ihm den Lohn jeden Abend einzeln in die Westentasche.",
+      "said": "Mein Sohn {Name} ist seit dem Brand ein HELD. Den Lohn steck ich ihm selber in die Weste, seine Faust ging lang genug nicht zu.",
+      "mourn": "Nach dem Brand ging die Faust von meinem Jungen {Name} nicht mehr zu. Den Lohn hab ich ihm Münze für Münze in die Weste geschoben, bis er mich angebrüllt hat, er kann’s wieder selber."
     },
     {
       "to": "villager:minnie-rawdon",
       "kind": "family",
       "strength": 4,
-      "note": "Die Tochter schreibt ihm die Anschlüsse ins reine Heft. Er zahlt ihr für jeden Zug, auch für den gestrichenen am Sonntag."
+      "note": "Die Tochter schreibt ihm die Anschlüsse ins reine Heft. Er zahlt ihr für jeden Zug, auch für den gestrichenen am Sonntag.",
+      "said": "Die Anschlüsse schreibt mir meine Tochter {Name} ins Reine. Ich zahl für jeden Zug, auch für den gestrichenen am Sonntag, der macht ihr ja doppelte Arbeit!",
+      "mourn": "Meine Tochter {Name} hat mir die Anschlüsse aufgeschrieben und jeden Zug einzeln bezahlt gekriegt. Für den verfluchten Strich am Sonntag liegt noch ein Penny auf dem Heft."
     },
     {
       "to": "villager:constance-chislett",
       "kind": "complicity",
       "strength": 4,
-      "note": "Sie bestätigt den Beschlag und holt für eine eigene Versteigerung ein paar zu hohe Eisen ab. Er hat bis jetzt nie gefragt, wessen Gaul dafür lahmen musste."
+      "note": "Sie bestätigt den Beschlag und holt für eine eigene Versteigerung ein paar zu hohe Eisen ab. Er hat bis jetzt nie gefragt, wessen Gaul dafür lahmen musste.",
+      "said": "{Name} bescheinigt mir den Beschlag, ich pack ihr die Eisen für die Versteigerung ein. Wie der Gaul heißt, hab ich bei der Arbeit noch nie hören können."
     },
     {
       "to": "villager:louisa-kilvert",
       "kind": "owes",
       "strength": 3,
-      "note": "Louisa besorgte die letzten Griffe für die Tafel. Er schuldet ihr das große Messing-T vom Schild „WARTESAAL“, sobald er an die Leiter kommt."
+      "note": "Louisa besorgte die letzten Griffe für die Tafel. Er schuldet ihr das große Messing-T vom Schild „WARTESAAL“, sobald er an die Leiter kommt.",
+      "said": "Für die letzten Griffe zur Tafel schuld ich {Name} das große T aus „WARTESAAL“. Erst brauch ich die Leiter, ich kann dem verdammten Buchstaben ja nicht pfeifen!",
+      "mourn": "Das T aus „WARTESAAL“ war ich {Name} noch schuldig für die Griffe. Jetzt hab ich die verdammte Leiter und kann oben sitzen bleiben mit meinem T!"
     }
   ],
   "heartpieces": [

@@ -117,7 +117,8 @@
   "protects": [
     {
       "who": "villager:nora-nettleby",
-      "why": "Als Nora abends mit beiden Füßen an den Spinnrädern saß, hat sie der Schwiegermutter trotzdem das Garn für die warmen Strümpfe zurechtgelegt. Für so eine Frau hört Miriam ganze Besichtigungen lang nichts."
+      "why": "Als Nora abends mit beiden Füßen an den Spinnrädern saß, hat sie der Schwiegermutter trotzdem das Garn für die warmen Strümpfe zurechtgelegt. Für so eine Frau hört Miriam ganze Besichtigungen lang nichts.",
+      "said": "{Name} soll was verbrochen haben? Ich hör bloß, wie einer eine anständige Frau verleumdet, und das hör ich ausnahmsweise ganz genau."
     }
   ],
   "bonds": [
@@ -125,37 +126,49 @@
       "to": "villager:phineas-nettleby",
       "kind": "family",
       "strength": 3,
-      "note": "Ihr Sohn wies ihr am Abend nach der Beerdigung den Platz an der kalten Ofenseite zu. Sie hat die Bank seitdem jeden Morgen um eine Handbreit weiter zum Feuer geschoben. Jetzt steht sein Stuhl draußen."
+      "note": "Ihr Sohn wies ihr am Abend nach der Beerdigung den Platz an der kalten Ofenseite zu. Sie hat die Bank seitdem jeden Morgen um eine Handbreit weiter zum Feuer geschoben. Jetzt steht sein Stuhl draußen.",
+      "said": "Mein Sohn {Name} hat mir die kalte Ofenseite zugewiesen, da hab ich meine Bank jeden Tag eine Handbreit näher ans Feuer geschoben. Jetzt steht sein Stuhl draußen, wie bitte?",
+      "mourn": "Mein Sohn {Name} hatte mir die kalte Seite vom Ofen zugedacht. Seinen Stuhl hab ich wieder reingeholt, mit zwei Plätzen kommt mir vielleicht ein zweiter Nachtisch zu."
     },
     {
       "to": "villager:nora-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Die Schwiegertochter weiß, welches Bein der Ofenbank lose ist. Die beiden haben den neuen Pachtbrief gemeinsam hineingeschoben."
+      "note": "Die Schwiegertochter weiß, welches Bein der Ofenbank lose ist. Die beiden haben den neuen Pachtbrief gemeinsam hineingeschoben.",
+      "said": "Das lose Bein an der Bank kennt meine Schwiegertochter {Name} genauso gut wie ich. Der neue Pachtbrief hält es von innen zusammen.",
+      "mourn": "{Name} und ich schoben den Pachtbrief ins lose Bein der Bank. Seit meine Schwiegertochter fehlt, darf sich da bloß noch setzen, wer weniger wiegt als das Papier."
     },
     {
       "to": "villager:oliver-nettleby",
       "kind": "family",
       "strength": 3,
-      "note": "Ehe der Enkel mit der Wolle ins Kloster geht, streift sie ihre grauen Haare von seinem Kragen. An ihr soll der Bund einmal die Zähne verlieren."
+      "note": "Ehe der Enkel mit der Wolle ins Kloster geht, streift sie ihre grauen Haare von seinem Kragen. An ihr soll der Bund einmal die Zähne verlieren.",
+      "said": "Ehe mein Enkel {Name} mit der Wolle ins Kloster geht, streich ich ihm den Kragen ab. Ein graues Haar von mir soll nicht aus Versehen mitreisen.",
+      "mourn": "Meinem Enkel {Name} hab ich die grauen Haare vom Kragen gelesen, bevor er ins Kloster ging. In der Tasche fand ich heut noch eins, das darf er meinetwegen behalten."
     },
     {
       "to": "villager:margaret-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Ihre Enkelin hat ihr das Lamm mit den beiden Köpfen gezeigt. Miriam hat ihr empfohlen, beim Eintritt für beide zu kassieren."
+      "note": "Ihre Enkelin hat ihr das Lamm mit den beiden Köpfen gezeigt. Miriam hat ihr empfohlen, beim Eintritt für beide zu kassieren.",
+      "said": "Zwei Köpfe an einem Lamm zeigt mir meine Enkelin {Name} und verlangt nur einmal Eintritt. Einmal, hab ich das richtig gehört?",
+      "mourn": "Meiner Enkelin {Name} hab ich geraten, für jeden Kopf vom Lamm Eintritt zu nehmen. Hätt ich gewusst, wie kurz ihre Vorstellung dauert, hätt ich meine beiden Augen einzeln zahlen lassen."
     },
     {
       "to": "villager:pearl-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Bei Pearl hört sie ein Flüstern aus dem Stall. Die Enkelin setzt sich zu ihr und singt so leise, dass beide ihr Geheimnis behalten."
+      "note": "Bei Pearl hört sie ein Flüstern aus dem Stall. Die Enkelin setzt sich zu ihr und singt so leise, dass beide ihr Geheimnis behalten.",
+      "said": "Bei meiner Enkelin {Name} hör ich das Flüstern vom Stall bis an den Ofen. Wenn sie neben mir singt, muss sie sich aber ganz nah zu meinem Knie setzen.",
+      "mourn": "{Name} hat mir so leise vorgesungen, dass bloß mein Knie mithörte. Nun heißt’s, die Großmutter sei taub geworden, dabei fehlt mir nur die Stimme meiner Enkelin."
     },
     {
       "to": "villager:edith-scrope",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Edith gab ihr die Hand des Toten und ging dann selber mit der Suppe nach draußen. Miriam schickt ihr immer die erste Schur für ein warmes Unterbett."
+      "note": "Edith gab ihr die Hand des Toten und ging dann selber mit der Suppe nach draußen. Miriam schickt ihr immer die erste Schur für ein warmes Unterbett.",
+      "said": "Die erste Schur fürs Unterbett bekommt {Name}. Die hat mir einmal die Hand meines Mannes noch ein Weilchen gelassen und die Suppe draußen gegessen.",
+      "mourn": "{Name} hat mich mit der Hand von meinem Mann allein gelassen, dafür kriegte sie die erste Schur. Soll ich die Wolle jetzt behalten, wo ich doch nachts schon zu zweit mit meinem Knie lieg?"
     }
   ],
   "heartpieces": [

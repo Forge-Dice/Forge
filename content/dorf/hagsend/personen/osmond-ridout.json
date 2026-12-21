@@ -101,7 +101,8 @@
   "protects": [
     {
       "who": "villager:vincent-wetherell",
-      "why": "Vincent hat ihm vor Jahren die erste Brille aus dem Hausierkasten geschenkt. Bis dahin ging der Alte bei Nebel die eigene Scheuche ablösen."
+      "why": "Vincent hat ihm vor Jahren die erste Brille aus dem Hausierkasten geschenkt. Bis dahin ging der Alte bei Nebel die eigene Scheuche ablösen.",
+      "said": "Bei dem Wetter soll einer {Name} erkannt haben? Ich hab ein besseres Auge als der ganze Haufen und ich sag, der war’s nicht."
     }
   ],
   "bonds": [
@@ -109,19 +110,23 @@
       "to": "villager:nell-bunce",
       "kind": "complicity",
       "strength": 3,
-      "note": "Nell hat dem Vogel beigebracht, erst nach dem letzten Orgelton ans Fenster zu kommen. Dafür sagt Osmond ihr, ob beim Beichten einmal ihr eigener Name fällt."
+      "note": "Nell hat dem Vogel beigebracht, erst nach dem letzten Orgelton ans Fenster zu kommen. Dafür sagt Osmond ihr, ob beim Beichten einmal ihr eigener Name fällt.",
+      "said": "Bei offenem Fenster hört meine Krähe bis zur Orgel, das hat ihr {Name} beigebracht. Ob der Vogel wohl weiß, mit welchem Wort er zuerst zu ihr muss?"
     },
     {
       "to": "villager:vincent-wetherell",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Vincent will, dass Wesley nach der Schule noch einen Grund hat, zu Großmutters Perücke hinauszulaufen. Osmond bringt ihm dafür abends die Bonbons, die der Junge ihr dagelassen hat."
+      "note": "Vincent will, dass Wesley nach der Schule noch einen Grund hat, zu Großmutters Perücke hinauszulaufen. Osmond bringt ihm dafür abends die Bonbons, die der Junge ihr dagelassen hat.",
+      "said": "Auch wenn’s schüttet, bring ich {Name} abends die Bonbons, die der Junge bei Großmutters Perücke hinlegt. Morgen muss er doch wieder einen Grund haben, da rauszulaufen, hab ich recht?",
+      "mourn": "{Name} hat sich immer gefreut, wenn ich ihm abends die Bonbons von der Scheuche brachte. Hab eins auf seinem Fensterbrett gelassen, vielleicht holt der Junge sich’s selber."
     },
     {
       "to": "villager:solomon-wetherell",
       "kind": "feud",
       "strength": 4,
-      "note": "Der Krämer hat der Krähe einen ganzen Schilling hingehalten und vor Osmonds Augen wieder eingesteckt. Für jede falsche Auskunft verlangt der Alte seither Vorkasse."
+      "note": "Der Krämer hat der Krähe einen ganzen Schilling hingehalten und vor Osmonds Augen wieder eingesteckt. Für jede falsche Auskunft verlangt der Alte seither Vorkasse.",
+      "said": "{Name} hat meiner Krähe einen Schilling vor den Schnabel gehalten und wieder eingesteckt. Seither zahl ich’s ihm heim, der kriegt jede Auskunft erst nach dem Geld."
     }
   ],
   "heartpieces": [

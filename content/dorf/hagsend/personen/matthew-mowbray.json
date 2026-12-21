@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:nathaniel-mowbray",
-      "why": "Sein Sohn führte die Pferde vor dem Steinschlitten. Seitdem behauptet Matthew, der Junge könne nachts schon die eigenen Hände nicht sehen."
+      "why": "Sein Sohn führte die Pferde vor dem Steinschlitten. Seitdem behauptet Matthew, der Junge könne nachts schon die eigenen Hände nicht sehen.",
+      "said": "Für meinen Sohn {Name} geb ich jede verlangte Sicherheit. Den Hof ausgenommen, der steht für mich selber gerade."
     }
   ],
   "bonds": [
@@ -105,49 +106,63 @@
       "to": "villager:nathaniel-mowbray",
       "kind": "family",
       "strength": 5,
-      "note": "Sein Sohn erkennt im Dunkeln am Zügel, wann der Vater müde wird. Dann gehen sie beide ein Stück zu Fuß."
+      "note": "Sein Sohn erkennt im Dunkeln am Zügel, wann der Vater müde wird. Dann gehen sie beide ein Stück zu Fuß.",
+      "said": "Der Zügel bleibt in meiner Hand, bis mein Sohn {Name} merkt, dass mir die Finger müde werden. Den Rest geh ich mit ihm zu Fuß, dem Pferd zuliebe.",
+      "mourn": "Mein Sohn {Name} merkte noch im Dunkeln am Zügel, wann ich genug hatte. Jetzt muss ich früher absteigen, mir hält keiner das Pferd."
     },
     {
       "to": "villager:marian-mowbray",
       "kind": "family",
       "strength": 3,
-      "note": "Die Schwiegertochter führt den Hof seit dem Hagel allein. Für die Überschreibung verlangt er erst den alten Ertrag, auch vom Acker unter Wasser."
+      "note": "Die Schwiegertochter führt den Hof seit dem Hagel allein. Für die Überschreibung verlangt er erst den alten Ertrag, auch vom Acker unter Wasser.",
+      "said": "Den Hof führt seit dem Hagel meine Schwiegertochter {Name}. Überschreiben lass ich ihn ihr gern, sobald auch der Acker unterm Wasser wieder trägt.",
+      "mourn": "{Name} hat mir seit dem Hagel den Hof geführt. Meine Schwiegertochter hätt ihn längst überschrieben bekommen, hätte der nasse Acker nur ein einziges Mal getragen."
     },
     {
       "to": "villager:ruth-mowbray",
       "kind": "family",
       "strength": 5,
-      "note": "Lässt sich von der Enkelin abends aus der Zeitung vorlesen. Seit die Brille fehlt, lässt er sie auch die Anzeigen zweimal lesen."
+      "note": "Lässt sich von der Enkelin abends aus der Zeitung vorlesen. Seit die Brille fehlt, lässt er sie auch die Anzeigen zweimal lesen.",
+      "said": "Meine Zeitung liest mir abends die Enkelin {Name} vor. Um die Anzeigen bitt ich zweimal, mit Erlaubnis, seit mir die Brille fehlt.",
+      "mourn": "{Name} las mir jeden Abend die Zeitung, die Anzeigen sogar doppelt. Meine Enkelin hat mir eine zweite Brille erspart, das Blatt bestell ich jetzt ab."
     },
     {
       "to": "villager:roland-mowbray",
       "kind": "family",
       "strength": 3,
-      "note": "Dem Enkel hat er das Pflügen beigebracht. Nur über den schmalen Brachstreifen auf der Gemeindeweide kriegt er bis heute keine gerade Antwort."
+      "note": "Dem Enkel hat er das Pflügen beigebracht. Nur über den schmalen Brachstreifen auf der Gemeindeweide kriegt er bis heute keine gerade Antwort.",
+      "said": "Den Pflug hat mein Enkel {Name} von mir führen gelernt. Für die brache Stelle auf der Gemeindeweide hätt ich von ihm gern eine ebenso gerade Antwort wie die Furchen.",
+      "mourn": "Meinem Enkel {Name} hab ich die erste Furche vorgezogen. Den Streifen, den er auf der Gemeindeweide ausließ, nehm ich diesmal aus dem Pachtmaß raus."
     },
     {
       "to": "villager:olive-mowbray",
       "kind": "family",
       "strength": 4,
-      "note": "Die Enkelin darf die Gänse über seine Stoppeln treiben. Am Pfarracker grüßt er sie nicht."
+      "note": "Die Enkelin darf die Gänse über seine Stoppeln treiben. Am Pfarracker grüßt er sie nicht.",
+      "said": "Meine Stoppeln stehen den Gänsen von {Name} frei. Drüben am Pfarracker muss meine Enkelin allerdings ohne Gruß von mir auskommen.",
+      "mourn": "Durch meine Stoppeln durfte {Name} ihre Gänse treiben. Den Gruß am Pfarracker bin ich meiner Enkelin jedes Mal schuldig geblieben, das war so abgemacht."
     },
     {
       "to": "villager:peter-mowbray",
       "kind": "family",
       "strength": 4,
-      "note": "Der Kleine darf die Mütze halten, wenn es dem Großvater beim Aufstehen in den Rücken fährt. Dann muss der Alte den Jungen um Durchlass bitten."
+      "note": "Der Kleine darf die Mütze halten, wenn es dem Großvater beim Aufstehen in den Rücken fährt. Dann muss der Alte den Jungen um Durchlass bitten.",
+      "said": "Meine Mütze hält mir der Enkel {Name}, wenn mir beim Aufstehen das Kreuz versagt. Dann bitt ich den kleinen Herrn jedes Mal um freien Durchgang.",
+      "mourn": "{Name} hielt meine Mütze und bestand aufs Bitten, bis ich vom Stuhl hoch war. Heut bin ich ohne Erlaubnis meines Enkels aufgestanden, die Mütze lag am Boden."
     },
     {
       "to": "villager:owen-prowse",
       "kind": "complicity",
       "strength": 5,
-      "note": "Zeigt dem Schleusenwärter bei Niedrigwasser vom Ufer aus den Preis mit den Fingern. Beim letzten Mal verlangte Owen auch noch die andere Hand."
+      "note": "Zeigt dem Schleusenwärter bei Niedrigwasser vom Ufer aus den Preis mit den Fingern. Beim letzten Mal verlangte Owen auch noch die andere Hand.",
+      "said": "Bei niedrigem Wasser verständige ich mich mit {Name} vom Ufer aus. Mit einer Hand komm ich ihm beim Feilschen schon kaum noch bei."
     },
     {
       "to": "villager:quentin-poynder",
       "kind": "complicity",
       "strength": 4,
-      "note": "Lässt den Landvermesser überm Tor wohnen, solange dessen Zeichnung die Tränke auf der richtigen Seite zeigt. Den überzähligen Ring an der Messkette hat er aus dem Zaumzeug seines Sohnes gestiftet."
+      "note": "Lässt den Landvermesser überm Tor wohnen, solange dessen Zeichnung die Tränke auf der richtigen Seite zeigt. Den überzähligen Ring an der Messkette hat er aus dem Zaumzeug seines Sohnes gestiftet.",
+      "said": "Die Stube über meinem Tor bewohnt {Name}. Wo seine Messkette endet, sehen wir beide uns an der Tränke noch einmal an."
     }
   ],
   "heartpieces": [

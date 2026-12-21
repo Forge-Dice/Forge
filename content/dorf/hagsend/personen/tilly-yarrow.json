@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:fanny-forster",
-      "why": "Fanny hat beim ersten Fest den ganzen Nachmittag mit Puppen für die Gäste gesprochen. Nur als Tilly Papa spielen wollte, hat sie die Puppen aus dem Zimmer geschickt."
+      "why": "Fanny hat beim ersten Fest den ganzen Nachmittag mit Puppen für die Gäste gesprochen. Nur als Tilly Papa spielen wollte, hat sie die Puppen aus dem Zimmer geschickt.",
+      "said": "{Name} hat nichts gemacht und ich hab ganz viele, die das auch sagen. Die erste Puppe kann schon anfangen, wenn ich ihr den Mund aufmach."
     }
   ],
   "bonds": [
@@ -107,19 +108,25 @@
       "to": "villager:sidney-yarrow",
       "kind": "family",
       "strength": 5,
-      "note": "Papa trägt die Rahmen, sie trägt den Staub. Nur den Mund soll sie nie putzen. Sie hätte ihn gern gefragt, ob der andere auch so eine Vorschrift hat."
+      "note": "Papa trägt die Rahmen, sie trägt den Staub. Nur den Mund soll sie nie putzen. Sie hätte ihn gern gefragt, ob der andere auch so eine Vorschrift hat.",
+      "said": "Papa {Name} trägt die Rahmen und ich den Staub. Nur den Mund auf dem Bild soll ich auslassen, ich möcht wissen, ob der andere Papa das auch so macht.",
+      "mourn": "Papa {Name} hat die Rahmen getragen und ich den Staub. Zu zweit haben wir in einen reingepasst, jetzt kann ich rutschen, so weit ich will, es fehlt immer noch einer."
     },
     {
       "to": "villager:vera-yarrow",
       "kind": "family",
       "strength": 5,
-      "note": "Mutter formt ihr jedes Jahr zum Geburtstag ein Ohr in der neuen Größe. Das von ganz am Anfang passt Tilly inzwischen auf die Daumenspitze."
+      "note": "Mutter formt ihr jedes Jahr zum Geburtstag ein Ohr in der neuen Größe. Das von ganz am Anfang passt Tilly inzwischen auf die Daumenspitze.",
+      "said": "Zu jedem Geburtstag macht mir Mama {Name} ein Ohr aus Wachs, so groß wie meins jetzt ist. Das allererste passt mir schon auf die Daumenspitze.",
+      "mourn": "Zu jedem Geburtstag hat Mama {Name} mir ein neues Ohr aus Wachs gemacht. Ich hab alle an die Tür gelegt, falls sie mich von weiter weg hören muss."
     },
     {
       "to": "villager:fanny-forster",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Fanny hat ihr gezeigt, wie man auf einem Bild die gekreuzten Finger hinterm Rücken trotzdem sieht. Man muss den Spiegel an der Wand mit aufs Bild kriegen."
+      "note": "Fanny hat ihr gezeigt, wie man auf einem Bild die gekreuzten Finger hinterm Rücken trotzdem sieht. Man muss den Spiegel an der Wand mit aufs Bild kriegen.",
+      "said": "{Name} hat mir gezeigt, wie man auf einem Bild die gekreuzten Finger hinterm Rücken sieht. Es muss noch einer mit aufs Bild, der Spiegel!",
+      "mourn": "Von {Name} hab ich gelernt, im Spiegel auf dem Bild nach den Fingern zu gucken. Hinter meinem Rücken hab ich jetzt alle gekreuzt, ich wünsch mir bloß noch sie."
     }
   ],
   "heartpieces": [

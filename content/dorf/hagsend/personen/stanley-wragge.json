@@ -108,7 +108,8 @@
   "protects": [
     {
       "who": "villager:verity-tredwell",
-      "why": "Als seine Hände beim Falten des Briefs nicht mehr mittaten, nahm Verity ihm das Blatt ab. Sie hat ihm die Manschette zugeknöpft und er ihr versprochen, dass der Name des Toten unter ihnen bleibt."
+      "why": "Als seine Hände beim Falten des Briefs nicht mehr mittaten, nahm Verity ihm das Blatt ab. Sie hat ihm die Manschette zugeknöpft und er ihr versprochen, dass der Name des Toten unter ihnen bleibt.",
+      "said": "{Name} ist unschuldig, dafür hab ich fünf Zeugen an jeder Hand. Von der Rechten lass ich vorsichtshalber nur vier zu Wort kommen."
     }
   ],
   "bonds": [
@@ -116,25 +117,32 @@
       "to": "villager:silas-tredwell",
       "kind": "owes",
       "strength": 5,
-      "note": "Schuldet dem Doktor noch zwölf Pfund für die Apotheke. Seit der Entlassung der Rechten nimmt Silas für die letzte Rate nur noch das Original der Bitte um das Kissen."
+      "note": "Schuldet dem Doktor noch zwölf Pfund für die Apotheke. Seit der Entlassung der Rechten nimmt Silas für die letzte Rate nur noch das Original der Bitte um das Kissen.",
+      "said": "Zwölf Pfund für die Apotheke schuld ich {Name} noch und jetzt verlangt er ein ganz bestimmtes Blatt dafür. Finger weg, die Rechte ist entlassen!",
+      "mourn": "{Name} hab ich noch zwölf Pfund für die Apotheke geschuldet. Meine Rechte hält das Blatt schon die ganze Nacht zum Fenster raus, ob er’s sich wohl selber holt?"
     },
     {
       "to": "villager:sybil-twigg",
       "kind": "complicity",
       "strength": 3,
-      "note": "Die Schulmeisterin nahm die Schreibprobe ab. Im Zeugnis ließ sie die Stelle für den Familiennamen des Gehilfen frei."
+      "note": "Die Schulmeisterin nahm die Schreibprobe ab. Im Zeugnis ließ sie die Stelle für den Familiennamen des Gehilfen frei.",
+      "said": "{Name} hat die Schreibprobe abgenommen, zu zweit saßen wir am Tisch. Die Rechte verlangt, dass ich noch einmal zähle."
     },
     {
       "to": "villager:walter-tredwell",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Gab ihm bei der Kündigung als Einziger die linke Hand. Seither legt Stanley jeden Brief mit Walters Namen gleich wieder zu."
+      "note": "Gab ihm bei der Kündigung als Einziger die linke Hand. Seither legt Stanley jeden Brief mit Walters Namen gleich wieder zu.",
+      "said": "Bei der Kündigung hat mir bloß {Name} die linke Hand gegeben. Sobald auf einem Brief sein Name steht, klapp ich ihn wieder zu, mit links natürlich.",
+      "mourn": "{Name} hat mir damals die Linke gegeben, der Einzige im ganzen Raum. Die Rechte klopft jetzt von innen an jeden Brief, auf dem sein Name steht."
     },
     {
       "to": "villager:agatha-clegg",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Agatha nahm seine Sorge ernst und bezog in der Baracke ein Bett für die rechte Hand. Seither glauben beide, der Doktor werde sich mit dem Einweisen noch Zeit lassen."
+      "note": "Agatha nahm seine Sorge ernst und bezog in der Baracke ein Bett für die rechte Hand. Seither glauben beide, der Doktor werde sich mit dem Einweisen noch Zeit lassen.",
+      "said": "{Name} hat in der Baracke ein Bett für meine rechte Hand bezogen. Seitdem schlafen wir beide besser, die Hand hat noch keinen Bescheid vom Doktor.",
+      "mourn": "{Name} hat meiner Rechten ein Bett in der Baracke gerichtet. Heut früh fand ich die fünf Finger im Ärmel zusammengekauert, die warten immer noch aufs Zudecken."
     }
   ],
   "heartpieces": [

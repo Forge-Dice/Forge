@@ -106,7 +106,8 @@
   "protects": [
     {
       "who": "villager:margaret-nettleby",
-      "why": "Die Tochter hat sich in der Nacht auf der falschen Weide zwischen ihn und den Pächter gestellt. Für das Lamm mit zwei Köpfen will er gern beide Nähte auf seine Kappe nehmen."
+      "why": "Die Tochter hat sich in der Nacht auf der falschen Weide zwischen ihn und den Pächter gestellt. Für das Lamm mit zwei Köpfen will er gern beide Nähte auf seine Kappe nehmen.",
+      "said": "{Name} bleibt aus dem Spiel! Wer mir die noch einmal nennt, kann seine ganze Aussage ins Taufbecken brüllen."
     }
   ],
   "bonds": [
@@ -114,43 +115,56 @@
       "to": "villager:miriam-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Stellt seiner Mutter jeden Abend den Stock an den Ofen. Solange sie taub ist, hört sie die Glocken beim Nachlegen ja nicht. Darauf verlässt er sich."
+      "note": "Stellt seiner Mutter jeden Abend den Stock an den Ofen. Solange sie taub ist, hört sie die Glocken beim Nachlegen ja nicht. Darauf verlässt er sich.",
+      "said": "Abends stell ich meiner Mutter {Name} den Stock an den Ofen. Solang die Frau taub ist, können die Glocken drunter meinetwegen zusammen läuten.",
+      "mourn": "Mutter {Name} hat mir die Ofenbank bis an die Glut geschoben. Jetzt steht mein Stuhl wieder drin und ich tret mir bald den Fuß entzwei an ihrem verdammten Stock!"
     },
     {
       "to": "villager:nora-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Frau hat ihn als jungen Mann an seinem Pfiff erkannt, noch ehe der Hund um die Ecke bog. Er pfeift ihn ihr abends noch einmal ganz leise vor."
+      "note": "Seine Frau hat ihn als jungen Mann an seinem Pfiff erkannt, noch ehe der Hund um die Ecke bog. Er pfeift ihn ihr abends noch einmal ganz leise vor.",
+      "said": "Meine Frau {Name} erkennt mich am Pfiff, eh der Hund ums Eck ist. Abends pfeif ich ihn ihr noch mal, da braucht ihn keiner sonst zu hören.",
+      "mourn": "Als wir jung waren, hat meine Frau {Name} mich am Pfiff erkannt. Ich hab gestern im Bett so laut gepfiffen, dass mir die halbe Herde vors Fenster kam."
     },
     {
       "to": "villager:oliver-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Sein Sohn rechnet nach der Schur in Pfund ab. Phineas zählt die Ohren, ehe er sich auf das Geschäft einlässt."
+      "note": "Sein Sohn rechnet nach der Schur in Pfund ab. Phineas zählt die Ohren, ehe er sich auf das Geschäft einlässt.",
+      "said": "Mein Sohn {Name} will nach der Schur sein Geld nach Pfund. Erst zähl ich die Ohren, dann schlagen wir ein!",
+      "mourn": "{Name} hat mir die Wolle pfundweise vorgerechnet, mein Sohn konnte das im Schlaf. Ich hab die Ohren gezählt und dann war keiner da zum Feilschen!"
     },
     {
       "to": "villager:margaret-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Mit der älteren Tochter bleibt er auch in einer stillen Nacht bis morgens in der Lämmerbucht. Dort dürfen sie sich über Crowle streiten."
+      "note": "Mit der älteren Tochter bleibt er auch in einer stillen Nacht bis morgens in der Lämmerbucht. Dort dürfen sie sich über Crowle streiten.",
+      "said": "Mit meiner Großen {Name} bleib ich bis zum Morgen bei den Lämmern. Über den Müller können wir uns da in aller Ruhe anbrüllen.",
+      "mourn": "Meine Tochter {Name} hat mir bis zum Morgen in der Lämmerbucht widersprochen. Heut hab ich über den Müller das Maul aufgemacht und sogar die verdammten Schafe haben stillgehalten."
     },
     {
       "to": "villager:pearl-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Hat der Kleinen einen eigenen Pfiff überlassen. Als die Trauergäste im Gatter standen, wusste er, woher der kam."
+      "note": "Hat der Kleinen einen eigenen Pfiff überlassen. Als die Trauergäste im Gatter standen, wusste er, woher der kam.",
+      "said": "Meiner Kleinen {Name} gehört der Pfiff für die hinterste Reihe. Hab gleich gewusst, wer mir die ganzen schwarzen Röcke ins Gatter getrieben hat!",
+      "mourn": "Für meine Jüngste {Name} hatte ich einen Pfiff ganz für sie allein. Die hinterste Reihe soll sich zum Teufel scheren, ich pfeif den nicht mehr!"
     },
     {
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 5,
-      "note": "Gibt dem Müller am Monatsersten die Zahl der Stuben mit Wintervieh. Der erste Zuschlag beim Verkauf gehört ihm."
+      "note": "Gibt dem Müller am Monatsersten die Zahl der Stuben mit Wintervieh. Der erste Zuschlag beim Verkauf gehört ihm.",
+      "said": "Am Ersten kriegt {Name} von mir die Zahl der Stuben, in denen’s blökt. Wenn’s ans Zuschlagen geht, bin ich der Erste."
     },
     {
       "to": "villager:giles-latchford",
       "kind": "owes",
       "strength": 4,
-      "note": "Für den Wolf auf dem Papier hat er Latchford bezahlt, für den heimlichen Viehtrieb schuldet er ihm noch den Erlös eines Schafs. Soll der Kerl ruhig vor Zeugen erklären, wie das gerissene Vieh zum Schlachter gelaufen ist."
+      "note": "Für den Wolf auf dem Papier hat er Latchford bezahlt, für den heimlichen Viehtrieb schuldet er ihm noch den Erlös eines Schafs. Soll der Kerl ruhig vor Zeugen erklären, wie das gerissene Vieh zum Schlachter gelaufen ist.",
+      "said": "Das Papier über den Wolf hat {Name} bezahlt gekriegt. Für den nächtlichen Viehtrieb schuld ich ihm noch, was ein Schaf beim Schlachter bringt.",
+      "mourn": "Den Preis für ein Schaf war ich {Name} noch schuldig, für eine Nacht hinterm Vieh. Ich hätt ihn gern vor Zeugen gefragt, wie das gerissene Tier zum Schlachter gelaufen ist!"
     }
   ],
   "heartpieces": [

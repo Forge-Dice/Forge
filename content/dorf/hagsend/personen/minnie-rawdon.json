@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:phoebe-radlett",
-      "why": "Phoebe hat sich vor die Bäuerin gestellt und das verrückte „nicht“ auf sich genommen. Fragt jemand nach den Schuhen im Wagenkasten, schwört Minnie, die hätte sie selbst für eine Armenhauslotterie gesammelt."
+      "why": "Phoebe hat sich vor die Bäuerin gestellt und das verrückte „nicht“ auf sich genommen. Fragt jemand nach den Schuhen im Wagenkasten, schwört Minnie, die hätte sie selbst für eine Armenhauslotterie gesammelt.",
+      "said": "„{Name} ist nicht schuldig.“ Das les ich vor der ganzen Klasse vor, mit dem Finger unterm „nicht“."
     }
   ],
   "bonds": [
@@ -107,25 +108,33 @@
       "to": "villager:peregrine-rawdon",
       "kind": "family",
       "strength": 4,
-      "note": "Vom Vater kennt sie alle Anschlusszüge. Wenn die Bahnsteigglocke unter den Dielen anschlägt, schreibt sie die Abfahrten in den Rand ihres Hefts."
+      "note": "Vom Vater kennt sie alle Anschlusszüge. Wenn die Bahnsteigglocke unter den Dielen anschlägt, schreibt sie die Abfahrten in den Rand ihres Hefts.",
+      "said": "Alle Anschlüsse weiß ich von Vater {Name}. Sobald die Glocke unter den Dielen anschlägt, kommt die Abfahrt an den Rand von meinem Heft, auch die gestrichene.",
+      "mourn": "Mein Vater {Name} sagte mir die Abfahrten an und zahlte für jede Zeile. Für den gestrichenen Sonntagszug hab ich noch einen Penny zu gut, der Strich ist ja von mir."
     },
     {
       "to": "villager:rose-rawdon",
       "kind": "family",
       "strength": 5,
-      "note": "Für Mutter legt sie die fehlerfreie Abschrift ganz nach oben. Den ersten Penny hat sie ins Tintenfass fallen lassen, damit man das Geld bei der Arbeit hört."
+      "note": "Für Mutter legt sie die fehlerfreie Abschrift ganz nach oben. Den ersten Penny hat sie ins Tintenfass fallen lassen, damit man das Geld bei der Arbeit hört.",
+      "said": "Für Mutter {Name} schreib ich das Flugblatt oben auf dem Stapel fehlerfrei ab. „Oben“ ist das wichtige Wort.",
+      "mourn": "Mutter {Name} hat mir für die erste saubere Abschrift einen Penny gegeben. Wenn ich ins Tintenfass tunk, klappert der noch, ich darf bloß nicht zu wenig Tinte nehmen."
     },
     {
       "to": "villager:noah-rawdon",
       "kind": "family",
       "strength": 2,
-      "note": "Kann den Namen ihres Bruders schon mit allen Schnörkeln des Gemeindeschreibers. Auf der Rückseite seiner Urkunde hat sie gelernt, was ein Geiger kostet."
+      "note": "Kann den Namen ihres Bruders schon mit allen Schnörkeln des Gemeindeschreibers. Auf der Rückseite seiner Urkunde hat sie gelernt, was ein Geiger kostet.",
+      "said": "Den Namen von meinem Bruder {Name} kann ich schon schreiben wie der Gemeindeschreiber. Auf der Rückseite von seiner Urkunde steht, was ein Geiger kostet.",
+      "mourn": "Meines Bruders Namen hab ich von der Urkunde abgeschrieben, {Name} mit sämtlichen Schnörkeln. Für die nächste Abschrift lass ich mir erst den versprochenen Fensterplatz zeigen."
     },
     {
       "to": "villager:eliza-eldred",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Eliza schenkte ihr den ersten Topf Druckerschwärze. Wenn der Pfarrer nach dem Flugblatt fragt, kann Minnie wahrheitsgemäß sagen, die Schwärze sei aus seinem eigenen Kamin."
+      "note": "Eliza schenkte ihr den ersten Topf Druckerschwärze. Wenn der Pfarrer nach dem Flugblatt fragt, kann Minnie wahrheitsgemäß sagen, die Schwärze sei aus seinem eigenen Kamin.",
+      "said": "Den ersten Topf Druckerschwärze hab ich von {Name}. Beim Pfarrer kann ich sogar mit gutem Gewissen sagen, die stammt aus seinem eigenen Kamin.",
+      "mourn": "{Name} schenkte mir den ersten Topf Schwärze, der hat für einen ganzen Stapel Flugblätter gereicht. Ihren Namen hab ich mit dem letzten Rest noch ganz unten dazugesetzt."
     }
   ],
   "heartpieces": [

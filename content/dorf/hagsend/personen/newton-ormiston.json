@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:nancy-ormiston",
-      "why": "Als Mabel das Siegel der Armenkasse im Käse bemerkte, nahm er die Schuld auf sich. Nancy hat dem Herrn das erste Mal einen Teller hingestellt."
+      "why": "Als Mabel das Siegel der Armenkasse im Käse bemerkte, nahm er die Schuld auf sich. Nancy hat dem Herrn das erste Mal einen Teller hingestellt.",
+      "said": "Wer war’s denn, mein Herr, {Name} oder ich? Der Herr sagt, ich war’s, da wird er wohl recht haben."
     }
   ],
   "bonds": [
@@ -107,37 +108,48 @@
       "to": "villager:mabel-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Mutter hat beim Herrichten der Stube das Räuchergestell selbst herausgetragen. Das Schwein bedankt sich jeden Morgen mit einem Knicks, wenn sie das Frühstück bringt."
+      "note": "Mutter hat beim Herrichten der Stube das Räuchergestell selbst herausgetragen. Das Schwein bedankt sich jeden Morgen mit einem Knicks, wenn sie das Frühstück bringt.",
+      "said": "Wem gilt der Knicks vorm Frühstück, mein Herr? Meiner Mutter {Name}, sagt das Ferkel, die hat ihm das Räuchergestell aus der Stube getragen.",
+      "mourn": "Meine Mutter {Name} hat uns morgens das Frühstück gebracht, und der Herr hat geknickst. Er geruht noch immer zu knicksen, wenn’s Geschirr klappert."
     },
     {
       "to": "villager:rachel-ormiston",
       "kind": "family",
       "strength": 4,
-      "note": "Tante Rachel wäscht ihm die Hosen der Knechte aus. Ihr hat er versprochen, dass bei ihm kein Freier durch den Auslauf verschwindet."
+      "note": "Tante Rachel wäscht ihm die Hosen der Knechte aus. Ihr hat er versprochen, dass bei ihm kein Freier durch den Auslauf verschwindet.",
+      "said": "Meine Tante {Name} wäscht mir die Hosen der Knechte aus. Dafür hab ich ihr versprochen, dass mir keiner von ihren Freiern durch den Auslauf schlüpft.",
+      "mourn": "Tante {Name} hat die Hosen der Knechte gewaschen und dem Herrn ein Kännchen mit Goldschrift geschenkt. Der Herr geruht seitdem bloß noch aus dem Ding zu trinken."
     },
     {
       "to": "villager:mark-ormiston",
       "kind": "family",
       "strength": 5,
-      "note": "Der Bruder hat ihm den Eimer für das Kalb dagelassen. Newton muht jetzt im Stall, wenn Mutter abends die Tiere zählt."
+      "note": "Der Bruder hat ihm den Eimer für das Kalb dagelassen. Newton muht jetzt im Stall, wenn Mutter abends die Tiere zählt.",
+      "said": "Mein Bruder {Name} hat mir den Eimer für das Kalb dagelassen. Wenn Mutter abends zählt, muss ich muhen, der Herr trifft den Ton nicht.",
+      "mourn": "Für meinen Bruder {Name} hab ich beim Zählen immer das Kalb gemacht. Jetzt muht mir einer von hinter der Stalltür zurück, ganz wie mein Bruder."
     },
     {
       "to": "villager:nancy-ormiston",
       "kind": "family",
       "strength": 5,
-      "note": "Die kleine Schwester macht dem Herrn aus den absichtlich schief geratenen Käsen einen Stapel für den Fensterplatz."
+      "note": "Die kleine Schwester macht dem Herrn aus den absichtlich schief geratenen Käsen einen Stapel für den Fensterplatz.",
+      "said": "Was hält der Herr von den schiefen Käsen meiner kleinen Schwester {Name}? Er wünscht den ganzen Stapel an seinen Fensterplatz.",
+      "mourn": "Meine Schwester {Name} hat die Käse eigens schief gemacht, damit der Herr sie kriegt. Er fragt jetzt bei jedem geraden, ob sie ihm noch böse ist."
     },
     {
       "to": "villager:simon-upton",
       "kind": "complicity",
       "strength": 4,
-      "note": "Simon lässt die beiden Knechte auf der Turmtreppe schlafen. Newton nimmt ihnen morgens die Stiefel zur Schicht mit, um im Pferch Spuren zu machen."
+      "note": "Simon lässt die beiden Knechte auf der Turmtreppe schlafen. Newton nimmt ihnen morgens die Stiefel zur Schicht mit, um im Pferch Spuren zu machen.",
+      "said": "Von {Name} hol ich morgens zwei Paar Stiefel an der Turmtreppe ab. Der Herr hat darauf bestanden, dass sie zur Schicht im Pferch sind."
     },
     {
       "to": "villager:charles-cripps",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Der Schildermaler hat „Herr“ in derselben Größe wie „Crowle“ auf die Tür geschrieben. Newton hatte mit einem Zuschlag gerechnet."
+      "note": "Der Schildermaler hat „Herr“ in derselben Größe wie „Crowle“ auf die Tür geschrieben. Newton hatte mit einem Zuschlag gerechnet.",
+      "said": "An meine Stubentür hat {Name} dem Ferkel das Wort „Herr“ so groß gemalt wie den Namen. Dafür gebührt dem Maler der Fensterplatz, wenn der Herr geruht, ein Stück zu rücken.",
+      "mourn": "Bei {Name} hat das Wort „Herr“ an der Tür keinen Pfennig extra gekostet. Der Herr lässt anfragen, wer ihm die Buchstaben jetzt nachzieht."
     }
   ],
   "heartpieces": [

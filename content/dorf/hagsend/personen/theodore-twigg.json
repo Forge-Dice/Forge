@@ -117,7 +117,8 @@
   "protects": [
     {
       "who": "villager:sybil-twigg",
-      "why": "Mutter hat auf dem Plan fürs Schulhaus seine Stube zum Kartenboden geschlagen. So kann er vor der Gemeinde schwören, dass er daheim kein Zimmer hat."
+      "why": "Mutter hat auf dem Plan fürs Schulhaus seine Stube zum Kartenboden geschlagen. So kann er vor der Gemeinde schwören, dass er daheim kein Zimmer hat.",
+      "said": "Einwände gegen {Name} werden mangels Beweisen abgewiesen. Die Gegenprobe hat stattgefunden, ich habe mich der Stimme enthalten."
     }
   ],
   "bonds": [
@@ -125,25 +126,31 @@
       "to": "villager:zillah-twigg",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Tante schläft unter dem Kartenboden. Wenn sie mit dem Diktat anfängt, hängt er ihr den Plan vom trockenen Dorf übers Bett."
+      "note": "Seine Tante schläft unter dem Kartenboden. Wenn sie mit dem Diktat anfängt, hängt er ihr den Plan vom trockenen Dorf übers Bett.",
+      "said": "Sobald meine Tante {Name} unter dem Kartenboden im Schlaf zu diktieren beginnt, häng ich ihr den alten Dorfplan übers Bett. Die Fassung mit den trockenen Straßen.",
+      "mourn": "Für das nächtliche Diktat meiner Tante {Name} hing der Plan vom trockenen Dorf über ihrem Bett. Ich hab ihn heute abgenommen, die letzte Änderung steht noch aus."
     },
     {
       "to": "villager:sybil-twigg",
       "kind": "family",
       "strength": 4,
-      "note": "Der Mutter überlässt er das Vorlesen, bei Stellen mit Beträgen zählt er mit der Schleife am Federhalter die Zeilen ab."
+      "note": "Der Mutter überlässt er das Vorlesen, bei Stellen mit Beträgen zählt er mit der Schleife am Federhalter die Zeilen ab.",
+      "said": "Das Vorlesen obliegt meiner Mutter {Name}. Bei Geldbeträgen zähl ich die Zeilen mit der Schleife am Federhalter nach, der Gegenprobe halber.",
+      "mourn": "Meine Mutter {Name} las die Beschlüsse vor, ich zählte bei jedem Betrag die Zeilen mit der Schleife ab. Beim Selberlesen hab ich eine übersprungen, es war die mit meinem Namen."
     },
     {
       "to": "villager:judith-haxby",
       "kind": "complicity",
       "strength": 4,
-      "note": "Sie hat am Tor des Klosters den ersten Versuch mit der Hand des Feldmessers gemacht. Er hob sie schon, bevor die Frage zu Ende war."
+      "note": "Sie hat am Tor des Klosters den ersten Versuch mit der Hand des Feldmessers gemacht. Er hob sie schon, bevor die Frage zu Ende war.",
+      "said": "Mit {Name} hab ich am Klostertor die erste Abstimmung geprobt. Die Hand war schon oben, die Frage gilt trotzdem als vollständig verlesen."
     },
     {
       "to": "villager:kenelm-gorell",
       "kind": "feud",
       "strength": 5,
-      "note": "Der Feldmesser hat ihm für die nächste Versammlung eine Karte mit sämtlichen früheren Bewohnern versprochen. Theodore hat sich bei Pettifer schon nach dem Preis einer kleinen Beerdigung für einen Mann im Zelt erkundigt."
+      "note": "Der Feldmesser hat ihm für die nächste Versammlung eine Karte mit sämtlichen früheren Bewohnern versprochen. Theodore hat sich bei Pettifer schon nach dem Preis einer kleinen Beerdigung für einen Mann im Zelt erkundigt.",
+      "said": "{Name} droht mir mit einer Karte sämtlicher früheren Bewohner. Ich hab mich vorsorglich erkundigt, was es kostet, einen einzigen Herrn im Zelt aus der Liste zu streichen."
     }
   ],
   "heartpieces": [

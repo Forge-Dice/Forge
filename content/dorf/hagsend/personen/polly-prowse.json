@@ -114,7 +114,8 @@
   "protects": [
     {
       "who": "villager:miles-prowse",
-      "why": "Der Bruder hat sein Kreuz unter eine Einladung von Rush gesetzt. Er glaubte, er quittiere Mehl für die Bahnküche. Sie hatte ihm das Blatt vorgelesen."
+      "why": "Der Bruder hat sein Kreuz unter eine Einladung von Rush gesetzt. Er glaubte, er quittiere Mehl für die Bahnküche. Sie hatte ihm das Blatt vorgelesen.",
+      "said": "{Name} kann gleich wieder absteigen, der hat hier nichts verloren. Was er angeblich verbrochen hat, krieg ich ganz allein hin, sogar im Fahren."
     }
   ],
   "bonds": [
@@ -122,37 +123,48 @@
       "to": "villager:owen-prowse",
       "kind": "family",
       "strength": 3,
-      "note": "Kann an der Hand des Vaters schon von der Brücke aus sehen, wie hoch das Wasser steht. Einmal hat sie ihm beim Warten die eigene hingehalten."
+      "note": "Kann an der Hand des Vaters schon von der Brücke aus sehen, wie hoch das Wasser steht. Einmal hat sie ihm beim Warten die eigene hingehalten.",
+      "said": "An der Hand von Vater {Name} seh ich schon von der Brücke aus, wie hoch das Wasser steht. Einmal hab ich ihm meine hingehalten, umsonst.",
+      "mourn": "Vater {Name} hat mir mit einer Hand den Wasserstand gezeigt. Heut hab ich von der Brücke runtergewinkt, einmal für ihn und einmal für die freie Fahrt."
     },
     {
       "to": "villager:rebecca-prowse",
       "kind": "family",
       "strength": 4,
-      "note": "Mutter hat ihr für den Sitz ein Polster aus dünnen Zweigen geflochten. Polly fährt damit durch jedes Schlagloch, um ihr zu beweisen, wie gut es ist."
+      "note": "Mutter hat ihr für den Sitz ein Polster aus dünnen Zweigen geflochten. Polly fährt damit durch jedes Schlagloch, um ihr zu beweisen, wie gut es ist.",
+      "said": "Auf dem Zweigpolster von Mutter {Name} fahr ich zum Beweis durch jedes Schlagloch. Wer ihr was abkaufen will, darf die erste Runde umsonst mit.",
+      "mourn": "{Name} hat mir für den Bock das weichste Polster aus dünnen Zweigen geflochten. Ich hab heut das schlimmste Loch umfahren, ich kann mir von Mutter kein neues mehr holen."
     },
     {
       "to": "villager:miles-prowse",
       "kind": "family",
       "strength": 5,
-      "note": "Er legt ihr die Säcke immer so auf, dass sie die knotige Seite zum Anfassen kriegt. Beim Unterschreiben hat er sich einmal zu viel auf seine Schwester verlassen."
+      "note": "Er legt ihr die Säcke immer so auf, dass sie die knotige Seite zum Anfassen kriegt. Beim Unterschreiben hat er sich einmal zu viel auf seine Schwester verlassen.",
+      "said": "Mein Bruder {Name} legt mir die Säcke mit dem Knoten nach vorn auf, damit ich’s leichter hab. Dafür les ich ihm vor, wo er sein Kreuz hinsetzen soll, beim letzten Mal wohl ein bisschen schnell.",
+      "mourn": "Mein Bruder {Name} hat mir die Säcke mit dem Knoten nach vorn aufgelegt. Ich hab heut die halbe Fuhre bloß von einer Seite auf die andere gerollt."
     },
     {
       "to": "villager:martin-prowse",
       "kind": "family",
       "strength": 4,
-      "note": "Zeigt dem kleinen Bruder nach jeder Fahrt den Stein unter der Plane. Solange er mitfährt, kann Harold den Schaden kaum dem Maurer anlasten."
+      "note": "Zeigt dem kleinen Bruder nach jeder Fahrt den Stein unter der Plane. Solange er mitfährt, kann Harold den Schaden kaum dem Maurer anlasten.",
+      "said": "Mein kleiner Bruder {Name} darf umsonst mitfahren, ich zeig ihm sogar, was unter der Plane liegt. Solang der Stein mitfährt, hängt ihm keiner was an.",
+      "mourn": "Meinem Bruder {Name} hab ich nach der Fahrt den Stein unter der Plane gezeigt. Den halben Fahrpreis für seinen Abt könnt ich noch kriegen, wenn ich den allein auf den Bock heb."
     },
     {
       "to": "villager:ezekiel-rush",
       "kind": "complicity",
       "strength": 5,
-      "note": "Rush hat ihr für den ersten Fahrgast die Einladung mit dem Kreuz ihres Bruders versprochen. Bei Neumond bringt er sie in der Brusttasche zur Auswahl mit."
+      "note": "Rush hat ihr für den ersten Fahrgast die Einladung mit dem Kreuz ihres Bruders versprochen. Bei Neumond bringt er sie in der Brusttasche zur Auswahl mit.",
+      "said": "Bei {Name} hab ich noch eine Einladung abzuholen. Wenn ich zur rechten Zeit vorfahr, lässt er mich schon mal durch die Brusttasche fühlen, ob sie auch da ist."
     },
     {
       "to": "villager:sally-sproat",
       "kind": "owes",
       "strength": 3,
-      "note": "Sally streckte ihr zwei Schilling für die erste Schicht vor. Bis Polly sie zurückzahlt, darf Sally bei jeder Fuhre den oberen Sack öffnen."
+      "note": "Sally streckte ihr zwei Schilling für die erste Schicht vor. Bis Polly sie zurückzahlt, darf Sally bei jeder Fuhre den oberen Sack öffnen.",
+      "said": "Zwei Schilling für die erste Schicht schuld ich {Name} noch. Dafür darf sie auf jeder Fahrt den obersten Sack aufmachen, solang ich ihr das Geld nicht aufdräng.",
+      "mourn": "{Name} hatte bei mir zwei Schilling gut und dafür den ersten Griff in jeden obersten Sack. Wie viel der Griff wert war, merk ich erst, seit der Sack voll ankommt."
     }
   ],
   "heartpieces": [

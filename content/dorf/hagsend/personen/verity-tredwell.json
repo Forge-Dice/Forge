@@ -112,7 +112,8 @@
   "protects": [
     {
       "who": "villager:silas-tredwell",
-      "why": "Hat die Bitte des Sterbenden mit eigenen Ohren gehört. Wenn es zum Prozess kommt, wird sie sagen, sie habe dem Sohn den Auftrag gegeben. Den Mann hat sie einmal geliebt."
+      "why": "Hat die Bitte des Sterbenden mit eigenen Ohren gehört. Wenn es zum Prozess kommt, wird sie sagen, sie habe dem Sohn den Auftrag gegeben. Den Mann hat sie einmal geliebt.",
+      "said": "{Name} hat auf meine ausdrückliche Anweisung gehandelt. Eine halbe Stunde vor Gericht genügt mir, um das unter Eid zu wiederholen."
     }
   ],
   "bonds": [
@@ -120,37 +121,48 @@
       "to": "villager:silas-tredwell",
       "kind": "family",
       "strength": 5,
-      "note": "Sonntags setzt sich der Sohn ans Fußende ihres Betts und liest ihr die Todesanzeigen vor. Bei jedem Mann in Vaters Alter hat Verity ein Stückchen Arbeit für ihn in der Küche."
+      "note": "Sonntags setzt sich der Sohn ans Fußende ihres Betts und liest ihr die Todesanzeigen vor. Bei jedem Mann in Vaters Alter hat Verity ein Stückchen Arbeit für ihn in der Küche.",
+      "said": "Sonntags liest mir mein Sohn {Name} am Fußende die Anzeigen vor. Bei jedem Mann im Alter seines Vaters schick ich ihn für fünf Minuten in die Küche.",
+      "mourn": "Mein Sohn {Name} las mir sonntags die Todesanzeigen vom Fußende aus vor. Heute hab ich die Spalte selbst gelesen, eine Viertelstunde ohne Unterbrechung."
     },
     {
       "to": "villager:susannah-tredwell",
       "kind": "family",
       "strength": 3,
-      "note": "Die Schwiegertochter hat ihr für das Besuchsbuch einen Abschnitt ohne Familiennamen gelassen. Verity verlangt dafür auch keine Namen zu den Schühchen am Fenster."
+      "note": "Die Schwiegertochter hat ihr für das Besuchsbuch einen Abschnitt ohne Familiennamen gelassen. Verity verlangt dafür auch keine Namen zu den Schühchen am Fenster.",
+      "said": "Im Besuchsbuch hat meine Schwiegertochter {Name} mir einen Abschnitt ohne Familiennamen gelassen. Ich komm am Fenster auch mit der Zahl der Schühchen aus.",
+      "mourn": "{Name} hatte mir im Besuchsbuch eine halbe Seite ohne Familiennamen eingeräumt. Die letzte Zeile hätt ich für meine Schwiegertochter gebraucht, ausgerechnet die ist voll."
     },
     {
       "to": "villager:walter-tredwell",
       "kind": "family",
       "strength": 4,
-      "note": "Wenn der Enkel vor Gästen umfällt, zieht sie ihm den Teppich unter den Kopf. Dann fragt sie ihn ganz sachlich, wie lang es heute dauern wird."
+      "note": "Wenn der Enkel vor Gästen umfällt, zieht sie ihm den Teppich unter den Kopf. Dann fragt sie ihn ganz sachlich, wie lang es heute dauern wird.",
+      "said": "Wenn mein Enkel {Name} vor Besuch umfällt, zieh ich ihm erst den Teppich unter den Kopf. Dann lass ich mir die Dauer des Anfalls auf die Minute angeben.",
+      "mourn": "Mein Enkel {Name} hat mir immer noch sagen können, wie lang er auf dem Teppich liegen würde. Den hab ich heute aufgerollt, für die Gäste genügt der Stuhl."
     },
     {
       "to": "villager:tabitha-tredwell",
       "kind": "family",
       "strength": 4,
-      "note": "Die Enkelin darf mit geschlossenen Augen die Gläser aussuchen, die am Sonntag geöffnet werden. Vorher stellt Verity die Nüsse nach oben."
+      "note": "Die Enkelin darf mit geschlossenen Augen die Gläser aussuchen, die am Sonntag geöffnet werden. Vorher stellt Verity die Nüsse nach oben.",
+      "said": "Die Gläser für Sonntag wählt meine Enkelin {Name} mit geschlossenen Augen aus. Die Nüsse stell ich vorher ein Fach höher, eine Handbreit genügt.",
+      "mourn": "{Name} hat mir sonntags mit geschlossenen Augen die Gläser ausgesucht. Heut hab ich die Nüsse wieder runtergestellt, für die Armlänge meiner Enkelin war das Fach richtig bemessen."
     },
     {
       "to": "villager:victor-stannard",
       "kind": "complicity",
       "strength": 5,
-      "note": "Stannard montiert die Bilder übereinander in einen Rahmen. Er verwahrt für Ellen einen Umschlag mit den ausgeschnittenen Gesichtern, bis Verity entschieden hat, wer wieder zu Ehren kommt."
+      "note": "Stannard montiert die Bilder übereinander in einen Rahmen. Er verwahrt für Ellen einen Umschlag mit den ausgeschnittenen Gesichtern, bis Verity entschieden hat, wer wieder zu Ehren kommt.",
+      "said": "Bei {Name} genügt mir ein Rahmen für zwei Bilder. Welches nach vorn kommt, hängt von der Besuchszeit ab."
     },
     {
       "to": "villager:edith-scrope",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Edith gab ihr am Morgen den Kissenbezug zurück. Über das, was sie in der Nacht von dem Mann hörte, sprach sie nur mit Verity."
+      "note": "Edith gab ihr am Morgen den Kissenbezug zurück. Über das, was sie in der Nacht von dem Mann hörte, sprach sie nur mit Verity.",
+      "said": "Den Kissenbezug bringt {Name} mir am Morgen persönlich zurück. Was der Mann in der Nacht gesagt hat, erzählt sie einer einzigen Person, mir.",
+      "mourn": "{Name} hat mir morgens den Kissenbezug zurückgegeben, mit einem Satz, den sie sonst keinem gesagt hat. Ich hab den Bezug zweimal ausgekocht, den Satz weiß ich noch wörtlich."
     }
   ],
   "heartpieces": [
