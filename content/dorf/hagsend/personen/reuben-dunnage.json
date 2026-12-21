@@ -87,7 +87,8 @@
   "protects": [
     {
       "who": "villager:winifred-gall",
-      "why": "Er liebt sie seit zwanzig Jahren und kommt immer, wenn sie ruft."
+      "why": "Er liebt sie seit zwanzig Jahren und kommt immer, wenn sie ruft.",
+      "said": "Gegen {Name} liegt hier nichts vor. Sämtliche Eingaben hab ich persönlich zum Anheizen der Wachstube verwendet."
     }
   ],
   "temperament": "cold",
@@ -96,43 +97,53 @@
       "to": "villager:winifred-gall",
       "kind": "love",
       "strength": 5,
-      "note": "Seit zwanzig Jahren, nie ausgesprochen."
+      "note": "Seit zwanzig Jahren, nie ausgesprochen.",
+      "said": "Seit zwanzig Jahren rück ich aus, sobald {Name} ruft. Der Grund steht in keinem Dienstbuch und ist der Frau auch mündlich nie mitgeteilt worden.",
+      "mourn": "Zwanzig Jahre bin ich auf jeden Ruf von {Name} gekommen. Im Dienstbuch hab ich heute zum ersten Mal ihren Vornamen geschrieben, anschließend gestrichen."
     },
     {
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 4,
-      "note": "Hat sein Geld genommen und Jonah hängen lassen."
+      "note": "Hat sein Geld genommen und Jonah hängen lassen.",
+      "said": "Mit {Name} hab ich vor neun Jahren persönlich abgerechnet. Der Empfang wurde bestätigt, die Summe gehört nicht ins Dienstbuch."
     },
     {
       "to": "villager:nell-bunce",
       "kind": "owed",
       "strength": 3,
-      "note": "Wartet noch auf Nells schriftliche Erklärung zur Stimme hinter der Kirchentür. Will die Antwort eigentlich gar nicht lesen."
+      "note": "Wartet noch auf Nells schriftliche Erklärung zur Stimme hinter der Kirchentür. Will die Antwort eigentlich gar nicht lesen.",
+      "said": "{Name} schuldet mir eine schriftliche Erklärung zur Stimme hinter der Kirchentür. Keine Frist gesetzt, von einer Mahnung seh ich ab.",
+      "mourn": "Die Erklärung von {Name} zur Stimme an der Kirchentür stand noch aus. Den Platz im Buch hab ich freigelassen, drei Zeilen für ein einziges Ja."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "owed",
       "strength": 2,
-      "note": "Für den Badeunfall hat Mercy ihm freie Hemdwäsche zugesagt. Gibt die Hemden mit den beschmutzten Stellen nach innen ab."
+      "note": "Für den Badeunfall hat Mercy ihm freie Hemdwäsche zugesagt. Gibt die Hemden mit den beschmutzten Stellen nach innen ab.",
+      "said": "Seit dem Badeunfall hab ich bei {Name} freie Hemdwäsche. Abgabe der Hemden mit den beanstandeten Stellen nach innen.",
+      "mourn": "{Name} hatte mir nach dem Badeunfall freie Hemdwäsche zugesichert. Sechs Hemden liegen bereit, ich hab sie sämtlich wieder auf rechts gedreht."
     },
     {
       "to": "villager:lionel-harbottle",
       "kind": "complicity",
       "strength": 4,
-      "note": "Legt die bestellten Bissspuren gern zwischen die übrigen Fundstücke. Für den Fall eines Einwands hat er sich von Lionel einen zweiten Satz machen lassen."
+      "note": "Legt die bestellten Bissspuren gern zwischen die übrigen Fundstücke. Für den Fall eines Einwands hat er sich von Lionel einen zweiten Satz machen lassen.",
+      "said": "Von {Name} bezieh ich die zweite Probe zum Vergleich. Bei der Ablage der ersten genügt die Angabe „Fundort bekannt“."
     },
     {
       "to": "villager:watkin-sykes",
       "kind": "complicity",
       "strength": 5,
-      "note": "Hat Sykes das Wohnrecht unter der Treppe auf die Rückseite von Jonahs Gnadengesuch geschrieben. Vor der Schlüsselübergabe hielt er das trockene Blatt ans Licht, so viel Vertrauen hat er in den Gemeindedienst."
+      "note": "Hat Sykes das Wohnrecht unter der Treppe auf die Rückseite von Jonahs Gnadengesuch geschrieben. Vor der Schlüsselübergabe hielt er das trockene Blatt ans Licht, so viel Vertrauen hat er in den Gemeindedienst.",
+      "said": "Bei {Name} hab ich vor der Übergabe des Schlüssels gegen das Licht geprüft, ob das Papier in Ordnung war. Die Vorderseite hatte mit ihm nichts zu tun."
     },
     {
       "to": "villager:oswin-gedge",
       "kind": "complicity",
       "strength": 4,
-      "note": "Gedge hat die Uniform voller Briefe bar bezahlt, die Lesungen für die Witwen rechnet Dunnage einzeln mit ihm ab. An den Nummern auf den Umschlägen merkt er gleich, wenn ein Toter auf eigene Rechnung schreibt."
+      "note": "Gedge hat die Uniform voller Briefe bar bezahlt, die Lesungen für die Witwen rechnet Dunnage einzeln mit ihm ab. An den Nummern auf den Umschlägen merkt er gleich, wenn ein Toter auf eigene Rechnung schreibt.",
+      "said": "Bei {Name} genügt mir die Nummer auf dem Umschlag. Abgerechnet wird nach dem Vorlesen, jedes Stück einzeln."
     }
   ],
   "heartpieces": [

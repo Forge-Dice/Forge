@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:edwin-blackett",
-      "why": "Ihr Bruder kennt als Einziger den Ton des Herrn Direktors gut genug, um sie am Sonntag zu vertreten."
+      "why": "Ihr Bruder kennt als Einziger den Ton des Herrn Direktors gut genug, um sie am Sonntag zu vertreten.",
+      "said": "Für {Name} liegt die Entlastung schriftlich vor. Die Ausfertigung obliegt mir, und von mir bekommt der Mann sogar zwei."
     }
   ],
   "bonds": [
@@ -105,31 +106,41 @@
       "to": "villager:reuben-dunnage",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Dunnage hat ihr den Amtsschlüssel auch nach der Kündigung gelassen. Sie hält ihn seither für ihren einzigen Untergebenen."
+      "note": "Dunnage hat ihr den Amtsschlüssel auch nach der Kündigung gelassen. Sie hält ihn seither für ihren einzigen Untergebenen.",
+      "said": "{Name} ließ mir nach der Kündigung den Amtsschlüssel. Dafür genießt er als mein einziger Untergebener meine volle Fürsorge.",
+      "mourn": "Der Amtsschlüssel blieb mir nach der Kündigung auf Anweisung von {Name}. Ich geb jetzt einen Befehl nach dem andern und mein einziger Untergebener meldet keinen Vollzug mehr."
     },
     {
       "to": "villager:edwin-blackett",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr jüngerer Bruder darf bei seinen Meldungen zwei Mal stottern, ehe sie ihm das Wort abschneidet."
+      "note": "Ihr jüngerer Bruder darf bei seinen Meldungen zwei Mal stottern, ehe sie ihm das Wort abschneidet.",
+      "said": "Zwei Anläufe frei für {Name}. Beim dritten nehm ich meinem kleinen Bruder die Meldung aus dem Mund.",
+      "mourn": "{Name} hat bei Meldungen gestottert, und ich durfte meinem kleinen Bruder ins Wort fallen. Jetzt hab ich jedes Mal das letzte Wort, ohne mich anstrengen zu müssen."
     },
     {
       "to": "villager:dorcas-blackett",
       "kind": "family",
       "strength": 3,
-      "note": "Hat für die älteste Tochter einen Brief an den Himmel geklopft, damit es vorerst trocken bleibt."
+      "note": "Hat für die älteste Tochter einen Brief an den Himmel geklopft, damit es vorerst trocken bleibt.",
+      "said": "Für meine Älteste {Name} hab ich dem Himmel schon die Bitte um trockenes Wetter geklopft.",
+      "mourn": "Für meine Tochter {Name} hatte ich beim Himmel um Aufschub für den Regen ersucht. Die Antwort tropft mir seit heut früh auf die Taste."
     },
     {
       "to": "villager:ben-blackett",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Junge trägt noch ihre alte Amtsmütze. Sie streicht die Nummer nach, wenn er sie abkratzt."
+      "note": "Ihr Junge trägt noch ihre alte Amtsmütze. Sie streicht die Nummer nach, wenn er sie abkratzt.",
+      "said": "Mein Junge {Name} trägt meine alte Amtsmütze. Er kratzt die Nummer ab und auf höhere Weisung mal ich sie wieder hin.",
+      "mourn": "{Name} hat mir jede Woche die Nummer von der Mütze gekratzt. Ich hab meinem Jungen heut eine neue draufgeschrieben, ganz dünn, damit er’s leichter hat."
     },
     {
       "to": "villager:alice-blackett",
       "kind": "family",
       "strength": 5,
-      "note": "In der guten Stunde vor dem Schlafengehen gehört die Behörde der jüngsten Tochter."
+      "note": "In der guten Stunde vor dem Schlafengehen gehört die Behörde der jüngsten Tochter.",
+      "said": "Eine Stunde vorm Schlafengehen gehört das ganze Amt meiner Jüngsten {Name}. Sogar der Direktor muss dann der Königin die Schuhe ausziehen.",
+      "mourn": "{Name} war vor dem Schlafengehen eine Stunde lang meine Vorgesetzte. Der Direktor fragt nach meiner Tochter und ich bring’s nicht übers Herz, ihn aus dem Märchenbuch zu nehmen."
     }
   ],
   "heartpieces": [

@@ -107,7 +107,8 @@
   "protects": [
     {
       "who": "villager:jonathan-laverick",
-      "why": "Seine Unterschrift macht aus einem halben Lohn zwei zahlende Kunden. Die alte Frau kommt außerdem jedes Mal mit einem ganzen Korb Essen."
+      "why": "Seine Unterschrift macht aus einem halben Lohn zwei zahlende Kunden. Die alte Frau kommt außerdem jedes Mal mit einem ganzen Korb Essen.",
+      "said": "Der Verdacht gegen {Name} kostet den Meister einen ganzen Schichtlohn. Ich kann die Unschuld des Mannes bezeugen, und Zeugen kriegen den Tag bezahlt."
     }
   ],
   "bonds": [
@@ -115,19 +116,22 @@
       "to": "villager:harold-haxby",
       "kind": "complicity",
       "strength": 4,
-      "note": "Harold lässt die Frauen bei ihr abholen. Die einzige, die falsch abgestimmt hat, ließe er am liebsten aus der Rolle streichen. Josephine hält den Posten offen."
+      "note": "Harold lässt die Frauen bei ihr abholen. Die einzige, die falsch abgestimmt hat, ließe er am liebsten aus der Rolle streichen. Josephine hält den Posten offen.",
+      "said": "Bei der Auszahlung lässt {Name} mir freie Hand. Bis auf die eine Zeile, die will er streichen und ich halt sie noch ein Weilchen offen."
     },
     {
       "to": "villager:lawrence-jopling",
       "kind": "complicity",
       "strength": 3,
-      "note": "Lawrence brachte das Zeichen des toten Stechers für Jonathan. Sie drückt es zweimal aufs Papier, seit die obere Ecke fehlt."
+      "note": "Lawrence brachte das Zeichen des toten Stechers für Jonathan. Sie drückt es zweimal aufs Papier, seit die obere Ecke fehlt.",
+      "said": "Den zweiten Abdruck von dem Zeichen, das mir {Name} für die Lohnrolle liefert, berechne ich ihm vorläufig nicht."
     },
     {
       "to": "villager:suzanna-woolgar",
       "kind": "complicity",
       "strength": 4,
-      "note": "Trägt zu jeder Sitzung einen linken Handschuh von Woolgar und verkauft die übrigen zum selben Preis an die Frauen im Bruch. Für einen Arbeiter namens „Links“ hat sie noch nie so viel Ware untergebracht."
+      "note": "Trägt zu jeder Sitzung einen linken Handschuh von Woolgar und verkauft die übrigen zum selben Preis an die Frauen im Bruch. Für einen Arbeiter namens „Links“ hat sie noch nie so viel Ware untergebracht.",
+      "said": "Linke Handschuhe von {Name} bring ich im Bruch zum vollen Preis unter. Wieso ich dazu selber einen tragen muss, steht auf keinem Lohnzettel."
     }
   ],
   "heartpieces": [

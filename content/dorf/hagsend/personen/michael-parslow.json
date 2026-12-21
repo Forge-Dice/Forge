@@ -110,7 +110,8 @@
   "protects": [
     {
       "who": "villager:cuthbert-marl",
-      "why": "Marl hat ihm bei der ersten Anprobe einen eigenen Backenzahn auf die Werkbank gelegt. Das war der einzige an dem Tag, für den man keinen Toten hätte ausgraben müssen."
+      "why": "Marl hat ihm bei der ersten Anprobe einen eigenen Backenzahn auf die Werkbank gelegt. Das war der einzige an dem Tag, für den man keinen Toten hätte ausgraben müssen.",
+      "said": "Wer {Name} auch nur eine einzige Lüge nachweist, darf sich aus meinem Beutel einen Silberling nehmen."
     }
   ],
   "bonds": [
@@ -118,25 +119,32 @@
       "to": "villager:matilda-parslow",
       "kind": "family",
       "strength": 4,
-      "note": "Seine jüngere Schwester baute das Rad. Wenn einer nach dem Rad fragt, setzt er den Hut auf. Darin klebt ihre Zeichnung, mit Pfeilen für die Richtung."
+      "note": "Seine jüngere Schwester baute das Rad. Wenn einer nach dem Rad fragt, setzt er den Hut auf. Darin klebt ihre Zeichnung, mit Pfeilen für die Richtung.",
+      "said": "Den besten Riss vom Mühlrad hat meine kleine Schwester {Name} gemacht. Ich trag ihn im Hut, so spar ich ihr jeden Sonntag einen Vortrag.",
+      "mourn": "Im Hut klebte die Zeichnung vom Rad, die meine Schwester {Name} für mich gemacht hatte. Ich könnt sie zehnmal verkaufen und wüsste ohne die Pfeile doch nicht, wie rum es läuft."
     },
     {
       "to": "villager:cuthbert-marl",
       "kind": "complicity",
       "strength": 5,
-      "note": "Den Namen des letzten Besitzers gibt es erst, wenn Michael dem Totengräber den Erlös für den zweiten Zahn gebracht hat."
+      "note": "Den Namen des letzten Besitzers gibt es erst, wenn Michael dem Totengräber den Erlös für den zweiten Zahn gebracht hat.",
+      "said": "Beim Einkauf bei {Name} nehm ich zwei vom selben Herrn, einen links, einen rechts. Die Auskunft, zu wem das Lächeln gehört, ist dabei das Teure."
     },
     {
       "to": "villager:solomon-wetherell",
       "kind": "owed",
       "strength": 3,
-      "note": "Der Krämer hat die letzten zwölf Dosen verkauft und Michael vier Schilling für angebliche Reklamationen vorenthalten. Er schuldet ihm den ganzen Betrag."
+      "note": "Der Krämer hat die letzten zwölf Dosen verkauft und Michael vier Schilling für angebliche Reklamationen vorenthalten. Er schuldet ihm den ganzen Betrag.",
+      "said": "Zwölf Dosen hat {Name} verkauft und vier Schilling schuldet er mir noch. Die Beschwerden seiner Kunden darf er behalten, ausgezeichnetes Geschäft für ihn!",
+      "mourn": "Vier Schilling hat {Name} mir für angebliche Beschwerden abgezogen. Die Beschwerden kann er behalten, die vier Schilling hätt ich gern aus dem Nachlass."
     },
     {
       "to": "villager:matilda-parslow",
       "kind": "owes",
       "strength": 5,
-      "note": "Schuldet Matilda die Anzahlung für ihre Werkstatt. Acht Schilling hat er für bedruckte Dosen ausgegeben. Wenn der Krämer endlich zahlt, fehlt ihm bloß noch die Hälfte."
+      "note": "Schuldet Matilda die Anzahlung für ihre Werkstatt. Acht Schilling hat er für bedruckte Dosen ausgegeben. Wenn der Krämer endlich zahlt, fehlt ihm bloß noch die Hälfte.",
+      "said": "{Name} kriegt von mir noch die Anzahlung für ihre Werkstatt. Wenn der Krämer mich auszahlt, kann ich meiner Schwester schon für die Hälfte die Hand drauf geben.",
+      "mourn": "{Name} hatte acht Schilling für ihre Werkstatt von mir zu kriegen. Jetzt hab ich lauter schön bedruckte Dosen, ich hätt meiner Schwester wenigstens eine davon vollmachen sollen."
     }
   ],
   "heartpieces": [

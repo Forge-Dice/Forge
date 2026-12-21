@@ -198,33 +198,24 @@ describe("Lebende Opfer (Diebstahl, Fluch)", () => {
 
 describe("Bindungen und Decken in eigenen Worten (Auftrag 13)", () => {
   it("sagt bonds.said, protects.said und bonds.mourn mit eingesetztem Namen, höchstens einmal pro Paar", () => {
-    // Eigene Kopie des Dorfs mit Platzhaltersätzen, damit der Test nicht auf Auftrag 13 wartet.
-    const tied = hagsend();
-    for (const v of tied.villagers) {
-      for (const b of v.bonds as { said?: string; mourn?: string; kind: string }[]) {
-        b.said ??= `BAND-${b.kind} mit {Name}.`;
-        b.mourn ??= `TRAUER um {Name}.`;
-      }
-      for (const p of v.protects as { said?: string }[]) p.said ??= `DECKT {Name}.`;
-    }
-    const counts = { band: 0, trauer: 0, deckt: 0 };
-    for (const seed of [1, 2, 3, 4, 5, 6]) {
-      const run = generateRun(tied, seed, { bank });
+    const lines = village.villagers.flatMap((v) => [...v.bonds.flatMap((b) => [b.said, b.mourn]), ...v.protects.map((p) => p.said)]).filter((x): x is string => x !== undefined);
+    expect(lines.length).toBeGreaterThan(1500);
+    const marks = lines.map((x) => x.split("{Name}").sort((a, b) => b.length - a.length)[0]!.trim().slice(0, 24)).filter((m) => m.length > 12);
+    let hits = 0;
+    for (const { seed, run } of runs) {
       for (const c of run.cases) {
         for (const talk of transcribe(c.before, c.cast, bank, seed).talks) {
           const text = talk.lines.filter((l) => l.kind === "person").map((l) => l.text).join("\n");
           expect(text).not.toContain("{Name}");
-          for (const m of text.matchAll(/(BAND-\w+|TRAUER|DECKT) (?:mit |um )?([^.\n]+)\./g)) {
-            if (m[1] === "TRAUER") counts.trauer++;
-            else if (m[1] === "DECKT") counts.deckt++;
-            else counts.band++;
-            expect(text.split(m[0]).length - 1, `${seed}/${c.index} ${talk.name}: ${m[0]}`).toBe(1);
+          for (const m of marks) {
+            const n = text.split(m).length - 1;
+            hits += n;
+            expect(n, `${seed}/${c.index} ${talk.name}: ${m}`).toBeLessThanOrEqual(1);
           }
         }
       }
     }
-    console.log("Bindungssätze in 30 Fällen:", counts);
-    expect(counts.band + counts.deckt).toBeGreaterThan(5);
+    expect(hits).toBeGreaterThan(5);
   });
 });
 

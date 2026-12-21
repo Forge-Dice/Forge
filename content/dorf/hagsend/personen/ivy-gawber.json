@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:nell-bunce",
-      "why": "Keiner soll sehen, was Nell unter dem kleinsten Kreuz vergraben hat. Ivy hat die Schachtel zum Schlafen in der Faust."
+      "why": "Keiner soll sehen, was Nell unter dem kleinsten Kreuz vergraben hat. Ivy hat die Schachtel zum Schlafen in der Faust.",
+      "said": "{Name} hat nichts angestellt, das weiß ich ganz sicher. Die Fragen nehm ich alle, wenigstens die schweren."
     }
   ],
   "bonds": [
@@ -106,43 +107,57 @@
       "to": "villager:nell-bunce",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Hat für Nells Maus einen ganzen Winter lang die kleinsten Haferkörner aus dem Brei gefischt und getrocknet."
+      "note": "Hat für Nells Maus einen ganzen Winter lang die kleinsten Haferkörner aus dem Brei gefischt und getrocknet.",
+      "said": "Für die Maus von {Name} wünsch ich mir einen ganzen Sack Hafer. Bis ich den hab, fisch ich ihr die kleinsten Körner aus meinem Brei.",
+      "mourn": "Den ganzen Winter hab ich für die Maus von {Name} Hafer getrocknet. Ich wollt so gern, dass die beiden mal mit mir frühstücken, wenigstens einen Löffel lang."
     },
     {
       "to": "villager:gideon-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Großvater kann mit einem Griff eine ganze Wand aus Torf heben. Sie hat ihn für den Bau der Himmelstreppe vorgemerkt."
+      "note": "Großvater kann mit einem Griff eine ganze Wand aus Torf heben. Sie hat ihn für den Bau der Himmelstreppe vorgemerkt.",
+      "said": "Großvater {Name} soll mir eine Treppe bis in den Himmel bauen. Eine Wand aus Torf kann er schon mit einer Hand heben, das langt bis zum Dach.",
+      "mourn": "Für die Himmelstreppe hab ich mir Großvater {Name} ausgesucht, der konnte eine Wand auf einmal heben. Jetzt muss ich unten anfangen und er oben."
     },
     {
       "to": "villager:harriet-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Bei Oma steht die erste Hütte auf der Liste, die einen warmen Stein kriegt. Ohne sie fängt Ivy nicht an zu verteilen."
+      "note": "Bei Oma steht die erste Hütte auf der Liste, die einen warmen Stein kriegt. Ohne sie fängt Ivy nicht an zu verteilen.",
+      "said": "Alle Hütten sollen einen warmen Stein kriegen. Bei Oma {Name} guck ich erst auf die Liste, welche am allermeisten friert.",
+      "mourn": "Oma {Name} hat mir immer die erste Hütte auf der Liste gezeigt. Ich hab den Stein schon zweimal warm gemacht und kann mich immer noch nicht entscheiden."
     },
     {
       "to": "villager:lettice-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Bei der Tante bestellt sie alles, was so weit weg ist, dass sie es vor der Schule nicht mehr schafft."
+      "note": "Bei der Tante bestellt sie alles, was so weit weg ist, dass sie es vor der Schule nicht mehr schafft.",
+      "said": "Bei Tante {Name} bestell ich die Wünsche, für die mir vor der Schule der Weg zu weit ist.",
+      "mourn": "Was ich vor der Schule nicht geschafft hab, hat Tante {Name} mir von weit her mitgebracht. Ich bin ihr heut entgegengelaufen bis dahin, wo ich noch pünktlich hätte umkehren können."
     },
     {
       "to": "villager:henry-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Den Onkel hat sie in ihrem Heft als Stellvertreter eingetragen, falls der liebe Gott gerade die Füße trocknet."
+      "note": "Den Onkel hat sie in ihrem Heft als Stellvertreter eingetragen, falls der liebe Gott gerade die Füße trocknet.",
+      "said": "Der liebe Gott soll meine Päckchen austragen, Onkel {Name} ist bloß der Zweite im Heft. Wenn der Erste sich die Füße trocknet, darf der Zweite gleich los.",
+      "mourn": "Onkel {Name} hat bei mir den lieben Gott vertreten, wenn der nicht konnte. Jetzt müsst es einmal andersrum gehen, wenigstens mit dem großen Päckchen."
     },
     {
       "to": "villager:kezia-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Mutter kann eine ganze Tür aushängen. Für Nell braucht sie bloß den zweiten Arm."
+      "note": "Mutter kann eine ganze Tür aushängen. Für Nell braucht sie bloß den zweiten Arm.",
+      "said": "Meine Mutter {Name} kann eine ganze Tür aus den Angeln heben. Für Nell wünsch ich mir von ihr bloß den einen Arm, der frei ist, wenn sie mich hält.",
+      "mourn": "Mutter {Name} konnte eine ganze Tür aushängen und hatte trotzdem einen Arm für mich. Ich hab mir den Arm aus Papier gemacht, aber der klappt immer wieder auf."
     },
     {
       "to": "villager:james-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Übt mit dem Bruder das Zustimmen. Sie ist die Einzige, die da sitzen bleiben darf."
+      "note": "Übt mit dem Bruder das Zustimmen. Sie ist die Einzige, die da sitzen bleiben darf.",
+      "said": "Mit meinem Bruder {Name} üb ich Ja sagen bei der Versammlung. Ich wünsch mir, dass alle sitzen bleiben dürfen, bis jetzt darf’s nur ich.",
+      "mourn": "{Name} hat mit mir das Zustimmen geübt, ich durfte dabei sitzen bleiben. Heut hab ich ganz laut Ja gesagt und mein Bruder hat gar nichts gefragt."
     }
   ],
   "heartpieces": [

@@ -110,7 +110,8 @@
   "protects": [
     {
       "who": "villager:una-wetherell",
-      "why": "Wenn die Freier den Koffer suchen, sollen sie bloß den leeren Milchtopf finden. Susan will lieber die ganze Anzahlung abstottern, als zu sagen, mit welcher Kutsche Una fortwill."
+      "why": "Wenn die Freier den Koffer suchen, sollen sie bloß den leeren Milchtopf finden. Susan will lieber die ganze Anzahlung abstottern, als zu sagen, mit welcher Kutsche Una fortwill.",
+      "said": "{Name} kann nichts dafür, ich hab das alles in die Hand genommen. Wenn’s was kostet, zahl ich’s vom Eiergeld, schön sacht, ein Groschen nach dem andern."
     }
   ],
   "bonds": [
@@ -118,37 +119,48 @@
       "to": "villager:vincent-wetherell",
       "kind": "family",
       "strength": 4,
-      "note": "Der Großvater ihres Mannes baut den Küken aus Seifenresten ein eigenes Dorf. Am Haus der Krämerin ist auf der Rückseite eine winzige Tür zum Fortgehen."
+      "note": "Der Großvater ihres Mannes baut den Küken aus Seifenresten ein eigenes Dorf. Am Haus der Krämerin ist auf der Rückseite eine winzige Tür zum Fortgehen.",
+      "said": "{Name} ist der Großvater von meinem Mann und baut meinen Küken ein Dorf aus Seife. Am Krämerhaus ist hinten eine ganz, ganz kleine Tür zum Fortgehen.",
+      "mourn": "Der Großvater von meinem Mann, {Name}, hat meinen Küken Häuser aus Seife gebaut. Ich hab das allerkleinste in eine leere Schale gelegt, da bleibt es ganz."
     },
     {
       "to": "villager:solomon-wetherell",
       "kind": "family",
       "strength": 2,
-      "note": "Ihr Schwiegervater hat sie die Anzahlung des dritten Freiers nachrechnen lassen. Sie hat sich die Zahl auf eine Eierschale geschrieben und ihm die Seite wiedergegeben."
+      "note": "Ihr Schwiegervater hat sie die Anzahlung des dritten Freiers nachrechnen lassen. Sie hat sich die Zahl auf eine Eierschale geschrieben und ihm die Seite wiedergegeben.",
+      "said": "Für meinen Schwiegervater {Name} hab ich die dritte Anzahlung nachgerechnet. Das Blatt hat er gleich wiedergekriegt, die kleine Zahl auf dem Ei behalt ich.",
+      "mourn": "Mein Schwiegervater {Name} hat mir seine Anzahlungen zum Nachrechnen gegeben. Das Ei mit der letzten Zahl wend ich ganz behutsam, da darf sich kein Strich abreiben."
     },
     {
       "to": "villager:tobias-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Mann unterschreibt jeden Schein. Den ersten hat er in die Tasche gesteckt und am Abend gefragt, ob der kleine Kerl mit der krummen Zehe schon steht."
+      "note": "Ihr Mann unterschreibt jeden Schein. Den ersten hat er in die Tasche gesteckt und am Abend gefragt, ob der kleine Kerl mit der krummen Zehe schon steht.",
+      "said": "Mein Mann {Name} unterschreibt mir für jedes Küken einen Schein. Beim ersten hat er abends extra gefragt, ob der kleine Kerl mit der krummen Zehe schon steht.",
+      "mourn": "Mein Mann {Name} hat beim Unterschreiben extra leise gestempelt, damit das Küken nicht erschrickt. Jetzt steht’s sogar auf dem krummen Zeh, das wollt ich ihm noch sagen."
     },
     {
       "to": "villager:una-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Die Schwägerin zeigt ihr beim Nähen der kleinen Hauben, wie man das Geld für eine ganze Reise in der Krempe unterbringt."
+      "note": "Die Schwägerin zeigt ihr beim Nähen der kleinen Hauben, wie man das Geld für eine ganze Reise in der Krempe unterbringt.",
+      "said": "Meine Schwägerin {Name} näht mit mir die Häubchen. Dabei zeigt sie mir, wie viel Reisegeld in eine Krempe passt, wenn man die Stiche nur ganz klein macht.",
+      "mourn": "Meine Schwägerin {Name} hat mir beim Haubennähen gezeigt, wie man das Reisegeld in die Krempe schiebt. Ihre letzte Naht lass ich ganz, auch wenn ich die Münzen brauchen könnt."
     },
     {
       "to": "villager:wesley-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Ihrem Sohn kocht sie zum Frühstück nur noch Grütze. Er kennt inzwischen die Namen sämtlicher Eier auf dem Herd."
+      "note": "Ihrem Sohn kocht sie zum Frühstück nur noch Grütze. Er kennt inzwischen die Namen sämtlicher Eier auf dem Herd.",
+      "said": "Für meinen Sohn {Name} gibt’s morgens nur noch Grütze. Der weiß bei jedem Ei auf dem Herd den Namen, und dann kann ich’s doch nicht aufschlagen.",
+      "mourn": "Meinem Jungen {Name} hab ich nur noch Grütze gekocht, weil er die Eier alle beim Namen kannte. Heut früh hab ich sie ihm ganz leise aufgesagt, eins nach dem andern."
     },
     {
       "to": "villager:mabel-ormiston",
       "kind": "complicity",
       "strength": 3,
-      "note": "Mabel nimmt die Küken mit den abgelaufenen Wochenzetteln auf den Kesselhof zurück. Das nächste Gelege bekommt Susan für einen Korb voll Hafer."
+      "note": "Mabel nimmt die Küken mit den abgelaufenen Wochenzetteln auf den Kesselhof zurück. Das nächste Gelege bekommt Susan für einen Korb voll Hafer.",
+      "said": "Mit {Name} tausch ich immer einen vollen Korb gegen den andern. Die kleinen Zettel reisen mit zurück, ganz unten im weichen Stroh."
     }
   ],
   "heartpieces": [

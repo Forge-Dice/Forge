@@ -120,7 +120,8 @@
   "protects": [
     {
       "who": "villager:ralph-quick",
-      "why": "Der Vater nahm vor dem Wachtmeister die ganze Bestellung für Jonah auf sich. Wenn einer fragt, hat Ralph den Sack tatsächlich erst am Galgen in der Hand gehabt."
+      "why": "Der Vater nahm vor dem Wachtmeister die ganze Bestellung für Jonah auf sich. Wenn einer fragt, hat Ralph den Sack tatsächlich erst am Galgen in der Hand gehabt.",
+      "said": "Zehn zu eins auf die Unschuld von {Name}. Ich nehm jeden Einsatz an, auch das Backhaus gilt."
     }
   ],
   "bonds": [
@@ -128,31 +129,39 @@
       "to": "villager:ralph-quick",
       "kind": "family",
       "strength": 4,
-      "note": "Der Vater prüft jeden Morgen den Anschnitt. Seit der Hinrichtung fährt sie erst mit dem Löffelstiel durch sein Brötchen, ehe sie selber hineinbeißt."
+      "note": "Der Vater prüft jeden Morgen den Anschnitt. Seit der Hinrichtung fährt sie erst mit dem Löffelstiel durch sein Brötchen, ehe sie selber hineinbeißt.",
+      "said": "Jeden Morgen prüft mein Vater {Name} den Anschnitt und ich sein Brötchen. Mit dem Löffelstiel, die Zähne sind mir zu teuer.",
+      "mourn": "Mein Vater {Name} hat mir am Anschnitt gesagt, wie viel jedes Brot noch einbringt. Fürs erste hätt ich heut gern ein zweites Urteil gehabt."
     },
     {
       "to": "villager:philip-quick",
       "kind": "family",
       "strength": 3,
-      "note": "Der Bruder konnte als Kind jeden Münzwert am Klang unterscheiden. Für die Münzen, die ihr heute fehlen, ist angeblich sein Kinn zuständig."
+      "note": "Der Bruder konnte als Kind jeden Münzwert am Klang unterscheiden. Für die Münzen, die ihr heute fehlen, ist angeblich sein Kinn zuständig.",
+      "said": "Mein Bruder {Name} hört am Klang, was eine Münze wert ist. Was mir an der Kasse fehlt, soll ich mit seinem Kinn ausmachen.",
+      "mourn": "{Name} hat als Junge schon einen Penny am Klang erkannt, mein Bruder hatte gute Ohren. Den Wochenlohn, der mir aus der Kasse fehlte, hab ich ganz leise nachgezählt."
     },
     {
       "to": "villager:martha-quick",
       "kind": "family",
       "strength": 3,
-      "note": "Die jüngste Schwester hat ihr das Formen der Ohren beigebracht. Jetzt erkennt sie auf jeder zweiten Pastete einen Kunden aus dem Wettbuch."
+      "note": "Die jüngste Schwester hat ihr das Formen der Ohren beigebracht. Jetzt erkennt sie auf jeder zweiten Pastete einen Kunden aus dem Wettbuch.",
+      "said": "Auf jeder zweiten Pastete meiner kleinen Schwester {Name} erkenn ich einen meiner Spieler. An den Ohren, die hab ich von ihr gelernt.",
+      "mourn": "Zwei zu eins für {Name}, meine kleine Schwester drehte aus demselben Rest Teig zwei Ohren, ich eins. Die Wette hab ich gern verloren."
     },
     {
       "to": "villager:marian-mowbray",
       "kind": "complicity",
       "strength": 4,
-      "note": "Bei der Wägung nimmt sie die Namen der Frauen entgegen. Als Zeichen für den vereinbarten Anteil drückt sie eine winzige Waage in Marians Brot."
+      "note": "Bei der Wägung nimmt sie die Namen der Frauen entgegen. Als Zeichen für den vereinbarten Anteil drückt sie eine winzige Waage in Marians Brot.",
+      "said": "Eins zu eins kriegt {Name} ihren Anteil bei mir ausgebacken. Ich brauch von ihr bloß ein paar Worte, solange die Waage noch schaukelt."
     },
     {
       "to": "villager:watkin-sykes",
       "kind": "complicity",
       "strength": 5,
-      "note": "Der Gemeindediener zeigt ihr die Haftbefehle, solange der Teig noch weich ist. Seinen Anteil holt er eigenhändig ab und unterschreibt mit links."
+      "note": "Der Gemeindediener zeigt ihr die Haftbefehle, solange der Teig noch weich ist. Seinen Anteil holt er eigenhändig ab und unterschreibt mit links.",
+      "said": "Für {Name} lass ich den Laden noch offen, wenn ich schon keine Wetten mehr annehme."
     }
   ],
   "heartpieces": [

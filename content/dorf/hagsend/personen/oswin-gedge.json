@@ -102,7 +102,8 @@
   "protects": [
     {
       "who": "villager:ezekiel-rush",
-      "why": "Rush hat ihm nach der Stilllegung die Schlüssel gelassen. Wenn der Alte geht, ist Oswin selbst nur noch ein Stück liegen gebliebenes Gepäck."
+      "why": "Rush hat ihm nach der Stilllegung die Schlüssel gelassen. Wenn der Alte geht, ist Oswin selbst nur noch ein Stück liegen gebliebenes Gepäck.",
+      "said": "Eine Beschwerde gegen {Name} ohne Unterschrift und ohne jeden Grund nehm ich gar nicht erst an!"
     }
   ],
   "bonds": [
@@ -110,49 +111,59 @@
       "to": "villager:reuben-dunnage",
       "kind": "complicity",
       "strength": 4,
-      "note": "Auf den Umschlägen der Briefe steht noch die Nummer der Beschlagnahme. Der Wachtmeister kassiert für jeden vorgelesenen Brief mit."
+      "note": "Auf den Umschlägen der Briefe steht noch die Nummer der Beschlagnahme. Der Wachtmeister kassiert für jeden vorgelesenen Brief mit.",
+      "said": "Ein Bündel Briefe, nummeriert, mit {Name} durchgezählt. Nach dem Vorlesen zählen wir noch mal, dann klingt’s anders."
     },
     {
       "to": "villager:thomasin-bettany",
       "kind": "owes",
       "strength": 4,
-      "note": "Hat ihr das Geld für eine angebliche Rückfahrkarte ihres Vaters abgenommen. Beim Anblick ihres gedeckten Tisches brachte er es nicht übers Herz, es auszugeben."
+      "note": "Hat ihr das Geld für eine angebliche Rückfahrkarte ihres Vaters abgenommen. Beim Anblick ihres gedeckten Tisches brachte er es nicht übers Herz, es auszugeben.",
+      "said": "Für die Rückfahrt ihres Vaters hab ich von {Name} das Fahrgeld, das bin ich ihr noch schuldig. Ein Gedeck am Tisch, unbenutzt, ich bring’s nicht übers Herz, das Geld auszugeben.",
+      "mourn": "{Name} hatte für ihren Vater eine Rückfahrt bezahlt und ich schuldete ihr immer noch den Fahrpreis. Jetzt ruft’s aus der Kasse ganz leise, ob’s für zwei reicht."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Sie stellt ihm ein leeres Glas hin und wartet, bis beide Stimmen bestellt haben."
+      "note": "Sie stellt ihm ein leeres Glas hin und wartet, bis beide Stimmen bestellt haben.",
+      "said": "Ein Glas, leer, von {Name} vor mich hingestellt. Mit dem Einschenken wartet sie immer, bis meine andere Stimme auch bestellt hat.",
+      "mourn": "{Name} hat in der Schänke auch meine zweite Stimme bestellen lassen. Jetzt muss die erste immer dazusagen, dass sie für zwei Durst hat."
     },
     {
       "to": "villager:amelia-bickford",
       "kind": "complicity",
       "strength": 3,
-      "note": "Amelia schickt die Kunden mit zwei verschiedenen Schuhen. Die Suchgebühr teilt er mit ihr an der Klappe."
+      "note": "Amelia schickt die Kunden mit zwei verschiedenen Schuhen. Die Suchgebühr teilt er mit ihr an der Klappe.",
+      "said": "Zwei verschiedene Schuhe, Fundort derselbe. {Name} kriegt von mir bei jedem solchen Paar ein bisschen Kleingeld zum Wechseln."
     },
     {
       "to": "villager:bert-bickford",
       "kind": "complicity",
       "strength": 3,
-      "note": "Gab die Bahn die Betten auf, bekam er das Gepäck. Deshalb hat er Bert den Stempel fürs Fleckfieber gebracht."
+      "note": "Gab die Bahn die Betten auf, bekam er das Gepäck. Deshalb hat er Bert den Stempel fürs Fleckfieber gebracht.",
+      "said": "Von {Name} hab ich den Koffer sauber zurück, alles, was lief, ist ausgezogen. Einen Stempel hätten wir noch zu vergeben."
     },
     {
       "to": "villager:euphemia-duckett",
       "kind": "complicity",
       "strength": 4,
-      "note": "Bei Euphemia Duckett weiß er seine Suchquittungen zwischen den Nachttöpfen gut aufgehoben. Bricht ihr ein Henkel ab, schreibt er den ganzen Topf als Verlust auf, sonst kommt am Ende noch einer und holt nur den Henkel ab."
+      "note": "Bei Euphemia Duckett weiß er seine Suchquittungen zwischen den Nachttöpfen gut aufgehoben. Bricht ihr ein Henkel ab, schreibt er den ganzen Topf als Verlust auf, sonst kommt am Ende noch einer und holt nur den Henkel ab.",
+      "said": "Ein Topf von {Name}, ohne Henkel, mit Papier dazwischen. Wir beide wissen, was davon ich als verloren aufschreiben darf."
     },
     {
       "to": "villager:douglas-blencowe",
       "kind": "complicity",
       "strength": 3,
-      "note": "Gibt Douglas Blencowe vor der Versteigerung die echten Trauerbriefe zum Gegenlesen. Solange der Alte darin blättert, kann er den Koffer zum dritten Mal ausrufen, ohne dass einer „sieben Pfund und drei Lot“ dazwischenruft."
+      "note": "Gibt Douglas Blencowe vor der Versteigerung die echten Trauerbriefe zum Gegenlesen. Solange der Alte darin blättert, kann er den Koffer zum dritten Mal ausrufen, ohne dass einer „sieben Pfund und drei Lot“ dazwischenruft.",
+      "said": "Möchte mal wissen, wie viel Papier in einen Koffer passt, ehe {Name} mit dem Lesen fertig ist. Für eine zweite Versteigerung langt’s meistens."
     },
     {
       "to": "villager:lavinia-jukes",
       "kind": "complicity",
       "strength": 3,
-      "note": "Hat Lavinia Jukes den Mantel des Prüfers überlassen und wartet auf das Blatt aus dem Ärmel. Das nächste Gesuch um Rückfahrgeld hätte dann endlich einer der Toten eigenhändig unterschrieben."
+      "note": "Hat Lavinia Jukes den Mantel des Prüfers überlassen und wartet auf das Blatt aus dem Ärmel. Das nächste Gesuch um Rückfahrgeld hätte dann endlich einer der Toten eigenhändig unterschrieben.",
+      "said": "Einen Mantel hab ich {Name} überlassen, den Ärmel nur leihweise. Da fehlt mir noch eine Hand, eine ganz bestimmte Handschrift."
     }
   ],
   "heartpieces": [

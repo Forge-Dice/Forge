@@ -96,7 +96,8 @@
   "protects": [
     {
       "who": "villager:esther-bickford",
-      "why": "Esther hat den Witwer zur ersten Auszahlung im Wartesaal umkleiden lassen und selber die Knöpfe zugemacht."
+      "why": "Esther hat den Witwer zur ersten Auszahlung im Wartesaal umkleiden lassen und selber die Knöpfe zugemacht.",
+      "said": "Der Antrag, {Name} da reinzuziehen, ist hiermit einstimmig abgelehnt."
     }
   ],
   "bonds": [
@@ -104,49 +105,65 @@
       "to": "villager:prudence-crowle",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Prudence setzt seit Jahren den nötigen Streifen Satin ein und gibt die Reste als Manschetten zurück."
+      "note": "Prudence setzt seit Jahren den nötigen Streifen Satin ein und gibt die Reste als Manschetten zurück.",
+      "said": "Ich stimme für {Name}, die setzt mir seit Jahren den Streifen Satin ein. Wer sonst gibt einem aus dem Rest sogar noch Manschetten zurück?",
+      "mourn": "Aus den Resten vom Satin machte mir {Name} jedes Jahr ein Paar Manschetten. Wer jetzt gegen die ausgefransten stimmt, darf sie selber säumen."
     },
     {
       "to": "villager:abel-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Achtet darauf, dass Abel die Uhr zum Essen ablegt. Einmal hat er ihr fürs Schlucken eine Minute zugestanden."
+      "note": "Achtet darauf, dass Abel die Uhr zum Essen ablegt. Einmal hat er ihr fürs Schlucken eine Minute zugestanden.",
+      "said": "Bei Tisch legt mein Mann {Name} die Uhr ab. Der hat mir einmal fürs Schlucken eine Minute bewilligt!",
+      "mourn": "Eine Minute fürs Schlucken hat mein Mann {Name} mir beim Essen zugestanden. Verdammt noch mal, heut schaff ich’s in zehn nicht."
     },
     {
       "to": "villager:clement-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Sohn kommt nachts noch immer ans Bett. Sie schiebt ihm den Teppich unter die Füße."
+      "note": "Ihr Sohn kommt nachts noch immer ans Bett. Sie schiebt ihm den Teppich unter die Füße.",
+      "said": "Wenn mein Sohn {Name} nachts ans Bett kommt, kriegt er den Teppich unter die Füße. Einwände wegen seines Alters sind abgewiesen.",
+      "mourn": "{Name} stand nachts an meinem Bett und fror an den Füßen wie jeder andre Junge auch. Den Teppich von meinem Sohn rührt mir keiner an."
     },
     {
       "to": "villager:dora-ackroyd",
       "kind": "family",
       "strength": 3,
-      "note": "Dora hat ihr bei der letzten Auszahlung zwei vorlaute Aufseher aus der Stube gerollt."
+      "note": "Dora hat ihr bei der letzten Auszahlung zwei vorlaute Aufseher aus der Stube gerollt.",
+      "said": "Meine Schwiegertochter {Name} führt bei der Auszahlung die Aufsicht. Zwei Aufseher hat sie mir schon aus der Stube gerollt.",
+      "mourn": "Die Sitzung, in der meine Schwiegertochter {Name} zwei Aufseher zur Tür rausrollte, dauerte keine Viertelstunde. Jetzt brüllen die Kerle wieder dazwischen."
     },
     {
       "to": "villager:ada-ackroyd",
       "kind": "family",
       "strength": 5,
-      "note": "Die Enkelin hat ihr nach dem letzten Nein aus London die Brille versteckt. Das war ihr recht."
+      "note": "Die Enkelin hat ihr nach dem letzten Nein aus London die Brille versteckt. Das war ihr recht.",
+      "said": "Meine Enkelin {Name} versteckt mir die Brille, wenn aus London wieder ein Nein kommt. Ich beantrage, sie nicht zu suchen.",
+      "mourn": "Nach der letzten Absage aus London hat {Name} meine Brille versteckt. Zum Donner, meine Enkelin wusste besser als ich, wann ich genug gelesen hatte."
     },
     {
       "to": "villager:ernest-ackroyd",
       "kind": "family",
       "strength": 3,
-      "note": "Erkennt am Bauch des Enkels, wann ihm die Gänse wieder das Frühstück abgenommen haben."
+      "note": "Erkennt am Bauch des Enkels, wann ihm die Gänse wieder das Frühstück abgenommen haben.",
+      "said": "Knurrt meinem Enkel {Name} der Bauch, kriegt er noch ein Frühstück. Soll er hungern, weil die Gänse zuerst zugelangt haben?",
+      "mourn": "Bei {Name} brauchte ich bloß auf den Bauch zu hören, dann wusste ich, die Gänse hatten meinem Enkel das Brot weggefressen. Die Biester kommen jetzt satt an."
     },
     {
       "to": "villager:emmie-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Lässt die Enkelin die leeren Umschläge nach Farbe ordnen, damit sie sich groß vorkommt."
+      "note": "Lässt die Enkelin die leeren Umschläge nach Farbe ordnen, damit sie sich groß vorkommt.",
+      "said": "Für die leeren Umschläge ist meine Enkelin {Name} zuständig. Wer über ihre Ordnung nach Farben lacht, fliegt raus.",
+      "mourn": "Über die Farben der Umschläge entschied {Name}, meine kleinste Enkelin. Jetzt schmeißt mir der Vorstand das Braune wieder zum Weißen!"
     },
     {
       "to": "villager:douglas-blencowe",
       "kind": "owed",
       "strength": 4,
-      "note": "Hat den Kassenzettel mit dem Kaufpreis des Silbers in seinen Teekessel geklebt. Bis er zahlt, bringt sie das Wasser selbst mit."
+      "note": "Hat den Kassenzettel mit dem Kaufpreis des Silbers in seinen Teekessel geklebt. Bis er zahlt, bringt sie das Wasser selbst mit.",
+      "said": "Von {Name} fehlt mir noch das Geld für sechs silberne Löffel. Die Rechnung klebt in seinem Teekessel, das Wasser bring ich vorsichtshalber selber mit.",
+      "mourn": "Sechs silberne Löffel hatte {Name} bei mir noch offen. Das Wasser zum Tee hab ich ihm jedes Mal mitgebracht und jetzt soll ich allein vor dem verdammten Kessel sitzen."
     }
   ],
   "heartpieces": [

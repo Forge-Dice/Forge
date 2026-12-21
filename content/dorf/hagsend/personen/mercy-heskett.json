@@ -96,7 +96,8 @@
   "protects": [
     {
       "who": "villager:thomasin-bettany",
-      "why": "In ihrem Torfschuppen können Frauen schlafen, bis das Fahrgeld reicht. Thomasin fragt nie nach dem Namen."
+      "why": "In ihrem Torfschuppen können Frauen schlafen, bis das Fahrgeld reicht. Thomasin fragt nie nach dem Namen.",
+      "said": "Schluss mit dem Dreck über {Name}. Wer den noch einmal aufwärmt, dem wasch ich den Mund aus, gründlich!"
     }
   ],
   "bonds": [
@@ -104,91 +105,108 @@
       "to": "villager:edith-scrope",
       "kind": "complicity",
       "strength": 5,
-      "note": "Edith brachte die Zwiebelsuppe und nahm nachher die nasse Wäsche mit. Beide tragen vom selben Zweig ein Lorbeerblatt bei sich."
+      "note": "Edith brachte die Zwiebelsuppe und nahm nachher die nasse Wäsche mit. Beide tragen vom selben Zweig ein Lorbeerblatt bei sich.",
+      "said": "Zwiebeln rein, Wäsche raus. Wenn {Name} mir die Suppe bringt, weiß sie schon, welchen Korb sie nachher mitnimmt."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "owed",
       "strength": 3,
-      "note": "Gall legt bei jeder vollen Schankstube für die Fluchtkasse etwas zur Seite. Die Hälfte der letzten Sammlung hat sie Mercy noch nicht ausgehändigt."
+      "note": "Gall legt bei jeder vollen Schankstube für die Fluchtkasse etwas zur Seite. Die Hälfte der letzten Sammlung hat sie Mercy noch nicht ausgehändigt.",
+      "said": "Die halbe letzte Sammlung schuldet mir {Name} noch. Beim nächsten vollen Schankraum kipp ich ihr die Schürze auf dem Tisch aus, damit sie leichter zählen kann.",
+      "mourn": "{Name} hatte mir die Hälfte der letzten Sammlung noch auszuzahlen. Jetzt muss ich in der Schänke jeden einzelnen Krug umdrehen, bis das Geld für die Frauen beisammen ist."
     },
     {
       "to": "villager:reuben-dunnage",
       "kind": "owes",
       "strength": 2,
-      "note": "Er hat den Tod im Bad als Unfall eingetragen und lässt seither seine Hemden hier umsonst waschen."
+      "note": "Er hat den Tod im Bad als Unfall eingetragen und lässt seither seine Hemden hier umsonst waschen.",
+      "said": "Kragen voran in die Lauge. Seit dem Unfall im Bad schuld ich {Name} freie Hemdwäsche und der Kerl nutzt das gründlich aus.",
+      "mourn": "Dem Wachtmeister {Name} hab ich für den Eintrag über den Badeunfall die Hemden umsonst gewaschen. Den letzten Kragen hab ich so lang geschrubbt, bis der Dreck samt dem Stoff weg war."
     },
     {
       "to": "villager:esther-bickford",
       "kind": "complicity",
       "strength": 5,
-      "note": "Mit einem heißen Laken trübt sie das kleine Fenster am Wartesaal ein, wenn Esther einen Sucher erwarten muss."
+      "note": "Mit einem heißen Laken trübt sie das kleine Fenster am Wartesaal ein, wenn Esther einen Sucher erwarten muss.",
+      "said": "Das kleine Fenster von {Name} kriegt bei mir eine Sonderbehandlung. Da brauch ich bloß ein heißes Laken und wir sparen uns die Rennerei."
     },
     {
       "to": "villager:gwendolen-hodd",
       "kind": "complicity",
       "strength": 5,
-      "note": "Die Perle an der Tasche hat Gwendolen eingesetzt. Nur die beiden wissen, welche Überfahrt mit ihr zu bezahlen war."
+      "note": "Die Perle an der Tasche hat Gwendolen eingesetzt. Nur die beiden wissen, welche Überfahrt mit ihr zu bezahlen war.",
+      "said": "Tasche zu. Seit {Name} mir die Perle angesetzt hat, halt ich beim Abrechnen immer den Daumen drauf, die Frau weiß genau, warum."
     },
     {
       "to": "villager:gertrude-lunt",
       "kind": "complicity",
       "strength": 3,
-      "note": "Hat das lose Ende der geflochtenen Strebe schon beim ersten Korb erkannt. Sie verschnürt ihre Briefe jetzt mit einer zweiten Schnur."
+      "note": "Hat das lose Ende der geflochtenen Strebe schon beim ersten Korb erkannt. Sie verschnürt ihre Briefe jetzt mit einer zweiten Schnur.",
+      "said": "Zweimal zubinden. Seit {Name} mir den ersten Reisekorb geflochten hat, trau ich der einfachen Schnur nicht mehr."
     },
     {
       "to": "villager:grace-ibbot",
       "kind": "complicity",
       "strength": 5,
-      "note": "Gibt Grace ein trockenes Tuch, wenn sie die Wache für einen Vormittag auf dem Markt braucht. Seit dem Gefangenentransport lässt sie abends nachfragen, ob der Mann wieder zu Hause ist."
+      "note": "Gibt Grace ein trockenes Tuch, wenn sie die Wache für einen Vormittag auf dem Markt braucht. Seit dem Gefangenentransport lässt sie abends nachfragen, ob der Mann wieder zu Hause ist.",
+      "said": "Am Markt kriegt {Name} von mir ein Tuch für den Fisch. Ob der ganze Vormittag dabei draufgeht, hängt davon ab, wie gründlich ich’s auswringe."
     },
     {
       "to": "villager:sarah-sturges",
       "kind": "complicity",
       "strength": 5,
-      "note": "Schickt die Frauen mit einer Familienmarke aus der Badestube zu Sarah und kann erst wieder schlafen, wenn drüben am Geländer die nassen Handtücher abgenommen sind."
+      "note": "Schickt die Frauen mit einer Familienmarke aus der Badestube zu Sarah und kann erst wieder schlafen, wenn drüben am Geländer die nassen Handtücher abgenommen sind.",
+      "said": "Erst die Tücher vom Geländer. Solang die bei {Name} noch hängen, leg ich mich nicht hin, das wissen wir beide."
     },
     {
       "to": "villager:dora-ackroyd",
       "kind": "complicity",
       "strength": 5,
-      "note": "Beim Auswringen sticht sie manchmal der halbe Federkiel durch den Schürzensaum. Dann denkt sie dran, wie ruhig Dora der Frau des Vorarbeiters damit die Suppe gab, während der Kerl nach Salz brüllte."
+      "note": "Beim Auswringen sticht sie manchmal der halbe Federkiel durch den Schürzensaum. Dann denkt sie dran, wie ruhig Dora der Frau des Vorarbeiters damit die Suppe gab, während der Kerl nach Salz brüllte.",
+      "said": "Um die eine Stelle an der Schürze wasch ich herum. Wie {Name} das macht, ohne sich beim Wringen jedes Mal zu stechen, soll sie mir noch beibringen."
     },
     {
       "to": "villager:nora-nettleby",
       "kind": "complicity",
       "strength": 5,
-      "note": "Schickt Noras Kostgeld von der Badestube aus an beide Spinnerinnen weiter. Seit der Mann mit dem Adresszettel am Tor stand, traut sie Nora keinen Brief mehr an und lässt die eine Anschrift noch heute ändern."
+      "note": "Schickt Noras Kostgeld von der Badestube aus an beide Spinnerinnen weiter. Seit der Mann mit dem Adresszettel am Tor stand, traut sie Nora keinen Brief mehr an und lässt die eine Anschrift noch heute ändern.",
+      "said": "Die Post von {Name} geht neuerdings durch meine Hände. Seit einer mit einem Zettel vorm Tor stand, bin ich gründlich mit den Anschriften."
     },
     {
       "to": "villager:vashti-underdown",
       "kind": "complicity",
       "strength": 4,
-      "note": "Gibt Vashti die Laken der Frauen vor dem Frühstücksläuten zurück. Über den großen Beutel für den „Bischof“ freut sie sich jedes Mal, dann kann sie eine Frau zwei Nächte behalten."
+      "note": "Gibt Vashti die Laken der Frauen vor dem Frühstücksläuten zurück. Über den großen Beutel für den „Bischof“ freut sie sich jedes Mal, dann kann sie eine Frau zwei Nächte behalten.",
+      "said": "Mit {Name} komm ich beim Wäschetauschen ohne große Worte aus. Ich heb den Beutel einmal an und weiß, wie viel Zeit mir bleibt."
     },
     {
       "to": "villager:mabel-ormiston",
       "kind": "complicity",
       "strength": 5,
-      "note": "Unter die Bank, wo Mabel sonst vor ihrem Mann Schutz suchte, ist sie diesmal selber gekrochen. Den Teller hielt sie Dunnage unter die Nase und schwor, der Mann habe noch nachgenommen, als Mabel längst schlief."
+      "note": "Unter die Bank, wo Mabel sonst vor ihrem Mann Schutz suchte, ist sie diesmal selber gekrochen. Den Teller hielt sie Dunnage unter die Nase und schwor, der Mann habe noch nachgenommen, als Mabel längst schlief.",
+      "said": "Für {Name} hab ich sogar einen Teller auf die Wache getragen. Sauber war er, gründlicher kann einer gar nicht aufessen."
     },
     {
       "to": "villager:patience-melling",
       "kind": "complicity",
       "strength": 5,
-      "note": "Den Zahltag fürs letzte Bad des Fuhrmanns hat sie mit Patience am Herd ausgesucht. Noch als sie seine Badmarke in der Faust hatte, horchte sie auf die Tür, ob Patience es sich anders überlegt hatte."
+      "note": "Den Zahltag fürs letzte Bad des Fuhrmanns hat sie mit Patience am Herd ausgesucht. Noch als sie seine Badmarke in der Faust hatte, horchte sie auf die Tür, ob Patience es sich anders überlegt hatte.",
+      "said": "Mit {Name} hab ich vorm Einlassen vom Wasser lange am Herd gestanden. Ich horch bei jedem Gang zur Tür, ob sie mir nicht doch was nachruft."
     },
     {
       "to": "villager:susannah-tredwell",
       "kind": "complicity",
       "strength": 5,
-      "note": "Zwei Kohlköpfe in Susannahs Fenster, und schon packt sie die Seife in blaues Papier. Sie lässt die Hebamme nach der Überfahrt nie lange auf die leere Hülle warten, auch eine Gratulation zum Stammhalter muss mal ein Ende haben."
+      "note": "Zwei Kohlköpfe in Susannahs Fenster, und schon packt sie die Seife in blaues Papier. Sie lässt die Hebamme nach der Überfahrt nie lange auf die leere Hülle warten, auch eine Gratulation zum Stammhalter muss mal ein Ende haben.",
+      "said": "Blaues Papier um die Seife. {Name} kriegt die Hülle zurück, wenn wir mit den Glückwünschen durch sind."
     },
     {
       "to": "villager:jemima-latchford",
       "kind": "complicity",
       "strength": 5,
-      "note": "Seit der Sache mit dem Fingerhut gibt sie Jemima zum Pelz und zum Hausschlüssel noch einen Rat mit ans Mühlenfenster. Beide Hände in die Taschen, auch wenn der Kerl unten weint."
+      "note": "Seit der Sache mit dem Fingerhut gibt sie Jemima zum Pelz und zum Hausschlüssel noch einen Rat mit ans Mühlenfenster. Beide Hände in die Taschen, auch wenn der Kerl unten weint.",
+      "said": "Beide Hände tief in die Taschen, sag ich zu {Name}, wenn ich ihr den nächsten Pelz bring."
     }
   ],
   "heartpieces": [

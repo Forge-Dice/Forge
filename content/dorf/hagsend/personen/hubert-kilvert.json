@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:jane-kilvert",
-      "why": "Jane hat ihm ein A gemalt, das höher war als der Pfarrer. Das erste eigene steht ganz klein unten drin."
+      "why": "Jane hat ihm ein A gemalt, das höher war als der Pfarrer. Das erste eigene steht ganz klein unten drin.",
+      "said": "Bitte, ich weiß was, meine Schwester {Name} hat nichts angestellt. Ich bin bereit, das ohne Abschreiben zu bezeugen."
     }
   ],
   "bonds": [
@@ -106,25 +107,33 @@
       "to": "villager:gilbert-haxby",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Der Steinmetz hat ihm einen missglückten Namen zum Üben überlassen. Die beiden falschen Buchstaben kann er am besten."
+      "note": "Der Steinmetz hat ihm einen missglückten Namen zum Üben überlassen. Die beiden falschen Buchstaben kann er am besten.",
+      "said": "Bei mir liegt ein Stein von {Name} mit einem falsch gemeißelten Namen zum Üben. Die zwei falschen Buchstaben kann ich am besten.",
+      "mourn": "{Name} hat mir einen Namen im Stein zum Üben geschenkt. Heute hab ich die zwei falschen Buchstaben richtig gemacht und dann wieder so, wie er sie mochte."
     },
     {
       "to": "villager:leonard-kilvert",
       "kind": "family",
       "strength": 5,
-      "note": "Vater ist der Einzige, der die Abschrift eines Mieternamens auf den ersten Blick erkennt. Darum versteckt Hubert die Seite unter der Bank."
+      "note": "Vater ist der Einzige, der die Abschrift eines Mieternamens auf den ersten Blick erkennt. Darum versteckt Hubert die Seite unter der Bank.",
+      "said": "Mein Vater {Name} erkennt schon an der ersten Zeile, wessen Namen ich abgeschrieben hab. Darum kommt die Seite unter die Bank, bis ich fertig bin.",
+      "mourn": "Wenn ich einen Mieternamen abschrieb, wusste Vater {Name} gleich, wer da stand. Heut hab ich die Seite offen hingelegt und die ganze Stunde gewartet."
     },
     {
       "to": "villager:louisa-kilvert",
       "kind": "family",
       "strength": 4,
-      "note": "Mutter sagt, er soll mit ihr Fahrkarten lesen. Er möchte lieber bei den Lebenden anfangen."
+      "note": "Mutter sagt, er soll mit ihr Fahrkarten lesen. Er möchte lieber bei den Lebenden anfangen.",
+      "said": "Bei Mutter {Name} soll ich Fahrkarten lesen. Darf ich bitte erst die Namen von den Leuten üben, die noch hier sind?",
+      "mourn": "Mutter {Name} wollte mir an Fahrkarten das Lesen beibringen. Auf der einen kann ich schon „zurück“ lesen, die trag ich jetzt bei mir."
     },
     {
       "to": "villager:jane-kilvert",
       "kind": "family",
       "strength": 5,
-      "note": "Seiner Schwester schreibt er die guten Namen in die Hand. Die anderen muss sie selbst an der Wand nachlesen."
+      "note": "Seiner Schwester schreibt er die guten Namen in die Hand. Die anderen muss sie selbst an der Wand nachlesen.",
+      "said": "Meiner Schwester {Name} schreib ich die guten Namen in die Hand. Der Rest steht an der Wand, zur gefälligen Kenntnisnahme.",
+      "mourn": "Für die schönen Namen hielt mir meine Schwester {Name} die Hand hin, die andern standen an der Wand. Heut hab ich für den allerschönsten bloß meine eigene Hand."
     }
   ],
   "heartpieces": [

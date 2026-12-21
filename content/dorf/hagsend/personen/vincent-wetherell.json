@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:una-wetherell",
-      "why": "Die Enkelin stand mit gepacktem Koffer am Meilenstein und hat ihn ihrer Mutter mitgegeben. Diesmal soll die Reise ihr gehören."
+      "why": "Die Enkelin stand mit gepacktem Koffer am Meilenstein und hat ihn ihrer Mutter mitgegeben. Diesmal soll die Reise ihr gehören.",
+      "said": "{Name} ist unschuldig, die Straße war’s, die hat sich wieder verschoben! Ich geh von Haus zu Haus, bis mir das eine bestätigt, wo sie war."
     }
   ],
   "bonds": [
@@ -106,43 +107,57 @@
       "to": "villager:solomon-wetherell",
       "kind": "family",
       "strength": 2,
-      "note": "Seinem Sohn lässt er am Modell den Ladenschlüssel stecken. Er will sehen, wie oft Solomon ihn abzieht, wenn er glaubt, die Frau könnte zurückkommen."
+      "note": "Seinem Sohn lässt er am Modell den Ladenschlüssel stecken. Er will sehen, wie oft Solomon ihn abzieht, wenn er glaubt, die Frau könnte zurückkommen.",
+      "said": "Im Seifenladen für meinen Sohn {Name} lass ich den Schlüssel stecken. Wenn seine Frau die Straße wiederfindet, will ich sehen, wie schnell er ihn abzieht.",
+      "mourn": "Mein Sohn {Name} zog dem kleinen Laden im Kasten immer den Schlüssel ab. Heut steckt er noch und vom andern Ende der Straße klappert’s mir in der Tasche."
     },
     {
       "to": "villager:tobias-wetherell",
       "kind": "family",
       "strength": 3,
-      "note": "Seit der Enkel den Brunnen sperrte, holt er sich das Waschwasser aus dem Regenfass. Die Straßen halten darin länger."
+      "note": "Seit der Enkel den Brunnen sperrte, holt er sich das Waschwasser aus dem Regenfass. Die Straßen halten darin länger.",
+      "said": "Seit mein Enkel {Name} den Brunnen gesperrt hat, hol ich das Wasser aus dem Regenfass. Die Straßen halten drin viel länger, die zum Markt hält fast bis Donnerstag.",
+      "mourn": "Als mein Enkel {Name} den Brunnen sperrte, bin ich mit der Schüssel ans Regenfass gezogen. Heut hat mir drinnen einer vom Boden raufgebrüllt, das Wasser sei immer noch schlecht."
     },
     {
       "to": "villager:susan-wetherell",
       "kind": "family",
       "strength": 4,
-      "note": "Die Frau seines Enkels legt ihm leere Eierschalen zum Verpacken der kleinsten Häuser hin. Den Pfarrhof trägt sie bisweilen selber."
+      "note": "Die Frau seines Enkels legt ihm leere Eierschalen zum Verpacken der kleinsten Häuser hin. Den Pfarrhof trägt sie bisweilen selber.",
+      "said": "Wer braucht ein Haus zum Mitnehmen? {Name}, die Frau von meinem Enkel, packt mir die kleinen in Eierschalen und den Pfarrhof trägt sie selber.",
+      "mourn": "{Name} hat mir die Eierschalen für die kleinsten Häuser aufgehoben, die Frau von meinem Enkel. Ich hör sie jetzt drinnen packen, in der Schale mit dem Pfarrhof."
     },
     {
       "to": "villager:una-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Hat der Enkelin den Koffer für die Fahrt schon einmal bis zur Haustür getragen. Das zweite Mal will er ihn bis zur Kutsche schaffen."
+      "note": "Hat der Enkelin den Koffer für die Fahrt schon einmal bis zur Haustür getragen. Das zweite Mal will er ihn bis zur Kutsche schaffen.",
+      "said": "Der Koffer von meiner Enkelin {Name} kommt beim zweiten Versuch bis zur Kutsche. Bis zur Haustür hab ich’s schon geschafft, heut steht sie ein Stück weiter weg.",
+      "mourn": "Meiner Enkelin {Name} hab ich den Koffer bis zur Haustür getragen. Die Post hält jetzt gleich hinterm Salzfass, ich hör sie schon nach mir rufen, weil der Henkel wieder klemmt."
     },
     {
       "to": "villager:wesley-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Der Urenkel darf im Kasten eine ganze Straße behalten. Darauf stehen alle Läden, in denen Großmutter ihm was geschenkt hat."
+      "note": "Der Urenkel darf im Kasten eine ganze Straße behalten. Darauf stehen alle Läden, in denen Großmutter ihm was geschenkt hat.",
+      "said": "Eine ganze Straße aus Seife darf mein Urenkel {Name} behalten, mit allen Läden, wo ihm die Großmutter was geschenkt hat.",
+      "mourn": "Meinem Urenkel {Name} hab ich eine ganze Straße geschenkt, Laden für Laden. Jetzt holt er sich jeden Morgen ein Fenster aus meiner Schüssel, wer braucht denn so viele Fenster?"
     },
     {
       "to": "villager:ambrose-dymond",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Der Postillon hat an dem Abend vorm Meilenstein nicht geblasen. Vincent stellt ihm jeden Montag ein Stück Rasierseife auf den Bock."
+      "note": "Der Postillon hat an dem Abend vorm Meilenstein nicht geblasen. Vincent stellt ihm jeden Montag ein Stück Rasierseife auf den Bock.",
+      "said": "Weil {Name} vorm Meilenstein das Horn so schön still gehalten hat, kriegt er montags ein Stück Rasierseife auf den Bock. Den Meilenstein gibt’s dazu, wenn ich ihn wiederfind.",
+      "mourn": "{Name} hat das Horn nicht geblasen und ich hab ihm jeden Montag Rasierseife gebracht. Heut früh hat er mitten im Schaum zum Einsteigen geblasen, an der falschen Ecke."
     },
     {
       "to": "villager:sarah-sturges",
       "kind": "owed",
       "strength": 2,
-      "note": "Für drei Dutzend Riegel Seife im Armenhaus schuldet Sarah ihm ein Bett, wenn sein Sohn ihn vor die Tür setzt. Er hat es im Kasten schon bezogen."
+      "note": "Für drei Dutzend Riegel Seife im Armenhaus schuldet Sarah ihm ein Bett, wenn sein Sohn ihn vor die Tür setzt. Er hat es im Kasten schon bezogen.",
+      "said": "Drei Dutzend Riegel Seife fürs Armenhaus, dafür schuldet mir {Name} ein Bett, wenn mein Sohn mich raussetzt. Im Kasten hab ich’s schon bezogen.",
+      "mourn": "Für drei Dutzend Riegel hatte mir {Name} ein Bett am Ofen versprochen. Jetzt rückt sie noch im Kasten hinter den Schirm, wenn ich abends den Deckel zumach."
     }
   ],
   "heartpieces": [

@@ -115,7 +115,8 @@
   "protects": [
     {
       "who": "villager:florence-cripps",
-      "why": "Sie hat ihm den Leimkessel in der Druckerei gelassen. Den fehlenden Betrag auf ihrer Quittung kann er aus den Abdrücken im Fensterkitt lesen. Er setzt keinen davon in Tinte."
+      "why": "Sie hat ihm den Leimkessel in der Druckerei gelassen. Den fehlenden Betrag auf ihrer Quittung kann er aus den Abdrücken im Fensterkitt lesen. Er setzt keinen davon in Tinte.",
+      "said": "Für den Band mit meiner Marke steh ich allein ein, {Name} hat mit der Arbeit nichts zu tun."
     }
   ],
   "bonds": [
@@ -123,25 +124,30 @@
       "to": "villager:verity-tredwell",
       "kind": "complicity",
       "strength": 5,
-      "note": "Die Krankenwärterin bestellt vor jedem Besuch des Notars einen unversehrten Abzug zum Vorzeigen. Er bringt ihn im Umschlag für die Rechnung mit."
+      "note": "Die Krankenwärterin bestellt vor jedem Besuch des Notars einen unversehrten Abzug zum Vorzeigen. Er bringt ihn im Umschlag für die Rechnung mit.",
+      "said": "Für {Name} leg ich vor dem Besuch des Notars einen Abzug zur Rechnung. Der Umschlag wird an der kurzen Seite geöffnet, damit das Bild heil bleibt."
     },
     {
       "to": "villager:ellen-forster",
       "kind": "complicity",
       "strength": 4,
-      "note": "Ellen lässt die ausgeschnittenen Gesichter im verschlossenen Umschlag bei ihm. Für ein unberührtes Paar Augen liefert sie ihm zwei Abzüge ohne Eintrag im Bestellbuch."
+      "note": "Ellen lässt die ausgeschnittenen Gesichter im verschlossenen Umschlag bei ihm. Für ein unberührtes Paar Augen liefert sie ihm zwei Abzüge ohne Eintrag im Bestellbuch.",
+      "said": "Für {Name} verwahre ich ein paar lose Teile, alle in einem Umschlag. Ob sie vollzählig sind, seh ich schon daran, wie viele mich durch das Papier anschauen."
     },
     {
       "to": "villager:watkin-sykes",
       "kind": "owes",
       "strength": 3,
-      "note": "Watkin trug das Gerichtsprotokoll heimlich aus der Wache. Victor schuldet ihm dafür einen wasserfesten Einband um sein Verzeichnis der Unterzeichner."
+      "note": "Watkin trug das Gerichtsprotokoll heimlich aus der Wache. Victor schuldet ihm dafür einen wasserfesten Einband um sein Verzeichnis der Unterzeichner.",
+      "said": "Für den Gang mit dem Gerichtsprotokoll schuld ich {Name} einen wasserfesten Einband. Die Liste der Unterzeichner ist schon vollgeschrieben, ich warte nur auf das Maß.",
+      "mourn": "{Name} hatte für den Gang zur Wache noch den wasserfesten Einband für sein Verzeichnis gut. Ich habe den Rücken beschriftet, sein Name steht als einziger außen."
     },
     {
       "to": "villager:unity-toller",
       "kind": "complicity",
       "strength": 4,
-      "note": "Hat der Vorleserin die unterschlagene Lage mitten ins neunte Heft gebunden. Was sie dafür gab, reicht zum Heizen der Leimküche für einen Winter."
+      "note": "Hat der Vorleserin die unterschlagene Lage mitten ins neunte Heft gebunden. Was sie dafür gab, reicht zum Heizen der Leimküche für einen Winter.",
+      "said": "Für {Name} hab ich die Mitte des neunten Hefts neu geheftet. Was eine einzige Lage einbringt, lässt sich an meinem Holzvorrat für den Winter ablesen."
     }
   ],
   "heartpieces": [

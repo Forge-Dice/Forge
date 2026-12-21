@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:charlotte-dacre",
-      "why": "Sie hat das Lied angestimmt, als die ganze Prozession seinen Ruf nach der Schwester hören konnte. Kein Mensch darf ihr daraus eine Schuld machen."
+      "why": "Sie hat das Lied angestimmt, als die ganze Prozession seinen Ruf nach der Schwester hören konnte. Kein Mensch darf ihr daraus eine Schuld machen.",
+      "said": "{Name} hat keine Schuld, das richt ich bei allen aus. Bis morgen früh, bis Mittag haben’s auch die im Wasser gehört."
     }
   ],
   "bonds": [
@@ -105,13 +106,16 @@
       "to": "villager:ben-blackett",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Ben hat den linken Schuh mit Draht geflickt. Bisher ist der Zettel trocken geblieben."
+      "note": "Ben hat den linken Schuh mit Draht geflickt. Bisher ist der Zettel trocken geblieben.",
+      "said": "Selbst daheim behalt ich den linken Schuh an, seit {Name} ihn mir mit Draht geflickt hat. Der Zettel drin bleibt trocken, bis morgen bestimmt, bis morgen Mittag sogar.",
+      "mourn": "Links hat der Draht von {Name} gehalten, der hat mir den Schuh so gut geflickt. Jetzt geht er im Wasser neben mir her und will den rechten, bis morgen soll ich ihn finden."
     },
     {
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 4,
-      "note": "Bei jedem Monatswechsel bekommt der Müller eine Abschrift der Wege und der falschen Tage. Für die Hälfte davon hat er schon Mehl gegeben."
+      "note": "Bei jedem Monatswechsel bekommt der Müller eine Abschrift der Wege und der falschen Tage. Für die Hälfte davon hat er schon Mehl gegeben.",
+      "said": "Am Monatsende kriegt {Name} meine Abschrift, einen Tag früher oder später. Wann der Monat für uns zwei aufhört, steht auf keinem Kalender."
     }
   ],
   "heartpieces": [

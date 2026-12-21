@@ -110,7 +110,8 @@
   "protects": [
     {
       "who": "villager:mercy-heskett",
-      "why": "Mercy ist den ganzen Weg neben dem Wagen hergelaufen, weil die Jüngere ihre Hand nicht loslassen wollte. Kein Ratsherr soll ihren Namen hören."
+      "why": "Mercy ist den ganzen Weg neben dem Wagen hergelaufen, weil die Jüngere ihre Hand nicht loslassen wollte. Kein Ratsherr soll ihren Namen hören.",
+      "said": "Wer auf {Name} schimpft, darf mal die Hände hergeben zum Wollwickeln. Ich hab noch zwei Strümpfe aufzutrennen, so lang kann ich gut von ihrer Unschuld reden."
     }
   ],
   "bonds": [
@@ -118,37 +119,48 @@
       "to": "villager:miriam-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Ihre Schwiegermutter ruft bei der Nachschau so schön durch die Wand, dass sogar Nora einmal ein drittes Gedeck hingestellt hat. Über das gute Gehör spricht sie nur mit ihr allein."
+      "note": "Ihre Schwiegermutter ruft bei der Nachschau so schön durch die Wand, dass sogar Nora einmal ein drittes Gedeck hingestellt hat. Über das gute Gehör spricht sie nur mit ihr allein.",
+      "said": "Meine Schwiegermutter {Name} ruft so schön durch die Wand, wenn die Herren zur Nachschau kommen. Einmal hab ich selber noch einen dritten Teller hingestellt.",
+      "mourn": "Meine Schwiegermutter {Name} konnte durch die Wand rufen wie zwei Spinnerinnen auf einmal. Heut hab ich das Ohr so fest ans Holz gedrückt, da war noch die Maserung drauf."
     },
     {
       "to": "villager:phineas-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Hört ihren Mann vor dem Heimkommen pfeifen. Für die kalten Nächte hat sie der Rübe in seinem Bett eine richtige Schlafhaube gestrickt."
+      "note": "Hört ihren Mann vor dem Heimkommen pfeifen. Für die kalten Nächte hat sie der Rübe in seinem Bett eine richtige Schlafhaube gestrickt.",
+      "said": "Meinen Mann {Name} hör ich schon von weitem pfeifen. Bis er heimkommt, trägt die Rübe auf seinem Kissen die Schlafhaube, die hab ich ihr extra gestrickt.",
+      "mourn": "Mein Mann {Name} hat mir kurz vorm Einschlafen seinen Pfiff noch mal ganz leise vorgemacht. Der Rübe im Bett hab ich die Haube bis übers Gesicht gezogen."
     },
     {
       "to": "villager:oliver-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Der Sohn hat ihr nach der letzten Schur einen Ballen aus der Hand gerissen. Sie hatte schon genug Garn für eine Jacke daraus gesponnen und abgeliefert."
+      "note": "Der Sohn hat ihr nach der letzten Schur einen Ballen aus der Hand gerissen. Sie hatte schon genug Garn für eine Jacke daraus gesponnen und abgeliefert.",
+      "said": "Mein Sohn {Name} nimmt mir seit der letzten Schur die Wolle aus der Hand. Ach, aus dem Ballen war schon Garn für eine ganze Jacke fort, ehe er kam.",
+      "mourn": "{Name} hat mir nach der Schur einen Ballen aus der Hand gerissen, so eilig hatte es mein Junge. Ich hätte ihm das bisschen schwarze Haar schon rausgezupft."
     },
     {
       "to": "villager:margaret-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Die große Tochter schickt ihr beim Lammen eine Handvoll Wolle zur Tür herein. Weiß heißt, sie kann schlafen gehen, braun heißt, sie wird gebraucht."
+      "note": "Die große Tochter schickt ihr beim Lammen eine Handvoll Wolle zur Tür herein. Weiß heißt, sie kann schlafen gehen, braun heißt, sie wird gebraucht.",
+      "said": "Wenn die Schafe lammen, schickt meine Große {Name} mir ein Büschel Wolle herein. Bei Weiß darf ich schlafen, bei Braun geh ich gleich, auch in Strümpfen.",
+      "mourn": "Meine Tochter {Name} hat beim Lammen braune Wolle hereingeschickt, wenn sie mich brauchte. Heut kam gar keine und ich hab die ganze Nacht in den Schuhen gesessen."
     },
     {
       "to": "villager:pearl-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Für Pearls Hund fallen beim Wickeln immer ein paar missratene Knäuel ab. Wenn ihr alle gelingen, macht sie ihm extra eins, das auseinanderfällt."
+      "note": "Für Pearls Hund fallen beim Wickeln immer ein paar missratene Knäuel ab. Wenn ihr alle gelingen, macht sie ihm extra eins, das auseinanderfällt.",
+      "said": "Der Hund von meiner Kleinen {Name} kriegt die Knäuel, die mir missraten. Und wenn heut alle halten, wickel ich ihm zum Schluss noch eins ganz locker.",
+      "mourn": "Für den Hund von {Name} hab ich die Wolle extra lose aufgewickelt. Meine Kleine hat so schön gelacht, wenn ihm der Faden hinten zum Maul rausging."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Das Kostgeld geht durch die Badestube. Mercy kennt beide Anschriften und soll die eine heute noch ändern lassen."
+      "note": "Das Kostgeld geht durch die Badestube. Mercy kennt beide Anschriften und soll die eine heute noch ändern lassen.",
+      "said": "Mit {Name} hab ich zwei Anschriften zu besprechen. Ach, die eine stimmt noch, bei der andern wär mir lieb, sie stimmte heut schon nicht mehr."
     }
   ],
   "heartpieces": [

@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:temperance-sherratt",
-      "why": "Hat Mutter beim Zeichnen der beiden Wege so fest auf den Bleistift beißen sehen, dass sie ihr den letzten Strich selber eingezeichnet hat. Bei der Wache würde sie die ganze Zeichnung für ihre Schularbeit ausgeben."
+      "why": "Hat Mutter beim Zeichnen der beiden Wege so fest auf den Bleistift beißen sehen, dass sie ihr den letzten Strich selber eingezeichnet hat. Bei der Wache würde sie die ganze Zeichnung für ihre Schularbeit ausgeben.",
+      "said": "{Name} war’s nicht, warm wird’s erst, wenn die Reihe an mich kommt!"
     }
   ],
   "bonds": [
@@ -107,31 +108,41 @@
       "to": "villager:william-sherratt",
       "kind": "family",
       "strength": 4,
-      "note": "Opa hat ihr aus einem Astloch zwei Ringe gesägt. Einen hat sie ihm blau angemalt. Den andern hält sie beim Gießen vors Auge, damit sie nur eine Blüte auf einmal sieht."
+      "note": "Opa hat ihr aus einem Astloch zwei Ringe gesägt. Einen hat sie ihm blau angemalt. Den andern hält sie beim Gießen vors Auge, damit sie nur eine Blüte auf einmal sieht.",
+      "said": "Wie viele Ringe sägt mein Opa {Name} aus einem Astloch? Zwei, den blauen hat er, durch den andern guck ich beim Gießen immer bloß eine Rose an.",
+      "mourn": "Opa {Name} hat mir aus einem Astloch zwei Ringe gesägt. Ich guck durch meinen, bis ich was Blaues seh, dann halt ich die Hand so, als würd ich seinen auch noch kriegen."
     },
     {
       "to": "villager:uriah-sherratt",
       "kind": "family",
       "strength": 4,
-      "note": "Vater lässt das Pferd für sie rückwärts gehen. Wenn sie auf dem Kutschbock steht, kommt der ganze Friedhof auf sie zu."
+      "note": "Vater lässt das Pferd für sie rückwärts gehen. Wenn sie auf dem Kutschbock steht, kommt der ganze Friedhof auf sie zu.",
+      "said": "Wenn Vater {Name} mich auf dem Kutschbock stehen lässt und die Zügel ganz kurz nimmt, kommt das ganze Tor auf mich zu. Wer geht da wohl rückwärts?",
+      "mourn": "Vater {Name} hat das Pferd für mich rückwärts gehen lassen, da kam der ganze Friedhof auf uns zu. Ich würd’s noch mal machen, wenn er mir dann auch entgegenkäm."
     },
     {
       "to": "villager:temperance-sherratt",
       "kind": "family",
       "strength": 5,
-      "note": "Bei Mutter darf sie die Kränze für Leute, die keiner besucht, selber binden. Das schönste Band kommt nach hinten, wo bloß der Tote es sieht."
+      "note": "Bei Mutter darf sie die Kränze für Leute, die keiner besucht, selber binden. Das schönste Band kommt nach hinten, wo bloß der Tote es sieht.",
+      "said": "Bei meiner Mutter {Name} darf ich die Kränze für die Leute ohne Besuch selber binden. Wo wohl das schönste Band sitzt, wenn’s von vorn keiner sieht?",
+      "mourn": "Mutter {Name} hat mich die schönsten Bänder hinten an die Kränze binden lassen. Bei ihrem sind’s zwei, eins vorn, falls sie doch von der andern Seite guckt."
     },
     {
       "to": "villager:seth-sherratt",
       "kind": "family",
       "strength": 4,
-      "note": "Onkel Seth hat sie gefragt, ob der Weg an die frische Luft blau sein kann. Sie hat ihm die Pfeile mit dem schönsten Stück Kreide gemalt."
+      "note": "Onkel Seth hat sie gefragt, ob der Weg an die frische Luft blau sein kann. Sie hat ihm die Pfeile mit dem schönsten Stück Kreide gemalt.",
+      "said": "Onkel {Name} hat mich gefragt, welche Farbe der Weg zur frischen Luft hat. Hellblau, das beste Stück Kreide ist für seine Pfeile draufgegangen!",
+      "mourn": "Für Onkel {Name} hab ich hellblaue Pfeile an die Wand gemalt, immer zum Hof hinaus. Heut hab ich einen umgedreht, vielleicht braucht er den Rückweg."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Gall hat ihr nach der ersten Rose eine Schale Kirschen hingestellt. Als sie die leere Schale abholte, hat Winnie die Wirtin zum ersten Mal singen hören."
+      "note": "Gall hat ihr nach der ersten Rose eine Schale Kirschen hingestellt. Als sie die leere Schale abholte, hat Winnie die Wirtin zum ersten Mal singen hören.",
+      "said": "Was ich von {Name} für die erste Rose gekriegt hab? Eine Schale Kirschen und beim Abholen von der leeren Schale noch ein Lied, ich wusste gar nicht, dass die singen kann!",
+      "mourn": "Als {Name} die Schale von den Kirschen abholte, die sie mir für die erste Rose geschenkt hatte, hat sie gesungen. Wie viele Kerne ich aufgehoben hab, errät keiner, für jeden Ton einen."
     }
   ],
   "heartpieces": [

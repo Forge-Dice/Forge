@@ -119,7 +119,8 @@
   "protects": [
     {
       "who": "villager:patience-melling",
-      "why": "Mutter hat damals den Stall gefegt, bis nichts Rotes mehr drin lag. Er hat ihr beim Auswaschen des Besens versprochen, dass beim nächsten Mal sein eigener Name dran ist."
+      "why": "Mutter hat damals den Stall gefegt, bis nichts Rotes mehr drin lag. Er hat ihr beim Auswaschen des Besens versprochen, dass beim nächsten Mal sein eigener Name dran ist.",
+      "said": "Die Herren streichen {Name} aus dem Verzeichnis, für die Frau steh ich persönlich ein. Wer dagegen ist, hebt das linke Horn, sonst ist die Sache erledigt!"
     }
   ],
   "bonds": [
@@ -127,25 +128,32 @@
       "to": "villager:patience-melling",
       "kind": "family",
       "strength": 5,
-      "note": "Die Mutter stellt ihm für die Sitzungen eine Schüssel kaltes Wasser hin. Eigentlich will sie, dass er der eigenen Nase nicht mehr traut."
+      "note": "Die Mutter stellt ihm für die Sitzungen eine Schüssel kaltes Wasser hin. Eigentlich will sie, dass er der eigenen Nase nicht mehr traut.",
+      "said": "Zur Sitzung stellt mir meine Mutter {Name} eine Schüssel kaltes Wasser hin. Die Herren haben wohl gemeint, ich riech sie nicht mehr, wenn ich erst die Nase drin hab.",
+      "mourn": "Meine Mutter {Name} hat mir bei Gericht immer die Schüssel hingestellt. Am kalten Wasser seh ich, wenn sie wieder geht, da zittern die Herren alle zwölf drin."
     },
     {
       "to": "villager:nicholas-melling",
       "kind": "family",
       "strength": 4,
-      "note": "Legt seinem Sohn für den Nebenbuhler jeden Morgen ein Kalbsherz beiseite. Je dünner Nicholas die Scheiben schneidet, desto größer wählt er das nächste Herz aus."
+      "note": "Legt seinem Sohn für den Nebenbuhler jeden Morgen ein Kalbsherz beiseite. Je dünner Nicholas die Scheiben schneidet, desto größer wählt er das nächste Herz aus.",
+      "said": "Bei uns kommt für meinen Sohn {Name} jeden Morgen ein Kalbsherz auf den Tisch, das zerschneidet er für seinen Nebenbuhler. Je dünner die Scheiben, desto größer wähl ich das nächste.",
+      "mourn": "Mein Sohn {Name} hat das Kalbsherz für seinen Nebenbuhler so dünn geschnitten, dass man durchgucken konnte. Ich seh ihn noch durch die letzte Scheibe, mit dem Messer in der Hand."
     },
     {
       "to": "villager:john-ibbot",
       "kind": "owed",
       "strength": 3,
-      "note": "John bekam einen Ochsen auf Borg. Dafür schuldet er Reginald noch vier Nächte Kühlung für die Geschworenen. Die erste verlangt Reginald seit Wochen."
+      "note": "John bekam einen Ochsen auf Borg. Dafür schuldet er Reginald noch vier Nächte Kühlung für die Geschworenen. Die erste verlangt Reginald seit Wochen.",
+      "said": "Vier Nächte Kühlung schuldet mir {Name} für den Ochsen, den er auf Borg hat. Die Herren warten seit Wochen auf die erste und einem riecht man’s schon an!",
+      "mourn": "Für den Ochsen schuldete mir {Name} vier Nächte Kühlung für die Herren. Heut klappern sie alle mit den Zähnen und ich sitz da und schwitz."
     },
     {
       "to": "villager:sarah-sturges",
       "kind": "complicity",
       "strength": 4,
-      "note": "Für zwölf Quittungen strich er die Schulden der Frauen im Armenhaus. Sarah weiß, wie viel Fleisch bei ihm blieb. Er weiß, wie viele von den Frauen eigentlich tot sein müssten."
+      "note": "Für zwölf Quittungen strich er die Schulden der Frauen im Armenhaus. Sarah weiß, wie viel Fleisch bei ihm blieb. Er weiß, wie viele von den Frauen eigentlich tot sein müssten.",
+      "said": "Zwölf Quittungen hab ich von {Name}, genau eine für jeden der Herren hier. Was auf ihrer Liste durchgestrichen ist, kommt bei mir auch nicht mehr auf die Waage."
     }
   ],
   "heartpieces": [

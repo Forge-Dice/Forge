@@ -105,7 +105,8 @@
   "protects": [
     {
       "who": "villager:simon-upton",
-      "why": "Sein Sohn gab bei der letzten Suche vom Turm aus an, der vermisste Ratsherr sei auf dem Heimweg. Dabei hat es unter der Bank noch geklopft."
+      "why": "Sein Sohn gab bei der letzten Suche vom Turm aus an, der vermisste Ratsherr sei auf dem Heimweg. Dabei hat es unter der Bank noch geklopft.",
+      "said": "Wer {Name} verdächtigt, geht jetzt auf die Knie und bittet um Verzeihung. Bei ihm, dann beim Herrgott, in der Reihenfolge!"
     }
   ],
   "bonds": [
@@ -113,37 +114,47 @@
       "to": "villager:sylvia-upton",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Tochter spielt an Mutters Todestag das Lied von der ersten gemeinsamen Ausfahrt. Dann setzt er sich mitten in der Arbeit hin."
+      "note": "Seine Tochter spielt an Mutters Todestag das Lied von der ersten gemeinsamen Ausfahrt. Dann setzt er sich mitten in der Arbeit hin.",
+      "said": "Wenn meine Tochter {Name} mir das Lied von der ersten Ausfahrt mit ihrer Mutter spielt, lass ich die Arbeit stehn. Dann setz ich mich hin und wenn ich mitten in der Kollekte bin!",
+      "mourn": "Wenn meine Tochter {Name} das leiseste Register zog, hab ich mich mitten in der Arbeit hingesetzt. An die Orgel darf jetzt jeder Trottel, aber das eine Lied lässt er mir in Ruh!"
     },
     {
       "to": "villager:simon-upton",
       "kind": "family",
       "strength": 5,
-      "note": "Dem Sohn hört er an einem einzigen Schlag an, ob er Kummer hat. An solchen Abenden trägt er die Suppe den ganzen Turm hinauf."
+      "note": "Dem Sohn hört er an einem einzigen Schlag an, ob er Kummer hat. An solchen Abenden trägt er die Suppe den ganzen Turm hinauf.",
+      "said": "Ein Schlag von meinem Sohn {Name} und ich weiß, ob er Kummer hat. Dann Deckel auf die Suppe und rauf damit bis unter die Glocke!",
+      "mourn": "Wenn die Glocke von meinem Sohn {Name} nach Kummer klang, hab ich ihm die Suppe raufgetragen. Heut bin ich mit vollem Topf wieder runter, jetzt soll mir keiner kommen und betteln!"
     },
     {
       "to": "villager:sophy-upton",
       "kind": "family",
       "strength": 5,
-      "note": "Die Enkelin darf für jeden erteilten Segen einen Strich am Türrahmen machen. Ihre eigene Größe misst sie vom letzten Segen an."
+      "note": "Die Enkelin darf für jeden erteilten Segen einen Strich am Türrahmen machen. Ihre eigene Größe misst sie vom letzten Segen an.",
+      "said": "Für jeden Segen darf meine Enkelin {Name} einen Strich an den Türrahmen machen. Vom letzten an misst sie, wie viel sie gewachsen ist, Schuhe aus dabei!",
+      "mourn": "Meine Enkelin {Name} hat sich am Türrahmen vom letzten Segen an gemessen. Die nächsten Striche kommen auf die andere Seite, wer mir über den letzten malt, kann draußen beten!"
     },
     {
       "to": "villager:william-sherratt",
       "kind": "owes",
       "strength": 4,
-      "note": "Schuldet dem Sargtischler noch zwei freie Durchgänge für die Sägearbeit unter der Bank. Der nächste gilt auch für einen Begleiter."
+      "note": "Schuldet dem Sargtischler noch zwei freie Durchgänge für die Sägearbeit unter der Bank. Der nächste gilt auch für einen Begleiter.",
+      "said": "{Name} darf für seine Sägearbeit zweimal umsonst durch die Klappe, beim nächsten Mal sogar zu zweit. Eine kleine Gabe an der Pforte wäre dem Herrn Begleiter natürlich freigestellt.",
+      "mourn": "Zwei freie Gänge war ich {Name} für die Klappe unter der Bank noch schuldig. Jetzt klemmt das verdammte Ding und er hat mir lebenslang fürs Scharnier gebürgt!"
     },
     {
       "to": "villager:horace-harbottle",
       "kind": "complicity",
       "strength": 3,
-      "note": "Der alte Töpfer lieferte die Schweigeschüsseln vors Tor. Beide haben beim Auspacken den Sprung an der Schnaupe des Krugs noch einmal verglichen."
+      "note": "Der alte Töpfer lieferte die Schweigeschüsseln vors Tor. Beide haben beim Auspacken den Sprung an der Schnaupe des Krugs noch einmal verglichen.",
+      "said": "Was ich mit {Name} zu bereden hab, passt auf den Rand von einer seiner Schüsseln!"
     },
     {
       "to": "villager:selma-whitcombe",
       "kind": "feud",
       "strength": 5,
-      "note": "Sie hat den Ratsherrn unten um Luft bitten hören. Wenn sie ihn zur Wache schleppt, verliert er das Haus. Er hat ihr schon den Platz in der Gruft gezeigt, den er ihr dafür freihält."
+      "note": "Sie hat den Ratsherrn unten um Luft bitten hören. Wenn sie ihn zur Wache schleppt, verliert er das Haus. Er hat ihr schon den Platz in der Gruft gezeigt, den er ihr dafür freihält.",
+      "said": "{Name} soll das Maul halten mit dem, was sie unter der Bank gehört hat. Einen Platz weiter unten hab ich ihr schon gezeigt!"
     }
   ],
   "heartpieces": [

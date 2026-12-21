@@ -100,7 +100,8 @@
   "protects": [
     {
       "who": "villager:nell-bunce",
-      "why": "Nell hat beim Erntedank den Balg bis zum letzten Ton getreten. Sie hätte die ganze Sache mit einem Schritt verderben können."
+      "why": "Nell hat beim Erntedank den Balg bis zum letzten Ton getreten. Sie hätte die ganze Sache mit einem Schritt verderben können.",
+      "said": "Wer an {Name} was auszusetzen hat, darf sich morgen früh beim ersten Ton vor die größte Pfeife stellen!"
     }
   ],
   "bonds": [
@@ -108,31 +109,39 @@
       "to": "villager:theophilus-upton",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Vater hat ihr als Kind die Pedale mit Holzklötzen erhöht. Das leiseste Register zieht sie noch heute nur für ihn."
+      "note": "Ihr Vater hat ihr als Kind die Pedale mit Holzklötzen erhöht. Das leiseste Register zieht sie noch heute nur für ihn.",
+      "said": "Das leiseste Register zieh ich nur für Vater {Name}, der hat mir als Kind die Pedale mit Holzklötzen erhöht. So weit runter reichten die Beine noch nicht, die Wünsche schon.",
+      "mourn": "Vater {Name} hat mir Holz unter die Füße gelegt, damit ich an die Pedale kam. Heut könnt ich das leiseste Register für gutes Geld ziehen und bring’s nicht übers Herz."
     },
     {
       "to": "villager:simon-upton",
       "kind": "family",
       "strength": 4,
-      "note": "Ihrem Bruder spielt sie unten in der Kirche das Abendlied an. Den letzten Ton überlässt sie der Glocke, auch wenn sie dafür eine Weile warten muss."
+      "note": "Ihrem Bruder spielt sie unten in der Kirche das Abendlied an. Den letzten Ton überlässt sie der Glocke, auch wenn sie dafür eine Weile warten muss.",
+      "said": "Beim Abendlied lass ich meinem Bruder {Name} den schönsten Ton von allen, den letzten. Manchmal wart ich eine halbe Ewigkeit, bis er mit der Glocke dran ist, die berechn ich ihm nicht.",
+      "mourn": "Meinem Bruder {Name} hab ich beim Abendlied den letzten Ton überlassen. Ich hab heut alles noch einmal von vorn gespielt, damit ich ein bisschen länger auf seine Glocke warten kann."
     },
     {
       "to": "villager:sophy-upton",
       "kind": "family",
       "strength": 5,
-      "note": "Ihre Tochter darf am Harmonium jede zweite Taste übernehmen. Zu zweit spielen sie die Stücke, die Sylvia allein zu traurig sind."
+      "note": "Ihre Tochter darf am Harmonium jede zweite Taste übernehmen. Zu zweit spielen sie die Stücke, die Sylvia allein zu traurig sind.",
+      "said": "Von den traurigen Stücken nimmt mir meine Tochter {Name} am Harmonium jede zweite Taste ab. Mit der halben Traurigkeit kommen wir beide aus.",
+      "mourn": "Bei den traurigen Stücken hat {Name} jede zweite Taste gespielt. Seit mir meine Tochter fehlt, merk ich erst, wie lang es von einer Taste bis zur übernächsten dauert."
     },
     {
       "to": "villager:cyril-enderby",
       "kind": "complicity",
       "strength": 5,
-      "note": "Enderby nahm die Locke in einem leeren Döschen für Pomade entgegen. Den Einsatz für den linken Fuß hat sie ihm auf der Ladentheke vorgespielt."
+      "note": "Enderby nahm die Locke in einem leeren Döschen für Pomade entgegen. Den Einsatz für den linken Fuß hat sie ihm auf der Ladentheke vorgespielt.",
+      "said": "{Name} und ich brauchen keine Noten, die leere Pomadendose auf dem Ladentisch genügt. Die kleine Delle im Deckel ist von meiner Zugabe."
     },
     {
       "to": "villager:septimus-pettifer",
       "kind": "complicity",
       "strength": 3,
-      "note": "Der Leichenbitter streicht ihr auf der Gästeliste an, vor wem der Choral verstummen soll. Für den richtigen Einsatz steht er jedes Mal auf."
+      "note": "Der Leichenbitter streicht ihr auf der Gästeliste an, vor wem der Choral verstummen soll. Für den richtigen Einsatz steht er jedes Mal auf.",
+      "said": "Wenn {Name} sich beim Choral rührt, hab ich nur Augen für ihn. Was ich auf der Orgel kann, hört man manchmal am besten, wenn ich beide Hände wegnehm."
     }
   ],
   "heartpieces": [

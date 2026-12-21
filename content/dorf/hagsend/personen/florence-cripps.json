@@ -101,7 +101,8 @@
   "protects": [
     {
       "who": "villager:ada-ackroyd",
-      "why": "Sie kennt Adas Angst vor der Post aus London. Ein Teil der bösen Briefe ging schon durch ihre eigenen Hände."
+      "why": "Sie kennt Adas Angst vor der Post aus London. Ein Teil der bösen Briefe ging schon durch ihre eigenen Hände.",
+      "said": "Bei {Name} ist „verdächtig“ zu streichen und durch „unbescholten“ zu ersetzen, mit meiner Unterschrift."
     }
   ],
   "bonds": [
@@ -109,13 +110,17 @@
       "to": "villager:elijah-cripps",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Bruder bringt Klarglas fürs Lesen der feinen Druckzeilen und nimmt die roten Reste wieder mit."
+      "note": "Ihr Bruder bringt Klarglas fürs Lesen der feinen Druckzeilen und nimmt die roten Reste wieder mit.",
+      "said": "Mein Bruder {Name} bringt mir Leseglas, genauer gesagt Klarglas für die feinen Zeilen. Die roten Reste nimmt er mit.",
+      "mourn": "Das Klarglas von meinem Bruder {Name} reichte für die feinste Schrift. Die roten Reste liegen noch hier, Rückgabe gestrichen."
     },
     {
       "to": "villager:charles-cripps",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Bruder kann Mutters Namen aus dem Kopf malen. Die Endstation schreibt sie ihm immer noch falsch vor."
+      "note": "Ihr Bruder kann Mutters Namen aus dem Kopf malen. Die Endstation schreibt sie ihm immer noch falsch vor.",
+      "said": "Mutters Namen schreibt mein Bruder {Name} auswendig, die Endstation schreibt er bei mir ab. Ein Druckfehler bleibt stehen.",
+      "mourn": "{Name} malte Mutters Namen ohne Vorlage, nur die Endstation schrieb ich meinem Bruder vor. Die hätte ich ihm ein einziges Mal richtig schreiben können."
     }
   ],
   "heartpieces": [

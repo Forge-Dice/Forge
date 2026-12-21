@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:georgina-grimshaw",
-      "why": "Sie zahlte das erste Glas aus eigener Tasche, als der Müller die Sperre am Teich verkündete. Seither geht ihm die Kehle beim Flüstern nicht mehr zu."
+      "why": "Sie zahlte das erste Glas aus eigener Tasche, als der Müller die Sperre am Teich verkündete. Seither geht ihm die Kehle beim Flüstern nicht mehr zu.",
+      "said": "Frei weg, für {Name} halt ich den Kopf hin! Von hier bis zur Wache sind’s drei Dächer, das hören die schon."
     }
   ],
   "bonds": [
@@ -107,19 +108,23 @@
       "to": "villager:georgina-grimshaw",
       "kind": "complicity",
       "strength": 5,
-      "note": "Am Ofenrohr heißt viermal Husten vier Asse. Auf dem Dach hat er noch nie herausgefunden, warum der Müller gerade dann aufhört."
+      "note": "Am Ofenrohr heißt viermal Husten vier Asse. Auf dem Dach hat er noch nie herausgefunden, warum der Müller gerade dann aufhört.",
+      "said": "Wenn ich oben im Reet huste, zählt {Name} unten am Ofen mit."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "feud",
       "strength": 3,
-      "note": "Gall lässt ihm sein Bier durch die Rinne bringen, aber den Stuhl, auf dem er früher saß, hat sie der Ente verkauft."
+      "note": "Gall lässt ihm sein Bier durch die Rinne bringen, aber den Stuhl, auf dem er früher saß, hat sie der Ente verkauft.",
+      "said": "{Name} reicht mir das Bier durch die Rinne, aber meinen Stuhl hat sie einer Ente verkauft. Einer Ente, verdammt!"
     },
     {
       "to": "villager:gertrude-lunt",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Frau ließ ihn beide Dächer neu machen. Die undichte Stelle überm Bett hat sie zuerst mit ihrem guten Rock gestopft."
+      "note": "Seine Frau ließ ihn beide Dächer neu machen. Die undichte Stelle überm Bett hat sie zuerst mit ihrem guten Rock gestopft.",
+      "said": "Beide Dächer hat mir meine Frau {Name} zum Neudecken aufgebrummt. Den ersten Regen überm Bett hat sie noch mit dem guten Rock aufgefangen.",
+      "mourn": "{Name} hat das Loch überm Bett mit ihrem guten Rock gestopft, bis ich beide Dächer neu gedeckt hatte. Jetzt ist alles dicht und der Rock meiner Frau hängt da noch!"
     }
   ],
   "heartpieces": [

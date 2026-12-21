@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:eliza-eldred",
-      "why": "Eliza hat beim Abholen aus der Werkstatt kein Wort gesagt. Sie stellte sein Gesellenstück neben die gute Uhr."
+      "why": "Eliza hat beim Abholen aus der Werkstatt kein Wort gesagt. Sie stellte sein Gesellenstück neben die gute Uhr.",
+      "said": "Wir stehen alle dafür ein, dass {Name} unschuldig ist. Und wenn sich keiner traut, geh ich eben allein zum Wachtmeister."
     }
   ],
   "bonds": [
@@ -106,43 +107,56 @@
       "to": "villager:eliza-eldred",
       "kind": "complicity",
       "strength": 4,
-      "note": "Er schrieb die Forderungen, sie druckte sie. Am unteren Rand ließen sie Platz für den Widerspruch des Großvaters."
+      "note": "Er schrieb die Forderungen, sie druckte sie. Am unteren Rand ließen sie Platz für den Widerspruch des Großvaters.",
+      "said": "Wir wollen alle aufs Blatt von {Name}, aber den letzten Zoll unten hab ich mir ausbedungen. Da redet genau einer, und der hält sich kurz!"
     },
     {
       "to": "villager:gideon-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Will den Großvater beim nächsten Ausstand vorn sehen und hat die größte Sode nach ihm benannt."
+      "note": "Will den Großvater beim nächsten Ausstand vorn sehen und hat die größte Sode nach ihm benannt.",
+      "said": "Beim nächsten Ausstand wollen wir meinen Großvater {Name} ganz vorn haben. Die größte Torfsode heißt schon nach ihm, dafür hab ich gesorgt.",
+      "mourn": "Die größte Sode hatte ich nach Großvater {Name} benannt, beim nächsten Ausstand sollte er uns anführen. Jetzt wollen sie das Ding verheizen, da stell ich mich selber vors Feuer!"
     },
     {
       "to": "villager:harriet-gawber",
       "kind": "family",
       "strength": 3,
-      "note": "Von Großmutter weiß er, wie man beim Vorlesen alle mitkriegt, auch die ganz hinten."
+      "note": "Von Großmutter weiß er, wie man beim Vorlesen alle mitkriegt, auch die ganz hinten.",
+      "said": "Alle hören zu, wenn Großmutter {Name} vorliest. Wie man sogar den Letzten hinten im Saal kriegt, hat sie mir ganz allein gezeigt!",
+      "mourn": "Großmutter {Name} hat mir beim Vorlesen immer einen ganz hinten zum Anschauen ausgesucht. Jetzt schau ich bis an die Tür und seh nur die Gesichter, die ich nicht such."
     },
     {
       "to": "villager:lettice-gawber",
       "kind": "family",
       "strength": 2,
-      "note": "Legt der Tante beim Streik die Namen der Leute vor, die noch Arbeit bei der Mühle kriegen. Sie liest immer nur die erste Zeile."
+      "note": "Legt der Tante beim Streik die Namen der Leute vor, die noch Arbeit bei der Mühle kriegen. Sie liest immer nur die erste Zeile.",
+      "said": "Wir legen meiner Tante {Name} die Liste vor, wer trotz Streik bei der Mühle arbeitet. Bloß die erste Zeile liest sie, die andern muss ich ihr hinterherrufen.",
+      "mourn": "Meiner Tante {Name} hab ich die Namen von der Mühle vorgelegt und weiter als bis zum ersten kam sie nie. Diesmal hätte ich meinen eigenen ganz oben hingeschrieben!"
     },
     {
       "to": "villager:henry-gawber",
       "kind": "family",
       "strength": 2,
-      "note": "Onkel Henry hat ihm erklärt, wie eine nasse Stimme in der Mühle mehr wiegt. James schreibt jedes Wort auf."
+      "note": "Onkel Henry hat ihm erklärt, wie eine nasse Stimme in der Mühle mehr wiegt. James schreibt jedes Wort auf.",
+      "said": "Wir haben alle eine Stimme, aber Onkel {Name} sagt, in der Mühle wiegt eine nasse mehr. Ich schreib mir das auf, Wort für Wort.",
+      "mourn": "Von Onkel {Name} hab ich gelernt, was eine nasse Stimme in der Mühle wiegt. Steht alles noch da, und jetzt soll ich den nächsten Satz selber fertig schreiben."
     },
     {
       "to": "villager:kezia-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Mutter hat seinen ersten Aufruf gelesen, bevor er ihn hinausgetragen hat. Die leisen Stellen hat sie alle gestrichen."
+      "note": "Mutter hat seinen ersten Aufruf gelesen, bevor er ihn hinausgetragen hat. Die leisen Stellen hat sie alle gestrichen.",
+      "said": "Meinen ersten Aufruf hat Mutter {Name} gelesen, bevor wir damit vors Stichhaus sind. Jede leise Stelle hat sie mir gestrichen, jede einzelne!",
+      "mourn": "Mutter {Name} hat mir das Leise aus dem ersten Aufruf gestrichen. Ich hab’s heut rausgebrüllt, bis alle vor die Tür kamen, alle bis auf sie."
     },
     {
       "to": "villager:ivy-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Hat seiner kleinen Schwester die flachste Sode für ihren Briefkasten ausgehöhlt."
+      "note": "Hat seiner kleinen Schwester die flachste Sode für ihren Briefkasten ausgehöhlt.",
+      "said": "Die flachste Sode kriegt meine kleine Schwester {Name}, einstimmig. Aushöhlen für ihren Briefkasten muss ich sie allein.",
+      "mourn": "Wir haben meiner kleinen Schwester {Name} die flachste Sode als Briefkasten hingestellt. Ich hab sie ausgehöhlt und ich sag, auch wenn keiner mehr schreibt, die bleibt da!"
     }
   ],
   "heartpieces": [

@@ -110,7 +110,8 @@
   "protects": [
     {
       "who": "villager:warren-woolgar",
-      "why": "Ihr Sohn hat mit der Wahrheit über den Hof seinen Vater und seine Schwester verschont. Für die verdorbene Lohe auf dem Friedhof hat Victoria ihren Namen schon unter einen Fuhrzettel gesetzt."
+      "why": "Ihr Sohn hat mit der Wahrheit über den Hof seinen Vater und seine Schwester verschont. Für die verdorbene Lohe auf dem Friedhof hat Victoria ihren Namen schon unter einen Fuhrzettel gesetzt.",
+      "said": "Von {Name} stammt an der ganzen Arbeit kein einziger Stich, das sind alles meine!"
     }
   ],
   "bonds": [
@@ -118,31 +119,40 @@
       "to": "villager:wilfred-woolgar",
       "kind": "family",
       "strength": 4,
-      "note": "Den Mann hat sie bei der ersten Anprobe gebeten, er solle doch seinen Freund mitbringen. Heute stellt sie nur für ihn einen Stuhl hin."
+      "note": "Den Mann hat sie bei der ersten Anprobe gebeten, er solle doch seinen Freund mitbringen. Heute stellt sie nur für ihn einen Stuhl hin.",
+      "said": "Bei der ersten Anprobe hab ich {Name} gebeten, er soll mir seinen Freund mitbringen. Heute kriegt bloß mein Mann den Stuhl, alle andern bleiben stehn!",
+      "mourn": "Meinem Mann {Name} hab ich als Einzigem einen Stuhl zur Anprobe hingestellt. Jetzt stehn seine Schuhe drauf, damit mir keiner auf den Gedanken kommt, sich hinzusetzen!"
     },
     {
       "to": "villager:warren-woolgar",
       "kind": "family",
       "strength": 5,
-      "note": "Der Sohn hat ihr nach dem Tod des Händlers die Arbeitsschürze aus der Hand genommen. Als sie sie wiederkriegte, hatte er die Tasche mit dem fremden Zeichen abgetrennt."
+      "note": "Der Sohn hat ihr nach dem Tod des Händlers die Arbeitsschürze aus der Hand genommen. Als sie sie wiederkriegte, hatte er die Tasche mit dem fremden Zeichen abgetrennt.",
+      "said": "Mein Sohn {Name} nimmt mir sogar die Arbeitsschürze aus der Hand, wenn’s sein muss. Beim letzten Mal hat eine Tasche gefehlt, dafür saß der Rest wie angegossen.",
+      "mourn": "{Name} hat mir damals die Tasche mit dem fremden Zeichen von der Schürze getrennt. Ich greif immer noch ins Leere und will meinen Sohn anbrüllen, er soll sie wieder annähen!"
     },
     {
       "to": "villager:suzanna-woolgar",
       "kind": "family",
       "strength": 4,
-      "note": "Ihrer Tochter hat sie den Tisch dicht ans Licht gerückt. Wenn der Armenrat kommt, setzt sie sich mit dem Rücken zur Tür davor."
+      "note": "Ihrer Tochter hat sie den Tisch dicht ans Licht gerückt. Wenn der Armenrat kommt, setzt sie sich mit dem Rücken zur Tür davor.",
+      "said": "Meine Tochter {Name} näht am Fenster, den Tisch hab ich ihr selber hingerückt. Wenn der Armenrat kommt, kriegen die Herren meinen Rücken zu sehen, der ist breit genug.",
+      "mourn": "Für {Name} hab ich den Arbeitstisch ins Licht gerückt und mich mit dem Rücken zur Tür davor gesetzt. Jetzt fällt die ganze Sonne drauf und meine Tochter hat nichts davon!"
     },
     {
       "to": "villager:hannah-jopling",
       "kind": "complicity",
       "strength": 3,
-      "note": "Hannah sagt ihr, wie lange die Schuhe ausbleiben sollen. Victoria schreibt den richtigen Namen unter den rechten Absatz, damit jeder wieder im eigenen Paar nach Hause kommt."
+      "note": "Hannah sagt ihr, wie lange die Schuhe ausbleiben sollen. Victoria schreibt den richtigen Namen unter den rechten Absatz, damit jeder wieder im eigenen Paar nach Hause kommt.",
+      "said": "{Name} sagt mir, wann die Schuhe wieder auf die Straße dürfen. Den Namen schreib ich untern rechten Absatz, damit mir ja keiner mit fremden Füßen heimläuft."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Mercy hat ihr vor dem ersten Löffel den Platz neben sich freigemacht. Victoria hat es bisher jedes Mal geschafft, ihr dabei in die Augen zu sehen."
+      "note": "Mercy hat ihr vor dem ersten Löffel den Platz neben sich freigemacht. Victoria hat es bisher jedes Mal geschafft, ihr dabei in die Augen zu sehen.",
+      "said": "Am Suppentisch macht mir {Name} neben sich Platz, noch eh sie den ersten Löffel nimmt. Ich seh ihr dabei in die Augen, bisher jedes Mal.",
+      "mourn": "{Name} hat mich gleich beim ersten Teller Suppe neben sich sitzen lassen. Heut hab ich mich auf ihren Platz gesetzt, sonst müsst ich die ganze Zeit zu ihr rüberschauen."
     }
   ],
   "heartpieces": [

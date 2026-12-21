@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:miles-prowse",
-      "why": "Miles trug ihr in der Prüfungswoche das Essen aufs Gerüst und blieb beim ersten Lauf unter dem Rad stehen, als wollte er es im Notfall auffangen."
+      "why": "Miles trug ihr in der Prüfungswoche das Essen aufs Gerüst und blieb beim ersten Lauf unter dem Rad stehen, als wollte er es im Notfall auffangen.",
+      "said": "Falsch angesetzt, was hier nicht taugt, hab ich ganz allein verbockt und {Name} ist aus dem Schneider."
     }
   ],
   "bonds": [
@@ -107,25 +108,32 @@
       "to": "villager:michael-parslow",
       "kind": "family",
       "strength": 4,
-      "note": "Der Bruder stand früher auf einer Kiste, um über die Werkbank zu sehen. Wenn er heute vom Rad redet, schiebt sie ihm die Kiste mit dem Fuß hin."
+      "note": "Der Bruder stand früher auf einer Kiste, um über die Werkbank zu sehen. Wenn er heute vom Rad redet, schiebt sie ihm die Kiste mit dem Fuß hin.",
+      "said": "Sobald mein Bruder {Name} vom Rad anfängt, schieb ich ihm mit dem Fuß die Kiste hin. Ohne die hat er früher nicht mal über die Werkbank gesehen.",
+      "mourn": "{Name} musste sich auf eine Kiste stellen, um über die Werkbank zu sehen. Ich tret das Ding immer noch vor, wenn einer so gescheit daherredet wie mein Bruder."
     },
     {
       "to": "villager:miles-prowse",
       "kind": "complicity",
       "strength": 5,
-      "note": "Sie macht auf, er bringt die Säcke vom Torffeld. Wenn er die Säcke wieder hinunterträgt, gibt sie ihm ihre saubere Schürze. Seine klopft sie erst aus, wenn die Frühschicht da ist."
+      "note": "Sie macht auf, er bringt die Säcke vom Torffeld. Wenn er die Säcke wieder hinunterträgt, gibt sie ihm ihre saubere Schürze. Seine klopft sie erst aus, wenn die Frühschicht da ist.",
+      "said": "Bei {Name} sitzt meine Schürze schief, seine hängt bei mir im Radhaus. Ausgeklopft wird erst zur Frühschicht, so haben wir’s abgemacht."
     },
     {
       "to": "villager:michael-parslow",
       "kind": "owed",
       "strength": 5,
-      "note": "Hat Michael die Anzahlung für die eigene Werkstatt anvertraut. Er schuldet ihr das Geld, seit er den Meisterbrief in der Hand hat."
+      "note": "Hat Michael die Anzahlung für die eigene Werkstatt anvertraut. Er schuldet ihr das Geld, seit er den Meisterbrief in der Hand hat.",
+      "said": "Seit {Name} seinen Meisterbrief hat, schuldet er mir die Anzahlung für meine Werkstatt. Die hab ich ihm in die Hand gezählt, auf den Penny genau!",
+      "mourn": "Die Anzahlung für meine Werkstatt hab ich {Name} anvertraut und nie wiedergekriegt. Sein verfluchter Meisterbrief reicht nicht mal zum Abdichten von einem Fenster."
     },
     {
       "to": "villager:daniel-eldred",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Der Heizer macht ihr vor der Nachtschicht den Tee. Er ist der Einzige in der Mühle, der sie schon vor den Prüfern Meisterin nannte."
+      "note": "Der Heizer macht ihr vor der Nachtschicht den Tee. Er ist der Einzige in der Mühle, der sie schon vor den Prüfern Meisterin nannte.",
+      "said": "Am Tee von {Name} fehlt nie was, der steht vor der Nachtschicht schon da. Meisterin nennt mich der Heizer länger, als die Herren Prüfer mich kennen.",
+      "mourn": "{Name} nannte mich schon vor der Prüfung Meisterin und setzte mir den Tee auf. Heut hab ich die Kanne selber vom Feuer geholt, der Henkel wackelt, wie lang schon?"
     }
   ],
   "heartpieces": [

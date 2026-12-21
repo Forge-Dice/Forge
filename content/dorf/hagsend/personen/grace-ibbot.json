@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:gwendolen-hodd",
-      "why": "Hat Gwendolen einmal selbst mit nassem Rock unter dem Tisch versteckt. Auf ihrem Sieb war noch der Abdruck einer Hand."
+      "why": "Hat Gwendolen einmal selbst mit nassem Rock unter dem Tisch versteckt. Auf ihrem Sieb war noch der Abdruck einer Hand.",
+      "said": "Einspruch gegen jeden Verdacht auf {Name}! Hier am Stand liegen sechs Zeugen, die würden für ihre Unschuld alle die rechte Flosse heben."
     }
   ],
   "bonds": [
@@ -107,37 +108,47 @@
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Wenn Mercy ihr am Markt ein trockenes Tuch für den Fisch gibt, ist das nächste Theater bestellt. Ein nasses bedeutet, die Frau ist schon fort."
+      "note": "Wenn Mercy ihr am Markt ein trockenes Tuch für den Fisch gibt, ist das nächste Theater bestellt. Ein nasses bedeutet, die Frau ist schon fort.",
+      "said": "Für {Name} hab ich auf dem Markt immer ein Auge übrig. Ob wir heut viel Geschrei kriegen, weiß das Tuch um meinen Fisch schon vor mir."
     },
     {
       "to": "villager:reuben-dunnage",
       "kind": "feud",
       "strength": 3,
-      "note": "Er hat aus ihrem Marktgeschrei eine richtige Vorstrafe gemacht. Die Frau bat um einen Vormittag, der Mann bekam ein Jahr."
+      "note": "Er hat aus ihrem Marktgeschrei eine richtige Vorstrafe gemacht. Die Frau bat um einen Vormittag, der Mann bekam ein Jahr.",
+      "said": "Einen Vormittag sollte {Name} mir den Mann wegen dem Fisch vom Markt schaffen, ein ganzes Jahr hat er ihm aufgebrummt. Dagegen leg ich bei jedem Hering hier Einspruch ein!"
     },
     {
       "to": "villager:lemuel-ibbot",
       "kind": "family",
       "strength": 4,
-      "note": "Der Großvater sagte ihr schon als jungem Mädchen, ein Fisch könne gut eine ganze Stube Leute ernähren, wenn man ihn bloß lange genug zeige."
+      "note": "Der Großvater sagte ihr schon als jungem Mädchen, ein Fisch könne gut eine ganze Stube Leute ernähren, wenn man ihn bloß lange genug zeige.",
+      "said": "An den Rat von Großvater {Name} halt ich mich bis heut. Ein Fisch macht die ganze Stube satt, wenn man ihn bloß lange genug herumzeigt.",
+      "mourn": "Mein Großvater {Name} brachte mir bei, wie lang man einen Hecht vorzeigen muss, um die ganze Stube satt zu kriegen. Das schöne Tier hat heute einen Esser weniger zu versorgen."
     },
     {
       "to": "villager:isaac-ibbot",
       "kind": "family",
       "strength": 4,
-      "note": "Der Bruder zeigt ihr, wie der Fährmann die Münzen verschwinden lässt. Grace hat die Reusen für die erste Flucht bezahlt."
+      "note": "Der Bruder zeigt ihr, wie der Fährmann die Münzen verschwinden lässt. Grace hat die Reusen für die erste Flucht bezahlt.",
+      "said": "Die ersten Reusen für die Überfahrt hab ich meinem Bruder {Name} bezahlt. Dafür zeigt er mir jetzt, wie der Fährmann die Münzen verschwinden lässt.",
+      "mourn": "An der Fähre zeigte mir mein Bruder {Name}, wie der Fährmann die Münzen verschwinden ließ. Ich hab ihm damals die Reusen bezahlt und jetzt soll ich sie aus der Verwandtschaft zurückkaufen?"
     },
     {
       "to": "villager:john-ibbot",
       "kind": "family",
       "strength": 3,
-      "note": "Hat John das Bierkühlen vermittelt. Von der doppelten Rechnung zog sie sich einen Monat vom Lohn ab."
+      "note": "Hat John das Bierkühlen vermittelt. Von der doppelten Rechnung zog sie sich einen Monat vom Lohn ab.",
+      "said": "Dass {Name} für kaltes Bier bezahlt wird, hat mein Bruder mir zu verdanken. Wegen der doppelten Rechnung hab ich mir einen Monat Lohn abgezogen, zu Protokoll!",
+      "mourn": "Meinem Bruder {Name} hab ich das Bierkühlen vermittelt und mir hinterher einen Monat Lohn abgezogen. Einspruch gegen die Rechnung kann jetzt bloß noch das Eis erheben."
     },
     {
       "to": "villager:kitty-ibbot",
       "kind": "family",
       "strength": 5,
-      "note": "Ihre Tochter setzt hinter jede Zahl eine Note. Grace gibt die offenen Rechnungen mit Musik zurück, solange sie es kann."
+      "note": "Ihre Tochter setzt hinter jede Zahl eine Note. Grace gibt die offenen Rechnungen mit Musik zurück, solange sie es kann.",
+      "said": "Seit meine Tochter {Name} hinter jede Zahl eine Note malt, können meine Schuldner sich die Rechnung vorsingen.",
+      "mourn": "Hinter jeden Betrag hat meine Tochter {Name} eine Note gesetzt. Die letzte Rechnung kriegt mir keiner aus der Hand, meinetwegen bleibt er die drei Schilling schuldig."
     }
   ],
   "heartpieces": [

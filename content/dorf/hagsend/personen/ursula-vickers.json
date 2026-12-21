@@ -109,7 +109,8 @@
   "protects": [
     {
       "who": "villager:titus-vickers",
-      "why": "Er ist nach dem Brand dreimal in die Hütte zurück, um ihren Hund zu holen. Vom Bruch würde sie selbst dann schweigen, wenn man ihr die Schnalle vorlegte."
+      "why": "Er ist nach dem Brand dreimal in die Hütte zurück, um ihren Hund zu holen. Vom Bruch würde sie selbst dann schweigen, wenn man ihr die Schnalle vorlegte.",
+      "said": "Auf {Name} lass ich keinen Dreck kommen! Wer welchen hat, stellt sich unter meinen Schlot, dann kriegt er den ganzen Rest dazu!"
     }
   ],
   "bonds": [
@@ -117,31 +118,40 @@
       "to": "villager:titus-vickers",
       "kind": "family",
       "strength": 5,
-      "note": "Ihrem Mann hat sie die alte Klinke aus der Asche gezogen. Beim Anbauen musste er sie halten, weil Ursula erst bei der dritten Schraube wieder etwas sah."
+      "note": "Ihrem Mann hat sie die alte Klinke aus der Asche gezogen. Beim Anbauen musste er sie halten, weil Ursula erst bei der dritten Schraube wieder etwas sah.",
+      "said": "Die Klinke an der neuen Tür hab ich meinem Mann {Name} aus der Asche gezogen. Festhalten musste er sie selber, ich hab vor lauter Wasser in den Augen erst die dritte Schraube gesehen!",
+      "mourn": "{Name} hat mir die alte Klinke an die neue Tür geschraubt, mein Mann hat auf keine andere die Hand legen wollen. Jetzt hängt jeder Sack dran und ich fahr bei jedem Ruck vom Stuhl hoch!"
     },
     {
       "to": "villager:stephen-vickers",
       "kind": "family",
       "strength": 4,
-      "note": "Ihren Ältesten lässt sie vor der eigenen Haustür die Stunde rufen, auch wenn sie ihn durchs Fenster schon zum Essen hereingebeten hat."
+      "note": "Ihren Ältesten lässt sie vor der eigenen Haustür die Stunde rufen, auch wenn sie ihn durchs Fenster schon zum Essen hereingebeten hat.",
+      "said": "Mein Ältester {Name} ruft mir die Stunde noch vor der Haustür aus, wenn ich ihn längst zum Essen reingebrüllt hab!",
+      "mourn": "Meinem Ältesten {Name} hab ich den Teller warm gehalten, bis er vor der Tür die Stunde ausgerufen hatte. Heut hab ich selber rausgebrüllt, sonst wär mir der Teller noch gesprungen!"
     },
     {
       "to": "villager:violet-vickers",
       "kind": "family",
       "strength": 4,
-      "note": "Die Schwiegertochter hat ihr aus alten Unterröcken ein Tuch fürs Haar genäht. Im Rauchfang vom Arrest macht sie damit am Mittwoch das kleine Fenster blind."
+      "note": "Die Schwiegertochter hat ihr aus alten Unterröcken ein Tuch fürs Haar genäht. Im Rauchfang vom Arrest macht sie damit am Mittwoch das kleine Fenster blind.",
+      "said": "Das Tuch um die Haare hat mir meine Schwiegertochter {Name} aus alten Unterröcken genäht. Mittwochs reicht’s für mich und fürs kleine Fenster am Arrest!",
+      "mourn": "Von meiner Schwiegertochter {Name} hab ich das Tuch aus alten Röcken gekriegt. Ich hab’s mittwochs vors Fenster im Arrest gehängt, heut hängt’s mir den ganzen Tag vor den Augen!"
     },
     {
       "to": "villager:sam-vickers",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Jüngster kommt mit, wenn unten im Haus kein Mensch zum Streiten ist. Er kann den Pfarrer und den Küster gleichzeitig."
+      "note": "Ihr Jüngster kommt mit, wenn unten im Haus kein Mensch zum Streiten ist. Er kann den Pfarrer und den Küster gleichzeitig.",
+      "said": "Wenn unten keiner zum Streiten ist, nehm ich meinen Jüngsten {Name} zum Kehren mit. Der kann Pfarrer und Küster auf einmal und ich hör beide bis übern First!",
+      "mourn": "Mein Jüngster {Name} hat mir unten im Herd den Pfarrer samt Küster vorgemacht. Heut wär ich fast den ganzen Schlot runter, weil mir einer von beiden gefehlt hat, ach was, beide!"
     },
     {
       "to": "villager:eliza-eldred",
       "kind": "complicity",
       "strength": 4,
-      "note": "Für die erste Auflage hat Eliza ihr einen weißen Ofen in den Ruß gemalt, mit Ursula als Hausherrin. Der Pfarrer glaubt, das sei das Zeichen der Innung."
+      "note": "Für die erste Auflage hat Eliza ihr einen weißen Ofen in den Ruß gemalt, mit Ursula als Hausherrin. Der Pfarrer glaubt, das sei das Zeichen der Innung.",
+      "said": "Die Zeichnung von {Name} hängt so tief, dass sich der Pfarrer davor bücken muss. Erst oben auf dem Dach darf ich drüber lachen!"
     }
   ],
   "heartpieces": [

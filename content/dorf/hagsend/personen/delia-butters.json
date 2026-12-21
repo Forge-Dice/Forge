@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:clement-ackroyd",
-      "why": "Clement hat aus einem Abteil den kleinen Ofen für ihren Karren gerettet. Sie weiß genau, aus welchem."
+      "why": "Clement hat aus einem Abteil den kleinen Ofen für ihren Karren gerettet. Sie weiß genau, aus welchem.",
+      "said": "Ein Wort gegen {Name} und ich dreh die Kurbel, laut, schnell und bis zum Morgen!"
     }
   ],
   "bonds": [
@@ -107,13 +108,16 @@
       "to": "villager:ada-ackroyd",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Ada hat der Orgel den Wintermantel aus Plüsch gemacht. Den Zettel über Adas eigene Räumung trägt Delia seitdem bei sich."
+      "note": "Ada hat der Orgel den Wintermantel aus Plüsch gemacht. Den Zettel über Adas eigene Räumung trägt Delia seitdem bei sich.",
+      "said": "Den Plüschmantel für die Orgel hat {Name} genäht. Dafür spiel ich ihr den Winter durch, vor der Tür, ohne Hut, ohne Lohn.",
+      "mourn": "{Name} hat der Orgel den Wintermantel gemacht. Jetzt ist der Plüsch nass, die Kurbel klemmt und ich heul auch noch drauf!"
     },
     {
       "to": "villager:ambrose-dymond",
       "kind": "complicity",
       "strength": 3,
-      "note": "Ambrose hört durch die Musik hindurch nur Zahlen. Die Hälfte vom Aufpreis wirft er beim Vorbeifahren in ihren Schuh."
+      "note": "Ambrose hört durch die Musik hindurch nur Zahlen. Die Hälfte vom Aufpreis wirft er beim Vorbeifahren in ihren Schuh.",
+      "said": "{Name} fährt vorbei, mein Schuh steht draußen, schon klappert’s. Was der Mann in meinem Walzer hört, spielt keine zweite Orgel."
     }
   ],
   "heartpieces": [

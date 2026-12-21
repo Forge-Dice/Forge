@@ -104,7 +104,8 @@
   "protects": [
     {
       "who": "villager:ben-blackett",
-      "why": "Ben hat ihr den Knoten beigebracht, mit dem man sogar ein Klingeln festhalten kann."
+      "why": "Ben hat ihr den Knoten beigebracht, mit dem man sogar ein Klingeln festhalten kann.",
+      "said": "Mein Bruder {Name} war’s bestimmt nicht. Wenn ich das auf die allererste Seite schreib, gilt’s dann?"
     }
   ],
   "bonds": [
@@ -112,31 +113,41 @@
       "to": "villager:hosea-vantry",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Er hat dem Prinzen in der Fürbitte einen Platz neben der Königin gegeben. Sie hebt ihm die Seite mit den Knien auf."
+      "note": "Er hat dem Prinzen in der Fürbitte einen Platz neben der Königin gegeben. Sie hebt ihm die Seite mit den Knien auf.",
+      "said": "{Name} betet auch für meinen Prinzen, gleich neben der Königin. Soll ich ihm die Seite mit den goldenen Knien auflassen?",
+      "mourn": "{Name} hat meinen Prinzen ins Gebet genommen. Und wer sagt jetzt der Königin, dass der Platz daneben schon besetzt ist?"
     },
     {
       "to": "villager:cecily-blackett",
       "kind": "family",
       "strength": 5,
-      "note": "Im Märchen darf Mutter die Königin sein. Bloß nicht wieder der alte Direktor."
+      "note": "Im Märchen darf Mutter die Königin sein. Bloß nicht wieder der alte Direktor.",
+      "said": "Meine Mama heißt {Name} und darf die Königin sein. Kann der alte Direktor nicht einmal der Frosch sein?",
+      "mourn": "Wenn {Name} mir vorgelesen hat, war meine Mama die Königin. Und dann kommt auf der nächsten Seite die Königin wieder und ich kann ihre Stimme nicht."
     },
     {
       "to": "villager:edwin-blackett",
       "kind": "family",
       "strength": 4,
-      "note": "Bei Onkel Edwin darf sie die klingelnde Bettstelle als Postkutsche benutzen."
+      "note": "Bei Onkel Edwin darf sie die klingelnde Bettstelle als Postkutsche benutzen.",
+      "said": "Bei Onkel {Name} darf ich mit dem Bett Postkutsche fahren. Klingelt’s auch, wenn man bloß so tut, als ob man fährt?",
+      "mourn": "Onkel {Name} hat mich mit seinem Bett bis ans Ende der Welt fahren lassen. Wie kommt man denn da wieder heim, wenn’s nicht klingelt?"
     },
     {
       "to": "villager:dorcas-blackett",
       "kind": "family",
       "strength": 4,
-      "note": "Wenn Dorcas auf dem Dach winkt, weiß sie, wo die Prinzessin geblieben ist."
+      "note": "Wenn Dorcas auf dem Dach winkt, weiß sie, wo die Prinzessin geblieben ist.",
+      "said": "Meine große Schwester {Name} ist die Prinzessin, die ausbüxt. Und wo ist sie dann, wenn sie oben vom Dach winkt?",
+      "mourn": "Wenn die Prinzessin frei war, kam meine Schwester {Name} aufs Dach und winkte. Ich hab heut so lang raufgeguckt, bis ich vor lauter Wasser gar nichts mehr gesehen hab."
     },
     {
       "to": "villager:ben-blackett",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Bruder kriegt am Sonntag die Eierspitzen. Er ist der Einzige, der noch Platz für neue Märchen lässt."
+      "note": "Ihr Bruder kriegt am Sonntag die Eierspitzen. Er ist der Einzige, der noch Platz für neue Märchen lässt.",
+      "said": "Sonntags kriegt mein Bruder {Name} beide Eierspitzen. Wer lässt denn sonst am Ende vom Buch noch Platz für ein Märchen?",
+      "mourn": "{Name} hat beim Vorlesen immer Platz gelassen für ein Märchen mehr. Mein Bruder hat doch gewusst, dass mir noch eins einfällt."
     }
   ],
   "heartpieces": [

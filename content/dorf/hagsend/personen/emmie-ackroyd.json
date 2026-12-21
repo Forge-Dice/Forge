@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:clement-ackroyd",
-      "why": "Damit er trockenen Fußes heimfindet, würde sie sogar auf den Fisch schwören, der Steg sei weggeschwommen."
+      "why": "Damit er trockenen Fußes heimfindet, würde sie sogar auf den Fisch schwören, der Steg sei weggeschwommen.",
+      "said": "Wer meinen Papa {Name} mitnehmen will, darf genau zwei Schritte weit. Dann nehm ich die Löffel weg und über die Pfütze kommt keiner mehr."
     }
   ],
   "bonds": [
@@ -106,43 +107,57 @@
       "to": "villager:thomasin-bettany",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Thomasin hat ihr den Fisch mit einem Stück Schnur zum Umhängen zurückgegeben. Sie darf ihn jederzeit wiederbringen."
+      "note": "Thomasin hat ihr den Fisch mit einem Stück Schnur zum Umhängen zurückgegeben. Sie darf ihn jederzeit wiederbringen.",
+      "said": "Von {Name} hab ich meinen Holzfisch mit einer Schnur zurückgekriegt. Wenn er mir zu schwer wird, darf ich ihn jederzeit zu ihr tragen.",
+      "mourn": "{Name} hat mir die Schnur für meinen Fisch geknotet und gesagt, ich darf ihn wiederbringen. Bis zu ihrer Tür hab ich’s geschafft, dann hab ich ihn wieder umgehängt."
     },
     {
       "to": "villager:abel-ackroyd",
       "kind": "family",
       "strength": 5,
-      "note": "Sie hat sich beim Großvater als Hilfskraft für große Pfützen beworben."
+      "note": "Sie hat sich beim Großvater als Hilfskraft für große Pfützen beworben.",
+      "said": "Bei Opa {Name} hab ich mich als Hilfskraft für Pfützen gemeldet, die höher sind als mein Strumpf.",
+      "mourn": "Ich wollte bei Opa {Name} die Hilfskraft für große Pfützen werden. Und jetzt regnet’s und ich weiß gar nicht, ob ich die Stelle hab."
     },
     {
       "to": "villager:beatrice-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Bei Oma darf sie mit in die Kasse gucken. Nur die Hosenprobe verpasst sie immer."
+      "note": "Bei Oma darf sie mit in die Kasse gucken. Nur die Hosenprobe verpasst sie immer.",
+      "said": "Bei Oma {Name} darf ich in die Kasse gucken. Nur bei der Hosenprobe komm ich immer einen Schritt zu spät.",
+      "mourn": "Oma {Name} hat mich mit in die Kasse gucken lassen. Ich hab mir die Zehen ganz lang gemacht, weil sie so lieb „Noch ein Stück“ gesagt hat."
     },
     {
       "to": "villager:clement-ackroyd",
       "kind": "family",
       "strength": 5,
-      "note": "Vater kann im Schlaf bis zur Mühle gehen. Bis dahin reicht ihr Besteck noch lange nicht."
+      "note": "Vater kann im Schlaf bis zur Mühle gehen. Bis dahin reicht ihr Besteck noch lange nicht.",
+      "said": "Mein Papa {Name} geht im Schlaf bis zur Mühle. Bis zur Kurve reichen meine Löffel schon, weiter darf er noch nicht.",
+      "mourn": "Papa {Name} konnte bis zur Mühle laufen und hat dabei fest geschlafen. Wenn ich alle Löffel hintereinanderleg, komm ich immer noch nicht bis zu ihm."
     },
     {
       "to": "villager:dora-ackroyd",
       "kind": "family",
       "strength": 5,
-      "note": "Lernt von Mutter den Knicks und übt mit der leeren Zuckertonne."
+      "note": "Lernt von Mutter den Knicks und übt mit der leeren Zuckertonne.",
+      "said": "Von Mama {Name} lern ich den Knicks. Erst zwei Schritte mit der leeren Zuckertonne und dann ganz tief runter.",
+      "mourn": "Mama {Name} hat mir gezeigt, wie man knickst. Die Zuckertonne rollt jetzt immer weiter und ich bleib unten hocken."
     },
     {
       "to": "villager:ada-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Ada näht ihr Landkarten zum Ausrollen. Fürs Wasser muss sie selbst sorgen."
+      "note": "Ada näht ihr Landkarten zum Ausrollen. Fürs Wasser muss sie selbst sorgen.",
+      "said": "Die Landkarten zum Ausrollen näht mir meine große Schwester {Name}. Das Wasser mach ich, bis hierher darf der Fluss schon gehn.",
+      "mourn": "Eine Landkarte zum Ausrollen hab ich von meiner großen Schwester {Name} gekriegt. Heut ist viel zu viel Wasser drauf, dabei hab ich gar keins geholt."
     },
     {
       "to": "villager:ernest-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Bruder kann einen Schnabel verstehen. Sie vertraut ihm den Molch an."
+      "note": "Ihr Bruder kann einen Schnabel verstehen. Sie vertraut ihm den Molch an.",
+      "said": "Mein Bruder {Name} versteht sogar, was die Gänse sagen. Dem darf ich meinen Molch geben, wenn ich in die Schule muss.",
+      "mourn": "{Name} hat für mich den Gänsen zugehört. Jetzt hab ich dem Molch gesagt, dass mein Bruder fehlt, und der hat den Mund auf und wieder zugemacht."
     }
   ],
   "heartpieces": [

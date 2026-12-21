@@ -110,7 +110,8 @@
   "protects": [
     {
       "who": "villager:zillah-twigg",
-      "why": "Ihre Schwester schläft erst ein, wenn Sybil mit der Feder am Bett sitzt. Für einen einzigen ruhigen Morgen würde sie dem Pfarrer auch noch die Magd ins Hausbuch schreiben."
+      "why": "Ihre Schwester schläft erst ein, wenn Sybil mit der Feder am Bett sitzt. Für einen einzigen ruhigen Morgen würde sie dem Pfarrer auch noch die Magd ins Hausbuch schreiben.",
+      "said": "Wer hat die Verantwortung für jedes Wort, das {Name} zur Last gelegt wird? Ich allein, und zwar voll-stän-dig."
     }
   ],
   "bonds": [
@@ -118,25 +119,31 @@
       "to": "villager:zillah-twigg",
       "kind": "family",
       "strength": 5,
-      "note": "Die ältere Schwester hat ihr das Schreiben beigebracht. Heute kritzelt Sybil mit einem weichen Bleistift auf Stoff, damit Zillah im Schlaf einmal über die Anrede hinauskommt."
+      "note": "Die ältere Schwester hat ihr das Schreiben beigebracht. Heute kritzelt Sybil mit einem weichen Bleistift auf Stoff, damit Zillah im Schlaf einmal über die Anrede hinauskommt.",
+      "said": "Schreiben gelernt hab ich bei meiner großen Schwester {Name}. Heute diktiert sie im Schlaf und ich schreibe mit weichem Bleistift auf Stoff, damit sie nicht aufwacht.",
+      "mourn": "Meine Schwester {Name} hat mir das Schreiben beigebracht und mir nachts die Anreden diktiert. Ich habe sie nachgezählt, keine einzige ist ein vollständiger Brief geworden."
     },
     {
       "to": "villager:theodore-twigg",
       "kind": "family",
       "strength": 4,
-      "note": "Ihrem Sohn hat sie für sein erstes fehlerfreies Blatt eine Schleife an den Federhalter gebunden. Auf dem Kaufbrief erkennt sie den kleinen Spritzer, den die Schleife macht."
+      "note": "Ihrem Sohn hat sie für sein erstes fehlerfreies Blatt eine Schleife an den Federhalter gebunden. Auf dem Kaufbrief erkennt sie den kleinen Spritzer, den die Schleife macht.",
+      "said": "Für das erste fehlerfreie Blatt band ich meinem Sohn {Name} eine Schleife an den Federhalter. Am Kaufbrief erkenn ich den Spritzer, den sie macht.",
+      "mourn": "Mein Sohn {Name} bekam für die erste saubere Seite eine Schleife an die Feder. Den kleinen Spritzer, den sie auf dem Kaufbrief hinterlassen hat, hab ich nur einmal rot umringelt."
     },
     {
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 5,
-      "note": "Der Müller stellt das Papier fürs Lesen. Er lässt die Blätter mit dem falschen Absatz eigenhändig bis zur Schule bringen."
+      "note": "Der Müller stellt das Papier fürs Lesen. Er lässt die Blätter mit dem falschen Absatz eigenhändig bis zur Schule bringen.",
+      "said": "Für die Ratsherren hat {Name} mir Lesestoff gebracht. Warum wohl üben wir ausgerechnet an der Stelle mit dem Brunnen das Wort „groß-zü-gig“?"
     },
     {
       "to": "villager:stanley-wragge",
       "kind": "complicity",
       "strength": 3,
-      "note": "Für das Zeugnis seines angeblichen Gehilfen gab der Apotheker ihr die Tinte. Beim Unterschreiben saßen sie zu zweit am Tisch, Stanley zählte drei."
+      "note": "Für das Zeugnis seines angeblichen Gehilfen gab der Apotheker ihr die Tinte. Beim Unterschreiben saßen sie zu zweit am Tisch, Stanley zählte drei.",
+      "said": "Die Tinte fürs Zeugnis lieferte {Name}, die Rechenaufgabe gleich mit. Wir waren zu zweit, wie kam er auf drei?"
     }
   ],
   "heartpieces": [
