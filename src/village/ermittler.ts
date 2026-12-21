@@ -179,12 +179,15 @@ export function remarkOutcome(tone: RemarkTone, temperament: Temperament, feelin
  * Which remarks fit the line the person just said: its tags (a flirt, a prayer, a threat, an offered
  * seat), the feeling it was said in and whether it answered the question. "Etwas von dir erzählen" always fits.
  */
-export function remarksFor(block: Pick<Block, "tags"> | null, feeling: Feeling, speaker: Pick<Villager, "age">, stance: Stance | null = null): RemarkTone[] {
+export function remarksFor(block: Pick<Block, "tags"> | null, feeling: Feeling, speaker: Pick<Villager, "age">, stance: Stance | null = null, text?: string): RemarkTone[] {
   const tags = new Set<string>(block?.tags ?? []);
   const out: RemarkTone[] = [];
   if (feeling === "grief") out.push("beileid");
   if (feeling === "fear") out.push("beruhigen");
-  if ((tags.has("threat") || tags.has("crude") || feeling === "anger") && speaker.age >= 14) out.push("kontern", "gelassen");
+  // Kontern und beschwichtigen nur, wenn die Zeile selbst grob ist: nach einer ruhigen Erinnerung einer
+  // wütenden Person („Der kalte Absatz am Graben …“) kam sonst „Jetzt bin ich dran. Ich kann auch deutlich werden.“
+  const rough = tags.has("threat") || tags.has("crude") || stance === "refuse" || (feeling === "anger" && (text === undefined || /!/.test(text) || stance === "deflect"));
+  if (rough && speaker.age >= 14) out.push("kontern", "gelassen");
   if (tags.has("flirt") && speaker.age >= 18) out.push("flirten", "abblitzen");
   if (tags.has("religious")) out.push("fromm");
   if (tags.has("laugh") || feeling === "glee") out.push("mitlachen");
