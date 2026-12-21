@@ -897,7 +897,9 @@ function remark(s: InterrogationState, who: string, tone: RemarkTone, said = "")
   if (!remarkOptions(s, who).includes(tone)) return { action, who, text: "(dafür ist der Augenblick vorbei)", effects };
   const r = s.reactions.get(who)!;
   // Der Einwurf antwortet auf die Zeile: zählt das Gefühl, in dem sie gesagt wurde (bei Tätern rutscht das echte durch).
-  const outcome = remarkOutcome(tone, v.temperament, s.remarkable.get(who)?.feeling ?? r.feeling);
+  const felt = remarkOutcome(tone, v.temperament, s.remarkable.get(who)?.feeling ?? r.feeling);
+  // Wer im Kirchendienst steht, weist ein frommes Wort nicht zurück: der Pfarrer sagte „Fromm tun kann ich auch. Lass das.“
+  const outcome: Outcome = tone === "fromm" && felt === "schlecht" && CHURCH.test(v.trade) ? "egal" : felt;
   s.remarkable.delete(who);
   const lines = investigatorLines().einwuerfe[tone];
   const rng = momentRng(s, "einwurf", who, tone);
@@ -1102,6 +1104,8 @@ function pressBridge(s: InterrogationState, who: string, rng: () => number): str
   if (pool === undefined || pool.length === 0) return "";
   return tidy(pickLine(pool, rng, s.saidLines).replaceAll("{Zeuge}", person(s, lev.from).name));
 }
+
+const CHURCH = /Pfarrer|Küster|Kirchen|Glöckner|Kloster|Chor|Organist|Mesner/;
 
 const HOME_PLACES: readonly string[] = ["zu Hause", "im Bett", "daheim"];
 function bridgeFor(s: InterrogationState, who: string, about: string | undefined, rng: () => number): string {
