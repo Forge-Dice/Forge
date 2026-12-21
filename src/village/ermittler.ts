@@ -77,7 +77,7 @@ const LinesSchema = z.strictObject({
    * Person lines that colour an answer with what it is about: `ort` per place (key as the engine says it,
    * „bei“ for „bei X“), `verdacht` and `meinung` per relation to the named person ({Name}).
    */
-  farbe: z.strictObject({ ort: z.record(z.string(), lines), verdacht: z.record(z.string(), lines), meinung: z.record(z.string(), lines) }).optional(),
+  farbe: z.strictObject({ ort: z.record(z.string(), lines), verdacht: z.record(z.string(), lines), meinung: z.record(z.string(), lines), fehdeOpfer: lines.optional() }).optional(),
   /**
    * After a tone reaction (gut/schlecht) the person hands the talk over in one short sentence that shows
    * how they feel („Aber bitte sprich leise.“), by shown feeling. Replaces the old stack of tone

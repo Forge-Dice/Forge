@@ -733,6 +733,13 @@ function feudLine(s: InterrogationState, who: string, v: Villager, a: Answer, rn
     if (feud === undefined || s.saidLines.has(key) || rng() >= FEUD_TOLD) continue;
     s.saidLines.add(key);
     const line = inVoice(feud.said!.replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(t.name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
+    // Übers Opfer ersetzt die Fehde die Bankantwort: „Ich hab mich nie für die Leute hier interessiert.“ und gleich
+    // danach „Kezia hat die Tür meiner Mutter ausgehängt.“ widersprach sich (Seed 77). Ein kurzer Satz führt hin.
+    const leads = investigatorLines().farbe?.fehdeOpfer;
+    if (a.occasion === "about_victim" && leads !== undefined && leads.length > 0) {
+      const lead = inVoice(pickLine(leads, rng, s.saidLines, namesTrade(v)).replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(t.name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
+      return { ...a, text: `${lead} ${line}`, colour: "feind" };
+    }
     return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, colour: "feind" };
   }
   return undefined;
