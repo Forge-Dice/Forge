@@ -250,6 +250,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     const giveIn = canGiveIn(s.ctx, who, a);
     const rng = momentRng(s, "nochmal", key);
     said = rephrase(s.ctx, v, a, rng, giveIn ? "truth" : undefined);
+    if (said.blockId === "standardluege") said = { ...said, text: withoutStockOpener(said.text) };
     // Ein Auftakt verbindet die zweite Antwort mit der ersten, und er muss zu dem passen, was folgt:
     // wer nachgibt, lenkt ein („Na schön.“); wer wieder ausweicht, wehrt ab („Du lässt nicht locker.“);
     // wer zu einer Meinung noch etwas sagt, legt nach („Was willst du noch hören?“); nur wer dieselbe
@@ -267,6 +268,8 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     // dann die Behauptung, sonst steht sie da wie ein Rätsel (Seb 2026-12-19: „schwammig“).
     const lead = DENIALS[Math.floor(momentRng(s, "abstreiten", key)() * DENIALS.length)]!;
     said = { ...said, text: `${lead} ${said.text}` };
+  } else if (occasion === "own_secret" && said.blockId === "standardluege") {
+    said = { ...said, text: freshOpener(s, v, said.text, key) };
   } else if (occasion === "own_secret" && said.stance === "truth") {
     // Ein Geheimnis kommt nicht aus dem Nichts: erst ein Satz, der nachgibt, dann das Geheimnis.
     said = { ...said, text: `${transition(s, who, "einlenken", momentRng(s, "geheimnis", key), said.feeling)} ${said.text}` };
@@ -311,6 +314,29 @@ function hintLine(s: InterrogationState, who: string, about: string): string {
   const v = person(s, who);
   const lines = investigatorLines().andeutung ?? ["Aber bei {Name} ist nicht alles, wie es aussieht."];
   return inVoice(pickLine(lines, momentRng(s, "andeutung", who, about), s.saidLines).replaceAll("{Name}", nameAs(v, person(s, about).name)), v, s.ctx.investigatorSurname ?? "Brack", false);
+}
+
+/**
+ * Nearly every written standing-lie answer starts with one of a dozen stock openers („Ich hab nichts zu
+ * verbergen.“, „Wenn du’s genau wissen willst:“), so three people in one case said the same words. The
+ * stock opener comes off; on a first ask the person waves the rumour off with a line nobody in this case
+ * has said yet (zeilen.json `geruecht.abwiegeln`), asked again the repeat opener does that job.
+ */
+const STOCK_OPENERS: readonly string[] = [
+  "Da ist nichts dran.", "Da steckt nichts dahinter.", "Das Gerede kannst du vergessen.", "Glaub nicht alles, was man hört.",
+  "Mehr ist da nicht.", "Was soll da sein?", "Ich hab nichts zu verbergen.", "Wenn du’s genau wissen willst:", "Das ist schnell erzählt:",
+  "Da gibt’s nicht viel zu erzählen.", "Ganz einfach:", "Das ist alles halb so wild.", "Da ist nichts weiter.",
+];
+function withoutStockOpener(text: string): string {
+  const stock = STOCK_OPENERS.find((o) => text.startsWith(`${o} `));
+  return stock === undefined ? text : text.slice(stock.length + 1);
+}
+function freshOpener(s: InterrogationState, v: Villager, text: string, key: string): string {
+  const rest = withoutStockOpener(text);
+  const pool = investigatorLines().geruecht?.abwiegeln;
+  if (rest === text || pool === undefined || pool.length === 0) return text;
+  const lead = inVoice(pickLine(pool, momentRng(s, "abwiegeln", key), s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false);
+  return `${lead} ${rest}`;
 }
 
 /** Whether the secret behind the person's standing lie came out in this case. */

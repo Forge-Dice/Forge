@@ -253,3 +253,28 @@ describe("Ausweichen beim eigenen Geheimnis", () => {
     expect(seen).toBeGreaterThan(3);
   }, 30_000);
 });
+
+describe("Standardlüge ohne Einheitsauftakt", () => {
+  it("lässt nicht mehrere Leute im selben Fall mit denselben Worten abwiegeln", async () => {
+    const { startInvestigation, step } = await import("../src/village/investigation.ts");
+    let checked = 0;
+    for (let seed = 1; seed <= 10; seed++) {
+      const run = generateRun(village, seed, { bank });
+      for (const c of run.cases.slice(0, 2)) {
+        const s = startInvestigation(c.before, c.cast, bank);
+        const openers: string[] = [];
+        for (const p of c.cast.participants) {
+          if (!s.verhoer.reactions.has(p.id)) continue;
+          s.known.add(p.id);
+          step(s, { kind: "ask", who: p.id, occasion: "greeting", tone: "amtlich" });
+          const e = step(s, { kind: "ask", who: p.id, occasion: "own_secret" });
+          if (s.verhoer.log.at(-1)?.answer?.blockId !== "standardluege") continue;
+          openers.push((e.text ?? "").match(/^[^.!?:]+[.!?:]/)?.[0] ?? "");
+        }
+        expect(new Set(openers).size, openers.join(" | ")).toBe(openers.length);
+        checked += openers.length;
+      }
+    }
+    expect(checked).toBeGreaterThan(20);
+  }, 30_000);
+});
