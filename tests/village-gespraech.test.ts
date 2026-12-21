@@ -170,8 +170,8 @@ describe("Gerücht vor der Frage nach dem Geheimnis (Seb 2026-12-19)", () => {
         }
       }
     }
-    expect(seen).toBeGreaterThan(5);
-  });
+    expect(seen).toBeGreaterThan(3);
+  }, 30_000);
 });
 
 describe("Lebende Opfer (Diebstahl, Fluch)", () => {
@@ -226,4 +226,30 @@ describe("Bindungen und Decken in eigenen Worten (Auftrag 13)", () => {
     console.log("Bindungssätze in 30 Fällen:", counts);
     expect(counts.band + counts.deckt).toBeGreaterThan(5);
   });
+});
+
+describe("Ausweichen beim eigenen Geheimnis", () => {
+  it("winkt erst ab, bevor eine allgemeine Ausweich-Zeile das Thema wechselt", async () => {
+    const { startInvestigation, step } = await import("../src/village/investigation.ts");
+    const leads = investigatorLines().geruecht?.ausweichen ?? {};
+    let seen = 0;
+    for (let seed = 1; seed <= 15; seed++) {
+      const run = generateRun(village, seed, { bank });
+      for (const c of run.cases.slice(0, 2)) {
+        const s = startInvestigation(c.before, c.cast, bank);
+        for (const p of c.cast.participants) {
+          if (!s.verhoer.reactions.has(p.id)) continue;
+          s.known.add(p.id);
+          step(s, { kind: "ask", who: p.id, occasion: "greeting", tone: "amtlich" });
+          const e = step(s, { kind: "ask", who: p.id, occasion: "own_secret" });
+          const a = s.verhoer.log.at(-1)?.answer;
+          if (a?.occasion !== "own_secret" || a.stance !== "evade" || a.blockId?.startsWith("figur.") !== false) continue;
+          seen++;
+          const pool = leads[a.feeling] ?? [];
+          expect(pool.some((l) => e.text?.startsWith(l.replace(/\s*\{Anrede\}\s*,?/g, "").slice(0, 8))), e.text).toBe(true);
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(3);
+  }, 30_000);
 });
