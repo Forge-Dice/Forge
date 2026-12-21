@@ -749,8 +749,9 @@ export const TIE_TOLD = 0.7;
 
 /** Bond kinds whose own words fit an answer in that tone (a lie keeps the tone it pretends). */
 const TIE_TONE: Record<"warm" | "cold" | "neutral", readonly string[]> = {
-  warm: ["family", "love", "loyalty", "owed"],
-  cold: ["feud"],
+  // Ein gemeinsames Geheimnis wird nur angedeutet, nicht bewertet: passt zu jedem Ton (sonst kam es nie vor).
+  warm: ["family", "love", "loyalty", "owed", "complicity"],
+  cold: ["feud", "complicity"],
   neutral: ["owes", "owed", "complicity", "family"],
 };
 
@@ -772,20 +773,20 @@ function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng
     const tone = a.toward ?? "neutral";
     // Nach einer eigenen Beschuldigung nichts Schützendes und keine Familienwärme über den Beschuldigten.
     const accused = s.leverage.some((l) => l.kind === "accusation" && l.from === who && l.against === other);
-    const bond = v.bonds.find((b) => b.to === other && b.said !== undefined && TIE_TONE[tone].includes(b.kind) && !(accused && ["family", "love", "loyalty"].includes(b.kind)));
+    const bond = anyOf(v.bonds.filter((b) => b.to === other && b.said !== undefined && TIE_TONE[tone].includes(b.kind) && !(accused && ["family", "love", "loyalty"].includes(b.kind))), rng);
     line = (accused ? undefined : shield?.said) ?? bond?.said;
   } else if (a.occasion === "whereabouts" && a.stance === "truth" && a.about?.witness !== undefined) {
     // Wer einen Zeugen nennt, mit dem er verbunden ist, sagt, was die beiden verbindet („Frag Beatrice, meine Frau …“).
     other = a.about.witness;
     name = a.facts.Zeuge ?? "";
-    const bond = v.bonds.find((b) => b.to === other && b.said !== undefined && b.kind !== "feud" && b.kind !== "complicity");
+    const bond = anyOf(v.bonds.filter((b) => b.to === other && b.said !== undefined && b.kind !== "feud" && b.kind !== "complicity"), rng);
     line = bond?.said;
     // Nennt die Antwort den Zeugen nicht, nennt ihn die Person selbst: sonst kommt die Bindung aus dem Nichts.
     if (line !== undefined && name.length > 2 && !a.text.includes(name)) line = `Frag {Name}. ${line}`;
   } else if (a.occasion === "about_victim" && a.stance === "truth" && s.cast.target === null) {
     const dead = DEAD_CRIMES.includes(s.cast.crime);
     for (const p of s.cast.participants.filter((x) => x.role === "victim")) {
-      const bond = v.bonds.find((b) => b.to === p.id && (dead ? b.mourn : b.said) !== undefined && b.kind !== "complicity");
+      const bond = anyOf(v.bonds.filter((b) => b.to === p.id && (dead ? b.mourn : b.said) !== undefined && b.kind !== "complicity"), rng);
       if (bond === undefined) continue;
       other = p.id;
       name = person(s, p.id).name.split(/\s+/)[0]!;
@@ -801,6 +802,11 @@ function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng
   // Übers Opfer steht die Bindung für sich: hinter „Ich kannte Clara kaum.“ widerspräche „Clara war meine Schwester.“
   if (a.occasion === "about_victim") return { ...a, text: said, colour: relationOf(v, person(s, other)) };
   return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person, a.facts.Zeuge])} ${said}`, colour: relationOf(v, person(s, other)) };
+}
+
+/** One of several bonds to the same person (a sister who is also a creditor), so none stays hidden. */
+function anyOf<T>(list: readonly T[], rng: () => number): T | undefined {
+  return list.length === 0 ? undefined : list[Math.floor(rng() * list.length)];
 }
 
 /** Crimes after which the victim is dead (a theft or curse leaves them alive). */
