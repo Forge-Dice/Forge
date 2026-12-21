@@ -791,7 +791,7 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const lev = s.leverage.find((l) => l.id === action.leverage);
     return `${pickLine(all.druck, rng, s.saidLines)} ${lev === undefined ? "" : toFace(s, lev)}`.trim();
   }
-  if (action.kind === "reply") return pickLine(all.gegenfrage[action.how], rng, s.saidLines);
+  if (action.kind === "reply") return replyLine(s, action.who, action.how, rng);
   if (action.kind === "remark") return pickLine(all.einwuerfe[action.tone].saetze, rng, s.saidLines);
   if (action.kind === "farewell") {
     if (s.closed.has(action.who) || !canFarewell(s, action.who)) return "";
@@ -816,6 +816,39 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   }
   const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name }, again, rng, s.saidLines);
   return bridge === "" ? q : `${bridge} ${q}`;
+}
+
+/** The same question turned on the investigator: „Wo warst du denn?“, „Was verschweigst du?“. */
+const TURNED: Partial<Record<Occasion, RegExp>> = {
+  whereabouts: /\bwo (warst|bist|hast|steckst) du\b|wo sucht man dich|wo du (selber |selbst )?warst|und du\?/i,
+  about_person: /\b(hältst|meinst|denkst|findest|glaubst|schätzt) du (denn |selber |selbst )*(was |viel )?(von|über|an)\b|\bwas (meinst|denkst|glaubst) du (denn |selber |selbst )|in deinen augen|\bwürdest du\b|\bund du\?/i,
+  about_victim: /\bweißt du (denn |selber |selbst )*(schon )?(über|von)\b|\b(hältst|meinst|denkst|glaubst) du (denn |selber |selbst )|\bwürdest du\b|\bund du\?/i,
+  own_secret: /\b(verschweigst|verbirgst|versteckst|verheimlichst) du\b|deine (eigenen )?(geheimnisse|sünden)|hast du (denn )?(nichts )?zu verbergen|und du\?/i,
+};
+
+/**
+ * What Brack says to a counter-question: honestly, to what was asked (about the person, the night, the
+ * secret, or for himself when the question was turned on him); firmly or waving it off, in general lines.
+ */
+function replyLine(s: InterrogationState, who: string, how: ReplyHow, rng: () => number): string {
+  const all = investigatorLines();
+  const pend = s.pending.get(who);
+  const occasion = pend?.answer.occasion;
+  const zu = how === "ehrlich" && occasion !== undefined ? all.gegenfrageZu?.[occasion as "whereabouts"] : undefined;
+  if (pend === undefined || zu === undefined) return pickLine(all.gegenfrage[how], rng, s.saidLines);
+  const text = pend.answer.text;
+  const turned = zu.selbst !== undefined && TURNED[occasion!]?.test(text) === true;
+  const target = pend.answer.about?.person;
+  const name = target === undefined ? undefined : person(s, target).name;
+  // Eine Frage an ihn selbst, die nicht nach dem Grund fragt und nicht vom Thema redet („Hast du Freunde?“,
+  // „Wie viel Nebel trinkt deine Zunge?“): darauf antwortet er kurz für sich und gibt zurück.
+  const motive = /\b(warum|wieso|weshalb|wozu|was (interessiert|kümmert|geht) dich|was willst du)\b/i.test(text);
+  const topic = name !== undefined && name.split(/\s+/).some((w) => w.length > 2 && text.includes(w));
+  const personal = /\b(du|dir|dich|dein\w*)\b/i.test(text);
+  if (!turned && !motive && !topic && personal && all.gegenfrageSelbst !== undefined) return pickLine(all.gegenfrageSelbst, rng, s.saidLines);
+  const pool = (turned ? zu.selbst! : zu.ehrlich).filter((l) => name !== undefined || !l.includes("{Person}"));
+  if (pool.length === 0) return pickLine(all.gegenfrage[how], rng, s.saidLines);
+  return tidy(pickLine(pool, rng, s.saidLines).replaceAll("{Person}", name ?? ""));
 }
 
 /**

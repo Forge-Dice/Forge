@@ -45,6 +45,14 @@ const LinesSchema = z.strictObject({
   gegenfrage: z.strictObject({ ehrlich: lines, bestimmt: lines, abwinken: lines }),
   /** What the person says when the investigator answered their counter-question and they still will not answer. */
   gegenfrageBleibtZu: lines,
+  /**
+   * Honest answers to a counter-question by the question it came from, so Brack answers what was asked
+   * (Gesprächsnotiz 4: „Was schätzt du an Lunt?“ → a speech about his motives). `selbst`: the person turned
+   * the same question on him („Wo warst du denn?“), he answers for himself. Placeholder {Person}.
+   */
+  /** Honest answer to a counter-question about Brack himself that is not the question turned round („Hast du Freunde?“). */
+  gegenfrageSelbst: lines.optional(),
+  gegenfrageZu: z.partialRecord(z.enum(["whereabouts", "about_victim", "about_person", "own_secret"]), z.strictObject({ ehrlich: lines, selbst: lines.optional() })).optional(),
   druck: lines,
   /**
    * What the person says first when a leverage is held against them, before their pressure line: it
