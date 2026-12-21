@@ -1147,7 +1147,10 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
     if (before !== undefined && b.ortWieder !== undefined && rng() < 0.8)
       // Jeder bei sich zu Hause: dann nicht „ob ihr euch gesehen habt“.
       return tidy(pickLine(b.ortWieder.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|halb Hagsend/.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Name}", person(s, before.who).name));
-    const own = b.ortSpezial?.[ort]?.filter((x) => !s.saidLines.has(x));
+    // Die spitzen Sätze zum Ort („Im Bett. Schön für dich.“) nicht zu jemandem, der trauert oder Angst hat, und nicht zum Opfer.
+    const feeling = s.reactions.get(who)?.feeling;
+    const tender = feeling === "grief" || feeling === "fear" || s.cast.participants.some((p) => p.id === who && p.role === "victim");
+    const own = tender ? undefined : b.ortSpezial?.[ort]?.filter((x) => !s.saidLines.has(x));
     if (own !== undefined && own.length > 0 && rng() < 0.5) return pickLine(own, rng, s.saidLines);
     return fill(pickLine(b.ort, rng, s.saidLines), "{Ort}", a.facts.Ort);
   }
