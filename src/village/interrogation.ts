@@ -97,6 +97,11 @@ export type InterrogationState = {
   readonly remarkBonus: Map<string, number>;
   /** Lines the investigator already said in this case, so he does not repeat himself. */
   readonly saidLines: Set<string>;
+  /**
+   * `who|id`: this person has already said that name in the case (as suspect, witness, in a mention or
+   * anywhere in a line). Whoever said a name cannot pretend not to know who that is.
+   */
+  readonly spoken: Set<string>;
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -136,6 +141,7 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     remarkable: new Map(),
     remarkBonus: new Map(),
     saidLines: new Set(),
+    spoken: new Set(),
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -200,13 +206,22 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   }
   if (occasion === "about_person") key = `${who}|about_person|${aboutId ?? a?.about?.person ?? ""}`;
   if (a === undefined) return { action, who, text: "(dazu kommt nichts)", effects };
+  // Wer den Namen selbst schon gesagt hat, oder wer zur Familie gehört, kann nicht so tun, als kenne er die
+  // Person nicht („Ich vermute, Lawrence war’s.“ → „Lawrence? Ich bring die Namen durcheinander.“).
+  const feignTarget = occasion === "about_person" ? (aboutId ?? a.about?.person) : occasion === "about_victim" ? s.cast.participants.find((p) => p.role === "victim")?.id : undefined;
+  if (a.stance === "feign" && feignTarget !== undefined && !s.asked.has(key) && knowsByName(s, who, feignTarget)) {
+    a = rephrase(s.ctx, v, a, momentRng(s, "kennt", key), canGiveIn(s.ctx, who, a) ? "truth" : "evade");
+    s.given.set(key, a);
+  }
   const repeat = s.asked.has(key);
   s.asked.add(key);
   s.asked.add(`${who}|${occasion}`);
   // Die Begrüßung kostet keine Geduld und liefert nichts; wer schon begrüßt ist, nickt nur.
   if (occasion === "greeting") {
     if (repeat) return { action, who, text: `${v.name} sieht dich wieder an. „Noch was?“`, effects, answer: a };
-    return { action, who, effects, answer: a, ...open(s, who, tone ?? "amtlich", a, effects) };
+    const greeted = open(s, who, tone ?? "amtlich", a, effects);
+    noteSpoken(s, who, { ...a, text: greeted.text });
+    return { action, who, effects, answer: a, ...greeted };
   }
 
   if (repeat) a = s.given.get(key) ?? a;
@@ -244,9 +259,28 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     effects.push(`${v.name} ${note}${canGiveIn(s.ctx, who, a) ? " Nachhaken lohnt sich vielleicht." : ""}`);
   }
   if (!repeat) said = withColour(s, who, said);
+  noteSpoken(s, who, said);
   const closing = spend(s, who, repeat ? COST.repeat : COST.ask, effects);
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
+}
+
+/** Remembers whose names the person said in this line (and whom the answer is about), see `spoken`. */
+function noteSpoken(s: InterrogationState, who: string, a: Answer): void {
+  for (const id of [a.about?.suspect, a.about?.witness]) if (id !== undefined) s.spoken.add(`${who}|${id}`);
+  const text = a.text.toLowerCase();
+  for (const p of s.cast.participants) {
+    const first = person(s, p.id).name.split(/\s+/)[0]!;
+    if (p.id !== who && first.length > 2 && new RegExp(`(?<!\\p{L})${first.toLowerCase()}(?!\\p{L})`, "u").test(text)) s.spoken.add(`${who}|${p.id}`);
+  }
+}
+
+/** Whether `who` cannot pretend not to know `id`: said the name already, or shares the family name. */
+function knowsByName(s: InterrogationState, who: string, id: string): boolean {
+  if (s.spoken.has(`${who}|${id}`)) return true;
+  const last = (n: string) => n.split(/\s+/).at(-1);
+  const target = s.village.villagers.find((x) => x.id === id);
+  return target !== undefined && last(target.name) === last(person(s, who).name);
 }
 
 /** Before the standing lie: the person denies having a secret, then says what they claim instead. */
@@ -317,6 +351,7 @@ function reply(s: InterrogationState, who: string, how: ReplyHow): LogEntry {
       : rephrase(s.ctx, v, a, rng, to);
   // Ein kurzes Einlenken vorweg, damit man hört, dass die Person auf deine Antwort reagiert.
   const said = answer.stance === "evade" ? answer : { ...answer, text: `${transition(s, who, "einlenken", rng, answer.feeling)} ${answer.text}` };
+  noteSpoken(s, who, said);
   if (said.stance === "truth") {
     s.given.set(pend.key, said);
     leverageFrom(s, who, a.occasion, said, effects);
