@@ -2840,14 +2840,21 @@
         "Ach, und das glaubst du? {Zeuge} erzählt jedem was anderes.",
         "Da gibt’s nichts zu erzählen. Egal, was {Zeuge} sagt.",
         "Das geht weder {Zeuge} noch dich was an.",
-        "Hübsche Geschichte. Nur stimmt sie nicht."
+        "Hübsche Geschichte. Nur stimmt sie nicht.",
+        "Das ist Gerede, und {Zeuge} weiß es.",
+        "Hab ich nicht, tu ich nicht. Schreib das auf.",
+        "Jeder hier hat was, worüber geredet wird. Wahr ist davon wenig.",
+        "Mag {Zeuge} glauben, was {Zeuge} will."
       ],
       "wut": [
         "{Zeuge} hat das ausgeplaudert? Na warte!",
         "Das war unter uns! Wie kann {Zeuge} nur …",
         "Wer gibt dir das Recht, in meinen Sachen zu wühlen?",
         "Raus mit dir. Und richte {Zeuge} aus, dass wir zwei noch reden.",
-        "Das ist meine Sache, hörst du? Meine!"
+        "Das ist meine Sache, hörst du? Meine!",
+        "Das hat {Zeuge} dir gesteckt? Dem dreh ich den Hals um!",
+        "Was geht dich mein Haus an!",
+        "Wie kannst du es wagen, mir das vorzuhalten!"
       ],
       "einknicken": [
         "{Zeuge} hat’s dir also gesagt. Dann weißt du’s ja.",
@@ -2855,13 +2862,28 @@
         "Gut. Ja. Es stimmt.",
         "Ich hab’s so lange keinem gesagt. Und jetzt weißt du’s von {Zeuge}.",
         "Hätt ich mir denken können, dass das rauskommt.",
-        "Setz dich. Wenn schon, dann richtig."
+        "Setz dich. Wenn schon, dann richtig.",
+        "Ja. Und ich schäm mich dafür.",
+        "Ich hätt’s dir selber sagen sollen.",
+        "Es stimmt. Aber hör dir an, warum."
       ],
       "flucht": [
         "Das muss ich mir nicht anhören.",
         "Ich hab zu tun. Sofort.",
         "Nein. Das geht dich nichts an. Ich geh.",
-        "{Zeuge} … Ich muss weg."
+        "{Zeuge} … Ich muss weg.",
+        "Ich hab keine Zeit für so was.",
+        "Nicht jetzt. Nicht hier."
+      ],
+      "falsch": [
+        "Das hat {Zeuge} sich ausgedacht. Da ist nichts.",
+        "Ich hab nichts zu verbergen, egal was {Zeuge} sagt.",
+        "So was erzählt {Zeuge}? Das stimmt einfach nicht.",
+        "Da hat {Zeuge} was falsch verstanden.",
+        "Frag mich, was du willst. Das da ist nicht wahr.",
+        "Ich weiß nicht, wo {Zeuge} das herhat. Wahr ist es nicht.",
+        "Das ist erfunden. Von vorn bis hinten.",
+        "Du kannst gern nachsehen. Da ist nichts."
       ]
     },
     "alibi": {
@@ -2871,26 +2893,45 @@
         "Vielleicht hab ich mich in der Stunde geirrt. Mehr ist das nicht.",
         "Und? Dann war ich eben allein. Verboten ist das nicht.",
         "Wer weiß, wo {Zeuge} wirklich war. Ich war jedenfalls da, wo ich gesagt hab.",
-        "Ach, so genau weiß das doch keiner mehr."
+        "Ach, so genau weiß das doch keiner mehr.",
+        "Es war dunkel. Wer will da schon wissen, wer wo saß?",
+        "{Zeuge} war doch selber halb im Schlaf.",
+        "Ich weiß, wo ich war. Das reicht mir."
       ],
       "wut": [
         "Du läufst rum und vergleichst, wer wo war? Hast du sonst nichts zu tun?",
         "{Zeuge} lügt, und du glaubst es. Großartig.",
         "Hör auf, mir die Worte im Mund umzudrehen!",
-        "Dann frag {Zeuge} noch mal, und diesmal richtig!"
+        "Dann frag {Zeuge} noch mal, und diesmal richtig!",
+        "Jetzt zählst du mir die Schritte nach? Unverschämt!",
+        "Ich soll lügen? Und {Zeuge} nicht?",
+        "Verschwinde mit deinen Uhrzeiten!"
       ],
       "einknicken": [
         "Nein. Ich war nicht bei {Zeuge}. Das stimmt.",
         "Gut, das mit {Zeuge} war nicht wahr.",
         "Ich hab gehofft, du fragst {Zeuge} nicht.",
         "Du hast mich erwischt. Ich war woanders.",
-        "Also schön. Ich war nicht da, wo ich gesagt hab."
+        "Also schön. Ich war nicht da, wo ich gesagt hab.",
+        "Ich war nicht da. Aber nicht, weil ich was getan hab.",
+        "Gut. Ich sag dir, wo ich wirklich war."
       ],
       "flucht": [
         "Ich muss jetzt wirklich weiter.",
         "Lass mich. Ich hab genug gesagt.",
         "Das klären wir ein andermal.",
-        "Frag doch {Zeuge}, wenn {Zeuge} so viel weiß. Ich bin weg."
+        "Frag doch {Zeuge}, wenn {Zeuge} so viel weiß. Ich bin weg.",
+        "Ich muss weg. Sofort.",
+        "Frag mich morgen. Heute nicht."
+      ],
+      "falsch": [
+        "Doch, ich war da. Frag {Zeuge} noch mal.",
+        "Dann erinnert sich {Zeuge} falsch. Ich war da.",
+        "Ich war genau da, wo ich gesagt hab.",
+        "{Zeuge} war wohl selber nicht ganz wach. Ich war da.",
+        "Da muss {Zeuge} sich irren. Frag die anderen.",
+        "Ich hab nicht gelogen. Ich war da.",
+        "Wenn {Zeuge} mich nicht gesehen hat, heißt das nicht, dass ich nicht da war."
       ]
     },
     "lie": {
@@ -2899,24 +2940,43 @@
         "Dann hab ich mich eben geirrt. Das ist keine Lüge.",
         "{Zeuge} muss sich ja verteidigen. Was soll {Zeuge} sonst sagen?",
         "Ich bleib dabei. Auch wenn’s keiner hören will.",
-        "Irgendwer muss es ja gewesen sein."
+        "Irgendwer muss es ja gewesen sein.",
+        "Ich hab gesagt, was ich gesehen hab. Oder zu sehen geglaubt.",
+        "{Zeuge} hat allen Grund, mich schlechtzumachen.",
+        "Ich nehm nichts zurück."
       ],
       "wut": [
         "Jetzt lüg ich also? Schön.",
         "Dreh das nicht um! Ich hab dir nur geholfen.",
         "Dann such dir deinen Täter doch allein!",
-        "{Zeuge} hat dir was vorgeheult, und schon bin ich dran?"
+        "{Zeuge} hat dir was vorgeheult, und schon bin ich dran?",
+        "Ich lüge? Pass auf, was du sagst!",
+        "Erst fragst du mich aus, dann nennst du mich Lügner!",
+        "Raus! Und nimm {Zeuge} gleich mit!"
       ],
       "einknicken": [
         "Ja. Ich hab {Zeuge} genannt, weil mir nichts Besseres eingefallen ist.",
         "Ich wollt nur, dass du mich in Ruhe lässt.",
         "Es war dumm. Ich weiß.",
-        "Na gut. Ich weiß nicht, wer’s war. Ich hab einfach einen Namen gesagt."
+        "Na gut. Ich weiß nicht, wer’s war. Ich hab einfach einen Namen gesagt.",
+        "Ich hab’s nur gesagt, damit du gehst.",
+        "Du hast recht. Das war nicht ehrlich von mir.",
+        "Ich hatte Angst. Da kam mir der Name gerade recht."
       ],
       "flucht": [
         "Ich hab nichts mehr zu sagen.",
         "Ich geh jetzt. Frag jemand anderen.",
-        "Lass mich in Ruhe damit."
+        "Lass mich in Ruhe damit.",
+        "Ich hab genug gesagt. Ich geh.",
+        "Lass mich bloß in Ruhe."
+      ],
+      "falsch": [
+        "Ich hab nicht gelogen. Das sag ich {Zeuge} auch ins Gesicht.",
+        "Was ich gesagt hab, stimmt. Da kann {Zeuge} lange reden.",
+        "{Zeuge} sagt, ich lüge? Dann soll {Zeuge} das beweisen.",
+        "Ich hab dir die Wahrheit gesagt. Mehr kann ich nicht.",
+        "Ich bleib dabei, weil’s stimmt.",
+        "Da irrt sich {Zeuge}. Ich hab gesagt, was ich weiß."
       ]
     }
   },

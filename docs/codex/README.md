@@ -31,3 +31,5 @@ Gemeinsame Grundlagen: [regeln.md](regeln.md), [personenformat.md](personenforma
 13 [Bindungen](13-bindungen.md): Bindungen und gedeckte Personen in eigenen Worten (`bonds[].said`, `bonds[].mourn`, `protects[].said`). Zweig `codex/bindungen`.
 
 14 [Eigene Antworten](14-eigene-antworten.md): rund 50 eigene Antworten je Person auf die vier Sachfragen, neuer Ordner `content/stimmen/antworten/`. Parallel zu 13. Zweig `codex/antworten`.
+
+13b [Bindungen klar](13b-bindungen-klar.md): zweiter Durchgang über die Sätze aus 13, Bindung zuerst aussprechen, keine Rätsel. Nach 13. Zweig `codex/bindungen-klar`.

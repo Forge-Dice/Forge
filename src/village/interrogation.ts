@@ -693,6 +693,8 @@ function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng
     name = a.facts.Zeuge ?? "";
     const bond = v.bonds.find((b) => b.to === other && b.said !== undefined && b.kind !== "feud" && b.kind !== "complicity");
     line = bond?.said;
+    // Nennt die Antwort den Zeugen nicht, nennt ihn die Person selbst: sonst kommt die Bindung aus dem Nichts.
+    if (line !== undefined && name.length > 2 && !a.text.includes(name)) line = `Frag {Name}. ${line}`;
   } else if (a.occasion === "about_victim" && a.stance === "truth" && s.cast.target === null) {
     const dead = DEAD_CRIMES.includes(s.cast.crime);
     for (const p of s.cast.participants.filter((x) => x.role === "victim")) {
