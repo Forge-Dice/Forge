@@ -140,11 +140,11 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
   const ownPool = bank.byVillager.get(`${q.occasion}|${speaker.id}`) ?? [];
   const dodge = QUESTIONS.includes(q.occasion) && q.stance !== null && DODGE_STANCES.includes(q.stance);
   const ownShare = dodge ? OWN_VOICE_DODGE : q.occasion === "greeting" ? OWN_VOICE_GREETING : OWN_VOICE;
+  // Nur im eigenen Gefühl: ein Signatursatz aus dem Nachbargefühl gewann sonst gegen eine passende allgemeine Zeile,
+  // und ein Gleichgültiger sagte „Halt mir die Hand, mein Herz“ (jeder fünfte Signatursatz, Gesprächsnotiz 3, Silas).
   if (ownPool.length > 0 && rng() < ownShare) {
-    for (const feeling of near) {
-      const own = ownPool.filter((b) => fits(b, q, speaker, facts, feeling) && !used.has(`${speaker.id}|${b.id}`));
-      if (own.length > 0) return take(own, feeling);
-    }
+    const own = ownPool.filter((b) => fits(b, q, speaker, facts, q.feeling) && !used.has(`${speaker.id}|${b.id}`));
+    if (own.length > 0) return take(own, q.feeling);
   }
   for (const allowUsed of [false, true]) {
     for (const feeling of [...near, ...FEELINGS.filter((f) => f !== q.feeling && !NEIGHBOURS[q.feeling].includes(f))]) {

@@ -400,8 +400,9 @@ describe("voices", () => {
           }
         }
     }
-    // Etwa ein Drittel eigene Sätze: genug Stimme, ohne dass jemand in jedem Run denselben Satz sagt.
-    expect(own / all).toBeGreaterThan(0.25);
+    // Etwa ein Viertel eigene Sätze: genug Stimme, ohne dass jemand in jedem Run denselben Satz sagt. Seit
+    // Signatursätze nur noch im eigenen Gefühl kommen (2026-12-21), sind es etwas weniger als ein Drittel.
+    expect(own / all).toBeGreaterThan(0.2);
   });
 });
 
