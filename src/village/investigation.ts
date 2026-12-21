@@ -1109,7 +1109,8 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     if (later !== undefined && !isGreeting && (matterOfFact || action.kind === "reply" || action.kind === "farewell" || s.verhoer.closed.has(action.who))) {
       s.mentionLater.delete(action.who);
       // Wen die Antwort selbst schon nennt („Ich war bei Harriet.“), den nennt der Hinweis nicht noch einmal.
-      const inAnswer = (id: string) => person(s, id).name.split(/\s+/).slice(0, 1).some((w) => r.text.includes(w));
+      // Vor- oder Nachname: „Poynder war’s.“ und gleich danach „Frag mal Quentin Poynder“ klang wie ein Echo.
+      const inAnswer = (id: string) => person(s, id).name.split(/\s+/).some((w) => w.length > 2 && r.text.includes(w));
       const still = later.filter((id) => !s.known.has(id) && !s.dead.has(id) && !inAnswer(id)).map((id) => person(s, id));
       if (still.length > 0) {
         mentionText = mentionLine(s, still.map((x) => x.name).join(" und "), still.length > 1, action.kind === "farewell");
