@@ -689,6 +689,8 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
     const rel = relationOf(v, person(s, a.about.person));
     // Die Farbe muss zur Antwort passen: wer warm redet, erzählt nichts von Feindschaft (eine Lüge dreht das um).
     if ((a.toward === "warm" && COLD.includes(rel)) || (a.toward === "cold" && WARM.includes(rel)) || rel === "fremd") return a;
+    // Wer die eigene Schwester eben beschuldigt hat, sagt danach nicht „Ist Familie. Da redet man nicht schlecht.“ (Seed 72).
+    if (WARM.includes(rel) && s.leverage.some((l) => l.kind === "accusation" && l.from === who && l.against === a.about!.person)) return a;
     colour = rel;
     name = a.facts.Person ?? "";
     pool = farbe.meinung[rel];
@@ -759,8 +761,10 @@ function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng
     name = a.facts.Person ?? "";
     const shield = v.protects.find((p) => p.who === other && p.said !== undefined);
     const tone = a.toward ?? "neutral";
-    const bond = v.bonds.find((b) => b.to === other && b.said !== undefined && TIE_TONE[tone].includes(b.kind));
-    line = shield?.said ?? bond?.said;
+    // Nach einer eigenen Beschuldigung nichts Schützendes und keine Familienwärme über den Beschuldigten.
+    const accused = s.leverage.some((l) => l.kind === "accusation" && l.from === who && l.against === other);
+    const bond = v.bonds.find((b) => b.to === other && b.said !== undefined && TIE_TONE[tone].includes(b.kind) && !(accused && ["family", "love", "loyalty"].includes(b.kind)));
+    line = (accused ? undefined : shield?.said) ?? bond?.said;
   } else if (a.occasion === "whereabouts" && a.stance === "truth" && a.about?.witness !== undefined) {
     // Wer einen Zeugen nennt, mit dem er verbunden ist, sagt, was die beiden verbindet („Frag Beatrice, meine Frau …“).
     other = a.about.witness;

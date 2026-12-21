@@ -227,12 +227,12 @@ const PLURAL_VERB: Readonly<Record<string, string>> = {
 };
 /**
  * Two victims, and the bank line says „{Opfer} war mir manchmal zu viel“: „Noah und Peregrine war …“.
- * Only where {Opfer} opens a sentence and is the subject; „Mit {Opfer} hatte ich …“ keeps its verb.
+ * Only where {Opfer} opens a sentence (or follows „Auch“, „Nur“ …) and is the subject; „Mit {Opfer} hatte ich …“ keeps its verb.
  */
 export function pluralVictimVerb(text: string): string {
-  return text.replace(/(^|[.!?…]\s+|[„"»]\s*)\{Opfer\} (\p{Ll}+)(?!\p{L})/gu, (all, start: string, verb: string) => {
+  return text.replace(/(^|[.!?…]\s+|[„"»]\s*)((?:Auch|Und|Nur|Selbst|Sogar|Ja|Na ja,|Tja,) )?\{Opfer\} (\p{Ll}+)(?!\p{L})/gu, (all, start: string, lead: string | undefined, verb: string) => {
     const pl = PLURAL_VERB[verb];
-    return pl === undefined ? all : `${start}{Opfer} ${pl}`;
+    return pl === undefined ? all : `${start}${lead ?? ""}{Opfer} ${pl}`;
   });
 }
 
