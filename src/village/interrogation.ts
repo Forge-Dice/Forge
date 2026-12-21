@@ -282,6 +282,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   if (!repeat) said = withColour(s, who, said);
   if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against)}` };
   said = { ...said, text: onceInFull(s, said.text) };
+  if (!repeat && occasion === "about_victim") said = { ...said, text: echoOnce(s, said) };
   noteSpoken(s, who, said);
   const closing = spend(s, who, repeat ? COST.repeat : COST.ask, effects);
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
@@ -293,6 +294,25 @@ const NAME_SLOT = /\{Name\}(?:(s)(?!\p{L}))?/gu;
 function withGenitive(name: string, gen: string | undefined): string {
   if (gen === undefined || gen === "") return name;
   return /(s|ß|x|z|sh|ce)$/.test(name) ? `${name}’` : `${name}s`;
+}
+
+/**
+ * Many answers about the victim open with the echo „Der Rußballen mit dem Ledergriff?“; asked in turn,
+ * three people of one case opened with the same words (Seed 38). The first one keeps the echo, after
+ * that it is dropped when the rest of the line stands on its own.
+ */
+function echoOnce(s: InterrogationState, a: Answer): string {
+  const victim = a.facts?.Opfer;
+  if (victim === undefined || victim === "") return a.text;
+  const echo = `${victim}? `;
+  if (!a.text.startsWith(echo)) return a.text;
+  if (!s.saidLines.has("echo|opfer")) {
+    s.saidLines.add("echo|opfer");
+    return a.text;
+  }
+  const rest = a.text.slice(echo.length).trim();
+  if (rest.length < 12 || !/^\p{Lu}/u.test(rest)) return a.text;
+  return rest;
 }
 
 /**
