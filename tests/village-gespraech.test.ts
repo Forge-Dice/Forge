@@ -278,3 +278,15 @@ describe("Standardlüge ohne Einheitsauftakt", () => {
     expect(checked).toBeGreaterThan(20);
   }, 30_000);
 });
+
+describe("Aufgeflogenes Geheimnis", () => {
+  it("sagt den Satz, der für genau dieses Geheimnis geschrieben ist", async () => {
+    const { pickBlock } = await import("../src/village/voice/voice.ts");
+    const hosea = village.villagers.find((x) => x.id === "villager:hosea-vantry")!;
+    for (let i = 0; i < 20; i++) {
+      const r = (i + 0.5) / 20;
+      const b = pickBlock(bank, { occasion: "secret_exposed", feeling: "fear", stance: "*", victimKind: "human", victimForm: null, secret: "beichtverkauf" }, hosea, {}, new Set(), () => r);
+      expect(b?.secret).toBe("beichtverkauf");
+    }
+  });
+});

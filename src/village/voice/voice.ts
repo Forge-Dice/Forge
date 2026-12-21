@@ -142,6 +142,13 @@ export function pickBlock(bank: Bank, q: BlockQuery, speaker: Villager, facts: F
   const ownShare = dodge ? OWN_VOICE_DODGE : q.occasion === "greeting" ? OWN_VOICE_GREETING : OWN_VOICE;
   // Nur im eigenen Gefühl: ein Signatursatz aus dem Nachbargefühl gewann sonst gegen eine passende allgemeine Zeile,
   // und ein Gleichgültiger sagte „Halt mir die Hand, mein Herz“ (jeder fünfte Signatursatz, Gesprächsnotiz 3, Silas).
+  // Fliegt ein Geheimnis auf, sagt die Person es mit dem Satz, der für genau dieses Geheimnis geschrieben ist
+  // („Der Müller kauft mir die Beichten ab.“), nicht mit einem allgemeinen („Zieh den Strich für mich.“), der
+  // offenlässt, was sie gerade zugibt.
+  if (q.secret !== undefined) {
+    const exact = ownPool.filter((b) => b.secret === q.secret && fits(b, q, speaker, facts, q.feeling));
+    if (exact.length > 0) return take(exact, q.feeling);
+  }
   if (ownPool.length > 0 && rng() < ownShare) {
     const own = ownPool.filter((b) => fits(b, q, speaker, facts, q.feeling) && !used.has(`${speaker.id}|${b.id}`));
     if (own.length > 0) return take(own, q.feeling);
