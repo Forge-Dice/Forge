@@ -548,7 +548,11 @@ function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: St
   let shown: Feeling = feeling;
   if (clear && block.feeling !== "madness" && rng() < MAD_FLAVOUR) {
     const mad = pickBlock(ctx.bank, query("madness"), v, facts, ctx.used, rng);
-    const first = mad === null ? "" : (renderBlock(mad, v, facts, rng, surname, ctx.used).match(/^[^.!?…]+[.!…]/)?.[0] ?? "");
+    // Nicht der erste Satz einer wirren Antwort: der trägt oft selbst eine Aussage („Ich hab Sally gern um mich gehabt.“)
+    // und widersprach dann der klaren („Ich hatte mit ihr kaum zu tun.“). Ein Satz ohne Namen und Ort, keine Frage.
+    const values = Object.values(facts).filter((x): x is string => typeof x === "string" && x.length > 2).flatMap((x) => [x, ...x.split(/\s+/).filter((w) => w.length > 3)]);
+    const sentences = mad === null ? [] : (renderBlock(mad, v, facts, rng, surname, ctx.used).match(/[^.!?…]+[.!…]+/g) ?? []).map((x) => x.trim());
+    const first = sentences.slice(mad !== null && (mad.stance === "truth" || mad.stance === "lie") ? 1 : 0).find((x) => !values.some((f) => x.includes(f)) && !/\b(ich|mir|mich)\b.*\b(gern|mochte|mag|hass|kannte)\w*/i.test(x)) ?? "";
     if (first.length > 0 && first.length <= 60) text = `${text} ${first}`;
     else shown = block.feeling === "*" ? CLEAR_FEELING : block.feeling;
   } else if (clear && block.feeling !== "madness") shown = block.feeling === "*" ? CLEAR_FEELING : block.feeling;
