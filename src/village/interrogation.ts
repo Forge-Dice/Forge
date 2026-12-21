@@ -474,10 +474,12 @@ function reply(s: InterrogationState, who: string, how: ReplyHow): LogEntry {
   const rng = momentRng(s, "antwort", who, how);
   // Wer trotzdem nicht antwortet, sagt das klar und als Antwort auf deinen Satz. Vorher kam hier ein
   // zweiter Ausweich-Baustein, der an nichts anschloss („Kannst du kurz halten? Mir war sein Gruß genug.“, Seb 2026-12-18).
-  const answer: Answer =
+  const given: Answer =
     to === "evade"
       ? { ...a, stance: "evade", truthful: null, blockId: "ermittler.bleibt-zu", text: inVoice(pickLine(investigatorLines().gegenfrageBleibtZu, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack") }
       : rephrase(s.ctx, v, a, rng, to);
+  // Auch nach einer Gegenfrage: wer X eben beschuldigt hat, findet X danach nicht „recht friedlich“ (Seed 81).
+  const answer = given.occasion === "about_person" && given.stance !== "evade" ? afterAccusation(s, who, given) : given;
   // Ein kurzes Einlenken vorweg, damit man hört, dass die Person auf deine Antwort reagiert.
   const said = answer.stance === "evade" ? answer : { ...answer, text: `${transition(s, who, "einlenken", rng, answer.feeling)} ${answer.text}` };
   noteSpoken(s, who, said);
