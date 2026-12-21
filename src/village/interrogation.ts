@@ -1,7 +1,7 @@
 import type { Cast } from "./casting.ts";
 import { genusOf, prng, type Genus, type VillageState, type Villager } from "./register.ts";
 import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
-import { inVoice, investigatorLines, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
+import { inVoice, investigatorLines, namesTrade, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
 import { nameAs, tidy } from "./voice/voice.ts";
 
@@ -230,7 +230,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   // („Aufgeflogen: Verkauft Beichten …“ → „Ich trage keine Beichte aus der Kirche.“).
   if (occasion === "own_secret" && secretOut(s, who)) {
     const lines = investigatorLines().geheimnisBekannt ?? ["Das weißt du doch schon."];
-    const text = inVoice(pickLine(lines, momentRng(s, "bekannt", who), s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false);
+    const text = inVoice(pickLine(lines, momentRng(s, "bekannt", who), s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
     const said: Answer = { ...a, stance: "truth", truthful: true, blockId: "ermittler.geheimnis-bekannt", text };
     const closing = spend(s, who, COST.ask, effects);
     return { action, who, text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
@@ -296,7 +296,7 @@ function dodgeSecret(s: InterrogationState, v: Villager, said: Answer, key: stri
   if (said.blockId?.startsWith("figur.") === true) return said.text;
   const leads = investigatorLines().geruecht?.ausweichen?.[said.feeling];
   if (leads === undefined || leads.length === 0) return said.text;
-  const lead = inVoice(pickLine(leads, momentRng(s, "ausweichen", key), s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false);
+  const lead = inVoice(pickLine(leads, momentRng(s, "ausweichen", key), s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Lead and dodge together stay about as short as a greeting: the dodge keeps its first sentence and
   // only as many more as fit.
   const parts = said.text.match(/[^.!?…]+[.!?…]+[“”"»]*\s*/g)?.map((x) => x.trim()) ?? [said.text];
@@ -313,7 +313,7 @@ export const DODGE_MAX = 110;
 function hintLine(s: InterrogationState, who: string, about: string): string {
   const v = person(s, who);
   const lines = investigatorLines().andeutung ?? ["Aber bei {Name} ist nicht alles, wie es aussieht."];
-  return inVoice(pickLine(lines, momentRng(s, "andeutung", who, about), s.saidLines).replaceAll("{Name}", nameAs(v, person(s, about).name)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  return inVoice(pickLine(lines, momentRng(s, "andeutung", who, about), s.saidLines, namesTrade(v)).replaceAll("{Name}", nameAs(v, person(s, about).name)), v, s.ctx.investigatorSurname ?? "Brack", false);
 }
 
 /**
@@ -335,7 +335,7 @@ function freshOpener(s: InterrogationState, v: Villager, text: string, key: stri
   const rest = withoutStockOpener(text);
   const pool = investigatorLines().geruecht?.abwiegeln;
   if (rest === text || pool === undefined || pool.length === 0) return text;
-  const lead = inVoice(pickLine(pool, momentRng(s, "abwiegeln", key), s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false);
+  const lead = inVoice(pickLine(pool, momentRng(s, "abwiegeln", key), s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   return `${lead} ${rest}`;
 }
 
@@ -427,7 +427,7 @@ function reply(s: InterrogationState, who: string, how: ReplyHow): LogEntry {
   // zweiter Ausweich-Baustein, der an nichts anschloss („Kannst du kurz halten? Mir war sein Gruß genug.“, Seb 2026-12-18).
   const answer: Answer =
     to === "evade"
-      ? { ...a, stance: "evade", truthful: null, blockId: "ermittler.bleibt-zu", text: inVoice(pickLine(investigatorLines().gegenfrageBleibtZu, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack") }
+      ? { ...a, stance: "evade", truthful: null, blockId: "ermittler.bleibt-zu", text: inVoice(pickLine(investigatorLines().gegenfrageBleibtZu, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack") }
       : rephrase(s.ctx, v, a, rng, to);
   // Ein kurzes Einlenken vorweg, damit man hört, dass die Person auf deine Antwort reagiert.
   const said = answer.stance === "evade" ? answer : { ...answer, text: `${transition(s, who, "einlenken", rng, answer.feeling)} ${answer.text}` };
@@ -505,7 +505,7 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   const withLead = (a: Answer) => {
     const line = a.text;
     if (leadPool === undefined || line.includes(facts.Zeuge)) return line;
-    const lead = inVoice(pickLine(leadPool, momentRng(s, "vorhalt", who, String(lev.id)), s.saidLines).replaceAll("{Zeuge}", facts.Zeuge), v, s.ctx.investigatorSurname ?? "Brack", false);
+    const lead = inVoice(pickLine(leadPool, momentRng(s, "vorhalt", who, String(lev.id)), s.saidLines, namesTrade(v)).replaceAll("{Zeuge}", facts.Zeuge), v, s.ctx.investigatorSurname ?? "Brack", false);
     // Nach der Antwort auf den Vorhalt höchstens noch ein Satz: eine lange Eigenheit dahinter („Halt den Muff am Rand
     // fest, ich steig auf den Ziegel. Der Feldmesser …“) verwischt, worauf die Person gerade antwortet.
     const own = a.blockId?.startsWith("figur.") === true;
@@ -629,7 +629,7 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
     pool = farbe.meinung[rel];
   }
   if (pool === undefined || pool.length === 0) return a;
-  const line = inVoice(pickLine(pool, rng, s.saidLines).replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false);
+  const line = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)).replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Die passende Farbe ersetzt den Zufallssatz der Bank: erst bis zur Aussage kürzen, dann anhängen.
   return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, colour };
 }
@@ -744,7 +744,7 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const lines = all.einstiegAntwort;
   const rng = momentRng(s, "einstieg", who);
   const pool = reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
-  const lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false);
+  const lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   const left = s.patience.get(who) ?? 0;
   if (outcome === "gut") {
     s.patience.set(who, left + 1);
@@ -779,7 +779,7 @@ function greetingText(s: InterrogationState, v: Villager, lead: string, outcome:
   if (outcome === "gut" && own !== undefined && own.length <= 60 && WARM_GREETING.includes(ownFeeling ?? "") && rng() < OWN_AFTER_LEAD) return `${lead} ${own}`;
   const hand = outcome === "gut" || outcome === "schlecht" ? investigatorLines().einladung?.[greeting.feeling]?.[outcome] : undefined;
   if (hand === undefined || hand.length === 0) return lead;
-  return `${lead} ${inVoice(pickLine(hand, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false)}`;
+  return `${lead} ${inVoice(pickLine(hand, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false)}`;
 }
 
 /** The remarks the investigator can make right now to this person (empty when the moment has passed). */
@@ -812,7 +812,7 @@ function remark(s: InterrogationState, who: string, tone: RemarkTone, said = "")
   // Auf genau diesen Satz, wenn es dafür Antworten gibt: „Mein Vater hat mich aus der Schmiede gescheucht.“ → „Dein Vater war Schmied?“
   const own = lines.antworten?.[said]?.[outcome];
   const pool = own !== undefined && rng() < 0.8 ? own : (reactionPool(lines[outcome], lines.temperament?.[v.temperament]?.[outcome], rng) ?? lines[outcome]);
-  const text = inVoice(pickLine(pool, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack");
+  const text = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack");
   let closing: string | null = null;
   if (outcome === "gut") {
     const won = s.remarkBonus.get(who) ?? 0;
@@ -852,7 +852,7 @@ function farewell(s: InterrogationState, who: string): LogEntry {
   const curt = (s.patience.get(who) ?? 0) <= 1;
   const pool = lines === undefined ? ["Ja. Bis dann."] : curt ? lines.knapp : (lines.antwort[r.feeling] ?? lines.knapp);
   s.remarkable.delete(who);
-  return { action, who, text: inVoice(pickLine(pool, rng, s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false), effects: [] };
+  return { action, who, text: inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false), effects: [] };
 }
 
 /**
@@ -896,18 +896,20 @@ function victimName(s: InterrogationState): string {
 function investigatorSays(s: InterrogationState, action: Action): string {
   const all = investigatorLines();
   const rng = momentRng(s, "ermittler", action.who, action.kind);
+  // Brack sagt dem Pfarrer nicht „Steh nicht da wie ein Pfarrer“.
+  const avoid = namesTrade(person(s, action.who));
   if (action.kind === "press") {
     const lev = s.leverage.find((l) => l.id === action.leverage);
-    return `${pickLine(all.druck, rng, s.saidLines)} ${lev === undefined ? "" : toFace(s, lev)}`.trim();
+    return `${pickLine(all.druck, rng, s.saidLines, avoid)} ${lev === undefined ? "" : toFace(s, lev)}`.trim();
   }
   if (action.kind === "reply") return replyLine(s, action.who, action.how, rng);
-  if (action.kind === "remark") return pickLine(all.einwuerfe[action.tone].saetze, rng, s.saidLines);
+  if (action.kind === "remark") return pickLine(all.einwuerfe[action.tone].saetze, rng, s.saidLines, avoid);
   if (action.kind === "farewell") {
     if (s.closed.has(action.who) || !canFarewell(s, action.who)) return "";
     const lines = all.abschied?.saetze;
-    return lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[registerFor(s.reactions.get(action.who)?.feeling ?? "indifference", rng)], rng, s.saidLines);
+    return lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[registerFor(s.reactions.get(action.who)?.feeling ?? "indifference", rng)], rng, s.saidLines, avoid);
   }
-  if (action.occasion === "greeting") return s.asked.has(`${action.who}|greeting`) ? "Ich hätte noch eine Frage." : pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines);
+  if (action.occasion === "greeting") return s.asked.has(`${action.who}|greeting`) ? "Ich hätte noch eine Frage." : pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines, avoid);
   const r = s.reactions.get(action.who);
   const about = action.about;
   const key = action.occasion === "about_person" ? `${action.who}|about_person|${action.about ?? answerOf(s, action.who, "about_person")?.about?.person ?? ""}` : `${action.who}|${action.occasion}`;
@@ -920,8 +922,8 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   if (action.occasion === "own_secret" && !again && rumour !== undefined && g !== undefined && !s.saidLines.has(`rumour|${action.who}`) && !secretOut(s, action.who)) {
     s.saidLines.add(`rumour|${action.who}`);
     const heard = /heißt es|man sagt|sagen die|erzählt sich|reden|sagt man|fragen sich|sagen manche/i.test(rumour);
-    const lead = heard ? "" : `${pickLine(g.einleitung, rng, s.saidLines)} `;
-    return `${bridge === "" ? "" : `${bridge} `}${lead}${rumour} ${pickLine(g.nachfrage, rng, s.saidLines)}`;
+    const lead = heard ? "" : `${pickLine(g.einleitung, rng, s.saidLines, avoid)} `;
+    return `${bridge === "" ? "" : `${bridge} `}${lead}${rumour} ${pickLine(g.nachfrage, rng, s.saidLines, avoid)}`;
   }
   const isVictim = s.cast.participants.some((p) => p.id === action.who && p.role === "victim");
   const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name, opfer: isVictim }, again, rng, s.saidLines);

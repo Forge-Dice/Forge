@@ -65,6 +65,25 @@ export function timeAs(speaker: Villager, minutes: number): string {
   return `kurz vor ${next}`;
 }
 
+const TRADE_WORDS = new Map<string, RegExp>();
+/**
+ * Whether a line talks about the speaker's own trade as about someone else: the priest said
+ * „Beten? Dafür hab ich einen Pfarrer“ (Seed 901). Only the first word of the trade counts
+ * („Gepäckträger im Ruhestand“), with or without a feminine or plural ending.
+ */
+export function namesTrade(v: Pick<Villager, "trade">): (line: string) => boolean {
+  const word = v.trade.split(/\s+/)[0] ?? "";
+  if (word.length < 4) return () => false;
+  let re = TRADE_WORDS.get(word);
+  if (re === undefined) {
+    const stem = word.replace(/in$/, "");
+    re = new RegExp(`(?<!\\p{L})${stem}(in|innen|s|n)?(?!\\p{L})`, "u");
+    TRADE_WORDS.set(word, re);
+  }
+  const test = re;
+  return (line) => test.test(line);
+}
+
 const QUESTIONS: readonly string[] = QUESTION_OCCASIONS;
 
 /**
@@ -109,6 +128,8 @@ function fits(b: Block, q: BlockQuery, speaker: Villager, facts: Facts, feeling:
   if (b.tags.includes("old") && speaker.age <= 70) return false;
   if (b.tags.includes("flirt") && speaker.age < 18) return false;
   for (const p of placeholdersOf(b.text)) if (p !== "Anrede" && (facts[p as Placeholder] ?? "") === "") return false;
+  // Ein allgemeiner Satz über „den Pfarrer“ passt nicht in den Mund des Pfarrers (Seed 901).
+  if (b.villager === undefined && namesTrade(speaker)(b.text)) return false;
   return true;
 }
 
