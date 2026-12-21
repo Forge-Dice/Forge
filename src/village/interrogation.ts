@@ -281,10 +281,30 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   }
   if (!repeat) said = withColour(s, who, said);
   if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against)}` };
+  said = { ...said, text: onceInFull(s, said.text) };
   noteSpoken(s, who, said);
   const closing = spend(s, who, repeat ? COST.repeat : COST.ask, effects);
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
+}
+
+/**
+ * A full name once per answer, then the first name: „Meinen besten Egel würd ich für Jonathan Laverick nicht
+ * aufwecken. Jonathan Laverick hat den Stempel festgeleimt. … Jonathan Laverick hat auch so eine Geschichte“
+ * (Seed 937, bank line + feud + hint each with the full name). Kept when two people of the case share the first name.
+ */
+function onceInFull(s: InterrogationState, text: string): string {
+  const people = s.cast.participants.map((p) => person(s, p.id));
+  let out = text;
+  for (const p of people) {
+    const first = p.name.split(/\s+/)[0]!;
+    if (first === p.name || people.some((o) => o.id !== p.id && o.name.split(/\s+/)[0] === first)) continue;
+    const at = out.indexOf(p.name);
+    if (at < 0) continue;
+    const head = out.slice(0, at + p.name.length);
+    out = head + out.slice(head.length).split(p.name).join(first);
+  }
+  return out;
 }
 
 /**
