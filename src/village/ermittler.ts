@@ -83,7 +83,7 @@ const LinesSchema = z.strictObject({
    */
   einladung: z.partialRecord(z.enum(FEELINGS), z.strictObject({ gut: lines, schlecht: lines })).optional(),
   /** Before the first question about the secret: a lead („Mir ist was zu Ohren gekommen.“) and the ask after the rumour. */
-  geruecht: z.strictObject({ einleitung: lines, nachfrage: lines }).optional(),
+  geruecht: z.strictObject({ einleitung: lines, nachfrage: lines, ausweichen: z.partialRecord(z.enum(FEELINGS), lines).optional() }).optional(),
   /**
    * Leaving the talk (Gesprächsnotiz: talks just stopped): Brack's line by register, the person's answer by
    * feeling, `knapp` from someone whose patience is nearly gone.

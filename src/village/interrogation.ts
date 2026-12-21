@@ -273,6 +273,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   } else if (a.stance !== null && DODGE_NOTE[a.stance] !== undefined) {
     const note = occasion === "suspicion" && a.stance === "deflect" ? "schickt dich weiter, statt jemanden zu beschuldigen." : DODGE_NOTE[a.stance];
     effects.push(`${v.name} ${note}${canGiveIn(s.ctx, who, a) ? " Nachhaken lohnt sich vielleicht." : ""}`);
+    if (occasion === "own_secret" && a.stance === "evade") said = { ...said, text: dodgeSecret(s, v, said, key) };
   }
   if (!repeat) said = withColour(s, who, said);
   if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against)}` };
@@ -281,6 +282,29 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
 }
+
+/**
+ * A general bank line that dodges the question about one's own secret jumps to some other topic
+ * („Gin! Schnell, bevor mir das Glas fällt!“). Without a word that waves the question away first,
+ * it reads like a riddle; with one („Ach, lass das Gerede.“) the change of topic is plainly a dodge.
+ * Figur lines are written for the question and stay as they are.
+ */
+function dodgeSecret(s: InterrogationState, v: Villager, said: Answer, key: string): string {
+  if (said.blockId?.startsWith("figur.") === true) return said.text;
+  const leads = investigatorLines().geruecht?.ausweichen?.[said.feeling];
+  if (leads === undefined || leads.length === 0) return said.text;
+  const lead = inVoice(pickLine(leads, momentRng(s, "ausweichen", key), s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false);
+  // Lead and dodge together stay about as short as a greeting: the dodge keeps its first sentence and
+  // only as many more as fit.
+  const parts = said.text.match(/[^.!?…]+[.!?…]+[“”"»]*\s*/g)?.map((x) => x.trim()) ?? [said.text];
+  let out = `${lead} ${parts[0] ?? said.text}`;
+  for (const p of parts.slice(1)) {
+    if (`${out} ${p}`.length > DODGE_MAX) break;
+    out = `${out} ${p}`;
+  }
+  return out;
+}
+export const DODGE_MAX = 110;
 
 /** The sentence that lets a secret show through an opinion („Nur: Bei Frank ist nicht alles so, wie es aussieht.“). */
 function hintLine(s: InterrogationState, who: string, about: string): string {
