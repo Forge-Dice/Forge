@@ -106,7 +106,8 @@
   "protects": [
     {
       "who": "villager:harriet-gawber",
-      "why": "Harriet hat mit einer Zeile im Pachtbrief mehr Leute über den Winter gebracht als er in vierzig Jahren mit den Pfählen."
+      "why": "Harriet hat mit einer Zeile im Pachtbrief mehr Leute über den Winter gebracht als er in vierzig Jahren mit den Pfählen.",
+      "said": "Meine Frau {Name} bleibt da raus. Wer gegen sie aufmuckt, darf beim nächsten Hochwasser sein Fuder selber aus dem Sumpf ziehen!"
     }
   ],
   "bonds": [
@@ -114,61 +115,77 @@
       "to": "villager:jasper-snaith",
       "kind": "feud",
       "strength": 4,
-      "note": "Jasper zeigte ihm beim Feilschen den Siegelring. Er fürchtet den Tag, an dem der Aalfänger die Stelle bekannt gibt."
+      "note": "Jasper zeigte ihm beim Feilschen den Siegelring. Er fürchtet den Tag, an dem der Aalfänger die Stelle bekannt gibt.",
+      "said": "Mit dem Aalfänger {Name} feilsch ich keinen Augenblick mehr. Hält mir einen Siegelring unter die Nase und grinst, bis ich nach der Fundstelle frag!"
     },
     {
       "to": "villager:harriet-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Frau brachte ihm im ersten Winter den Vertrag bei. Seitdem geht er auf die Knie, wenn sie das Loch im Papier sucht."
+      "note": "Seine Frau brachte ihm im ersten Winter den Vertrag bei. Seitdem geht er auf die Knie, wenn sie das Loch im Papier sucht.",
+      "said": "Den Pachtbrief liest mir meine Frau {Name} seit dem ersten Winter vor. Sucht sie die Lücke, geh ich neben ihr auf die Knie.",
+      "mourn": "Im ersten Winter hat meine Frau {Name} mit mir den Pachtbrief Zeile für Zeile durchgenommen. Jetzt lieg ich vor dem verdammten Wisch auf beiden Knien und find ausgerechnet ihre Stelle nicht."
     },
     {
       "to": "villager:lettice-gawber",
       "kind": "family",
       "strength": 3,
-      "note": "Seine Älteste kann ihn heute noch blind durch die abgetorften Felder führen. Er fragt sich, wo sie den Weg gelernt hat."
+      "note": "Seine Älteste kann ihn heute noch blind durch die abgetorften Felder führen. Er fragt sich, wo sie den Weg gelernt hat.",
+      "said": "An den Arm von {Name} häng ich mich auch blind, meine Älteste bringt mich über jedes abgetorfte Feld. Wo zum Donner hat sie das gelernt?",
+      "mourn": "Früher hat mich meine Älteste {Name} blind übers Feld gebracht, jetzt komm ich mit offenen Augen nicht mal über den ersten Stich."
     },
     {
       "to": "villager:henry-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Prüft die Ladung des Sohnes mit der Faust. Was ihm zwischen den Fingern wegläuft, geht die Mühle an."
+      "note": "Prüft die Ladung des Sohnes mit der Faust. Was ihm zwischen den Fingern wegläuft, geht die Mühle an.",
+      "said": "Ein Griff in die Ladung von meinem Sohn {Name} und die Faust zu. Was unten rausläuft, kann die Mühle behalten!",
+      "mourn": "Bei jedem Fuder von {Name} hab ich den Torf mit der Faust geprüft. Mein Sohn hat mir immer die nasse Hand gedrückt, wenn’s für die Mühle langte."
     },
     {
       "to": "villager:kezia-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Er hat seiner Tochter die Haustür am ersten Morgen wieder eingehängt. Den Riegel wollte er ausbauen. Sie hat ihm die Hand vom Holz genommen."
+      "note": "Er hat seiner Tochter die Haustür am ersten Morgen wieder eingehängt. Den Riegel wollte er ausbauen. Sie hat ihm die Hand vom Holz genommen.",
+      "said": "Die Tür von meiner Tochter {Name} hängt wieder fest, dafür hab ich gesorgt. Als ich den Riegel rausnehmen wollte, hat sie mir die Hand vom Holz genommen.",
+      "mourn": "{Name} hat mich die Tür einhängen lassen, den Riegel wollte meine Tochter behalten. Jetzt steh ich da mit dem Hammer und könnt das Ding in den Boden schlagen."
     },
     {
       "to": "villager:james-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Seinen Enkel lässt er am Sonntag vor allen reden. Den Wochenlohn legt er ihm trotzdem erst am Montag hin."
+      "note": "Seinen Enkel lässt er am Sonntag vor allen reden. Den Wochenlohn legt er ihm trotzdem erst am Montag hin.",
+      "said": "Sonntags kriegt mein Enkel {Name} vor allen das Wort. Den Lohn gibt’s Montag, auch wenn er sich die Kehle aus dem Hals brüllt!",
+      "mourn": "Sonntags hab ich {Name} vor die Männer gestellt zum Reden. Jetzt halt ich am Montag den Lohn für meinen Enkel in der Faust und keiner will ihn nehmen."
     },
     {
       "to": "villager:ivy-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Lässt die Enkelin die erste Handvoll Torf an der Ofenecke abbröseln. Die schwarzen Fingerabdrücke bleiben bis zum nächsten Mai."
+      "note": "Lässt die Enkelin die erste Handvoll Torf an der Ofenecke abbröseln. Die schwarzen Fingerabdrücke bleiben bis zum nächsten Mai.",
+      "said": "Die erste Handvoll Torf am Ofen darf meine Enkelin {Name} zerbröseln. Ihre Finger bleiben bis Mai an der Wand, da wird nicht gewischt!",
+      "mourn": "{Name} hat mir den ersten Torf in der Ofenecke zerdrückt. Wer im Mai die schwarzen Fingerabdrücke meiner Enkelin wegschrubbt, den setz ich mit dem Eimer vor die Tür!"
     },
     {
       "to": "villager:william-sherratt",
       "kind": "complicity",
       "strength": 5,
-      "note": "Zwölf nasse Soden hat er Sherratt für den Verwalter an die Tür geschleppt, zwei nebeneinander, sechs Reihen lang. Dass der Kerl ihm bis heute nicht sagt, was der Sarg gewogen hat, wurmt ihn."
+      "note": "Zwölf nasse Soden hat er Sherratt für den Verwalter an die Tür geschleppt, zwei nebeneinander, sechs Reihen lang. Dass der Kerl ihm bis heute nicht sagt, was der Sarg gewogen hat, wurmt ihn.",
+      "said": "Für {Name} hab ich Torf geschleppt, bis der ganze Eingang zu war. Anständiges Gewicht, hat er gesagt, aber wie viel, verdammt, wie viel?"
     },
     {
       "to": "villager:ivor-grimshaw",
       "kind": "complicity",
       "strength": 4,
-      "note": "Hält große Stücke auf Grimshaw, seit der ihm die Karte mit den bedrohten Hütten ins Stichhaus brachte. Bis auf den schmalen Streifen mit den Namen hat er sie ihm auch wiedergegeben."
+      "note": "Hält große Stücke auf Grimshaw, seit der ihm die Karte mit den bedrohten Hütten ins Stichhaus brachte. Bis auf den schmalen Streifen mit den Namen hat er sie ihm auch wiedergegeben.",
+      "said": "Auf {Name} ist Verlass, der bringt mir eine Karte bis ins Stichhaus. Wo ein Streifen fehlt, hat der Wind dran gezerrt."
     },
     {
       "to": "villager:kenelm-gorell",
       "kind": "complicity",
       "strength": 4,
-      "note": "Einen Morgen hat Gorell den Stechern gelassen und die alten Pfahllöcher fein säuberlich ins Zelt gezeichnet. Sobald es regnet, geht Gideon nachsehen, wer draußen die zweite Grenze mitliest."
+      "note": "Einen Morgen hat Gorell den Stechern gelassen und die alten Pfahllöcher fein säuberlich ins Zelt gezeichnet. Sobald es regnet, geht Gideon nachsehen, wer draußen die zweite Grenze mitliest.",
+      "said": "{Name} und ich, wir kennen jede Grenze hier draußen. Wenn’s auf sein Zeltdach prasselt, geh ich nachsehen, wer noch mitliest."
     }
   ],
   "heartpieces": [

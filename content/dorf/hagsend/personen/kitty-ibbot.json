@@ -104,7 +104,8 @@
   "protects": [
     {
       "who": "villager:isaac-ibbot",
-      "why": "Der Onkel hat für ihren ersten Auftritt die leeren Stühle mit Körben besetzt und für jeden einzeln geklatscht."
+      "why": "Der Onkel hat für ihren ersten Auftritt die leeren Stühle mit Körben besetzt und für jeden einzeln geklatscht.",
+      "said": "Gegen Onkel {Name} sing ich keinen Ton. Ich sing lieber allen vor, dass er unschuldig ist, bis Freitag ohne Pause!"
     }
   ],
   "bonds": [
@@ -112,37 +113,47 @@
       "to": "villager:nell-bunce",
       "kind": "complicity",
       "strength": 4,
-      "note": "Nell trat für zwei Stimmen und hielt beim letzten Schuldschein die Luft an. Der verpatzte Einsatz entzweite sie, der Anspruch auf zwei Brote bleibt."
+      "note": "Nell trat für zwei Stimmen und hielt beim letzten Schuldschein die Luft an. Der verpatzte Einsatz entzweite sie, der Anspruch auf zwei Brote bleibt.",
+      "said": "Mit {Name} stimmt seit dem verpatzten Einsatz der Takt nicht mehr. Wir zwei wissen genau, wie viel Luft bis zum Ende gereicht hätte!"
     },
     {
       "to": "villager:lemuel-ibbot",
       "kind": "family",
       "strength": 5,
-      "note": "Uropa ist als einziger Schuldner vom Vorsingen befreit. Seine Gräten kommen von selber am Freitag mit."
+      "note": "Uropa ist als einziger Schuldner vom Vorsingen befreit. Seine Gräten kommen von selber am Freitag mit.",
+      "said": "Uropa {Name} muss als Einziger bei mir nicht vorsingen, wenn er mir was schuldet. Am Freitag klappern seine Gräten von ganz allein mit.",
+      "mourn": "Bei Uropa {Name} durften immer die Gräten für ihn mitsingen. Den Einsatz am Freitag geb ich noch, und wenn ich ihn zehnmal geben muss!"
     },
     {
       "to": "villager:grace-ibbot",
       "kind": "family",
       "strength": 5,
-      "note": "Mutter hat ihr für den Ernstfall einen Hecht zum Verhören versprochen. Kitty würde ihn zuerst fragen, wen er satt macht."
+      "note": "Mutter hat ihr für den Ernstfall einen Hecht zum Verhören versprochen. Kitty würde ihn zuerst fragen, wen er satt macht.",
+      "said": "Meine Mutter {Name} verspricht mir einen Hecht zum Verhören, wenn’s ernst wird. Erste Frage, wen macht er satt?",
+      "mourn": "{Name} hatte mir für den Ernstfall einen Hecht zum Verhören versprochen. Jetzt ist es ernst und ich will meine Mutter zurück, der Fisch kann gehen!"
     },
     {
       "to": "villager:isaac-ibbot",
       "kind": "family",
       "strength": 5,
-      "note": "Der Onkel sagte ihr, dass sich nicht jede leere Stelle mit einem neuen Tier füllen lässt. Sie probiert es mit Bildern."
+      "note": "Der Onkel sagte ihr, dass sich nicht jede leere Stelle mit einem neuen Tier füllen lässt. Sie probiert es mit Bildern.",
+      "said": "Onkel {Name} sagt, für ein Tier, das fehlt, kann man nicht einfach ein anderes hinstellen. Also mal ich jetzt Bilder für die Lücken, fünf bis Freitag!",
+      "mourn": "Onkel {Name} hat gesagt, ein Tier kann man nicht durch ein anderes ersetzen. Jetzt liegt sein Stuhl voll Bilder und ist immer noch leer!"
     },
     {
       "to": "villager:john-ibbot",
       "kind": "family",
       "strength": 4,
-      "note": "John bringt ihr durchsichtiges Eis für die Fenster der kleinen Kirche. Auf dem Dach ist der Schnee aus Salz."
+      "note": "John bringt ihr durchsichtiges Eis für die Fenster der kleinen Kirche. Auf dem Dach ist der Schnee aus Salz.",
+      "said": "Bis Sonntag bringt mir Onkel {Name} das klare Eis für die Fenster meiner kleinen Kirche. Den Schnee aus Salz mach ich selbst.",
+      "mourn": "Die Eisfenster für meine Kirche hat mir Onkel {Name} gebracht. Als das letzte weggetaut ist, hab ich den ganzen Chor noch mal von vorn anfangen lassen."
     },
     {
       "to": "villager:nancy-ormiston",
       "kind": "complicity",
       "strength": 5,
-      "note": "Hat Dunnage den ganzen Schuldschein vorgesungen, damit Nancy in Ruhe den Käse vertauschen konnte. Beim Austeilen besteht sie auf dem versprochenen Platz rechts vom Käufer, die erste Scheibe ist die dickste."
+      "note": "Hat Dunnage den ganzen Schuldschein vorgesungen, damit Nancy in Ruhe den Käse vertauschen konnte. Beim Austeilen besteht sie auf dem versprochenen Platz rechts vom Käufer, die erste Scheibe ist die dickste.",
+      "said": "Wenn {Name} austeilt, sitz ich rechts vom Käufer und krieg die dickste Scheibe. Ich hab meinen Teil der Abmachung bis zur letzten Strophe gehalten."
     }
   ],
   "heartpieces": [

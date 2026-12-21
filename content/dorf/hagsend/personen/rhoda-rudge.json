@@ -107,7 +107,8 @@
   "protects": [
     {
       "who": "villager:orpah-rudge",
-      "why": "Hat im Streit schon oft gewünscht, Orpah wär fort. Als Rush zum ersten Mal nach ihr schickte, saß Rhoda bis zum Morgen vor der Tür ihrer Schwester und schickte jeden Boten weg."
+      "why": "Hat im Streit schon oft gewünscht, Orpah wär fort. Als Rush zum ersten Mal nach ihr schickte, saß Rhoda bis zum Morgen vor der Tür ihrer Schwester und schickte jeden Boten weg.",
+      "said": "Ich brauch bloß ein bisschen Luft, dann beschwör ich auch vor der Wache, dass {Name} nichts damit zu tun hat."
     }
   ],
   "bonds": [
@@ -115,19 +116,24 @@
       "to": "villager:orpah-rudge",
       "kind": "family",
       "strength": 4,
-      "note": "Die große Schwester hat sie auf dem Schemel stehen lassen, als die Männer die Darre besichtigten. Seitdem behauptet Rhoda, sie habe mit acht den ersten Sud abgenommen."
+      "note": "Die große Schwester hat sie auf dem Schemel stehen lassen, als die Männer die Darre besichtigten. Seitdem behauptet Rhoda, sie habe mit acht den ersten Sud abgenommen.",
+      "said": "Meine große Schwester {Name} hat mich auf dem Schemel stehen lassen, als die Herren die Darre besahen. Seither sag ich immer, ich hab mit acht den ersten Sud abgenommen.",
+      "mourn": "Mit acht durfte ich bei meiner Schwester {Name} auf dem Schemel den Sud abnehmen, na ja, zugucken. Heut hab ich meinen Schemel näher an ihren gerückt, bloß einen Fingerbreit."
     },
     {
       "to": "villager:ezekiel-rush",
       "kind": "complicity",
       "strength": 5,
-      "note": "Stand mit Rush bei Neumond am Bahnsteig. Im erleuchteten Abteil fuhr Orpahs blauer Napf mit dem Sprung am Rand vorüber. Im Wartesaal stand er noch genau da, wo Rhoda ihn hingestellt hatte."
+      "note": "Stand mit Rush bei Neumond am Bahnsteig. Im erleuchteten Abteil fuhr Orpahs blauer Napf mit dem Sprung am Rand vorüber. Im Wartesaal stand er noch genau da, wo Rhoda ihn hingestellt hatte.",
+      "said": "Mit {Name} steh ich bei Neumond am Bahnsteig und pass auf ein blaues Schüsselchen auf. Er muss bloß im Wartesaal nachsehen, ob’s noch da ist."
     },
     {
       "to": "villager:daniel-eldred",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Daniel hat ihr drüben am Kornspeicher eine trockene Ecke überlassen. Sobald bei ihm in der Stube das Wasser schwappt, steht sie schon mit dem Eimer draußen."
+      "note": "Daniel hat ihr drüben am Kornspeicher eine trockene Ecke überlassen. Sobald bei ihm in der Stube das Wasser schwappt, steht sie schon mit dem Eimer draußen.",
+      "said": "Den Eimer für {Name} hab ich gleich an der Tür stehen, falls es wieder in seiner Stube schwappt. Er lässt mir doch am Speicher die eine trockene Ecke, grad so viel, wie ich brauch.",
+      "mourn": "{Name} hat mir am Speicher eine trockene Ecke gelassen, ich hab ihm dafür das Wasser aus der Stube getragen. Heut hab ich den Eimer ganz leise abgesetzt, als schlief er noch."
     }
   ],
   "heartpieces": [

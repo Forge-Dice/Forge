@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:jane-kilvert",
-      "why": "Ihre Tochter hat einen Bogen mit Platz für sieben Buchstaben gemalt. Nur der Platz für Leonard ist darauf schon besetzt."
+      "why": "Ihre Tochter hat einen Bogen mit Platz für sieben Buchstaben gemalt. Nur der Platz für Leonard ist darauf schon besetzt.",
+      "said": "Meine Tochter {Name} ist unschuldig. Ich sag das an jedem Halt durch, Buchstabe für Buchstabe, bis keiner mehr nach ihr fragt."
     }
   ],
   "bonds": [
@@ -107,37 +108,48 @@
       "to": "villager:john-ibbot",
       "kind": "complicity",
       "strength": 3,
-      "note": "Kauft bei John für den Fall, dass Leonard den Zug verpasst, einen steifen Platzhalter. Messingstaub an der Schürze bezahlt keinen Vorschuss."
+      "note": "Kauft bei John für den Fall, dass Leonard den Zug verpasst, einen steifen Platzhalter. Messingstaub an der Schürze bezahlt keinen Vorschuss.",
+      "said": "Bei {Name} hab ich für die Reise schon Ersatz bestellt, falls einer den Zug verpasst. K, A, M, M, E, R, die dritte Tür, und der Platz ist so gut wie besetzt."
     },
     {
       "to": "villager:charles-cripps",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Der Schildermaler hat ihr das fehlende T in Lebensgröße auf dem Rücken vorgezeichnet. Sie zieht den Mantel an der Haltestelle aus."
+      "note": "Der Schildermaler hat ihr das fehlende T in Lebensgröße auf dem Rücken vorgezeichnet. Sie zieht den Mantel an der Haltestelle aus.",
+      "said": "Das große T auf meinem Rücken hat {Name} mir vorgezeichnet. An der Haltestelle zieh ich den Mantel aus, damit jeder sein Werk sieht.",
+      "mourn": "{Name} hat mir das fehlende T über beide Schultern gemalt. Wenn ich zwischen S und E die Arme ausbreite, fährt er mir mit dem Pinsel noch mal den Rücken runter."
     },
     {
       "to": "villager:leonard-kilvert",
       "kind": "family",
       "strength": 2,
-      "note": "Leonard vermietet das ganze Kloster, einschließlich ihres Schlafzimmers. Sie hat ihm für die Reise sein eigenes Kopfkissen aufgehoben."
+      "note": "Leonard vermietet das ganze Kloster, einschließlich ihres Schlafzimmers. Sie hat ihm für die Reise sein eigenes Kopfkissen aufgehoben.",
+      "said": "Mein Mann {Name} vermietet uns sogar das Schlafzimmer im Kloster weg. Ein Kopfkissen hab ich ihm für die Reise gerettet, genau eins.",
+      "mourn": "{Name} hat das ganze Kloster vermietet, bis auf sein Kopfkissen. Sobald ich das aufschüttle, ruft mein Mann von drinnen, sein Bett sei schon belegt."
     },
     {
       "to": "villager:jane-kilvert",
       "kind": "family",
       "strength": 5,
-      "note": "Für die Tochter hat sie eine Schachtel blanker Buchstaben gesammelt, aus denen sich ein ganzer neuer Name legen lässt."
+      "note": "Für die Tochter hat sie eine Schachtel blanker Buchstaben gesammelt, aus denen sich ein ganzer neuer Name legen lässt.",
+      "said": "In der Schachtel für meine Tochter {Name} liegen so viele blanke Buchstaben, dass sie sich einen neuen Namen legen kann.",
+      "mourn": "Die blanken Buchstaben hab ich für meine Tochter {Name} gesammelt. Nachts schütteln sie sich in der Schachtel, morgens liegt wieder ihr alter Name da."
     },
     {
       "to": "villager:hubert-kilvert",
       "kind": "family",
       "strength": 4,
-      "note": "Aus den kleinen Lettern lässt sie den Sohn die Sätze legen. Ohne das T bleibt die letzte Zeile jeder Inschrift unvollständig."
+      "note": "Aus den kleinen Lettern lässt sie den Sohn die Sätze legen. Ohne das T bleibt die letzte Zeile jeder Inschrift unvollständig.",
+      "said": "Mein Sohn {Name} legt mir aus den kleinen Lettern ganze Sätze. Am Ende steht H, A, L und dann muss ich mich selber hinstellen.",
+      "mourn": "H, A, L hat mein Sohn {Name} aus Messing gelegt, beim T ist er aufgestanden und hat die Arme ausgebreitet. Nebenan übt er noch, ich hör jeden Buchstaben fallen."
     },
     {
       "to": "villager:peregrine-rawdon",
       "kind": "owed",
       "strength": 3,
-      "note": "Für die letzten Griffe zur Gedenktafel schuldet ihr Peregrine Rawdon das Messing-T aus „WARTESAAL“. Jeden Neumond, den er die Leiter nicht auftreibt, tun ihr zwischen S und E beide Arme weh."
+      "note": "Für die letzten Griffe zur Gedenktafel schuldet ihr Peregrine Rawdon das Messing-T aus „WARTESAAL“. Jeden Neumond, den er die Leiter nicht auftreibt, tun ihr zwischen S und E beide Arme weh.",
+      "said": "W, A, R und dann kommt der Buchstabe, den mir {Name} für die Griffe schuldet. Vor lauter Dienst als T kann ich abends kaum die Arme runternehmen.",
+      "mourn": "{Name} blieb mir für die Griffe das T aus „WARTESAAL“ schuldig. Die Leiter knarrt schon die ganze Nacht und er kommt über die dritte Sprosse nicht hinaus."
     }
   ],
   "heartpieces": [

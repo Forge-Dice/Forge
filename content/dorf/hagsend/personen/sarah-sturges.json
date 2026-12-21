@@ -116,11 +116,13 @@
   "protects": [
     {
       "who": "villager:unity-toller",
-      "why": "Unity las im ersten Winter bei erloschenem Licht weiter, bis die Frauen keine Angst mehr hatten. Sarah würde vor Gericht beschwören, dass in dem Buch von Anfang an ein Wachtmeister vorkam."
+      "why": "Unity las im ersten Winter bei erloschenem Licht weiter, bis die Frauen keine Angst mehr hatten. Sarah würde vor Gericht beschwören, dass in dem Buch von Anfang an ein Wachtmeister vorkam.",
+      "said": "Für {Name} steh ich ein, und wenn der Richter ein bisschen bleibt, kann er das von der ganzen Stube hören."
     },
     {
       "who": "villager:tabitha-tredwell",
-      "why": "Die Botin hat für eine Mutter nach der anderen den Weg bis an Sarahs Tür auf sich genommen. Wer sich hier nach ihr erkundigt, kriegt zuerst die Stiefel ausgezogen und muss zum Essen bleiben."
+      "why": "Die Botin hat für eine Mutter nach der anderen den Weg bis an Sarahs Tür auf sich genommen. Wer sich hier nach ihr erkundigt, kriegt zuerst die Stiefel ausgezogen und muss zum Essen bleiben.",
+      "said": "Wer nach {Name} fragt, muss bei mir erst zum Abendgebet bleiben. Jedes Bettchen kriegt sein eigenes und bis zum letzten ist das Mädchen längst zu Haus."
     }
   ],
   "bonds": [
@@ -128,43 +130,53 @@
       "to": "villager:unity-toller",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Teilt mit der Vorleserin den warmen Platz am Ofen. Wenn Unity eine Seite nicht zu Ende bringt, liest Sarah die letzten Wörter, auch wenn sie dabei raten muss."
+      "note": "Teilt mit der Vorleserin den warmen Platz am Ofen. Wenn Unity eine Seite nicht zu Ende bringt, liest Sarah die letzten Wörter, auch wenn sie dabei raten muss.",
+      "said": "Mit {Name} teil ich mir den warmen Platz am Ofen. Wenn sie beim Vorlesen am Ende der Seite stockt, helf ich ihr über die letzten Wörter, die kann ich zur Not auch raten.",
+      "mourn": "{Name} hat mir am Ofen vorgelesen, die letzten Wörter hab ich ihr manchmal abgenommen. Ich halt das Buch schon eine Weile auf den Knien, mit den ersten komm ich schlecht zurecht."
     },
     {
       "to": "villager:reginald-melling",
       "kind": "complicity",
       "strength": 4,
-      "note": "Die zwölf Quittungen stecken bei ihm unter der Fleischbank. Die Liste mit den gestrichenen Namen hütet sie unter dem Kissen des Knochens."
+      "note": "Die zwölf Quittungen stecken bei ihm unter der Fleischbank. Die Liste mit den gestrichenen Namen hütet sie unter dem Kissen des Knochens.",
+      "said": "Mit {Name} hab ich die Sonntage abgerechnet, alle zwölf. Sein Teil liegt unter der Fleischbank, meiner hat’s ein bisschen weicher."
     },
     {
       "to": "villager:selina-sproat",
       "kind": "complicity",
       "strength": 4,
-      "note": "Selina legt das Geld unter den Restetopf. Bevor der Rat getafelt hat, muss eine Frau aus dem Armenhaus schon den Dank für die Reste ausrichten. Einmal hat sich eine beim Braten versprochen."
+      "note": "Selina legt das Geld unter den Restetopf. Bevor der Rat getafelt hat, muss eine Frau aus dem Armenhaus schon den Dank für die Reste ausrichten. Einmal hat sich eine beim Braten versprochen.",
+      "said": "Wenn {Name} für uns den Restetopf richtet, schicken wir eine zum Danken hinüber. So früh, dass die Herren oft selber noch nicht wissen, was es gibt."
     },
     {
       "to": "villager:vincent-wetherell",
       "kind": "owes",
       "strength": 2,
-      "note": "Für drei Dutzend Riegel Seife schuldet sie dem Hausierer ein Bett. Wenn Solomon ihn vor die Tür setzt, zieht Sarah hinter den Ofenschirm und lässt ihm das große."
+      "note": "Für drei Dutzend Riegel Seife schuldet sie dem Hausierer ein Bett. Wenn Solomon ihn vor die Tür setzt, zieht Sarah hinter den Ofenschirm und lässt ihm das große.",
+      "said": "Für drei Dutzend Riegel Seife schuld ich {Name} ein Bett. Wenn’s ihn daheim nicht mehr hält, kriegt er das große und ich rück hinter den Ofenschirm.",
+      "mourn": "Drei Dutzend Riegel Seife hat {Name} mir gebracht, dafür hatte ich ihm mein großes Bett versprochen. Ich schlaf heut hinterm Ofenschirm, dann ist es wenigstens eine Nacht lang seins."
     },
     {
       "to": "villager:susannah-tredwell",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Die Hebamme kommt auch bei vollem Haus und bringt für jede Heimfahrt einen warmen Rock. Ein Paar Schuhe hat Sarah noch keinem Bett zuordnen können."
+      "note": "Die Hebamme kommt auch bei vollem Haus und bringt für jede Heimfahrt einen warmen Rock. Ein Paar Schuhe hat Sarah noch keinem Bett zuordnen können.",
+      "said": "Auch wenn schon alle Betten voll sind, kommt {Name} mit einem warmen Rock für die Heimfahrt. Bloß bei dem einen Paar Schuhe wissen wir beide nicht, zu welchem Bett’s gehört.",
+      "mourn": "Für jede Heimfahrt brachte {Name} einen warmen Rock mit. Den letzten hab ich einer umgelegt und dann hab ich sie gebeten, doch noch ein bisschen bei mir zu bleiben."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Mercy schickt die Frauen mit einer Badmarke für die ganze Familie. Sarah nimmt sie an der Tür in Empfang und lässt die nassen Handtücher noch bis zur Abfahrt übers Geländer hängen."
+      "note": "Mercy schickt die Frauen mit einer Badmarke für die ganze Familie. Sarah nimmt sie an der Tür in Empfang und lässt die nassen Handtücher noch bis zur Abfahrt übers Geländer hängen.",
+      "said": "Wenn {Name} mir jemanden schickt, kann der bleiben, bis die Wäsche trocken ist. Hier am Geländer dauert das manchmal ganz wundersam lang."
     },
     {
       "to": "villager:tabitha-tredwell",
       "kind": "complicity",
       "strength": 4,
-      "note": "Als die Orgel aussetzte, hat sie Vantry den Namen der zweiten Mutter sagen hören. Tabitha brachte ihr die Antwort der ersten in der geschlossenen Faust zurück. Sarah musste ihr zum Lesen die Finger einzeln aufmachen."
+      "note": "Als die Orgel aussetzte, hat sie Vantry den Namen der zweiten Mutter sagen hören. Tabitha brachte ihr die Antwort der ersten in der geschlossenen Faust zurück. Sarah musste ihr zum Lesen die Finger einzeln aufmachen.",
+      "said": "Wenn {Name} mir vom Kirchgang eine Antwort mitbringt, muss ich ihr fürs Lesen die Finger einzeln aufmachen. Bei der letzten hab ich ein Weilchen mit dem kleinen gewartet."
     }
   ],
   "heartpieces": [

@@ -116,7 +116,8 @@
   "protects": [
     {
       "who": "villager:winnie-sherratt",
-      "why": "Winnie gießt den ganzen Rosenstock, wenn der Mutter die Hände zittern. Fragt Gall nach dem Blau, sagt Temperance, das komme bei weißen Rosen im zweiten Jahr."
+      "why": "Winnie gießt den ganzen Rosenstock, wenn der Mutter die Hände zittern. Fragt Gall nach dem Blau, sagt Temperance, das komme bei weißen Rosen im zweiten Jahr.",
+      "said": "{Name} hat bloß zugeschaut, ganz still, die Hände im Schoß. Wenn eine mit zur Wache muss, nehm ich den guten Kragen und geh selber."
     }
   ],
   "bonds": [
@@ -124,31 +125,40 @@
       "to": "villager:william-sherratt",
       "kind": "family",
       "strength": 4,
-      "note": "Unter dem Stuhl des Schwiegervaters hat sie den Erlass glattgestrichen. Es war schon ein Loch im Papier, wo er immer mit dem Daumen prüft, ob es noch da ist."
+      "note": "Unter dem Stuhl des Schwiegervaters hat sie den Erlass glattgestrichen. Es war schon ein Loch im Papier, wo er immer mit dem Daumen prüft, ob es noch da ist.",
+      "said": "Unter dem Stuhl von meinem Schwiegervater {Name} streich ich den Erlass immer wieder glatt. Wo er den Daumen drauflegt, ist schon ein Löchlein drin, grad für die Kuppe.",
+      "mourn": "Meinem Schwiegervater {Name} hab ich den Erlass unterm Stuhl glattgestrichen. Heut hab ich selber durch das kleine Loch gefühlt, ob er noch da ist."
     },
     {
       "to": "villager:uriah-sherratt",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Mann hat ihr einen Rosengarten versprochen, als sie noch beide zu Fuß zum Friedhof gingen. Mit dem zweiten Kaufpreis hat er ihr den ersten Stock bezahlt."
+      "note": "Ihr Mann hat ihr einen Rosengarten versprochen, als sie noch beide zu Fuß zum Friedhof gingen. Mit dem zweiten Kaufpreis hat er ihr den ersten Stock bezahlt.",
+      "said": "Einen Rosengarten hat mir mein Mann {Name} versprochen, einen ganzen Garten, als wir beide noch zu Fuß gingen. Den ersten Stock hat er mir schon bezahlt.",
+      "mourn": "Mein Mann {Name} hat mir auf dem Weg zum Friedhof einen Rosengarten versprochen. Vom ersten Stock hab ich heut ein bisschen was abgeschnitten, das reicht schon für zwei."
     },
     {
       "to": "villager:seth-sherratt",
       "kind": "family",
       "strength": 2,
-      "note": "Dem Schwager steckt sie vor jedem Gang die Nelken an. Die Stiele bindet sie so kurz, dass sie beim Gehen nicht gegen das Holz schlagen."
+      "note": "Dem Schwager steckt sie vor jedem Gang die Nelken an. Die Stiele bindet sie so kurz, dass sie beim Gehen nicht gegen das Holz schlagen.",
+      "said": "Für meinen Schwager {Name} bind ich die Nelken ganz kurz an die Jacke. So kurz, dass ihm unterwegs kein einziger Stiel ans Holz klopft.",
+      "mourn": "Vor jedem Gang hab ich meinem Schwager {Name} die Nelken angesteckt. Ein bisschen länger hab ich die Stiele heut gelassen, ich hätt so gern was gehört."
     },
     {
       "to": "villager:winnie-sherratt",
       "kind": "family",
       "strength": 5,
-      "note": "Mit der Tochter teilt sie nach der Arbeit das letzte bisschen Rosensalbe. Wenn Winnie schon schläft, streicht sie ihr die Finger einzeln ein."
+      "note": "Mit der Tochter teilt sie nach der Arbeit das letzte bisschen Rosensalbe. Wenn Winnie schon schläft, streicht sie ihr die Finger einzeln ein.",
+      "said": "Das letzte bisschen Rosensalbe teil ich mit meiner Tochter {Name}. Wenn sie schon schläft, streich ich ihr jeden Finger einzeln ein, den kleinen zuerst.",
+      "mourn": "{Name} hat mir nach der Arbeit immer die Hälfte von der Rosensalbe gelassen. Ich hab mit dem Finger eine Rille durch die Mitte gezogen, damit ich meiner Tochter nichts wegnehm."
     },
     {
       "to": "villager:lionel-harbottle",
       "kind": "complicity",
       "strength": 3,
-      "note": "Er holt die Blüten nach dem Abendläuten. An Nelken und Rosmarin kann sie seine Pfeifen noch auf die Woche genau auseinanderhalten."
+      "note": "Er holt die Blüten nach dem Abendläuten. An Nelken und Rosmarin kann sie seine Pfeifen noch auf die Woche genau auseinanderhalten.",
+      "said": "Nach dem Abendläuten holt {Name} die Blüten bei mir. Ein bisschen Rosmarin zwischen den Nelken und ich kann an seiner Pfeife die Woche erraten."
     }
   ],
   "heartpieces": [

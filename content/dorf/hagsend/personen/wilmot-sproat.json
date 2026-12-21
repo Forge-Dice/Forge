@@ -114,7 +114,8 @@
   "protects": [
     {
       "who": "villager:felix-dymond",
-      "why": "Als die Witwe mit dem Rock tanzte, hielt der Junge ihr das Kissen als Kopf hin. Wilmot hat am Ende für die beiden umsonst weitergespielt und der Post den ersten Tanz berechnet."
+      "why": "Als die Witwe mit dem Rock tanzte, hielt der Junge ihr das Kissen als Kopf hin. Wilmot hat am Ende für die beiden umsonst weitergespielt und der Post den ersten Tanz berechnet.",
+      "said": "{Name} hat nichts angestellt, ich übernehm die ganze Vorstellung samt dem letzten falschen Ton."
     }
   ],
   "bonds": [
@@ -122,31 +123,41 @@
       "to": "villager:wallace-sproat",
       "kind": "family",
       "strength": 4,
-      "note": "Vater holt zum Stimmen einen Ton aus jedem Fass. Bei den schlechten spielt der Sohn vorsichtshalber schneller."
+      "note": "Vater holt zum Stimmen einen Ton aus jedem Fass. Bei den schlechten spielt der Sohn vorsichtshalber schneller.",
+      "said": "Zum Stimmen holt Vater {Name} mir einen Ton aus jedem Fass. Ob ich den guten vom schlechten unterscheiden kann, hört man daran, wie schnell die Herrschaften tanzen müssen.",
+      "mourn": "Vater {Name} hat mir zum Stimmen die Fässer angeklopft. Beim letzten hätt ich ihm gern noch mal widersprochen, so tief kommt meine Geige gar nicht runter."
     },
     {
       "to": "villager:selina-sproat",
       "kind": "family",
       "strength": 5,
-      "note": "Er hat Mutter bis heute nicht gesagt, warum der Onkel ausgerechnet bei Mercy sucht. Er spielt jetzt auch vor der Badestube, damit er ihn kommen sieht."
+      "note": "Er hat Mutter bis heute nicht gesagt, warum der Onkel ausgerechnet bei Mercy sucht. Er spielt jetzt auch vor der Badestube, damit er ihn kommen sieht.",
+      "said": "Was Mutter {Name} wohl sagen würd, wenn sie wüsste, warum ich jetzt vorm Badehaus spiel? Den trockenen Platz am Herd hält sie meiner Geige jedenfalls noch frei.",
+      "mourn": "Mutter {Name} hat mir am Herd ein trockenes Plätzchen für die Geige gelassen. Ich hab ihr immer noch einen Tanz vorgespielt, wenn sie wissen wollte, warum der Onkel zur Badestube läuft."
     },
     {
       "to": "villager:sally-sproat",
       "kind": "family",
       "strength": 3,
-      "note": "Die Schwester sagt ihm die ersten zwei Sätze eines Streits vor. Er kennt inzwischen vier Ehepaare, bei denen er mit einem schnellen Tanz den dritten Satz verhindern kann."
+      "note": "Die Schwester sagt ihm die ersten zwei Sätze eines Streits vor. Er kennt inzwischen vier Ehepaare, bei denen er mit einem schnellen Tanz den dritten Satz verhindern kann.",
+      "said": "Meine Schwester {Name} spielt mir die ersten zwei Sätze von jedem Ehestreit vor. Bei vier Paaren weiß ich schon, mit welchem Tanz ich den dritten verhindern kann.",
+      "mourn": "{Name} hat mir abends die Eheleute mit beiden Stimmen vorgemacht. Wenn der Gast jetzt beim dritten Satz die Tür zuknallt, weiß ich, welchen Tanz mir meine Schwester geraten hätte."
     },
     {
       "to": "villager:delia-butters",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Auf Delias Walze fehlt inzwischen die halbe Melodie. Er spielt ihr am Sonntag die fehlenden Takte durchs Dachfenster. Sie hat ihm als Erste einen Tanz beigebracht."
+      "note": "Auf Delias Walze fehlt inzwischen die halbe Melodie. Er spielt ihr am Sonntag die fehlenden Takte durchs Dachfenster. Sie hat ihm als Erste einen Tanz beigebracht.",
+      "said": "Von {Name} hab ich den ersten Tanz gelernt. Sonntags spiel ich ihr durchs Dachfenster die Takte dazu, die ihre Walze inzwischen verschluckt, fast eine halbe Melodie.",
+      "mourn": "Beim ersten Tanz mit {Name} bin ich ihr auf den Fuß getreten. Jetzt stockt ihre Walze jedes Mal an der Stelle und ich krieg den Bogen nicht hoch, um für sie weiterzuspielen."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "owes",
       "strength": 3,
-      "note": "Gall hat der Witwe den Ring aus dem Pfandhaus zurückgeholt. Wilmot schuldet ihr dafür vier Abende Musik ohne Hut auf dem Tisch."
+      "note": "Gall hat der Witwe den Ring aus dem Pfandhaus zurückgeholt. Wilmot schuldet ihr dafür vier Abende Musik ohne Hut auf dem Tisch.",
+      "said": "Weil {Name} der Witwe den Ring ausgelöst hat, schuld ich ihr vier Abende Musik ohne Hut auf dem Tisch. Von einer offenen Geigenschachtel hat sie kein Wort gesagt.",
+      "mourn": "Vier Abende sollte ich für {Name} geigen, weil sie der Witwe den Ring ausgelöst hatte. Den Hut hat sie mir so hoch gehängt, jetzt komm ich selber nicht mehr ran."
     }
   ],
   "heartpieces": [

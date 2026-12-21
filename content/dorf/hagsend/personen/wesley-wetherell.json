@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:peter-mowbray",
-      "why": "Peter hat extra einen zweiten grünen Handschuh drangehängt, damit Oma ihm winken und gleichzeitig kassieren kann."
+      "why": "Peter hat extra einen zweiten grünen Handschuh drangehängt, damit Oma ihm winken und gleichzeitig kassieren kann.",
+      "said": "{Name} hat nichts gemacht, das geht alles auf meinen Zettel. Ich kann schon anschreiben lassen, auch wenn ich die Tüte gar nicht voll hab."
     }
   ],
   "bonds": [
@@ -107,43 +108,56 @@
       "to": "villager:vincent-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Uropa wäscht das Dorf weg. Wesley hält dabei die Schüssel und fischt ihm die kleinen Fenster raus."
+      "note": "Uropa wäscht das Dorf weg. Wesley hält dabei die Schüssel und fischt ihm die kleinen Fenster raus.",
+      "said": "Wenn Uropa {Name} das Dorf aus Seife wegwäscht, halt ich die Schüssel und fisch ihm die Fenster raus. Für jedes Haus kriegt er wenigstens eins zurück.",
+      "mourn": "Uropa {Name} hat die Häuser in meiner Schüssel gewaschen, bis sie weg waren. Ich hab ihm noch ein Fenster rausgefischt, ob man ihn wohl von da aus sieht?"
     },
     {
       "to": "villager:solomon-wetherell",
       "kind": "family",
       "strength": 4,
-      "note": "Opa hebt ihn jeden Abend auf den Ladentisch, damit er Oma an der Büste einen Gutenachtkuss geben kann."
+      "note": "Opa hebt ihn jeden Abend auf den Ladentisch, damit er Oma an der Büste einen Gutenachtkuss geben kann.",
+      "said": "Abends hebt mich Opa {Name} auf den Ladentisch, dann kann ich der Oma aus Wachs einen Gutenachtkuss geben. Die steht zu hoch, auch für zweimal Zehenspitzen.",
+      "mourn": "Opa {Name} hat mich abends bis an Omas Backe aus Wachs gehoben. Ich hab mich heut auf die Bonbondose gestellt, aber ein Kuss fehlt noch, der für ihn."
     },
     {
       "to": "villager:tobias-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Auf Papas Schultern ist er der Größte auf dem Markt. Er brüllt „Schluss“, bis sogar die Tauben abhauen."
+      "note": "Auf Papas Schultern ist er der Größte auf dem Markt. Er brüllt „Schluss“, bis sogar die Tauben abhauen.",
+      "said": "Auf den Schultern von Papa {Name} bin ich der Größte auf dem Markt. Ich darf so lang „Schluss“ rufen, bis auch die letzte Taube weg ist!",
+      "mourn": "Papa {Name} hat mich zum Schlussrufen auf die Schultern genommen. Von hier unten krieg ich die Tauben nicht weg, die denken, ich will was kaufen."
     },
     {
       "to": "villager:susan-wetherell",
       "kind": "family",
       "strength": 5,
-      "note": "Mama hat ihm das erste Küken in die Mütze gesetzt. Da drin hält er ihm jetzt jeden Morgen den Platz warm."
+      "note": "Mama hat ihm das erste Küken in die Mütze gesetzt. Da drin hält er ihm jetzt jeden Morgen den Platz warm.",
+      "said": "Mama {Name} hat mir das erste Küken in die Mütze gesetzt. Ich trag sie jetzt schon vorm Frühstück, damit’s das Kleine nachher warm hat.",
+      "mourn": "Mein erstes Küken hat Mama {Name} mir in die Mütze gesetzt. Ich halt ihm den Platz jeden Morgen warm und der Mama den neben mir."
     },
     {
       "to": "villager:una-wetherell",
       "kind": "family",
       "strength": 4,
-      "note": "Tante Una hat ihm die Schachtel für die Zuckerschnecke gezeigt. Mit seinen zwei Händen zusammen kriegt er den Deckel gerade so zu."
+      "note": "Tante Una hat ihm die Schachtel für die Zuckerschnecke gezeigt. Mit seinen zwei Händen zusammen kriegt er den Deckel gerade so zu.",
+      "said": "Tante {Name} hat im Koffer eine Schachtel für meine Zuckerschnecke. Den Deckel krieg ich mit beiden Händen zu, kann dann noch einer die Schleife machen?",
+      "mourn": "Meine Tante {Name} hat mir die Schachtel für die Zuckerschnecke gezeigt. Ich hab sie mit beiden Händen zugehalten, weil sie erst in London aufgehen sollte."
     },
     {
       "to": "villager:peter-mowbray",
       "kind": "complicity",
       "strength": 5,
-      "note": "Hat Peter versprochen, die Haare bei Regen mit einem Topf abzudecken. Dafür darf er allein mit der Scheuche reden, solange die Tüte reicht."
+      "note": "Hat Peter versprochen, die Haare bei Regen mit einem Topf abzudecken. Dafür darf er allein mit der Scheuche reden, solange die Tüte reicht.",
+      "said": "Für {Name} halt ich bei Regen den Topf über die Haare von der Oma. Wie viel Zeit zum Erzählen krieg ich dafür, wenn’s bloß tröpfelt?"
     },
     {
       "to": "villager:ivy-gawber",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Hat Ivy für ihre Himmelspost ein Stück von Uropas kleiner Seifenpost gegeben. Sie versprach, nach einer Großmutter zu fragen, sobald sie mit der Mutter für Nell fertig ist."
+      "note": "Hat Ivy für ihre Himmelspost ein Stück von Uropas kleiner Seifenpost gegeben. Sie versprach, nach einer Großmutter zu fragen, sobald sie mit der Mutter für Nell fertig ist.",
+      "said": "Von Uropas Post aus Seife hab ich {Name} ein Stück für die Himmelspost gegeben. Erst ist eine Mutter dran und dann fragt sie für mich nach einer Oma.",
+      "mourn": "{Name} hat mir versprochen, bei der Himmelspost nach einer Oma zu fragen. Das Stück Seife hab ich ihr geschenkt, krieg ich jetzt wenigstens die Antwort?"
     }
   ],
   "heartpieces": [

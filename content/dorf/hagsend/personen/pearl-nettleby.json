@@ -100,7 +100,8 @@
   "protects": [
     {
       "who": "villager:miles-prowse",
-      "why": "Miles wartet vor der Mühle, bis die Hündin ihren Lohn selber auf den Hof getragen hat. Er hat als Einziger gefragt, wie viel der kleine Hund zum Bleiben verdienen muss."
+      "why": "Miles wartet vor der Mühle, bis die Hündin ihren Lohn selber auf den Hof getragen hat. Er hat als Einziger gefragt, wie viel der kleine Hund zum Bleiben verdienen muss.",
+      "said": "{Name} hat alles richtig gemacht, das kann sogar der Hund bestätigen. Ich hab ihm keinen Pfiff vorgemacht, ehrlich."
     }
   ],
   "bonds": [
@@ -108,37 +109,48 @@
       "to": "villager:miriam-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Oma stellt ihr manchmal ein volles Schälchen vor die eigene Tür. Dann soll Pearl erzählen, was sie selber falsch gemacht hat."
+      "note": "Oma stellt ihr manchmal ein volles Schälchen vor die eigene Tür. Dann soll Pearl erzählen, was sie selber falsch gemacht hat.",
+      "said": "Wenn Oma {Name} mir ein volles Schälchen vor die Tür stellt, muss ich ihr sagen, was der Hund angestellt hat. Ach, was ich angestellt hab.",
+      "mourn": "Oma {Name} hat mir immer das Schälchen hingestellt, wenn ich ihr was beichten sollte. Heut hab ich’s selber hingestellt und dem Hund alles gesagt, ganz leise."
     },
     {
       "to": "villager:phineas-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Der Vater hat ihr den Pfiff für die hinterste Reihe beigebracht. Für die Heimkehr des Hundes probiert sie es jeden Tag mit weniger Zucker."
+      "note": "Der Vater hat ihr den Pfiff für die hinterste Reihe beigebracht. Für die Heimkehr des Hundes probiert sie es jeden Tag mit weniger Zucker.",
+      "said": "Von meinem Vater {Name} kann ich den Pfiff für die hinterste Reihe. Damit mein Hund auch ohne Zucker heimkommt, brech ich jeden Tag ein kleineres Stück ab.",
+      "mourn": "Den Pfiff für die hinterste Reihe hat Vater {Name} mir beigebracht. Mein Hund rennt beim ersten Mal immer noch zu der Stelle, wo Vater stand."
     },
     {
       "to": "villager:nora-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Die Mutter bringt ihr die Wolle für die kleinen Schafe aus Garn. Die schwarzen muss Pearl seit dem Begräbnis getrennt halten."
+      "note": "Die Mutter bringt ihr die Wolle für die kleinen Schafe aus Garn. Die schwarzen muss Pearl seit dem Begräbnis getrennt halten.",
+      "said": "Meine Mutter {Name} bringt mir die Wolle für die kleinen Schafe aus Garn. Die schwarzen muss der Hund in Ruhe lassen, nein, ich muss sie extra stellen.",
+      "mourn": "Mutter {Name} hat mir aus der Wolle die weichsten Fäden für meine Schäfchen rausgesucht. Der Hund hat seine Nase reingesteckt und ich meine gleich daneben."
     },
     {
       "to": "villager:oliver-nettleby",
       "kind": "family",
       "strength": 4,
-      "note": "Hebt für den großen Bruder die weißen Fäden aus der Wolle. Er hat ihr die Lupe geliehen, um den winzigen Namen auf der Hundemarke lesen zu können."
+      "note": "Hebt für den großen Bruder die weißen Fäden aus der Wolle. Er hat ihr die Lupe geliehen, um den winzigen Namen auf der Hundemarke lesen zu können.",
+      "said": "Für meinen großen Bruder {Name} zupf ich die weißen Fäden aus der Wolle. Durch seine Lupe kann ich sogar den winzigen Namen auf der Hundemarke lesen.",
+      "mourn": "Mein Bruder {Name} hat mir die Lupe für die Hundemarke geliehen. Ich hab sie ihm ganz blank gerieben, jetzt ist nicht mal mehr sein Finger drauf."
     },
     {
       "to": "villager:margaret-nettleby",
       "kind": "family",
       "strength": 5,
-      "note": "Ihre Schwester lässt sie hinter dem Markttisch sitzen und für die beiden Köpfe die Augen aufmachen. Bei Crowle winkt sie vorher."
+      "note": "Ihre Schwester lässt sie hinter dem Markttisch sitzen und für die beiden Köpfe die Augen aufmachen. Bei Crowle winkt sie vorher.",
+      "said": "Bei meiner Schwester {Name} sitz ich hinterm Markttisch und darf dem Lamm an beiden Köpfen die Augen aufmachen. Manchmal winkt sie mir schon vorher.",
+      "mourn": "Wenn meine Schwester {Name} mir zugewinkt hat, musste ich die Augen von beiden Köpfen aufmachen. Ich hab heut hinterm Tisch gewartet, bis mir selber die Augen zugefallen sind."
     },
     {
       "to": "villager:miles-prowse",
       "kind": "complicity",
       "strength": 5,
-      "note": "Sie bringt ihm die Hündin jeden Morgen zum Mahlboden. Mit der Marke vom Hals des jungen Hundes holen sie abends gemeinsam das Futtergeld ab."
+      "note": "Sie bringt ihm die Hündin jeden Morgen zum Mahlboden. Mit der Marke vom Hals des jungen Hundes holen sie abends gemeinsam das Futtergeld ab.",
+      "said": "Zu {Name} auf den Mahlboden läuft die Hündin jeden Morgen von ganz allein. Na ja, ich bring sie hin, aber abends holen wir zu zweit was ab."
     }
   ],
   "heartpieces": [

@@ -100,11 +100,13 @@
   "protects": [
     {
       "who": "villager:grace-ibbot",
-      "why": "Grace hat die Sucher am Markt oft genug aufgehalten. Wenn jemand zu früh am Bach steht, lenkt Gwendolen ihn mit einer Handvoll Perlen ins flache Wasser."
+      "why": "Grace hat die Sucher am Markt oft genug aufgehalten. Wenn jemand zu früh am Bach steht, lenkt Gwendolen ihn mit einer Handvoll Perlen ins flache Wasser.",
+      "said": "Wer {Name} verdächtigt, den nehm ich mit in den Küchenschrank. Bei Licht kann ich schlecht zeigen, an welcher Perle der Kaufmann mich betrogen hat."
     },
     {
       "who": "villager:mercy-heskett",
-      "why": "Mercy hat die Rechnungen der Frauen in der Badetasche behalten, als der Einnehmer die Hütte leeren wollte. Sie soll selber entscheiden, wann sie das Stück zu Geld macht."
+      "why": "Mercy hat die Rechnungen der Frauen in der Badetasche behalten, als der Einnehmer die Hütte leeren wollte. Sie soll selber entscheiden, wann sie das Stück zu Geld macht.",
+      "said": "Für {Name} bürg ich mit meiner besten Perle. Einwandfrei, die Frau wie das Pfand."
     }
   ],
   "bonds": [
@@ -112,19 +114,23 @@
       "to": "villager:ivor-grimshaw",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Ivor legt sonntags die Schere hin. Sie hat ihm die Griffe mit Schilf umwickelt, damit er sich die Hand nicht wieder aufreibt. Wofür er hustet, weiß sie nicht."
+      "note": "Ivor legt sonntags die Schere hin. Sie hat ihm die Griffe mit Schilf umwickelt, damit er sich die Hand nicht wieder aufreibt. Wofür er hustet, weiß sie nicht.",
+      "said": "{Name} legt mir sonntags die Schere hin, guter Stahl, raue Griffe. Ich hab sie ihm mit Schilf umwickelt, seitdem reibt er sich die Hand nicht mehr auf.",
+      "mourn": "Sonntags lag die Schere von {Name} am Wasser, die Griffe hatte ich ihm mit Schilf umwickelt. Dass ich sein Husten mal für eine Ente hielt, ist mir erst heut wieder eingefallen."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 5,
-      "note": "Den Verschluss der Tasche kann nur Mercy öffnen. Wer die Perle wiederfindet, findet auch die Quittungen für die Überfahrten."
+      "note": "Den Verschluss der Tasche kann nur Mercy öffnen. Wer die Perle wiederfindet, findet auch die Quittungen für die Überfahrten.",
+      "said": "Den Verschluss für {Name} hab ich so gut eingepasst, dass ich selber die Tasche nicht mehr aufkrieg."
     },
     {
       "to": "villager:isaac-ibbot",
       "kind": "complicity",
       "strength": 3,
-      "note": "An Ibbots Reusen schätzt sie die kleine Klappe, an ihm das schlechte Gewissen. Wenn sie morgens die Fährmünzen ins Sieb schüttet, muss sie bloß nach Jaspers Rückfahrt fragen, schon schaut er auf seine Schuhe."
+      "note": "An Ibbots Reusen schätzt sie die kleine Klappe, an ihm das schlechte Gewissen. Wenn sie morgens die Fährmünzen ins Sieb schüttet, muss sie bloß nach Jaspers Rückfahrt fragen, schon schaut er auf seine Schuhe.",
+      "said": "An den Reusen von {Name} gefällt mir die kleine Klappe. An ihm, dass er beim Wort Rückfahrt lieber auf die Schuhe schaut."
     }
   ],
   "heartpieces": [

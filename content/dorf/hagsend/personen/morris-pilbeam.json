@@ -117,7 +117,8 @@
   "protects": [
     {
       "who": "villager:rachel-ormiston",
-      "why": "Sie hat ihm schon vor dem Antrag gesagt, dass er an zweiter Stelle kommt. So ehrlich war bei einem Geschäft noch nie jemand zu ihm."
+      "why": "Sie hat ihm schon vor dem Antrag gesagt, dass er an zweiter Stelle kommt. So ehrlich war bei einem Geschäft noch nie jemand zu ihm.",
+      "said": "Für {Name} bürge ich ohne jede Bedingung, ein einziges Mal und nur heut."
     }
   ],
   "bonds": [
@@ -125,25 +126,31 @@
       "to": "villager:rachel-ormiston",
       "kind": "complicity",
       "strength": 4,
-      "note": "Rachel weiß, dass Nicholas für sie gebürgt hat. Für den zweiten Monat will sie die Haushaltskasse nehmen, in die er für seine eigene Hochzeit mit ihr einzahlt."
+      "note": "Rachel weiß, dass Nicholas für sie gebürgt hat. Für den zweiten Monat will sie die Haushaltskasse nehmen, in die er für seine eigene Hochzeit mit ihr einzahlt.",
+      "said": "{Name} und ich haben für unsern Haushalt schon eine Kasse, sofern man den Schlüssel findet. Ich find ihn."
     },
     {
       "to": "villager:nicholas-melling",
       "kind": "owes",
       "strength": 4,
-      "note": "Nicholas hat als Bürge die erste Monatsmiete für die Brautkammer bezahlt. Morris schuldet ihm den Monat und hat um Aufschub bis zur Hochzeit gebeten."
+      "note": "Nicholas hat als Bürge die erste Monatsmiete für die Brautkammer bezahlt. Morris schuldet ihm den Monat und hat um Aufschub bis zur Hochzeit gebeten.",
+      "said": "Für meine Brautkammer bürgt {Name}, die erste Miete hat er auch schon bezahlt. Die sechs Schilling kriegt er zur Hochzeit wieder, falls es zu einer kommt.",
+      "mourn": "{Name} hatte mir die erste Miete vorgestreckt und bis zur Hochzeit Zeit gegeben. Ich hatte ihn schon als Trauzeugen eingetragen, gleich unter den sechs Schilling."
     },
     {
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 5,
-      "note": "Hält die Abrechnung für den Dornhof mit den durchgedrückten Kreuzen bereit. Crowle hat ihm als Anteil das Stroh für zwei Matratzen zugesagt."
+      "note": "Hält die Abrechnung für den Dornhof mit den durchgedrückten Kreuzen bereit. Crowle hat ihm als Anteil das Stroh für zwei Matratzen zugesagt.",
+      "said": "Die Abrechnung darf {Name} morgen mitnehmen, sofern er das Stroh gleich mitbringt. Gegen Quittung natürlich, ein leichtes Aufdrücken genügt."
     },
     {
       "to": "villager:clara-dymond",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Die Briefträgerin hat den ersten Mietbrief mit der offenen Seite an der Brust getragen. Seitdem legt er Mahnungen, die ihre Mutter betreffen, ganz unten in den Korb."
+      "note": "Die Briefträgerin hat den ersten Mietbrief mit der offenen Seite an der Brust getragen. Seitdem legt er Mahnungen, die ihre Mutter betreffen, ganz unten in den Korb.",
+      "said": "{Name} trägt meine Mietbriefe mit der Schrift zur Brust. Was ihre Mutter noch zu zahlen hat, leg ich dafür ganz unten in den Korb.",
+      "mourn": "{Name} trug den ersten Mietbrief so, dass ihn keiner lesen konnte. Die Mahnung für ihre Mutter liegt jetzt ganz unten im Korb, meinetwegen auf Lebenszeit."
     }
   ],
   "heartpieces": [

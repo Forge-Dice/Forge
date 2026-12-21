@@ -114,7 +114,8 @@
   "protects": [
     {
       "who": "villager:polly-prowse",
-      "why": "Kommt Pollys Vorschuss zur Sprache, ist die nächste Frage, wer für die leere Bettstelle zahlt. Bis dahin lässt sie die Fahrerin durch den Hof hinaus."
+      "why": "Kommt Pollys Vorschuss zur Sprache, ist die nächste Frage, wer für die leere Bettstelle zahlt. Bis dahin lässt sie die Fahrerin durch den Hof hinaus.",
+      "said": "„War es {Name}?“ Durchaus nicht, ich kenne die Stimme und kann den Unterschied jederzeit vorführen."
     }
   ],
   "bonds": [
@@ -122,31 +123,40 @@
       "to": "villager:wallace-sproat",
       "kind": "family",
       "strength": 4,
-      "note": "Vater überlässt ihr den Platz zwischen den leeren Fässern, wenn oben beide Zimmer still sind. Bei ihm darf sie die Stimmen einmal weglassen."
+      "note": "Vater überlässt ihr den Platz zwischen den leeren Fässern, wenn oben beide Zimmer still sind. Bei ihm darf sie die Stimmen einmal weglassen.",
+      "said": "„Ist noch Platz?“ Zwischen den leeren Fässern bei meinem Vater {Name} kann ich sitzen und brauche keine einzige fremde Stimme mitzubringen.",
+      "mourn": "Mein Vater {Name} hat mir unten zwischen den Fässern einen Platz gelassen. Dort durfte ich den ganzen Abend schweigen, jetzt antworte ich mir mit seiner Stimme."
     },
     {
       "to": "villager:selina-sproat",
       "kind": "family",
       "strength": 3,
-      "note": "Soll vor dem Gewichtsbund noch einmal mit der Stimme ihrer Mutter reden. Sie sagt jedes Mal, die Köchin sei heiser."
+      "note": "Soll vor dem Gewichtsbund noch einmal mit der Stimme ihrer Mutter reden. Sie sagt jedes Mal, die Köchin sei heiser.",
+      "said": "Der Bund verlangt, dass ich mit der Stimme meiner Mutter {Name} spreche. Die Köchin ist heiser, das ist sie bei mir jedes Mal.",
+      "mourn": "Die Stimme meiner Mutter {Name} habe ich dem Bund jedes Mal vorenthalten. Heute früh habe ich sie beim Bettenmachen gebraucht, nur für das eine Wort „Aufstehen“."
     },
     {
       "to": "villager:wilmot-sproat",
       "kind": "family",
       "strength": 3,
-      "note": "Auf dem Dachboden legt sie die Decke ordentlich zurück, wenn er aufsteht. Er hält die Hand darauf und sagt ihr, ob das Bett warm genug für ihre Geschichte ist."
+      "note": "Auf dem Dachboden legt sie die Decke ordentlich zurück, wenn er aufsteht. Er hält die Hand darauf und sagt ihr, ob das Bett warm genug für ihre Geschichte ist.",
+      "said": "Mein Bruder {Name} prüft morgens mit der flachen Hand das Bett auf dem Dachboden. Er sagt mir, ob es für meine Geschichte noch warm genug ist.",
+      "mourn": "Wenn ich die Decke zurückgelegt hatte, prüfte mein Bruder {Name} mit der Hand die Wärme. Jetzt kann ich genau angeben, wie lange ein Bett ohne ihn warm bleibt."
     },
     {
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 5,
-      "note": "Er bringt zum Monatsersten zwei Stühle für Sally mit. Erst wenn sie vom einen auf den anderen gewechselt ist, legt er das zweite Gewicht auf."
+      "note": "Er bringt zum Monatsersten zwei Stühle für Sally mit. Erst wenn sie vom einen auf den anderen gewechselt ist, legt er das zweite Gewicht auf.",
+      "said": "„Wie viele Personen?“ Bei {Name} komme ich allein und wir gehen erst, wenn die Waage zweimal ausgeschlagen hat."
     },
     {
       "to": "villager:polly-prowse",
       "kind": "owed",
       "strength": 3,
-      "note": "Hat der Mehlfahrerin zwei Schilling vorgestreckt. Bis zur Rückzahlung steht Sally der erste Griff in den obersten Sack jeder Fuhre zu."
+      "note": "Hat der Mehlfahrerin zwei Schilling vorgestreckt. Bis zur Rückzahlung steht Sally der erste Griff in den obersten Sack jeder Fuhre zu.",
+      "said": "{Name} schuldet mir zwei Schilling Vorschuss. Der erste Griff in den obersten Mehlsack jeder Fuhre steht mir zu, bis die zwei bezahlt sind.",
+      "mourn": "{Name} schuldete mir zwei Schilling und ließ mich dafür bei jeder Fuhre zuerst in den Mehlsack greifen. Der letzte Griff war zu klein, um den Rest zu streichen."
     }
   ],
   "heartpieces": [

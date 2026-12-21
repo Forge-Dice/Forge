@@ -100,7 +100,8 @@
   "protects": [
     {
       "who": "villager:temperance-sherratt",
-      "why": "Seine Frau hat aus der ersten Anzahlung die weißen Rosenstöcke gekauft und aus der zweiten die Pacht für den Stall bezahlt. Er will allein unterschrieben haben."
+      "why": "Seine Frau hat aus der ersten Anzahlung die weißen Rosenstöcke gekauft und aus der zweiten die Pacht für den Stall bezahlt. Er will allein unterschrieben haben.",
+      "said": "{Name} bleibt zu Haus, für die Auskunft fahr ich ganz allein zur Wache. Wenn einer für zwei geradestehen kann, reicht doch auch der einfache Fahrpreis."
     }
   ],
   "bonds": [
@@ -108,37 +109,47 @@
       "to": "villager:william-sherratt",
       "kind": "family",
       "strength": 4,
-      "note": "Vater hat ihm beim Aufladen des Verwalters „Nicht kippen“ ins Ohr gesagt. In der ersten Kurve hörte Uriah den Torf trotzdem von einem Ende ans andere rutschen."
+      "note": "Vater hat ihm beim Aufladen des Verwalters „Nicht kippen“ ins Ohr gesagt. In der ersten Kurve hörte Uriah den Torf trotzdem von einem Ende ans andere rutschen.",
+      "said": "„Nicht kippen“, flüstert mir Vater {Name} beim Aufladen ins Ohr. Seit der Fahrt mit dem Verwalter weiß ich, wie viel Torf in einer einzigen Kurve von vorn nach hinten kommt.",
+      "mourn": "Vater {Name} hat mir beim Aufladen vom Verwalter „Nicht kippen“ ins Ohr gesagt. Die erste Kurve fahr ich jetzt im Schritt, für den Torf hätt ich der Herrschaft extra was anrechnen sollen."
     },
     {
       "to": "villager:temperance-sherratt",
       "kind": "family",
       "strength": 5,
-      "note": "Seiner Frau bringt er nach jedem Gang einen abgebrochenen Rosenstiel zurück. Den ersten hat sie ihm zum Hochzeitstag wieder in voller Blüte ans Revers gesteckt."
+      "note": "Seiner Frau bringt er nach jedem Gang einen abgebrochenen Rosenstiel zurück. Den ersten hat sie ihm zum Hochzeitstag wieder in voller Blüte ans Revers gesteckt.",
+      "said": "Von jeder Fahrt bring ich meiner Frau {Name} einen abgebrochenen Rosenstiel mit. Den ersten hat sie mir zum Hochzeitstag wieder angesteckt, mit einer Blüte dran, so groß wie mein Hut!",
+      "mourn": "{Name} hat mir aus einem abgebrochenen Stiel eine Rose fürs Revers gezogen. Heut hab ich meiner Frau den ganzen Busch gebracht und fahr mit leerem Knopfloch heim."
     },
     {
       "to": "villager:seth-sherratt",
       "kind": "family",
       "strength": 3,
-      "note": "Der jüngere Bruder besteht auf einer Probe im leeren Sarg. Uriah macht mit, seit auf der Fahrt mit Vaters Gläubiger der Ruf zum Anhalten so undeutlich war."
+      "note": "Der jüngere Bruder besteht auf einer Probe im leeren Sarg. Uriah macht mit, seit auf der Fahrt mit Vaters Gläubiger der Ruf zum Anhalten so undeutlich war.",
+      "said": "Für meinen kleinen Bruder {Name} gibt’s vor der Abfahrt eine Probe mit der leeren Kiste. Seit der Fahrt mit dem Gläubiger von Vater hör ich bei „Halt“ lieber zweimal hin.",
+      "mourn": "Mein Bruder {Name} hat mich vor jeder Fahrt mit der leeren Kiste halten lassen. Das Pferd bleibt an der Stelle noch immer stehn, ich könnt’s als zweite Fahrt berechnen."
     },
     {
       "to": "villager:winnie-sherratt",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Tochter darf morgens vom Kutschbock aus die Rosen zählen. Die erste blaue hat er ihr mit einer Fahrt durch den Markt bezahlt. Für die Heimfahrt durfte sie sich noch einmal neben ihn setzen."
+      "note": "Seine Tochter darf morgens vom Kutschbock aus die Rosen zählen. Die erste blaue hat er ihr mit einer Fahrt durch den Markt bezahlt. Für die Heimfahrt durfte sie sich noch einmal neben ihn setzen.",
+      "said": "Morgens zählt meine Tochter {Name} vom Bock aus die Rosen. Für die erste blaue hab ich sie übern Markt gefahren, hin und ausnahmsweise auch zurück.",
+      "mourn": "Für die erste blaue Rose hab ich meiner Tochter {Name} die Fahrt übern Markt spendiert. Heut früh hab ich vorm Losfahren selber nachgezählt, für eine Rückfahrt hätt’s wieder gereicht."
     },
     {
       "to": "villager:gilbert-haxby",
       "kind": "complicity",
       "strength": 5,
-      "note": "Bezahlt den Steinmetz für die zweite Inschrift mit dem Gießgeld der ersten Familie. Über den übrig gebliebenen Buchstaben haben sie den Preis noch nicht ausgehandelt."
+      "note": "Bezahlt den Steinmetz für die zweite Inschrift mit dem Gießgeld der ersten Familie. Über den übrig gebliebenen Buchstaben haben sie den Preis noch nicht ausgehandelt.",
+      "said": "Mit {Name} feilsch ich noch um einen einzigen Buchstaben auf dem Stein. Der Herr will ihn mir glatt zum zweiten Mal in Rechnung stellen, diesmal fürs Wegnehmen."
     },
     {
       "to": "villager:francis-chislett",
       "kind": "complicity",
       "strength": 4,
-      "note": "Francis sagt ihm vor der Abfahrt, welcher Gläubiger beim Marktstand wartet. Bevor der die Hand auf die Wertsachen legt, muss er für beide das Weggeld bei Duggleby auslegen."
+      "note": "Francis sagt ihm vor der Abfahrt, welcher Gläubiger beim Marktstand wartet. Bevor der die Hand auf die Wertsachen legt, muss er für beide das Weggeld bei Duggleby auslegen.",
+      "said": "Mit {Name} fahr ich zum Markt und lass den Herrn dort gern zuerst an den Wagen. Vorausgesetzt, er hat Kleingeld für uns beide dabei!"
     }
   ],
   "heartpieces": [

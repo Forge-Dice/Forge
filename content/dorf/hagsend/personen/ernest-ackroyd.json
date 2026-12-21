@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:amelia-bickford",
-      "why": "Sie hat dem Ganter die Schwimmhäute geputzt und ihm beim Hinausgehen die Tür aufgehalten."
+      "why": "Sie hat dem Ganter die Schwimmhäute geputzt und ihm beim Hinausgehen die Tür aufgehalten.",
+      "said": "Für {Name} sagt der ganze Stall aus. Der Herr am Fenster wünscht zu Protokoll zu geben, dass das Mädchen unschuldig ist."
     }
   ],
   "bonds": [
@@ -107,43 +108,56 @@
       "to": "villager:winifred-gall",
       "kind": "complicity",
       "strength": 3,
-      "note": "Gall hat die Rechnung für den Sommergast ausgestellt. Vom Geflügel redet sie nur noch, wenn er die Fenster offen gelassen hat."
+      "note": "Gall hat die Rechnung für den Sommergast ausgestellt. Vom Geflügel redet sie nur noch, wenn er die Fenster offen gelassen hat.",
+      "said": "Bei {Name} und mir hat der Sommergast seine besonderen Wünsche. Das Fenster soll zu, wenn wir die Rechnung besprechen."
     },
     {
       "to": "villager:abel-ackroyd",
       "kind": "family",
       "strength": 3,
-      "note": "Opa darf als Einziger im Stall den Fahrplan ändern."
+      "note": "Opa darf als Einziger im Stall den Fahrplan ändern.",
+      "said": "Bei uns im Stall darf nur Großvater {Name} den Fahrplan ändern. Selbst der Sonntag wartet, bis der Herr die Uhr zuklappt.",
+      "mourn": "Den Fahrplan hat Großvater {Name} meinen Gänsen gemacht und jetzt warten sie alle auf das Klicken seiner Uhr."
     },
     {
       "to": "villager:beatrice-ackroyd",
       "kind": "family",
       "strength": 3,
-      "note": "Er hält Oma bei den Sitzungen ein warmes Ei für die Hände bereit."
+      "note": "Er hält Oma bei den Sitzungen ein warmes Ei für die Hände bereit.",
+      "said": "Zur Sitzung wünscht meine Großmutter {Name} ein warmes Ei. Für die Hände, die Dame speist später.",
+      "mourn": "Für Großmutter {Name} hab ich bei jeder Sitzung ein Ei zum Händewärmen bereitgehalten. Heut hat’s von innen an die Schale geklopft, die Dame wartet schon."
     },
     {
       "to": "villager:clement-ackroyd",
       "kind": "family",
       "strength": 3,
-      "note": "Vater hat ihm gezeigt, dass sogar eine Feder unter der Schiene noch einen Ruck gibt."
+      "note": "Vater hat ihm gezeigt, dass sogar eine Feder unter der Schiene noch einen Ruck gibt.",
+      "said": "Vater {Name} zeigt mir, wie viel eine Feder unter der Schiene ausmacht. Einen ganzen Ruck, der Herr hat’s mit dem Stiefel nachgeprüft.",
+      "mourn": "Mein Vater {Name} hat mir den Ruck gezeigt, den eine Feder unterm Gleis macht. Bei jedem Ruck nehm ich jetzt die Mütze ab, der Herr fährt vorbei."
     },
     {
       "to": "villager:dora-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Schickt Mutter den besten Aufpasser vor die Lohnschlange, wenn sie allein heimgehen muss."
+      "note": "Schickt Mutter den besten Aufpasser vor die Lohnschlange, wenn sie allein heimgehen muss.",
+      "said": "Muss meine Mutter {Name} allein vom Zahltag heim, schick ich ihr den besten Wächter vor die Lohnschlange. Die Dame wünscht Geleit.",
+      "mourn": "Am Zahltag hab ich meiner Mutter {Name} immer einen Ganter zur Begleitung geschickt. Er kommt mit gespreizten Flügeln heim, um der Dame Platz zu lassen."
     },
     {
       "to": "villager:ada-ackroyd",
       "kind": "family",
       "strength": 3,
-      "note": "Bei der großen Schwester darf der Herr aus London im Abteil frühstücken."
+      "note": "Bei der großen Schwester darf der Herr aus London im Abteil frühstücken.",
+      "said": "Bei meiner großen Schwester {Name} darf ich dem Herrn aus London das Frühstück servieren. Der Herr wünscht das blaue Abteil.",
+      "mourn": "Bei {Name} durfte der Herr aus London im Abteil frühstücken. Er bestellt jetzt noch für meine Schwester mit, die Dame nimmt die Krümel vom Samt."
     },
     {
       "to": "villager:emmie-ackroyd",
       "kind": "family",
       "strength": 4,
-      "note": "Hat der Schwester den Herrn aus London vorgestellt, mit allen Vornamen."
+      "note": "Hat der Schwester den Herrn aus London vorgestellt, mit allen Vornamen.",
+      "said": "Meiner kleinen Schwester {Name} hab ich den Herrn aus London mit allen Vornamen vorgestellt. Beim dritten verbeugen sich beide.",
+      "mourn": "{Name} hat bei der Vorstellung sämtliche Vornamen vom Herrn aus London nachgesprochen. Jetzt ruft er den meiner kleinen Schwester, so laut er mit einem Schnabel kann."
     }
   ],
   "heartpieces": [

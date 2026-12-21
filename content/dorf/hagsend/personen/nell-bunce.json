@@ -107,7 +107,8 @@
   "protects": [
     {
       "who": "villager:edith-scrope",
-      "why": "Edith hat als Einzige eine Blume auf so ein Grab gelegt. Auf das mit „Mutter kommt mich holen“."
+      "why": "Edith hat als Einzige eine Blume auf so ein Grab gelegt. Auf das mit „Mutter kommt mich holen“.",
+      "said": "{Name} hat bestimmt nichts gemacht, was sie nicht darf. Wenn doch, hab ich sie drum gebeten und dann darf sie’s."
     }
   ],
   "bonds": [
@@ -115,55 +116,68 @@
       "to": "villager:hosea-vantry",
       "kind": "complicity",
       "strength": 4,
-      "note": "Wenn er die letzte Strophe zweimal singen lässt, will er beim zweiten Mal hören, wer hinten Geschäfte macht."
+      "note": "Wenn er die letzte Strophe zweimal singen lässt, will er beim zweiten Mal hören, wer hinten Geschäfte macht.",
+      "said": "Wenn ich für {Name} einen Vers noch mal tret, will ich wissen, ob er auch zuhört. Na ja, wenn er hinten in die Bänke horcht, gilt das wohl auch."
     },
     {
       "to": "villager:reuben-dunnage",
       "kind": "owes",
       "strength": 3,
-      "note": "Schuldet ihm ein Geständnis darüber, wer an der Kirchentür Gott gespielt hat. Hat es schon auf drei Zettel geschrieben und keinen abgegeben."
+      "note": "Schuldet ihm ein Geständnis darüber, wer an der Kirchentür Gott gespielt hat. Hat es schon auf drei Zettel geschrieben und keinen abgegeben.",
+      "said": "{Name} muss ich noch aufschreiben, wer hinter der Kirchentür gesprochen hat. Wenn ich’s schon dreimal aufgeschrieben hab und bloß noch nicht abgegeben, gilt das?",
+      "mourn": "{Name} wollt von mir einen Zettel über die Stimme an der Kirchentür. Ich hab ihm drei geschrieben und jetzt weiß ich bei keinem mehr, wo ich ihn reinschieben soll."
     },
     {
       "to": "villager:winifred-gall",
       "kind": "loyalty",
       "strength": 2,
-      "note": "Gall gibt ihr die Glaskugeln aus den leeren Brauseflaschen und bekommt dafür ihren Lieblingston."
+      "note": "Gall gibt ihr die Glaskugeln aus den leeren Brauseflaschen und bekommt dafür ihren Lieblingston.",
+      "said": "Von {Name} krieg ich die Glaskugeln aus der Brause und dafür pfeif ich ihr ihren liebsten Ton. Na gut, auch wenn sie keine hat.",
+      "mourn": "{Name} hat mir die Kugeln aus den leeren Brauseflaschen aufgehoben. Ihren liebsten Ton kann ich jetzt bloß noch summen, zum Pfeifen muss man den Mund stillhalten."
     },
     {
       "to": "villager:ivy-gawber",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Seit vor ihrem Fenster die gelben Sonnen aufgehen, rückt sie sonntags für Ivy und eine Zweite zur Seite."
+      "note": "Seit vor ihrem Fenster die gelben Sonnen aufgehen, rückt sie sonntags für Ivy und eine Zweite zur Seite.",
+      "said": "Für {Name} und noch eine rück ich sonntags auf der Bank zur Seite. Seit die gelben Sonnen an meinem Fenster sind, glaub ich fest, dass sie zu zweit kommen.",
+      "mourn": "Für {Name} hab ich sonntags immer ein Stück Platz gelassen und für die andere ein größeres. Ich sitz noch ganz am Rand, falls das mit der andern doch noch gilt."
     },
     {
       "to": "villager:josiah-jopling",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Hat Josiah gebeten, nur die Schachteln zu gießen, auf denen ein Datum steht. Bei den anderen könnte noch etwas kommen."
+      "note": "Hat Josiah gebeten, nur die Schachteln zu gießen, auf denen ein Datum steht. Bei den anderen könnte noch etwas kommen.",
+      "said": "{Name} darf meine Schachteln im Garten gießen, aber bloß die mit dem Datum. Bei den andern kann das Versprechen ja noch wahr werden.",
+      "mourn": "{Name} hat meine Schachteln immer vor den Beeten gegossen. Ich hab heut ein bisschen draufgeweint, aber bis zur letzten hat’s nicht gereicht."
     },
     {
       "to": "villager:kitty-ibbot",
       "kind": "complicity",
       "strength": 4,
-      "note": "Gibt zu, dass sie bei Kittys Schuldschein zu früh mit dem Treten aufgehört hat. Aber für zwei Stimmen hat die Luft gereicht, und ein aufgeklebter Brotkrümel gilt ihr noch lang nicht als ganzer Wecken."
+      "note": "Gibt zu, dass sie bei Kittys Schuldschein zu früh mit dem Treten aufgehört hat. Aber für zwei Stimmen hat die Luft gereicht, und ein aufgeklebter Brotkrümel gilt ihr noch lang nicht als ganzer Wecken.",
+      "said": "{Name} sagt, ich hab zu früh mit Treten aufgehört. Für zwei Stimmen hat die Luft gereicht und ein Krümel gilt doch auch nicht für ein ganzes Brot!"
     },
     {
       "to": "villager:sophy-upton",
       "kind": "complicity",
       "strength": 5,
-      "note": "Die blauen Murmeln für die Sonntagspausen trägt sie lose in der Tasche. Für Sophys grüne hat sie eine eigene Schachtel mit der Aufschrift „Sonntag vor Ostern, Strophe darf sie selber sagen“."
+      "note": "Die blauen Murmeln für die Sonntagspausen trägt sie lose in der Tasche. Für Sophys grüne hat sie eine eigene Schachtel mit der Aufschrift „Sonntag vor Ostern, Strophe darf sie selber sagen“.",
+      "said": "Nur die grüne Murmel von {Name} hat eine Schachtel für sich. Welchen Vers wir am Sonntag vor Ostern nehmen, steht noch nicht drauf."
     },
     {
       "to": "villager:osmond-ridout",
       "kind": "complicity",
       "strength": 3,
-      "note": "Hat Osmonds Krähe beigebracht, den letzten Orgelton abzuwarten. Wenn beim Beichten einmal „Nell“ fällt, muss Osmond es ihr sagen, und zwar bevor er mit dem Wort von Haus zu Haus geht."
+      "note": "Hat Osmonds Krähe beigebracht, den letzten Orgelton abzuwarten. Wenn beim Beichten einmal „Nell“ fällt, muss Osmond es ihr sagen, und zwar bevor er mit dem Wort von Haus zu Haus geht.",
+      "said": "Der Krähe von {Name} hab ich beigebracht, den letzten Orgelton abzuwarten. Dafür muss er mit einem bestimmten Wort zuerst zu mir."
     },
     {
       "to": "villager:olive-mowbray",
       "kind": "complicity",
       "strength": 4,
-      "note": "Sobald sie die Flügel über die Dielen schleifen hört, nimmt sie beide Füße vom Balg, damit Olives Morgensegen durchkommt. Beim Teilen der Eier zählt sie die Gänse lieber selber, Olive vergisst manchmal die hinterste."
+      "note": "Sobald sie die Flügel über die Dielen schleifen hört, nimmt sie beide Füße vom Balg, damit Olives Morgensegen durchkommt. Beim Teilen der Eier zählt sie die Gänse lieber selber, Olive vergisst manchmal die hinterste.",
+      "said": "Wenn ich die Gänse von {Name} auf den Dielen hör, zieh ich die Füße ein. Und beim Eierverteilen zähl ich die hinterste mit, die kann ja nichts dafür."
     }
   ],
   "heartpieces": [

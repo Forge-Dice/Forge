@@ -100,7 +100,8 @@
   "protects": [
     {
       "who": "villager:roland-mowbray",
-      "why": "Beim Suchen nach dem Feldhüter kam Roland zum ersten Mal seit Wochen zum Essen herein und setzte sich neben sie. Sie will ihn wieder jeden Abend da haben."
+      "why": "Beim Suchen nach dem Feldhüter kam Roland zum ersten Mal seit Wochen zum Essen herein und setzte sich neben sie. Sie will ihn wieder jeden Abend da haben.",
+      "said": "Auf {Name} zeigt mir keine einzige Gans, und die haben schon ganz andere Diebe erwischt!"
     }
   ],
   "bonds": [
@@ -108,49 +109,64 @@
       "to": "villager:matthew-mowbray",
       "kind": "family",
       "strength": 3,
-      "note": "Opa hat ihr eine neue Tränke graben lassen. Immer wenn ein Fremder auf dem Hof steht, schickt er sie mit der Schar dorthin."
+      "note": "Opa hat ihr eine neue Tränke graben lassen. Immer wenn ein Fremder auf dem Hof steht, schickt er sie mit der Schar dorthin.",
+      "said": "Mein Opa {Name} hat mir eine neue Tränke machen lassen. Steht ein fremder Rock auf dem Hof, heißt’s gleich, ab mit euch an die Tränke!",
+      "mourn": "Bei jedem Besuch hat mich Opa {Name} mit der Schar an die Tränke geschickt. Heut hab ich mir den fremden Herrn zum ersten Mal von vorn angucken können."
     },
     {
       "to": "villager:nathaniel-mowbray",
       "kind": "family",
       "strength": 5,
-      "note": "Stellt dem Vater fürs Aufsteigen schon den Schemel hin. Dann kriegt er seine Knie leichter wieder gerade. Den Stern hat sie ihm noch nie vor den Witwen abgewaschen."
+      "note": "Stellt dem Vater fürs Aufsteigen schon den Schemel hin. Dann kriegt er seine Knie leichter wieder gerade. Den Stern hat sie ihm noch nie vor den Witwen abgewaschen.",
+      "said": "Fürs Aufsteigen stell ich meinem Vater {Name} einen Schemel hin. Ich komm auch ohne aufs Pferd, aber wie kriegt er sonst die Knie wieder gerade?",
+      "mourn": "Mein Vater {Name} ist für mich auf alle viere gegangen, wenn ich reiten wollte. Der Schemel reicht mir längst, nur wie ich jetzt den Gaul zum Lachen bringen soll, weiß ich nicht."
     },
     {
       "to": "villager:marian-mowbray",
       "kind": "family",
       "strength": 3,
-      "note": "Mutter zählt die leeren Säcke selber. Wenn sie dabei einmal die Küchentür offen lässt, schiebt Olive dem kleinen Bruder ein Stück vom Brot hinüber."
+      "note": "Mutter zählt die leeren Säcke selber. Wenn sie dabei einmal die Küchentür offen lässt, schiebt Olive dem kleinen Bruder ein Stück vom Brot hinüber.",
+      "said": "Meine Mutter {Name} zählt die leeren Säcke selber. Wenn dabei die Küchentür offen bleibt, kommt mein kleiner Bruder zu einem Stück Brot und ich krieg kein Schelten.",
+      "mourn": "Wenn meine Mutter {Name} die leeren Säcke zählte, ließ sie uns manchmal die Küchentür offen. Mein Bruder hat sich schon mit beiden Händen für das Brot hingestellt."
     },
     {
       "to": "villager:ruth-mowbray",
       "kind": "family",
       "strength": 4,
-      "note": "Ruth lässt ihr die tauben Körner zum Üben. An denen hat Olive herausgekriegt, wie man auch den faulsten Vogel zum Arbeiten bringt."
+      "note": "Ruth lässt ihr die tauben Körner zum Üben. An denen hat Olive herausgekriegt, wie man auch den faulsten Vogel zum Arbeiten bringt.",
+      "said": "Von meiner großen Schwester {Name} krieg ich die tauben Körner zum Üben. Na, wer zeigt mir für so ein leeres Ding den richtigen Zeh, ihr faulen Gänse?",
+      "mourn": "Auf die tauben Körner meiner Schwester {Name} ist sogar die faulste Gans los. Heut hab ich zum ersten Mal ein gutes Korn nehmen müssen."
     },
     {
       "to": "villager:roland-mowbray",
       "kind": "family",
       "strength": 5,
-      "note": "Dem Bruder hat sie den alten Lederriemen der Pfeife gegeben. Seither fragt er sie täglich nach dem Rest."
+      "note": "Dem Bruder hat sie den alten Lederriemen der Pfeife gegeben. Seither fragt er sie täglich nach dem Rest.",
+      "said": "Meinem Bruder {Name} hab ich den Lederriemen von einer Pfeife gegeben. Seither fragt er täglich, ob da noch was dranhängt.",
+      "mourn": "Mein Bruder {Name} hat jeden Tag nach der Pfeife zu seinem Riemen gefragt. Ich hätt ihn heut glatt noch mal raten lassen, welche Gans die schönste Stimme hat."
     },
     {
       "to": "villager:peter-mowbray",
       "kind": "family",
       "strength": 4,
-      "note": "Peter hat ihr die grünen Handschuhe an der Scheuche gezeigt. Jetzt versteckt sie darin für Wesley ein paar Kupferstücke als Wechselgeld für seine Bonbons."
+      "note": "Peter hat ihr die grünen Handschuhe an der Scheuche gezeigt. Jetzt versteckt sie darin für Wesley ein paar Kupferstücke als Wechselgeld für seine Bonbons.",
+      "said": "Mein kleiner Bruder {Name} hat mir die grünen Handschuhe an der Scheuche gezeigt. Im linken versteck ich jetzt das Wechselgeld für die Bonbons.",
+      "mourn": "Mein kleiner Bruder {Name} hat die grünen Handschuhe an der Scheuche vor uns allen entdeckt. In den Daumen passt immer noch genau ein Bonbon für ihn."
     },
     {
       "to": "villager:nell-bunce",
       "kind": "complicity",
       "strength": 4,
-      "note": "Wenn Nell am Schleppen der Flügel hört, dass die Schar nicht mehr umkehren mag, setzt der Balg aus. Olive beteiligt sie an den Eiern."
+      "note": "Wenn Nell am Schleppen der Flügel hört, dass die Schar nicht mehr umkehren mag, setzt der Balg aus. Olive beteiligt sie an den Eiern.",
+      "said": "Mit {Name} teil ich die Eier, die kennt meine Gänse schon am Flügelschleifen. Sogar oben an der Orgel hört sie die letzte noch."
     },
     {
       "to": "villager:josiah-jopling",
       "kind": "owes",
       "strength": 3,
-      "note": "Schuldet dem Pfarrgärtner den abgezogenen Lohn. Bis sie ihn beisammen hat, jätet sie ihm jeden Donnerstag die langen Beete."
+      "note": "Schuldet dem Pfarrgärtner den abgezogenen Lohn. Bis sie ihn beisammen hat, jätet sie ihm jeden Donnerstag die langen Beete.",
+      "said": "Was sie {Name} für den Fraß meiner Gänse vom Lohn abziehen, schuld ich ihm. Donnerstags jät ich dafür die langen Beete, ihr da bleibt schön draußen!",
+      "mourn": "Für den Lohn, den ich {Name} schuldig war, hab ich ihm jeden Donnerstag gejätet. Sonst kam er mir auf halbem Weg entgegen, heut ist das Beet doppelt so lang."
     }
   ],
   "heartpieces": [

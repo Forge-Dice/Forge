@@ -103,7 +103,8 @@
   "protects": [
     {
       "who": "villager:oswin-gedge",
-      "why": "Gedge ist der Einzige, der bei der Annahme fragt, ob sie beim Aussteigen eine Hand braucht."
+      "why": "Gedge ist der Einzige, der bei der Annahme fragt, ob sie beim Aussteigen eine Hand braucht.",
+      "said": "Von {Name} nehm ich jedes Stück ungeprüft an. Kommt eine Klage, trag ich mich selber ein."
     }
   ],
   "bonds": [
@@ -111,37 +112,47 @@
       "to": "villager:ezekiel-rush",
       "kind": "complicity",
       "strength": 5,
-      "note": "Für Rush ist sie Gepäckstück Nummer zwölf. Er hat ihr die Zeile unter der ersten Klasse versprochen."
+      "note": "Für Rush ist sie Gepäckstück Nummer zwölf. Er hat ihr die Zeile unter der ersten Klasse versprochen.",
+      "said": "Mit {Name} hab ich die zwölfte Stelle im Frachtbuch vereinbart. Eine Zeile unter der ersten Klasse, auf den Inhalt kommt’s uns beiden nicht an."
     },
     {
       "to": "villager:edgar-dymond",
       "kind": "family",
       "strength": 4,
-      "note": "Onkel Edgar darf die unzustellbaren Pakete abwiegen. Seins ist seit vierzig Jahren das schwerste."
+      "note": "Onkel Edgar darf die unzustellbaren Pakete abwiegen. Seins ist seit vierzig Jahren das schwerste.",
+      "said": "Unzustellbares wiegt mein Onkel {Name} bei mir ab. Sein eigenes Paket hält seit vierzig Jahren das höchste Gewicht.",
+      "mourn": "Vierzig Jahre hat mein Onkel {Name} sein Paket auf die Waage gehoben und wieder runter. Ungeöffnet, und jetzt muss ich einen zweiten Träger dafür bezahlen."
     },
     {
       "to": "villager:ambrose-dymond",
       "kind": "family",
       "strength": 4,
-      "note": "Der Bruder hat ihr eine Schachtel in seiner Kutsche versprochen, wenn der Zubringer zur Bahn ausfällt."
+      "note": "Der Bruder hat ihr eine Schachtel in seiner Kutsche versprochen, wenn der Zubringer zur Bahn ausfällt.",
+      "said": "Eine Hutschachtel, unbeschädigt, nimmt mein Bruder {Name} in der Kutsche mit, wenn der Zubringer zur Bahn ausfällt.",
+      "mourn": "Von meinem Bruder {Name} hatte ich die Zusage für eine Hutschachtel in seiner Kutsche. Bloß mündlich, der neue Kutscher verlangt doppelte Fracht."
     },
     {
       "to": "villager:clara-dymond",
       "kind": "family",
       "strength": 4,
-      "note": "Bittet ihre Tochter, bei Abwesenheit das Hausrecht auszuüben. Über die Urkunde schweigt sie."
+      "note": "Bittet ihre Tochter, bei Abwesenheit das Hausrecht auszuüben. Über die Urkunde schweigt sie.",
+      "said": "In meiner Abwesenheit hat meine Tochter {Name} das Hausrecht. Den Schlüssel bekommt sie gegen Unterschrift.",
+      "mourn": "{Name} hatte als meine Tochter das Hausrecht, wenn ich fort war. Ein Schlüssel ist zurückgekommen, wer ihn angenommen hat, weiß ich nicht mehr."
     },
     {
       "to": "villager:felix-dymond",
       "kind": "family",
       "strength": 5,
-      "note": "Hält ihrem Sohn die Stelle am Paketschalter frei. Auf seinem Lohnzettel steht schon die volle Größe eines Erwachsenen."
+      "note": "Hält ihrem Sohn die Stelle am Paketschalter frei. Auf seinem Lohnzettel steht schon die volle Größe eines Erwachsenen.",
+      "said": "Am Paketschalter halt ich eine Stelle für meinen Sohn {Name} frei. Auf dem Lohnzettel ist er schon ausgewachsen.",
+      "mourn": "Meinem Sohn {Name} hatte ich die Stelle am Schalter freigehalten. Den Lohnzettel hab ich auf seine wirkliche Größe berichtigt, das war ich ihm noch schuldig."
     },
     {
       "to": "villager:john-ibbot",
       "kind": "complicity",
       "strength": 5,
-      "note": "Verlässt sich auf Ibbots Versprechen, sie bei der ersten Kontrolle neben den Herrn im Laderaum zu stellen. Die kalte Seite ihrer Hutschachtel hat sie schon mit Zeitung ausgelegt."
+      "note": "Verlässt sich auf Ibbots Versprechen, sie bei der ersten Kontrolle neben den Herrn im Laderaum zu stellen. Die kalte Seite ihrer Hutschachtel hat sie schon mit Zeitung ausgelegt.",
+      "said": "Eine Hutschachtel, außen tadellos, innen nach Vorschrift von {Name} mit Zeitung ausgelegt. Er weiß, wo’s bei der Kontrolle zieht."
     }
   ],
   "heartpieces": [

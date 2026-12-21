@@ -107,7 +107,8 @@
   "protects": [
     {
       "who": "villager:beatrice-ackroyd",
-      "why": "Beatrice hat seiner Frau das Silber zum Einschmelzen abgekauft und die Löffel danach doch zurückgeschickt. Den Erlös durfte sie behalten."
+      "why": "Beatrice hat seiner Frau das Silber zum Einschmelzen abgekauft und die Löffel danach doch zurückgeschickt. Den Erlös durfte sie behalten.",
+      "said": "Was wiegt denn mit Verlaub der Verdacht gegen {Name}? Ich hab für ihren Hut ein halbes Pfund abgezogen, jetzt schuldet die Wache ihr noch drei Unzen."
     }
   ],
   "bonds": [
@@ -115,13 +116,16 @@
       "to": "villager:oswin-gedge",
       "kind": "complicity",
       "strength": 3,
-      "note": "Hielt den Kofferhandel still, solange Gedge ihm die richtigen Trauerbriefe zum Gegenlesen gab."
+      "note": "Hielt den Kofferhandel still, solange Gedge ihm die richtigen Trauerbriefe zum Gegenlesen gab.",
+      "said": "Ob {Name} mir mit den Briefen einen Gefallen tut? Für jeden, den er mir zum Gegenlesen gibt, kann ich beim Wiegen schon mal ein Lot überhören."
     },
     {
       "to": "villager:beatrice-ackroyd",
       "kind": "owes",
       "strength": 4,
-      "note": "Schuldet Beatrice noch das Geld für sechs Esslöffel. Er könnte es zahlen, dann käme sie aber nicht mehr zum Tee."
+      "note": "Schuldet Beatrice noch das Geld für sechs Esslöffel. Er könnte es zahlen, dann käme sie aber nicht mehr zum Tee.",
+      "said": "Soll ich {Name} wirklich die sechs Esslöffel bezahlen? Dann bleibt sie mir ja zum Tee weg, und auf den Besuch verzicht ich für kein Silber der Welt.",
+      "mourn": "{Name} hab ich den Preis für sechs Löffel geschuldet und jeden Tee mit einem halben Penny angerechnet. Nach meiner Rechnung hätt sie noch jahrelang kommen müssen."
     }
   ],
   "heartpieces": [

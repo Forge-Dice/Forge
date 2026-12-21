@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:jane-kilvert",
-      "why": "Jane hat mitten unter die Verdammten ihren Mann gemalt, aber alle Bienen auf seine Seite gesetzt. Katherine hat zum ersten Mal wieder gelacht."
+      "why": "Jane hat mitten unter die Verdammten ihren Mann gemalt, aber alle Bienen auf seine Seite gesetzt. Katherine hat zum ersten Mal wieder gelacht.",
+      "said": "Für {Name} leg ich den Eid gern zweimal ab, das zweite Mal ganz leise für die hinten am Stock."
     }
   ],
   "bonds": [
@@ -105,13 +106,15 @@
       "to": "villager:judith-haxby",
       "kind": "feud",
       "strength": 3,
-      "note": "Glaubt inzwischen selbst beinahe an den Fluch. Seit Judith ihr beim Essen die Hand berührt hat, schaut sie jeden Morgen nach, ob noch alle Finger dran sind."
+      "note": "Glaubt inzwischen selbst beinahe an den Fluch. Seit Judith ihr beim Essen die Hand berührt hat, schaut sie jeden Morgen nach, ob noch alle Finger dran sind.",
+      "said": "Seit {Name} mir beim Essen die Hand berührt hat, zähl ich morgens meine Finger. Schon gut, noch sind’s zehn, aber den Fluch trau ich ihr zu."
     },
     {
       "to": "villager:jane-kilvert",
       "kind": "complicity",
       "strength": 5,
-      "note": "Für die ersten Pilgersiegel hat sie das Wachs geliefert. Im Kloster zeigt Jane den Käufern den einzigen neuen Stein und nennt das die erste Reihe."
+      "note": "Für die ersten Pilgersiegel hat sie das Wachs geliefert. Im Kloster zeigt Jane den Käufern den einzigen neuen Stein und nennt das die erste Reihe.",
+      "said": "Das Wachs für die ersten Pilgersiegel hat {Name} von mir. Wie weit wir mit der Mauer sind, erklärt sie hübscher als ich."
     }
   ],
   "heartpieces": [

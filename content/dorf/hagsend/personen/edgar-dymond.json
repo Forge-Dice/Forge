@@ -96,7 +96,8 @@
   "protects": [
     {
       "who": "villager:felix-dymond",
-      "why": "Der Kleine hat noch nie einen Brief aufgemacht, der den Großonkel zum Weinen bringen könnte. Dafür ist der Alte dem bunten Papier ewig gut."
+      "why": "Der Kleine hat noch nie einen Brief aufgemacht, der den Großonkel zum Weinen bringen könnte. Dafür ist der Alte dem bunten Papier ewig gut.",
+      "said": "Dürft ich darum bitten, jede Vorladung für meinen Großneffen {Name} an mich zu richten? Die Anschrift gültig, der Junge unschuldig, für beides verbürg ich mich."
     }
   ],
   "bonds": [
@@ -104,31 +105,41 @@
       "to": "villager:hosea-vantry",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Vantry hat dem abgereisten Bräutigam einen Brief nachgeschickt. Den genauen Grund verschwiegen beide der Braut."
+      "note": "Vantry hat dem abgereisten Bräutigam einen Brief nachgeschickt. Den genauen Grund verschwiegen beide der Braut.",
+      "said": "Dem Herrn Pfarrer {Name} vergess ich’s nie, dass er dem Bräutigam noch einen Brief nachgeschickt hat. Der Braut zuliebe bitten wir beide um Stillschweigen.",
+      "mourn": "{Name} hat für mich einem abgereisten Bräutigam nachgeschrieben. Wenn ich doch jetzt den Pfarrer um eine Anschrift bitten dürfte, unter der ihn selber noch ein Brief erreicht."
     },
     {
       "to": "villager:bess-dymond",
       "kind": "family",
       "strength": 4,
-      "note": "Seiner Nichte hat er am ersten Morgen in der Paketstube den Ehering als Gewicht geliehen. Er war noch ungetragen."
+      "note": "Seiner Nichte hat er am ersten Morgen in der Paketstube den Ehering als Gewicht geliehen. Er war noch ungetragen.",
+      "said": "Bei meiner Nichte {Name} darf ich die Pakete wiegen. An ihrem ersten Morgen in der Paketstube hab ich ihr meinen ungetragenen Ehering als Gewicht geliehen.",
+      "mourn": "Wie behutsam {Name} meinen Ring auf die Waage legte, am ersten Morgen in der Post. Meine Nichte war der erste Mensch, der ihn anprobiert hat."
     },
     {
       "to": "villager:ambrose-dymond",
       "kind": "family",
       "strength": 3,
-      "note": "Hat dem Neffen den ersten Ritt durch den Markt auf dem eigenen Rücken beigebracht."
+      "note": "Hat dem Neffen den ersten Ritt durch den Markt auf dem eigenen Rücken beigebracht.",
+      "said": "Ich darf meinen Neffen {Name} alljährlich um eine Fahrt bitten. Seinen ersten Ritt über den Markt hat er auf meinem Rücken gemacht.",
+      "mourn": "Auf meinem Rücken ist mein Neffe {Name} zum ersten Mal über den Markt geritten. Am Brunnen hat er so lieb „Bitte noch einmal“ gesagt, dass ich jetzt kaum dran vorbeikomm."
     },
     {
       "to": "villager:clara-dymond",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Großnichte schreibt eine mustergültige Absage. Er bittet sie um die Abschriften, wenn die Hände zittern."
+      "note": "Seine Großnichte schreibt eine mustergültige Absage. Er bittet sie um die Abschriften, wenn die Hände zittern.",
+      "said": "Für meine Absagen leih ich mir die Hand meiner Großnichte {Name}, die schreibt schöner als manche Braut das Jawort.",
+      "mourn": "{Name} schrieb mir die Absagen ab, sobald mir die Hand zitterte. Für eine letzte Abschrift an meine Großnichte hab ich drei Bogen verdorben, bis ihr Name lesbar war."
     },
     {
       "to": "villager:felix-dymond",
       "kind": "family",
       "strength": 4,
-      "note": "Übt mit dem Großneffen das Zustellen von Glückwünschen. Felix macht die Umschläge von Woche zu Woche bunter."
+      "note": "Übt mit dem Großneffen das Zustellen von Glückwünschen. Felix macht die Umschläge von Woche zu Woche bunter.",
+      "said": "Mit meinem Großneffen {Name} übe ich das Überbringen von Glückwünschen. Am liebsten würd ich ihn bitten, die bunten Umschläge alle an mich zu richten.",
+      "mourn": "{Name} brachte mir zur Übung Glückwünsche, jede Woche bunter. Ich hab den letzten Umschlag von meinem Großneffen noch zu, es eilt ja nicht mehr."
     }
   ],
   "heartpieces": [

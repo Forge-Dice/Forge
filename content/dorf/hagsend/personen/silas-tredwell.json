@@ -117,7 +117,8 @@
   "protects": [
     {
       "who": "villager:agatha-clegg",
-      "why": "Ihr Name unter der falschen Runde hat ihm die Praxis gerettet. Den Abend, an dem sie ihren Mann suchte, würde er ihr noch einmal bescheinigen."
+      "why": "Ihr Name unter der falschen Runde hat ihm die Praxis gerettet. Den Abend, an dem sie ihren Mann suchte, würde er ihr noch einmal bescheinigen.",
+      "said": "Bei {Name} kein Grund zum Verdacht. Ich bescheinige das schriftlich, der Herr mit der Beschwerde ist zur Beobachtung hierzubehalten."
     }
   ],
   "bonds": [
@@ -125,43 +126,55 @@
       "to": "villager:verity-tredwell",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Mutter hat beim Sterbenden das Fenster geöffnet und ihn danach mit Doktor angesprochen. Zum ersten Mal, seit er das Schild an der Tür hat."
+      "note": "Seine Mutter hat beim Sterbenden das Fenster geöffnet und ihn danach mit Doktor angesprochen. Zum ersten Mal, seit er das Schild an der Tür hat.",
+      "said": "Meine Mutter {Name} nennt mich neuerdings Doktor. Das erste Mal hat sie dazu das Fenster am Krankenbett geöffnet, das Schild hing schon lange an der Tür.",
+      "mourn": "Meine Mutter {Name} hat mich beim Öffnen des Fensters am Krankenbett zum ersten Mal Doktor genannt. Ich hab mir den Tag auf der Rückseite vom Praxisschild vermerkt."
     },
     {
       "to": "villager:susannah-tredwell",
       "kind": "family",
       "strength": 3,
-      "note": "Seine Frau lässt ihn bei schweren Geburten draußen warten. Er hat den Hocker vor dem Erker inzwischen selbst gepolstert."
+      "note": "Seine Frau lässt ihn bei schweren Geburten draußen warten. Er hat den Hocker vor dem Erker inzwischen selbst gepolstert.",
+      "said": "Bei schweren Geburten verordnet mir meine Frau {Name} einen Platz vor dem Erker. Den Hocker hab ich nach der dritten langen Nacht persönlich gepolstert.",
+      "mourn": "Meine Frau {Name} ließ mich bei schweren Geburten auf dem Hocker vor dem Erker warten. Die Polsterung ist noch gut, nur die Dauer der Wartezeit kann ich nicht mehr angeben."
     },
     {
       "to": "villager:walter-tredwell",
       "kind": "family",
       "strength": 4,
-      "note": "Dem Sohn traut er jede Unterschrift zu, bloß die eigene übt Walter noch. Dafür lässt er ihm abends den Schreibtisch."
+      "note": "Dem Sohn traut er jede Unterschrift zu, bloß die eigene übt Walter noch. Dafür lässt er ihm abends den Schreibtisch.",
+      "said": "Sichere Hand, mein Sohn {Name} trifft jede Unterschrift. Für die eigene überlass ich ihm abends den Schreibtisch, da ist noch Übung nötig.",
+      "mourn": "Mein Sohn {Name} hat an meinem Schreibtisch geübt, den eigenen Namen zu schreiben. Ich habe die Proben verglichen, ausgerechnet bei den misslungenen kann ich seine Hand noch erkennen."
     },
     {
       "to": "villager:tabitha-tredwell",
       "kind": "family",
       "strength": 3,
-      "note": "Für seine Tochter steht am Hinterausgang auch nachts ein zweites Paar trockene Schuhe. Er tut, als merke er nichts von ihren doppelten Wegen."
+      "note": "Für seine Tochter steht am Hinterausgang auch nachts ein zweites Paar trockene Schuhe. Er tut, als merke er nichts von ihren doppelten Wegen.",
+      "said": "Für meine Tochter {Name} steht am Hinterausgang nachts ein zweites Paar trockene Schuhe bereit.",
+      "mourn": "Meiner Tochter {Name} hab ich nachts ein zweites Paar Schuhe an die Tür gestellt. Beide Paare sind seit Tagen trocken, eine Angabe über die Zahl ihrer Wege erübrigt sich."
     },
     {
       "to": "villager:hamish-crowle",
       "kind": "complicity",
       "strength": 5,
-      "note": "Aus der Mühle kommt jeden Ersten ein leerer Mehlbeutel. Silas gibt ihn mit den Aussichten für die nächste Pfändung zurück."
+      "note": "Aus der Mühle kommt jeden Ersten ein leerer Mehlbeutel. Silas gibt ihn mit den Aussichten für die nächste Pfändung zurück.",
+      "said": "Regelmäßiger Eingang aus der Mühle von {Name}, einmal monatlich. Der Herr legt Wert auf meine Handschrift und schickt vorsorglich die Verpackung mit."
     },
     {
       "to": "villager:stanley-wragge",
       "kind": "owed",
       "strength": 5,
-      "note": "Wragge schuldet ihm für die Übernahme der Apotheke noch die letzte Rate von zwölf Pfund. Bisher hat Silas statt der Raten Patientenbriefe angenommen."
+      "note": "Wragge schuldet ihm für die Übernahme der Apotheke noch die letzte Rate von zwölf Pfund. Bisher hat Silas statt der Raten Patientenbriefe angenommen.",
+      "said": "Zwölf Pfund schuldet mir {Name} noch für die Apotheke, die letzte Rate. Bisher hab ich an Zahlungs statt auch Briefe meiner Patienten angenommen.",
+      "mourn": "{Name} schuldete mir für die Apotheke noch zwölf Pfund. Ich habe die Briefe durchgesehen, für die letzte Rate fehlt mir eine einzige eigenhändige Zeile."
     },
     {
       "to": "villager:tobias-wetherell",
       "kind": "complicity",
       "strength": 3,
-      "note": "Bei Tobias Wetherells mittäglicher Wasserprobe misst er den grünen Streifen auf die Linie genau. Solange der Arztwagen quer vor den Fischständen stehen darf, behält er den Befund „Pfefferminz“ für sich."
+      "note": "Bei Tobias Wetherells mittäglicher Wasserprobe misst er den grünen Streifen auf die Linie genau. Solange der Arztwagen quer vor den Fischständen stehen darf, behält er den Befund „Pfefferminz“ für sich.",
+      "said": "Stark verfärbte Zunge, bei {Name} um die Mittagsstunde ein regelmäßiger Befund. Wir beide haben uns auf eine Bezeichnung geeinigt, die auch vor den Marktweibern durchgeht."
     }
   ],
   "heartpieces": [

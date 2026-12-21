@@ -113,7 +113,8 @@
   "protects": [
     {
       "who": "villager:rebecca-prowse",
-      "why": "Rebecca hat als Einzige mitangesehen, wie er auf die Hände unten im Stich antwortete. Sie nahm ihm am Abend die nasse Jacke ab und sagte beim Verhör, es habe geregnet."
+      "why": "Rebecca hat als Einzige mitangesehen, wie er auf die Hände unten im Stich antwortete. Sie nahm ihm am Abend die nasse Jacke ab und sagte beim Verhör, es habe geregnet.",
+      "said": "Vom Platz meiner Frau {Name} aus ist nichts zu sehen, ich hab’s in beiden Richtungen geprüft."
     }
   ],
   "bonds": [
@@ -121,43 +122,55 @@
       "to": "villager:rebecca-prowse",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Frau bindet Reisig zu einem Floß. Bittet sie ihn um ein Bündel, bringt er zwei. Für ihn ist immer noch kein Platz."
+      "note": "Seine Frau bindet Reisig zu einem Floß. Bittet sie ihn um ein Bündel, bringt er zwei. Für ihn ist immer noch kein Platz.",
+      "said": "Für ihr Floß braucht meine Frau {Name} ein Bündel Reisig, ich bring ihr zwei. Für mich reicht der Platz auch dann noch nicht.",
+      "mourn": "Meiner Frau {Name} brachte ich immer das Doppelte an Reisig fürs Floß. Ich hab’s nachgemessen, für einen Mann allein reicht’s jetzt."
     },
     {
       "to": "villager:miles-prowse",
       "kind": "family",
       "strength": 4,
-      "note": "Dem Ältesten hat er früh beigebracht, die Höhe am eigenen Bein abzulesen. Damals hielt er das für die einzige Zahl, die der Junge jemals brauchen würde."
+      "note": "Dem Ältesten hat er früh beigebracht, die Höhe am eigenen Bein abzulesen. Damals hielt er das für die einzige Zahl, die der Junge jemals brauchen würde.",
+      "said": "Mein Ältester {Name} liest die Höhe am Knie ab, von unten. Als ich ihm das beibrachte, dachte ich, mit der einen Zahl kommt er durchs Leben.",
+      "mourn": "Mein Sohn {Name} stand mir als Junge zum Ablesen im Wasser, bis er die Höhe am Knie hatte. Heut hab ich das Maß von damals am Pfosten nachgetragen."
     },
     {
       "to": "villager:polly-prowse",
       "kind": "family",
       "strength": 3,
-      "note": "Seiner Tochter macht er zur späten Fahrt den Übergang frei. Zurück kommt sie immer mit leerem Wagen. Er fragt bloß nach der Uhrzeit."
+      "note": "Seiner Tochter macht er zur späten Fahrt den Übergang frei. Zurück kommt sie immer mit leerem Wagen. Er fragt bloß nach der Uhrzeit.",
+      "said": "Für meine Tochter {Name} halt ich zur späten Fahrt den Übergang frei. Zurück kommt der Wagen leer, mich interessiert nur die Uhrzeit.",
+      "mourn": "Meiner Tochter {Name} hab ich den Übergang noch spät aufgemacht. Die Uhrzeit vom Rückweg steht jeden Tag im Buch, heut fehlt mir die zweite Zahl."
     },
     {
       "to": "villager:martin-prowse",
       "kind": "family",
       "strength": 4,
-      "note": "Der Jüngste hat die Stelle unter dem Pegel neu verfugt. Owen steht beim ersten Frost persönlich davor, damit keiner außer ihm den alten Wasserstrich sieht."
+      "note": "Der Jüngste hat die Stelle unter dem Pegel neu verfugt. Owen steht beim ersten Frost persönlich davor, damit keiner außer ihm den alten Wasserstrich sieht.",
+      "said": "Mein Jüngster {Name} hat die Fuge unterm Pegel ausgebessert. Beim ersten Frost stell ich mich selber davor, der alte Strich kommt von unten durch.",
+      "mourn": "Eine Handbreit unterm Pegel hat mein Jüngster {Name} die Fuge nachgezogen. Genau einen Zoll breit war sein Daumen, den Abdruck lass ich drin."
     },
     {
       "to": "villager:reynard-bettany",
       "kind": "complicity",
       "strength": 5,
-      "note": "Der Bohlenleger bekam seine Bretter zurück. Das war der Preis dafür, dass er die Stelle nannte und den Mann unten im Stich nicht warnte."
+      "note": "Der Bohlenleger bekam seine Bretter zurück. Das war der Preis dafür, dass er die Stelle nannte und den Mann unten im Stich nicht warnte.",
+      "said": "Mit {Name} hab ich mich auf die Länge einer Bohle geeinigt. So lang hab ich das Wasser noch gehalten, die Bretter hat er alle wieder."
     },
     {
       "to": "villager:matthew-mowbray",
       "kind": "complicity",
       "strength": 5,
-      "note": "Hält für den Altbauern das Wasser über den alten Gräbern. Die sieben Holzkreuze hat er auf dem Wagen selber nachgezählt."
+      "note": "Hält für den Altbauern das Wasser über den alten Gräbern. Die sieben Holzkreuze hat er auf dem Wagen selber nachgezählt.",
+      "said": "{Name} zeigt mir vom Ufer aus, wie hoch das Wasser bleiben soll. Neuerdings brauch ich zum Ablesen beide Hände von ihm."
     },
     {
       "to": "villager:priscilla-oldacre",
       "kind": "owes",
       "strength": 4,
-      "note": "Für den verratenen Landeplatz muss er Oldacre vor dem Hochwasser sämtliche Bienenkörbe von der Heide holen. Das Volk ihrer Mutter lädt er zuerst auf, sonst zählt die Frau ihm noch beim Steigen des Wassers die Bienen vor."
+      "note": "Für den verratenen Landeplatz muss er Oldacre vor dem Hochwasser sämtliche Bienenkörbe von der Heide holen. Das Volk ihrer Mutter lädt er zuerst auf, sonst zählt die Frau ihm noch beim Steigen des Wassers die Bienen vor.",
+      "said": "Weil ich den Landeplatz verraten hab, schuld ich {Name} vor Hochwasser eine Fahrt für sämtliche Körbe auf der Heide. Das Bienenvolk ihrer Mutter kommt zuerst dran.",
+      "mourn": "{Name} hatte bei mir für den verratenen Landeplatz die Abfuhr ihrer Bienenkörbe gut. Beim Aufladen fehlte mir die Frau, die mir von unten sagte, welches Volk zuerst drankam."
     }
   ],
   "heartpieces": [

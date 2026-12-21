@@ -103,7 +103,8 @@
   "protects": [
     {
       "who": "villager:ernest-ackroyd",
-      "why": "Ernest zahlt am Sonnabend auch für den linken Fuß des Ganters. Es ist ihre einzige feste Arbeit."
+      "why": "Ernest zahlt am Sonnabend auch für den linken Fuß des Ganters. Es ist ihre einzige feste Arbeit.",
+      "said": "Über {Name} kriegt keiner was Schlechtes aus mir raus, auch für zwei blanke Schilling nicht."
     }
   ],
   "bonds": [
@@ -111,19 +112,24 @@
       "to": "villager:oswin-gedge",
       "kind": "complicity",
       "strength": 3,
-      "note": "Die falschen Schuhe bekommt sie über die niedrige Klappe. Zur Abrechnung tippt sie mit zwei Absätzen gegeneinander."
+      "note": "Die falschen Schuhe bekommt sie über die niedrige Klappe. Zur Abrechnung tippt sie mit zwei Absätzen gegeneinander.",
+      "said": "Was rechnet mir {Name} für ein Paar an? Links gewöhnlich gar nichts und rechts genug, dass sich’s für uns beide lohnt."
     },
     {
       "to": "villager:bert-bickford",
       "kind": "family",
       "strength": 4,
-      "note": "Beim Vater im Keller kann sie umsonst Musik hören. Nur den Mund muss sie an der richtigen Stelle aufmachen."
+      "note": "Beim Vater im Keller kann sie umsonst Musik hören. Nur den Mund muss sie an der richtigen Stelle aufmachen.",
+      "said": "Was kostet bei Vater {Name} die Musik im Keller? Ein Ton aus meinem Mund, den hat seine Harmonika nämlich nicht mehr.",
+      "mourn": "Für {Name} hab ich die Lücke in der Harmonika zugepfiffen, na ja, gesungen. Immerhin hat mein Vater mich dafür umsonst in sein Kellerkonzert gelassen."
     },
     {
       "to": "villager:esther-bickford",
       "kind": "family",
       "strength": 5,
-      "note": "Die Mutter füllt ihr jeden Morgen den Bürstenbecher mit heißem Wasser. Beide lesen die Spuren, ehe sie wegschrubben."
+      "note": "Die Mutter füllt ihr jeden Morgen den Bürstenbecher mit heißem Wasser. Beide lesen die Spuren, ehe sie wegschrubben.",
+      "said": "Meine Mutter {Name} bringt mir morgens heißes Wasser für die Bürste. Links lesen wir erst mal die Spur, rechts ist das Wasser schon kalt.",
+      "mourn": "{Name} füllte mir jeden Morgen den Bürstenbecher bis obenhin. Meine Mutter hat ihn bis zur Bank getragen, ohne einen Tropfen zu verschütten, das krieg ich nie hin."
     }
   ],
   "heartpieces": [

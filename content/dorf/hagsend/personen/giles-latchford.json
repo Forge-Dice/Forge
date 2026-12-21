@@ -101,7 +101,8 @@
   "protects": [
     {
       "who": "villager:jemima-latchford",
-      "why": "Jemima hat ihm den ersten Wolf gefärbt. Auf dem Weg zur Wache zieht er ihren grauen Arbeitsrock selber an und lässt die Ärmel herunter, obwohl sie ihm nur bis zum Ellbogen reichen."
+      "why": "Jemima hat ihm den ersten Wolf gefärbt. Auf dem Weg zur Wache zieht er ihren grauen Arbeitsrock selber an und lässt die Ärmel herunter, obwohl sie ihm nur bis zum Ellbogen reichen.",
+      "said": "Meine Frau {Name} hat nichts damit zu schaffen. Aus, sonst kriegt der Nächste, der fragt, mich statt ihrer mit auf die Wache."
     }
   ],
   "bonds": [
@@ -109,25 +110,33 @@
       "to": "villager:jemima-latchford",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Frau hat die beiden Hunde mit ihm aus einem Korb großgezogen. Vieles teilt sie mit ihm. An die Schublade mit den fremden Hausschlüsseln darf er seit Jahren nicht mehr heran."
+      "note": "Seine Frau hat die beiden Hunde mit ihm aus einem Korb großgezogen. Vieles teilt sie mit ihm. An die Schublade mit den fremden Hausschlüsseln darf er seit Jahren nicht mehr heran.",
+      "said": "Meine Frau {Name} und ich haben beide Hunde aus einem Korb großgezogen. Alles teilen wir, bloß die Schlüssellade lässt sie vor mir zu.",
+      "mourn": "{Name} hat die Hunde mit mir aus einem Korb großgezogen. Die Lade meiner Frau ist immer noch verschlossen, jetzt knurr ich mich schon selber an, wenn ich rangeh."
     },
     {
       "to": "villager:jack-latchford",
       "kind": "family",
       "strength": 5,
-      "note": "Für seinen Sohn vergrößerte er das dritte Hundeloch, als der ohne Schlüssel vom Stall zurückkam. Inzwischen passt der Junge bloß noch mit dem Kopf durch."
+      "note": "Für seinen Sohn vergrößerte er das dritte Hundeloch, als der ohne Schlüssel vom Stall zurückkam. Inzwischen passt der Junge bloß noch mit dem Kopf durch.",
+      "said": "Für meinen Sohn {Name} hab ich das dritte Hundeloch größer gesägt. Jetzt passt der Kerl nur noch mit dem Kopf durch.",
+      "mourn": "Als {Name} einmal ohne Schlüssel kam, hab ich für meinen Jungen das Hundeloch aufgesägt. Jetzt will ich’s zumachen und schnapp jeden an, der mir ein Brett bringt."
     },
     {
       "to": "villager:phineas-nettleby",
       "kind": "owed",
       "strength": 4,
-      "note": "Phineas schuldet ihm für den heimlichen Viehtrieb den Verkaufspreis eines Schafs. Das Gutachten hat er bezahlt, den Anteil am Verkauf behält er bis heute."
+      "note": "Phineas schuldet ihm für den heimlichen Viehtrieb den Verkaufspreis eines Schafs. Das Gutachten hat er bezahlt, den Anteil am Verkauf behält er bis heute.",
+      "said": "Das Gutachten ist bezahlt, den Preis für ein Schaf schuldet mir {Name} noch. Für den Viehtrieb, bei Nacht lauf ich nicht umsonst.",
+      "mourn": "{Name} war mir noch den Erlös von einem Schaf schuldig. Gutachten hin, Gutachten her, die ganze Nacht bin ich für den Kerl hinter dem Vieh hergetrottet!"
     },
     {
       "to": "villager:theodora-yeo",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Die Korbmacherin stand mit dem ganzen Wurf vor der Tür, als sonst keiner die Tiere haben wollte. Er hält ihr den Pfad am Morgen frei."
+      "note": "Die Korbmacherin stand mit dem ganzen Wurf vor der Tür, als sonst keiner die Tiere haben wollte. Er hält ihr den Pfad am Morgen frei.",
+      "said": "Für {Name} halt ich morgens den Pfad frei, sie hat mir die Hunde gebracht, die sonst keiner wollte.",
+      "mourn": "Mit dem Korb voll Welpen stand {Name} vor meiner Tür, als die sonst keiner nehmen wollte. Heut hab ich ihr den Pfad freigemacht bis runter zum Steg, aus Gewohnheit."
     }
   ],
   "heartpieces": [

@@ -110,7 +110,8 @@
   "protects": [
     {
       "who": "villager:violet-vickers",
-      "why": "Bei der Trauung nahm sie seine zitternde Hand und führte sie beim Unterschreiben. Hinterher sagte sie, jetzt seien sie wenigstens zu dritt, wenn einer Angst kriegt."
+      "why": "Bei der Trauung nahm sie seine zitternde Hand und führte sie beim Unterschreiben. Hinterher sagte sie, jetzt seien sie wenigstens zu dritt, wenn einer Angst kriegt.",
+      "said": "Es tut mir leid, aber auf {Name} lass ich nichts kommen. Wenn ich vor allen Leuten für sie einstehen soll, läut ich sie selber zusammen."
     }
   ],
   "bonds": [
@@ -118,43 +119,55 @@
       "to": "villager:theophilus-upton",
       "kind": "family",
       "strength": 4,
-      "note": "Vater sieht abends nach, ob Simon zugedeckt ist. Bei zwei Paar fremden Füßen auf dem Absatz hat er einfach eine zweite Decke geholt."
+      "note": "Vater sieht abends nach, ob Simon zugedeckt ist. Bei zwei Paar fremden Füßen auf dem Absatz hat er einfach eine zweite Decke geholt.",
+      "said": "Mein Vater {Name} schaut abends noch, ob ich zugedeckt bin. Als neulich zwei Paar Füße zu viel auf dem Absatz lagen, ist er bloß eine zweite Decke holen gegangen.",
+      "mourn": "Mein Vater {Name} hat mir abends die Decke bis über die Schultern gezogen. Ich bleib noch einen Moment auf der Seite liegen, von da seh ich die Treppe, die er raufkam."
     },
     {
       "to": "villager:sylvia-upton",
       "kind": "family",
       "strength": 5,
-      "note": "Die Schwester spielt ihm die Töne vor, an denen er eine fremde Glocke erkennt. Ihr hat er die unter Rawdons Dielen vorgemacht."
+      "note": "Die Schwester spielt ihm die Töne vor, an denen er eine fremde Glocke erkennt. Ihr hat er die unter Rawdons Dielen vorgemacht.",
+      "said": "Meine Schwester {Name} spielt mir unten in der Kirche die Töne vor, an denen ich fremde Glocken erkenn.",
+      "mourn": "Mir tut leid, dass ich manchmal gleich geläutet hab, wenn meine Schwester {Name} auf der Orgel eine Glocke nachmachte. Heut hätt ich sie gern bis zum Ende spielen lassen."
     },
     {
       "to": "villager:sophy-upton",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Nichte stellt ihm für die stille Zeit im Lied ein Glas Wasser hin. Er weiß am Füllstand, wie viele Pausen sie eingekauft hat."
+      "note": "Seine Nichte stellt ihm für die stille Zeit im Lied ein Glas Wasser hin. Er weiß am Füllstand, wie viele Pausen sie eingekauft hat.",
+      "said": "Meine Nichte {Name} stellt mir fürs Lied ein Glas Wasser hin. Wie lang die Orgel Pause hat, seh ich schon daran, wie voll sie’s mir macht.",
+      "mourn": "{Name} hat mir für die Pausen beim Singen immer ein Glas Wasser hingestellt. Ich hab’s heut selber vollgemacht, bis zum Rand, länger hätte meine Nichte nicht stillhalten können."
     },
     {
       "to": "villager:stephen-vickers",
       "kind": "complicity",
       "strength": 5,
-      "note": "Beim Warten hielt er das Glockenseil so fest, dass noch zwei Tage lang Hanffasern in seiner Hand steckten. Stephen hob vor der Wache die Laterne, als er endlich wieder dort war."
+      "note": "Beim Warten hielt er das Glockenseil so fest, dass noch zwei Tage lang Hanffasern in seiner Hand steckten. Stephen hob vor der Wache die Laterne, als er endlich wieder dort war.",
+      "said": "Es tut mir leid, dass ich {Name} manchmal schon von ganz weit weg mit der Laterne winken lass. Bis ich ihn seh, krieg ich die Finger einfach nicht vom Seil."
     },
     {
       "to": "villager:newton-ormiston",
       "kind": "complicity",
       "strength": 4,
-      "note": "Die Stiefel kommen morgens mit dem Schweinehirten hinunter, abends zieht Simon sie am Seil herauf. Für das Paar mit den kaputten Sohlen holt er Heu."
+      "note": "Die Stiefel kommen morgens mit dem Schweinehirten hinunter, abends zieht Simon sie am Seil herauf. Für das Paar mit den kaputten Sohlen holt er Heu.",
+      "said": "Von {Name} zieh ich abends zwei Paar Stiefel am Seil herauf. Einen Moment muss er unten warten, für das Paar mit den kaputten Sohlen hol ich erst Heu."
     },
     {
       "to": "villager:kezia-gawber",
       "kind": "owed",
       "strength": 2,
-      "note": "Für drei Abende am Seil schuldet Kezia ihm noch je einen Penny. Er ist der Einzige, den ihre offene Tür vom Kassieren abhält."
+      "note": "Für drei Abende am Seil schuldet Kezia ihm noch je einen Penny. Er ist der Einzige, den ihre offene Tür vom Kassieren abhält.",
+      "said": "Für drei Abende am Glockenseil schuldet mir {Name} noch je einen Penny. Es tut mir leid, an der offenen Tür bring ich’s nicht fertig zu klopfen.",
+      "mourn": "{Name} hatte mir drei Pence fürs Läuten auf die Schwelle gelegt. Ich hab mich nie getraut zu klopfen und jetzt hab ich’s dreimal getan."
     },
     {
       "to": "villager:violet-vickers",
       "kind": "owed",
       "strength": 5,
-      "note": "Für die verspätete Stunde bei ihrer Trauung hat er bei Violet noch eine stille Nacht gut. Ihr überlässt er das Seil, wenn er bei Neumond zum Bahnsteig muss, sie hat ihm damals schon die Hand beim Unterschreiben geführt."
+      "note": "Für die verspätete Stunde bei ihrer Trauung hat er bei Violet noch eine stille Nacht gut. Ihr überlässt er das Seil, wenn er bei Neumond zum Bahnsteig muss, sie hat ihm damals schon die Hand beim Unterschreiben geführt.",
+      "said": "Ich hab {Name} bei der Trauung die Stunde ein bisschen später geschlagen, dafür steht mir eine Nacht frei. Mir wär recht, sie nähm beim Läuten gleich beide Hände.",
+      "mourn": "Für die Stunde, die ich bei der Trauung warten ließ, hatte mir {Name} eine Nacht am Seil versprochen. Ich hab ihr die Stelle schon freigehalten, wo sie die Hände hinlegen wollte."
     }
   ],
   "heartpieces": [

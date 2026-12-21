@@ -116,7 +116,8 @@
   "protects": [
     {
       "who": "villager:edith-scrope",
-      "why": "Sie steckte seiner Frau den Messingring an und drehte den Grünspan nach innen."
+      "why": "Sie steckte seiner Frau den Messingring an und drehte den Grünspan nach innen.",
+      "said": "Für {Name} bürge ich und bitte in aller Höflichkeit, die Dame mit weiteren Fragen zu verschonen. Verzeihung, ich verlange es."
     }
   ],
   "bonds": [
@@ -124,19 +125,23 @@
       "to": "villager:winifred-gall",
       "kind": "complicity",
       "strength": 4,
-      "note": "Sie nimmt die Bestellungen für den falschen Leichenschmaus an. Er bekommt die Namen, sie behält das Handgeld."
+      "note": "Sie nimmt die Bestellungen für den falschen Leichenschmaus an. Er bekommt die Namen, sie behält das Handgeld.",
+      "said": "Bei {Name} darf ich die Gäste schon zählen, ehe sie sich zu Tisch bequemen. Es haben in aller Stille sogar einige zweimal zugesagt."
     },
     {
       "to": "villager:hosea-vantry",
       "kind": "owed",
       "strength": 3,
-      "note": "Hat den Pfarrer bei Sturm sechs Beerdigungen lang am Rock festgehalten. Für jede steht ihm ein Vers in der eigenen Grabrede zu."
+      "note": "Hat den Pfarrer bei Sturm sechs Beerdigungen lang am Rock festgehalten. Für jede steht ihm ein Vers in der eigenen Grabrede zu.",
+      "said": "Bei Sturm halte ich {Name} am Rock, damit er seine Ansprache im Stehen beenden kann. Für sechsmal Festhalten schuldet er mir sechs Verse zum eigenen Abschied.",
+      "mourn": "Sechs Verse hatte mir {Name} für die sechs Male versprochen, die ich ihn bei Sturm am Rock festhielt. Ich fand in seiner Tasche nur den Anfang des ersten."
     },
     {
       "to": "villager:sylvia-upton",
       "kind": "complicity",
       "strength": 3,
-      "note": "Für Sylvia Upton macht er einen roten Strich neben den Namen des Trauergasts, bei dem der Choral abreißen soll. Sie wartet mit dem letzten Ton sogar an Tagen, an denen er zum Aufstehen beide Hände braucht."
+      "note": "Für Sylvia Upton macht er einen roten Strich neben den Namen des Trauergasts, bei dem der Choral abreißen soll. Sie wartet mit dem letzten Ton sogar an Tagen, an denen er zum Aufstehen beide Hände braucht.",
+      "said": "Für {Name} erlaube ich mir auf der Gästeliste einen kleinen roten Strich. Den letzten Ton hält sie mir, bis ich mich erhoben habe, auch wenn es beider Hände bedarf."
     }
   ],
   "heartpieces": [

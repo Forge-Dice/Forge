@@ -105,7 +105,8 @@
   "protects": [
     {
       "who": "villager:peregrine-rawdon",
-      "why": "Den Männern von der Bahn legt sie ein Säckchen blanker Ziernägel als Rest der eingeschmolzenen Glocke vor. Beim Wiegen zählt sie laut mit, damit keiner hört, wie es unterm Amboss läutet."
+      "why": "Den Männern von der Bahn legt sie ein Säckchen blanker Ziernägel als Rest der eingeschmolzenen Glocke vor. Beim Wiegen zählt sie laut mit, damit keiner hört, wie es unterm Amboss läutet.",
+      "said": "{Name} bleibt an der Esse, ich bürg für ihn mit meinem Lohn. Wer uns aufhält, zahlt den Ausfall für zwei."
     }
   ],
   "bonds": [
@@ -113,31 +114,40 @@
       "to": "villager:peregrine-rawdon",
       "kind": "family",
       "strength": 4,
-      "note": "Ihr Mann hört unter den Dielen die Bahnsteigglocke. Sie weiß, bei welchem Schlag er anfängt, die Anschlüsse auszurufen, und gibt ihm dann den Takt."
+      "note": "Ihr Mann hört unter den Dielen die Bahnsteigglocke. Sie weiß, bei welchem Schlag er anfängt, die Anschlüsse auszurufen, und gibt ihm dann den Takt.",
+      "said": "Sobald mein Mann {Name} die Anschlüsse ausruft, schlag ich ihm den Takt dazu. Wann er einsetzt, hör ich an der Glocke unter den Dielen.",
+      "mourn": "{Name} hat über der Glocke die Anschlüsse ausgerufen und ich hab meinem Mann den Takt geschlagen. Auf die letzte Strecke kamen immer sechs Nägel, heut hab ich sieben geschafft."
     },
     {
       "to": "villager:noah-rawdon",
       "kind": "family",
       "strength": 3,
-      "note": "Ihr Sohn muss Kostgeld zahlen. Seit der Ehrung nimmt sie ihm die Medaille am Monatsende für einen Abend als Pfand ab."
+      "note": "Ihr Sohn muss Kostgeld zahlen. Seit der Ehrung nimmt sie ihm die Medaille am Monatsende für einen Abend als Pfand ab.",
+      "said": "Bei meinem Sohn {Name} nehm ich am Monatsende die Medaille als Pfand für die Kost. Gilt für einen Abend, Frühstück kommt extra.",
+      "mourn": "Mein Sohn {Name} hat seine Medaille bei mir für die Kost verpfändet, immer nur bis zum Morgen. Jetzt liegt das Silber schon länger da, als es wert ist."
     },
     {
       "to": "villager:minnie-rawdon",
       "kind": "family",
       "strength": 5,
-      "note": "Stellte der Tochter das erste Tintenfass neben den Amboss. Für jede fehlerfreie Abschrift gibt es einen Penny. Rose prüft immer nur das oberste Blatt."
+      "note": "Stellte der Tochter das erste Tintenfass neben den Amboss. Für jede fehlerfreie Abschrift gibt es einen Penny. Rose prüft immer nur das oberste Blatt.",
+      "said": "Meiner Tochter {Name} zahl ich einen Penny je fehlerfreier Abschrift. Ich prüf das oberste Blatt, die andern kosten mich auch so genug.",
+      "mourn": "Neben den Amboss hab ich meiner Tochter {Name} das erste Tintenfass gestellt. Ich hab alle Blätter bis unten durchgesehen und den vollen Betrag für sie beiseitegelegt."
     },
     {
       "to": "villager:francis-chislett",
       "kind": "complicity",
       "strength": 4,
-      "note": "Francis bringt die Betten der Schuldner auf den Hof. Rose zieht ihm für jede verratene Anschrift einen Nagel aus dem Tisch."
+      "note": "Francis bringt die Betten der Schuldner auf den Hof. Rose zieht ihm für jede verratene Anschrift einen Nagel aus dem Tisch.",
+      "said": "Wenn {Name} die Betten ablädt, zieh ich ihm bei der Abrechnung wieder einen Nagel aus dem Tisch, grad über seinem Knie."
     },
     {
       "to": "villager:matilda-parslow",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Nur Matilda bekam ihre Nägel fürs Rad ohne Anzahlung. Als Michael mit dem Rad die Meisterprüfung bestand, hat Rose ihr die Rechnung mit einem dicken Strich durch den Betrag geschickt."
+      "note": "Nur Matilda bekam ihre Nägel fürs Rad ohne Anzahlung. Als Michael mit dem Rad die Meisterprüfung bestand, hat Rose ihr die Rechnung mit einem dicken Strich durch den Betrag geschickt.",
+      "said": "Für {Name} hab ich die Nägel fürs Rad ohne Anzahlung gemacht. Als ihr Bruder damit Meister wurde, hab ich ihr die Rechnung geschickt, sauber durchgestrichen.",
+      "mourn": "{Name} hat das Rad gebaut, für das ihr Bruder Meister wurde. Den Preis für die Nägel hab ich ihr damals erlassen, den Namen oben auf der Rechnung lass ich stehen."
     }
   ],
   "heartpieces": [

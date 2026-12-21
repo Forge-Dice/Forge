@@ -122,7 +122,8 @@
   "protects": [
     {
       "who": "villager:bernard-chislett",
-      "why": "Der junge Scherer hat einmal schlauer geliefert, als der Bund bestellt hatte. Solche Leute braucht Cyril, wenn das eigene Haar grau wird."
+      "why": "Der junge Scherer hat einmal schlauer geliefert, als der Bund bestellt hatte. Solche Leute braucht Cyril, wenn das eigene Haar grau wird.",
+      "said": "Wenn an {Name} ein Fleck ist, kommt der von meinem Pinsel, darauf geb ich mein Wort."
     }
   ],
   "bonds": [
@@ -130,31 +131,38 @@
       "to": "villager:cuthbert-marl",
       "kind": "complicity",
       "strength": 5,
-      "note": "Marl kaufte den Bart für den Preis einer ganzen Jahresernte Haare. Dafür muss Cyril ihm sagen, welcher Kunde die Münze ausgespuckt hat."
+      "note": "Marl kaufte den Bart für den Preis einer ganzen Jahresernte Haare. Dafür muss Cyril ihm sagen, welcher Kunde die Münze ausgespuckt hat.",
+      "said": "{Name} bezahlt mir einen Bart so gut wie ein ganzes Jahr Rasieren. Hübsch von ihm, wie er dabei auf die Lippen meiner Kunden achtet, hm?"
     },
     {
       "to": "villager:douglas-blencowe",
       "kind": "loyalty",
       "strength": 3,
-      "note": "Der alte Gepäckträger ließ die Lohntruhe nach der Bergung einen Nachmittag lang hinter der Waage stehen und gab ihm einen Stuhl dazu."
+      "note": "Der alte Gepäckträger ließ die Lohntruhe nach der Bergung einen Nachmittag lang hinter der Waage stehen und gab ihm einen Stuhl dazu.",
+      "said": "Für {Name} ist in meinem Laden immer ein Stuhl frei. Er hat mir mal einen hinter die Gepäckwaage gestellt, wo ich so gern neben der Lohntruhe sitzen wollte.",
+      "mourn": "{Name} stellte mir damals einen Stuhl zur Lohntruhe, den ganzen Nachmittag hinter der Waage. Sein Kinn hätt ich umsonst rasiert, wenn er mir nur noch einmal drauf Platz genommen hätte."
     },
     {
       "to": "villager:mary-newbold",
       "kind": "owes",
       "strength": 3,
-      "note": "Newbold kriegt das halbe Geld für die Haare des Doktors zurück. Hätte er ihr bloß ein paar graue Pferdehaare weniger untergejubelt, für einen ganzen Zopf hat’s gereicht."
+      "note": "Newbold kriegt das halbe Geld für die Haare des Doktors zurück. Hätte er ihr bloß ein paar graue Pferdehaare weniger untergejubelt, für einen ganzen Zopf hat’s gereicht.",
+      "said": "Die Hälfte vom Preis für des Doktors Haar kriegt {Name} von mir zurück. Ein so schöner grauer Zopf, und ausgerechnet ihr fällt auf, dass er wiehert!",
+      "mourn": "{Name} hatte für das Bündel mit dem Pferdehaar die Hälfte zurückverlangt. Ob sich in der Verwandtschaft auch jemand so fein auf graues Haar versteht?"
     },
     {
       "to": "villager:sylvia-upton",
       "kind": "complicity",
       "strength": 5,
-      "note": "Seit Upton ihm beim Abgeben der Locke den Gassenhauer auf der Theke vorgeklopft hat, zuckt ihm bei ihrem Anblick der linke Fuß."
+      "note": "Seit Upton ihm beim Abgeben der Locke den Gassenhauer auf der Theke vorgeklopft hat, zuckt ihm bei ihrem Anblick der linke Fuß.",
+      "said": "{Name} braucht bei mir nur auf die Ladentheke zu klopfen, schon tanzt mir der linke Fuß. Hübsch, wie wenig Platz wir für ein ganzes Lied brauchen, hm?"
     },
     {
       "to": "villager:judith-haxby",
       "kind": "complicity",
       "strength": 3,
-      "note": "Seit Haxby ihm auf der Quittung den falschen Namen gezeigt hat, lässt er sie für jedes Bündel Barthaar gegenzeichnen. Wenn die Sache mit der Stute rauskommt, stehen wenigstens beide Namen da."
+      "note": "Seit Haxby ihm auf der Quittung den falschen Namen gezeigt hat, lässt er sie für jedes Bündel Barthaar gegenzeichnen. Wenn die Sache mit der Stute rauskommt, stehen wenigstens beide Namen da.",
+      "said": "Die schönste Schrift unter meinen Quittungen macht {Name}. Seit wir da einmal zu zweit nach einem Namen suchen mussten, setz ich meinen gleich daneben."
     }
   ],
   "heartpieces": [

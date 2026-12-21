@@ -115,7 +115,8 @@
   "protects": [
     {
       "who": "villager:bess-dymond",
-      "why": "Sie will als Gepäck mitfahren, damit kein anderer für sie einsteigen muss. Er hat ihr die Schachtel persönlich einmal um den Bahnsteig getragen, damit sie sich an das Schaukeln gewöhnt."
+      "why": "Sie will als Gepäck mitfahren, damit kein anderer für sie einsteigen muss. Er hat ihr die Schachtel persönlich einmal um den Bahnsteig getragen, damit sie sich an das Schaukeln gewöhnt.",
+      "said": "Für {Name} kann ich gutstehen, wir können’s beide. Ich rück ein Stück, dann ist Platz für die zweite Unterschrift."
     }
   ],
   "bonds": [
@@ -123,25 +124,32 @@
       "to": "villager:vera-yarrow",
       "kind": "family",
       "strength": 4,
-      "note": "Bei der Hochzeit haben er und Vera ihre Ringe nebeneinander in weiches Wachs gedrückt. Die beiden Kreise hängen im kleinsten Rahmen, den er je gemacht hat."
+      "note": "Bei der Hochzeit haben er und Vera ihre Ringe nebeneinander in weiches Wachs gedrückt. Die beiden Kreise hängen im kleinsten Rahmen, den er je gemacht hat.",
+      "said": "Meine Frau {Name} und ich haben die Ringe nebeneinander ins weiche Wachs gedrückt. Für die zwei Kreise hab ich den kleinsten Rahmen gemacht, den wir im Haus haben.",
+      "mourn": "Zur Hochzeit haben {Name} und ich unsere Ringe ins Wachs gedrückt. Ich hab den kleinen Rahmen heut ans Bett gestellt, so hat meine Frau ihren Ring noch neben meinem."
     },
     {
       "to": "villager:tilly-yarrow",
       "kind": "family",
       "strength": 5,
-      "note": "Die Tochter darf die fertigen Rahmen mit einem Staubtuch abholen. Stimmt die Breite, steckt er erst den Kopf hindurch und sie ihren dazu."
+      "note": "Die Tochter darf die fertigen Rahmen mit einem Staubtuch abholen. Stimmt die Breite, steckt er erst den Kopf hindurch und sie ihren dazu.",
+      "said": "Meine Tochter {Name} holt die fertigen Rahmen mit dem Staubtuch ab. Ich steck den Kopf durch, sie ihren gleich daneben, so prüfen wir die Breite.",
+      "mourn": "Meine Tochter {Name} hat beim Abholen der Rahmen immer ihren Kopf neben meinen gesteckt. Heut hab ich das Tuch über die halbe Öffnung gehängt, damit ich seh, wie breit wir waren."
     },
     {
       "to": "villager:david-forster",
       "kind": "complicity",
       "strength": 4,
-      "note": "Forster hat jeden Brief zweimal aufgenommen. Einmal mit der Schrift und einmal mit den Stockflecken, damit Sidney ihn wieder richtig einlegen kann."
+      "note": "Forster hat jeden Brief zweimal aufgenommen. Einmal mit der Schrift und einmal mit den Stockflecken, damit Sidney ihn wieder richtig einlegen kann.",
+      "said": "{Name} macht mir von einem Brief zwei Bilder, auf dem zweiten will ich jeden Stockfleck sehen. Sonst krieg ich, kriegen wir ihn nie mehr so hin, wie er war."
     },
     {
       "to": "villager:ezekiel-rush",
       "kind": "owed",
       "strength": 5,
-      "note": "Rush schuldet ihm seit zwölf Jahren das Geld für die Rückfahrt des Bruders aus London. Er will die zweite Hälfte der Karte sehen. Sidney hat das ganze Haus auf den Kopf gestellt."
+      "note": "Rush schuldet ihm seit zwölf Jahren das Geld für die Rückfahrt des Bruders aus London. Er will die zweite Hälfte der Karte sehen. Sidney hat das ganze Haus auf den Kopf gestellt.",
+      "said": "Seit zwölf Jahren schuldet mir {Name} das Geld für die Rückfahrt meines Bruders aus London. Die zweite Hälfte der Karte such ich noch, wir haben doch schon alles umgedreht.",
+      "mourn": "{Name} wollte die halbe Karte sehen, eh er mir das Fahrgeld für meinen Bruder wiedergab. Zwölf Jahre hab ich danach gesucht, jetzt weiß ich nicht mehr, wem ich sie zeigen soll."
     }
   ],
   "heartpieces": [

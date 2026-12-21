@@ -108,7 +108,8 @@
   "protects": [
     {
       "who": "villager:josiah-jopling",
-      "why": "Der Gärtner hat die Breite seines Altars an Vantrys ausgestreckten Armen abgenommen. Sie sagt dem Küster, Josiah habe bloß die Ärmel fürs neue Messgewand abgesteckt."
+      "why": "Der Gärtner hat die Breite seines Altars an Vantrys ausgestreckten Armen abgenommen. Sie sagt dem Küster, Josiah habe bloß die Ärmel fürs neue Messgewand abgesteckt.",
+      "said": "{Name} hat mir bloß beim Falten geholfen. Wer das für verdächtig hält, soll mit mir ein Laken auseinandernehmen, bis zum Zusammenlegen weiß ich, was der selber angestellt hat."
     }
   ],
   "bonds": [
@@ -116,25 +117,31 @@
       "to": "villager:hosea-vantry",
       "kind": "complicity",
       "strength": 5,
-      "note": "Bei der Moormesse halten beide dieselben Zipfel wie an den Waschtagen. Er deckt mit seiner Hand das gestickte Pfarrsiegel ab, sie mit ihrer die Nummer vom Bett."
+      "note": "Bei der Moormesse halten beide dieselben Zipfel wie an den Waschtagen. Er deckt mit seiner Hand das gestickte Pfarrsiegel ab, sie mit ihrer die Nummer vom Bett.",
+      "said": "Mit {Name} breit ich die Wäsche aus, jeder kennt seinen Zipfel. Was wohl zu lesen wär, wenn wir beide auf einmal losließen?"
     },
     {
       "to": "villager:josiah-jopling",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Er hat ihr beim Ausbreiten des Tuchs die roten Fuchsien aus dem Weg gebogen. Die einzige Blüte, die er dabei abbrach, steckt in ihrem Waschbuch."
+      "note": "Er hat ihr beim Ausbreiten des Tuchs die roten Fuchsien aus dem Weg gebogen. Die einzige Blüte, die er dabei abbrach, steckt in ihrem Waschbuch.",
+      "said": "{Name} biegt mir beim Ausbreiten die roten Fuchsien aus dem Weg. Eine ist ihm abgebrochen, die liegt im Waschbuch, auf der Seite mit den kleinen Gefälligkeiten.",
+      "mourn": "Als {Name} mir die Zweige fürs Laken wegbog, brach ihm eine rote Fuchsie ab. Die liegt noch im Waschbuch und färbt ab, ein bisschen auf seine Seite, mehr auf meine."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "complicity",
       "strength": 4,
-      "note": "Mercy gibt ihr die Leinenpakete zurück, ehe der Küster zum Frühstück läutet. Für den Bischof, der zwei Nächte bleibt, hat sie einen besonders großen Beutel."
+      "note": "Mercy gibt ihr die Leinenpakete zurück, ehe der Küster zum Frühstück läutet. Für den Bischof, der zwei Nächte bleibt, hat sie einen besonders großen Beutel.",
+      "said": "Von {Name} hol ich die Leinenpakete vorm Frühstücksläuten. Ob der Herr Bischof wieder länger bleibt, wissen wir schon beim Aussuchen vom Beutel."
     },
     {
       "to": "villager:stephen-vickers",
       "kind": "owed",
       "strength": 3,
-      "note": "Stephen hat für die falsche Naht erst einen Kragenknopf abgegeben. Den zweiten schuldet er ihr bis zur nächsten Besichtigung des Arrests."
+      "note": "Stephen hat für die falsche Naht erst einen Kragenknopf abgegeben. Den zweiten schuldet er ihr bis zur nächsten Besichtigung des Arrests.",
+      "said": "Einen Silberknopf hat {Name} für meine Naht am Wäschesack schon abgetreten. Den zweiten krieg ich bei der Besichtigung vom Arrest, bis dahin darf er den Kragen zuhalten.",
+      "mourn": "Den zweiten Silberknopf für die Naht am Sack hatte ich bei {Name} noch gut. Ich hab das Hemd gefaltet, den Kragen glatt gestrichen und den ersten gleich wieder angenäht."
     }
   ],
   "heartpieces": [

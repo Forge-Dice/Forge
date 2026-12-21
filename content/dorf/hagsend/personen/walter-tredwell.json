@@ -111,7 +111,8 @@
   "protects": [
     {
       "who": "villager:hannah-jopling",
-      "why": "Als ein Kranker seine Schuhe zurückverlangte, ist sie barfuß mit ihm zur Kasse gegangen und hat alle Schuld auf sich genommen."
+      "why": "Als ein Kranker seine Schuhe zurückverlangte, ist sie barfuß mit ihm zur Kasse gegangen und hat alle Schuld auf sich genommen.",
+      "said": "Mir tut leid, dass ich mit dem Geständnis gewartet hab, bis sie {Name} verdächtigen. Ich war’s, und das sag ich lieber gleich, solange ich noch steh."
     }
   ],
   "bonds": [
@@ -119,37 +120,48 @@
       "to": "villager:verity-tredwell",
       "kind": "family",
       "strength": 5,
-      "note": "Großmutter setzt sich zum Tee auf die Glocke. Er trägt ihr dafür jeden Morgen das erste heiße Wasser ans Bett."
+      "note": "Großmutter setzt sich zum Tee auf die Glocke. Er trägt ihr dafür jeden Morgen das erste heiße Wasser ans Bett.",
+      "said": "Großmutter {Name} setzt sich beim Tee auf die Glocke, damit ich nicht wieder vom Stuhl fall. Dafür trag ich ihr morgens das erste heiße Wasser ans Bett.",
+      "mourn": "Meine Großmutter {Name} hat sich meinetwegen beim Tee auf die Glocke gesetzt. Ich hab das heiße Wasser heut neben ihr Bett gestellt und mich auf ihren Stuhl."
     },
     {
       "to": "villager:silas-tredwell",
       "kind": "family",
       "strength": 4,
-      "note": "Vaters Schrift trifft er mit geschlossenen Augen. Die eigenen Buchstaben geraten ihm inzwischen auch schon so klein."
+      "note": "Vaters Schrift trifft er mit geschlossenen Augen. Die eigenen Buchstaben geraten ihm inzwischen auch schon so klein.",
+      "said": "Die Schrift von Vater {Name} treff ich mit geschlossenen Augen. Mir wär lieb, ich könnte wenigstens die eigene noch ein bisschen größer schreiben.",
+      "mourn": "Von meinem Vater {Name} hab ich die winzigen Buchstaben gelernt. Ich hab mir heut einen Brief von ihm rausgesucht, ich glaub, den hab ich auch selber geschrieben."
     },
     {
       "to": "villager:susannah-tredwell",
       "kind": "family",
       "strength": 5,
-      "note": "Seine Mutter nimmt ihn nach der Nachtwache mit in den Erker. Da schlafen sie mit je einer Stirnhälfte an der kalten Scheibe ein."
+      "note": "Seine Mutter nimmt ihn nach der Nachtwache mit in den Erker. Da schlafen sie mit je einer Stirnhälfte an der kalten Scheibe ein.",
+      "said": "Nach der Nachtwache nimmt mich Mutter {Name} mit in den Erker. Da schlafen wir beide mit der Stirn am kalten Glas ein, jeder mit einer Hälfte.",
+      "mourn": "Mit Mutter {Name} bin ich nach der Nachtwache im Erker eingenickt. Mir tut’s leid, ich hab heut die ganze Scheibe mit der Stirn abgesucht, dabei hatten wir immer denselben Platz."
     },
     {
       "to": "villager:tabitha-tredwell",
       "kind": "family",
       "strength": 4,
-      "note": "Die kleine Schwester macht beim Hereinkommen einen Satz über ihn, stellt die Tasche hin und fragt dann erst, ob er Hilfe braucht."
+      "note": "Die kleine Schwester macht beim Hereinkommen einen Satz über ihn, stellt die Tasche hin und fragt dann erst, ob er Hilfe braucht.",
+      "said": "Meine kleine Schwester {Name} springt beim Reinkommen über mich weg, stellt die Tasche hin und fragt dann, ob ich Hilfe brauch. Mir wär lieb, sie würd erst die Tasche abstellen.",
+      "mourn": "{Name} hat erst die Tasche abgestellt, ehe sie mir vom Boden half. Heut bin ich gleich wieder hoch, ich wollt meine kleine Schwester nicht erschrecken."
     },
     {
       "to": "villager:hannah-jopling",
       "kind": "complicity",
       "strength": 4,
-      "note": "Sie nimmt das Geld aus dem Schaft und schickt die Schuhe über die Schusterin zurück. Er holt sie erst, wenn die Kasse durch ist."
+      "note": "Sie nimmt das Geld aus dem Schaft und schickt die Schuhe über die Schusterin zurück. Er holt sie erst, wenn die Kasse durch ist.",
+      "said": "Bei {Name} stell ich die Schuhe ab, immer mit dem Schaft nach oben. Mir tut leid, wie lange die Schusterin dann auf mich warten muss."
     },
     {
       "to": "villager:stephen-vickers",
       "kind": "owed",
       "strength": 3,
-      "note": "Stephen versprach ihm für eine Abschrift der Aussage fünf Minuten beim Gefangenen ohne Zuhörer. Die Abschrift hat Walter ihm gebracht. Auf den Besuch wartet er noch."
+      "note": "Stephen versprach ihm für eine Abschrift der Aussage fünf Minuten beim Gefangenen ohne Zuhörer. Die Abschrift hat Walter ihm gebracht. Auf den Besuch wartet er noch.",
+      "said": "Fünf Minuten allein mit dem Gefangenen hab ich bei {Name} gut, die Abschrift meiner Aussage hat er schon. Mir wär lieb, er würd zur Abwechslung mal diese Woche sagen.",
+      "mourn": "Mir tut leid, dass ich {Name} die Abschrift in die Hand gedrückt und gleich meine fünf Minuten beim Gefangenen verlangt hab. Einen Stuhl hätt ich ihm doch wenigstens anbieten können."
     }
   ],
   "heartpieces": [

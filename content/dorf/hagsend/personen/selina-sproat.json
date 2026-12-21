@@ -108,11 +108,13 @@
   "protects": [
     {
       "who": "villager:mercy-heskett",
-      "why": "Mercy hat sie nach dem Verrat einen ganzen Abend schweigend Kartoffeln schälen lassen. Auf dem Heimweg drückte sie ihr das Lorbeerblatt wieder in die Schürzentasche."
+      "why": "Mercy hat sie nach dem Verrat einen ganzen Abend schweigend Kartoffeln schälen lassen. Auf dem Heimweg drückte sie ihr das Lorbeerblatt wieder in die Schürzentasche.",
+      "said": "Beide Hände auf den Tisch, wer {Name} verdächtigt! Ich schwör auf ihre Unschuld, und jetzt will ich sehen, wessen Finger zittern."
     },
     {
       "who": "villager:sarah-sturges",
-      "why": "Sarah fängt die Leute an der Armenhaustür ab, bevor sie mit dem vollen Topf über den Markt gehen und jeder sehen kann, wo das Ratsessen herkommt."
+      "why": "Sarah fängt die Leute an der Armenhaustür ab, bevor sie mit dem vollen Topf über den Markt gehen und jeder sehen kann, wo das Ratsessen herkommt.",
+      "said": "Wer über {Name} mault, wäscht bei mir am Herd ab, bis er sie in Ruh lässt!"
     }
   ],
   "bonds": [
@@ -120,31 +122,39 @@
       "to": "villager:wallace-sproat",
       "kind": "family",
       "strength": 4,
-      "note": "Ihrem Mann stellt sie am Ratstag einen Teller vom guten Essen in den Keller. Für das saure Bier dort unten hat sie ihm einen Krug von ihrem besten Essig geschenkt."
+      "note": "Ihrem Mann stellt sie am Ratstag einen Teller vom guten Essen in den Keller. Für das saure Bier dort unten hat sie ihm einen Krug von ihrem besten Essig geschenkt.",
+      "said": "Am Ratstag kriegt mein Mann {Name} einen Teller vom guten Essen in den Keller. Für sein saures Bier hab ich ihm einen Krug Essig geschenkt, damit er mal was zum Vergleichen hat.",
+      "mourn": "Meinem Mann {Name} hab ich am Ratstag einen Teller in den Keller gestellt. Heut ist mir oben das Essen angebrannt, weil ich unten auf den leeren Teller gewartet hab."
     },
     {
       "to": "villager:wilmot-sproat",
       "kind": "family",
       "strength": 5,
-      "note": "Ihr Sohn spielte damals vorm Eiskeller, bis das Klopfen aufhörte. Zum Dank bekommt er jeden Sonntag den trockenen Platz am Herd für seine Geige."
+      "note": "Ihr Sohn spielte damals vorm Eiskeller, bis das Klopfen aufhörte. Zum Dank bekommt er jeden Sonntag den trockenen Platz am Herd für seine Geige.",
+      "said": "Mein Sohn {Name} hat vorm Eiskeller gespielt, bis das Klopfen aufhörte. Sonntags gehört der trockene Platz am Herd seiner Geige, da kommt mir keiner mit nassen Strümpfen hin.",
+      "mourn": "Mein Sohn {Name} hat mir vorm Eiskeller die Finger wund gespielt. Der Platz für die Geige bleibt frei, und wenn ich jeden Strumpf einzeln ins Feuer werfen muss!"
     },
     {
       "to": "villager:sally-sproat",
       "kind": "family",
       "strength": 3,
-      "note": "Hatte für die Tochter schon die zweite Schürze genäht. An der Stelle für das Lorbeerblatt steht jetzt ein Flicken aus mehligem Sackzeug."
+      "note": "Hatte für die Tochter schon die zweite Schürze genäht. An der Stelle für das Lorbeerblatt steht jetzt ein Flicken aus mehligem Sackzeug.",
+      "said": "An die zweite Schürze meiner Tochter {Name} hab ich statt dem Lorbeerblatt einen Flicken aus dem Mehlsack genäht, der langt.",
+      "mourn": "Meiner Tochter {Name} hab ich die Schürzentasche nach einem Lorbeerblatt abgemessen. Den Flicken hab ich heut wieder rausgetrennt, jetzt kann mir das ganze verdammte Gewürz durchfallen!"
     },
     {
       "to": "villager:winifred-gall",
       "kind": "complicity",
       "strength": 5,
-      "note": "Gall hat ihr den alten Kellerschlüssel über den Tresen geschoben und für die Nacht das Klopfen als Arbeit am Bierfass ausgegeben."
+      "note": "Gall hat ihr den alten Kellerschlüssel über den Tresen geschoben und für die Nacht das Klopfen als Arbeit am Bierfass ausgegeben.",
+      "said": "{Name} schiebt mir über den Tresen, was ich brauch, ohne zu fragen. Wenn’s unten klopft, weiß sie sogar, an welchem Fass gearbeitet wird."
     },
     {
       "to": "villager:sarah-sturges",
       "kind": "complicity",
       "strength": 4,
-      "note": "Im Speisekorb unten liegt das Fleischgeld für Sarah. Obenauf kommt das Stück Fett, das kein Ratsherr essen mag."
+      "note": "Im Speisekorb unten liegt das Fleischgeld für Sarah. Obenauf kommt das Stück Fett, das kein Ratsherr essen mag.",
+      "said": "Für {Name} pack ich den Korb selber, das Fett kommt obenauf. Wer bis unten langt, muss mir erst erklären, was er da zu zählen hat."
     }
   ],
   "heartpieces": [

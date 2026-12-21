@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:ivy-gawber",
-      "why": "Ivy hat die fehlende Zeile für sie in Schönschrift auf einen Streifen Schulheft geschrieben und nie nach dem Original gefragt."
+      "why": "Ivy hat die fehlende Zeile für sie in Schönschrift auf einen Streifen Schulheft geschrieben und nie nach dem Original gefragt.",
+      "said": "Jedem Kind steht einer zu, der für es den Mund aufmacht. Für meine Enkelin {Name} tu ich das, die hat nichts Unrechtes getan."
     }
   ],
   "bonds": [
@@ -105,43 +106,57 @@
       "to": "villager:beatrice-ackroyd",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Beatrice hat ihr die ersten Streifen Seide zum Hinterlegen der alten Urkunde geschickt. Die beiden lesen sich am Monatsende die Zahlen vor."
+      "note": "Beatrice hat ihr die ersten Streifen Seide zum Hinterlegen der alten Urkunde geschickt. Die beiden lesen sich am Monatsende die Zahlen vor.",
+      "said": "Die Seide hinterm Pachtbrief ist von {Name}. Am Monatsende lesen wir zwei uns die Zahlen vor, damit auch jede Frau kriegt, was ihr zusteht.",
+      "mourn": "{Name} schickte mir die erste Seide für die dünnen Stellen im Vertrag. Am letzten Tag vom Monat hab ich ihre Zahlen mitgelesen, ganz laut, das war ihr Teil."
     },
     {
       "to": "villager:gideon-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Er hört beim Vorlesen immer noch zu, als hinge davon ab, ob das Fuder auch in ihre Stube kommt."
+      "note": "Er hört beim Vorlesen immer noch zu, als hinge davon ab, ob das Fuder auch in ihre Stube kommt.",
+      "said": "Mein Mann {Name} rückt mir beim Vorlesen ganz nah ans Ohr, sobald ich zum Wörtchen „jeder“ komm.",
+      "mourn": "Mein Mann {Name} hat beim Vorlesen immer mit dem Kinn auf meiner Schulter genickt. Ich kenn die Zeile auswendig und komm ohne das Nicken nicht drüber weg."
     },
     {
       "to": "villager:lettice-gawber",
       "kind": "family",
       "strength": 4,
-      "note": "Der Tochter hat sie beigebracht, wie man im Schilf die kleinen trockenen Wurzeln findet. Den Weg zur Mühle hat sie dabei ausgespart."
+      "note": "Der Tochter hat sie beigebracht, wie man im Schilf die kleinen trockenen Wurzeln findet. Den Weg zur Mühle hat sie dabei ausgespart.",
+      "said": "Wo im Schilf die kleinen trockenen Wurzeln stecken, weiß meine Tochter {Name} von mir. Den Weg zur Mühle hab ich bei der Lektion ausgelassen.",
+      "mourn": "{Name} hab ich als Mädchen gezeigt, wie man im Schilf die trockenen Wurzeln findet. Ich wünschte, ich hätt meiner Tochter auch den Weg zur Mühle gezeigt, dann wär ich mitgegangen."
     },
     {
       "to": "villager:henry-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Für den Sohn steht immer eine Schüssel neben der Tür. Geld legt er unter den Boden, die Mutter tut, als fände sie bloß den Topf."
+      "note": "Für den Sohn steht immer eine Schüssel neben der Tür. Geld legt er unter den Boden, die Mutter tut, als fände sie bloß den Topf.",
+      "said": "Die Schüssel an der Tür gehört meinem Sohn {Name}. Was er drunterlegt, find ich immer erst, wenn er schon weit genug weg ist.",
+      "mourn": "Mein Sohn {Name} steckte mir seine Münzen unter die Schüssel. Heut hab ich sie dreimal hochgehoben und jedes Mal nur das Holz von der Bank gesehn."
     },
     {
       "to": "villager:kezia-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Hütet Kezias Kinder im Stichhaus. Der Tochter lässt sie immer noch eine Ecke am Ofen, an der niemand arbeitet."
+      "note": "Hütet Kezias Kinder im Stichhaus. Der Tochter lässt sie immer noch eine Ecke am Ofen, an der niemand arbeitet.",
+      "said": "Die Kinder meiner Tochter {Name} hüt ich im Stichhaus. Der Mutter selber steht eine warme Ecke zu, wo keine Arbeit liegt.",
+      "mourn": "Wenn {Name} mir die Kinder zum Hüten brachte, hat sie sich für fünf Minuten an den Ofen gesetzt. Die Zeit, die meine Tochter dort die Hände still halten konnte, hätt ich ihr gern verdoppelt."
     },
     {
       "to": "villager:james-gawber",
       "kind": "family",
       "strength": 3,
-      "note": "Hat dem Enkel das Schreiben auf dem unbedruckten Rand des Vertrags beigebracht. Heute bereut sie, dass sie mit „jeder“ anfing."
+      "note": "Hat dem Enkel das Schreiben auf dem unbedruckten Rand des Vertrags beigebracht. Heute bereut sie, dass sie mit „jeder“ anfing.",
+      "said": "Mein Enkel {Name} lernt die Buchstaben am Rand vom Vertrag. Ausgerechnet mit „jeder“ hab ich angefangen, und jetzt will er auch noch wissen, wer alles dazugehört.",
+      "mourn": "Meinem Enkel {Name} hab ich auf dem Pachtbrief das Schreiben beigebracht. Sein erstes „jeder“ ging bis in den Pachtzins hinein, das les ich jetzt immer mit."
     },
     {
       "to": "villager:ivy-gawber",
       "kind": "family",
       "strength": 5,
-      "note": "Ihre Enkelin legt bei den Winterfuhren die warmen Ziegel ein. Im Frühjahr zählen beide die übrig gebliebenen."
+      "note": "Ihre Enkelin legt bei den Winterfuhren die warmen Ziegel ein. Im Frühjahr zählen beide die übrig gebliebenen.",
+      "said": "Meine Enkelin {Name} legt zu jedem Winterfuder den warmen Ziegel. Beim Zählen im Frühjahr sind wir zwei gern mal um einen uneinig, dann gibt’s noch einen Gang zusammen.",
+      "mourn": "Wenn {Name} die warmen Ziegel in den Torf legte, hab ich meiner Enkelin die Hände gewärmt. Beim Zählen im Frühjahr fehlt mir jetzt die kleine Hand in meiner."
     }
   ],
   "heartpieces": [

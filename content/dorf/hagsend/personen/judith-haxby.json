@@ -103,7 +103,8 @@
   "protects": [
     {
       "who": "villager:luke-haxby",
-      "why": "Luke hat ihr den Fisch mit beiden Händen hingehalten. Dass ihm eine Hälfte fehlte, war das Einzige, worüber er noch weinen konnte."
+      "why": "Luke hat ihr den Fisch mit beiden Händen hingehalten. Dass ihm eine Hälfte fehlte, war das Einzige, worüber er noch weinen konnte.",
+      "said": "Wer an der Unschuld von meinem Sohn {Name} zweifelt, kriegt bei mir noch einen Teller. Wir essen, bis ich’s allen erklärt hab."
     }
   ],
   "bonds": [
@@ -111,43 +112,55 @@
       "to": "villager:cyril-enderby",
       "kind": "complicity",
       "strength": 3,
-      "note": "Cyril stellt ihr die Quittungen für die Haarlieferungen aus. An einem falschen Namen auf dem Papier hat sie seinen Schwindel mit der Stute gemerkt."
+      "note": "Cyril stellt ihr die Quittungen für die Haarlieferungen aus. An einem falschen Namen auf dem Papier hat sie seinen Schwindel mit der Stute gemerkt.",
+      "said": "Bei {Name} prüf ich jede Quittung, solange er mir gegenübersitzt. Bei einem Namen hat sich der arme Kerl an seinem eigenen Speichel verschluckt."
     },
     {
       "to": "villager:harold-haxby",
       "kind": "family",
       "strength": 4,
-      "note": "Sie klopft Harold vor dem Schlafengehen die Steinchen aus dem Kragen. An der Farbe erkennt sie, welche Lieferung heute abging."
+      "note": "Sie klopft Harold vor dem Schlafengehen die Steinchen aus dem Kragen. An der Farbe erkennt sie, welche Lieferung heute abging.",
+      "said": "Abends klopf ich meinem Mann {Name} die Steinchen aus dem Kragen, damit ihm nichts wehtut. An der Farbe seh ich, welche Fuhre raus ist.",
+      "mourn": "Was hab ich meinem Mann {Name} abends für Steinchen aus dem Kragen geklopft. Die letzten hab ich im Schürzensaum gefunden, als ich mir die Augen wischen wollte."
     },
     {
       "to": "villager:luke-haxby",
       "kind": "family",
       "strength": 5,
-      "note": "Hat ihrem Sohn für die stummen Tage einen Löffel aus Horn gegeben. Den hört er wenigstens zwischen den Zähnen."
+      "note": "Hat ihrem Sohn für die stummen Tage einen Löffel aus Horn gegeben. Den hört er wenigstens zwischen den Zähnen.",
+      "said": "An den stillen Tagen leg ich meinem Sohn {Name} den Hornlöffel hin. Den hört er zwischen den Zähnen und dann isst er noch ein bisschen.",
+      "mourn": "Den Hornlöffel hat mein Sohn {Name} noch zwischen den Zähnen gehört. Ich hab’s nun selber probiert und mir die Lippe blutig gebissen."
     },
     {
       "to": "villager:gilbert-haxby",
       "kind": "family",
       "strength": 3,
-      "note": "Lässt den Sohn die Weihnachtsbrote mit Namen schmücken und hat dafür jedes Jahr denselben ganzen Stein voll Mehlstaub in der Küche."
+      "note": "Lässt den Sohn die Weihnachtsbrote mit Namen schmücken und hat dafür jedes Jahr denselben ganzen Stein voll Mehlstaub in der Küche.",
+      "said": "Bei uns schreibt mein Sohn {Name} die Namen auf die Weihnachtsbrote. Dafür hab ich den ganzen Stein voller Mehl und jedes Kind sein eigenes Brot.",
+      "mourn": "{Name} schrieb mir zu Weihnachten alle Namen auf die Brote. Ich hab den von meinem Sohn in den Mehlstaub gemalt, wo er immer den Ellbogen hatte."
     },
     {
       "to": "villager:hester-haxby",
       "kind": "family",
       "strength": 4,
-      "note": "Für die Tochter hält sie beim Eintopf die Hände frei und füttert sie wie früher am heißen Herd, wenn Luke etwas erzählt."
+      "note": "Für die Tochter hält sie beim Eintopf die Hände frei und füttert sie wie früher am heißen Herd, wenn Luke etwas erzählt.",
+      "said": "Wenn ihr Bruder erzählt, braucht meine Tochter {Name} beide Hände zum Reden. Den Eintopf geb ich ihr dann löffelweise wie früher am Herd.",
+      "mourn": "Ich hab {Name} beim Essen gefüttert, damit meine Tochter die Hände zum Reden frei hatte. Jetzt wart ich mit dem Löffel in der Luft, bis die Suppe kalt ist."
     },
     {
       "to": "villager:lucy-haxby",
       "kind": "family",
       "strength": 5,
-      "note": "Ihre Kleine darf die erste Kelle jeder Suppe kosten. Am Sonntag nennen sie die Suppenterrine die hohe See."
+      "note": "Ihre Kleine darf die erste Kelle jeder Suppe kosten. Am Sonntag nennen sie die Suppenterrine die hohe See.",
+      "said": "Meine Kleine {Name} kostet von jeder Suppe die erste Kelle. Sonntags fahren wir beide auf der hohen See, einmal um die Terrine.",
+      "mourn": "Am Sonntag ist {Name} mit der ersten Kelle über die hohe See gefahren, so nannte meine Kleine die Suppe. Heut bin ich mit der Kelle nicht vom Rand weggekommen."
     },
     {
       "to": "villager:theodore-twigg",
       "kind": "complicity",
       "strength": 4,
-      "note": "Auf Theodores Strähne vom Feldmesser war Verlass, am Klostertor ging die Hand schon hoch, ehe sie ihre Frage zu Ende gebracht hatte."
+      "note": "Auf Theodores Strähne vom Feldmesser war Verlass, am Klostertor ging die Hand schon hoch, ehe sie ihre Frage zu Ende gebracht hatte.",
+      "said": "{Name} und ich haben vorm Klostertor eine Frage ausprobiert. Noch ehe ich fertig bin, geht die Hand schon hoch, ach, das arme Handgelenk."
     }
   ],
   "heartpieces": [

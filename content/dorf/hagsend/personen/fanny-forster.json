@@ -99,7 +99,8 @@
   "protects": [
     {
       "who": "villager:frederick-forster",
-      "why": "Ihr Bruder lässt sie an der Tür mitzählen, bis er wieder Luft holt. Beim Vater gilt das schon als richtige Arbeit."
+      "why": "Ihr Bruder lässt sie an der Tür mitzählen, bis er wieder Luft holt. Beim Vater gilt das schon als richtige Arbeit.",
+      "said": "Mein Bruder {Name} ist unschuldig. Das sagen auch die Puppen, und die ganz Kleine darf gar nicht lügen."
     }
   ],
   "bonds": [
@@ -107,25 +108,33 @@
       "to": "villager:alice-blackett",
       "kind": "loyalty",
       "strength": 4,
-      "note": "Alice gibt ihr von den verschollenen Prinzen die Hüte aus Papier. Damit gehen die Puppen sonntags zur Post."
+      "note": "Alice gibt ihr von den verschollenen Prinzen die Hüte aus Papier. Damit gehen die Puppen sonntags zur Post.",
+      "said": "Von {Name} krieg ich die Papierhüte von den Prinzen, die weg sind. Damit dürfen die Puppen sonntags zur Post, die Kleinste zuerst.",
+      "mourn": "Die Papierhüte von den Prinzen hab ich immer von {Name} gekriegt. Jetzt trägt die kleinste Puppe ihren zur Post und fragt, ob schon ein neuer für sie da ist."
     },
     {
       "to": "villager:david-forster",
       "kind": "family",
       "strength": 4,
-      "note": "Von Vater hat sie die Anweisung, die Hände schön ruhig zu halten. Für die eigenen Puppen gilt das streng."
+      "note": "Von Vater hat sie die Anweisung, die Hände schön ruhig zu halten. Für die eigenen Puppen gilt das streng.",
+      "said": "Bei Papa {Name} müssen auf dem Bild alle Hände stillhalten. Bei meinen Puppen gilt das auch hinten!",
+      "mourn": "Papa {Name} hat immer meine Hand festgehalten, damit sie still war. Die Puppen haben gesagt, jetzt halten sie mich, aber die sind viel zu leicht."
     },
     {
       "to": "villager:ellen-forster",
       "kind": "family",
       "strength": 5,
-      "note": "Aus Mutters Bildern darf sie alle Bäuche ausschneiden. Für die Köpfe muss sie erst fragen."
+      "note": "Aus Mutters Bildern darf sie alle Bäuche ausschneiden. Für die Köpfe muss sie erst fragen.",
+      "said": "Auf den Bildern von Mama {Name} darf ich die Bäuche ausschneiden. Für die Köpfe muss ich fragen, sagt die Kleinste.",
+      "mourn": "Mama {Name} hat mir die Bäuche auf den Bildern alle geschenkt. Jetzt hab ich so viele ohne Kopf, weil ich doch erst fragen muss."
     },
     {
       "to": "villager:frederick-forster",
       "kind": "family",
       "strength": 5,
-      "note": "Frederick hat ihr die Abzüge geschenkt, auf denen er beim Luftanhalten wackelte. Die verwischt sie zu Wolken."
+      "note": "Frederick hat ihr die Abzüge geschenkt, auf denen er beim Luftanhalten wackelte. Die verwischt sie zu Wolken.",
+      "said": "Meine Wolken krieg ich von meinem Bruder {Name}. Wenn er auf dem Bild wackelt, reib ich mit dem Finger drüber, bis es regnen kann.",
+      "mourn": "Wenn mein Bruder {Name} beim Luftanhalten wackelte, durfte ich aus dem Bild eine Wolke machen. Die letzte hab ich gelassen, da sieht man noch, wie er guckt."
     }
   ],
   "heartpieces": [

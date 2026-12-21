@@ -97,7 +97,8 @@
   "protects": [
     {
       "who": "villager:james-gawber",
-      "why": "James ist der erste Redner, der sich für die Druckerschwärze bei ihr bedankt und ihr die Forderungen vor der Versammlung vorgelesen hat."
+      "why": "James ist der erste Redner, der sich für die Druckerschwärze bei ihr bedankt und ihr die Forderungen vor der Versammlung vorgelesen hat.",
+      "said": "Ein anständiger Junge, der {Name}, an dem bleibt nichts hängen. Wer ihn unbedingt dreckig haben will, muss erst an meinen beiden Händen vorbei."
     }
   ],
   "bonds": [
@@ -105,37 +106,46 @@
       "to": "villager:david-forster",
       "kind": "complicity",
       "strength": 4,
-      "note": "Ihr Beleg für den Tod im Kessel hängt als Glasplatte hinter dem Bild einer leeren Werkstatt in Davids Atelier."
+      "note": "Ihr Beleg für den Tod im Kessel hängt als Glasplatte hinter dem Bild einer leeren Werkstatt in Davids Atelier.",
+      "said": "Eine feine Hand hat {Name} fürs Einrahmen. An dem Bild von der leeren Werkstatt hängt für mich mehr als für die andern Leute im Laden."
     },
     {
       "to": "villager:annie-eldred",
       "kind": "family",
       "strength": 5,
-      "note": "Hat Mutter den Waschvertrag auf ein sauberes Laken gedruckt, damit sie ihn am Montag aufhängen kann."
+      "note": "Hat Mutter den Waschvertrag auf ein sauberes Laken gedruckt, damit sie ihn am Montag aufhängen kann.",
+      "said": "Das schönste Laken am Graben gehört meiner Mutter {Name}. Den Waschvertrag hab ich ihr gleich draufgedruckt, damit die Bahn montags was zu lesen hat.",
+      "mourn": "Mutter {Name} hat jeden Montag den Vertrag aufgehängt, den ich ihr aufs Laken druckte. Ich könnt ihn jetzt verkaufen, aber dann hätten die Herren wieder freie Sicht."
     },
     {
       "to": "villager:frank-eldred",
       "kind": "family",
       "strength": 2,
-      "note": "Ihren Bruder hat sie beim Mittagessen mit dem Meister gesehen. Vor dem Essen standen noch drei Teller auf dem Tisch."
+      "note": "Ihren Bruder hat sie beim Mittagessen mit dem Meister gesehen. Vor dem Essen standen noch drei Teller auf dem Tisch.",
+      "said": "Ein vornehmer Esser ist mein Bruder {Name} geworden, seit er mit dem Meister speist. Wo beim Auftragen drei Teller stehen, sitzen nachher bloß zwei.",
+      "mourn": "Mit dem Meister hat mein Bruder {Name} zu Mittag gegessen, und ich hab drei Teller gezählt. Nun möcht ich wissen, wer für die beiden leeren bezahlt."
     },
     {
       "to": "villager:daniel-eldred",
       "kind": "family",
       "strength": 4,
-      "note": "Trug als Mädchen den kleinen Bruder zur Schicht mit. Heute teilt er ihr den besten Ruß aus der Darre ab."
+      "note": "Trug als Mädchen den kleinen Bruder zur Schicht mit. Heute teilt er ihr den besten Ruß aus der Darre ab.",
+      "said": "Den besten Ruß aus der Darre krieg ich von meinem kleinen Bruder {Name}. Dafür hab ich den Burschen schon als Mädchen mit zur Schicht geschleppt.",
+      "mourn": "Als Mädchen hab ich {Name} auf dem Rücken zur Schicht getragen, später gab mir mein kleiner Bruder den besten Ruß. Den Rest verkauf ich löffelweise, so reicht er länger."
     },
     {
       "to": "villager:ursula-vickers",
       "kind": "complicity",
       "strength": 4,
-      "note": "Hat Ursula für den Ruß aus Vantrys Kamin als Hausherrin in den kleinen weißen Ofen gemalt. Wenn der Pfarrer das für ein Innungszeichen hält, soll ihr das recht sein."
+      "note": "Hat Ursula für den Ruß aus Vantrys Kamin als Hausherrin in den kleinen weißen Ofen gemalt. Wenn der Pfarrer das für ein Innungszeichen hält, soll ihr das recht sein.",
+      "said": "Ein feines Gesicht hat {Name}, ich krieg’s sogar in das kleine weiße Viereck. Wer das für ein Innungszeichen hält, der soll’s ruhig weiter für eins halten."
     },
     {
       "to": "villager:james-gawber",
       "kind": "complicity",
       "strength": 4,
-      "note": "Für James schwärzt sie sich gern noch mal beide Hände, der hat ihr die Forderungen vor dem Druck vorgelesen und unten sogar Platz für Großvaters Einspruch gelassen."
+      "note": "Für James schwärzt sie sich gern noch mal beide Hände, der hat ihr die Forderungen vor dem Druck vorgelesen und unten sogar Platz für Großvaters Einspruch gelassen.",
+      "said": "So eine schöne deutliche Stimme hat {Name}, beim Vorlesen wird mir die ganze Werkstatt still. Die Hände sind nachher bei uns beiden schwarz."
     }
   ],
   "heartpieces": [

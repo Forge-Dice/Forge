@@ -98,7 +98,8 @@
   "protects": [
     {
       "who": "villager:jasper-snaith",
-      "why": "Jasper hat sich mit ihm nach dem Unglück eine ganze Nacht lang an die Bordwand gesetzt. Den Namen der Braut durfte Isaac ihm einmal ersparen."
+      "why": "Jasper hat sich mit ihm nach dem Unglück eine ganze Nacht lang an die Bordwand gesetzt. Den Namen der Braut durfte Isaac ihm einmal ersparen.",
+      "said": "Darf ich bitte sagen, dass {Name} bei mir die Reusen geflickt hat? Hat er ja, ich bring bloß die Tage durcheinander, manchmal auch die Wochen."
     }
   ],
   "bonds": [
@@ -106,37 +107,48 @@
       "to": "villager:jasper-snaith",
       "kind": "loyalty",
       "strength": 5,
-      "note": "Flicht ihm für jeden Winter eine neue Reuse und lässt für Samstag die kleine Tür auf. Vergisst Jasper das Frühstück, ist ein Brot im Geflecht."
+      "note": "Flicht ihm für jeden Winter eine neue Reuse und lässt für Samstag die kleine Tür auf. Vergisst Jasper das Frühstück, ist ein Brot im Geflecht.",
+      "said": "Jeden Winter flecht ich {Name} eine neue Reuse, das Brot steck ich gleich mit rein. Für ihn, mein ich, der Aal hat seine kleine Tür.",
+      "mourn": "{Name} vergaß das Frühstück, wenn’s im Boot was zu hören gab. Ich hab das Brot schon wieder ins Geflecht gesteckt, für wen denn bloß?"
     },
     {
       "to": "villager:gwendolen-hodd",
       "kind": "complicity",
       "strength": 3,
-      "note": "Gwendolen kommt mit dem Sieb für die Münzen. Er kann den Frauen nicht sagen, was Jasper auf der Rückfahrt verdient."
+      "note": "Gwendolen kommt mit dem Sieb für die Münzen. Er kann den Frauen nicht sagen, was Jasper auf der Rückfahrt verdient.",
+      "said": "Wenn {Name} mit ihrem Sieb an meine Reusen kommt, schau ich zur Seite. Damit sie besser ans Wasser kann, ja, darum."
     },
     {
       "to": "villager:lemuel-ibbot",
       "kind": "family",
       "strength": 5,
-      "note": "Der Großvater muss nicht wissen, dass die Kinderstuben unter der Hand als Weidenkörbchen zum Verkauf kommen."
+      "note": "Der Großvater muss nicht wissen, dass die Kinderstuben unter der Hand als Weidenkörbchen zum Verkauf kommen.",
+      "said": "Für Großvater {Name} flecht ich die Kinderstuben für die kleinen Hechte. Körbchen sind’s eigentlich, aber das hört er nicht so gern.",
+      "mourn": "Für Großvater {Name} hab ich ganz kleine Körbe geflochten, Kinderstuben für die Hechte. Zwei hab ich noch, die krieg ich jetzt nicht über die Ladentheke, ich kann’s nicht."
     },
     {
       "to": "villager:grace-ibbot",
       "kind": "family",
       "strength": 4,
-      "note": "Seine Schwester treibt am Markttag sogar die Fische zusammen, für die er sonst Tage im Schilf hockt."
+      "note": "Seine Schwester treibt am Markttag sogar die Fische zusammen, für die er sonst Tage im Schilf hockt.",
+      "said": "Am Markttag schafft meine Schwester {Name} die Fische zusammen, für die ich drei Tage im Schilf hock. Vielleicht liegen die ihr einfach mehr am Herzen.",
+      "mourn": "Meine Schwester {Name} brauchte den Mund bloß aufzumachen, dann war der Tisch voller Fisch. Ich sitz den dritten Tag im Schilf und horch, ob’s schon Markttag ist."
     },
     {
       "to": "villager:john-ibbot",
       "kind": "family",
       "strength": 4,
-      "note": "Sein Bruder hat beim Kelleraushub die halbe Schilfhütte für ihn trockengelegt. Dafür gab es die zwei hohen Körbe zum Eistragen."
+      "note": "Sein Bruder hat beim Kelleraushub die halbe Schilfhütte für ihn trockengelegt. Dafür gab es die zwei hohen Körbe zum Eistragen.",
+      "said": "Den trockenen Fußboden verdank ich meinem Bruder {Name}, na ja, die trockene Hälfte davon.",
+      "mourn": "Als {Name} den Keller aushob, hat er mir die halbe Hütte trockengelegt. Jetzt hab ich auf der trockenen Seite keinen Bruder mehr, dem ich einen Stuhl hinstellen kann."
     },
     {
       "to": "villager:kitty-ibbot",
       "kind": "family",
       "strength": 5,
-      "note": "Seiner Nichte ist die ganze Woche im Waschzuber anvertraut, wenn er über Nacht wegmuss. Donnerstag kriegt an solchen Tagen frei."
+      "note": "Seiner Nichte ist die ganze Woche im Waschzuber anvertraut, wenn er über Nacht wegmuss. Donnerstag kriegt an solchen Tagen frei.",
+      "said": "Wenn ich über Nacht fortmuss, vertraue ich die Aale meiner Nichte {Name} an. Die ganze Woche bis auf Donnerstag, der beißt.",
+      "mourn": "Meine Nichte {Name} hat meine Aale bei den Wochentagen gerufen, wenn ich fort war. Beim Donnerstag hab ich immer geholfen, jetzt muss ich schon beim Montag schlucken."
     }
   ],
   "heartpieces": [

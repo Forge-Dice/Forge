@@ -103,7 +103,8 @@
   "protects": [
     {
       "who": "villager:cecily-blackett",
-      "why": "Solange sie London spielt, kriegt er den Lohn für die letzte Meile toten Draht."
+      "why": "Solange sie London spielt, kriegt er den Lohn für die letzte Meile toten Draht.",
+      "said": "Jede Minute, die für Verdächtigungen gegen meine Schwester {Name} draufgeht, stell ich der Wache in Rechnung."
     }
   ],
   "bonds": [
@@ -111,43 +112,54 @@
       "to": "villager:basil-ainger",
       "kind": "complicity",
       "strength": 4,
-      "note": "Auf seiner Durchschrift steht unter der Prüflast noch der Teepreis. Hebt sie für den Fall auf, dass Basil wieder nach einem Kollegen verlangt."
+      "note": "Auf seiner Durchschrift steht unter der Prüflast noch der Teepreis. Hebt sie für den Fall auf, dass Basil wieder nach einem Kollegen verlangt.",
+      "said": "Mit {Name} hab ich eine Prüfung abgenommen. Auf meiner Durchschrift steht noch der Preis fürs Pfund, die heb ich gut auf."
     },
     {
       "to": "villager:cecily-blackett",
       "kind": "family",
       "strength": 5,
-      "note": "Schiebt die Klingel auf Cecilys Seite, weil seine Schwester schon immer vom leisesten Geräusch aufgewacht ist."
+      "note": "Schiebt die Klingel auf Cecilys Seite, weil seine Schwester schon immer vom leisesten Geräusch aufgewacht ist.",
+      "said": "Eine Sekunde früher ist meine Schwester {Name} wach. Ich schieb die Klingel zu ihr rüber, die hört schon das Anziehen der Schnur.",
+      "mourn": "Meine Schwester {Name} wachte vom leisesten Klick auf. Die Klingel liegt jetzt bei mir, das kostet uns nachts gut drei Minuten."
     },
     {
       "to": "villager:dorcas-blackett",
       "kind": "family",
       "strength": 3,
-      "note": "Der Nichte hat er einen eigenen Draht ums Dach gelegt, damit der Küster sie in Ruhe lässt."
+      "note": "Der Nichte hat er einen eigenen Draht ums Dach gelegt, damit der Küster sie in Ruhe lässt.",
+      "said": "Einen Vormittag und eine Rolle Draht hat mich die Ruhe für meine Nichte {Name} gekostet. Seit der Draht ums Dach liegt, hält der Küster den Mund.",
+      "mourn": "Den Draht ums Dach von {Name} hab ich auf eigene Kosten gelegt, damit der Küster meine Nichte in Ruhe ließ. Zum Abnehmen kann er sich einen andern bestellen."
     },
     {
       "to": "villager:ben-blackett",
       "kind": "family",
       "strength": 2,
-      "note": "Vermisst jeden Fuß Draht aus der Tasche des Neffen und trägt ihn der Vollständigkeit halber als Sturmverlust ein."
+      "note": "Vermisst jeden Fuß Draht aus der Tasche des Neffen und trägt ihn der Vollständigkeit halber als Sturmverlust ein.",
+      "said": "Bei meinem Neffen {Name} mess ich den Draht in der Tasche nach. Was ich da find, geht auf Rechnung des letzten Sturms.",
+      "mourn": "Jeden Fuß Draht aus der Tasche von {Name} hab ich als Sturmverlust verbucht. Seit mein Neffe fehlt, fällt auf dem Papier kein Wind mehr an."
     },
     {
       "to": "villager:alice-blackett",
       "kind": "family",
       "strength": 4,
-      "note": "Seiner kleinsten Nichte hat er aus altem Draht eine Krone gebogen."
+      "note": "Seiner kleinsten Nichte hat er aus altem Draht eine Krone gebogen.",
+      "said": "Eine Viertelstunde, kein Penny. So billig kriegt meine kleinste Nichte {Name} von mir eine Krone, ich bieg ihr die aus altem Draht.",
+      "mourn": "Die Krone für meine kleine Nichte {Name} hab ich aus Draht gebogen, eine Viertelstunde Arbeit. Geradebiegen ginge in einer Minute, das lass ich bleiben."
     },
     {
       "to": "villager:milly-needham",
       "kind": "complicity",
       "strength": 4,
-      "note": "Needham darf den Klingelzug ruhig an den Küchenstuhl hängen, solange sie ihm den Pfarrer mit drei Zügen meldet. Wer bloß die Nachzahlung abholt, den fängt er im Stehen ab."
+      "note": "Needham darf den Klingelzug ruhig an den Küchenstuhl hängen, solange sie ihm den Pfarrer mit drei Zügen meldet. Wer bloß die Nachzahlung abholt, den fängt er im Stehen ab.",
+      "said": "Bei {Name} und mir geht’s nach der Zahl der Glockenschläge. Ob ich den Stuhl holen muss, hör ich schon in der Küche."
     },
     {
       "to": "villager:frank-eldred",
       "kind": "complicity",
       "strength": 4,
-      "note": "Eldred gab ihm das Siegel vor dem ersten vollen Sack zurück, auf die Minute. Über die eine Garnitur, die er ihm erlaubt hatte, würde er sogar in der Kirche Auskunft geben."
+      "note": "Eldred gab ihm das Siegel vor dem ersten vollen Sack zurück, auf die Minute. Über die eine Garnitur, die er ihm erlaubt hatte, würde er sogar in der Kirche Auskunft geben.",
+      "said": "Auf {Name} kann man sich bei der Rückgabe verlassen. Ein Stück mit Siegel, keine Minute drüber, und so steht’s auch in meinem Buch."
     }
   ],
   "heartpieces": [

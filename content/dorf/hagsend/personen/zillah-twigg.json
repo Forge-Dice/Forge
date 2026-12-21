@@ -113,7 +113,8 @@
   "protects": [
     {
       "who": "villager:milly-needham",
-      "why": "Eine Schwester hat sie schon an die Mühle verloren. Falls Milly beim Durchstöbern der Lohnbücher erwischt wird, soll sie den Brief vorzeigen, in dem Zillah ihr die Suche bei Strafe aufgetragen hat."
+      "why": "Eine Schwester hat sie schon an die Mühle verloren. Falls Milly beim Durchstöbern der Lohnbücher erwischt wird, soll sie den Brief vorzeigen, in dem Zillah ihr die Suche bei Strafe aufgetragen hat.",
+      "said": "Hiermit bestätige ich, dass {Name} ausschließlich auf meine Anweisung gehandelt hat. Die Strafe bitte an mich, an mich ganz allein, neue Zeile, meine liebe, liebe."
     }
   ],
   "bonds": [
@@ -121,19 +122,24 @@
       "to": "villager:sybil-twigg",
       "kind": "family",
       "strength": 5,
-      "note": "Die jüngere Schwester hat die Federkiele in der Mitte mit Wolle umwickelt, bis nachts nur noch die Spitze zu hören war. Wenn Zillah erwacht, ist das Tintenfass schon zu."
+      "note": "Die jüngere Schwester hat die Federkiele in der Mitte mit Wolle umwickelt, bis nachts nur noch die Spitze zu hören war. Wenn Zillah erwacht, ist das Tintenfass schon zu.",
+      "said": "Meine jüngere Schwester {Name} umwickelt mir die Federkiele mit Wolle, damit ich beim Diktieren weiterschlafe. Nur die Spitze höre ich noch, meine liebe, liebe.",
+      "mourn": "Meine Schwester {Name} hat die Kiele mit Wolle umwickelt, bis nachts nur noch die Spitze kratzte. Das Tintenfass ist zu und unter meinem Kissen fängt sie schon die nächste Zeile an."
     },
     {
       "to": "villager:theodore-twigg",
       "kind": "family",
       "strength": 4,
-      "note": "Zum ersten eigenen Schreibtisch hat sie Theodore ein Kissen für den Ellenbogen genäht. Er nimmt es zu seinen Sitzungen im Bottich mit und bringt es abends tropfend wieder."
+      "note": "Zum ersten eigenen Schreibtisch hat sie Theodore ein Kissen für den Ellenbogen genäht. Er nimmt es zu seinen Sitzungen im Bottich mit und bringt es abends tropfend wieder.",
+      "said": "Ein Kissen für den Ellenbogen, eigenhändig genäht, bekam mein Neffe {Name} zum ersten Schreibtisch. Nach jeder Sitzung im Bottich gibt er es tropfend zurück, mit verbindlichem Dank.",
+      "mourn": "Zum ersten Schreibtisch bekam mein Neffe {Name} ein Kissen von mir, für den rechten Ellenbogen. Es tropft noch immer auf die Karte, ich muss ihm das trockene Dorf eine Zeile höher nähen."
     },
     {
       "to": "villager:prudence-crowle",
       "kind": "complicity",
       "strength": 4,
-      "note": "Prudence hielt die Quittung an den Tisch gedrückt, als Zillah die Buchstaben abzog. Bei Schritten auf der Sackrutsche hat sie den Bleistift in ihr Haar gesteckt."
+      "note": "Prudence hielt die Quittung an den Tisch gedrückt, als Zillah die Buchstaben abzog. Bei Schritten auf der Sackrutsche hat sie den Bleistift in ihr Haar gesteckt.",
+      "said": "Mein liebes Fräulein {Name} leiht mir zur Schreibstunde einen Bleistift aus ihrem Haar. Fünf Buchstaben genügen, den Rest erlass ich ihr, meine liebe, liebe."
     }
   ],
   "heartpieces": [
