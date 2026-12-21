@@ -226,6 +226,15 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     return { action, who, effects, answer: a, ...greeted };
   }
 
+  // Ist das Geheimnis hinter der Standardlüge schon heraus, lügt die Person nicht weiter darüber
+  // („Aufgeflogen: Verkauft Beichten …“ → „Ich trage keine Beichte aus der Kirche.“).
+  if (occasion === "own_secret" && secretOut(s, who)) {
+    const lines = investigatorLines().geheimnisBekannt ?? ["Das weißt du doch schon."];
+    const text = inVoice(pickLine(lines, momentRng(s, "bekannt", who), s.saidLines), v, s.ctx.investigatorSurname ?? "Brack", false);
+    const said: Answer = { ...a, stance: "truth", truthful: true, blockId: "ermittler.geheimnis-bekannt", text };
+    const closing = spend(s, who, COST.ask, effects);
+    return { action, who, text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
+  }
   if (repeat) a = s.given.get(key) ?? a;
   // Druckmittel aus der Antwort.
   if (!repeat) leverageFrom(s, who, occasion, a, effects);
@@ -265,6 +274,11 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   const closing = spend(s, who, repeat ? COST.repeat : COST.ask, effects);
   if (closing === null && said.stance === "deflect" && occasion !== "suspicion") s.pending.set(who, { key, answer: said });
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
+}
+
+/** Whether the secret behind the person's standing lie came out in this case. */
+export function secretOut(s: InterrogationState, who: string): boolean {
+  return s.exposed.has(`${who}#${person(s, who).standingLie.protects}`);
 }
 
 /** Remembers whose names the person said in this line (and whom the answer is about), see `spoken`. */
@@ -832,7 +846,7 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   // („An der Glocke war ich nicht.“) kein Thema, das der Spieler kennt (Seb 2026-12-19: Chatverläufe prüfen).
   const rumour = person(s, action.who).standingLie.rumour;
   const g = all.geruecht;
-  if (action.occasion === "own_secret" && !again && rumour !== undefined && g !== undefined && !s.saidLines.has(`rumour|${action.who}`)) {
+  if (action.occasion === "own_secret" && !again && rumour !== undefined && g !== undefined && !s.saidLines.has(`rumour|${action.who}`) && !secretOut(s, action.who)) {
     s.saidLines.add(`rumour|${action.who}`);
     const heard = /heißt es|man sagt|sagen die|erzählt sich|reden|sagt man|fragen sich|sagen manche/i.test(rumour);
     const lead = heard ? "" : `${pickLine(g.einleitung, rng, s.saidLines)} `;

@@ -512,3 +512,24 @@ describe("Einwürfe passen zur Zeile", () => {
     expect(remarksFor({ tags: ["crude"] }, "indifference", adult, "truth", "Scheiß drauf.")).toContain("kontern");
   });
 });
+
+describe("Geheimnis schon heraus", () => {
+  it("lügt nicht weiter und hört das Gerücht nicht noch einmal", () => {
+    let checked = 0;
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        const v = c.before.villagers.find((x) => x.id === who)!;
+        s.patience.set(who, 99);
+        act(s, { kind: "ask", who, occasion: "greeting" });
+        s.exposed.add(`${who}#${v.standingLie.protects}`);
+        const e = act(s, { kind: "ask", who, occasion: "own_secret" });
+        expect(e.answer?.stance).toBe("truth");
+        expect(investigatorLines().geheimnisBekannt).toContain(e.text);
+        if (v.standingLie.rumour !== undefined) expect(e.said).not.toContain(v.standingLie.rumour);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(20);
+  });
+});

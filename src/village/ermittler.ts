@@ -52,6 +52,8 @@ const LinesSchema = z.strictObject({
    */
   /** Honest answer to a counter-question about Brack himself that is not the question turned round („Hast du Freunde?“). */
   gegenfrageSelbst: lines.optional(),
+  /** The person's answer to „Was verschweigst du?“ once the secret behind their standing lie is out. */
+  geheimnisBekannt: lines.optional(),
   gegenfrageZu: z.partialRecord(z.enum(["whereabouts", "about_victim", "about_person", "own_secret"]), z.strictObject({ ehrlich: lines, selbst: lines.optional() })).optional(),
   druck: lines,
   /**

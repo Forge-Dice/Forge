@@ -1,7 +1,7 @@
 import type { VillageState } from "../register.ts";
 import type { Cast } from "../casting.ts";
 import type { Bank } from "./blocks.ts";
-import { aboutTargets, canReply, remarkOptions, type Action as VerhoerAction } from "../interrogation.ts";
+import { aboutTargets, canReply, remarkOptions, secretOut, type Action as VerhoerAction } from "../interrogation.ts";
 import { OPEN_TONES } from "../ermittler.ts";
 import { startInvestigation, step, type Action, type Entry, type InvestigationState } from "../investigation.ts";
 
@@ -108,7 +108,8 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
       doo({ kind: "press", who, leverage: lev.id });
       after();
     }
-    if (open() && rng() < 0.5) {
+    // Nach dem Geheimnis fragt man nicht mehr, wenn es eben herausgekommen ist.
+    if (open() && rng() < 0.5 && !secretOut(s.verhoer, who)) {
       doo({ kind: "ask", who, occasion: "own_secret" });
       after();
     }
