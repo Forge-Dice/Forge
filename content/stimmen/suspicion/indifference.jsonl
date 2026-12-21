@@ -48,7 +48,7 @@
 {"id":"suspicion.indifference.refuse.00008","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich lass den Hut über meinen Gedanken."}
 {"id":"suspicion.indifference.refuse.00009","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Nicht nötig, ich sag ohnehin nichts dazu."}
 {"id":"suspicion.indifference.refuse.00010","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Namen? Schon gut, ich mag nicht."}
-{"id":"suspicion.indifference.refuse.00011","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Wenn ich mich jetzt hinsetze, um dir jeden Verdacht aufzudröseln, hab ich morgen erst halb so viel geschafft. Nein, das tu ich mir nicht an."}
+{"id":"suspicion.indifference.refuse.00011","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Wenn ich mich jetzt hinsetze, um dir jeden Verdacht aufzudröseln, hab ich morgen erst halb so viel geschafft. Nein, das tu ich mir nicht an.","tags":["sitting"]}
 {"id":"suspicion.indifference.refuse.00012","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Besser du wartest draußen. Ich habe vor, dich mit meinem Schweigen zu langweilen, und da draußen ist wenigstens Wetter."}
 {"id":"suspicion.indifference.refuse.00013","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Es reden doch genug über die andern, die wenigsten davon zahlen dafür. Mich würd’s meinen freien Nachmittag kosten, ich spiel nicht mit.","tags":["gossip","money"]}
 {"id":"suspicion.indifference.refuse.00014","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Wenn du noch ein Glas bringst, sag ich nichts mit dem Glas in der Hand. Ohne geht’s schneller.","tags":["drink"]}
@@ -143,7 +143,7 @@
 {"id":"suspicion.indifference.truth.00023","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Ich glaub, {Verdaechtiger} könnte’s gewesen sein. Nehmen wir’s doch einfach als Beitrag zur Unterhaltung.","temperament":["soft"]}
 {"id":"suspicion.indifference.truth.00024","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Tut mir leid, {Anrede}, ich kam auf {Verdaechtiger} und hab mich dann nicht weiter gekümmert.","temperament":["soft"]}
 {"id":"suspicion.indifference.truth.00025","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Die Wahrscheinlichkeit, dass {Verdaechtiger} es war, erscheint mir hinreichend. Für deine Zwecke.","temperament":["cold"]}
-{"id":"suspicion.indifference.truth.00026","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Mein Verdacht gegen {Verdaechtiger} ist nicht stark genug, um mich vom Stuhl zu holen.","temperament":["cold"]}
+{"id":"suspicion.indifference.truth.00026","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Mein Verdacht gegen {Verdaechtiger} ist nicht stark genug, um mich vom Stuhl zu holen.","temperament":["cold"],"tags":["sitting"]}
 {"id":"suspicion.indifference.truth.00027","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Ein Verdacht gegen {Verdaechtiger}. Die Neuigkeit kannst du für deine eigene ausgeben, ich hab genug davon.","temperament":["sly"],"tags":["gossip"]}
 {"id":"suspicion.indifference.truth.00028","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Du darfst mich für einen weisen Menschen halten, wenn ich mit {Verdaechtiger} recht behalt. Wenn nicht, kennen wir uns halt nicht.","temperament":["sly"]}
 {"id":"suspicion.indifference.truth.00029","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Wenn ich zu lang ins Feuer guck, mein ich, {Verdaechtiger} hat’s getan. Wenn ich weggeh, mein ich gar nichts mehr.","temperament":["mad"],"tags":["occult"]}
@@ -207,7 +207,7 @@
 {"id":"suspicion.indifference.deflect.00007","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Da bist du bei {Verdaechtiger} genauso gut bedient."}
 {"id":"suspicion.indifference.deflect.00008","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Bei mir gibt’s nichts zu merken. Merk dir {Verdaechtiger}."}
 {"id":"suspicion.indifference.deflect.00009","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Meinetwegen darf {Verdaechtiger} die Auswahl treffen."}
-{"id":"suspicion.indifference.deflect.00010","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Von mir aus setz {Verdaechtiger} auf den Stuhl."}
+{"id":"suspicion.indifference.deflect.00010","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Von mir aus setz {Verdaechtiger} auf den Stuhl.","tags":["sitting"]}
 {"id":"suspicion.indifference.deflect.00011","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Geh lieber hin, wo du für dein Geld was hören kannst, zu {Verdaechtiger} etwa. Bei mir müsstest du lange warten.","tags":["money"]}
 {"id":"suspicion.indifference.deflect.00012","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Ich muss die Bohnen noch aus den Hülsen holen. {Verdaechtiger} kann dir bestimmt auch erklären, wer für so was an einem Tag wie heute Zeit hat.","tags":["food"]}
 {"id":"suspicion.indifference.deflect.00013","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Wenn du dich mit {Verdaechtiger} berätst, kommst du vielleicht auf mich. Dann sag ich dir wieder, du sollst dich mit {Verdaechtiger} beraten."}
@@ -311,7 +311,7 @@
 {"id":"suspicion.indifference.refuse.00056","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Dazu geb ich keine Meinung ab.","temperament":["cold"]}
 {"id":"suspicion.indifference.refuse.00057","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich bleib beim Gähnen."}
 {"id":"suspicion.indifference.refuse.00058","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Damit befleck ich mir die letzten Jahre nicht.","tags":["old"]}
-{"id":"suspicion.indifference.refuse.00059","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Dafür steh ich nicht auf."}
+{"id":"suspicion.indifference.refuse.00059","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Dafür verzichte ich gern aufs Wort. Und bleibe da, wo’s bequem ist.","tags":["sitting"]}
 {"id":"suspicion.indifference.refuse.00060","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Lass die Zeile bei mir leer."}
 {"id":"suspicion.indifference.refuse.00061","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich tipp auf gar keinen.","temperament":["hard"]}
 {"id":"suspicion.indifference.refuse.00062","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Raten ist was für Jahrmärkte."}
@@ -564,7 +564,7 @@
 {"id":"suspicion.indifference.deflect.00089","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Bei {Verdaechtiger} bin ich keine Hilfe. Geh selber hin.","temperament":["cold"]}
 {"id":"suspicion.indifference.deflect.00090","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"{Verdaechtiger} kennt den Trick mit dem Reden. Ich nicht.","temperament":["hard"]}
 {"id":"suspicion.indifference.deflect.00091","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Dir hilft {Verdaechtiger} vielleicht sogar gern. Ich möcht ruhen.","temperament":["soft"]}
-{"id":"suspicion.indifference.deflect.00092","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Zahl die Zeche und frag {Verdaechtiger}. Ich bleib sitzen.","tags":["money","drink"]}
+{"id":"suspicion.indifference.deflect.00092","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Zahl die Zeche und frag {Verdaechtiger}. Ich bleib sitzen.","tags":["money","sitting","drink"]}
 {"id":"suspicion.indifference.deflect.00093","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Die Neugier ist bei {Verdaechtiger} besser bedient, wie man sagt.","temperament":["sly"]}
 {"id":"suspicion.indifference.deflect.00094","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Wenn’s eilt, kriegst du {Verdaechtiger}. Wenn nicht, mich später."}
 {"id":"suspicion.indifference.deflect.00095","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Hast du eine Liste? Tausch mich gegen {Verdaechtiger}.","temperament":["cold"]}
@@ -579,7 +579,7 @@
 {"id":"suspicion.indifference.evade.00104","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Du meinst die Sache mit dem Bier? Davon möcht ich auch was wissen.","tags":["drink"]}
 {"id":"suspicion.indifference.evade.00105","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Was würdest du meinen … hält das, wenn ich’s hier an die Wand häng?"}
 {"id":"suspicion.indifference.evade.00106","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Die im Torf tragen dickere Sohlen. Wenn’s hilft, soll’s mir recht sein.","tags":["moor"]}
-{"id":"suspicion.indifference.evade.00107","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Ich könnt jetzt „du“ sagen, wär das nicht was? Wo ist mein Becher?","temperament":["sly"]}
+{"id":"suspicion.indifference.evade.00107","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Du möchtest einen Namen? Gib mir erst den verdammten Becher, dann hab ich wenigstens eine Ausrede fürs Schweigen.","temperament":["sly"],"tags":["crude","drink"]}
 {"id":"suspicion.indifference.evade.00108","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Sitz mal auf der Kiste, ich möcht wissen, wie lang die noch hält.","tags":["sitting"]}
 {"id":"suspicion.indifference.evade.00109","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"So ein Kohlkopf langt leicht eine Woche. Sogar mit Besuch, wenn der nicht viel isst.","tags":["food"]}
 {"id":"suspicion.indifference.evade.00110","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Wen von denen, die du fragst, hast du am liebsten? Ach so."}
@@ -606,7 +606,7 @@
 {"id":"suspicion.indifference.evade.00131","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Hörst du, wie schön leise der Wagen läuft? Frisch geschmiert wohl.","temperament":["soft"]}
 {"id":"suspicion.indifference.evade.00132","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Wem ich was zutrau … verträgst du Pfeffer in der Brühe?","tags":["food"]}
 {"id":"suspicion.indifference.evade.00133","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Ach, wir hatten viel zu wenig Regen für die Blätter dieses Jahr."}
-{"id":"suspicion.indifference.evade.00134","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Ich werd mich erst mal zu den Stiefeln setzen. Die müssen gewichst werden.","tags":["sitting"]}
+{"id":"suspicion.indifference.evade.00134","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Die Stiefel haben’s wieder nötig. Lass mir eine ruhige Ecke, dann putz ich sie."}
 {"id":"suspicion.indifference.evade.00135","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Wollen sie nicht unten beim Markt den Brunnen sauber machen?","tags":["gossip"]}
 {"id":"suspicion.indifference.evade.00136","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Ein anderes Rätsel, wo hab ich mein Feuer versteckt?","temperament":["sly"]}
 {"id":"suspicion.indifference.evade.00137","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Der Boden ist hier abschüssig. Da rollt alles von allein runter.","tags":["child"]}
@@ -631,7 +631,7 @@
 {"id":"suspicion.indifference.refuse.00101","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"So lang ich das Brot noch kaue, keinen Namen.","tags":["food"]}
 {"id":"suspicion.indifference.refuse.00102","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich halt’s mit dem Gebot vom Schweigen.","tags":["religious"]}
 {"id":"suspicion.indifference.refuse.00103","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Schlechte Adresse für Gerüchte, {Anrede}.","tags":["gossip"]}
-{"id":"suspicion.indifference.refuse.00104","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Dafür steh ich nicht mal vom Stuhl auf."}
+{"id":"suspicion.indifference.refuse.00104","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Dafür steh ich nicht mal vom Stuhl auf.","tags":["sitting"]}
 {"id":"suspicion.indifference.refuse.00105","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Mir zu anstrengend, so ein Verdacht.","tags":["old"]}
 {"id":"suspicion.indifference.refuse.00106","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Nein, dann wärst du länger hier."}
 {"id":"suspicion.indifference.refuse.00107","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Wer mir recht egal ist, bleibt ungenannt."}
@@ -672,7 +672,7 @@
 {"id":"suspicion.indifference.refuse.00142","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Was willst du mich mit dem Kram behelligen?","temperament":["hard"]}
 {"id":"suspicion.indifference.refuse.00143","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich möchte grad niemandem was anhängen.","temperament":["soft"]}
 {"id":"suspicion.indifference.refuse.00144","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich spar mir die Arbeit, falsch zu liegen.","temperament":["sly"]}
-{"id":"suspicion.indifference.refuse.00145","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Mein guter Lehnstuhl will nichts davon hören.","tags":["old"]}
+{"id":"suspicion.indifference.refuse.00145","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich bin alt, mein Lehnstuhl noch älter. Wir beide haben keine große Meinung von dem Spiel.","tags":["old","sitting"]}
 {"id":"suspicion.indifference.refuse.00146","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Nein, bei dem Fusel trau ich mir nicht.","tags":["drink"]}
 {"id":"suspicion.indifference.refuse.00147","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Kein Wort, ich hab noch Sand in den Schuhen.","tags":["child"]}
 {"id":"suspicion.indifference.refuse.00148","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich leih den Lästerern meinen Namen nicht.","tags":["gossip"]}
@@ -685,7 +685,7 @@
 {"id":"suspicion.indifference.feign.00100","occasion":"suspicion","feeling":"indifference","stance":"feign","text":"Hab keine Ahnung, ich lern die Leute nicht auswendig.","temperament":["hard"]}
 {"id":"suspicion.indifference.feign.00101","occasion":"suspicion","feeling":"indifference","stance":"feign","text":"Mir fällt grad kein Name von denen ein, die du meinst."}
 {"id":"suspicion.indifference.feign.00102","occasion":"suspicion","feeling":"indifference","stance":"feign","text":"Ein Verdacht? Mir fallen beim Essen immer nur die nächsten Gänge ein.","tags":["food"]}
-{"id":"suspicion.indifference.feign.00103","occasion":"suspicion","feeling":"indifference","stance":"feign","text":"Ich kenn kaum die Leute neben mir auf der Kirchenbank.","tags":["religious"]}
+{"id":"suspicion.indifference.feign.00103","occasion":"suspicion","feeling":"indifference","stance":"feign","text":"Ich kenn kaum die Leute neben mir auf der Kirchenbank.","tags":["religious","sitting"]}
 {"id":"suspicion.indifference.feign.00104","occasion":"suspicion","feeling":"indifference","stance":"feign","text":"Mir fällt alles Mögliche ein, bloß nichts über Leute.","tags":["old"]}
 {"id":"suspicion.indifference.feign.00105","occasion":"suspicion","feeling":"indifference","stance":"feign","text":"Hätt ich jetzt wen im Kopf, hieltest du mich für interessiert, was?","temperament":["sly"]}
 {"id":"suspicion.indifference.feign.00106","occasion":"suspicion","feeling":"indifference","stance":"feign","text":"Vom Torf weiß ich was. Das war’s aber nicht?","tags":["moor"]}
@@ -781,7 +781,7 @@
 {"id":"suspicion.indifference.truth.00141","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Wenn ich nach dem Essen noch an {Verdaechtiger} denke, hättest du einen zweiten Hinweis. Denselben.","tags":["food"]}
 {"id":"suspicion.indifference.truth.00142","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Manchmal vielleicht {Verdaechtiger}. Ich hab’s nie bis zum Schluss überlegt.","temperament":["soft"]}
 {"id":"suspicion.indifference.truth.00143","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Ich bin faul genug, den ersten Namen zu behalten. Das war {Verdaechtiger}.","temperament":["sly"]}
-{"id":"suspicion.indifference.truth.00144","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Mein Blick bleibt bei {Verdaechtiger} hängen. Wenn ich im Sessel einnick, hängt er da auch noch.","tags":["old"]}
+{"id":"suspicion.indifference.truth.00144","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Mein Blick bleibt bei {Verdaechtiger} hängen. Wenn ich im Sessel einnick, hängt er da auch noch.","tags":["old","sitting"]}
 {"id":"suspicion.indifference.truth.00145","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Ein Kreuz hinter {Verdaechtiger} wäre mir recht. Oder jeder andere kleine Vermerk.","temperament":["cold"]}
 {"id":"suspicion.indifference.truth.00146","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Ist mir ziemlich eins, ob ich mich in {Verdaechtiger} täusche oder nicht."}
 {"id":"suspicion.indifference.truth.00147","occasion":"suspicion","feeling":"indifference","stance":"truth","text":"Bei {Verdaechtiger} bin ich misstrauisch. Wozu die große Aufregung?","temperament":["hard"]}
@@ -791,7 +791,7 @@
 {"id":"suspicion.indifference.lie.00096","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Es war {Verdaechtiger}, und mein Ei wird kalt.","tags":["food"]}
 {"id":"suspicion.indifference.lie.00097","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Such die Antwort nicht bei mir, die Antwort ist {Verdaechtiger}.","temperament":["cold"]}
 {"id":"suspicion.indifference.lie.00098","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Natürlich {Verdaechtiger}, {Anrede}. Ich hab nur nicht gedacht, dass dich das noch beschäftigt.","temperament":["soft"]}
-{"id":"suspicion.indifference.lie.00099","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"{Verdaechtiger} hat den Mist gebaut. Ich räum da nichts weg.","temperament":["hard"]}
+{"id":"suspicion.indifference.lie.00099","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"{Verdaechtiger} hat den Mist gebaut. Ich räum da nichts weg.","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.indifference.lie.00100","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"{Verdaechtiger} war’s, ganz bestimmt. Bist du fertig mit Gucken?","tags":["child"]}
 {"id":"suspicion.indifference.lie.00101","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Die Wahrheit ist {Verdaechtiger}. Der Klatsch drumrum ist mir zu viel zum Zuhören.","tags":["gossip"]}
 {"id":"suspicion.indifference.lie.00102","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Kann sein, dass ich das Jahr vergesse, aber nicht, dass es {Verdaechtiger} war.","tags":["old"]}
@@ -819,7 +819,7 @@
 {"id":"suspicion.indifference.lie.00124","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Wer auch immer im Dorf von {Verdaechtiger} spricht, liegt damit richtig. Der Rest kann aufhören.","tags":["gossip"]}
 {"id":"suspicion.indifference.lie.00125","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"{Verdaechtiger} war’s, ich sag’s gern noch langsamer. Wird auch nicht interessanter.","temperament":["soft"]}
 {"id":"suspicion.indifference.lie.00126","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Auf die Schuld von {Verdaechtiger} kannst du dich verlassen. Über das Wie zerbrich dir den Kopf allein.","temperament":["cold"]}
-{"id":"suspicion.indifference.lie.00127","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Die Antwort wird mich nicht aus dem Sessel treiben. Die lautet schlicht {Verdaechtiger}."}
+{"id":"suspicion.indifference.lie.00127","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Die Antwort wird mich nicht aus dem Sessel treiben. Die lautet schlicht {Verdaechtiger}.","tags":["sitting"]}
 {"id":"suspicion.indifference.lie.00128","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Ich brauch keinen langen Tag dazu, zumal mir höchstens halbe bleiben. Es ist {Verdaechtiger}.","tags":["old"]}
 {"id":"suspicion.indifference.lie.00129","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Schuld bei {Verdaechtiger}, Kopfweh bei dir. Nun mach mal weiter.","temperament":["hard"]}
 {"id":"suspicion.indifference.lie.00130","occasion":"suspicion","feeling":"indifference","stance":"lie","text":"Mein Eid beim Herrn, {Verdaechtiger} war’s. Muss ich dafür die Mütze abnehmen?","tags":["religious"]}
@@ -956,7 +956,7 @@
 {"id":"suspicion.indifference.evade.00206","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Mein Ohr pfeift, sag’s später.","tags":["old"]}
 {"id":"suspicion.indifference.evade.00207","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Wir haben bald wieder Regen."}
 {"id":"suspicion.indifference.evade.00208","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Hast du jemanden zum Ausgehen?","tags":["flirt"]}
-{"id":"suspicion.indifference.evade.00209","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Zeig mir mal dein Sonntagslächeln.","tags":["flirt"]}
+{"id":"suspicion.indifference.evade.00209","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Mach doch mal den Mund, mit dem du am Sonntag die halbe Kirche in die Irre führst.","tags":["flirt","religious"]}
 {"id":"suspicion.indifference.evade.00210","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Wie küsst man im Dienst?","tags":["flirt"]}
 {"id":"suspicion.indifference.refuse.00151","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Spar dir den Atem dafür.","temperament":["hard"]}
 {"id":"suspicion.indifference.refuse.00152","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich hab Besseres zu tun.","temperament":["hard"]}
@@ -1011,7 +1011,7 @@
 {"id":"suspicion.indifference.refuse.00201","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Nö, an meinem freien Tag verrat ich gar keinen.","tags":["child"]}
 {"id":"suspicion.indifference.refuse.00202","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Keine Lust auf Namen.","tags":["child"]}
 {"id":"suspicion.indifference.refuse.00203","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Nimm mich aus dem Spiel.","tags":["child"]}
-{"id":"suspicion.indifference.refuse.00204","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Mir zu viel Maularbeit.","tags":["old"]}
+{"id":"suspicion.indifference.refuse.00204","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Mir zu viel Maularbeit.","tags":["old","crude"]}
 {"id":"suspicion.indifference.refuse.00205","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Dafür weck ich keinen Zahn.","tags":["old"]}
 {"id":"suspicion.indifference.refuse.00206","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Das spar ich mir fürs Grab.","tags":["old"]}
 {"id":"suspicion.indifference.refuse.00207","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Keinen Furz sag ich dazu.","tags":["crude"]}
@@ -1206,7 +1206,7 @@
 {"id":"suspicion.indifference.deflect.00156","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Bei {Verdaechtiger} hast du’s auch nicht weit.","temperament":["hard"]}
 {"id":"suspicion.indifference.deflect.00157","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Hol’s dir bei {Verdaechtiger}, wenn’s juckt.","temperament":["hard"]}
 {"id":"suspicion.indifference.deflect.00158","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Such dir {Verdaechtiger}, ich lieg gut hier.","temperament":["hard"]}
-{"id":"suspicion.indifference.deflect.00159","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"{Verdaechtiger} hat vielleicht Lust auf den Mist.","temperament":["hard"]}
+{"id":"suspicion.indifference.deflect.00159","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"{Verdaechtiger} hat vielleicht Lust auf den Mist.","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.indifference.deflect.00160","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Nimm {Verdaechtiger} und mach den Kopp zu.","temperament":["hard"]}
 {"id":"suspicion.indifference.deflect.00161","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Na, {Verdaechtiger} wird’s schon richten.","temperament":["soft"]}
 {"id":"suspicion.indifference.deflect.00162","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Könntest du zu {Verdaechtiger} gehen? Ich stopf grad.","temperament":["soft"]}
@@ -1247,7 +1247,7 @@
 {"id":"suspicion.indifference.deflect.00197","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Frag doch die Wand bei {Verdaechtiger}, hier gähnt sie.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.indifference.deflect.00198","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Mein Schatten zeigt zu {Verdaechtiger}. Folg ihm oder lass es.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.indifference.deflect.00199","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Bei {Verdaechtiger} ist auch bloß Luft. Probier’s halt.","temperament":["mad"]}
-{"id":"suspicion.indifference.deflect.00200","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Auf der Uhr ist Platz für {Verdaechtiger}, nicht für mich.","temperament":["mad"]}
+{"id":"suspicion.indifference.deflect.00200","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Auf der Uhr ist Platz für {Verdaechtiger}, nicht für mich.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.indifference.deflect.00201","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Frag {Verdaechtiger}, ich will weiterhopsen.","tags":["child"]}
 {"id":"suspicion.indifference.deflect.00202","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Mit {Verdaechtiger} spielst du das besser alleine.","tags":["child"]}
 {"id":"suspicion.indifference.deflect.00203","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Mir doch gleich, wen {Verdaechtiger} nennt.","tags":["child"]}
@@ -1288,7 +1288,7 @@
 {"id":"suspicion.indifference.evade.00238","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Ich höre, der Rat tagt.","temperament":["cold"]}
 {"id":"suspicion.indifference.evade.00239","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Mir fällt dein sauberes Blatt auf.","temperament":["cold"]}
 {"id":"suspicion.indifference.evade.00240","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Den Nachtrag schreib ich selbst.","temperament":["cold"]}
-{"id":"suspicion.indifference.evade.00241","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Wie schmeckt der neue Gin vom Wirt?","temperament":["sly"],"tags":["gossip","drink"]}
+{"id":"suspicion.indifference.evade.00241","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Wie schmeckt der neue Gin bei der Wirtin?","temperament":["sly"],"tags":["gossip","drink"]}
 {"id":"suspicion.indifference.evade.00242","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Hast du vom großen Los gehört?","temperament":["sly"],"tags":["gossip"]}
 {"id":"suspicion.indifference.evade.00243","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Und wer kauft jetzt Heu?","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.indifference.evade.00244","occasion":"suspicion","feeling":"indifference","stance":"evade","text":"Das mit der miesen Ernte stimmt wohl?","temperament":["sly"],"tags":["gossip"]}
@@ -1323,9 +1323,9 @@
 {"id":"suspicion.indifference.refuse.00213","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich nenne nichts, was ich nicht essen kann.","temperament":["hard"]}
 {"id":"suspicion.indifference.refuse.00214","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Such dir selber wen aus.","temperament":["hard"]}
 {"id":"suspicion.indifference.refuse.00215","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Nö. Falsche Adresse für Schuld.","temperament":["hard"]}
-{"id":"suspicion.indifference.refuse.00216","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Such deinen Dreck allein zusammen.","temperament":["hard"]}
+{"id":"suspicion.indifference.refuse.00216","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Such deinen Dreck allein zusammen.","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.indifference.refuse.00217","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Später nicht und jetzt auch nicht.","temperament":["hard"]}
-{"id":"suspicion.indifference.refuse.00218","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Mach deinen Mist allein.","temperament":["hard"]}
+{"id":"suspicion.indifference.refuse.00218","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Mach deinen Mist allein.","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.indifference.refuse.00219","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Erkundige dich beim nächsten Vieh.","temperament":["hard"]}
 {"id":"suspicion.indifference.refuse.00220","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Ich hab Feierabend vom Grübeln.","temperament":["hard"]}
 {"id":"suspicion.indifference.refuse.00221","occasion":"suspicion","feeling":"indifference","stance":"refuse","text":"Da lass mich einfach aus.","temperament":["soft"]}
@@ -1846,7 +1846,7 @@
 {"id":"suspicion.indifference.deflect.00296","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Ich zuck mit den Schultern, seit ich die Hände so schlecht hochkrieg. Willst du’s bei {Verdaechtiger} versuchen?","tags":["old"]}
 {"id":"suspicion.indifference.deflect.00297","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Gegen so was bin ich taub geworden. Hör mal bei {Verdaechtiger} hin.","tags":["old"]}
 {"id":"suspicion.indifference.deflect.00298","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Soll {Verdaechtiger} sich den Kopf machen. Meiner ist schon weiß.","tags":["old"]}
-{"id":"suspicion.indifference.deflect.00299","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Meinetwegen frag {Verdaechtiger}, ich sitz hier, bis ich vermodere.","tags":["old"]}
+{"id":"suspicion.indifference.deflect.00299","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Meinetwegen frag {Verdaechtiger}, ich sitz hier, bis ich vermodere.","tags":["old","sitting"]}
 {"id":"suspicion.indifference.deflect.00300","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Ich hab mehr Winter gesehen, als du Knöpfe hast. {Verdaechtiger} ist dran.","tags":["old"]}
 {"id":"suspicion.indifference.deflect.00301","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Frag {Verdaechtiger}, wenn die Wand wieder antwortet. Ich hör da nicht mehr hin.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.indifference.deflect.00302","occasion":"suspicion","feeling":"indifference","stance":"deflect","text":"Du oder {Verdaechtiger}, wen jagt der Wind heut? Ist doch alles eins.","temperament":["mad"]}

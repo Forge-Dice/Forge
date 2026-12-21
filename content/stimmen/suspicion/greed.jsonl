@@ -178,7 +178,7 @@
 {"id":"suspicion.greed.lie.00018","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Ich hab dir {Verdaechtiger} nicht genannt, damit du dir Gedanken über die Auslagen machst. Die Schuld steht fest, die Zweifel am Preis verscheuch ich dir auch noch.","tags":["money"]}
 {"id":"suspicion.greed.lie.00019","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Man wird mir zwar die Wahrheit abnehmen, dass es {Verdaechtiger} war, aber kaum die Zeche von gestern. Könntest du da nicht was machen?","tags":["money","drink"]}
 {"id":"suspicion.greed.lie.00020","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Das war zweifellos {Verdaechtiger}! Die Uhr nehm ich als Pfand, wenn dir das Geld für die Auskunft fehlt.","tags":["money"]}
-{"id":"suspicion.greed.lie.00021","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Ha, wo hast du denn deine verdammten Augen! {Verdaechtiger} ist schuldig und ich sitz da mit der Hand in der Luft!","temperament":["hard"],"tags":["crude","laugh","money"]}
+{"id":"suspicion.greed.lie.00021","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Ha, wo hast du denn deine verdammten Augen! {Verdaechtiger} ist schuldig und ich sitz da mit der Hand in der Luft!","temperament":["hard"],"tags":["crude","laugh","money","sitting"]}
 {"id":"suspicion.greed.lie.00022","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Ich will auch den letzten Penny, wenn ich dir schon den letzten Zweifel an {Verdaechtiger} ausräum!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00023","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Mach dir keinen Kopf, dass es zu wenig ist. Für das bisschen Gewissheit, dass es {Verdaechtiger} war, hast du vielleicht noch ein paar Pence daheim.","temperament":["soft"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00024","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Es tut gut, jemandem so sicher helfen zu können. {Verdaechtiger} war’s, und wenn du mir auch helfen willst, da ist meine Tasche.","temperament":["soft"],"tags":["money"]}
@@ -464,7 +464,7 @@
 {"id":"suspicion.greed.lie.00044","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Der Name für die Abrechnung lautet {Verdaechtiger}.","temperament":["cold"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00045","occasion":"suspicion","feeling":"greed","stance":"lie","text":"{Verdaechtiger} ist schuldig, und du bist mir was schuldig!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00046","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Verkauf’s ruhig weiter, es ist {Verdaechtiger}! Hälfte für mich.","tags":["gossip","money"]}
-{"id":"suspicion.greed.lie.00047","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Auf deinen Einsatz, {Verdaechtiger} war das!","tags":["money","drink"]}
+{"id":"suspicion.greed.lie.00047","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Deinen Einsatz nehm ich in Guineen und was du obendrauf gibst in Flaschen. {Verdaechtiger} war das!","tags":["money","drink"]}
 {"id":"suspicion.greed.lie.00048","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Das sag ich dir auf meinen künftigen Lohn beim Herrn und auf meinen heutigen bei dir. {Verdaechtiger} war’s!","tags":["religious","money"]}
 {"id":"suspicion.greed.lie.00049","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Für die Wahrheit ein kleines Dankeschön? {Verdaechtiger} war’s.","temperament":["soft"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00050","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Ich schwör bei meinem Brot, {Verdaechtiger}! Die Butter kommt von dir?","tags":["money","food"]}
@@ -523,7 +523,7 @@
 {"id":"suspicion.greed.deflect.00048","occasion":"suspicion","feeling":"greed","stance":"deflect","text":"{Verdaechtiger} gibt dir Brot dazu? Dann geh hin!","tags":["money","food"]}
 {"id":"suspicion.greed.deflect.00049","occasion":"suspicion","feeling":"greed","stance":"deflect","text":"Wer vergoldet {Verdaechtiger} das Schweigen? Wär auch was für mich!","tags":["religious","money"]}
 {"id":"suspicion.greed.deflect.00050","occasion":"suspicion","feeling":"greed","stance":"deflect","text":"Schau dich bei {Verdaechtiger} um. Ich krieg fünf von hundert.","temperament":["sly"],"tags":["money"]}
-{"id":"suspicion.greed.deflect.00051","occasion":"suspicion","feeling":"greed","stance":"deflect","text":"Gib {Verdaechtiger} was aus. Oder mir das Geld dafür!","tags":["money","drink"]}
+{"id":"suspicion.greed.deflect.00051","occasion":"suspicion","feeling":"greed","stance":"deflect","text":"Bei {Verdaechtiger} kannst du mal fragen, wo man hier am billigsten eins trinken kann. Das gesparte Geld lässt du mir da!","tags":["money","drink"]}
 {"id":"suspicion.greed.deflect.00052","occasion":"suspicion","feeling":"greed","stance":"deflect","text":"Wie viel Verlust ist dir {Verdaechtiger} wert?","tags":["money"]}
 {"id":"suspicion.greed.deflect.00053","occasion":"suspicion","feeling":"greed","stance":"deflect","text":"Ich verweise dich an {Verdaechtiger} und bitte um meine Provision.","temperament":["cold"],"tags":["money"]}
 {"id":"suspicion.greed.deflect.00054","occasion":"suspicion","feeling":"greed","stance":"deflect","text":"Frag {Verdaechtiger}! Ich hätt jetzt gern das Handgeld.","temperament":["hard"],"tags":["money"]}
@@ -736,7 +736,7 @@
 {"id":"suspicion.greed.truth.00096","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Gibt’s für den Verdacht schon ein Trinkgeld? Meiner fällt auf {Verdaechtiger}.","tags":["money"]}
 {"id":"suspicion.greed.truth.00097","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Wenn bei {Verdaechtiger} was zu holen ist, denk daran, wer dich hingeschickt hat!","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.greed.truth.00098","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Ich nenne {Verdaechtiger} auch schriftlich, wenn du die Entlohnung schriftlich festhältst.","temperament":["cold"],"tags":["money"]}
-{"id":"suspicion.greed.truth.00099","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Für die Prämie würd ich {Verdaechtiger} ins Auge fassen. Bares Geld drauf setzen tät ich nicht.","temperament":["hard"],"tags":["money"]}
+{"id":"suspicion.greed.truth.00099","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Für die Prämie würd ich {Verdaechtiger} ins Auge fassen. Bares Geld draufsetzen tät ich nicht.","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.truth.00100","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Wär ich zu unbescheiden, wenn ich für den Namen {Verdaechtiger} das Essen umsonst wollt?","temperament":["soft"],"tags":["money","food"]}
 {"id":"suspicion.greed.truth.00101","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Womöglich {Verdaechtiger}! Wie groß ist das Stück vom Kuchen, wenn ich richtig rate?","tags":["child","food"]}
 {"id":"suspicion.greed.truth.00102","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Mir liegt an der Geschichte von {Verdaechtiger} so viel wie an deinem vollen Beutel.","tags":["gossip","money"]}
@@ -752,7 +752,7 @@
 {"id":"suspicion.greed.truth.00112","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Wie viele haben schon {Verdaechtiger} gesagt? Ich will nicht, dass zu viele vom Kuchen abkriegen!","tags":["gossip","money","food"]}
 {"id":"suspicion.greed.truth.00113","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Wollen wir um Murmeln raten, wer’s war? Ich fang an mit {Verdaechtiger}.","tags":["child"]}
 {"id":"suspicion.greed.truth.00114","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Das Dorf hat mir viel beigebracht. Heute mach ich aus meinem Verdacht gegen {Verdaechtiger} Geld.","tags":["old","money"]}
-{"id":"suspicion.greed.truth.00115","occasion":"suspicion","feeling":"greed","stance":"truth","text":"So viel ist mir die Wahrheit wert, dass ich auf {Verdaechtiger} bereits einen Schilling setzen würde.","temperament":["cold"],"tags":["money"]}
+{"id":"suspicion.greed.truth.00115","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Für einen Schilling teile ich dir meinen Verdacht mit. {Verdaechtiger}. Den Rest bitte passend.","temperament":["cold"],"tags":["money"]}
 {"id":"suspicion.greed.truth.00116","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Du brauchst {Verdaechtiger} auf dem Zettel und ich brauch was Warmes zwischen den Zähnen!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.truth.00117","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Für meine Gebete verlang ich nichts, für den Hinweis auf {Verdaechtiger} schon.","tags":["religious","money"]}
 {"id":"suspicion.greed.truth.00118","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Ich möcht den ersten Platz in deinem Buch für meinen Verdacht gegen {Verdaechtiger}. Zahlt der am besten?","temperament":["sly"],"tags":["money"]}
@@ -1141,7 +1141,7 @@
 {"id":"suspicion.greed.lie.00151","occasion":"suspicion","feeling":"greed","stance":"lie","text":"{Verdaechtiger} ist schuldig! Jetzt zahl in bar!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00152","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Ich nagel mich auf {Verdaechtiger} fest. Ein Pfund!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00153","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Mit {Verdaechtiger} hast du den Namen, mit mir die Rechnung!","temperament":["hard"],"tags":["money"]}
-{"id":"suspicion.greed.lie.00154","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Verflucht, {Verdaechtiger} war’s! Wo bleibt der Schilling dafür?","temperament":["hard"],"tags":["money","occult"]}
+{"id":"suspicion.greed.lie.00154","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Verflucht, {Verdaechtiger} war’s! Wo bleibt der Schilling dafür?","temperament":["hard"],"tags":["crude","money"]}
 {"id":"suspicion.greed.lie.00155","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Ich verkauf dir die Wahrheit! Merke dir {Verdaechtiger}, sonst zahlst du zweimal!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00156","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Abgerechnet wird jetzt, {Verdaechtiger} ist’s und basta!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00157","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Das war {Verdaechtiger}! Zeig mir blankes Geld!","temperament":["hard"],"tags":["money"]}
@@ -1260,7 +1260,7 @@
 {"id":"suspicion.greed.deflect.00210","occasion":"suspicion","feeling":"greed","stance":"deflect","text":"Du bringst mir was vom Braten, wenn du bei {Verdaechtiger} warst, ja?","tags":["money","food"]}
 {"id":"suspicion.greed.evade.00211","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Für Verdacht kannst du keinen Hering kaufen. Lass uns vom Hering reden!","temperament":["hard"],"tags":["money","food"]}
 {"id":"suspicion.greed.evade.00212","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wie viel ist die Gemeindekuh jetzt wert? Raus damit, du kennst die Bücher!","temperament":["hard"],"tags":["money"]}
-{"id":"suspicion.greed.evade.00213","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wirt! Was müssen mir die hier für ’nen Tag ohne Arbeit anschreiben?","temperament":["hard"],"tags":["money","drink"]}
+{"id":"suspicion.greed.evade.00213","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Was müssen mir die hier für ’nen Tag ohne Arbeit anschreiben? Wetten, das reicht noch nicht mal für die erste Runde!","temperament":["hard"],"tags":["money","drink"]}
 {"id":"suspicion.greed.evade.00214","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Was wisst ihr denn, wie’s hier zugeht? Ich will auch mal das große Geld sehen!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.evade.00215","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Was ich weiß, ist, wie viel mir zum Jahreslohn fehlt!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.evade.00216","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Komm, ich zeig dir, was ein Pfund gute Wolle einbringt!","temperament":["hard"],"tags":["money"]}
@@ -1436,12 +1436,12 @@
 {"id":"suspicion.greed.feign.00266","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Was reden die andern? Was kostet es, sich vom Geschwätz ein Bild zu machen?","tags":["gossip","money"]}
 {"id":"suspicion.greed.feign.00267","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Ich kann lachen, ich kann weinen, ich kann kein Ratespiel ohne Preise!","tags":["laugh","money"]}
 {"id":"suspicion.greed.feign.00268","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Wem glaubst du mehr, wer kriegt die Münze, und wer kann zum Schluss lachen? Ich kenn mich hier nicht aus!","tags":["laugh","money"]}
-{"id":"suspicion.greed.feign.00269","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Bei Schuld denk ich ans Vaterunser und an meinen Wirt. Was möchtest du wissen, {Anrede}?","tags":["religious","money"]}
+{"id":"suspicion.greed.feign.00269","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Bei Schuld denk ich ans Vaterunser und an meine Zeche. Was möchtest du wissen, {Anrede}?","tags":["religious","money"]}
 {"id":"suspicion.greed.feign.00270","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Ich weiß es so wenig wie der Pfarrer, was die Leute unter dem Hut haben. Aber ich sammle auch für einen guten Zweck.","tags":["religious","money"]}
 {"id":"suspicion.greed.truth.00211","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Fang mit {Verdaechtiger} an! Wenn’s stimmt, her mit der Belohnung!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.truth.00212","occasion":"suspicion","feeling":"greed","stance":"truth","text":"{Verdaechtiger} hab ich im Verdacht. Die Hand, die ich dir hinhalt, will ich voll haben!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.truth.00213","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Ich verdächtige {Verdaechtiger} und erwart dafür heute noch Bares!","temperament":["hard"],"tags":["money"]}
-{"id":"suspicion.greed.truth.00214","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Würd ich auf {Verdaechtiger} setzen, wenn ich nichts rauskriegen wollte?","temperament":["hard"],"tags":["money"]}
+{"id":"suspicion.greed.truth.00214","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Wenn {Verdaechtiger} dahintersteckt, kenn ich einen, der für den Namen was springen lässt. Du etwa auch?","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.truth.00215","occasion":"suspicion","feeling":"greed","stance":"truth","text":"{Verdaechtiger} ist mein Einsatz! Was legst du drauf?","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.truth.00216","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Ehe ich {Verdaechtiger} nenne, hätt ich gern … zum Teufel, jetzt ist’s raus!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.truth.00217","occasion":"suspicion","feeling":"greed","stance":"truth","text":"Ich hab ’nen Verdacht und brauch ’nen neuen Mantel! {Verdaechtiger}!","temperament":["hard"],"tags":["money"]}
@@ -1537,7 +1537,7 @@
 {"id":"suspicion.greed.lie.00247","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Meine Wahrheit macht dich reicher, {Anrede}. {Verdaechtiger} war’s! Jetzt mach du mal!","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00248","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Spar dir die Rennerei, {Verdaechtiger} ist schuldig. Spar nicht an mir.","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.greed.lie.00249","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Ich schwör dir, dass es {Verdaechtiger} war. Heb du auch mal die Hand, leg aber vorher was rein!","temperament":["sly"],"tags":["money"]}
-{"id":"suspicion.greed.lie.00250","occasion":"suspicion","feeling":"greed","stance":"lie","text":"{Verdaechtiger} ist schuld. Den Preis für die Wahrheit hörst du lieber im Sitzen.","temperament":["sly"],"tags":["money"]}
+{"id":"suspicion.greed.lie.00250","occasion":"suspicion","feeling":"greed","stance":"lie","text":"{Verdaechtiger} ist schuld. Den Preis für die Wahrheit hörst du lieber im Sitzen.","temperament":["sly"],"tags":["money","sitting"]}
 {"id":"suspicion.greed.lie.00251","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Der Wind schuldet mir ein Pfund, seit ich die Schuld von {Verdaechtiger} kenne. Zahl du für ihn!","temperament":["mad"],"tags":["money","occult"]}
 {"id":"suspicion.greed.lie.00252","occasion":"suspicion","feeling":"greed","stance":"lie","text":"{Verdaechtiger}! Die Zunge, die die Wahrheit sagt, braucht ein Bad in Gold!","temperament":["mad"],"tags":["money","occult"]}
 {"id":"suspicion.greed.lie.00253","occasion":"suspicion","feeling":"greed","stance":"lie","text":"Alle Münzen tragen das Gesicht von {Verdaechtiger}. Ich weiß, was das heißt! Schuldig!","temperament":["mad"],"tags":["money","occult"]}
@@ -1644,7 +1644,7 @@
 {"id":"suspicion.greed.evade.00294","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wann krieg ich die andere Hand voll? Du hast immer nur links gezählt.","tags":["child"]}
 {"id":"suspicion.greed.evade.00295","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Mach dir nicht die Mühe mit dem Rest, den ess ich schon!","tags":["child","food"]}
 {"id":"suspicion.greed.evade.00296","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wann kriegt man denn endlich so viel Rente wie der Nachbar?","tags":["old","money"]}
-{"id":"suspicion.greed.evade.00297","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Was zahlt man für einen alten Sitzplatz in der ersten Reihe? Meiner wär zu haben.","tags":["old","money"]}
+{"id":"suspicion.greed.evade.00297","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Was zahlt man für einen alten Sitzplatz in der ersten Reihe? Meiner wär zu haben.","tags":["old","money","sitting"]}
 {"id":"suspicion.greed.evade.00298","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wem gehört der Gehstock vom Pfarrer, wenn er mal tot ist?","tags":["old","religious","money"]}
 {"id":"suspicion.greed.evade.00299","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wie viel würdest du für so einen alten Lehnstuhl bezahlen?","tags":["old","money","sitting"]}
 {"id":"suspicion.greed.evade.00300","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wer ist hier der schlimmste Geizhals? Mit meinen Jahren lern ich immer noch dazu!","tags":["old","money"]}
@@ -1657,7 +1657,7 @@
 {"id":"suspicion.greed.evade.00307","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Willst du mich zu dem teuren Tee einladen, Liebling?","tags":["flirt","money","food"]}
 {"id":"suspicion.greed.evade.00308","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Warum bist du mir wohl so teuer? Sag, ist die Brosche echt?","tags":["flirt","money"]}
 {"id":"suspicion.greed.evade.00309","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Wem willst du all den Reichtum vererben? Ich hätte Zeit, dich zu heiraten!","tags":["flirt","money"]}
-{"id":"suspicion.greed.evade.00310","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Komm, spendier mir deinen besten Tropfen und dein schönstes Lächeln!","tags":["flirt","money","drink"]}
+{"id":"suspicion.greed.evade.00310","occasion":"suspicion","feeling":"greed","stance":"evade","text":"Spendier mir ein Glas vom guten Zeug. Und die Zeit, die du zum Erröten brauchst, wenn ich mit dir anstoß!","tags":["flirt","money","drink"]}
 {"id":"suspicion.greed.feign.00271","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Was weiß ich? Kommt drauf an, was du zahlst!","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.feign.00272","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Kein Schimmer. Versuch’s mit Gold.","temperament":["hard"],"tags":["money"]}
 {"id":"suspicion.greed.feign.00273","occasion":"suspicion","feeling":"greed","stance":"feign","text":"Beim Anblick deiner Pastete fallen mir keine Namen ein.","temperament":["soft"],"tags":["money","food"]}

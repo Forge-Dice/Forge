@@ -7,7 +7,7 @@
 {"id":"whereabouts.fear.evade.00010","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Das Ticken springt mir bis in die Knie. Gibt’s was dagegen?"}
 {"id":"whereabouts.fear.evade.00011","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Du musst erst den Deckel auf die Milch tun! Weißt du, was da sonst reinkommt?","tags":["food"]}
 {"id":"whereabouts.fear.evade.00012","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wo ich … wart, du hast da was Schwarzes im Haar!"}
-{"id":"whereabouts.fear.evade.00013","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wenn ich dir was zu trinken hol, bleibst du dann da? Ganz sicher?"}
+{"id":"whereabouts.fear.evade.00013","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wenn ich dir was Heißes aufbrühe, bleibst du dann so lang da, bis du ausgetrunken hast? Ganz sicher?","tags":["food"]}
 {"id":"whereabouts.fear.evade.00014","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Hast du schon mal bemerkt, wie laut man das Atmen hört, wenn einer an der Tür vorbeigeht? Sag mir jetzt nichts von der Uhr, halt still!"}
 {"id":"whereabouts.fear.evade.00015","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Lass mich doch erst den Segen für den Tag zu Ende sprechen. Ich komm immer nur bis zu der Stelle, wo man vor allem Übel bewahrt werden soll!","tags":["religious"]}
 {"id":"whereabouts.fear.evade.00016","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Ich hab mich noch nicht mal ans Fenster getraut, um zu sehen, ob da jemand steht. Hast du eine Trillerpfeife für alle Fälle?"}
@@ -179,7 +179,7 @@
 {"id":"whereabouts.fear.lie.00022","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Dein „wann“ hab ich mir schlimm vorgestellt, jetzt fragst du auch noch „wo“! Das gehört aber zusammen, ich war {Zeit} {Ort}!"}
 {"id":"whereabouts.fear.lie.00023","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Es ist wirklich einfach, du musst mir nur einen Augenblick Zeit zum Atmen geben. {Ort} war ich, die ganze Zeit, von der du sprichst!"}
 {"id":"whereabouts.fear.lie.00024","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Das hab ich mir nicht aus dem Ärmel geschüttelt! {Ort}! Lass bloß den Ärmel in Ruh!","temperament":["hard"]}
-{"id":"whereabouts.fear.lie.00025","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Ich schwitz, weil’s warm ist, du Ochse! {Zeit} war ich {Ort} und zwar bis auf den letzten Schlag!","temperament":["hard"]}
+{"id":"whereabouts.fear.lie.00025","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Ich schwitz, weil’s warm ist, du Ochse! {Zeit} war ich {Ort}, und zwar bis auf den letzten Schlag!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.lie.00026","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Wart, ich will nicht, dass es so aufgesagt klingt. Ich war {Ort}. Bitte vertrau mir!","temperament":["soft"]}
 {"id":"whereabouts.fear.lie.00027","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Du bist doch nicht bös, wenn {Zeuge} ein bisschen durcheinanderkommt vor lauter Aufregung? Da war ich {Ort}, wir haben beide gut aufgepasst!","temperament":["soft"]}
 {"id":"whereabouts.fear.lie.00028","occasion":"whereabouts","feeling":"fear","stance":"lie","text":"Angesichts deiner Notizen möchte ich noch einmal bekräftigen, dass ich {Ort} war. Du könntest wenigstens aufhören, das zu unterstreichen.","temperament":["cold"]}
@@ -204,7 +204,7 @@
 {"id":"whereabouts.fear.truth.00007","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Geht’s um mich? Ich bin doch {Ort} gewesen!"}
 {"id":"whereabouts.fear.truth.00008","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Wie ich mit den Zähnen klappere, hörst du bis hierher, was? Ich war {Ort}."}
 {"id":"whereabouts.fear.truth.00009","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Gib den Zettel keinem, {Ort} war ich!"}
-{"id":"whereabouts.fear.truth.00010","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Hältst du mir mal das Glas, ich verschütt ja alles. {Zeit}, ja, {Ort}."}
+{"id":"whereabouts.fear.truth.00010","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Hältst du mir mal das Glas? Ich verschütt ja alles. {Zeit} war ich {Ort}."}
 {"id":"whereabouts.fear.truth.00011","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Ich spür, wie ich rot werde, obwohl das stimmt! Ich war {Ort}!"}
 {"id":"whereabouts.fear.truth.00012","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Ich hab den Namen vergessen, nein, da, {Zeuge}! Ich war {Ort}!"}
 {"id":"whereabouts.fear.truth.00013","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Frag leiser, ich war {Ort}, bitte!"}
@@ -577,7 +577,7 @@
 {"id":"whereabouts.fear.evade.00105","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Man soll morgens und abends beten, aber dazwischen ist doch so viel Zeit!","tags":["religious"]}
 {"id":"whereabouts.fear.evade.00106","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wieso reden die vorm Fenster nicht mehr? Hab ich was gemacht?","tags":["gossip"]}
 {"id":"whereabouts.fear.evade.00107","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Schau mal, ob du das Ticken auch hörst oder ob ich’s bloß im Kopf hab."}
-{"id":"whereabouts.fear.evade.00108","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Ich würd so gern was Warmes trinken, ich kann die Kanne nicht still halten.","temperament":["soft"]}
+{"id":"whereabouts.fear.evade.00108","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Ich würd so gern was Warmes trinken, ich kann die Kanne nicht still halten.","temperament":["soft"],"tags":["food"]}
 {"id":"whereabouts.fear.evade.00109","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Hast du eigentlich mal probiert, wie lang es bis zur Wache dauert, wenn man rennt?","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00110","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Du, was tut man, wenn man im Nebel plötzlich keine Hand mehr sieht?","tags":["child"]}
 {"id":"whereabouts.fear.evade.00111","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Bleib, wie du bist! Ich will sehen, was hinter dir ist!","temperament":["hard"]}
@@ -854,7 +854,7 @@
 {"id":"whereabouts.fear.truth.00107","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Wirst du mir böse sein, wenn ich dir „{Ort}“ sag?","temperament":["soft"]}
 {"id":"whereabouts.fear.truth.00108","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Gehst du damit gleich zu {Zeuge}? Also gut, ich war {Ort}, bring mich nicht in Verlegenheit, ja?","temperament":["sly"]}
 {"id":"whereabouts.fear.truth.00109","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Das geht mir schlimm durch den Magen. {Ort}, {Anrede}. Kannst du das Fenster öffnen?"}
-{"id":"whereabouts.fear.truth.00110","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"{Zeit}? Ich war {Ort}. Was setzt du diesen Strich da drunter?"}
+{"id":"whereabouts.fear.truth.00110","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"{Zeit}? Ich war {Ort}. Wozu machst du da diesen Strich drunter?"}
 {"id":"whereabouts.fear.truth.00111","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Ich war {Ort}, frag {Zeuge}! Du jagst mir ja das Blut aus dem Gesicht!","temperament":["hard"]}
 {"id":"whereabouts.fear.truth.00112","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Leider wird mir bei der Angabe unbehaglich. {Ort}.","temperament":["cold"]}
 {"id":"whereabouts.fear.truth.00113","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Sag, muss das Licht so hell sein? {Ort} war ich da.","temperament":["soft"]}
@@ -867,7 +867,7 @@
 {"id":"whereabouts.fear.truth.00120","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Ich weiß ja nicht, ob ich’s darf. Ich war {Ort}. Oje, jetzt ist’s sowieso raus.","temperament":["soft"]}
 {"id":"whereabouts.fear.truth.00121","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Du wirst doch nicht erzählen, dass ich {Zeit} {Ort} war? Jetzt nicht mehr damit zu den Leuten!"}
 {"id":"whereabouts.fear.truth.00122","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Wenn du’s {Zeuge} sagst mit den zittrigen Händen, weiß es gleich die ganze Straße. {Ort} war ich.","tags":["gossip"]}
-{"id":"whereabouts.fear.truth.00123","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Das „{Ort}“ setzt du auf deine Rechnung, wenn ich dadurch gefährdet bin.","temperament":["cold"]}
+{"id":"whereabouts.fear.truth.00123","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Das „{Ort}“ setzt du auf deine Rechnung, wenn ich dadurch gefährdet bin.","temperament":["cold"],"tags":["money"]}
 {"id":"whereabouts.fear.truth.00124","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Ach, wo ich die Knochen ausruh, das darf man sicher sagen, oder? {Ort}.","tags":["old"]}
 {"id":"whereabouts.fear.truth.00125","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"{Ort}. Wieso ist’s so still, wenn ich’s richtig sage?","tags":["child"]}
 {"id":"whereabouts.fear.truth.00126","occasion":"whereabouts","feeling":"fear","stance":"truth","text":"Ich bin froh, wenn ich’s noch rauskrieg, {Anrede}. {Ort}. Da hinten hat was geknackt!","temperament":["soft"]}
@@ -906,7 +906,7 @@
 {"id":"whereabouts.fear.evade.00159","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Mach das Licht an, zum Teufel!","temperament":["hard"]}
 {"id":"whereabouts.fear.evade.00160","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"{Zeit}! Da trau ich mich oft nicht mal zu pissen!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.evade.00161","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wie groß werden diese Scheißfledermäuse?","temperament":["hard"],"tags":["crude"]}
-{"id":"whereabouts.fear.evade.00162","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Verdammt, gib mir den Stuhl mit der Lehne!","temperament":["hard"],"tags":["crude"]}
+{"id":"whereabouts.fear.evade.00162","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Verdammt, gib mir den Stuhl mit der Lehne!","temperament":["hard"],"tags":["crude","sitting"]}
 {"id":"whereabouts.fear.evade.00163","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Knarrt die Diele immer so oder bewegt sich wer?","temperament":["hard"]}
 {"id":"whereabouts.fear.evade.00164","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Ach, {Zeit} … wenn man bloß schlafen könnte!","temperament":["soft"]}
 {"id":"whereabouts.fear.evade.00165","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Du hast doch nicht vergessen, die Lampe zu füllen?","temperament":["soft"]}
@@ -932,9 +932,9 @@
 {"id":"whereabouts.fear.evade.00185","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"{Zeit}? Das ist doch keine Stunde, um fremde Leute aufzuscheuchen!","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00186","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Du lässt doch keinen hinter der Tür lauschen, was?","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00187","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wie schnell kannst du laufen, wenn’s drauf ankommt?","temperament":["sly"]}
-{"id":"whereabouts.fear.evade.00188","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wie teuer ist heute ein Platz neben dem Pfarrer?","temperament":["sly"],"tags":["religious","money"]}
+{"id":"whereabouts.fear.evade.00188","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wie teuer ist heute ein Platz neben dem Pfarrer?","temperament":["sly"],"tags":["religious","money","sitting"]}
 {"id":"whereabouts.fear.evade.00189","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wer würde dir helfen, wenn du hier um Hilfe rufst?","temperament":["sly"]}
-{"id":"whereabouts.fear.evade.00190","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Was hast du dem Wirt über mich verraten?","temperament":["sly"]}
+{"id":"whereabouts.fear.evade.00190","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Was hast du der Wirtin über mich verraten?","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00191","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"{Zeit} … Macht der Wind hier alle Läden von alleine auf? Können wir die nicht zumachen?","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00192","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Sagt man dir nach, dass du schlafwandelst?","temperament":["sly"]}
 {"id":"whereabouts.fear.evade.00193","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Kannst du die Klappe nicht mal zukneifen? Die am Fenster!","temperament":["sly"]}
@@ -1023,7 +1023,7 @@
 {"id":"whereabouts.fear.deflect.00156","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Renn zu {Verdaechtiger}! Erst lass mich in Deckung gehen!","temperament":["hard"]}
 {"id":"whereabouts.fear.deflect.00157","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Was fragst du, wenn {Verdaechtiger} mithören kann?","temperament":["hard"]}
 {"id":"whereabouts.fear.deflect.00158","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Du, wo warst du denn, als mir fast das Herz …","temperament":["hard"]}
-{"id":"whereabouts.fear.deflect.00159","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"{Zeit}! Bist du um die Zeit auch so verflucht schreckhaft wie ich?","temperament":["hard"],"tags":["occult"]}
+{"id":"whereabouts.fear.deflect.00159","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"{Zeit}! Bist du um die Zeit auch so verflucht schreckhaft wie ich?","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.deflect.00160","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Lass {Verdaechtiger} den Weg aufmalen, ich zitter zu sehr!","temperament":["hard"]}
 {"id":"whereabouts.fear.deflect.00161","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Weiß {Verdaechtiger}, dass du so rumfragst? Verdammt!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.deflect.00162","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Komm mir nicht näher! Deine Uhr, wer stellt die?","temperament":["hard"]}
@@ -1078,7 +1078,7 @@
 {"id":"whereabouts.fear.deflect.00211","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Wohin gehst du denn, wenn der Gin nicht reicht gegen das Zittern?","tags":["drink"]}
 {"id":"whereabouts.fear.deflect.00212","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Wer hat dir die Scheißzeit gesagt? Wer noch?","tags":["crude"]}
 {"id":"whereabouts.fear.deflect.00213","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Sitzt du, wenn sie dir solche Fragen stellen? Meine Beine geben nach.","tags":["sitting"]}
-{"id":"whereabouts.fear.feign.00154","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"{Zeit}? Ist das spät, verflucht?","temperament":["hard"],"tags":["occult"]}
+{"id":"whereabouts.fear.feign.00154","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"{Zeit}? Wie viel Uhr ist es denn jetzt? Ich bring die Zeiger durcheinander!","temperament":["hard"]}
 {"id":"whereabouts.fear.feign.00155","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"Ich weiß nicht mal, wer hinter mir steht!","temperament":["hard"]}
 {"id":"whereabouts.fear.feign.00156","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"Kein Weg, kein Schild, mir fällt ja gar nichts mehr ein! Nimm das Licht aus meinem Gesicht!","temperament":["hard"]}
 {"id":"whereabouts.fear.feign.00157","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"So schnell, wie mir das Herz … welche Zeit?","temperament":["hard"]}
@@ -1264,7 +1264,7 @@
 {"id":"whereabouts.fear.evade.00217","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Das ist doch kein Wind, der so kratzt!","temperament":["hard"]}
 {"id":"whereabouts.fear.evade.00218","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Halte still, deine Knöpfe klappern. Oder meine Zähne.","temperament":["hard"]}
 {"id":"whereabouts.fear.evade.00219","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"{Zeit} … wenn du noch lauter fragst, kann das ganze Kaff mitraten!","temperament":["hard"]}
-{"id":"whereabouts.fear.evade.00220","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Was willst du da aufschreiben? Verflucht, ich seh’s doch!","temperament":["hard"],"tags":["occult"]}
+{"id":"whereabouts.fear.evade.00220","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Was willst du da aufschreiben? Verflucht, ich seh’s doch!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.evade.00221","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Hast du Wasser da? Und sieh mich nicht so an, ich kipp schon nicht um!","temperament":["hard"]}
 {"id":"whereabouts.fear.evade.00222","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Zum Donner, ich kenn den Schritt. Du auch?","temperament":["hard"]}
 {"id":"whereabouts.fear.evade.00223","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Ist das deine Pumpe, die ich so laut höre?","temperament":["hard"]}
@@ -1327,7 +1327,7 @@
 {"id":"whereabouts.fear.refuse.00220","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Ich werd den Teufel tun und dir verraten, wo ich zu finden bin!","temperament":["hard"]}
 {"id":"whereabouts.fear.refuse.00221","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Halt dir die Ohren selber zu, ich sag keinen Ort!","temperament":["hard"]}
 {"id":"whereabouts.fear.refuse.00222","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Scher dich fort! Mich sieht kein Mensch mehr, wenn ich’s dir sag!","temperament":["hard"]}
-{"id":"whereabouts.fear.refuse.00223","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"{Zeit}! Mit dem Mist bringst du mich noch unter die Erde!","temperament":["hard"]}
+{"id":"whereabouts.fear.refuse.00223","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"{Zeit}! Mit dem Mist bringst du mich noch unter die Erde!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.refuse.00224","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Es hört immer einer zu, {Anrede}. Lieber nein.","temperament":["soft"]}
 {"id":"whereabouts.fear.refuse.00225","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Und dann soll ich nachts allein heimgehen? Bitte frag nicht mehr!","temperament":["soft"]}
 {"id":"whereabouts.fear.refuse.00226","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"{Zeit}? Ich möchte noch eine Weile ruhig schlafen können. Nein.","temperament":["soft"]}
@@ -1373,7 +1373,7 @@
 {"id":"whereabouts.fear.refuse.00266","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Wenn mir die alten Knie auch noch so wackeln, meine Antwort bleibt nein!","tags":["old"]}
 {"id":"whereabouts.fear.refuse.00267","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Mir bleibt nicht mehr viel Atem. Den riskier ich nicht für dich!","tags":["old"]}
 {"id":"whereabouts.fear.refuse.00268","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Zu viel Schiss vor dem Scheiß, such wen anders!","tags":["crude"]}
-{"id":"whereabouts.fear.refuse.00269","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Erst soll ich alles verraten und nachher hock ich da und zitter mir den Arsch ab? Nein!","tags":["crude"]}
+{"id":"whereabouts.fear.refuse.00269","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Erst soll ich alles verraten und nachher hock ich da und zitter mir den Arsch ab? Nein!","tags":["crude","sitting"]}
 {"id":"whereabouts.fear.refuse.00270","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Nein! Wenn du darauf bestehst, schrei ich, bis uns einer hören muss!","tags":["threat"]}
 {"id":"whereabouts.fear.refuse.00271","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Leg den Stift weg, oder ich ruf um Hilfe! Kein Wort kriegst du!","tags":["threat"]}
 {"id":"whereabouts.fear.refuse.00272","occasion":"whereabouts","feeling":"fear","stance":"refuse","text":"Ich mach einen Lärm wie am Jüngsten Tag, wenn du mich noch mal so erschreckst!","tags":["threat"]}
@@ -1438,7 +1438,7 @@
 {"id":"whereabouts.fear.deflect.00271","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Warum lachst du bei der Uhrzeit so? Herrgott, was soll das heißen?","tags":["laugh","religious"]}
 {"id":"whereabouts.fear.deflect.00272","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Beim Herrn, sag mir erst, wer dich hierher gewiesen hat!","tags":["religious"]}
 {"id":"whereabouts.fear.deflect.00273","occasion":"whereabouts","feeling":"fear","stance":"deflect","text":"Kannst du beim Kreuz schwören, dass du auf dem Weg nie nach meinem Namen gefragt hast?","tags":["religious"]}
-{"id":"whereabouts.fear.feign.00214","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"{Zeit} … verflucht, jetzt lass den Zeiger mal stehen, ich seh ihn kaum!","temperament":["hard"],"tags":["occult"]}
+{"id":"whereabouts.fear.feign.00214","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"{Zeit} … Verdammt, kannst du den Zeiger mal festhalten? Ich seh ihn kaum!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.feign.00215","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"So dicht an meinem Gesicht fällt mir nur noch ein, wie ich um Luft ring! Zurück mit dir!","temperament":["hard"]}
 {"id":"whereabouts.fear.feign.00216","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"Ich hab Schiss, dass ich nicht mal den Weg hierher noch zusammenkrieg!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.feign.00217","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"Mir ist schwarz vor Augen und du willst die ganze Strecke hören!","temperament":["hard"]}
@@ -1803,7 +1803,7 @@
 {"id":"whereabouts.fear.evade.00296","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"{Zeit}? Warte! Hat’s geklopft oder war ich das selber?","tags":["child"]}
 {"id":"whereabouts.fear.evade.00297","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wer betet für mich, wenn ich nicht dran denk?","tags":["child","religious"]}
 {"id":"whereabouts.fear.evade.00298","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Guck unter den Tisch, bitte. Weiter hinten!","tags":["child"]}
-{"id":"whereabouts.fear.evade.00299","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Mir knicken die alten Beine ein. Wo komm ich hier am schnellsten zu einem Stuhl?","tags":["old"]}
+{"id":"whereabouts.fear.evade.00299","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Mir knicken die alten Beine ein. Wo komm ich hier am schnellsten zu einem Stuhl?","tags":["old","sitting"]}
 {"id":"whereabouts.fear.evade.00300","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"{Zeit} denn schon? Mir wird ja jedes Jahr bänger, wenn mir die Uhr so davonläuft!","tags":["old"]}
 {"id":"whereabouts.fear.evade.00301","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Ruhig, alter Kopf. Was macht man, wenn die Augen solche Ringe sehen?","tags":["old"]}
 {"id":"whereabouts.fear.evade.00302","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Mit dem Alter wird man … O weh, der Stock rutscht mir weg!","tags":["old"]}
@@ -1818,7 +1818,7 @@
 {"id":"whereabouts.fear.evade.00311","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Wenn du mir noch näher kommst, hörst du mein Herz. Willst du’s hören?","tags":["flirt"]}
 {"id":"whereabouts.fear.evade.00312","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Mein Mund zittert. Wäre mir lieb, wenn du ihm den Kuss trotzdem zutraust.","tags":["flirt"]}
 {"id":"whereabouts.fear.evade.00313","occasion":"whereabouts","feeling":"fear","stance":"evade","text":"Die Uhr tickt so laut! Flüsterst du mir was Nettes zu?","tags":["flirt"]}
-{"id":"whereabouts.fear.feign.00274","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"Wo denn bloß? Ich krieg’s ums Verrecken nicht hin, guck weg!","temperament":["hard"]}
+{"id":"whereabouts.fear.feign.00274","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"Wo denn bloß? Ich krieg’s ums Verrecken nicht hin, guck weg!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.fear.feign.00275","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"{Zeit}? Mir fehlt die Stunde, sag ich! Wie kommt’s, dass ich da nichts mehr weiß?","temperament":["hard"]}
 {"id":"whereabouts.fear.feign.00276","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"Muss ich mich jetzt auf die Stunde besinnen? Wenn das Herz so klopft, bring ich doch alles durcheinander.","temperament":["soft"]}
 {"id":"whereabouts.fear.feign.00277","occasion":"whereabouts","feeling":"fear","stance":"feign","text":"Mir fällt’s nicht ein. Hältst du die Hand bitte still? Ich zuck sonst immer so zusammen.","temperament":["soft"]}

@@ -26,7 +26,7 @@
 {"id":"greeting.grief.any.00031","occasion":"greeting","feeling":"grief","stance":"*","text":"Meinst du, man kann so viel schlucken, dass man am Ende doch noch satt wird?"}
 {"id":"greeting.grief.any.00032","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich hab für dich offen gelassen. Wenn der Riegel so einschnappt, ist das alles so endgültig."}
 {"id":"greeting.grief.any.00033","occasion":"greeting","feeling":"grief","stance":"*","text":"Dich hab ich mir ganz anders vorgestellt. Mit einem Beutel, wo man das Traurige reintut.","tags":["child","money"]}
-{"id":"greeting.grief.any.00034","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich nehme an, man sieht mir an, weshalb ich das Lächeln weglasse.","temperament":["cold"]}
+{"id":"greeting.grief.any.00034","occasion":"greeting","feeling":"grief","stance":"*","text":"Du wirst verstehen, weshalb du heute ohne mein übliches Lächeln auskommen musst.","temperament":["cold"]}
 {"id":"greeting.grief.any.00035","occasion":"greeting","feeling":"grief","stance":"*","text":"Eine Weile lang hätt ich für nichts aufgemacht. Heute ging’s wieder."}
 {"id":"greeting.grief.any.00036","occasion":"greeting","feeling":"grief","stance":"*","text":"„{Opfer}“. Jetzt nimmst du auch schon beim Grüßen den Hut so vor den Bauch.","victimKind":["human"]}
 {"id":"greeting.grief.any.00037","occasion":"greeting","feeling":"grief","stance":"*","text":"Kannst du mir einfach „{Opfer}“ zeigen und ich nick bloß? Beim Sprechen geht die ganze schöne Fassung hin.","temperament":["soft"],"victimKind":["human"]}
@@ -453,7 +453,7 @@
 {"id":"greeting.grief.any.00458","occasion":"greeting","feeling":"grief","stance":"*","text":"Wegen ihr, ja. Darf ich mir erst die Nase putzen?","temperament":["soft"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"greeting.grief.any.00459","occasion":"greeting","feeling":"grief","stance":"*","text":"Sei willkommen. Sag ruhig „{Opfer}“, ich versuch’s auszuhalten.","temperament":["soft"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"greeting.grief.any.00460","occasion":"greeting","feeling":"grief","stance":"*","text":"Guten Tag. Für Höflichkeiten ihr gegenüber ist es zu spät.","temperament":["cold"],"victimKind":["animal"],"victimForm":["f"]}
-{"id":"greeting.grief.any.00461","occasion":"greeting","feeling":"grief","stance":"*","text":"Solang wir über sie sprechen, möchte ich sitzen. Nimm dir auch einen Stuhl.","temperament":["cold"],"victimKind":["animal"],"victimForm":["f"]}
+{"id":"greeting.grief.any.00461","occasion":"greeting","feeling":"grief","stance":"*","text":"Solang wir über sie sprechen, möchte ich sitzen. Nimm dir auch einen Stuhl.","temperament":["cold"],"victimKind":["animal"],"victimForm":["f"],"tags":["sitting"]}
 {"id":"greeting.grief.any.00462","occasion":"greeting","feeling":"grief","stance":"*","text":"Wie nett du schaust. Würdest du das auch, wenn du ihretwegen so aussähst wie ich?","temperament":["sly"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"greeting.grief.any.00463","occasion":"greeting","feeling":"grief","stance":"*","text":"Wir reden am besten gleich von ihr. Zuwarten macht’s bloß teurer an Taschentüchern.","temperament":["sly"],"victimKind":["animal"],"victimForm":["f"]}
 {"id":"greeting.grief.any.00464","occasion":"greeting","feeling":"grief","stance":"*","text":"Leise, sie weint noch in den Ecken.","temperament":["mad"],"victimKind":["animal"],"victimForm":["f"],"tags":["occult"]}
@@ -476,7 +476,7 @@
 {"id":"greeting.grief.any.00481","occasion":"greeting","feeling":"grief","stance":"*","text":"Gut, dass du ein Tuch hast. Sei so gut und lass den Namen weg, wenn wir von ihm sprechen.","temperament":["cold"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"greeting.grief.any.00482","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich hätte dir so gern was vorgesetzt. Aber es schmeckt mir selbst nichts mehr, seit es tot ist.","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"greeting.grief.any.00483","occasion":"greeting","feeling":"grief","stance":"*","text":"Schade, ich hätt dich lieber begrüßt, als es noch lebte.","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"]}
-{"id":"greeting.grief.any.00484","occasion":"greeting","feeling":"grief","stance":"*","text":"Im Ofen klagt das tote Tier. Wo soll ich dich hinsetzen, dass du’s nicht hörst?","temperament":["mad"],"victimKind":["animal"],"victimForm":["n"],"tags":["occult"]}
+{"id":"greeting.grief.any.00484","occasion":"greeting","feeling":"grief","stance":"*","text":"Im Ofen klagt das tote Tier. Wo soll ich dich hinsetzen, dass du’s nicht hörst?","temperament":["mad"],"victimKind":["animal"],"victimForm":["n"],"tags":["sitting","occult"]}
 {"id":"greeting.grief.any.00485","occasion":"greeting","feeling":"grief","stance":"*","text":"Du kommst, wie’s der Mond gesagt hat. Es findet den Weg aus dem Dunkel nicht allein.","temperament":["mad"],"victimKind":["animal"],"victimForm":["n"],"tags":["occult"]}
 {"id":"greeting.grief.any.00486","occasion":"greeting","feeling":"grief","stance":"*","text":"Wisch dir die Füße ab. Für sie hätt ich das nie verlangt.","temperament":["hard"],"victimKind":["animal"],"victimForm":["pl"]}
 {"id":"greeting.grief.any.00487","occasion":"greeting","feeling":"grief","stance":"*","text":"Ja, die Tiere. Mir schwillt der Hals zu, wenn ich an sie denk.","temperament":["hard"],"victimKind":["animal"],"victimForm":["pl"]}
@@ -538,7 +538,7 @@
 {"id":"greeting.grief.any.00543","occasion":"greeting","feeling":"grief","stance":"*","text":"Vielleicht fragst du später nach ihm. So, wie mir die Nase läuft, hörst du sonst nichts weiter.","temperament":["sly"],"victimKind":["object"],"victimForm":["n"]}
 {"id":"greeting.grief.any.00544","occasion":"greeting","feeling":"grief","stance":"*","text":"Es fehlt uns beiden, dem Haus und mir. Hörst du, wie’s am Riegel schluchzt?","temperament":["mad"],"victimKind":["object"],"victimForm":["n"],"tags":["occult"]}
 {"id":"greeting.grief.any.00545","occasion":"greeting","feeling":"grief","stance":"*","text":"Tritt leise ein. Ich hab’s grad wieder geträumt, ein Stück ist noch da.","temperament":["mad"],"victimKind":["object"],"victimForm":["n"],"tags":["occult"]}
-{"id":"greeting.grief.any.00546","occasion":"greeting","feeling":"grief","stance":"*","text":"Etwas Anstand, {Anrede}! Sie sind mehr als der Mist, für den man sie hält.","temperament":["hard"],"victimKind":["object"],"victimForm":["pl"]}
+{"id":"greeting.grief.any.00546","occasion":"greeting","feeling":"grief","stance":"*","text":"Lasst mir das bisschen Trauer. Sie waren mehr als der Mist, für den man sie hält.","temperament":["hard"],"victimKind":["object"],"victimForm":["pl"],"tags":["crude"]}
 {"id":"greeting.grief.any.00547","occasion":"greeting","feeling":"grief","stance":"*","text":"Fang nicht gleich an, sie zu zählen. Das tut am meisten weh.","temperament":["hard"],"victimKind":["object"],"victimForm":["pl"]}
 {"id":"greeting.grief.any.00548","occasion":"greeting","feeling":"grief","stance":"*","text":"Könntest du zu {Besitzer} sagen, dass du alle suchst? Sie haben doch zusammengehört.","temperament":["soft"],"victimKind":["object"],"victimForm":["pl"]}
 {"id":"greeting.grief.any.00549","occasion":"greeting","feeling":"grief","stance":"*","text":"Sag mir nur das eine, vermisst sie noch jemand so wie ich?","temperament":["soft"],"victimKind":["object"],"victimForm":["pl"]}
@@ -569,7 +569,7 @@
 {"id":"greeting.grief.any.00574","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich hab für alles einen Trost gewusst, bis mir das Haar weiß wurde. Für {Besitzer} wüsst ich heut keinen.","victimKind":["object"],"tags":["old"]}
 {"id":"greeting.grief.any.00575","occasion":"greeting","feeling":"grief","stance":"*","text":"Gut, dass noch wer kommt. So alt wird man ja nicht, dass einem das nichts mehr tut.","victimKind":["object"],"tags":["old"]}
 {"id":"greeting.grief.any.00576","occasion":"greeting","feeling":"grief","stance":"*","text":"Kein Schwein begreift, wie sie mir leidtut. Grüß dich auch.","temperament":["hard"],"victimKind":["place"],"victimForm":["f"]}
-{"id":"greeting.grief.any.00577","occasion":"greeting","feeling":"grief","stance":"*","text":"Hut runter. Sie hat’s verdient, verflucht noch mal.","temperament":["hard"],"victimKind":["place"],"victimForm":["f"],"tags":["occult"]}
+{"id":"greeting.grief.any.00577","occasion":"greeting","feeling":"grief","stance":"*","text":"Hut runter. Sie hat’s verdient, verflucht noch mal.","temperament":["hard"],"victimKind":["place"],"victimForm":["f"],"tags":["crude"]}
 {"id":"greeting.grief.any.00578","occasion":"greeting","feeling":"grief","stance":"*","text":"Ich möchte, du hättest sie an einem schöneren Tag kennengelernt. Grüß dich.","temperament":["soft"],"victimKind":["place"],"victimForm":["f"]}
 {"id":"greeting.grief.any.00579","occasion":"greeting","feeling":"grief","stance":"*","text":"Bei ihrem Namen krieg ich rote Augen, {Anrede}. Du weißt ja jetzt, weshalb.","temperament":["soft"],"victimKind":["place"],"victimForm":["f"]}
 {"id":"greeting.grief.any.00580","occasion":"greeting","feeling":"grief","stance":"*","text":"Sie war mir immer ein Grund, hierzubleiben. Tritt bitte näher.","temperament":["cold"],"victimKind":["place"],"victimForm":["f"]}
@@ -637,7 +637,7 @@
 {"id":"greeting.grief.any.00642","occasion":"greeting","feeling":"grief","stance":"*","text":"Dir hätt ich lieber zugezwinkert als zugeweint.","tags":["flirt"]}
 {"id":"greeting.grief.any.00643","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, selbst durch den Tränenschleier bist du schön.","tags":["flirt"]}
 {"id":"greeting.grief.any.00644","occasion":"greeting","feeling":"grief","stance":"*","text":"Mein Herz ist heut wund. Willst du’s küssen?","tags":["flirt"]}
-{"id":"greeting.grief.any.00645","occasion":"greeting","feeling":"grief","stance":"*","text":"So schöne Augen und ich bring kein Lächeln fertig.","tags":["flirt"]}
+{"id":"greeting.grief.any.00645","occasion":"greeting","feeling":"grief","stance":"*","text":"Ach, die guten Augen. Lass mich die Tür noch mal aufmachen, vielleicht bring ich dann den Mund zum Lächeln.","tags":["flirt"]}
 {"id":"greeting.grief.any.00646","occasion":"greeting","feeling":"grief","stance":"*","text":"Gib mir bitte den Arm für den Weg bis zur Tür. Wir können’s ja nennen wie früher, einen Spaziergang zu zweit.","tags":["flirt"]}
 {"id":"greeting.grief.any.00647","occasion":"greeting","feeling":"grief","stance":"*","text":"Und ich hab extra für dich die Augen trocken getupft. Vergebens.","tags":["flirt"]}
 {"id":"greeting.grief.any.00648","occasion":"greeting","feeling":"grief","stance":"*","text":"Mit dir tanzen, ja. An jedem andern Tag.","tags":["flirt"]}

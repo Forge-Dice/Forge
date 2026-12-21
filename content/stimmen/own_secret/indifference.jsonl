@@ -13,7 +13,7 @@
 {"id":"own_secret.indifference.truth.00013","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ich hab bis eben gedacht, ich wär über den Punkt hinaus, wo einer das noch wissen will. Ist so, wie du sagst."}
 {"id":"own_secret.indifference.truth.00014","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Du hast’s rausgekriegt. Wer’s mir vor dem ersten Tee gesagt hätte, dem hätt ich auch gleich recht gegeben.","tags":["food"]}
 {"id":"own_secret.indifference.truth.00015","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Hab’s verschwiegen, ja. Ehrlich gesagt, die Mühe vom Reden wollt ich mir sparen."}
-{"id":"own_secret.indifference.truth.00016","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Darf ich das im Sitzen zugeben oder muss man dafür den Hintern heben? Ja, stimmt.","tags":["sitting"]}
+{"id":"own_secret.indifference.truth.00016","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Darf ich das im Sitzen zugeben oder muss man dafür den Hintern heben? Ja, stimmt.","tags":["crude","sitting"]}
 {"id":"own_secret.indifference.truth.00017","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ich könnt dir auf der Stelle das Gegenteil sagen, aber dann fing das ganze Gespräch von vorne an. Richtig."}
 {"id":"own_secret.indifference.truth.00018","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Du kannst das gern für dich behalten, du kannst es auch jedem aus dem Fenster nachrufen. Es ist wahr."}
 {"id":"own_secret.indifference.truth.00019","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Wahr, {Anrede}. Wenn das für dich viel bedeutet, trinken wir drauf. Wenn nicht, trinken wir einfach so.","tags":["drink"]}
@@ -58,7 +58,7 @@
 {"id":"own_secret.indifference.lie.00018","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Was du da sagst, ist von A bis Z verkehrt. Mach mir mal ein bisschen Platz, ich steh schon den ganzen Tag.","tags":["sitting"]}
 {"id":"own_secret.indifference.lie.00019","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Hätte ich so eine Heimlichkeit, würd ich wohl ab und an dran denken. Mir fällt aber nicht mal beim Nichtstun was ein."}
 {"id":"own_secret.indifference.lie.00020","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Darf ich das mit einem müden Nein erledigen? Daran ist nichts wahr und nichts zu berichtigen."}
-{"id":"own_secret.indifference.lie.00021","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Wenn ich was zu verstecken hab, dann wenigstens was Ordentliches. Das ist Mist.","temperament":["hard"]}
+{"id":"own_secret.indifference.lie.00021","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Wenn ich was zu verstecken hab, dann wenigstens was Ordentliches. Das ist Mist.","temperament":["hard"],"tags":["crude"]}
 {"id":"own_secret.indifference.lie.00022","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Scheiß auf die Lüge. Ich dreh mich noch mal um.","temperament":["hard"],"tags":["crude"]}
 {"id":"own_secret.indifference.lie.00023","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Da täuschst du dich, fürcht ich. Nicht, dass du dir jetzt noch mal deswegen die Schuhe schmutzig machst.","temperament":["soft"]}
 {"id":"own_secret.indifference.lie.00024","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Ich verheimliche dir nichts, wie sollte ich auch? Mir rutscht ja doch immer alles raus.","temperament":["soft"]}
@@ -73,7 +73,7 @@
 {"id":"own_secret.indifference.lie.00033","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Ich hab vieles für mich behalten, wenn der Tag lang war. Das gehört nicht dazu, {Anrede}. Bin schon halb eingeschlafen.","tags":["old"]}
 {"id":"own_secret.indifference.lie.00034","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Eine Lüge, älter als ich, und wie alt ich bin, weiß ich selber nicht mehr.","tags":["old"]}
 {"id":"own_secret.indifference.lie.00035","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Lauter falsches Zeugnis, hieß das früher. Die Kirchenbank ist auch nicht härter davon geworden.","tags":["religious"]}
-{"id":"own_secret.indifference.lie.00036","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Kein echtes Geheimnis, {Anrede}. Der Wirt schenkt auch nicht immer das Echte aus, und stört’s wen?","tags":["drink"]}
+{"id":"own_secret.indifference.lie.00036","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Kein echtes Geheimnis, {Anrede}. Man schenkt uns ja auch nicht immer das Echte aus, und stört’s wen?","tags":["drink"]}
 {"id":"own_secret.indifference.lie.00037","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Mich reißt eine Lüge von der Sorte nicht vom Topf.","tags":["crude"]}
 {"id":"own_secret.indifference.lie.00038","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Seit man die Zeitung zum Einwickeln nimmt, hat man täglich solche Unwahrheiten im Haus. Du kannst sie zum Anzünden lassen.","tags":["gossip"]}
 {"id":"own_secret.indifference.lie.00039","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Da ist nichts drunter, {Anrede}, nicht mal ein kleines Geheimnis. Bloß Torfstaub.","tags":["moor"]}
@@ -116,7 +116,7 @@
 {"id":"own_secret.indifference.evade.00036","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Die sagen das eine und das andere über die Schürzen da drüben. Hauptsache, die Bänder sind lang genug.","tags":["gossip"]}
 {"id":"own_secret.indifference.evade.00037","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Was mich angeht, {Anrede}, ich könnt genauso gut mit dem Spaten im Moor stehen. Hier wird man wenigstens von unten nicht nass.","tags":["moor"]}
 {"id":"own_secret.indifference.evade.00038","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Du, ich glaub, du kannst mir auch gern einen Kuss geben, wenn dir das Reden zu anstrengend wird. Mir wär’s recht.","tags":["flirt"]}
-{"id":"own_secret.indifference.evade.00039","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Die Krüge stehen links, rechts stehen sie auch. Nimm dir was, der Wirt schreibt den falschen Namen an.","tags":["drink"]}
+{"id":"own_secret.indifference.evade.00039","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Die Krüge stehen links, rechts stehen sie auch. Nimm dir was, mit dem Anschreiben nehmen sie’s hier nicht so genau.","tags":["drink"]}
 {"id":"own_secret.indifference.evade.00040","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ach, bis zum nächsten Sonntag fällt mir wieder ein, warum ich mir die Predigt von draußen anhören wollte.","tags":["religious"]}
 {"id":"own_secret.indifference.refuse.00001","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Wozu? Ist mein Kram."}
 {"id":"own_secret.indifference.refuse.00002","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Kein Interesse, das auszubreiten."}
@@ -125,7 +125,7 @@
 {"id":"own_secret.indifference.refuse.00005","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Nicht mal im Vorbeigehen, {Anrede}."}
 {"id":"own_secret.indifference.refuse.00006","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Schade um den Atem. Nein."}
 {"id":"own_secret.indifference.refuse.00007","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Zu viel Arbeit am Stück."}
-{"id":"own_secret.indifference.refuse.00008","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Zum Reden kriegst du mich nicht von der Bank."}
+{"id":"own_secret.indifference.refuse.00008","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Zum Reden kriegst du mich nicht von der Bank.","tags":["sitting"]}
 {"id":"own_secret.indifference.refuse.00009","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Wart meinetwegen an der Wand da. Ich red nicht."}
 {"id":"own_secret.indifference.refuse.00010","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Schreib „mag nicht“, meinetwegen."}
 {"id":"own_secret.indifference.refuse.00011","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Ich werd dir’s nicht sagen, ist gar keine richtige Geschichte dabei."}
@@ -239,7 +239,7 @@
 {"id":"own_secret.indifference.feign.00039","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Wer hat da wieder den Kopf voller Scheiße? Ich? Hätt ich gar nicht gemerkt.","tags":["crude"]}
 {"id":"own_secret.indifference.feign.00040","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Hab ich gerade genickt? Macht mein Kopf immer, wenn du von mir sprichst. Ich weiß nie, um was es geht."}
 {"id":"own_secret.indifference.truth.00041","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ja. Sonst noch?"}
-{"id":"own_secret.indifference.truth.00042","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Richtig. Ich bleib trotzdem sitzen.","temperament":["cold"]}
+{"id":"own_secret.indifference.truth.00042","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Richtig. Ich bleib trotzdem sitzen.","temperament":["cold"],"tags":["sitting"]}
 {"id":"own_secret.indifference.truth.00043","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"So ungefähr. Genauer braucht’s keiner."}
 {"id":"own_secret.indifference.truth.00044","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ja, und wenn schon!","temperament":["hard"]}
 {"id":"own_secret.indifference.truth.00045","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Das war das Geheimnis. Hm."}
@@ -343,7 +343,7 @@
 {"id":"own_secret.indifference.lie.00088","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Vom Moor kommt viel Unfug. Auch der.","tags":["moor"]}
 {"id":"own_secret.indifference.lie.00089","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Bei mir war so was nie, {Anrede}. Frag ruhig weiter.","temperament":["soft"]}
 {"id":"own_secret.indifference.lie.00090","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Ich flunkere nie. Darf ich mir was zu tun suchen?","tags":["child"]}
-{"id":"own_secret.indifference.lie.00091","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Stimmt halt nicht. Soll ich dafür aufstehen?"}
+{"id":"own_secret.indifference.lie.00091","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Stimmt halt nicht. Soll ich dafür aufstehen?","tags":["sitting"]}
 {"id":"own_secret.indifference.lie.00092","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Hab immer alles erzählt. Zehnmal, wenn’s sein muss.","tags":["old"]}
 {"id":"own_secret.indifference.lie.00093","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Über das Geflunker wird mein Bier noch warm.","tags":["drink"]}
 {"id":"own_secret.indifference.lie.00094","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Die Lüge ist alt. Die Wahrheit langweilig. Nein.","temperament":["sly"]}
@@ -395,8 +395,8 @@
 {"id":"own_secret.indifference.evade.00085","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Dein Hut wirft einen ordentlichen Kreis.","temperament":["cold"]}
 {"id":"own_secret.indifference.evade.00086","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wie kriegst du die Gräten raus?","tags":["food"]}
 {"id":"own_secret.indifference.evade.00087","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Zieh doch die Uhr mal auf."}
-{"id":"own_secret.indifference.evade.00088","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ich hab da noch einen Stiefel zu wichsen.","temperament":["hard"]}
-{"id":"own_secret.indifference.evade.00089","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Weichere Stühle gab’s auch mal.","tags":["old"]}
+{"id":"own_secret.indifference.evade.00088","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ich hab noch einen Stiefel zu putzen. Mit dem andern hab ich den ganzen Vormittag verbracht.","temperament":["hard"]}
+{"id":"own_secret.indifference.evade.00089","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Weichere Stühle gab’s auch mal.","tags":["old","sitting"]}
 {"id":"own_secret.indifference.evade.00090","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wie spät wär’s jetzt in London?","temperament":["sly"]}
 {"id":"own_secret.indifference.evade.00091","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Nun läutet’s wieder. Wie immer.","tags":["religious"]}
 {"id":"own_secret.indifference.evade.00092","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Darf ich das Wollknäuel haben?","temperament":["soft"]}
@@ -466,7 +466,7 @@
 {"id":"own_secret.indifference.deflect.00046","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Du bist mit Petzen dran.","tags":["child"]}
 {"id":"own_secret.indifference.deflect.00047","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Frag {Verdaechtiger} nach Klatsch. Mir zu fad.","tags":["gossip"]}
 {"id":"own_secret.indifference.deflect.00048","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Iss du erst mal deine Suppe aus.","tags":["food"]}
-{"id":"own_secret.indifference.deflect.00049","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Würdest du deshalb aufstehen?"}
+{"id":"own_secret.indifference.deflect.00049","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Würdest du deshalb aufstehen?","tags":["sitting"]}
 {"id":"own_secret.indifference.deflect.00050","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Gib mir eins von deinen Geheimnissen. Oder lass es.","temperament":["sly"]}
 {"id":"own_secret.indifference.deflect.00051","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Über {Verdaechtiger} weißt du bestimmt mehr."}
 {"id":"own_secret.indifference.deflect.00052","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Dein Gewissen schläft auch ganz gut?"}
@@ -510,7 +510,7 @@
 {"id":"own_secret.indifference.deflect.00090","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Kannst du beim Essen schweigen? Ich schon.","tags":["food"]}
 {"id":"own_secret.indifference.deflect.00091","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"{Verdaechtiger} dürfte empfänglicher für Geheimniskrämerei sein."}
 {"id":"own_secret.indifference.deflect.00092","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Wie wär’s, du petzt einmal über dich selber?","temperament":["sly"]}
-{"id":"own_secret.indifference.deflect.00093","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Bei {Verdaechtiger} kannst du sitzen, bis du grau wirst.","tags":["old"]}
+{"id":"own_secret.indifference.deflect.00093","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Bei {Verdaechtiger} kannst du sitzen, bis du grau wirst.","tags":["old","sitting"]}
 {"id":"own_secret.indifference.deflect.00094","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Wie lange kannst du noch bohren? Ich döse ein.","temperament":["hard"]}
 {"id":"own_secret.indifference.deflect.00095","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Was meinst du, was {Verdaechtiger} meint? Ist mir auch gleich."}
 {"id":"own_secret.indifference.feign.00041","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Worauf spielst du jetzt an?"}
@@ -673,9 +673,9 @@
 {"id":"own_secret.indifference.lie.00143","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Nein, aber wegen mir musst du jetzt nicht wieder ganz von vorn anfangen.","temperament":["soft"]}
 {"id":"own_secret.indifference.lie.00144","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Erfunden. Die letzte Geschichte fand ich auch schon blöd.","tags":["child"]}
 {"id":"own_secret.indifference.lie.00145","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Meine Hände sind so sauber, wie ich sie heut früh gewaschen hab. Sonst noch was?","temperament":["sly"]}
-{"id":"own_secret.indifference.lie.00146","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Nichts dran. Kannst dich beim Warten auf ein Ja ruhig setzen.","tags":["old","sitting"]}
+{"id":"own_secret.indifference.lie.00146","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Nichts dran. Kannst dich beim Warten auf ein Ja ruhig setzen, ich bin vorher schon im Grab.","tags":["old","sitting"]}
 {"id":"own_secret.indifference.lie.00147","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Keine von den Geschichten stimmt. Die mit den Enten fehlt dir noch, glaub ich.","tags":["gossip"]}
-{"id":"own_secret.indifference.lie.00148","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Glatte Lüge, aber deswegen aufstehen? Es sitzt sich grad so gut."}
+{"id":"own_secret.indifference.lie.00148","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Glatte Lüge, aber deswegen aufstehen? Es sitzt sich grad so gut.","tags":["sitting"]}
 {"id":"own_secret.indifference.lie.00149","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Ich verberge allenfalls, wie gleich mir dein Urteil ist.","temperament":["cold"]}
 {"id":"own_secret.indifference.lie.00150","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Das mit mir kannst du wieder wegputzen. Taugt nicht mal für die Ecke aufm Blatt."}
 {"id":"own_secret.indifference.evade.00096","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Hörst du’s plätschern? Irgendwo braucht der Eimer einen neuen Boden."}
@@ -711,11 +711,11 @@
 {"id":"own_secret.indifference.evade.00126","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Die Wäsche trocknet heute weder besser noch schlechter als gestern."}
 {"id":"own_secret.indifference.evade.00127","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Deine Manschetten scheinen mir bemerkenswert gewöhnlich.","temperament":["cold"]}
 {"id":"own_secret.indifference.evade.00128","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Die Tratscherinnen wollen besseres Wetter. Ich komm mit dem ganz gut aus.","tags":["gossip"]}
-{"id":"own_secret.indifference.evade.00129","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Sag mal, gibt’s die kleinen Gurken noch im Fass?"}
+{"id":"own_secret.indifference.evade.00129","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Sag mal, gibt’s die kleinen Gurken noch im Fass?","tags":["food"]}
 {"id":"own_secret.indifference.evade.00130","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Kann man das Wasser kalt brauchen? Warmmachen dauert doch immer so lang.","temperament":["soft"]}
 {"id":"own_secret.indifference.evade.00131","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ich hab heut schon zweimal zugesehen, wie der Käfer den gleichen Weg geht.","tags":["child"]}
 {"id":"own_secret.indifference.evade.00132","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Kleb dir den Zettel doch mit Spucke an, wenn keiner Leim hat.","temperament":["hard"]}
-{"id":"own_secret.indifference.evade.00133","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wir haben noch Platz für ein weiteres Glas, falls dich das interessiert.","temperament":["cold"]}
+{"id":"own_secret.indifference.evade.00133","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wir haben noch Platz für ein weiteres Glas, falls dich das interessiert.","temperament":["cold"],"tags":["drink"]}
 {"id":"own_secret.indifference.evade.00134","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Der Bock hat sich andersrum gestellt. Ob’s was nützt?"}
 {"id":"own_secret.indifference.evade.00135","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Seit man das Pfeifen vom Zug nicht mehr hat, pfeif ich mir abends selber was.","tags":["old"]}
 {"id":"own_secret.indifference.evade.00136","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Du könntest dir die Stiefel auch im Gehen putzen. Immer am Gras lang.","temperament":["sly"]}
@@ -778,7 +778,7 @@
 {"id":"own_secret.indifference.refuse.00138","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Mir ist zu schade um die kurze Zeit vorm Dösen.","tags":["old"]}
 {"id":"own_secret.indifference.refuse.00139","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Das ist mir keinen Schluck kalten Tee wert.","tags":["food"]}
 {"id":"own_secret.indifference.refuse.00140","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Ich werd dich nicht damit aufhalten, {Anrede}.","temperament":["soft"]}
-{"id":"own_secret.indifference.refuse.00141","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Reden macht durstig. Kein Bedarf.","temperament":["hard"]}
+{"id":"own_secret.indifference.refuse.00141","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Reden macht durstig. Kein Bedarf.","temperament":["hard"],"tags":["drink"]}
 {"id":"own_secret.indifference.refuse.00142","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Alles andere ist mir jetzt lieber. Auch nix."}
 {"id":"own_secret.indifference.refuse.00143","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Bin ich dran? Ich setz aus.","tags":["child"]}
 {"id":"own_secret.indifference.refuse.00144","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Ich lass die Katze für mich schweigen.","temperament":["sly"]}
@@ -940,7 +940,7 @@
 {"id":"own_secret.indifference.truth.00190","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Du hast deine Wahrheit. Ich hab Hunger.","temperament":["sly"]}
 {"id":"own_secret.indifference.truth.00191","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Der Wind hat recht gehabt.","temperament":["mad"]}
 {"id":"own_secret.indifference.truth.00192","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Wahr genug für einen Regentag.","temperament":["mad"]}
-{"id":"own_secret.indifference.truth.00193","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ich bekenn’s. Der Stuhl auch.","temperament":["mad"]}
+{"id":"own_secret.indifference.truth.00193","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ich bekenn’s. Der Stuhl auch.","temperament":["mad"],"tags":["occult"]}
 {"id":"own_secret.indifference.truth.00194","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Du hast es meinem Schlaf entnommen. Stimmt.","temperament":["mad"]}
 {"id":"own_secret.indifference.truth.00195","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"So stand’s im Dunst.","temperament":["mad"]}
 {"id":"own_secret.indifference.truth.00196","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Alles wahr, alles grau.","temperament":["mad"]}
@@ -1031,7 +1031,7 @@
 {"id":"own_secret.indifference.evade.00161","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wo soll der Löffel hin?","temperament":["soft"]}
 {"id":"own_secret.indifference.evade.00162","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Magst du das Spülwasser wechseln?","temperament":["soft"]}
 {"id":"own_secret.indifference.evade.00163","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Das Feuer muss durchziehen.","temperament":["soft"]}
-{"id":"own_secret.indifference.evade.00164","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Schenk ich dir noch ein?","temperament":["soft"]}
+{"id":"own_secret.indifference.evade.00164","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Schenk ich dir noch ein?","temperament":["soft"],"tags":["drink"]}
 {"id":"own_secret.indifference.evade.00165","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Darf ich da weitermachen?","temperament":["soft"]}
 {"id":"own_secret.indifference.evade.00166","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ach, mein Garn ist aus.","temperament":["soft"]}
 {"id":"own_secret.indifference.evade.00167","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Welchen Tee magst du?","temperament":["soft"],"tags":["food"]}
@@ -1292,7 +1292,7 @@
 {"id":"own_secret.indifference.truth.00242","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"So war’s, wenn du schon den Stift draußen hast.","temperament":["sly"]}
 {"id":"own_secret.indifference.truth.00243","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Du hast mein Geheimnis. Stell’s irgendwo ab.","temperament":["sly"]}
 {"id":"own_secret.indifference.truth.00244","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Stimmt. Bei Bedarf nick ich noch mal.","temperament":["sly"]}
-{"id":"own_secret.indifference.truth.00245","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ich geb das sogar im Sitzen zu.","temperament":["sly"]}
+{"id":"own_secret.indifference.truth.00245","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ich geb das sogar im Sitzen zu.","temperament":["sly"],"tags":["sitting"]}
 {"id":"own_secret.indifference.truth.00246","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Meinetwegen ja. Das reicht fürs Erste.","temperament":["sly"]}
 {"id":"own_secret.indifference.truth.00247","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Das ist wahr. Fürs Ausschmücken müsst ich erst wach werden.","temperament":["sly"]}
 {"id":"own_secret.indifference.truth.00248","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Du hast recht, spar dir den zweiten Anlauf.","temperament":["sly"]}
@@ -1316,7 +1316,7 @@
 {"id":"own_secret.indifference.truth.00266","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Es stimmt. Die Tanzkarte liegt da, wenn du auch was unterschreiben möchtest.","tags":["flirt"]}
 {"id":"own_secret.indifference.truth.00267","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ja, schon gut. Heb dir die süßen Worte auf, wenn wir mal beide mehr Zeit haben.","tags":["flirt"]}
 {"id":"own_secret.indifference.truth.00268","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Du hast mich, mein Glückwunsch. Jetzt zwinkerst du, damit wär die Sache auch schon abgemacht.","tags":["flirt"]}
-{"id":"own_secret.indifference.truth.00269","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ja, und einen Platz neben mir hast du trotzdem, falls du willst.","tags":["flirt"]}
+{"id":"own_secret.indifference.truth.00269","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Ja, und einen Platz neben mir hast du trotzdem, falls du willst.","tags":["flirt","sitting"]}
 {"id":"own_secret.indifference.truth.00270","occasion":"own_secret","feeling":"indifference","stance":"truth","text":"Die Sache stimmt. Das Lächeln dazu heb ich mir auf, bis wir allein sind.","tags":["flirt"]}
 {"id":"own_secret.indifference.lie.00211","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Humbug. Dreh mir den Tabak rüber.","temperament":["hard"]}
 {"id":"own_secret.indifference.lie.00212","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Ist ausgedacht. Nicht mal gut.","temperament":["hard"]}
@@ -1350,7 +1350,7 @@
 {"id":"own_secret.indifference.lie.00240","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Irrtum zu deinen Lasten. Weiter.","temperament":["cold"]}
 {"id":"own_secret.indifference.lie.00241","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Meine einzige Heimlichkeit ist der Mittagsschlaf.","temperament":["sly"]}
 {"id":"own_secret.indifference.lie.00242","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Ich tu immer alles öffentlich. Spart die Vorhänge.","temperament":["sly"]}
-{"id":"own_secret.indifference.lie.00243","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Nein, ich wäre dafür nicht aus dem Sessel gekommen.","temperament":["sly"]}
+{"id":"own_secret.indifference.lie.00243","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Nein, ich wäre dafür nicht aus dem Sessel gekommen.","temperament":["sly"],"tags":["sitting"]}
 {"id":"own_secret.indifference.lie.00244","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Ausgedacht, aber hübsch genug für den Winter.","temperament":["sly"]}
 {"id":"own_secret.indifference.lie.00245","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Unschuldig, falls ich dich richtig verstanden hab.","temperament":["sly"]}
 {"id":"own_secret.indifference.lie.00246","occasion":"own_secret","feeling":"indifference","stance":"lie","text":"Ich muss nicht lügen. Ich hab genug mit der Wahrheit zu tun.","temperament":["sly"]}
@@ -1384,10 +1384,10 @@
 {"id":"own_secret.indifference.evade.00214","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Gib mal den andern Deckel.","temperament":["hard"]}
 {"id":"own_secret.indifference.evade.00215","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Morgen wird’s wieder feucht, sag ich.","temperament":["hard"]}
 {"id":"own_secret.indifference.evade.00216","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wie viel Torf geht wohl auf den Karren?","temperament":["hard"],"tags":["moor"]}
-{"id":"own_secret.indifference.evade.00217","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Der Hocker ist mir zu niedrig.","temperament":["hard"]}
+{"id":"own_secret.indifference.evade.00217","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Der Hocker ist mir zu niedrig, auf den kommt heut bloß der Eimer.","temperament":["hard"],"tags":["sitting"]}
 {"id":"own_secret.indifference.evade.00218","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"So ein Bock braucht Auslauf.","temperament":["hard"]}
 {"id":"own_secret.indifference.evade.00219","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Jetzt könnt ich einen Hering essen.","temperament":["hard"],"tags":["food"]}
-{"id":"own_secret.indifference.evade.00220","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wie heißt der Fusel hier?","temperament":["hard"]}
+{"id":"own_secret.indifference.evade.00220","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wie heißt der Fusel hier?","temperament":["hard"],"tags":["drink"]}
 {"id":"own_secret.indifference.evade.00221","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Magst du deine Suppe heller?","temperament":["soft"],"tags":["food"]}
 {"id":"own_secret.indifference.evade.00222","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Hast du eigentlich mal Rosen gezogen?","temperament":["soft"]}
 {"id":"own_secret.indifference.evade.00223","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ich wollt noch das Fenster putzen.","temperament":["soft"]}
@@ -1436,7 +1436,7 @@
 {"id":"own_secret.indifference.evade.00266","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Einen Kuss zum Tee? Oder lieber Zucker?","tags":["flirt","food"]}
 {"id":"own_secret.indifference.evade.00267","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Kommst du morgen mit mir bis zur Mühle? Der Weg ist sonst so öde und der Müller wäre eifersüchtig.","tags":["flirt"]}
 {"id":"own_secret.indifference.evade.00268","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Lass uns beim Walzer einfach in der Ecke bleiben. Ich seh dich auch so gern an.","tags":["flirt"]}
-{"id":"own_secret.indifference.evade.00269","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Rosen sind mir zu teuer, nimm ein Lächeln.","tags":["flirt","money"]}
+{"id":"own_secret.indifference.evade.00269","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Rosen sind mir zu teuer, nimm ein Gänseblümchen. Oder zwei.","tags":["flirt","money"]}
 {"id":"own_secret.indifference.evade.00270","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Magst du Komplimente? Ich hab noch eins von früher.","tags":["flirt"]}
 {"id":"own_secret.indifference.refuse.00211","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Lass stecken. Ist meins.","temperament":["hard"]}
 {"id":"own_secret.indifference.refuse.00212","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Nicht mein Zeitvertreib.","temperament":["hard"]}
@@ -1476,7 +1476,7 @@
 {"id":"own_secret.indifference.refuse.00246","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Weiter zu den leichten Fragen.","temperament":["sly"]}
 {"id":"own_secret.indifference.refuse.00247","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Nein, lass uns die Sitzung verschlafen.","temperament":["sly"]}
 {"id":"own_secret.indifference.refuse.00248","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Darauf hab ich mir Schweigen zurechtgelegt.","temperament":["sly"]}
-{"id":"own_secret.indifference.refuse.00249","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Dafür nehm ich den Mund nicht erst vom Becher.","temperament":["sly"]}
+{"id":"own_secret.indifference.refuse.00249","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Dafür nehm ich den Mund nicht erst vom Krug.","temperament":["sly"],"tags":["drink"]}
 {"id":"own_secret.indifference.refuse.00250","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Nein. Wir wollen doch beide irgendwann nach Hause.","temperament":["sly"]}
 {"id":"own_secret.indifference.refuse.00251","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Psst. Der Mond schläft noch.","temperament":["mad"],"tags":["occult"]}
 {"id":"own_secret.indifference.refuse.00252","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Erst wenn der Wind sitzt.","temperament":["mad"],"tags":["occult"]}
@@ -1495,7 +1495,7 @@
 {"id":"own_secret.indifference.refuse.00265","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Ist mir zu blöd, das Maul aufzumachen.","tags":["crude"]}
 {"id":"own_secret.indifference.refuse.00266","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Kannst dir die Fragerei an den Arsch kleben.","tags":["crude"]}
 {"id":"own_secret.indifference.refuse.00267","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Fragst du weiter, mach ich die Tür zu. So einfach.","tags":["threat"]}
-{"id":"own_secret.indifference.refuse.00268","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Das nächste Mal stell ich den Stuhl raus, dann wartest du draußen.","tags":["threat"]}
+{"id":"own_secret.indifference.refuse.00268","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Das nächste Mal stell ich den Stuhl raus, dann wartest du draußen.","tags":["threat","sitting"]}
 {"id":"own_secret.indifference.refuse.00269","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Noch einmal und ich bestell die Rechnung auf deinen Namen.","tags":["threat"]}
 {"id":"own_secret.indifference.refuse.00270","occasion":"own_secret","feeling":"indifference","stance":"refuse","text":"Stell die Frage noch mal und ich häng dir die ganze Arbeit mit dem Holz auf.","tags":["threat"]}
 {"id":"own_secret.indifference.deflect.00211","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Hol dir bei {Verdaechtiger} die lange Fassung.","temperament":["hard"]}
@@ -1555,7 +1555,7 @@
 {"id":"own_secret.indifference.deflect.00265","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Bei {Verdaechtiger} erfährst du den Klatsch, bei mir das Wetter.","tags":["gossip"]}
 {"id":"own_secret.indifference.deflect.00266","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Was erzählen sich die andern von dir? Auch so was?","tags":["gossip"]}
 {"id":"own_secret.indifference.deflect.00267","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Lachst du sonst über deine Fragen? Ich gähne.","tags":["laugh"]}
-{"id":"own_secret.indifference.deflect.00268","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Frag {Verdaechtiger} nach ’nem besseren Witz. Der war zu leise.","tags":["laugh"]}
+{"id":"own_secret.indifference.deflect.00268","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Frag {Verdaechtiger} nach ’nem besseren Witz. Der war zu leise."}
 {"id":"own_secret.indifference.deflect.00269","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Befrag dein Gebetbuch. Meins ist zu.","tags":["religious"]}
 {"id":"own_secret.indifference.deflect.00270","occasion":"own_secret","feeling":"indifference","stance":"deflect","text":"Leg das deinem Pfarrer vor, meiner hat schon genug Arbeit.","tags":["religious"]}
 {"id":"own_secret.indifference.feign.00211","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Hörst du dich reden? Ich kaum.","temperament":["hard"]}
@@ -1595,7 +1595,7 @@
 {"id":"own_secret.indifference.feign.00245","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Was mir dazu fehlt, ist die ganze Geschichte.","temperament":["sly"]}
 {"id":"own_secret.indifference.feign.00246","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Ich kann mir denken, was du meinst. Oder auch nicht.","temperament":["sly"]}
 {"id":"own_secret.indifference.feign.00247","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Hast du eine Frage gestellt? Passiert mir oft.","temperament":["sly"]}
-{"id":"own_secret.indifference.feign.00248","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Muss ich zum Verstehen aufstehen?","temperament":["sly"]}
+{"id":"own_secret.indifference.feign.00248","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Ich bin beim Verstehen ein bisschen langsam, wenn’s so bequem ist wie hier.","temperament":["sly"],"tags":["sitting"]}
 {"id":"own_secret.indifference.feign.00249","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Da hab ich wohl gerade woanders hingehört.","temperament":["sly"]}
 {"id":"own_secret.indifference.feign.00250","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"Ein Geheimnis von mir? Soso, man lernt nie aus.","temperament":["sly"]}
 {"id":"own_secret.indifference.feign.00251","occasion":"own_secret","feeling":"indifference","stance":"feign","text":"War das der Wind oder hast du eine Frage gestellt?","temperament":["mad"],"tags":["occult"]}
@@ -1841,7 +1841,7 @@
 {"id":"own_secret.indifference.evade.00291","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Hast du schon Zuckerrüben gerochen?","tags":["child","food"]}
 {"id":"own_secret.indifference.evade.00292","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Kommst du oben ans Brett?","tags":["child"]}
 {"id":"own_secret.indifference.evade.00293","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ich hab den Frosch hüpfen lassen.","tags":["child"]}
-{"id":"own_secret.indifference.evade.00294","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ich kann mit dem Stuhl kippeln. So.","tags":["child"]}
+{"id":"own_secret.indifference.evade.00294","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ich kann mit dem Stuhl kippeln. So.","tags":["child","sitting"]}
 {"id":"own_secret.indifference.evade.00295","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Magst du Kreise malen?","tags":["child"]}
 {"id":"own_secret.indifference.evade.00296","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Seit das Haar grau ist, spar ich an Pomade.","tags":["old"]}
 {"id":"own_secret.indifference.evade.00297","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ging der Wind früher auch so?","tags":["old"]}
@@ -1851,7 +1851,7 @@
 {"id":"own_secret.indifference.evade.00301","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Mein Daumen schläft im Stehen.","temperament":["mad"]}
 {"id":"own_secret.indifference.evade.00302","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wollen wir uns über die Aussicht unterhalten?","temperament":["sly"]}
 {"id":"own_secret.indifference.evade.00303","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wir könnten auch den Kohlgeruch hier erörtern.","temperament":["cold"],"tags":["food"]}
-{"id":"own_secret.indifference.evade.00304","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Eine schöne Ecke zum Ausruhen, nicht?","temperament":["soft"]}
+{"id":"own_secret.indifference.evade.00304","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Eine schöne Ecke zum Ausruhen, nicht?","temperament":["soft"],"tags":["sitting"]}
 {"id":"own_secret.indifference.evade.00305","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Wer fegt den Dreck?","temperament":["hard"],"tags":["crude"]}
 {"id":"own_secret.indifference.evade.00306","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Schon für den Tanz verabredet?","tags":["flirt"]}
 {"id":"own_secret.indifference.evade.00307","occasion":"own_secret","feeling":"indifference","stance":"evade","text":"Ach, schenkst du mir was ein, du Augenweide?","tags":["flirt","drink"]}

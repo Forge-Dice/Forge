@@ -59,7 +59,7 @@
 {"id":"about_person.fear.evade.00019","occasion":"about_person","feeling":"fear","stance":"evade","text":"Über {Person} sprech ich lieber unter einem guten Stern. Muss ich für das, was ich denke, auch schon Buße tun?","tags":["religious"]}
 {"id":"about_person.fear.evade.00020","occasion":"about_person","feeling":"fear","stance":"evade","text":"Meine Meinung über {Person}? Wie viel Platz hat einer denn hinter dem Vorhang, wenn er sich jetzt da hinstellt und ein bisschen die Luft anhält?"}
 {"id":"about_person.fear.evade.00021","occasion":"about_person","feeling":"fear","stance":"evade","text":"Meinetwegen fragst du nach {Person}. Vorher such ich mir meine Stiefel, den Weg zur Tür krieg ich barfuß nicht hin!","temperament":["hard"]}
-{"id":"about_person.fear.evade.00022","occasion":"about_person","feeling":"fear","stance":"evade","text":"Wart mit {Person}, bis wir die Läden zu haben! Halten die Angeln an dem Mistding auch?","temperament":["hard"]}
+{"id":"about_person.fear.evade.00022","occasion":"about_person","feeling":"fear","stance":"evade","text":"Wart mit {Person}, bis wir die Läden zu haben! Halten die Angeln an dem Mistding auch?","temperament":["hard"],"tags":["crude"]}
 {"id":"about_person.fear.evade.00023","occasion":"about_person","feeling":"fear","stance":"evade","text":"Wenn ich dir was zu {Person} sage, schau doch bitte auf das helle Tuch da. Ich fürcht mich so, dass du immer wieder das Gesicht verziehst!","temperament":["soft"]}
 {"id":"about_person.fear.evade.00024","occasion":"about_person","feeling":"fear","stance":"evade","text":"Bei {Person} müssten wir ganz langsam anfangen. Erst mal ein paar freundliche Worte über das neue Bild und wer so alles drauf ist, bitte.","temperament":["soft"]}
 {"id":"about_person.fear.evade.00025","occasion":"about_person","feeling":"fear","stance":"evade","text":"Vor der Auskunft zu {Person} hätte ich gern eine verbindliche Regelung meines Rückwegs.","temperament":["cold"]}
@@ -143,7 +143,7 @@
 {"id":"about_person.fear.deflect.00023","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Kann ich dich was viel Einfacheres fragen? Was würdest du vor {Person} zugeben, wenn du an meiner Stelle wärst?","temperament":["soft"]}
 {"id":"about_person.fear.deflect.00024","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Du magst doch {Person}, das seh ich an dir, also kannst du mich auch vor dem Schlimmsten bewahren. Nicht wahr, du kannst?","temperament":["soft"]}
 {"id":"about_person.fear.deflect.00025","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Was ich von {Person} halte, ist eine belanglose Frage. An wen willst du die Antwort weitergeben und wann genau?","temperament":["cold"]}
-{"id":"about_person.fear.deflect.00026","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Gehört zu deiner Pflicht, {Person} über alles in Kenntnis zu setzen, was ich hinter verschlossener Tür äußere?","temperament":["cold"]}
+{"id":"about_person.fear.deflect.00026","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Gehört es zu deiner Pflicht, {Person} über alles in Kenntnis zu setzen, was ich hinter verschlossener Tür äußere?","temperament":["cold"]}
 {"id":"about_person.fear.deflect.00027","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Wie lange kannst du den Mund halten, eh du zu {Person} läufst und mich verkaufst? Ich geh da mit keinem Silbchen in Vorschuss!","temperament":["sly"]}
 {"id":"about_person.fear.deflect.00028","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Wie viel weiß {Person} denn über dich, {Anrede}? Mir zittern die Beine, weil ich dich das lieber nicht hätte fragen sollen.","temperament":["sly"],"tags":["gossip"]}
 {"id":"about_person.fear.deflect.00029","occasion":"about_person","feeling":"fear","stance":"deflect","text":"Warum wird die Tinte rot, wenn du {Person} schreibst? War das bei meinem Namen auch so?","temperament":["mad"],"tags":["occult"]}
@@ -171,10 +171,10 @@
 {"id":"about_person.fear.feign.00011","occasion":"about_person","feeling":"fear","stance":"feign","text":"Ich war so mit deinem Hut beschäftigt, wie du den immer in den Fingern drehst, ich hab {Person} gar nicht gehört!"}
 {"id":"about_person.fear.feign.00012","occasion":"about_person","feeling":"fear","stance":"feign","text":"Die sagen das bloß, dass ich alles über {Person} weiß. Wie kommen die drauf? Wer hat denn das überhaupt gesagt?","tags":["gossip"]}
 {"id":"about_person.fear.feign.00013","occasion":"about_person","feeling":"fear","stance":"feign","text":"Hab ich {Person} gekannt? Ja, gekannt schon. Jetzt bin ich ganz durcheinander, ich weiß nicht mehr, was ich sagen wollte!"}
-{"id":"about_person.fear.feign.00014","occasion":"about_person","feeling":"fear","stance":"feign","text":"So tief, wie ich den Kopf immer über meiner Schüssel hab, seh ich kaum, ob mir {Person} gegenübersitzt. Kann mir das wer vorwerfen?","tags":["food"]}
+{"id":"about_person.fear.feign.00014","occasion":"about_person","feeling":"fear","stance":"feign","text":"So tief, wie ich den Kopf immer über meiner Schüssel hab, seh ich kaum, ob mir {Person} gegenübersitzt. Kann mir das wer vorwerfen?","tags":["sitting","food"]}
 {"id":"about_person.fear.feign.00015","occasion":"about_person","feeling":"fear","stance":"feign","text":"Wenn ich dir über {Person} im Beichtstuhl was sagen müsste, könnt ich nicht mal eine ganz kleine Sünde vorbringen. Gilt das hier auch?","tags":["religious"]}
 {"id":"about_person.fear.feign.00016","occasion":"about_person","feeling":"fear","stance":"feign","text":"Du wirst mein Haar grau finden, ehe ich mich dran erinnere, wie {Person} in die Sache passt. Muss es denn heut noch sein?"}
-{"id":"about_person.fear.feign.00017","occasion":"about_person","feeling":"fear","stance":"feign","text":"Du meinst, weil wir alle im selben Wirtshaus trinken, kennt man auch {Person}? Ich sitz so weit wie möglich abseits, ich kann’s dir zeigen!","tags":["drink"]}
+{"id":"about_person.fear.feign.00017","occasion":"about_person","feeling":"fear","stance":"feign","text":"Du meinst, weil wir alle im selben Wirtshaus trinken, kennt man auch {Person}? Ich sitz so weit wie möglich abseits, ich kann’s dir zeigen!","tags":["sitting","drink"]}
 {"id":"about_person.fear.feign.00018","occasion":"about_person","feeling":"fear","stance":"feign","text":"Ich kenn mich hier fast im Finstern aus. Aber bei {Person} weiß ich gar nicht, wo ich hintreten darf, ohne dass nachher was behauptet wird!"}
 {"id":"about_person.fear.feign.00019","occasion":"about_person","feeling":"fear","stance":"feign","text":"Was willst du denn noch auf die leere Seite schreiben? {Person}? Und dann kommt doch bloß noch, dass ich nichts wusste!"}
 {"id":"about_person.fear.feign.00020","occasion":"about_person","feeling":"fear","stance":"feign","text":"{Person} hab ich hier und da schon mal gehört, aber ich wüsst niemanden mit dem Namen, wenn du mich noch so strafend anschaust!"}
@@ -195,7 +195,7 @@
 {"id":"about_person.fear.feign.00035","occasion":"about_person","feeling":"fear","stance":"feign","text":"Komm, setz dich hin, bleib da, rühr dich nicht! Ich kann mich sonst in hundert Jahren nicht auf {Person} besinnen!","tags":["sitting"]}
 {"id":"about_person.fear.feign.00036","occasion":"about_person","feeling":"fear","stance":"feign","text":"Alle wissen’s schon mit {Person}, nur mir sagt man wieder nichts. Du wirst mich doch nicht dafür büßen lassen?","tags":["gossip"]}
 {"id":"about_person.fear.feign.00037","occasion":"about_person","feeling":"fear","stance":"feign","text":"Ich wüsste über {Person} sogar bei der Beichte nichts. Muss ich jetzt mit der Hand aufs Buch?","tags":["religious"]}
-{"id":"about_person.fear.feign.00038","occasion":"about_person","feeling":"fear","stance":"feign","text":"Warte, nur noch ein Bissen! Ich kann mich nüchtern nicht besinnen, wie {Person} aussieht. Schau nicht hin, wie mir das Brot in der Hand zittert!","tags":["food"]}
+{"id":"about_person.fear.feign.00038","occasion":"about_person","feeling":"fear","stance":"feign","text":"Hier, das Brot, schau, wie’s mir in der Hand zittert! Wie soll ich mich mit leerem Magen besinnen, wie {Person} aussieht?","tags":["food"]}
 {"id":"about_person.fear.feign.00039","occasion":"about_person","feeling":"fear","stance":"feign","text":"Wenn du mich noch die halbe Nacht ausfragst, was ich von {Person} halte, krieg ich trotzdem keine Antwort hin, die dir gefällt!"}
 {"id":"about_person.fear.feign.00040","occasion":"about_person","feeling":"fear","stance":"feign","text":"Im Dunkeln erkenne ich {Person} nie und im Hellen, da schauen ja alle hin, wenn ich auch nur die Augen heb!"}
 {"id":"about_person.fear.truth.00001","occasion":"about_person","feeling":"fear","stance":"truth","text":"Für {Person} wär ich lieber unsichtbar."}
@@ -203,7 +203,7 @@
 {"id":"about_person.fear.truth.00003","occasion":"about_person","feeling":"fear","stance":"truth","text":"Ich kann {Person} nicht lesen und das macht’s ja so schlimm."}
 {"id":"about_person.fear.truth.00004","occasion":"about_person","feeling":"fear","stance":"truth","text":"Mit {Person} red ich ein bisschen vornehmer, als nötig wär. Bloß nicht auffallen!"}
 {"id":"about_person.fear.truth.00005","occasion":"about_person","feeling":"fear","stance":"truth","text":"Es wär mir lieber, {Person} wär ein wenig dümmer."}
-{"id":"about_person.fear.truth.00006","occasion":"about_person","feeling":"fear","stance":"truth","text":"Vor {Person} würd ich nie mit dem Rücken zur Tür sitzen."}
+{"id":"about_person.fear.truth.00006","occasion":"about_person","feeling":"fear","stance":"truth","text":"Vor {Person} würd ich nie mit dem Rücken zur Tür sitzen.","tags":["sitting"]}
 {"id":"about_person.fear.truth.00007","occasion":"about_person","feeling":"fear","stance":"truth","text":"Ich fürcht, {Person} hat das bessere Gedächtnis."}
 {"id":"about_person.fear.truth.00008","occasion":"about_person","feeling":"fear","stance":"truth","text":"Wenn {Person} was über mich hört, bleibt mir keine Ruhe mehr!"}
 {"id":"about_person.fear.truth.00009","occasion":"about_person","feeling":"fear","stance":"truth","text":"{Person} schaut, als wär man aus Glas, find ich."}
@@ -314,7 +314,7 @@
 {"id":"about_person.fear.evade.00059","occasion":"about_person","feeling":"fear","stance":"evade","text":"{Person}? Wie lang brauchst du noch heim?"}
 {"id":"about_person.fear.evade.00060","occasion":"about_person","feeling":"fear","stance":"evade","text":"Von {Person} … kennst du den Psalm gegen böse Träume?","tags":["religious"]}
 {"id":"about_person.fear.evade.00061","occasion":"about_person","feeling":"fear","stance":"evade","text":"Zu {Person} … der Gin läuft mir über die Finger.","tags":["drink"]}
-{"id":"about_person.fear.evade.00062","occasion":"about_person","feeling":"fear","stance":"evade","text":"{Person} und ich … ach, dein Hund ist doch friedlich?","temperament":["soft"]}
+{"id":"about_person.fear.evade.00062","occasion":"about_person","feeling":"fear","stance":"evade","text":"{Person} und ich … ach, knurrt da draußen ein Hund? Ein ganz kleiner?","temperament":["soft"]}
 {"id":"about_person.fear.evade.00063","occasion":"about_person","feeling":"fear","stance":"evade","text":"Nach {Person} fragst du? Wer hat dich hergeschickt?"}
 {"id":"about_person.fear.evade.00064","occasion":"about_person","feeling":"fear","stance":"evade","text":"{Person}? Die Tür kann man von außen öffnen, richtig?","temperament":["cold"]}
 {"id":"about_person.fear.evade.00065","occasion":"about_person","feeling":"fear","stance":"evade","text":"Ob {Person} … hast du grad geflüstert?"}
@@ -375,7 +375,7 @@
 {"id":"about_person.fear.refuse.00065","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Willst du, dass ich mich mit {Person} anlege? Hau ab!","temperament":["hard"]}
 {"id":"about_person.fear.refuse.00066","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Ich hab Familie. Kein Ton von {Person}."}
 {"id":"about_person.fear.refuse.00067","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Bei {Person} fangen die Hände an. Lass sein.","temperament":["soft"]}
-{"id":"about_person.fear.refuse.00068","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Von {Person} red ich auch mit Mut im Bauch nicht!","tags":["drink"]}
+{"id":"about_person.fear.refuse.00068","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Von {Person} red ich auch mit einem doppelten Gin im Bauch nicht!","tags":["drink"]}
 {"id":"about_person.fear.refuse.00069","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Ich verweigere alles zu {Person}. Auch meinen Namen bitte streichen.","temperament":["cold"]}
 {"id":"about_person.fear.refuse.00070","occasion":"about_person","feeling":"fear","stance":"refuse","text":"{Person} darf nicht wissen, dass wir … nein!"}
 {"id":"about_person.fear.refuse.00071","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Keine Fragen über {Person}, ich bitte bei allem Heiligen!","tags":["religious"]}
@@ -519,7 +519,7 @@
 {"id":"about_person.fear.truth.00044","occasion":"about_person","feeling":"fear","stance":"truth","text":"{Person} trau ich keinen Zoll weit!","temperament":["hard"]}
 {"id":"about_person.fear.truth.00045","occasion":"about_person","feeling":"fear","stance":"truth","text":"Ich versteck mich manchmal vor {Person}.","tags":["child"]}
 {"id":"about_person.fear.truth.00046","occasion":"about_person","feeling":"fear","stance":"truth","text":"Ich bete um Schutz, wenn {Person} mir einfällt.","tags":["religious"]}
-{"id":"about_person.fear.truth.00047","occasion":"about_person","feeling":"fear","stance":"truth","text":"Ich fass vor {Person} meine Finger ganz fest."}
+{"id":"about_person.fear.truth.00047","occasion":"about_person","feeling":"fear","stance":"truth","text":"Vor {Person} halt ich mir die Hände fest, sonst klappert gleich jedes Glas."}
 {"id":"about_person.fear.truth.00048","occasion":"about_person","feeling":"fear","stance":"truth","text":"Über {Person} red ich nur, wenn keiner horcht.","tags":["gossip"]}
 {"id":"about_person.fear.truth.00049","occasion":"about_person","feeling":"fear","stance":"truth","text":"Mir wär lieber, {Person} könnte mich leiden.","temperament":["soft"]}
 {"id":"about_person.fear.truth.00050","occasion":"about_person","feeling":"fear","stance":"truth","text":"Man tut gut dran, {Person} von weitem zu grüßen.","temperament":["sly"]}
@@ -531,7 +531,7 @@
 {"id":"about_person.fear.truth.00056","occasion":"about_person","feeling":"fear","stance":"truth","text":"An {Person} würde ich eine Zuschrift grundsätzlich nur versiegelt richten.","temperament":["cold"]}
 {"id":"about_person.fear.truth.00057","occasion":"about_person","feeling":"fear","stance":"truth","text":"Mit {Person} im Nebel? Ich würd mich festklammern.","tags":["moor"]}
 {"id":"about_person.fear.truth.00058","occasion":"about_person","feeling":"fear","stance":"truth","text":"Ich mag {Person} nicht im Rücken haben!","temperament":["hard"]}
-{"id":"about_person.fear.truth.00059","occasion":"about_person","feeling":"fear","stance":"truth","text":"An einem Tisch mit {Person} schluck ich nur ganz leise.","tags":["food"]}
+{"id":"about_person.fear.truth.00059","occasion":"about_person","feeling":"fear","stance":"truth","text":"An einem Tisch mit {Person} schluck ich nur ganz leise.","tags":["sitting","food"]}
 {"id":"about_person.fear.truth.00060","occasion":"about_person","feeling":"fear","stance":"truth","text":"Die Vorstellung, {Person} zu enttäuschen, bringt mich um den Schlaf.","temperament":["soft"]}
 {"id":"about_person.fear.truth.00061","occasion":"about_person","feeling":"fear","stance":"truth","text":"Wenn {Person} guckt, werd ich rot und kalt.","tags":["child"]}
 {"id":"about_person.fear.truth.00062","occasion":"about_person","feeling":"fear","stance":"truth","text":"Bei {Person} bleib ich lieber auf der guten Seite, verstehst du?","temperament":["sly"]}
@@ -965,7 +965,7 @@
 {"id":"about_person.fear.evade.00155","occasion":"about_person","feeling":"fear","stance":"evade","text":"Wegen {Person}? Halt, wieso fragst du im Flüsterton? Was soll das?","temperament":["hard"]}
 {"id":"about_person.fear.evade.00156","occasion":"about_person","feeling":"fear","stance":"evade","text":"{Person}? Du stehst mir zu nah!","temperament":["hard"]}
 {"id":"about_person.fear.evade.00157","occasion":"about_person","feeling":"fear","stance":"evade","text":"Pst, lass {Person}. Da pfeift wer!","temperament":["hard"]}
-{"id":"about_person.fear.evade.00158","occasion":"about_person","feeling":"fear","stance":"evade","text":"Nicht hier über {Person}, Idiot!","temperament":["hard"]}
+{"id":"about_person.fear.evade.00158","occasion":"about_person","feeling":"fear","stance":"evade","text":"Nicht hier über {Person}, Idiot!","temperament":["hard"],"tags":["crude"]}
 {"id":"about_person.fear.evade.00159","occasion":"about_person","feeling":"fear","stance":"evade","text":"Was geht dich {Person} an, he?","temperament":["hard"]}
 {"id":"about_person.fear.evade.00160","occasion":"about_person","feeling":"fear","stance":"evade","text":"Wer hat dir {Person} eingeflüstert? Los!","temperament":["hard"]}
 {"id":"about_person.fear.evade.00161","occasion":"about_person","feeling":"fear","stance":"evade","text":"Wegen {Person} … Kann ich deine Hand haben?","temperament":["soft"]}
@@ -1023,7 +1023,7 @@
 {"id":"about_person.fear.refuse.00153","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Über {Person} red ich mich nicht ins Grab!","temperament":["hard"]}
 {"id":"about_person.fear.refuse.00154","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Wegen {Person} Kopf und Kragen wagen? Nie!","temperament":["hard"]}
 {"id":"about_person.fear.refuse.00155","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Sag {Person} nicht, dass ich da bin!","temperament":["hard"]}
-{"id":"about_person.fear.refuse.00156","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Pst! Über {Person} reden Idioten!","temperament":["hard"]}
+{"id":"about_person.fear.refuse.00156","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Pst! Über {Person} reden Idioten!","temperament":["hard"],"tags":["crude"]}
 {"id":"about_person.fear.refuse.00157","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Keine Lust, mir wegen {Person} die Finger zu verbrennen.","temperament":["hard"]}
 {"id":"about_person.fear.refuse.00158","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Für {Person} den Arsch riskieren? Nie!","temperament":["hard"],"tags":["crude"]}
 {"id":"about_person.fear.refuse.00159","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Bist du irre? Kein Wort über {Person}!","temperament":["hard"]}
@@ -1246,7 +1246,7 @@
 {"id":"about_person.fear.truth.00196","occasion":"about_person","feeling":"fear","stance":"truth","text":"Mich gruselt vorm Schlaf von {Person}.","temperament":["mad"]}
 {"id":"about_person.fear.truth.00197","occasion":"about_person","feeling":"fear","stance":"truth","text":"{Person} spukt mir nachts unterm Lid.","temperament":["mad"],"tags":["occult"]}
 {"id":"about_person.fear.truth.00198","occasion":"about_person","feeling":"fear","stance":"truth","text":"Das Moor schweigt, wenn {Person} zuhört.","temperament":["mad"],"tags":["moor"]}
-{"id":"about_person.fear.truth.00199","occasion":"about_person","feeling":"fear","stance":"truth","text":"In {Person} hockt ein fremdes Gesicht!","temperament":["mad"]}
+{"id":"about_person.fear.truth.00199","occasion":"about_person","feeling":"fear","stance":"truth","text":"In {Person} hockt ein fremdes Gesicht!","temperament":["mad"],"tags":["occult"]}
 {"id":"about_person.fear.truth.00200","occasion":"about_person","feeling":"fear","stance":"truth","text":"{Person} kriegt mich noch durch die Wand!","temperament":["mad"]}
 {"id":"about_person.fear.truth.00201","occasion":"about_person","feeling":"fear","stance":"truth","text":"{Person} erzählt’s vielleicht zu Hause weiter!","tags":["child"]}
 {"id":"about_person.fear.truth.00202","occasion":"about_person","feeling":"fear","stance":"truth","text":"Bei {Person} werd ich ganz klein.","tags":["child"]}
@@ -1255,7 +1255,7 @@
 {"id":"about_person.fear.truth.00205","occasion":"about_person","feeling":"fear","stance":"truth","text":"Bis zuletzt werd ich vor {Person} zittern.","tags":["old"]}
 {"id":"about_person.fear.truth.00206","occasion":"about_person","feeling":"fear","stance":"truth","text":"Mein Herz verträgt {Person} nicht mehr.","tags":["old"]}
 {"id":"about_person.fear.truth.00207","occasion":"about_person","feeling":"fear","stance":"truth","text":"{Person} behält kein Wort für sich. Vorsicht!","tags":["gossip"]}
-{"id":"about_person.fear.truth.00208","occasion":"about_person","feeling":"fear","stance":"truth","text":"Wenn {Person} einen hebt, bin ich weg.","tags":["drink"]}
+{"id":"about_person.fear.truth.00208","occasion":"about_person","feeling":"fear","stance":"truth","text":"In einem Zimmer mit {Person} würd ich nie so viel trinken, dass ich nicht mehr allein heimkäm.","tags":["drink"]}
 {"id":"about_person.fear.truth.00209","occasion":"about_person","feeling":"fear","stance":"truth","text":"Erst beim Gedanken an {Person} hab ich beten gelernt.","tags":["religious"]}
 {"id":"about_person.fear.truth.00210","occasion":"about_person","feeling":"fear","stance":"truth","text":"Bei {Person} geht mir der Arsch auf Grundeis.","tags":["crude"]}
 {"id":"about_person.fear.lie.00211","occasion":"about_person","feeling":"fear","stance":"lie","text":"Ich fürcht mich doch nicht vor {Person}! Wo geht’s hier raus?","temperament":["hard"]}
@@ -1265,7 +1265,7 @@
 {"id":"about_person.fear.lie.00215","occasion":"about_person","feeling":"fear","stance":"lie","text":"Bei mir hat {Person} nie angeklopft! War das die Tür?","temperament":["hard"]}
 {"id":"about_person.fear.lie.00216","occasion":"about_person","feeling":"fear","stance":"lie","text":"{Person}? Ich kenn hier überhaupt keine Leute, verstanden?","temperament":["hard"]}
 {"id":"about_person.fear.lie.00217","occasion":"about_person","feeling":"fear","stance":"lie","text":"Wegen mir kriegt {Person} nie einen schlechten Ruf. Sag das auch draußen!","temperament":["hard"]}
-{"id":"about_person.fear.lie.00218","occasion":"about_person","feeling":"fear","stance":"lie","text":"Mir stinkt an {Person} gar nichts! Ich schwör’s dir auf meine Hände, auch wenn sie jetzt feucht sind!","temperament":["hard"]}
+{"id":"about_person.fear.lie.00218","occasion":"about_person","feeling":"fear","stance":"lie","text":"Mir stinkt an {Person} gar nichts! Ich schwör’s dir auf meine Hände, auch wenn sie jetzt feucht sind!","temperament":["hard"],"tags":["crude"]}
 {"id":"about_person.fear.lie.00219","occasion":"about_person","feeling":"fear","stance":"lie","text":"{Person} wird das bestätigen, wie gut wir uns sind. Frag nicht extra nach!","temperament":["hard"]}
 {"id":"about_person.fear.lie.00220","occasion":"about_person","feeling":"fear","stance":"lie","text":"Kluger Kopf, {Person}! Ich rede doch nicht zu leise? Mach das Licht an!","temperament":["hard"]}
 {"id":"about_person.fear.lie.00221","occasion":"about_person","feeling":"fear","stance":"lie","text":"Was mir lieb ist, ist bei {Person} sicher, sogar wenn’s mein Leben wär. Du glaubst mir, ja?","temperament":["soft"]}
@@ -1357,7 +1357,7 @@
 {"id":"about_person.fear.evade.00247","occasion":"about_person","feeling":"fear","stance":"evade","text":"Das mit {Person} eilt. Mir eilt’s noch mehr, wo ist mein Hut?","temperament":["sly"]}
 {"id":"about_person.fear.evade.00248","occasion":"about_person","feeling":"fear","stance":"evade","text":"Verzeih, bei {Person} … wie macht man eigentlich ein krankes Gesicht, wenn man schnell wegmuss?","temperament":["sly"]}
 {"id":"about_person.fear.evade.00249","occasion":"about_person","feeling":"fear","stance":"evade","text":"{Person}? Verrat mir erst, gibt’s bei euch Schweigegeld? Ich kann flink zählen!","temperament":["sly"],"tags":["money"]}
-{"id":"about_person.fear.evade.00250","occasion":"about_person","feeling":"fear","stance":"evade","text":"Über {Person} bald mehr, {Anrede}. Wer von uns sitzt näher am Fenster? Können wir tauschen?","temperament":["sly"]}
+{"id":"about_person.fear.evade.00250","occasion":"about_person","feeling":"fear","stance":"evade","text":"Über {Person} bald mehr, {Anrede}. Wer von uns sitzt näher am Fenster? Können wir tauschen?","temperament":["sly"],"tags":["sitting"]}
 {"id":"about_person.fear.evade.00251","occasion":"about_person","feeling":"fear","stance":"evade","text":"{Person}? Jetzt rückt der Fleck an der Wand schon wieder näher!","temperament":["mad"],"tags":["occult"]}
 {"id":"about_person.fear.evade.00252","occasion":"about_person","feeling":"fear","stance":"evade","text":"Leise mit {Person}, die Bretter haben Augen gekriegt!","temperament":["mad"],"tags":["occult"]}
 {"id":"about_person.fear.evade.00253","occasion":"about_person","feeling":"fear","stance":"evade","text":"Bei {Person} fängt’s unter dem Teller an zu krabbeln. Heb ihn nicht hoch!","temperament":["mad"],"tags":["occult"]}
@@ -1404,7 +1404,7 @@
 {"id":"about_person.fear.refuse.00234","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Schutz wär das Mindeste, ehe ich mich über {Person} äußere. Nein, auch mit Schutz nicht!","temperament":["cold"]}
 {"id":"about_person.fear.refuse.00235","occasion":"about_person","feeling":"fear","stance":"refuse","text":"{Person} streichen, bitte. Vor allem aus der Abschrift!","temperament":["cold"]}
 {"id":"about_person.fear.refuse.00236","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Das Schloss kommt mir nicht zuverlässig genug vor für eine Äußerung zu {Person}.","temperament":["cold"]}
-{"id":"about_person.fear.refuse.00237","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Das Wagnis, über {Person} zu sprechen, lehne ich ab.","temperament":["cold"]}
+{"id":"about_person.fear.refuse.00237","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Schon dein Ton bei {Person} ist mir zu gefährlich. Ohne mich.","temperament":["cold"]}
 {"id":"about_person.fear.refuse.00238","occasion":"about_person","feeling":"fear","stance":"refuse","text":"{Person} ist die Stelle, an der deine Aufzeichnungen aufhören müssen.","temperament":["cold"]}
 {"id":"about_person.fear.refuse.00239","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Zu viele Ohren für {Person}. Ich schweige.","temperament":["cold"]}
 {"id":"about_person.fear.refuse.00240","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Wenn du auf {Person} bestehst, endet das Gespräch. Augenblicklich!","temperament":["cold"]}
@@ -1551,7 +1551,7 @@
 {"id":"about_person.fear.feign.00261","occasion":"about_person","feeling":"fear","stance":"feign","text":"Ist {Person} böse? Ich kenn den Namen gar nicht!","tags":["child"]}
 {"id":"about_person.fear.feign.00262","occasion":"about_person","feeling":"fear","stance":"feign","text":"Muss ich jetzt raus, weil ich vergessen hab, wer {Person} ist?","tags":["child"]}
 {"id":"about_person.fear.feign.00263","occasion":"about_person","feeling":"fear","stance":"feign","text":"Du meinst doch nicht mich mit {Person}? Ich weiß nicht, wer das sein soll!","tags":["child"]}
-{"id":"about_person.fear.feign.00264","occasion":"about_person","feeling":"fear","stance":"feign","text":"Ich kann dir alle von der ersten Schulbank aufsagen, die heute mit mir am Krückstock gehen. Aber {Person}? Warum fehlt mir der Name?","tags":["old"]}
+{"id":"about_person.fear.feign.00264","occasion":"about_person","feeling":"fear","stance":"feign","text":"Ich kann dir alle von der ersten Schulbank aufsagen, die heute mit mir am Krückstock gehen. Aber {Person}? Warum fehlt mir der Name?","tags":["old","sitting"]}
 {"id":"about_person.fear.feign.00265","occasion":"about_person","feeling":"fear","stance":"feign","text":"Ich bin zu alt, um {Person} auswendig zu wissen! Du schreibst das doch nicht hin?","tags":["old"]}
 {"id":"about_person.fear.feign.00266","occasion":"about_person","feeling":"fear","stance":"feign","text":"Was heißt {Person}? Um Himmels willen, jetzt setzt auch noch das Gehör aus!","tags":["old"]}
 {"id":"about_person.fear.feign.00267","occasion":"about_person","feeling":"fear","stance":"feign","text":"Beim Heiland, ich kann mich an {Person} nicht erinnern! Schau weg!","tags":["religious"]}
@@ -1561,7 +1561,7 @@
 {"id":"about_person.fear.truth.00211","occasion":"about_person","feeling":"fear","stance":"truth","text":"Von {Person} kannst du halten, was du willst. Ich mach meine Tür doppelt zu.","temperament":["hard"]}
 {"id":"about_person.fear.truth.00212","occasion":"about_person","feeling":"fear","stance":"truth","text":"Mit {Person} würd ich’s nicht verderben wollen. Sag das leise!","temperament":["hard"]}
 {"id":"about_person.fear.truth.00213","occasion":"about_person","feeling":"fear","stance":"truth","text":"Mein Kopf sagt, {Person} ist in Ordnung. Meine Knie siehst du ja.","temperament":["hard"]}
-{"id":"about_person.fear.truth.00214","occasion":"about_person","feeling":"fear","stance":"truth","text":"Ich kann {Person} schon leiden. Nimm die verfluchte Lampe etwas tiefer!","temperament":["hard"],"tags":["occult"]}
+{"id":"about_person.fear.truth.00214","occasion":"about_person","feeling":"fear","stance":"truth","text":"Ich kann {Person} schon leiden. Nimm die verfluchte Lampe etwas tiefer!","temperament":["hard"],"tags":["crude"]}
 {"id":"about_person.fear.truth.00215","occasion":"about_person","feeling":"fear","stance":"truth","text":"Auf {Person} bin ich nicht gut zu sprechen. Trag das nicht weiter!","temperament":["hard"]}
 {"id":"about_person.fear.truth.00216","occasion":"about_person","feeling":"fear","stance":"truth","text":"Bei {Person} trau ich meinem eigenen Urteil nicht. Warum guckst du so?","temperament":["hard"]}
 {"id":"about_person.fear.truth.00217","occasion":"about_person","feeling":"fear","stance":"truth","text":"{Person} wär mir lieber in Sichtweite. Hinter mir hab ich’s gern leer.","temperament":["hard"]}
@@ -1768,7 +1768,7 @@
 {"id":"about_person.fear.refuse.00298","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Ich sag nichts über {Person}. Wem der nächste Winter nicht sicher ist, der soll sich den Herbst nicht auch noch verderben!","tags":["old"]}
 {"id":"about_person.fear.refuse.00299","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Nein, zu {Person} brauch ich bessere Nerven und zehn Jahre weniger!","tags":["old"]}
 {"id":"about_person.fear.refuse.00300","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Mein letzter Zahn klappert. {Person}? Auf keinen Fall!","tags":["old"]}
-{"id":"about_person.fear.refuse.00301","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Bei {Person} muss ich stumm bleiben, sonst verrät mich mein Stuhl!","temperament":["mad"]}
+{"id":"about_person.fear.refuse.00301","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Bei {Person} muss ich stumm bleiben, sonst verrät mich mein Stuhl!","temperament":["mad"],"tags":["occult"]}
 {"id":"about_person.fear.refuse.00302","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Siehst du den Finger in der Ecke mitschreiben? Nichts über {Person}, ich kenn den Finger!","temperament":["mad"],"tags":["occult"]}
 {"id":"about_person.fear.refuse.00303","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Über {Person} ausgerechnet dir was sagen? Du kannst ja noch nicht mal flüstern!","temperament":["sly"],"tags":["gossip"]}
 {"id":"about_person.fear.refuse.00304","occasion":"about_person","feeling":"fear","stance":"refuse","text":"Was du über {Person} hören willst, wird mir zu heiß!","temperament":["sly"]}

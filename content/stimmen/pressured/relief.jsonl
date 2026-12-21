@@ -21,7 +21,7 @@
 {"id":"pressured.relief.confess.00021","occasion":"pressured","feeling":"relief","stance":"confess","text":"Du kriegst die Wahrheit, ich die verdammte Ruhe. Wird Zeit!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.confess.00022","occasion":"pressured","feeling":"relief","stance":"confess","text":"Schuldig, und wie! Jetzt kann ich endlich wieder geradeaus gucken!","temperament":["hard"]}
 {"id":"pressured.relief.confess.00023","occasion":"pressured","feeling":"relief","stance":"confess","text":"Es stimmt, was du sagst. Wenn ich die ganze Zeit so hätte reden dürfen, wär ich gar nicht erst ins Stottern gekommen.","temperament":["soft"]}
-{"id":"pressured.relief.confess.00024","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich glaub, ich hab eben gelächelt. Ja, ich geb’s zu.","temperament":["soft"]}
+{"id":"pressured.relief.confess.00024","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich glaub, ich hab gerade gelächelt. Ja, schon recht, ich geb’s zu.","temperament":["soft"]}
 {"id":"pressured.relief.confess.00025","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich bestätige die Darstellung. Damit entfällt der Aufwand, sie weiter zu bestreiten.","temperament":["cold"]}
 {"id":"pressured.relief.confess.00026","occasion":"pressured","feeling":"relief","stance":"confess","text":"Die Unterredung mit {Zeuge} hätte ich dir ersparen können. Schön, dass es nun bei diesem einen Gang bleibt.","temperament":["cold"]}
 {"id":"pressured.relief.confess.00027","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ein Jammer um meine schönen Ausflüchte. Du kriegst mich auch so weit, {Anrede}. Ja.","temperament":["sly"]}
@@ -43,7 +43,7 @@
 {"id":"pressured.relief.rage.00003","occasion":"pressured","feeling":"relief","stance":"rage","text":"He, du bist’s ja bloß! Dir kann ich’s endlich sagen, du bist ein Ekel!"}
 {"id":"pressured.relief.rage.00004","occasion":"pressured","feeling":"relief","stance":"rage","text":"Die Sorge los und dich noch hier!"}
 {"id":"pressured.relief.rage.00005","occasion":"pressured","feeling":"relief","stance":"rage","text":"So, du weißt es. Jetzt muss ich nicht mehr freundlich zu dir sein!"}
-{"id":"pressured.relief.rage.00006","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich bin vom Haken! Und du gönnst mir das nicht, du Hund!"}
+{"id":"pressured.relief.rage.00006","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich bin vom Haken! Und du gönnst mir das nicht, du Hund!","tags":["crude"]}
 {"id":"pressured.relief.rage.00007","occasion":"pressured","feeling":"relief","stance":"rage","text":"Frei heraus, ich kann dich nicht riechen!"}
 {"id":"pressured.relief.rage.00008","occasion":"pressured","feeling":"relief","stance":"rage","text":"Puh, das war dein ganzer verdammter Aufstand?","tags":["crude"]}
 {"id":"pressured.relief.rage.00009","occasion":"pressured","feeling":"relief","stance":"rage","text":"Mir nimmt jetzt keiner mehr das Wort!"}
@@ -93,11 +93,11 @@
 {"id":"pressured.relief.break_down.00013","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Und ich hab immer noch nach einer Ecke gesucht, in die ich mich drücken kann. Jetzt rutsch ich dir einfach hier runter."}
 {"id":"pressured.relief.break_down.00014","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Hast du schon mal nach langem Knien versucht, gleich durchs ganze Kirchenschiff zu laufen? So geht’s mir jetzt.","tags":["religious"]}
 {"id":"pressured.relief.break_down.00015","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wenn du {Zeuge} siehst, sag danke. Mir hat jemand die Last abgenommen und ich fall immer noch nach vorn."}
-{"id":"pressured.relief.break_down.00016","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt, wo ich mir was Gutes gönnen könnte, bring ich keinen Schluck Suppe runter. Magst du dich zu mir setzen?","tags":["food"]}
+{"id":"pressured.relief.break_down.00016","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt, wo ich mir was Gutes gönnen könnte, bring ich keinen Schluck Suppe runter. Magst du dich zu mir setzen?","tags":["sitting","food"]}
 {"id":"pressured.relief.break_down.00017","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Endlich loslassen! Ich hab den Schubladengriff so lang festgehalten, jetzt krieg ich die Finger allein gar nicht mehr auf."}
 {"id":"pressured.relief.break_down.00018","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie du das sagst, so einfach! Meine Güte, wie viel leichter hätt ich es haben … ach, hol das Tuch wieder vor."}
 {"id":"pressured.relief.break_down.00019","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich wollt erst weinen, wenn du zur Tür raus bist. Jetzt wirst du eben nass, {Anrede}."}
-{"id":"pressured.relief.break_down.00020","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Du trinkst auf meine Gesundheit und ich bleib auf der Bank liegen, bis sie sich an mich erinnert. Ach, ist das schön!","tags":["drink"]}
+{"id":"pressured.relief.break_down.00020","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Du trinkst auf meine Gesundheit und ich bleib auf der Bank liegen, bis sie sich an mich erinnert. Ach, ist das schön!","tags":["sitting","drink"]}
 {"id":"pressured.relief.break_down.00021","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Weg mit der ganzen verfluchten Heimlichtuerei! Und du pack mich am Kragen, bevor ich vom Stuhl fall!","temperament":["hard"],"tags":["crude","sitting"]}
 {"id":"pressured.relief.break_down.00022","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Mir ist grad leichter als einem hohlen Eimer. Fühlt sich auch so an da oben.","temperament":["hard"]}
 {"id":"pressured.relief.break_down.00023","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich kann’s noch nicht glauben. Sag bitte noch einmal, dass du es schon weißt, während ich mir die Augen trockne.","temperament":["soft"]}
@@ -109,7 +109,7 @@
 {"id":"pressured.relief.break_down.00029","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Da ist er runter, der große Mann mit den eisernen Schuhen. Wie lange ich den auf dem Rücken hatte!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.relief.break_down.00030","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ach, das Ticken ist weg! Jetzt hör ich die Tränen fallen, eine nach der andern, ganz ohne Uhr.","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.relief.break_down.00031","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt muss ich gar nicht mehr aufpassen bei jedem Wort. Kannst du ein bisschen für mich reden?","tags":["child"]}
-{"id":"pressured.relief.break_down.00032","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Bitte, lass mich hier sitzen, ich hab mich schon so lang aufs Weinen gefreut!","tags":["child"]}
+{"id":"pressured.relief.break_down.00032","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Bitte, lass mich hier sitzen, ich hab mich schon so lang aufs Weinen gefreut!","tags":["child","sitting"]}
 {"id":"pressured.relief.break_down.00033","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich hatte alle alten Knochen beieinander, als du kamst. Jetzt macht’s mir nichts mehr aus, wenn sie auseinandergehen.","tags":["old"]}
 {"id":"pressured.relief.break_down.00034","occasion":"pressured","feeling":"relief","stance":"break_down","text":"So, das wär die größte Sorge von meinem langen Leben gewesen. Wie war das gleich mit dem Aufstehen?","tags":["old"]}
 {"id":"pressured.relief.break_down.00035","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wenn {Zeuge} das ausplaudert, komm ich wenigstens wieder zum Schlafen. Ich will gleich hier anfangen!","tags":["gossip"]}
@@ -136,8 +136,8 @@
 {"id":"pressured.relief.attack.00016","occasion":"pressured","feeling":"relief","stance":"attack","text":"Dank {Zeuge} weiß ich jetzt, bei wem ich mich für das Getuschel bedanken darf. Bei dir fang ich an!","tags":["threat","gossip"]}
 {"id":"pressured.relief.attack.00017","occasion":"pressured","feeling":"relief","stance":"attack","text":"Es war mir eine Sorge, wie ich dir das sagen soll. Jetzt sprechen wir eben ohne Worte weiter!","tags":["threat"]}
 {"id":"pressured.relief.attack.00018","occasion":"pressured","feeling":"relief","stance":"attack","text":"Das ist alles? Mir fällt ein Stein vom Herzen, und du wirst dich wundern, wie schnell du gleich wieder vor der Tür stehst!","tags":["threat"]}
-{"id":"pressured.relief.attack.00019","occasion":"pressured","feeling":"relief","stance":"attack","text":"Seit mir das Blut nicht mehr in den Ohren rauscht, hör ich deine Frechheiten viel besser. Die letzte kostet dich den Stuhl!","tags":["threat","gossip","money"]}
-{"id":"pressured.relief.attack.00020","occasion":"pressured","feeling":"relief","stance":"attack","text":"Du hast gerade meine letzte Rücksicht zum Teufel gejagt. Endlich wieder Platz hier für mich und die Fäuste!","tags":["threat","violence"]}
+{"id":"pressured.relief.attack.00019","occasion":"pressured","feeling":"relief","stance":"attack","text":"Seit mir das Blut nicht mehr in den Ohren rauscht, hör ich deine Frechheiten viel besser. Die letzte kostet dich den Stuhl!","tags":["threat","sitting"]}
+{"id":"pressured.relief.attack.00020","occasion":"pressured","feeling":"relief","stance":"attack","text":"Du hast gerade meine letzte Rücksicht zum Teufel gejagt. Endlich wieder Platz hier für mich und die Fäuste!","tags":["threat","religious","violence"]}
 {"id":"pressured.relief.attack.00021","occasion":"pressured","feeling":"relief","stance":"attack","text":"Jetzt geht die Luft wieder rein und raus. Mit dir geht’s nur noch raus!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00022","occasion":"pressured","feeling":"relief","stance":"attack","text":"Das tut gut, wieder zuzupacken. Der Kragen ist fester, als du glaubst!","temperament":["hard"],"tags":["threat","violence"]}
 {"id":"pressured.relief.attack.00023","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ich wollte dir wirklich nichts tun. Jetzt, wo ich wieder atmen kann, möchte ich wenigstens allein atmen!","temperament":["soft"],"tags":["threat"]}
@@ -179,7 +179,7 @@
 {"id":"pressured.relief.flee.00019","occasion":"pressured","feeling":"relief","stance":"flee","text":"Mein Kopf ist wieder frei und mein Magen will was Warmes. Das hol ich mir jetzt so weit von dir weg, wie’s nur geht!","tags":["food"]}
 {"id":"pressured.relief.flee.00020","occasion":"pressured","feeling":"relief","stance":"flee","text":"Rechnest du damit, ich bleib nach dem Satz noch hier? Ich lauf ja so leicht, da muss ich gar nicht aufhören!"}
 {"id":"pressured.relief.flee.00021","occasion":"pressured","feeling":"relief","stance":"flee","text":"Das war verdammt knapp! Grüß, wen du magst, von mir, ich bin geheilt von der Gesellschaft!","temperament":["hard"],"tags":["crude"]}
-{"id":"pressured.relief.flee.00022","occasion":"pressured","feeling":"relief","stance":"flee","text":"Wie mir die warme Stube stinkt! Jetzt darf mir der Wind mal die Ohren waschen.","temperament":["hard"]}
+{"id":"pressured.relief.flee.00022","occasion":"pressured","feeling":"relief","stance":"flee","text":"Wie mir die warme Stube stinkt! Jetzt darf mir der Wind mal die Ohren waschen.","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.flee.00023","occasion":"pressured","feeling":"relief","stance":"flee","text":"Oh, ich kann ja noch gehen. Verzeih, {Anrede}, ich hab schon einen Fuß draußen!","temperament":["soft"]}
 {"id":"pressured.relief.flee.00024","occasion":"pressured","feeling":"relief","stance":"flee","text":"Oh, du lässt mich durch? Ich versprech dir, ich bin schon über alle Berge, ehe du die Güte bereust.","temperament":["soft"]}
 {"id":"pressured.relief.flee.00025","occasion":"pressured","feeling":"relief","stance":"flee","text":"Mir steht die Möglichkeit des Rückzugs noch offen. Das ändert meinen Tag beträchtlich.","temperament":["cold"]}
@@ -254,7 +254,7 @@
 {"id":"pressured.relief.confess.00054","occasion":"pressured","feeling":"relief","stance":"confess","text":"Zum Glück glaubst du {Zeuge}. Ich bestätige das.","temperament":["soft"]}
 {"id":"pressured.relief.confess.00055","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich bekenne mich dazu. Der Druck kann aufhören.","temperament":["cold"]}
 {"id":"pressured.relief.confess.00056","occasion":"pressured","feeling":"relief","stance":"confess","text":"Richtig. Ich könnt schon wieder frühstücken.","tags":["food"]}
-{"id":"pressured.relief.confess.00057","occasion":"pressured","feeling":"relief","stance":"confess","text":"Das war’s! Endlich Schluss mit dem verfluchten Leugnen!","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.relief.confess.00057","occasion":"pressured","feeling":"relief","stance":"confess","text":"Das war’s! Endlich Schluss mit dem verfluchten Leugnen!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.confess.00058","occasion":"pressured","feeling":"relief","stance":"confess","text":"Mein Ja ist dir gegeben. Zum Glück ist es raus!","tags":["religious"]}
 {"id":"pressured.relief.confess.00059","occasion":"pressured","feeling":"relief","stance":"confess","text":"Gestanden. So leicht hat sich der alte Rücken nie angefühlt.","tags":["old"]}
 {"id":"pressured.relief.confess.00060","occasion":"pressured","feeling":"relief","stance":"confess","text":"Du hast recht, auf einmal weicht der Nebel.","tags":["moor"]}
@@ -301,7 +301,7 @@
 {"id":"pressured.relief.rage.00046","occasion":"pressured","feeling":"relief","stance":"rage","text":"Nur das Geschwätz von {Zeuge}? Und dafür der Krach!","tags":["gossip"]}
 {"id":"pressured.relief.rage.00047","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich hatte Angst vor dir! Jetzt schrei ich lieber!","tags":["child"]}
 {"id":"pressured.relief.rage.00048","occasion":"pressured","feeling":"relief","stance":"rage","text":"So, raus damit, raus mit dem ganzen Ärger!"}
-{"id":"pressured.relief.rage.00049","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich zeigst du dein dreckiges Gesicht! Gut!","temperament":["hard"]}
+{"id":"pressured.relief.rage.00049","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich zeigst du dein dreckiges Gesicht! Gut!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.rage.00050","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich hab mir zu lang auf die Lippe gebissen! Schluss damit!"}
 {"id":"pressured.relief.rage.00051","occasion":"pressured","feeling":"relief","stance":"rage","text":"Nur {Zeuge}! Na, da kann ich ja offen fluchen!","temperament":["sly"]}
 {"id":"pressured.relief.rage.00052","occasion":"pressured","feeling":"relief","stance":"rage","text":"Puh, das war’s? Du aufgeblasener Gockel!"}
@@ -318,11 +318,11 @@
 {"id":"pressured.relief.rage.00063","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du nimmst mir jede Scheu, dir meine Meinung zu sagen! Pfui!","temperament":["cold"]}
 {"id":"pressured.relief.rage.00064","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich muss vor dir nicht still sein! Endlich!","tags":["child"]}
 {"id":"pressured.relief.rage.00065","occasion":"pressured","feeling":"relief","stance":"rage","text":"Einmal fluchen hilft! Dein verdammtes Gequatsche war genug!","temperament":["hard"],"tags":["crude"]}
-{"id":"pressured.relief.rage.00066","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich könnt brüllen vor Glück, dass du so blöd bist!"}
+{"id":"pressured.relief.rage.00066","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich könnt brüllen vor Glück, dass du so blöd bist!","tags":["crude"]}
 {"id":"pressured.relief.rage.00067","occasion":"pressured","feeling":"relief","stance":"rage","text":"Diese Heimlichtuerei hat ein Ende! Schäm dich!","temperament":["soft"]}
 {"id":"pressured.relief.rage.00068","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ein Glück, dass {Zeuge} so lose Lippen hat! Jetzt kenn ich euch!","tags":["gossip"]}
 {"id":"pressured.relief.rage.00069","occasion":"pressured","feeling":"relief","stance":"rage","text":"Hinaus mit dem Druck! Bis das Moor wackelt!","tags":["moor"]}
-{"id":"pressured.relief.rage.00070","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ein Glück, dass du’s bist! Dir kann ich sagen, was für ein Lump du bist!","temperament":["sly"]}
+{"id":"pressured.relief.rage.00070","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ein Glück, dass du’s bist! Dir kann ich sagen, was für ein Lump du bist!","temperament":["sly"],"tags":["crude"]}
 {"id":"pressured.relief.rage.00071","occasion":"pressured","feeling":"relief","stance":"rage","text":"Die Ungewissheit war schlimmer als deine Erbärmlichkeit!","temperament":["cold"]}
 {"id":"pressured.relief.rage.00072","occasion":"pressured","feeling":"relief","stance":"rage","text":"Gottlob, endlich einen zum Anschreien!","temperament":["hard"],"tags":["religious"]}
 {"id":"pressured.relief.rage.00073","occasion":"pressured","feeling":"relief","stance":"rage","text":"Hast du noch was? Nein? Dann hörst du jetzt mich!"}
@@ -346,7 +346,7 @@
 {"id":"pressured.relief.rage.00091","occasion":"pressured","feeling":"relief","stance":"rage","text":"Gut, dass du dich verraten hast! Mir machst du nichts mehr vor!","temperament":["sly"]}
 {"id":"pressured.relief.rage.00092","occasion":"pressured","feeling":"relief","stance":"rage","text":"Das Schreien hat gefehlt. Jetzt fühl ich mich wieder wie ein Mensch!","temperament":["hard"]}
 {"id":"pressured.relief.rage.00093","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du petzt, {Zeuge} petzt, endlich seid ihr dran mit Zuhören!","tags":["gossip"]}
-{"id":"pressured.relief.rage.00094","occasion":"pressured","feeling":"relief","stance":"rage","text":"Da hast du mich endlich von dem Maulkorb befreit! Fort mit dir, ich kann’s wieder brüllen!"}
+{"id":"pressured.relief.rage.00094","occasion":"pressured","feeling":"relief","stance":"rage","text":"Dieser verfluchte Maulkorb ist ab! Hörst du, wie gut sich’s jetzt schreit?","tags":["crude"]}
 {"id":"pressured.relief.rage.00095","occasion":"pressured","feeling":"relief","stance":"rage","text":"Nie wieder auf den Knien vor dir! Halleluja!","tags":["religious"]}
 {"id":"pressured.relief.break_down.00041","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Endlich … ich muss mich festhalten.","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00042","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt fällt alles von mir ab. Auch die Knie."}
@@ -364,7 +364,7 @@
 {"id":"pressured.relief.break_down.00054","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie gut! Darauf wollt ich grad so schlau …","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00055","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich will den Gin gar nicht mehr. Nur schlafen.","tags":["drink"]}
 {"id":"pressured.relief.break_down.00056","occasion":"pressured","feeling":"relief","stance":"break_down","text":"So weit hab ich durchgehalten. Gut. Genug.","temperament":["cold"]}
-{"id":"pressured.relief.break_down.00057","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt ist die Luft raus, die ganze verfluchte Luft!","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.relief.break_down.00057","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt ist die Luft raus, die ganze verfluchte Luft!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.break_down.00058","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Es wird mir plötzlich so leicht, dass ich falle."}
 {"id":"pressured.relief.break_down.00059","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Das hat der Himmel … verzeih, die Augen.","tags":["religious"]}
 {"id":"pressured.relief.break_down.00060","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wär bloß was zum Anlehnen da, jetzt wo ich darf.","temperament":["soft"]}
@@ -455,7 +455,7 @@
 {"id":"pressured.relief.attack.00090","occasion":"pressured","feeling":"relief","stance":"attack","text":"Gut. Dein Schutz war mein Zögern. Das ist vorbei.","temperament":["cold"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00091","occasion":"pressured","feeling":"relief","stance":"attack","text":"Der Nebel ist weg. Ich seh dich gut genug!","tags":["threat","moor"]}
 {"id":"pressured.relief.attack.00092","occasion":"pressured","feeling":"relief","stance":"attack","text":"Puh, frei! Was hab ich dir versprochen, wenn’s so weit ist?","tags":["threat"]}
-{"id":"pressured.relief.attack.00093","occasion":"pressured","feeling":"relief","stance":"attack","text":"Mir ist das Zittern vergangen, du Hund! Mach Platz!","temperament":["hard"],"tags":["threat"]}
+{"id":"pressured.relief.attack.00093","occasion":"pressured","feeling":"relief","stance":"attack","text":"Mir ist das Zittern vergangen, du Hund! Mach Platz!","temperament":["hard"],"tags":["crude","threat"]}
 {"id":"pressured.relief.attack.00094","occasion":"pressured","feeling":"relief","stance":"attack","text":"Nun kann ich in aller Ruhe mit dir abrechnen.","temperament":["sly"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00095","occasion":"pressured","feeling":"relief","stance":"attack","text":"So, Schluss mit der Sorge! Lauf schon!","tags":["threat"]}
 {"id":"pressured.relief.flee.00041","occasion":"pressured","feeling":"relief","stance":"flee","text":"Frei! Ich bin weg!"}
@@ -601,7 +601,7 @@
 {"id":"pressured.relief.confess.00126","occasion":"pressured","feeling":"relief","stance":"confess","text":"Den Teil, der mich betrifft, bestätig ich mit größtem Behagen. Nun ist Ruh!","temperament":["sly"]}
 {"id":"pressured.relief.confess.00127","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich hab’s dir vorenthalten. Wie schön klingt das, wenn’s schon vorüber ist!"}
 {"id":"pressured.relief.confess.00128","occasion":"pressured","feeling":"relief","stance":"confess","text":"Es stimmt! Und jetzt darf ich {Zeuge} wieder grüßen, ohne dass ich mich umdrehen muss!","tags":["child"]}
-{"id":"pressured.relief.confess.00129","occasion":"pressured","feeling":"relief","stance":"confess","text":"Mit dem Rücken zur Wand redet sich’s plötzlich leicht. Wahr, verflucht!","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.relief.confess.00129","occasion":"pressured","feeling":"relief","stance":"confess","text":"Mit dem Rücken zur Wand redet sich’s plötzlich leicht. Wahr, verflucht!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.confess.00130","occasion":"pressured","feeling":"relief","stance":"confess","text":"Glaub {Zeuge}. Ich hab’s jetzt auch gesagt und beide Hände wieder frei.","temperament":["soft"]}
 {"id":"pressured.relief.confess.00131","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich ergänze das um ein volles Geständnis. Die Ungewissheit war aufreibend.","temperament":["cold"]}
 {"id":"pressured.relief.confess.00132","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich hab den Bissen endlich runter. Du hast recht, {Anrede}.","tags":["old"]}
@@ -632,14 +632,14 @@
 {"id":"pressured.relief.rage.00102","occasion":"pressured","feeling":"relief","stance":"rage","text":"Jetzt weiß ich, wer den Dreck ausplaudert! Zum Glück fällt’s mir bei dir leicht, die Tür zuzuknallen!","tags":["crude","gossip"]}
 {"id":"pressured.relief.rage.00103","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ach, wie gut, dass du dich so schäbig aufführst! Das erspart mir die Höflichkeit!","temperament":["sly"]}
 {"id":"pressured.relief.rage.00104","occasion":"pressured","feeling":"relief","stance":"rage","text":"Mir wird schon ganz warm, so könnt ich schimpfen! Endlich warm!","tags":["old"]}
-{"id":"pressured.relief.rage.00105","occasion":"pressured","feeling":"relief","stance":"rage","text":"Kein Maulkorb mehr für mich! Lass das endlich bleiben!","temperament":["hard"]}
+{"id":"pressured.relief.rage.00105","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich bin ich das Geraune los! Und jetzt halt du den verdammten Mund!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.rage.00106","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich kann dir sagen, wie satt ich dich hab! Wie schön!"}
 {"id":"pressured.relief.rage.00107","occasion":"pressured","feeling":"relief","stance":"rage","text":"Wenn das die ganze Zumutung ist, kann ich dir endlich die Tür zeigen!","temperament":["cold"]}
 {"id":"pressured.relief.rage.00108","occasion":"pressured","feeling":"relief","stance":"rage","text":"Mir reicht’s! Und was für Luft ich wieder hab zum Schreien!","temperament":["hard"]}
 {"id":"pressured.relief.rage.00109","occasion":"pressured","feeling":"relief","stance":"rage","text":"Das Getue ist vorbei, du falsches Aas! Ich werd dir den ganzen schönen Dank vor die Füße spucken!","tags":["crude","threat"]}
 {"id":"pressured.relief.rage.00110","occasion":"pressured","feeling":"relief","stance":"rage","text":"Nein, ich nehm kein Wort zurück! Ich fühl ja grad wieder die Füße!","temperament":["soft"]}
 {"id":"pressured.relief.rage.00111","occasion":"pressured","feeling":"relief","stance":"rage","text":"Es tut gut, dass man mal sagen darf, was {Zeuge} für einen Unsinn erzählt!","tags":["gossip"]}
-{"id":"pressured.relief.rage.00112","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich hab gewartet, bis die Großen weg sind! Jetzt sag ich dir was! Du stinkst!","tags":["child"]}
+{"id":"pressured.relief.rage.00112","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich hab gewartet, bis die Großen weg sind! Jetzt sag ich dir was! Du hast immer nur geschimpft, und ich kann viel lauter!","tags":["child"]}
 {"id":"pressured.relief.rage.00113","occasion":"pressured","feeling":"relief","stance":"rage","text":"Hosianna und zur Hölle mit dir! Beides auf einmal!","tags":["religious"]}
 {"id":"pressured.relief.rage.00114","occasion":"pressured","feeling":"relief","stance":"rage","text":"Dein Trumpf heißt also {Zeuge}! Mein Gott, wie lächerlich leicht du’s mir machst!","temperament":["cold"],"tags":["religious"]}
 {"id":"pressured.relief.rage.00115","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich kann ich dem Dreck den Rücken kehren! Was für eine Schweinerei!","temperament":["hard"],"tags":["crude"]}
@@ -651,16 +651,16 @@
 {"id":"pressured.relief.rage.00121","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich richte {Zeuge} selber aus, was ich von euch halte! Mir wird gleich leichter dabei!","tags":["gossip"]}
 {"id":"pressured.relief.rage.00122","occasion":"pressured","feeling":"relief","stance":"rage","text":"Nimm gefälligst zur Kenntnis, dass deine Drohung mir die letzte Sorge genommen hat!","temperament":["cold"]}
 {"id":"pressured.relief.rage.00123","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ha! Jetzt schrei ich auch noch vor Lachen über diesen jämmerlichen Versuch!","tags":["laugh"]}
-{"id":"pressured.relief.rage.00124","occasion":"pressured","feeling":"relief","stance":"rage","text":"Nur {Zeuge} hat das gesagt? Und deswegen machst du mir den ganzen Tag kaputt!","tags":["child"]}
+{"id":"pressured.relief.rage.00124","occasion":"pressured","feeling":"relief","stance":"rage","text":"Und du hast bloß das von {Zeuge}? Erst hab ich gedacht, jetzt ist der ganze Tag hin! Sag das doch gleich!","tags":["child"]}
 {"id":"pressured.relief.rage.00125","occasion":"pressured","feeling":"relief","stance":"rage","text":"Gesegnet sei der Augenblick, in dem ich dir sagen kann, was für ein Esel du bist!","tags":["religious"]}
 {"id":"pressured.relief.rage.00126","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich was zum Draufschimpfen, und zwar mit Berechtigung!","temperament":["hard"]}
 {"id":"pressured.relief.rage.00127","occasion":"pressured","feeling":"relief","stance":"rage","text":"Wieder frei für das, was mir gefällt! Dir zum Beispiel deutlich die Meinung sagen!","temperament":["sly"]}
 {"id":"pressured.relief.rage.00128","occasion":"pressured","feeling":"relief","stance":"rage","text":"Da! Einmal mit der Faust auf den Tisch und der Krampf ist weg!","tags":["violence"]}
 {"id":"pressured.relief.rage.00129","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich hatte mit Schlimmerem gerechnet. Weg mit dem peinlichen Plunder!","temperament":["cold"]}
 {"id":"pressured.relief.rage.00130","occasion":"pressured","feeling":"relief","stance":"rage","text":"Es gibt endlich keine Ausrede mehr für deine Gemeinheit! Ich will dich nicht sehen!","temperament":["soft"]}
-{"id":"pressured.relief.rage.00131","occasion":"pressured","feeling":"relief","stance":"rage","text":"Mit {Zeuge} kommst du mir? Ha, den verdammten Schrecken bin ich los!","temperament":["hard"],"tags":["crude"]}
+{"id":"pressured.relief.rage.00131","occasion":"pressured","feeling":"relief","stance":"rage","text":"Mit {Zeuge} kommst du mir? Den verdammten Schrecken bin ich los! Jetzt kann ich dir endlich die Meinung sagen!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.rage.00132","occasion":"pressured","feeling":"relief","stance":"rage","text":"Hätt ich mir den alten Hals nicht so lange zugeschnürt! Jetzt passt das ganze Donnerwetter raus!","tags":["old"]}
-{"id":"pressured.relief.rage.00133","occasion":"pressured","feeling":"relief","stance":"rage","text":"Zum Glück brauch ich vor dir nicht mehr auf meine Zunge zu achten, du Pest!","tags":["religious"]}
+{"id":"pressured.relief.rage.00133","occasion":"pressured","feeling":"relief","stance":"rage","text":"Zum Glück brauch ich vor dir nicht mehr auf meine Zunge zu achten, du Pest!","tags":["crude"]}
 {"id":"pressured.relief.rage.00134","occasion":"pressured","feeling":"relief","stance":"rage","text":"Und das war’s, was mir den Schlaf hätte rauben sollen? Pfui über dich!"}
 {"id":"pressured.relief.rage.00135","occasion":"pressured","feeling":"relief","stance":"rage","text":"Das halbe Dorf weiß jetzt Bescheid? Umso besser, dann kann ich dich gleich öffentlich anschreien!","tags":["gossip"]}
 {"id":"pressured.relief.rage.00136","occasion":"pressured","feeling":"relief","stance":"rage","text":"Wie gut, ich muss nicht mehr leise sein! Raus! Raus!","tags":["child"]}
@@ -671,7 +671,7 @@
 {"id":"pressured.relief.rage.00141","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich reiner Tisch! Jetzt gibt’s hier einen Krach wie im Steinbruch!","temperament":["hard"]}
 {"id":"pressured.relief.rage.00142","occasion":"pressured","feeling":"relief","stance":"rage","text":"Das erste Mal, dass mir nach deinem Besuch noch die eigene Stimme gehört! Raus!","temperament":["soft"]}
 {"id":"pressured.relief.rage.00143","occasion":"pressured","feeling":"relief","stance":"rage","text":"Darf ich dich endlich in die Hölle wünschen? Es war höchste Zeit!","tags":["religious"]}
-{"id":"pressured.relief.rage.00144","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du bist durchschaubar! Ich wünschte, ich hätte schon früher gewusst, was für ein Trottel du bist!","temperament":["cold"]}
+{"id":"pressured.relief.rage.00144","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du bist durchschaubar! Ich wünschte, ich hätte schon früher gewusst, was für ein Trottel du bist!","temperament":["cold"],"tags":["crude"]}
 {"id":"pressured.relief.rage.00145","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du glaubst {Zeuge}? Wunderbar! Dann geh da klatschen und lass mich frei atmen!","tags":["gossip"]}
 {"id":"pressured.relief.rage.00146","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich muss gar nicht nachsitzen, also hör auf, wie ein Lehrer zu schimpfen!","tags":["child"]}
 {"id":"pressured.relief.rage.00147","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich haben wir den ganzen Dreck am Licht! Schön, jetzt sieht man, was an dir klebt!","temperament":["sly"],"tags":["crude"]}
@@ -687,7 +687,7 @@
 {"id":"pressured.relief.break_down.00102","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Dank dir, Herr, ich spür den Boden unter meinen Knien.","tags":["religious"]}
 {"id":"pressured.relief.break_down.00103","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich geb mich geschlagen, {Anrede}. Das mit den Knien kommt nicht mal mit Absicht.","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00104","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Mir fällt der Stein vom Herzen. Und ich fall hinterher."}
-{"id":"pressured.relief.break_down.00105","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie gut, dass mich der Stuhl noch kennt. Ganz allein find ich ihn nicht mehr.","tags":["old"]}
+{"id":"pressured.relief.break_down.00105","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie gut, dass mich der Stuhl noch kennt. Ganz allein find ich ihn nicht mehr.","tags":["old","sitting"]}
 {"id":"pressured.relief.break_down.00106","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich muss nicht weiterkämpfen! Wär ich doch gleich zu dir gekrochen!","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00107","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich hoffe, du nimmst es als gutes Zeichen, dass ich jetzt in Tränen ausbreche.","temperament":["cold"]}
 {"id":"pressured.relief.break_down.00108","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ach, wenn {Zeuge} das schon hinter sich hat, brauch ich nur mehr … oh!"}
@@ -730,7 +730,7 @@
 {"id":"pressured.relief.break_down.00145","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich lach und wein in einem Zug, das macht mir in dem Alter keiner nach.","tags":["old","laugh"]}
 {"id":"pressured.relief.break_down.00146","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt weißt du endlich genug. Mehr könnt ich gar nicht … ich will bloß hinunter."}
 {"id":"pressured.relief.break_down.00147","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Mir ist so viel leichter, als ich gedacht hab. Gleich nimmt’s mir auch noch die Beine!","temperament":["soft"]}
-{"id":"pressured.relief.break_down.00148","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie gut, dass du den Stuhl hast stehen lassen! Ich wär glatt zu Boden … ach, zu spät.","temperament":["sly"]}
+{"id":"pressured.relief.break_down.00148","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie gut, dass du es endlich glaubst! Ich hab noch eine Ausrede, aber ich find sie nicht, und jetzt ist sie ja … ach.","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00149","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt kann ich die Hände wieder aufmachen. Himmel, wer hebt mir das alles auf?","temperament":["hard"]}
 {"id":"pressured.relief.break_down.00150","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ein Glück, {Anrede}, dass du nicht früher gegangen bist. Ich find die Wand gar nicht."}
 {"id":"pressured.relief.attack.00096","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ich muss die Hände nicht mehr auf dem Rücken halten! Endlich!","tags":["threat"]}
@@ -791,7 +791,7 @@
 {"id":"pressured.relief.flee.00096","occasion":"pressured","feeling":"relief","stance":"flee","text":"Jetzt bin ich so leicht, da komm ich glatt über den Zaun!"}
 {"id":"pressured.relief.flee.00097","occasion":"pressured","feeling":"relief","stance":"flee","text":"Gut, dass du die Tür nicht abgeschlossen hast. Ich muss fort!","temperament":["soft"]}
 {"id":"pressured.relief.flee.00098","occasion":"pressured","feeling":"relief","stance":"flee","text":"Dein Zögern erspart mir das Betteln. Leb wohl!","temperament":["cold"]}
-{"id":"pressured.relief.flee.00099","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ha, die Beine tun’s noch! Aus der Bahn!","temperament":["hard"]}
+{"id":"pressured.relief.flee.00099","occasion":"pressured","feeling":"relief","stance":"flee","text":"Die Beine tun’s noch! Aus der Bahn!","temperament":["hard"]}
 {"id":"pressured.relief.flee.00100","occasion":"pressured","feeling":"relief","stance":"flee","text":"Der Herr hat mir den Ausgang gezeigt. So schnell wie möglich hinterher!","tags":["religious"]}
 {"id":"pressured.relief.flee.00101","occasion":"pressured","feeling":"relief","stance":"flee","text":"Hurra, ich kann nach Hause rennen! Der Weg ist frei!","tags":["child"]}
 {"id":"pressured.relief.flee.00102","occasion":"pressured","feeling":"relief","stance":"flee","text":"Dein langer Vortrag hat mir Zeit gelassen, mir einen Abgang auszudenken. Adieu!","temperament":["sly"]}
@@ -855,7 +855,7 @@
 {"id":"pressured.relief.lie_again.00105","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Mir ist ja gleich viel besser. Ich hab dich nämlich nicht angeschwindelt, auch damals nicht.","temperament":["soft"]}
 {"id":"pressured.relief.lie_again.00106","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Es war so, wie ich dir’s erzählt hab, und das drückt mir jetzt gar nicht mehr auf die Brust."}
 {"id":"pressured.relief.lie_again.00107","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Diese Behauptung ist falsch. Erfreulich, dass ich sie nicht ernst nehmen muss!","temperament":["cold"]}
-{"id":"pressured.relief.lie_again.00108","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Dafür hab ich gezittert? Ist doch alles verlogener Mist!","temperament":["hard"]}
+{"id":"pressured.relief.lie_again.00108","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Dafür hab ich gezittert? Ist doch alles verlogener Mist!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.lie_again.00109","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Da kann ich ja die Daumen wieder aufmachen. Es ist alles richtig, wie ich’s dir gesagt hab!","tags":["child"]}
 {"id":"pressured.relief.lie_again.00110","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Gut, dass {Zeuge} so gerne Geschichten erzählt. Geflunkert war’s!","tags":["gossip"]}
 {"id":"pressured.relief.lie_again.00111","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ich hab dir schon die Wahrheit gesagt und jetzt sag ich’s noch mal. Aber wie gut du mir tust, wenn du so fragst!","temperament":["soft"]}
@@ -939,7 +939,7 @@
 {"id":"pressured.relief.confess.00189","occasion":"pressured","feeling":"relief","stance":"confess","text":"Weg mit der Ausrede! Ich gesteh’s ja liebend gern.","temperament":["sly"]}
 {"id":"pressured.relief.confess.00190","occasion":"pressured","feeling":"relief","stance":"confess","text":"Gleich fühl ich mich leichter. Ich sag’s dir frei heraus.","temperament":["sly"]}
 {"id":"pressured.relief.confess.00191","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich gesteh’s. Der Ofen zieht wieder!","temperament":["mad"]}
-{"id":"pressured.relief.confess.00192","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ja, und der Schatten sitzt wieder richtig.","temperament":["mad"]}
+{"id":"pressured.relief.confess.00192","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ja, und der Schatten sitzt wieder richtig.","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.relief.confess.00193","occasion":"pressured","feeling":"relief","stance":"confess","text":"Alles wahr, {Anrede}. Mir ist der Spuk aus den Ohren.","temperament":["mad"]}
 {"id":"pressured.relief.confess.00194","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich sag ja, und die Wände rücken wieder auseinander!","temperament":["mad"]}
 {"id":"pressured.relief.confess.00195","occasion":"pressured","feeling":"relief","stance":"confess","text":"Puh, jetzt kann das Ja aus mir rauskriechen!","temperament":["mad"]}
@@ -973,7 +973,7 @@
 {"id":"pressured.relief.rage.00163","occasion":"pressured","feeling":"relief","stance":"rage","text":"Dir kann ich’s endlich sagen, {Anrede}! Wie viel ich von der ganzen Quälerei halt, wirst du jetzt zu hören kriegen!","temperament":["soft"]}
 {"id":"pressured.relief.rage.00164","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich brauch’s nicht länger runterzuschlucken!","temperament":["soft"]}
 {"id":"pressured.relief.rage.00165","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du kannst mich endlich in Frieden lassen!","temperament":["soft"]}
-{"id":"pressured.relief.rage.00166","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich, ich kann dir wieder ins Gesicht sagen, was für ein Scheusal du bist!","temperament":["soft"]}
+{"id":"pressured.relief.rage.00166","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich, ich kann dir wieder ins Gesicht sagen, was für ein Scheusal du bist!","temperament":["soft"],"tags":["crude"]}
 {"id":"pressured.relief.rage.00167","occasion":"pressured","feeling":"relief","stance":"rage","text":"Hörst du? Ich kann wieder laut sein!","temperament":["soft"]}
 {"id":"pressured.relief.rage.00168","occasion":"pressured","feeling":"relief","stance":"rage","text":"Geh doch! Ich komm jetzt allein zurecht!","temperament":["soft"]}
 {"id":"pressured.relief.rage.00169","occasion":"pressured","feeling":"relief","stance":"rage","text":"So, jetzt atme ich durch und dann bist du still!","temperament":["soft"]}
@@ -1023,7 +1023,7 @@
 {"id":"pressured.relief.break_down.00153","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Lass mich rutschen, ist jetzt eh vorbei.","temperament":["hard"]}
 {"id":"pressured.relief.break_down.00154","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Der Brocken ist weg! Meine Beine auch!","temperament":["hard"]}
 {"id":"pressured.relief.break_down.00155","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Hab ich ein Schwein, dass der Boden nah ist!","temperament":["hard"]}
-{"id":"pressured.relief.break_down.00156","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Gib mir ’nen Schluck, jetzt zitter ich erst recht!","temperament":["hard"]}
+{"id":"pressured.relief.break_down.00156","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Gib mir ’nen Schluck, jetzt zitter ich erst recht!","temperament":["hard"],"tags":["drink"]}
 {"id":"pressured.relief.break_down.00157","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Überstanden. Verdammt, ich heul ja wirklich!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.break_down.00158","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Her mit dem Tuch, jetzt darf’s laufen!","temperament":["hard"]}
 {"id":"pressured.relief.break_down.00159","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Bin weich wie Butter, aber frei.","temperament":["hard"],"tags":["food"]}
@@ -1048,7 +1048,7 @@
 {"id":"pressured.relief.break_down.00178","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie angenehm, sich nicht mehr halten zu müssen.","temperament":["cold"]}
 {"id":"pressured.relief.break_down.00179","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Der Erfolg hat mich mehr erschöpft als die Sorge.","temperament":["cold"]}
 {"id":"pressured.relief.break_down.00180","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ausgezeichnet. Nun macht der Kreislauf nicht mehr mit.","temperament":["cold"]}
-{"id":"pressured.relief.break_down.00181","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich steh gleich wieder auf. Ach, wozu eigentlich?","temperament":["sly"]}
+{"id":"pressured.relief.break_down.00181","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich steh gleich wieder auf. Ach, wozu eigentlich?","temperament":["sly"],"tags":["sitting"]}
 {"id":"pressured.relief.break_down.00182","occasion":"pressured","feeling":"relief","stance":"break_down","text":"So leicht komm ich davon? Fang mich auf!","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00183","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Hätt ich gleich gewusst, wie gut sich’s unten liegt!","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00184","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Soll {Zeuge} ruhig sehen, wie gut mir das Weinen tut.","temperament":["sly"]}
@@ -1065,13 +1065,13 @@
 {"id":"pressured.relief.break_down.00195","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Der Lärm geht weg. Ich fall ihm nach.","temperament":["mad"]}
 {"id":"pressured.relief.break_down.00196","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ach, mein Schatten hat mich aufgefangen!","temperament":["mad"]}
 {"id":"pressured.relief.break_down.00197","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Meine Tränen sind wieder klar, dem Himmel sei Dank!","temperament":["mad"],"tags":["religious"]}
-{"id":"pressured.relief.break_down.00198","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Das Wasser steht still. Lass mich darin sitzen.","temperament":["mad"]}
+{"id":"pressured.relief.break_down.00198","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Das Wasser steht still. Lass mich darin sitzen.","temperament":["mad"],"tags":["sitting","occult"]}
 {"id":"pressured.relief.break_down.00199","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Der Stein rollt von der Brust. Lasst mich noch liegen!","temperament":["mad"]}
 {"id":"pressured.relief.break_down.00200","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Der Bann ist weg. Puste mich nicht an!","temperament":["mad"]}
 {"id":"pressured.relief.break_down.00201","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt hab ich Puddingbeine. Ist das schön!","tags":["child","food"]}
 {"id":"pressured.relief.break_down.00202","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich wein doch bloß, weil’s wieder gut ist.","tags":["child"]}
 {"id":"pressured.relief.break_down.00203","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Du fängst mich ja auf, das ist gut!","tags":["child"]}
-{"id":"pressured.relief.break_down.00204","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Die alten Knie zittern vor Freude. Darf ich sitzen?","tags":["old"]}
+{"id":"pressured.relief.break_down.00204","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Die alten Knie zittern vor Freude. Darf ich sitzen?","tags":["old","sitting"]}
 {"id":"pressured.relief.break_down.00205","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Zum Glück steht mir das Schluchzen noch zu.","tags":["old"]}
 {"id":"pressured.relief.break_down.00206","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Dem Himmel sei Dank! Ich kann die Hände nicht mehr falten.","tags":["religious"]}
 {"id":"pressured.relief.break_down.00207","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Setz mich hin, jetzt brauch ich nichts mehr auszuhalten.","tags":["sitting"]}
@@ -1086,7 +1086,7 @@
 {"id":"pressured.relief.attack.00156","occasion":"pressured","feeling":"relief","stance":"attack","text":"Du wirst mich endlich laut und deutlich hören!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00157","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ach, wie leicht mir ums Herz wird, wenn ich losbrülle!","temperament":["hard"]}
 {"id":"pressured.relief.attack.00158","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ich bin wieder bei Stimme. Was du jetzt hörst, juckt dir noch morgen in den Knochen!","temperament":["hard"],"tags":["threat"]}
-{"id":"pressured.relief.attack.00159","occasion":"pressured","feeling":"relief","stance":"attack","text":"Jetzt darf ich endlich loslegen, verflucht!","temperament":["hard"],"tags":["threat","occult"]}
+{"id":"pressured.relief.attack.00159","occasion":"pressured","feeling":"relief","stance":"attack","text":"Jetzt darf ich endlich loslegen, verflucht!","temperament":["hard"],"tags":["crude","threat"]}
 {"id":"pressured.relief.attack.00160","occasion":"pressured","feeling":"relief","stance":"attack","text":"Heute mach ich reinen Tisch mit dir!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00161","occasion":"pressured","feeling":"relief","stance":"attack","text":"Oh, jetzt kann ich dir endlich etwas anbieten! Ein Löffelchen, ja?","temperament":["soft"],"tags":["food"]}
 {"id":"pressured.relief.attack.00162","occasion":"pressured","feeling":"relief","stance":"attack","text":"Da sind ja deine Hände, ich hatte sie schon gesucht. Zum Annehmen brauchst du beide!","temperament":["soft"]}
@@ -1198,16 +1198,16 @@
 {"id":"pressured.relief.flee.00208","occasion":"pressured","feeling":"relief","stance":"flee","text":"Das Scheißglück nehm ich mit!","tags":["crude"]}
 {"id":"pressured.relief.flee.00209","occasion":"pressured","feeling":"relief","stance":"flee","text":"Du hörst mich draußen noch vor Freude lachen!","tags":["laugh"]}
 {"id":"pressured.relief.flee.00210","occasion":"pressured","feeling":"relief","stance":"flee","text":"Hinaus in den Nebel, endlich Luft!","tags":["moor"]}
-{"id":"pressured.relief.lie_again.00151","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Puh! Gegen den Mist hält mein Wort locker stand!","temperament":["hard"]}
+{"id":"pressured.relief.lie_again.00151","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Puh! Gegen den Mist hält mein Wort locker stand!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.lie_again.00152","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Das ist alles? Zum Donner, nein!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00153","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Gut, dass du so danebenliegst!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00154","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Nichts dran! Mann, mit besserem Material hättest du mir aber einheizen können!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00155","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Na also! Nein, nichts dran, ein Glück!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00156","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Bei so einem Witz bleib ich gern bei der Wahrheit!","temperament":["hard"]}
-{"id":"pressured.relief.lie_again.00157","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ha, die Sache ist vom Tisch! Lügerei!","temperament":["hard"]}
+{"id":"pressured.relief.lie_again.00157","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Das ist eine faustdicke Lüge! Und mir wird zum ersten Mal seit Tagen wieder warm in den Füßen!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00158","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Gott sei Lob, das kann ich abstreiten!","temperament":["hard"],"tags":["religious"]}
 {"id":"pressured.relief.lie_again.00159","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Das soll mich umwerfen? Alles erlogen, da bin ich ja beruhigt!","temperament":["hard"]}
-{"id":"pressured.relief.lie_again.00160","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ja, leck mich, so einfach! Nein!","temperament":["hard"]}
+{"id":"pressured.relief.lie_again.00160","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ja, leck mich, so einfach! Nein!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.lie_again.00161","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ach, dann hat {Zeuge} sich nur geirrt!","temperament":["soft"]}
 {"id":"pressured.relief.lie_again.00162","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Wie gut, dass die Wahrheit so harmlos ist. Nein, ganz bestimmt nicht.","temperament":["soft"]}
 {"id":"pressured.relief.lie_again.00163","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Mir wird ganz warm. Mein Wort reicht doch, ja?","temperament":["soft"]}
@@ -1344,7 +1344,7 @@
 {"id":"pressured.relief.rage.00234","occasion":"pressured","feeling":"relief","stance":"rage","text":"Wie angenehm, der Zorn vertreibt die Übelkeit! Du bist unerträglich!","temperament":["cold"]}
 {"id":"pressured.relief.rage.00235","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich werde mich nicht länger beherrschen müssen. Verlasse augenblicklich den Raum!","temperament":["cold"]}
 {"id":"pressured.relief.rage.00236","occasion":"pressured","feeling":"relief","stance":"rage","text":"Es ist genug! Was für eine Wohltat, dir das in aller Deutlichkeit sagen zu können!","temperament":["cold"]}
-{"id":"pressured.relief.rage.00237","occasion":"pressured","feeling":"relief","stance":"rage","text":"Den Versuch mit {Zeuge} hast du glänzend verdorben! Ich kann mich endlich wieder setzen!","temperament":["cold"]}
+{"id":"pressured.relief.rage.00237","occasion":"pressured","feeling":"relief","stance":"rage","text":"Den Versuch mit {Zeuge} hast du glänzend verdorben! Ich kann mich endlich wieder setzen!","temperament":["cold"],"tags":["sitting"]}
 {"id":"pressured.relief.rage.00238","occasion":"pressured","feeling":"relief","stance":"rage","text":"Weiter reicht dein Wissen nicht? Vorzüglich! Dann raus hier!","temperament":["cold"]}
 {"id":"pressured.relief.rage.00239","occasion":"pressured","feeling":"relief","stance":"rage","text":"Das verbitte ich mir! Wie gut, dass ich jetzt auf Höflichkeiten verzichten darf!","temperament":["cold"]}
 {"id":"pressured.relief.rage.00240","occasion":"pressured","feeling":"relief","stance":"rage","text":"Damit hast du dich selbst zum Gehen verurteilt. Ich begrüße es!","temperament":["cold"]}
@@ -1352,7 +1352,7 @@
 {"id":"pressured.relief.rage.00242","occasion":"pressured","feeling":"relief","stance":"rage","text":"Mir fällt ein Stein vom Herzen, {Anrede}, und zwar direkt auf deine schöne Geschichte!","temperament":["sly"]}
 {"id":"pressured.relief.rage.00243","occasion":"pressured","feeling":"relief","stance":"rage","text":"Jetzt hör aber auf mit {Zeuge}! Endlich hab ich die Arme frei, ich hab zu lang Manieren für zwei geschleppt!","temperament":["sly"]}
 {"id":"pressured.relief.rage.00244","occasion":"pressured","feeling":"relief","stance":"rage","text":"Wunderbar, du legst noch einmal nach! Ich dachte schon, mir bleibt der ganze Ärger im Bauch stecken!","temperament":["sly"]}
-{"id":"pressured.relief.rage.00245","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du hörst jetzt auf mit deinem Mist und ich hör auf mit dem Zittern. Abgemacht!","temperament":["sly"]}
+{"id":"pressured.relief.rage.00245","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du hörst jetzt auf mit deinem Mist und ich hör auf mit dem Zittern. Abgemacht!","temperament":["sly"],"tags":["crude"]}
 {"id":"pressured.relief.rage.00246","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich kenn ich den Preis für dein freundliches Gesicht! Zum Teufel damit!","temperament":["sly"],"tags":["money"]}
 {"id":"pressured.relief.rage.00247","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du hast mir einen Gefallen getan! Jetzt weiß ich, auf wen ich am liebsten schimpfe!","temperament":["sly"]}
 {"id":"pressured.relief.rage.00248","occasion":"pressured","feeling":"relief","stance":"rage","text":"Seit du {Zeuge} gesagt hast, ärger ich mich über meine guten Manieren. Die spar ich mir jetzt!","temperament":["sly"]}
@@ -1372,7 +1372,7 @@
 {"id":"pressured.relief.rage.00262","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich hatte gar keine Angst vor {Zeuge}, ich hatte Bauchweh! Jetzt ist’s weg, geh du auch!","tags":["child"]}
 {"id":"pressured.relief.rage.00263","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich brüll ja noch wie vor fünfzig Jahren! Hör auf, mich so zu ärgern!","tags":["old"]}
 {"id":"pressured.relief.rage.00264","occasion":"pressured","feeling":"relief","stance":"rage","text":"Was fällt dir ein, mir solche Sorgen zu machen! Musste ich dafür so alt werden?","tags":["old"]}
-{"id":"pressured.relief.rage.00265","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ha, jetzt geht mir die Scheiße nicht mehr auf den Magen! Raus!","tags":["crude"]}
+{"id":"pressured.relief.rage.00265","occasion":"pressured","feeling":"relief","stance":"rage","text":"Jetzt geht mir die Scheiße nicht mehr auf den Magen! Raus!","tags":["crude"]}
 {"id":"pressured.relief.rage.00266","occasion":"pressured","feeling":"relief","stance":"rage","text":"Du kannst mich kreuzweise! Ach, war das ein schöner Satz!","tags":["crude"]}
 {"id":"pressured.relief.rage.00267","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich hab meine Ruhe endlich wieder! Brichst du sie, fliegst du raus!","tags":["threat"]}
 {"id":"pressured.relief.rage.00268","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich hab endlich wieder eine ruhige Hand! Noch ein Wort und ich schreib deine Gemeinheiten an jede Tür!","tags":["threat"]}
@@ -1380,9 +1380,9 @@
 {"id":"pressured.relief.rage.00270","occasion":"pressured","feeling":"relief","stance":"rage","text":"Hör auf, sonst brüll ich dich durchs ganze Dorf! Ich hab wieder Luft genug!","tags":["threat"]}
 {"id":"pressured.relief.break_down.00211","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Lass los. Ich krieg’s jetzt selber raus … Ah, verdammt, die Beine!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.break_down.00212","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Der Druck ist weg. Hat gleich die Knochen mitgenommen!","temperament":["hard"]}
-{"id":"pressured.relief.break_down.00213","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Gut, dass {Zeuge} endlich … Nein, erst muss ich mich setzen!","temperament":["hard"]}
-{"id":"pressured.relief.break_down.00214","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Die Luft ist rein, die Knie sind weich! Gib mir den Stuhl, Mensch!","temperament":["hard"]}
-{"id":"pressured.relief.break_down.00215","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ist’s vorbei? Ha, jetzt haut’s mich doch noch um!","temperament":["hard"]}
+{"id":"pressured.relief.break_down.00213","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Gut, dass {Zeuge} endlich … Nein, erst muss ich mich setzen!","temperament":["hard"],"tags":["sitting"]}
+{"id":"pressured.relief.break_down.00214","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Die Luft ist rein, die Knie sind weich! Gib mir den Stuhl, Mensch!","temperament":["hard"],"tags":["sitting"]}
+{"id":"pressured.relief.break_down.00215","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ist’s vorbei? Mir ist ja so … jetzt haut’s mich doch noch um!","temperament":["hard"]}
 {"id":"pressured.relief.break_down.00216","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Zum Teufel, fühlt sich Freiheit immer an wie ein Schlag vor den Bauch?","temperament":["hard"]}
 {"id":"pressured.relief.break_down.00217","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Kann mich einer halten? Ich hatte ja keine Ahnung, wie schwer das alles war!","temperament":["hard"]}
 {"id":"pressured.relief.break_down.00218","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Sag {Zeuge}, ich hab’s überstanden. Darf ich mich hinlegen?","temperament":["hard"]}
@@ -1391,16 +1391,16 @@
 {"id":"pressured.relief.break_down.00221","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich muss ein bisschen weinen. Weil’s vorbei ist, {Anrede}, weil’s vorbei ist.","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00222","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie gut du mir tust! Lass mich die Hand noch eine Weile halten, ich rutsch sonst runter.","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00223","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ach, wenn ich das gewusst hätte! Jetzt lauf ich über wie der Eimer am Brunnen!","temperament":["soft"]}
-{"id":"pressured.relief.break_down.00224","occasion":"pressured","feeling":"relief","stance":"break_down","text":"{Zeuge} wird doch nicht noch mal … Nein? Gib mir den Stuhl, bitte.","temperament":["soft"]}
+{"id":"pressured.relief.break_down.00224","occasion":"pressured","feeling":"relief","stance":"break_down","text":"{Zeuge} wird doch nicht noch mal … Nein? Dann kann ich ja endlich den Brief zerreißen, wenn ich bloß die Kraft in den Fingern hätt!","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00225","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ist das schön still. Ich hör jetzt erst, wie ich selber schnaufe!","temperament":["soft"]}
-{"id":"pressured.relief.break_down.00226","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Die ganze Spannung ist weg und ich kann nichts mehr als hier sitzen und schniefen.","temperament":["soft"]}
+{"id":"pressured.relief.break_down.00226","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Die ganze Spannung ist weg und ich kann nichts mehr als hier sitzen und schniefen.","temperament":["soft"],"tags":["sitting"]}
 {"id":"pressured.relief.break_down.00227","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich möchte mich bei dir bedanken. Warte, bis ich wieder mit der Stimme zurechtkomme.","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00228","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Sag bitte {Zeuge}, dass ich jetzt wieder … Ich kann nicht mal den Satz, hilf mir!","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00229","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie ich mir das gewünscht hab! Warum geben mir denn jetzt die Knie nach?","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00230","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt wär alles wieder gut und gerade jetzt brauch ich so einen Arm um mich!","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00231","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich benötige Hilfe beim Aufstehen. Die Anspannung war offenbar das Einzige, was mich hielt.","temperament":["cold"]}
 {"id":"pressured.relief.break_down.00232","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Zu Ende? Gut. Mir wird ganz schwarz, das geht vorüber.","temperament":["cold"]}
-{"id":"pressured.relief.break_down.00233","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie bequem wäre jetzt eine … Bitte, die Bank!","temperament":["cold"]}
+{"id":"pressured.relief.break_down.00233","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wie bequem wäre jetzt eine … Bitte, die Bank!","temperament":["cold"],"tags":["sitting"]}
 {"id":"pressured.relief.break_down.00234","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Sag {Zeuge}, ich bin außerordentlich dankbar. Fürs Erste benötige ich Riechsalz.","temperament":["cold"]}
 {"id":"pressured.relief.break_down.00235","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Mein Kopf ist wieder klar. Ich wünschte, ich könnte das auch von meinem Blick behaupten.","temperament":["cold"]}
 {"id":"pressured.relief.break_down.00236","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ausgezeichnet. Nimm die Tasse, ich kann meine Finger nicht mehr schließen.","temperament":["cold"]}
@@ -1411,11 +1411,11 @@
 {"id":"pressured.relief.break_down.00241","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ha, das kann ich ja weglachen. Wenn ich wieder ein bisschen Luft hab, {Anrede}!","temperament":["sly"],"tags":["laugh"]}
 {"id":"pressured.relief.break_down.00242","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Diese elende Sorge brauch ich nicht mehr. Die Beine allerdings hätt ich gern zurück!","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00243","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Hab ich mich doch glatt durch die ganze Sache durchgemogelt und jetzt scheiter ich am Stehen!","temperament":["sly"]}
-{"id":"pressured.relief.break_down.00244","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Den Stein, der da runtergefallen ist, kann {Zeuge} haben. Ich muss mich leider draufsetzen!","temperament":["sly"]}
+{"id":"pressured.relief.break_down.00244","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Den Stein, der da runtergefallen ist, kann {Zeuge} haben. Ich muss mich leider draufsetzen!","temperament":["sly"],"tags":["sitting"]}
 {"id":"pressured.relief.break_down.00245","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Meine Tränen kommen genau richtig. Bei dir gelten die doch auch als Dank?","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00246","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Alles vorüber, und mir fällt noch eine Ausrede ein. Eine ganz schlechte, ich glaub, mir ist wirklich übel!","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00247","occasion":"pressured","feeling":"relief","stance":"break_down","text":"{Zeuge} hat mir das Herz leichter gemacht. Den Kopf krieg ich aber keinen Zoll mehr hoch!","temperament":["sly"]}
-{"id":"pressured.relief.break_down.00248","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ist das Schwanken, wenn man aufatmet, im Preis inbegriffen? Ich möchte noch einen Stuhl dazu!","temperament":["sly"],"tags":["money"]}
+{"id":"pressured.relief.break_down.00248","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ist das Schwanken, wenn man aufatmet, im Preis inbegriffen? Ich möchte noch einen Stuhl dazu!","temperament":["sly"],"tags":["money","sitting"]}
 {"id":"pressured.relief.break_down.00249","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Kaum gibst du nach, schon werden aus dir zwei. Mit einem wär mir wohler, halt mich!","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00250","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Der Ausweg war mir schon klar. Aber wer hat denn den Knien gesagt, sie sollen sich gleich verabschieden?","temperament":["sly"]}
 {"id":"pressured.relief.break_down.00251","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Das Moor hat mich ausgespuckt. Ich brauch trockenen Boden, ich sinke schon wieder!","temperament":["mad"],"tags":["moor","occult"]}
@@ -1429,23 +1429,23 @@
 {"id":"pressured.relief.break_down.00259","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Siehst du die Engel? Die nehmen mir die Last und ich hab die Hände nicht mehr zum Festhalten!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.relief.break_down.00260","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Die Tür ist wieder da! Sag ihr, sie soll zu mir kommen, ich kann nicht hin!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.relief.break_down.00261","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ist alles gut? Wieso wein ich denn jetzt? Ich war doch so tapfer!","tags":["child"]}
-{"id":"pressured.relief.break_down.00262","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich will, dass {Zeuge} das weiß. Ich hab’s geschafft, aber aufstehen muss ich noch üben!","tags":["child"]}
-{"id":"pressured.relief.break_down.00263","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Oh, die alten Knie! Die haben auch geglaubt, ich könnte mich endlich setzen!","tags":["old"]}
+{"id":"pressured.relief.break_down.00262","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich will, dass {Zeuge} das weiß. Ich hab’s geschafft, aber aufstehen muss ich noch üben!","tags":["child","sitting"]}
+{"id":"pressured.relief.break_down.00263","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Oh, die alten Knie! Die haben auch geglaubt, ich könnte mich endlich setzen!","tags":["old","sitting"]}
 {"id":"pressured.relief.break_down.00264","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich hatte schon mit dem Ende gerechnet. Jetzt steh ich da und weiß das Leben nicht mehr anzufangen!","tags":["old"]}
-{"id":"pressured.relief.break_down.00265","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wenn das Gerede aufhört, dann … Wie gut, gib mir den Stuhl, ich hör nichts mehr!","tags":["gossip"]}
+{"id":"pressured.relief.break_down.00265","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wenn das Gerede aufhört, dann … Wie gut, ich hör nichts mehr! Außer meinem eigenen Schluchzen.","tags":["gossip"]}
 {"id":"pressured.relief.break_down.00266","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wenigstens braucht {Zeuge} jetzt niemandem mehr zu sagen, wie ich … Wie gut, gib mir das Tuch!","tags":["gossip"]}
 {"id":"pressured.relief.break_down.00267","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Lachen wollt ich, weil es so gut ausgegangen ist. Jetzt schluchz ich wie der Regen!","tags":["laugh"]}
 {"id":"pressured.relief.break_down.00268","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Halt mich doch mal am Arm, ich kipp vor Lachen noch um! Es ist wirklich vorbei!","tags":["laugh"]}
 {"id":"pressured.relief.break_down.00269","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Herr, ich dank dir … Kann hier mal jemand das Amen zu Ende sagen?","tags":["religious"]}
 {"id":"pressured.relief.break_down.00270","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Wenn der Himmel einen freispricht, sollte er einem auch beim Aufstehen helfen. Ich krieg die Hände nicht vom Boden!","tags":["religious"]}
-{"id":"pressured.relief.attack.00211","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ha, jetzt hab ich die Hände frei! Warte nur!","temperament":["hard"],"tags":["threat"]}
+{"id":"pressured.relief.attack.00211","occasion":"pressured","feeling":"relief","stance":"attack","text":"Jetzt hast du mir einen Gefallen getan! Die Faust geht wieder zu!","temperament":["hard"],"tags":["threat","violence"]}
 {"id":"pressured.relief.attack.00212","occasion":"pressured","feeling":"relief","stance":"attack","text":"Wie gut das tut! Ich krieg sogar noch genug Luft, um dich aus dem Haus zu schreien!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00213","occasion":"pressured","feeling":"relief","stance":"attack","text":"Keine Sorge mehr, was ich dir sagen soll. Ich zeig dir’s!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00214","occasion":"pressured","feeling":"relief","stance":"attack","text":"Den Kloß bin ich los und dich jetzt auch!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00215","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ich dachte schon, ich käme nicht mehr dran. Stell dich gerade hin!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00216","occasion":"pressured","feeling":"relief","stance":"attack","text":"Der Rücken ist wieder grade. Deinen krieg ich jetzt zu sehen, wenn ich dich rausjage!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00217","occasion":"pressured","feeling":"relief","stance":"attack","text":"Endlich klar im Kopf! Lauf, bevor ich’s dir abnehmen muss!","temperament":["hard"],"tags":["threat"]}
-{"id":"pressured.relief.attack.00218","occasion":"pressured","feeling":"relief","stance":"attack","text":"Das Drücken hat ein Ende. Deine Ruhe auch, du Mistvieh!","temperament":["hard"],"tags":["threat"]}
+{"id":"pressured.relief.attack.00218","occasion":"pressured","feeling":"relief","stance":"attack","text":"Das Drücken hat ein Ende. Deine Ruhe auch, du Mistvieh!","temperament":["hard"],"tags":["crude","threat"]}
 {"id":"pressured.relief.attack.00219","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ich kann wieder frei atmen! Jetzt hol ich die ganze Wache für dich her!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00220","occasion":"pressured","feeling":"relief","stance":"attack","text":"Komm, ich trag dir die gute Nachricht nach. So schnell kommst du mir nicht davon!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00221","occasion":"pressured","feeling":"relief","stance":"attack","text":"Geht’s dir auch so viel besser? Nein? Dann kriegst du den Löffel mit dem dicken Ende zuerst!","temperament":["soft"],"tags":["food"]}
@@ -1490,7 +1490,7 @@
 {"id":"pressured.relief.attack.00260","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ich atme wieder selber, und du wirst dich wundern, wie weit ich dich blase!","temperament":["mad"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00261","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ich hätte nie gedacht, dass ich in meinem Alter noch wen rauswerfen kann. Heute lern ich’s!","tags":["old","threat"]}
 {"id":"pressured.relief.attack.00262","occasion":"pressured","feeling":"relief","stance":"attack","text":"Endlich kann ich meine alten Hände wieder gebrauchen. Jetzt pass auf, was ich damit tu!","tags":["old","threat"]}
-{"id":"pressured.relief.attack.00263","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ha, mir ist die Scheißangst vergangen! Und jetzt bist du an der Reihe!","tags":["crude","threat"]}
+{"id":"pressured.relief.attack.00263","occasion":"pressured","feeling":"relief","stance":"attack","text":"Die Scheißangst ist weg. Und jetzt bist du an der Reihe!","tags":["crude","threat"]}
 {"id":"pressured.relief.attack.00264","occasion":"pressured","feeling":"relief","stance":"attack","text":"Das Maul krieg ich endlich wieder auf! Ich ruf dir das halbe Dorf her!","tags":["crude","threat"]}
 {"id":"pressured.relief.attack.00265","occasion":"pressured","feeling":"relief","stance":"attack","text":"Hast du mir Platz gemacht? Danke, jetzt setz ich dich vor die Tür!","tags":["threat"]}
 {"id":"pressured.relief.attack.00266","occasion":"pressured","feeling":"relief","stance":"attack","text":"Zum Glück ist meine Geduld endlich alle. Was jetzt kommt, wird dir weniger gefallen!","tags":["threat"]}
@@ -1499,7 +1499,7 @@
 {"id":"pressured.relief.attack.00269","occasion":"pressured","feeling":"relief","stance":"attack","text":"Meine Hand ist wieder ganz ruhig, gib mir das Blatt, ich mach ein Ende damit!","tags":["threat"]}
 {"id":"pressured.relief.attack.00270","occasion":"pressured","feeling":"relief","stance":"attack","text":"Hörst du, ich kann wieder pfeifen! Der Ruf nach der Wache wird lauter, warte!","tags":["threat"]}
 {"id":"pressured.relief.flee.00211","occasion":"pressured","feeling":"relief","stance":"flee","text":"Oha, da ist ja Platz! Jetzt aber durch!","temperament":["hard"]}
-{"id":"pressured.relief.flee.00212","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ha, und ich dachte, du wärst schneller! Weg!","temperament":["hard"]}
+{"id":"pressured.relief.flee.00212","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ich dachte, du wärst schneller! Durch die Lücke pass ich noch!","temperament":["hard"]}
 {"id":"pressured.relief.flee.00213","occasion":"pressured","feeling":"relief","stance":"flee","text":"Zum Glück sind alle Tore offen! Jetzt soll mir einer nachkommen!","temperament":["hard"]}
 {"id":"pressured.relief.flee.00214","occasion":"pressured","feeling":"relief","stance":"flee","text":"Geschafft! Die paar Schritte schafft mein verdammtes Knie auch noch!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.flee.00215","occasion":"pressured","feeling":"relief","stance":"flee","text":"Meine Füße gehören wieder mir. Nichts wie los!","temperament":["hard"]}
@@ -1548,10 +1548,10 @@
 {"id":"pressured.relief.flee.00258","occasion":"pressured","feeling":"relief","stance":"flee","text":"Der Tote am Ausgang lässt mich durch. Vergelt’s dir, Freund!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.relief.flee.00259","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ach, der Nebel macht mir wieder eine Gasse. Ich bin fort!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.relief.flee.00260","occasion":"pressured","feeling":"relief","stance":"flee","text":"Die Schwelle hat ihr Gebiss verloren. Jetzt schnell drüber!","temperament":["mad"],"tags":["occult"]}
-{"id":"pressured.relief.flee.00261","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ha, dafür hat sich das viele Üben beim Wettlauf gelohnt!","tags":["child"]}
+{"id":"pressured.relief.flee.00261","occasion":"pressured","feeling":"relief","stance":"flee","text":"Dafür hat sich das viele Üben beim Wettlauf gelohnt! Ich komm noch vorbei!","tags":["child"]}
 {"id":"pressured.relief.flee.00262","occasion":"pressured","feeling":"relief","stance":"flee","text":"Du hast weggeguckt! Dann kann ich ja entwischen!","tags":["child"]}
 {"id":"pressured.relief.flee.00263","occasion":"pressured","feeling":"relief","stance":"flee","text":"Die Knie gehorchen mir noch! Fort!","tags":["old"]}
-{"id":"pressured.relief.flee.00264","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ha, Rücken gerade und schon geht’s. Die letzten Jahre hätt ich das nicht geschafft!","tags":["old"]}
+{"id":"pressured.relief.flee.00264","occasion":"pressured","feeling":"relief","stance":"flee","text":"Rücken gerade und schon geht’s. Die letzten Jahre hätt ich dir nicht davonlaufen können!","tags":["old"]}
 {"id":"pressured.relief.flee.00265","occasion":"pressured","feeling":"relief","stance":"flee","text":"Da werden sie staunen, wie gut ich noch davongekommen bin!","tags":["gossip"]}
 {"id":"pressured.relief.flee.00266","occasion":"pressured","feeling":"relief","stance":"flee","text":"Und es hat hoffentlich keiner gemerkt, {Anrede}. Jetzt weg, eh’s im Dorf die Runde macht.","tags":["gossip"]}
 {"id":"pressured.relief.flee.00267","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ich könnte lachen! Ich hab wieder Luft genug, dir davonzulaufen!","tags":["laugh"]}
@@ -1562,7 +1562,7 @@
 {"id":"pressured.relief.lie_again.00212","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Weiter nichts? Da bleibt mein Gewissen ja so sauber wie’s war!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00213","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Herrgott, ich dachte schon, du hättest wirklich was. Das ist so falsch wie ein Gebet auf den Teufel!","temperament":["hard"],"tags":["religious"]}
 {"id":"pressured.relief.lie_again.00214","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Also wieder bloß der Quatsch von {Zeuge}. Gut, damit bin ich durch!","temperament":["hard"]}
-{"id":"pressured.relief.lie_again.00215","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ha, da muss ich mir ja nicht mal die Hände schmutzig machen! Du irrst dich!","temperament":["hard"]}
+{"id":"pressured.relief.lie_again.00215","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Du irrst dich in allem, sogar im kleinsten Punkt! Und ich brauch mir nicht mal die Hände schmutzig zu machen.","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00216","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Mein Wort gegen den Schwindel da? Leichtes Spiel!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00217","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Puh, hab schon gedacht, ich muss mich aufregen. Falsche Fährte, {Anrede}!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00218","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Eine Lüge, mit der kann ich leben!","temperament":["hard"]}
@@ -1606,11 +1606,11 @@
 {"id":"pressured.relief.lie_again.00256","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ein Segen, es ist nur der Frosch im Kopf von {Zeuge}. Der erzählt immer Unsinn!","temperament":["mad"],"tags":["religious","occult"]}
 {"id":"pressured.relief.lie_again.00257","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Siehst du, das Salz ist weiß geblieben. Ich sagte doch, ich bin rein!","temperament":["mad"],"tags":["food","occult"]}
 {"id":"pressured.relief.lie_again.00258","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Die Wurzeln lassen los, {Anrede}. Ein Lügner käme nie im Leben hier raus.","temperament":["mad"],"tags":["occult"]}
-{"id":"pressured.relief.lie_again.00259","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ein falsches Wort und ich wär blind. Ha, ich seh dich noch!","temperament":["mad"],"tags":["occult"]}
+{"id":"pressured.relief.lie_again.00259","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ein falsches Wort und ich wär blind. Ich seh dich noch! Dann stimmt ja, was ich vorhin gesagt hab!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.relief.lie_again.00260","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Nur das Echo. Ich dachte schon, es würde einer wirklich solche Lügen über mich verbreiten.","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.relief.lie_again.00261","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ach, das gilt ja gar nicht! Ich hab doch nichts ausgeheckt!","tags":["child"]}
 {"id":"pressured.relief.lie_again.00262","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Da kann ich die Luft ja wieder rauslassen. Das ist geschwindelt, aber nicht von mir!","tags":["child"]}
-{"id":"pressured.relief.lie_again.00263","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ha, mein altes Gedächtnis ist unschuldig. Du hast dich geirrt!","tags":["old"]}
+{"id":"pressured.relief.lie_again.00263","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Mein altes Gedächtnis ist unschuldig. Diesmal hast du dich geirrt, jetzt kann ich wieder ruhig schlafen!","tags":["old"]}
 {"id":"pressured.relief.lie_again.00264","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Noch kein Grund, mir das Sterbehemd zu holen! Mein Wort stimmt!","tags":["old"]}
 {"id":"pressured.relief.lie_again.00265","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Schön, wenn sich der ganze Klatsch auf so eine kleine Flunkerei von {Zeuge} zurückführen lässt!","tags":["gossip"]}
 {"id":"pressured.relief.lie_again.00266","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Gerede, nichts weiter! Ein Glück, dass du die Leute noch nicht alle hier hast antreten lassen.","tags":["gossip"]}
@@ -1637,7 +1637,7 @@
 {"id":"pressured.relief.confess.00287","occasion":"pressured","feeling":"relief","stance":"confess","text":"Es stimmt, {Anrede}. Beim ersten Wort merk ich schon, wie der Druck weicht."}
 {"id":"pressured.relief.confess.00288","occasion":"pressured","feeling":"relief","stance":"confess","text":"Es ist so, und jetzt darf ich mir wieder den Rücken strecken!"}
 {"id":"pressured.relief.confess.00289","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ja, das gesteh ich. Weg ist der ganze Nebel!","tags":["moor"]}
-{"id":"pressured.relief.confess.00290","occasion":"pressured","feeling":"relief","stance":"confess","text":"Endlich kann ich mich zu der Scheiße bekennen. Ha, gut!","tags":["crude"]}
+{"id":"pressured.relief.confess.00290","occasion":"pressured","feeling":"relief","stance":"confess","text":"Endlich kann ich mich zu der Scheiße bekennen. Lass mir noch mal das Ja, es tut so gut!","tags":["crude"]}
 {"id":"pressured.relief.confess.00291","occasion":"pressured","feeling":"relief","stance":"confess","text":"Bin ich froh, dass ich dir das jetzt sagen kann. Es stimmt!","tags":["child"]}
 {"id":"pressured.relief.confess.00292","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ich dachte, die Wahrheit schmeckt schlimmer als Lebertran. Geht aber. Ja!","tags":["child","food"]}
 {"id":"pressured.relief.confess.00293","occasion":"pressured","feeling":"relief","stance":"confess","text":"Ja, genau das! Und jetzt will ich gar nicht mehr weglaufen!","tags":["child"]}
@@ -1659,7 +1659,7 @@
 {"id":"pressured.relief.confess.00309","occasion":"pressured","feeling":"relief","stance":"confess","text":"Raus damit, ich hab’s so satt! Ich geb’s zu, und das ist gut so!","temperament":["hard"]}
 {"id":"pressured.relief.confess.00310","occasion":"pressured","feeling":"relief","stance":"confess","text":"Oh, tut das gut, die Scheiße mal selber zuzugeben!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.rage.00271","occasion":"pressured","feeling":"relief","stance":"rage","text":"Endlich ist Schluss mit dem Gemauschel! Raus damit, alles auf einmal!","temperament":["hard"]}
-{"id":"pressured.relief.rage.00272","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ha, genug! Du kriegst mich heute nicht mehr klein!","temperament":["hard"]}
+{"id":"pressured.relief.rage.00272","occasion":"pressured","feeling":"relief","stance":"rage","text":"Genug! Mir ist ein verdammter Stein vom Herzen gefallen, jetzt kann ich dich endlich in Ruhe anschreien!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.relief.rage.00273","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich muss mich ja nicht länger ducken vor dir! Geh jetzt bitte!","temperament":["soft"]}
 {"id":"pressured.relief.rage.00274","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ich kann dir endlich ins Gesicht sagen, wie schlecht du mich behandelst!","temperament":["soft"]}
 {"id":"pressured.relief.rage.00275","occasion":"pressured","feeling":"relief","stance":"rage","text":"Ein Glück, dein letzter Trumpf taugt so wenig! Spar dir das Nachspiel!","temperament":["cold"]}
@@ -1738,7 +1738,7 @@
 {"id":"pressured.relief.break_down.00308","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Ich wollte dir danken und jetzt bring ich nichts als Schluchzen fertig!","temperament":["soft"]}
 {"id":"pressured.relief.break_down.00309","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Jetzt erst knickt mir der Rücken ein! Ausgerechnet, wo’s überstanden ist!","temperament":["hard"]}
 {"id":"pressured.relief.break_down.00310","occasion":"pressured","feeling":"relief","stance":"break_down","text":"Heil durch die Scheiße gekommen und jetzt siehst du mich mit schlabbrigen Beinen!","temperament":["hard"],"tags":["crude"]}
-{"id":"pressured.relief.flee.00271","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ha, durchgeschlüpft!","temperament":["hard"]}
+{"id":"pressured.relief.flee.00271","occasion":"pressured","feeling":"relief","stance":"flee","text":"Durchgeschlüpft! Gott sei Dank!","temperament":["hard"],"tags":["religious"]}
 {"id":"pressured.relief.flee.00272","occasion":"pressured","feeling":"relief","stance":"flee","text":"Das war haarscharf! Jetzt lass mich fort!","temperament":["hard"]}
 {"id":"pressured.relief.flee.00273","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ich darf fort? Ich würde dir so gern noch danken, aber …","temperament":["soft"]}
 {"id":"pressured.relief.flee.00274","occasion":"pressured","feeling":"relief","stance":"flee","text":"O wie gut, ich hatte den Fuß schon in der Luft! Leb wohl!","temperament":["soft"]}
@@ -1749,7 +1749,7 @@
 {"id":"pressured.relief.flee.00279","occasion":"pressured","feeling":"relief","stance":"flee","text":"Endlich Wind vom Moor! Der trägt mich heim!","temperament":["mad"],"tags":["moor"]}
 {"id":"pressured.relief.flee.00280","occasion":"pressured","feeling":"relief","stance":"flee","text":"Alles wieder hell zwischen den Bäumen! Dann schaff ich’s noch!","temperament":["mad"]}
 {"id":"pressured.relief.flee.00281","occasion":"pressured","feeling":"relief","stance":"flee","text":"Hab Dank, Herr, meine Füße tun’s noch!","tags":["religious"]}
-{"id":"pressured.relief.flee.00282","occasion":"pressured","feeling":"relief","stance":"flee","text":"Beinahe hätt ich mich noch gesetzt! Uff, weg!","tags":["sitting"]}
+{"id":"pressured.relief.flee.00282","occasion":"pressured","feeling":"relief","stance":"flee","text":"Beinahe hätt ich mich noch gesetzt! Uff, weg!"}
 {"id":"pressured.relief.flee.00283","occasion":"pressured","feeling":"relief","stance":"flee","text":"Ach, {Zeuge}! Dann hab ich ja reichlich Zeit für den Abgang!","tags":["gossip"]}
 {"id":"pressured.relief.flee.00284","occasion":"pressured","feeling":"relief","stance":"flee","text":"Mein Hut, ja, den find ich im Laufen! Hauptsache fort!"}
 {"id":"pressured.relief.flee.00285","occasion":"pressured","feeling":"relief","stance":"flee","text":"Puh, den letzten Gin hab ich mir grad noch verkniffen! Jetzt zahlt sich’s aus beim Rennen!","tags":["money","drink"]}
@@ -1779,7 +1779,7 @@
 {"id":"pressured.relief.flee.00309","occasion":"pressured","feeling":"relief","stance":"flee","text":"Das war’s schon? Dem Himmel sei Dank, raus hier!","temperament":["hard"]}
 {"id":"pressured.relief.flee.00310","occasion":"pressured","feeling":"relief","stance":"flee","text":"Die Tür gibt nach, na endlich! Fort mit mir!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00271","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Weiter nichts? Das ist glatt gelogen, Mensch!","temperament":["hard"]}
-{"id":"pressured.relief.lie_again.00272","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ha, und ich dachte, du hättest was Handfestes! Frei erfunden!","temperament":["hard"]}
+{"id":"pressured.relief.lie_again.00272","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Und ich dachte, du hättest was Handfestes! Frei erfunden, ich brauch nicht mal ’ne Ausrede!","temperament":["hard"]}
 {"id":"pressured.relief.lie_again.00273","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Dann brauchst du dir ja keine Sorgen zu machen! Nein, es stimmt wirklich nicht.","temperament":["soft"]}
 {"id":"pressured.relief.lie_again.00274","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Puh, das Missverständnis ist schon alles? Ich hab’s dir genau so erzählt, wie’s war, ich könnt’s dir vorsingen!","temperament":["soft"]}
 {"id":"pressured.relief.lie_again.00275","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Eine einfache Verwechslung also. Das beruhigt mich.","temperament":["cold"]}
@@ -1817,9 +1817,9 @@
 {"id":"pressured.relief.lie_again.00307","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ach, wenn es das ist, darf ich dich ja getrost beruhigen. Ganz falsch, das Ganze.","temperament":["soft"]}
 {"id":"pressured.relief.lie_again.00308","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Nein, und so gern hab ich das lang nicht mehr gesagt, {Anrede}!","temperament":["soft"]}
 {"id":"pressured.relief.lie_again.00309","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Ein Glück, das war dein ganzer Trumpf! Ein jämmerliches Märchen!","temperament":["hard"]}
-{"id":"pressured.relief.lie_again.00310","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Den Kohl kann ich mit links widerlegen! Und ich schnauf schon wie ein Ochse!","temperament":["hard"],"tags":["food"]}
+{"id":"pressured.relief.lie_again.00310","occasion":"pressured","feeling":"relief","stance":"lie_again","text":"Den Kohl kann ich mit links widerlegen! Und ich schnauf schon wie ein Ochse!","temperament":["hard"]}
 {"id":"pressured.relief.attack.00271","occasion":"pressured","feeling":"relief","stance":"attack","text":"Endlich hab ich die Hände frei für dich!","temperament":["hard"],"tags":["threat"]}
-{"id":"pressured.relief.attack.00272","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ha, das ging ja leicht! Jetzt drehst du dich und gehst, sonst dreh ich dich!","temperament":["hard"],"tags":["threat"]}
+{"id":"pressured.relief.attack.00272","occasion":"pressured","feeling":"relief","stance":"attack","text":"Das ging ja leicht! Jetzt drehst du dich und gehst, sonst dreh ich dich!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00273","occasion":"pressured","feeling":"relief","stance":"attack","text":"O wie gut, dass du so nah bist! Ich hätte dich nie eingeholt!","temperament":["soft"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00274","occasion":"pressured","feeling":"relief","stance":"attack","text":"Ich hab mir so den Kopf zerbrochen und jetzt ist es so einfach, dich loszuwerden!","temperament":["soft"],"tags":["threat"]}
 {"id":"pressured.relief.attack.00275","occasion":"pressured","feeling":"relief","stance":"attack","text":"Wie gut, dass du es mir so leicht machst. Bleib so stehen.","temperament":["cold"],"tags":["threat"]}

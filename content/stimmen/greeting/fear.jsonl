@@ -291,7 +291,7 @@
 {"id":"greeting.fear.any.00296","occasion":"greeting","feeling":"fear","stance":"*","text":"Lass das mit dem Grüßen. Es muss wieder da sein, bevor man uns die Schuld gibt!","victimKind":["object"],"victimForm":["n"]}
 {"id":"greeting.fear.any.00297","occasion":"greeting","feeling":"fear","stance":"*","text":"Ich seh dich und schon pocht mir der Kopf. Hast du es gefunden?","victimKind":["object"],"victimForm":["n"]}
 {"id":"greeting.fear.any.00298","occasion":"greeting","feeling":"fear","stance":"*","text":"Sag erst, ob du es irgendwo vermutest. Ich möcht nicht zu nah dran sein.","victimKind":["object"],"victimForm":["n"]}
-{"id":"greeting.fear.any.00299","occasion":"greeting","feeling":"fear","stance":"*","text":"Jetzt kann es jeder haben und wir sitzen hier. Soll ich abschließen?","victimKind":["object"],"victimForm":["n"]}
+{"id":"greeting.fear.any.00299","occasion":"greeting","feeling":"fear","stance":"*","text":"Jetzt kann es jeder haben und wir sitzen hier. Soll ich abschließen?","victimKind":["object"],"victimForm":["n"],"tags":["sitting"]}
 {"id":"greeting.fear.any.00300","occasion":"greeting","feeling":"fear","stance":"*","text":"Es ist gestohlen, ja. Bringst du deshalb noch wen mit?","victimKind":["object"],"victimForm":["n"]}
 {"id":"greeting.fear.any.00301","occasion":"greeting","feeling":"fear","stance":"*","text":"Wie es aussieht, kann dir hoffentlich noch jemand anders sagen. Ich zitter am ganzen Leib!","victimKind":["object"],"victimForm":["n"]}
 {"id":"greeting.fear.any.00302","occasion":"greeting","feeling":"fear","stance":"*","text":"Ob es heil bleibt? Ich hab so eine Ahnung, {Anrede} …","victimKind":["object"],"victimForm":["n"]}
@@ -475,7 +475,7 @@
 {"id":"greeting.fear.any.00480","occasion":"greeting","feeling":"fear","stance":"*","text":"Deine Frage gilt hoffentlich ausschließlich dem Tier.","temperament":["cold"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"greeting.fear.any.00481","occasion":"greeting","feeling":"fear","stance":"*","text":"Es ist mir sehr recht, dass du kommst. Du bleibst doch, bis sich die Sache mit dem Tier aufgeklärt hat?","temperament":["cold"],"victimKind":["animal"],"victimForm":["n"]}
 {"id":"greeting.fear.any.00482","occasion":"greeting","feeling":"fear","stance":"*","text":"Dich schickt {Besitzer}? Gut, wegen dem Tier lässt sich bestimmt was ganz Harmloses sagen!","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"]}
-{"id":"greeting.fear.any.00483","occasion":"greeting","feeling":"fear","stance":"*","text":"Sag, du bist zum Teetrinken hier. Das Vieh erwähnst du besser gar nicht!","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"]}
+{"id":"greeting.fear.any.00483","occasion":"greeting","feeling":"fear","stance":"*","text":"Sag, du bist zum Teetrinken hier. Das Vieh erwähnst du besser gar nicht!","temperament":["sly"],"victimKind":["animal"],"victimForm":["n"],"tags":["food"]}
 {"id":"greeting.fear.any.00484","occasion":"greeting","feeling":"fear","stance":"*","text":"Es kann unmöglich geklopft haben, oder? Es ist doch tot!","temperament":["mad"],"victimKind":["animal"],"victimForm":["n"],"tags":["occult"]}
 {"id":"greeting.fear.any.00485","occasion":"greeting","feeling":"fear","stance":"*","text":"Guck erst auf deine Sohlen. Es reist auf die Art den Leuten nach.","temperament":["mad"],"victimKind":["animal"],"victimForm":["n"],"tags":["occult"]}
 {"id":"greeting.fear.any.00486","occasion":"greeting","feeling":"fear","stance":"*","text":"Denen geht’s nicht mehr schlecht! Was ist mit mir, wenn du wieder gehst?","temperament":["hard"],"victimKind":["animal"],"victimForm":["pl"]}
@@ -666,5 +666,5 @@
 {"id":"greeting.fear.any.00671","occasion":"greeting","feeling":"fear","stance":"*","text":"Wenn du anklopfst, knackt’s mir bis in die alten Knochen.","tags":["old"]}
 {"id":"greeting.fear.any.00672","occasion":"greeting","feeling":"fear","stance":"*","text":"Sprich langsam, {Anrede}. Ich hab nur noch das eine Ohr und das saust.","tags":["old"]}
 {"id":"greeting.fear.any.00673","occasion":"greeting","feeling":"fear","stance":"*","text":"Kannst du mir den Arm geben? Der Stock reicht heut nicht.","tags":["old"]}
-{"id":"greeting.fear.any.00674","occasion":"greeting","feeling":"fear","stance":"*","text":"Ha, ich dacht, jetzt holt mich der Tod persönlich.","tags":["old"]}
+{"id":"greeting.fear.any.00674","occasion":"greeting","feeling":"fear","stance":"*","text":"Ach du meine Güte, ich dacht, jetzt holt mich der Tod persönlich. Komm lieber bei Licht rein!","tags":["old"]}
 {"id":"greeting.fear.any.00675","occasion":"greeting","feeling":"fear","stance":"*","text":"So alt und beim Grüßen weiche Knie!","tags":["old"]}

@@ -50,8 +50,8 @@
 {"id":"suspicion.grief.refuse.00010","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Ich mag von Schuld nichts hören."}
 {"id":"suspicion.grief.refuse.00011","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Sieh dir das Gesicht hier an. Um keinen Preis sorg ich dafür, dass noch eins so aussieht.","tags":["money"]}
 {"id":"suspicion.grief.refuse.00012","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Ich hab eine Kerze, {Anrede}. Ich mach daraus keine zwei, bloß weil du einen Verdacht suchst.","tags":["religious"]}
-{"id":"suspicion.grief.refuse.00013","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"An meinem Tisch soll einer noch sitzen können, ohne dass ich mich daran erinner, was ich dir über ihn erzählt hab.","tags":["food"]}
-{"id":"suspicion.grief.refuse.00014","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Wenn ich einen Namen nenne, sitz ich die ganze Nacht aufrecht im Bett und nehm ihn wieder zurück. Das erspar ich mir."}
+{"id":"suspicion.grief.refuse.00013","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"An meinem Tisch soll einer noch sitzen können, ohne dass ich mich daran erinner, was ich dir über ihn erzählt hab.","tags":["sitting","food"]}
+{"id":"suspicion.grief.refuse.00014","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Wenn ich einen Namen nenne, sitz ich die ganze Nacht aufrecht im Bett und nehm ihn wieder zurück. Das erspar ich mir.","tags":["sitting"]}
 {"id":"suspicion.grief.refuse.00015","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Nicht heute, nicht später und auch dann nicht, wenn du mir was zu schlucken gibst, damit der Kloß weggeht."}
 {"id":"suspicion.grief.refuse.00016","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Du kannst das ganze Dorf bezeugen lassen, dass ich nicht mit dem Finger gezeigt hab. Was anderes soll von mir nicht herumgehn.","tags":["gossip"]}
 {"id":"suspicion.grief.refuse.00017","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Klapp dein Buch zu und tu mir den Gefallen, nicht nachzutragen, wen ich beim Weinen angeschaut hab."}
@@ -88,7 +88,7 @@
 {"id":"suspicion.grief.feign.00008","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Mein Kopf mag keinen Namen mehr behalten."}
 {"id":"suspicion.grief.feign.00009","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Ich suche selber wen, bei dem ich mein Leid abladen kann."}
 {"id":"suspicion.grief.feign.00010","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Alles vergessen. Auch, was ich vorhatte, wenn ich’s wüsste."}
-{"id":"suspicion.grief.feign.00011","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Seit der Nachricht sitz ich mit den Augen auf dem Fußboden. Ich kenn jede Ritze, aber keinen Menschen, dem ich so was zutrauen tät."}
+{"id":"suspicion.grief.feign.00011","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Seit der Nachricht sitz ich mit den Augen auf dem Fußboden. Ich kenn jede Ritze, aber keinen Menschen, dem ich so was zutrauen tät.","tags":["sitting"]}
 {"id":"suspicion.grief.feign.00012","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Du könntest sie alle in einer langen Reihe herbestellen. Ich würd bei jedem weinen und wüsste am Ende genauso wenig."}
 {"id":"suspicion.grief.feign.00013","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Du musst mir den Löffel schon in die Hand drücken, damit ich was esse. Wie soll mir da ein Schuldiger einfallen?","tags":["food"]}
 {"id":"suspicion.grief.feign.00014","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Die sagen mir nichts mehr, seit ich bei der kleinsten Nachricht das Tuch brauch. Meinst du, man weiß es schon?","tags":["gossip"]}
@@ -120,7 +120,7 @@
 {"id":"suspicion.grief.feign.00040","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Von dem ganzen Gerede ist bei mir bloß eins hängengeblieben. Dass man hinterher allein dasteht, so wie ich.","tags":["gossip"]}
 {"id":"suspicion.grief.truth.00001","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Es wird wohl {Verdaechtiger} gewesen sein. Ach, wär’s das nicht!"}
 {"id":"suspicion.grief.truth.00002","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Ich komm immer auf {Verdaechtiger}, wenn ich nicht aufpass."}
-{"id":"suspicion.grief.truth.00003","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Bei {Verdaechtiger} setzt mir der Atem aus. Ich komm von dem Verdacht nicht los."}
+{"id":"suspicion.grief.truth.00003","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Mit {Verdaechtiger} ist da so ein Verdacht, den ich nicht loswerde. Ich wach auf und da ist er schon wieder."}
 {"id":"suspicion.grief.truth.00004","occasion":"suspicion","feeling":"grief","stance":"truth","text":"{Verdaechtiger} wär mir lieber nicht eingefallen."}
 {"id":"suspicion.grief.truth.00005","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Mein schlimmster Verdacht gilt {Verdaechtiger}. Wer tröstet mich, wenn er stimmt?"}
 {"id":"suspicion.grief.truth.00006","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Das Tuch brauch ich gleich wieder, {Anrede}. Ich verdächtige {Verdaechtiger}."}
@@ -145,7 +145,7 @@
 {"id":"suspicion.grief.truth.00025","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Für die Möglichkeit, dass es {Verdaechtiger} war, lass eine Zeile frei. Für mein Bedauern nimm meinetwegen den Rest.","temperament":["cold"]}
 {"id":"suspicion.grief.truth.00026","occasion":"suspicion","feeling":"grief","stance":"truth","text":"An {Verdaechtiger} dachte ich noch vor der ersten Träne. Das eine hat wohl das andere befördert.","temperament":["cold"]}
 {"id":"suspicion.grief.truth.00027","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Schreib „vielleicht“ hin, ehe ich mich überreden lass, {Verdaechtiger} zu sagen. Ich würd’s gern ganz groß sehen, das Vielleicht.","temperament":["sly"]}
-{"id":"suspicion.grief.truth.00028","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Ich wett nicht gern, wenn mir auch der Gewinn die Augen nass macht. Ich würd trotzdem auf {Verdaechtiger} setzen.","temperament":["sly"]}
+{"id":"suspicion.grief.truth.00028","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Ich wett nicht gern, wenn mir auch der Gewinn die Augen nass macht. Ich würd trotzdem auf {Verdaechtiger} setzen.","temperament":["sly"],"tags":["money"]}
 {"id":"suspicion.grief.truth.00029","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Im Schlaf frag ich immer wieder, wer diese Not über uns gebracht hat. Dann seh ich {Verdaechtiger} und kann bloß noch wimmern.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.grief.truth.00030","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Der Zug hält im Traum, die Tür geht auf und {Verdaechtiger} steht da. Ich fürcht, der Verdacht steigt jetzt nie wieder aus.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.grief.truth.00031","occasion":"suspicion","feeling":"grief","stance":"truth","text":"{Verdaechtiger} vielleicht. Wenn ich’s jetzt laut gesagt hab, hilfst du mir dann noch, das blöde Heulen abzustellen?","tags":["child"]}
@@ -262,7 +262,7 @@
 {"id":"suspicion.grief.evade.00062","occasion":"suspicion","feeling":"grief","stance":"evade","text":"Wird schon genug böse geredet.","tags":["gossip"]}
 {"id":"suspicion.grief.evade.00063","occasion":"suspicion","feeling":"grief","stance":"evade","text":"Mal du mir was Schönes hin."}
 {"id":"suspicion.grief.evade.00064","occasion":"suspicion","feeling":"grief","stance":"evade","text":"Nimm den Hut runter. Anstand.","temperament":["hard"]}
-{"id":"suspicion.grief.evade.00065","occasion":"suspicion","feeling":"grief","stance":"evade","text":"Sitz ich hier richtig fürs Weinen?"}
+{"id":"suspicion.grief.evade.00065","occasion":"suspicion","feeling":"grief","stance":"evade","text":"Sitz ich hier richtig fürs Weinen?","tags":["sitting"]}
 {"id":"suspicion.grief.evade.00066","occasion":"suspicion","feeling":"grief","stance":"evade","text":"Ach, wer zählt die Sünden noch?","tags":["religious"]}
 {"id":"suspicion.grief.evade.00067","occasion":"suspicion","feeling":"grief","stance":"evade","text":"Frag erst, wie man schläft.","temperament":["soft"]}
 {"id":"suspicion.grief.evade.00068","occasion":"suspicion","feeling":"grief","stance":"evade","text":"Ich wär froh um ein Wort."}
@@ -394,7 +394,7 @@
 {"id":"suspicion.grief.feign.00084","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Gibt’s denn schon einen bösen Verdacht?","tags":["gossip"]}
 {"id":"suspicion.grief.feign.00085","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Hab bloß noch das Schluchzen im Ohr.","temperament":["soft"]}
 {"id":"suspicion.grief.feign.00086","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Ich hab vor lauter Jammer nicht zugehört."}
-{"id":"suspicion.grief.feign.00087","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Hätt ich einen Namen, säß ich nicht so da.","temperament":["hard"]}
+{"id":"suspicion.grief.feign.00087","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Hätt ich einen Namen, säß ich nicht so da.","temperament":["hard"],"tags":["sitting"]}
 {"id":"suspicion.grief.feign.00088","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Keine Ahnung. Traust du’s wirklich wem zu?"}
 {"id":"suspicion.grief.feign.00089","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Ich find nicht mal mehr meinen Teelöffel.","tags":["food"]}
 {"id":"suspicion.grief.feign.00090","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Alle weinen bloß. Keiner erklärt’s mir.","tags":["child"]}
@@ -416,7 +416,7 @@
 {"id":"suspicion.grief.truth.00051","occasion":"suspicion","feeling":"grief","stance":"truth","text":"{Verdaechtiger} lässt mich nicht schlafen."}
 {"id":"suspicion.grief.truth.00052","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Wegen {Verdaechtiger} macht mich das Gerede ganz krank.","tags":["gossip"]}
 {"id":"suspicion.grief.truth.00053","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Die Ahnung mit {Verdaechtiger} sitzt tief."}
-{"id":"suspicion.grief.truth.00054","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Nach {Verdaechtiger} fragst du? Schenk mir vorher ein.","tags":["drink"]}
+{"id":"suspicion.grief.truth.00054","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Wenn ich mir wen denken müsste, dann {Verdaechtiger}. Ich wünschte, ich hätt einen sitzen, dann könnt ich’s bis morgen vergessen haben.","tags":["drink"]}
 {"id":"suspicion.grief.truth.00055","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Ich denk an {Verdaechtiger} und könnt gleich wieder anfangen.","temperament":["soft"]}
 {"id":"suspicion.grief.truth.00056","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Wenn’s {Verdaechtiger} ist, war alles für die Katz.","temperament":["hard"]}
 {"id":"suspicion.grief.truth.00057","occasion":"suspicion","feeling":"grief","stance":"truth","text":"So alt musste ich werden, um auch noch {Verdaechtiger} zu verdächtigen.","tags":["old"]}
@@ -652,7 +652,7 @@
 {"id":"suspicion.grief.refuse.00122","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Die Zunge heb ich mir für den Psalm auf.","tags":["religious"]}
 {"id":"suspicion.grief.refuse.00123","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Noch ein trauriges Haus? Durch mich nicht."}
 {"id":"suspicion.grief.refuse.00124","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Nicht einmal zum Trost leg ich mich da fest.","temperament":["cold"]}
-{"id":"suspicion.grief.refuse.00125","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Nein, auch nicht wenn du mich einlädst.","tags":["drink"]}
+{"id":"suspicion.grief.refuse.00125","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Nein, auch nicht, wenn du mich zum Trinken einlädst.","tags":["drink"]}
 {"id":"suspicion.grief.refuse.00126","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Mein Kummer gehört mir. Dein Rätsel gehört dir.","temperament":["sly"]}
 {"id":"suspicion.grief.refuse.00127","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Wenn ich nur dran denk, brennen die Augen.","temperament":["soft"]}
 {"id":"suspicion.grief.refuse.00128","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Kein Gerede, ich fleh dich an.","tags":["gossip"]}
@@ -745,7 +745,7 @@
 {"id":"suspicion.grief.truth.00105","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Mir altem Eisen macht das zu schaffen, dass ich {Verdaechtiger} so was zutrau.","tags":["old"]}
 {"id":"suspicion.grief.truth.00106","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Ich würde zuerst {Verdaechtiger} fragen, und das tut mir schon beim Sagen leid."}
 {"id":"suspicion.grief.truth.00107","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Vielleicht {Verdaechtiger}, {Anrede}. Und wenn ich’s zu Unrecht sag, hab ich morgen gleich wieder was zum Heulen."}
-{"id":"suspicion.grief.truth.00108","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Wenn’s mir nicht so dreckig ging, würd ich selber {Verdaechtiger} fragen.","temperament":["hard"]}
+{"id":"suspicion.grief.truth.00108","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Wenn’s mir nicht so dreckig ging, würd ich selber {Verdaechtiger} fragen.","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.grief.truth.00109","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Mir wär lieber, du würdest mir’s ausreden mit {Verdaechtiger}. Es lässt mir keine Ruh.","temperament":["soft"]}
 {"id":"suspicion.grief.truth.00110","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Richte dein Augenmerk auf {Verdaechtiger}. Ich muss erst die Lider wieder aufkriegen.","temperament":["cold"]}
 {"id":"suspicion.grief.truth.00111","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Einen einzigen Namen bring ich raus, bevor mir der Hals zugeht. {Verdaechtiger}."}
@@ -1086,7 +1086,7 @@
 {"id":"suspicion.grief.truth.00156","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Das Schlimmste ist, ich glaub’s von {Verdaechtiger}.","temperament":["hard"]}
 {"id":"suspicion.grief.truth.00157","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Sag mir, dass {Verdaechtiger} es nicht war. Bitte, Mensch.","temperament":["hard"]}
 {"id":"suspicion.grief.truth.00158","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Ein übler Gedanke, aber {Verdaechtiger} kommt infrage.","temperament":["hard"]}
-{"id":"suspicion.grief.truth.00159","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Wenn’s {Verdaechtiger} war, sauf ich heut durch.","temperament":["hard"],"tags":["drink"]}
+{"id":"suspicion.grief.truth.00159","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Wenn’s {Verdaechtiger} war, sauf ich heut durch.","temperament":["hard"],"tags":["crude","drink"]}
 {"id":"suspicion.grief.truth.00160","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Mir zieht’s bei {Verdaechtiger} den Buckel krumm.","temperament":["hard"]}
 {"id":"suspicion.grief.truth.00161","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Glaubst du, ich verdächtige {Verdaechtiger} gern?","temperament":["soft"]}
 {"id":"suspicion.grief.truth.00162","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Mir wär so lieb, {Verdaechtiger} wär’s nicht.","temperament":["soft"]}
@@ -1438,7 +1438,7 @@
 {"id":"suspicion.grief.feign.00268","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Mir ist mit dem Lachen auch das Denken abhandengekommen. Wen meinst du?","tags":["laugh"]}
 {"id":"suspicion.grief.feign.00269","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Ich hab alle Heiligen gebeten um eine Antwort. Nichts. Ich muss sie beim Weinen überhört haben.","tags":["religious"]}
 {"id":"suspicion.grief.feign.00270","occasion":"suspicion","feeling":"grief","stance":"feign","text":"Auf der letzten Seite im Gebetbuch steht kein Name. Ich hab sogar da nachgesehen.","tags":["religious"]}
-{"id":"suspicion.grief.truth.00211","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Verdamm mich, aber bei {Verdaechtiger} werd ich das Gefühl nicht los.","temperament":["hard"]}
+{"id":"suspicion.grief.truth.00211","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Verdamm mich, aber bei {Verdaechtiger} werd ich das Gefühl nicht los.","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.grief.truth.00212","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Wenn {Verdaechtiger} dahintersteckt, dann ist’s aus mit meinem letzten Funken Menschenliebe.","temperament":["hard"]}
 {"id":"suspicion.grief.truth.00213","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Ich würd sonst die Klappe halten. Jetzt ist eh alles hin. {Verdaechtiger}.","temperament":["hard"]}
 {"id":"suspicion.grief.truth.00214","occasion":"suspicion","feeling":"grief","stance":"truth","text":"So weit ist’s gekommen, dass ich nicht mal {Verdaechtiger} ausnehmen kann.","temperament":["hard"]}
@@ -1495,7 +1495,7 @@
 {"id":"suspicion.grief.truth.00265","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Den Namen {Verdaechtiger} sagt das Dorf so leicht, mir bleibt er stecken.","tags":["gossip"]}
 {"id":"suspicion.grief.truth.00266","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Mir bleibt der Bissen stecken, wenn sie über {Verdaechtiger} tuscheln. Ich fürchte, sie haben recht.","tags":["gossip"]}
 {"id":"suspicion.grief.truth.00267","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Einmal hab ich gelacht über den Gedanken an {Verdaechtiger}. Jetzt mag ich kaum noch reden.","tags":["laugh"]}
-{"id":"suspicion.grief.truth.00268","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Was mir bei {Verdaechtiger} die Laune verdirbt? Dass ich’s tatsächlich für möglich halte.","tags":["laugh"]}
+{"id":"suspicion.grief.truth.00268","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Was mir bei {Verdaechtiger} die Laune verdirbt? Dass ich’s tatsächlich für möglich halte."}
 {"id":"suspicion.grief.truth.00269","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Für {Verdaechtiger} bete ich um Entlastung und für mich um Vergebung für den Verdacht.","tags":["religious"]}
 {"id":"suspicion.grief.truth.00270","occasion":"suspicion","feeling":"grief","stance":"truth","text":"Ich würd eine Kerze anzünden, wenn mir der Herr meinen Zweifel an {Verdaechtiger} nähme.","tags":["religious"]}
 {"id":"suspicion.grief.lie.00211","occasion":"suspicion","feeling":"grief","stance":"lie","text":"{Verdaechtiger} war’s, verdammt. Mach’s mir nicht schwerer als nötig.","temperament":["hard"],"tags":["crude"]}
@@ -1503,7 +1503,7 @@
 {"id":"suspicion.grief.lie.00213","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Das hat uns {Verdaechtiger} eingebrockt. Mir hat’s den Rest gegeben.","temperament":["hard"]}
 {"id":"suspicion.grief.lie.00214","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Schreib {Verdaechtiger} hin und mach mir den verdammten Gefallen zu gehen.","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.grief.lie.00215","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Auf {Verdaechtiger} kannst du schwören! Ich kann vor Heulen kaum den Mund aufmachen.","temperament":["hard"]}
-{"id":"suspicion.grief.lie.00216","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Hab die Nase voll vom Jammern. An {Verdaechtiger} liegt der ganze Mist.","temperament":["hard"]}
+{"id":"suspicion.grief.lie.00216","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Hab die Nase voll vom Jammern. An {Verdaechtiger} liegt der ganze Mist.","temperament":["hard"],"tags":["crude"]}
 {"id":"suspicion.grief.lie.00217","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Es ist so elend einfach, {Anrede}. {Verdaechtiger}!","temperament":["hard"]}
 {"id":"suspicion.grief.lie.00218","occasion":"suspicion","feeling":"grief","stance":"lie","text":"{Verdaechtiger}. Für den Namen steh ich dir ein, wenn mich der Kummer auch noch so krumm zieht.","temperament":["hard"]}
 {"id":"suspicion.grief.lie.00219","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Über {Verdaechtiger} weißt du jetzt die Wahrheit! Nenn mir eine traurigere!","temperament":["hard"]}
@@ -1536,7 +1536,7 @@
 {"id":"suspicion.grief.lie.00246","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Wenn ich’s dir zweimal vorsag, bin ich ganz verheult. {Verdaechtiger}, ein für alle Mal.","temperament":["sly"]}
 {"id":"suspicion.grief.lie.00247","occasion":"suspicion","feeling":"grief","stance":"lie","text":"{Verdaechtiger}. Eine so bittere Wahrheit denkt man sich nicht aus, {Anrede}.","temperament":["sly"]}
 {"id":"suspicion.grief.lie.00248","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Die Wahrheit über {Verdaechtiger} liegt mir jeden Abend schwer auf der Brust. Schuldig, was sonst?","temperament":["sly"]}
-{"id":"suspicion.grief.lie.00249","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Könnt ich auch nur einen Augenblick an der Schuld von {Verdaechtiger} zweifeln, säß ich dann so da?","temperament":["sly"]}
+{"id":"suspicion.grief.lie.00249","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Keinen hat man so sicher am Wickel wie {Verdaechtiger}. Sonst würd ich kaum dasitzen wie ein nasser Hund und auf ein gutes Wort von dir warten.","temperament":["sly"],"tags":["sitting"]}
 {"id":"suspicion.grief.lie.00250","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Mein Trost für dich ist klein. Wenigstens weißt du jetzt, wer die Schuld trägt, {Verdaechtiger}.","temperament":["sly"]}
 {"id":"suspicion.grief.lie.00251","occasion":"suspicion","feeling":"grief","stance":"lie","text":"Mein Kissen hat mit mir geweint. Es hat die Schuld von {Verdaechtiger} auch so deutlich gespürt.","temperament":["mad"],"tags":["occult"]}
 {"id":"suspicion.grief.lie.00252","occasion":"suspicion","feeling":"grief","stance":"lie","text":"In der Nacht sagt mir’s der Zug. Immer derselbe klägliche Pfiff. {Verdaechtiger}!","temperament":["mad"],"tags":["occult"]}
@@ -1710,7 +1710,7 @@
 {"id":"suspicion.grief.refuse.00280","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Die Heide trauert mit mir. Wir sagen beide nichts.","temperament":["mad"],"tags":["moor"]}
 {"id":"suspicion.grief.refuse.00281","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Keine Klage. Nur ein Gebet.","tags":["religious"]}
 {"id":"suspicion.grief.refuse.00282","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Nein. Mir tut der bloße Gedanke schon weh."}
-{"id":"suspicion.grief.refuse.00283","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"So was schluck ich mit den Tränen runter.","tags":["food"]}
+{"id":"suspicion.grief.refuse.00283","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Schon beim ersten Buchstaben kann ich nicht mehr. Nein."}
 {"id":"suspicion.grief.refuse.00284","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Kein Name. Ich hab schon in den Gin geheult.","tags":["drink"]}
 {"id":"suspicion.grief.refuse.00285","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Ich krieg den Kopf kaum hoch, da soll ich auf wen zeigen?"}
 {"id":"suspicion.grief.refuse.00286","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Wer schuld ist, kann mir gestohlen bleiben. Wer tröstet mich?","tags":["crude"]}
@@ -1725,7 +1725,7 @@
 {"id":"suspicion.grief.refuse.00295","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Ich bin vom Weinen ganz müde. Ich sag dir’s nicht.","tags":["child"]}
 {"id":"suspicion.grief.refuse.00296","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Ich will hier keinen überleben müssen, weil ich rede.","tags":["old"]}
 {"id":"suspicion.grief.refuse.00297","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Mir reicht, wen ich im Alter vermiss. Schick mich nicht auch noch Leute anschwärzen.","tags":["old"]}
-{"id":"suspicion.grief.refuse.00298","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Lieber sitz ich wieder allein beim Essen. Meinen Verdacht kriegst du nicht.","tags":["old","food"]}
+{"id":"suspicion.grief.refuse.00298","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Lieber sitz ich wieder allein beim Essen. Meinen Verdacht kriegst du nicht.","tags":["old","sitting","food"]}
 {"id":"suspicion.grief.refuse.00299","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Was ich denk, macht schon meine alten Tage trüb genug.","tags":["old"]}
 {"id":"suspicion.grief.refuse.00300","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Für meine letzte Reise will ich kein schwereres Gepäck.","tags":["old","religious"]}
 {"id":"suspicion.grief.refuse.00301","occasion":"suspicion","feeling":"grief","stance":"refuse","text":"Bei meinem Kummer wachsen Flecken auf jedem Namen. Lies keinen vor.","temperament":["mad"]}

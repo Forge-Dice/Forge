@@ -56,7 +56,7 @@
 {"id":"whereabouts.relief.refuse.00019","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ich hab die Uhr angehalten, und das Gespräch gleich mit. Scheint zu helfen."}
 {"id":"whereabouts.relief.refuse.00020","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Du hast mir das Wort so leicht gemacht, {Anrede}. Nein!"}
 {"id":"whereabouts.relief.refuse.00021","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Die Stunde lassen wir in Ruh, jetzt hab ich wieder Platz im Kopf für was Besseres."}
-{"id":"whereabouts.relief.refuse.00022","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ich schluck die Antwort lieber runter. Da ist mir viel wohler als vorhin.","tags":["food"]}
+{"id":"whereabouts.relief.refuse.00022","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Über meine Wege schweig ich lieber, jetzt, wo ich wieder Luft krieg."}
 {"id":"whereabouts.relief.refuse.00023","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Dein Verhör tut ja gar nicht weh! Dann hab ich auch nichts dagegen, zur Nacht zu schweigen."}
 {"id":"whereabouts.relief.refuse.00024","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Meine Sache bleibt meine Sache, endlich weiß ich, woran ich bin!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00025","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Schluss mit der Stunde, ich hab sie heil überstanden!","temperament":["hard"]}
@@ -178,7 +178,7 @@
 {"id":"whereabouts.relief.lie.00021","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Du hättest zehn Minuten lang schweigen können, mir wär dazu bloß eine Antwort eingefallen. {Ort}, {Anrede}. Ich werd ja auf einmal wieder ganz gescheit!"}
 {"id":"whereabouts.relief.lie.00022","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Die Hand ist wieder so ruhig, dass ich dir „{Ort}“ sogar selber hinschreib, mitsamt Datum und Stunde!"}
 {"id":"whereabouts.relief.lie.00023","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Brauchst mich nicht erst mit Schnaps in Gang zu bringen. {Zeit} war ich {Ort}, ganz genau wie erwartet!","tags":["drink"]}
-{"id":"whereabouts.relief.lie.00024","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"{Ort}! So, jetzt hab ich den Mist vom Hals und brauch kein Wort dran zu ändern!","temperament":["hard"]}
+{"id":"whereabouts.relief.lie.00024","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"{Ort}! So, jetzt hab ich den Mist vom Hals und brauch kein Wort dran zu ändern!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.lie.00025","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Über die Zeit davor fragst du nicht? Gut! Ich war {Ort} und das kann dir {Zeuge} schwören!","temperament":["hard"]}
 {"id":"whereabouts.relief.lie.00026","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Du hast mir solche Sorgen abgenommen, da würd ich jetzt alles für dich unterschreiben. „{Ort}“ schaff ich sogar ohne hinzuschauen!","temperament":["soft"]}
 {"id":"whereabouts.relief.lie.00027","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ich hab schon gedacht, ich muss dir eine furchtbar lange Geschichte erzählen. Dabei war ich nur {Ort}, gar nichts weiter!","temperament":["soft"]}
@@ -271,7 +271,7 @@
 {"id":"whereabouts.relief.evade.00074","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"{Zeit}? Ich hab den Termin nicht versäumt!"}
 {"id":"whereabouts.relief.evade.00075","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Dir ist der Geldbeutel doch geblieben?","temperament":["sly"],"tags":["money"]}
 {"id":"whereabouts.relief.evade.00076","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Der Herr sei gelobt, der Schneider hat mir diesmal doch ein bisschen Luft gelassen!","tags":["religious"]}
-{"id":"whereabouts.relief.evade.00077","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Hast du gehört? Das Quietschen ist weg!","tags":["laugh"]}
+{"id":"whereabouts.relief.evade.00077","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Hast du gehört? Das Quietschen ist weg!"}
 {"id":"whereabouts.relief.evade.00078","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Was für ein Wind, der bläst einem ja auf einmal den ganzen Unrat aus der Stube!"}
 {"id":"whereabouts.relief.evade.00079","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Mir fällt ein, wo mein Schlüssel ist.","temperament":["soft"]}
 {"id":"whereabouts.relief.evade.00080","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Das Moor sieht heute freundlich aus.","tags":["moor"]}
@@ -289,7 +289,7 @@
 {"id":"whereabouts.relief.evade.00092","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Die Fenster drüben gehen schon zu.","tags":["gossip"]}
 {"id":"whereabouts.relief.evade.00093","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Na, heut kauf ich mir ein Los!","temperament":["sly"],"tags":["money"]}
 {"id":"whereabouts.relief.evade.00094","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Die Krähe ist abgeflogen, siehst du?"}
-{"id":"whereabouts.relief.evade.00095","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Die Kirchenbank taugt wieder zum Schlafen.","tags":["religious"]}
+{"id":"whereabouts.relief.evade.00095","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Die Kirchenbank taugt wieder zum Schlafen.","tags":["religious","sitting"]}
 {"id":"whereabouts.relief.evade.00096","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Jetzt steht die Uhr endlich still."}
 {"id":"whereabouts.relief.evade.00097","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Teilen wir uns den letzten Apfel?","tags":["food"]}
 {"id":"whereabouts.relief.evade.00098","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Schau an, nur ein leerer Karren!"}
@@ -402,7 +402,7 @@
 {"id":"whereabouts.relief.deflect.00095","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Dank dem Himmel, dass du {Verdaechtiger} fragen kannst.","tags":["religious"]}
 {"id":"whereabouts.relief.deflect.00096","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Jetzt mag ich hören, wie du heimkamst.","temperament":["soft"]}
 {"id":"whereabouts.relief.deflect.00097","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Eine Sorge weniger, wenn {Verdaechtiger} drankommt.","temperament":["sly"]}
-{"id":"whereabouts.relief.deflect.00098","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Deine Runde, {Anrede}. Meine Beine danken."}
+{"id":"whereabouts.relief.deflect.00098","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Du musst deine Füße anstrengen, wenn du zu {Verdaechtiger} willst. Meine haben endlich Ruhe!"}
 {"id":"whereabouts.relief.feign.00044","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ach gut, ich weiß es gar nicht mehr."}
 {"id":"whereabouts.relief.feign.00045","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Der Kopf ist endlich leer.","temperament":["soft"]}
 {"id":"whereabouts.relief.feign.00046","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"{Zeit}? Muss man sich das wirklich merken?"}
@@ -437,7 +437,7 @@
 {"id":"whereabouts.relief.feign.00075","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ich rätsle nicht mehr dran herum."}
 {"id":"whereabouts.relief.feign.00076","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Keine Erinnerung. Nicht mal eine böse.","temperament":["soft"]}
 {"id":"whereabouts.relief.feign.00077","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Da hab ich wohl nicht hingehört. Gut."}
-{"id":"whereabouts.relief.feign.00078","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Tja, die Richtung hat’s eilig gehabt!","tags":["laugh"]}
+{"id":"whereabouts.relief.feign.00078","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Zum Glück braucht man die Richtung nicht mehr, wenn man wieder da ist. Vergessen!"}
 {"id":"whereabouts.relief.feign.00079","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"{Zeit}? Wie gut, dass Uhren mir nichts sagen."}
 {"id":"whereabouts.relief.feign.00080","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Keine Ahnung, aber ich schlafe wieder.","temperament":["cold"]}
 {"id":"whereabouts.relief.feign.00081","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Wohin ich torkle, merk ich mir nie!","tags":["drink"]}
@@ -608,7 +608,7 @@
 {"id":"whereabouts.relief.evade.00136","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Mir ist ja ein Stein vom Herzen gefallen, der Fleck geht mit Milch weg!","temperament":["soft"],"tags":["food"]}
 {"id":"whereabouts.relief.evade.00137","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ich hab mein Amen doch noch geschafft, bevor ich eingenickt bin. Zum Glück!","tags":["religious"]}
 {"id":"whereabouts.relief.evade.00138","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Hat man erst keine Herrschaft mehr, braucht man auch die Uhr nicht mehr. Was meinst du?","temperament":["sly"]}
-{"id":"whereabouts.relief.evade.00139","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ah, ein richtiger Stuhl für die alten Knochen!","tags":["old"]}
+{"id":"whereabouts.relief.evade.00139","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ah, ein richtiger Stuhl für die alten Knochen!","tags":["old","sitting"]}
 {"id":"whereabouts.relief.evade.00140","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Der Zapfen sitzt, der Krug ist voll und mein Durst ist so gut wie weg.","tags":["drink"]}
 {"id":"whereabouts.relief.evade.00141","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Die Luft wird besser. Nimmst du auch endlich die Mütze ab?","temperament":["cold"]}
 {"id":"whereabouts.relief.evade.00142","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Der Vogel sitzt wieder auf dem Zweig! Ich dachte, der kommt nie wieder!","tags":["child"]}
@@ -622,7 +622,7 @@
 {"id":"whereabouts.relief.evade.00150","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Der Knoten ist auf, und das Band ist heil geblieben. Was hab ich geschwitzt!"}
 {"id":"whereabouts.relief.evade.00151","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Hast du gehört, wie die Uhr geschlagen hat? Sie kann’s noch!","tags":["child"]}
 {"id":"whereabouts.relief.evade.00152","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Eine gute Tasse Tee und ich erkenn mich wieder. Magst du auch?","temperament":["soft"],"tags":["food"]}
-{"id":"whereabouts.relief.evade.00153","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ha, das Rad bewegt sich doch! Wer sagt’s denn!","temperament":["hard"]}
+{"id":"whereabouts.relief.evade.00153","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Das Rad bewegt sich doch! Wer sagt’s denn!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00099","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Diesmal schaff ich’s, bei Nein zu bleiben.","temperament":["soft"]}
 {"id":"whereabouts.relief.refuse.00100","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"{Zeit}? Vorbei und abgehakt. Ach wie schön."}
 {"id":"whereabouts.relief.refuse.00101","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Kein Bericht von mir. Endlich wieder Luft!","temperament":["hard"]}
@@ -899,13 +899,13 @@
 {"id":"whereabouts.relief.truth.00152","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Keine Verwicklungen, herrlich. {Ort} und damit Ende, nehme ich an.","temperament":["cold"]}
 {"id":"whereabouts.relief.truth.00153","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Du bist mir doch über „{Ort}“ nicht bös? Ach, mir wird schon viel besser.","temperament":["soft"]}
 {"id":"whereabouts.relief.evade.00154","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"{Zeit}? Ach, die blöde Uhr läuft wieder!","temperament":["hard"]}
-{"id":"whereabouts.relief.evade.00155","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ha, der Ofen zieht ja doch!","temperament":["hard"]}
+{"id":"whereabouts.relief.evade.00155","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Der Ofen zieht ja doch! War das eine Schinderei!","temperament":["hard"]}
 {"id":"whereabouts.relief.evade.00156","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Mich drückt der Stiefel nimmer! Was für ein Segen!","temperament":["hard"],"tags":["religious"]}
 {"id":"whereabouts.relief.evade.00157","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Puh, das Hemd ist endlich trocken!","temperament":["hard"]}
 {"id":"whereabouts.relief.evade.00158","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"{Zeit}! Wie gut, dass ich nicht mehr nach der Uhr leben muss!","temperament":["hard"]}
 {"id":"whereabouts.relief.evade.00159","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Das Bier ist noch kühl. Wir haben Glück!","temperament":["hard"],"tags":["drink"]}
 {"id":"whereabouts.relief.evade.00160","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Gib mal her, endlich ein gerader Nagel!","temperament":["hard"]}
-{"id":"whereabouts.relief.evade.00161","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Herrgott, sitzt der Schemel gut!","temperament":["hard"],"tags":["religious"]}
+{"id":"whereabouts.relief.evade.00161","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Herrgott, sitzt man gut auf dem Schemel!","temperament":["hard"],"tags":["religious","sitting"]}
 {"id":"whereabouts.relief.evade.00162","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Von der Bahn ist man wenigstens das verdammte Pfeifen los!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.evade.00163","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"So schön still, wenn der Hund die Schnauze hält!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.evade.00164","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ach, endlich hab ich das Nadelöhr erwischt!","temperament":["soft"]}
@@ -921,7 +921,7 @@
 {"id":"whereabouts.relief.evade.00174","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Erfreulich, wie pünktlich meine Uhr geht.","temperament":["cold"]}
 {"id":"whereabouts.relief.evade.00175","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"{Zeit}? Ich schätze eine verlässliche Angabe.","temperament":["cold"]}
 {"id":"whereabouts.relief.evade.00176","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Das Kleingeld stimmt auf den Penny. Vortrefflich.","temperament":["cold"],"tags":["money"]}
-{"id":"whereabouts.relief.evade.00177","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Es ist gut, sich wieder setzen zu können.","temperament":["cold"]}
+{"id":"whereabouts.relief.evade.00177","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Wie angenehm, sich wieder setzen zu können. Im Stehen zählt man die Tropfen, die einem aus der Nase laufen.","temperament":["cold"],"tags":["sitting"]}
 {"id":"whereabouts.relief.evade.00178","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Endlich gibt es Papier von brauchbarer Stärke.","temperament":["cold"]}
 {"id":"whereabouts.relief.evade.00179","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Du hast deine Schuhe abgetreten. Mein Dank.","temperament":["cold"]}
 {"id":"whereabouts.relief.evade.00180","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Glücklicherweise scheint der Tisch jetzt festzustehen.","temperament":["cold"]}
@@ -947,7 +947,7 @@
 {"id":"whereabouts.relief.evade.00200","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"{Zeit}! Wie schön, dass die Uhr uns noch kennt!","temperament":["mad"]}
 {"id":"whereabouts.relief.evade.00201","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Die Nacht hat endlich ihr Bett gefunden!","temperament":["mad"]}
 {"id":"whereabouts.relief.evade.00202","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Die Vögel unter der Haut sind ausgeflogen. Puh!","temperament":["mad"]}
-{"id":"whereabouts.relief.evade.00203","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Mein Spiegel lächelt wieder. Nun kann ich schlafen!","temperament":["mad"]}
+{"id":"whereabouts.relief.evade.00203","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Mein Spiegel lächelt wieder. Nun kann ich schlafen!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.relief.evade.00204","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Gut, dass Pfützen kein Gedächtnis haben!","tags":["child"]}
 {"id":"whereabouts.relief.evade.00205","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ich hab die letzte Murmel doch noch!","tags":["child"]}
 {"id":"whereabouts.relief.evade.00206","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"{Zeit}? Da darf ich zum Glück schon träumen!","tags":["child"]}
@@ -964,7 +964,7 @@
 {"id":"whereabouts.relief.refuse.00157","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Raus ist raus, ich red nicht drüber!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00158","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Was für ein Glück, dass ich dir keinen Bericht schulde. Nein!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00159","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Fragen darfst du. Puh, mehr nicht!","temperament":["hard"]}
-{"id":"whereabouts.relief.refuse.00160","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"{Zeit}! Vorbei ist der Mist, dabei bleibt’s!","temperament":["hard"]}
+{"id":"whereabouts.relief.refuse.00160","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"{Zeit}! Vorbei ist der Mist, dabei bleibt’s!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.refuse.00161","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ich mach die Klappe zu. Wie gut das tut!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00162","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Die Uhrzeit kannst du behalten, den Ort behalt ich.","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00163","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ha, nein! Endlich hab ich’s gesagt!","temperament":["hard"]}
@@ -1049,7 +1049,7 @@
 {"id":"whereabouts.relief.deflect.00182","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Du wirst bei {Verdaechtiger} alles Nötige erfahren. Zum Glück.","temperament":["cold"]}
 {"id":"whereabouts.relief.deflect.00183","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Jetzt erleichtere mir die Sache. Nenne deinen Ort.","temperament":["cold"]}
 {"id":"whereabouts.relief.deflect.00184","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Endlich bist du dran mit deinem Alibi!","temperament":["sly"]}
-{"id":"whereabouts.relief.deflect.00185","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"{Zeit}? Ha, da gibt’s ja noch {Verdaechtiger}!","temperament":["sly"]}
+{"id":"whereabouts.relief.deflect.00185","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"{Zeit}? Mir fällt grad ein, wem du da eine Freude machen könntest! {Verdaechtiger}!","temperament":["sly"]}
 {"id":"whereabouts.relief.deflect.00186","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Ach, wie praktisch, die Höflichkeit! Nach dir, wohin ging’s?","temperament":["sly"]}
 {"id":"whereabouts.relief.deflect.00187","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Wenn du {Verdaechtiger} zum Reden bringst, sparst du mir den Schweiß!","temperament":["sly"]}
 {"id":"whereabouts.relief.deflect.00188","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Gut, wir haben die Uhrzeit. Wem fällt dein Weg ein?","temperament":["sly"]}
@@ -1116,7 +1116,7 @@
 {"id":"whereabouts.relief.feign.00189","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"{Zeit}? Das vergisst sich leichter, als ich dachte!","temperament":["sly"]}
 {"id":"whereabouts.relief.feign.00190","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Da kenn ich mich nicht aus, gut, was?","temperament":["sly"]}
 {"id":"whereabouts.relief.feign.00191","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Wunderbar, ein Abend, von dem ich nichts mehr weiß!","temperament":["sly"]}
-{"id":"whereabouts.relief.feign.00192","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ha, wo war ich denn? Ich fürchtete schon, du fragst nach Namen.","temperament":["sly"]}
+{"id":"whereabouts.relief.feign.00192","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Wo war ich denn? Ich fürchtete schon, du fragst nach Namen.","temperament":["sly"]}
 {"id":"whereabouts.relief.feign.00193","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Wenn ich’s vergesse, bin ich dann frei? Ach, schön!","temperament":["sly"]}
 {"id":"whereabouts.relief.feign.00194","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Die Zahlen sind fort. Welch ein Glück!","temperament":["mad"],"tags":["money"]}
 {"id":"whereabouts.relief.feign.00195","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"{Zeit}? Da hat die Uhr frei! Woran merkt man’s dann?","temperament":["mad"]}
@@ -1139,7 +1139,7 @@
 {"id":"whereabouts.relief.feign.00212","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Wo? Glück gehabt, ich hab den Scheiß vergessen!","tags":["crude"]}
 {"id":"whereabouts.relief.feign.00213","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Jetzt fällt mir nur noch das Frühstück ein. Gut so!","tags":["food"]}
 {"id":"whereabouts.relief.lie.00154","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"{Zeit}? {Ort}! Das ist meine Rettung!","temperament":["hard"]}
-{"id":"whereabouts.relief.lie.00155","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"{Ort} bin ich gewesen! Endlich hört der Mist auf!","temperament":["hard"]}
+{"id":"whereabouts.relief.lie.00155","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"{Ort} bin ich gewesen! Kann ich endlich den verdammten Mantel ablegen?","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.lie.00156","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"{Zeuge} kann dafür geradestehen, dass ich {Ort} war. Gott sei Dank!","temperament":["hard"],"tags":["religious"]}
 {"id":"whereabouts.relief.lie.00157","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Mir fällt ein Zentner vom Buckel. Ich war doch {Zeit} schon {Ort}!","temperament":["hard"]}
 {"id":"whereabouts.relief.lie.00158","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ein Glück, ich war {Ort}. Von Anfang bis Ende!","temperament":["hard"]}
@@ -1205,7 +1205,7 @@
 {"id":"whereabouts.relief.truth.00158","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Gott sei Dank, {Zeuge} hat ein Gedächtnis. Ich war {Ort}.","temperament":["hard"],"tags":["religious"]}
 {"id":"whereabouts.relief.truth.00159","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Was für ein Aufstand für so ein bisschen Weg! {Ort} war ich, damit wär die Sache erledigt.","temperament":["hard"]}
 {"id":"whereabouts.relief.truth.00160","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"So viel kann ich dir gleich sagen, {Ort} war ich! Und dafür hab ich mir den Tag versaut!","temperament":["hard"]}
-{"id":"whereabouts.relief.truth.00161","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"{Zeit}? Ha, kein Grund, zu schwitzen! {Ort}.","temperament":["hard"]}
+{"id":"whereabouts.relief.truth.00161","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"{Zeit}? Kein Grund zu schwitzen! Da war ich {Ort}.","temperament":["hard"]}
 {"id":"whereabouts.relief.truth.00162","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Frag {Zeuge}, wenn du willst. Ich war {Ort}, Glück im Unglück!","temperament":["hard"]}
 {"id":"whereabouts.relief.truth.00163","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Es reicht also schon „{Ort}“? Endlich!","temperament":["hard"]}
 {"id":"whereabouts.relief.truth.00164","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"{Zeit}? Ja, da bin ich {Ort} gewesen. Das geht ja ganz leicht über die Lippen, wenn’s die Wahrheit ist!","temperament":["soft"]}
@@ -1259,9 +1259,9 @@
 {"id":"whereabouts.relief.truth.00212","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"{Zeit}? {Ort}! Der verdammte Druck ist weg!","tags":["crude"]}
 {"id":"whereabouts.relief.truth.00213","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"So, das Ei kann vom Herd. {Ort} war ich, endlich Ruhe!","tags":["food"]}
 {"id":"whereabouts.relief.evade.00214","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"{Zeit}? Merkst du, wie gut sich der Dreck aus den Ritzen löst? Ich dachte, ich hätt die Bürste umsonst geholt!","temperament":["hard"],"tags":["crude"]}
-{"id":"whereabouts.relief.evade.00215","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ha, ich hab wieder Appetit! Ist da noch was im Ofen?","temperament":["hard"]}
+{"id":"whereabouts.relief.evade.00215","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ich hab wieder Appetit! Ist da noch was im Ofen?","temperament":["hard"],"tags":["food"]}
 {"id":"whereabouts.relief.evade.00216","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Da fällt mir ein, mein Fuß tut kaum noch weh! Zeig mal deine Stiefel.","temperament":["hard"]}
-{"id":"whereabouts.relief.evade.00217","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Hörst du’s? Der verfluchte Hahn gibt endlich Ruhe!","temperament":["hard"],"tags":["occult"]}
+{"id":"whereabouts.relief.evade.00217","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Hörst du’s? Der verfluchte Hahn gibt endlich Ruhe!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.evade.00218","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Mach die Tür weit auf! So, jetzt kriegt man wieder Luft!","temperament":["hard"]}
 {"id":"whereabouts.relief.evade.00219","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ich könnt’s glatt mit der Arbeit versuchen, so leicht sind mir die Hände!","temperament":["hard"]}
 {"id":"whereabouts.relief.evade.00220","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"{Zeit}! Zum Glück hab ich nicht noch ’ne Uhr um den Hals wie du.","temperament":["hard"]}
@@ -1295,9 +1295,9 @@
 {"id":"whereabouts.relief.evade.00248","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Wie viel Zeit hättest du denn für eine kleine Gefälligkeit? Siehst du den Karren da?","temperament":["sly"]}
 {"id":"whereabouts.relief.evade.00249","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Es ist nett, dass ich bei dir meine gute Miene wiedergefunden hab. Wo hast du deine gelassen?","temperament":["sly"]}
 {"id":"whereabouts.relief.evade.00250","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Zum Glück wird man von Zeit allein nicht dick. Ein Stück Kuchen, {Anrede}?","temperament":["sly"],"tags":["food"]}
-{"id":"whereabouts.relief.evade.00251","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ha, endlich jemand, der vorneweg die Zeit nennt! Was zahlst du fürs Ablesen?","temperament":["sly"],"tags":["money"]}
+{"id":"whereabouts.relief.evade.00251","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Endlich einer, der vorneweg die Zeit nennt! Was zahlst du fürs Ablesen?","temperament":["sly"],"tags":["money"]}
 {"id":"whereabouts.relief.evade.00252","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Puh, schon dachte ich, du würdest mich um ein Darlehen bitten. Kann ich von dir eins haben?","temperament":["sly"]}
-{"id":"whereabouts.relief.evade.00253","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Lass uns doch lieber ausrechnen, wie lange wir beide noch so gemütlich dasitzen können!","temperament":["sly"]}
+{"id":"whereabouts.relief.evade.00253","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Lass uns doch lieber ausrechnen, wie lange wir beide noch so gemütlich dasitzen können!","temperament":["sly"],"tags":["sitting"]}
 {"id":"whereabouts.relief.evade.00254","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"{Zeit}? Endlich hört der Kuckuck auf, mich nach meinem Alter zu fragen!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.relief.evade.00255","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Horch, das Moor spricht wieder freundlich. Kannst du pfeifen?","temperament":["mad"],"tags":["moor","occult"]}
 {"id":"whereabouts.relief.evade.00256","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Das zweite Gesicht zieht sich zurück, ich kann dich wieder richtig sehen!","temperament":["mad"],"tags":["occult"]}
@@ -1309,7 +1309,7 @@
 {"id":"whereabouts.relief.evade.00262","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Können wir den Stimmen eine Tasse Tee spendieren? Sie sind so artig geworden.","temperament":["mad"],"tags":["food","occult"]}
 {"id":"whereabouts.relief.evade.00263","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Oh, der kleine Geist in deiner Uhr schläft wieder. Zeig mal her.","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.relief.evade.00264","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Wollen wir ausmachen, wann ich dich endlich mal für mich hab?","tags":["flirt"]}
-{"id":"whereabouts.relief.evade.00265","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Zum Glück kannst du auch lächeln, wenn du mich ausfragst! Tu’s noch mal.","tags":["flirt"]}
+{"id":"whereabouts.relief.evade.00265","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Es zieht mir die Schuhe aus vor lauter Glück, wenn du so guckst! Da, der linke ist schon locker.","tags":["flirt"]}
 {"id":"whereabouts.relief.evade.00266","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ich hab schon gedacht, du würdest gar nicht mehr in meine Richtung schauen!","tags":["flirt"]}
 {"id":"whereabouts.relief.evade.00267","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Ach, ohne die Uhr in der Hand wärst du mir noch lieber. Darf ich sie halten, die Hand?","tags":["flirt"]}
 {"id":"whereabouts.relief.evade.00268","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Mir ist ja plötzlich wieder so leicht, ich trau mich glatt. Darf ich dir morgen schreiben?","tags":["flirt"]}
@@ -1318,7 +1318,7 @@
 {"id":"whereabouts.relief.evade.00271","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Gut, dass du noch Zeit für mich hast. Willst du hören, was mir an dir gefällt?","tags":["flirt"]}
 {"id":"whereabouts.relief.evade.00272","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Bei deinem Lächeln bleibt mir der Weg zum Doktor erspart, das Herz geht wieder tadellos.","tags":["flirt"]}
 {"id":"whereabouts.relief.evade.00273","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Endlich bin ich die Schluckerei los! In deiner Nähe, da wollt ich doch ein anständiges Bild abgeben.","tags":["flirt"]}
-{"id":"whereabouts.relief.refuse.00214","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ha, ich muss dir ja doch keine Rechenschaft ablegen!","temperament":["hard"]}
+{"id":"whereabouts.relief.refuse.00214","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ich muss dir ja doch keine Rechenschaft ablegen! Kommt mir sehr gelegen, die Klappe bleibt zu.","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00215","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Nicht mal den ersten Schritt. Und das bleibt so, zum Glück!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00216","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Den Ort kriegst du nicht. Was für eine Wohltat, dir mal den Mund zu stopfen!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00217","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Nein, {Anrede}. Solang du so weit danebenlangst, kann ich ruhig schlafen!","temperament":["hard"]}
@@ -1326,7 +1326,7 @@
 {"id":"whereabouts.relief.refuse.00219","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Meine Wege behalt ich für mich. Ist das ein Segen!","temperament":["hard"],"tags":["religious"]}
 {"id":"whereabouts.relief.refuse.00220","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Gut, dass du fragst und nicht befiehlst! Nein!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00221","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Kein Druck mehr. Ich bin dir einen Dreck schuldig!","temperament":["hard"],"tags":["crude"]}
-{"id":"whereabouts.relief.refuse.00222","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ha, noch einmal davongekommen! Den Mund mach ich nicht auf!","temperament":["hard"]}
+{"id":"whereabouts.relief.refuse.00222","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Noch einmal davongekommen! Den Mund mach ich nicht auf!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00223","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ein gediegenes Nein, und alles ist leichter!","temperament":["hard"]}
 {"id":"whereabouts.relief.refuse.00224","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Wie gut, dass ich dir das verschweigen darf.","temperament":["soft"]}
 {"id":"whereabouts.relief.refuse.00225","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Gut, ich darf also nein sagen. Das tu ich.","temperament":["soft"]}
@@ -1360,7 +1360,7 @@
 {"id":"whereabouts.relief.refuse.00253","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ich schenk dir ein zufriedenes Lächeln. Den Ort behalt ich.","temperament":["sly"]}
 {"id":"whereabouts.relief.refuse.00254","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Die Luft gehört wieder mir. Keine Antwort!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.relief.refuse.00255","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Die Uhr schließt die Augen. Jetzt darf ich schweigen!","temperament":["mad"],"tags":["occult"]}
-{"id":"whereabouts.relief.refuse.00256","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Danke, schwarzer Torf, fürs Maulhalten! Ich halt’s auch.","temperament":["mad"],"tags":["moor","occult"]}
+{"id":"whereabouts.relief.refuse.00256","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Danke, schwarzer Torf, fürs Maulhalten! Ich halt’s auch.","temperament":["mad"],"tags":["crude","moor","occult"]}
 {"id":"whereabouts.relief.refuse.00257","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Der Name ist mir von der Zunge gesprungen. Lauf ihm nicht nach!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.relief.refuse.00258","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Das Wasser hat meine Wege zugedeckt, und ich dank ihm dafür und schweige.","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.relief.refuse.00259","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Endlich sind die Schritte aus meinem Schuh. Wo’s langging, sag ich trotzdem nicht!","temperament":["mad"],"tags":["occult"]}
@@ -1377,12 +1377,12 @@
 {"id":"whereabouts.relief.refuse.00270","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ich kann wieder stehen. Jetzt frag noch einmal, wenn du den Rauswurf willst!","tags":["threat"]}
 {"id":"whereabouts.relief.refuse.00271","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Kein Wort, und wenn du mich drängst, rufe ich die Wache. Wie gut, dass es die gibt!","tags":["threat"]}
 {"id":"whereabouts.relief.refuse.00272","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Endlich Luft zum Brüllen! Lass es bei meinem Nein bewenden!","tags":["threat"]}
-{"id":"whereabouts.relief.refuse.00273","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Nein! Die Stimme ist ja wieder da, wie gut! Soll ich dir das Trommelfell kaputtbrüllen?","tags":["threat"]}
-{"id":"whereabouts.relief.deflect.00214","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Ha, jetzt weiß ich, wen du auch nach jedem Schritt fragen kannst. Frag {Verdaechtiger}!","temperament":["hard"]}
+{"id":"whereabouts.relief.refuse.00273","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Nein! Die Stimme ist ja wieder da, wie gut! Soll ich dir das Trommelfell kaputtbrüllen?","tags":["threat","violence"]}
+{"id":"whereabouts.relief.deflect.00214","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Jetzt weiß ich, wen du auch nach jedem Schritt fragen kannst. Frag {Verdaechtiger}, dann wird’s hier wieder ruhig!","temperament":["hard"]}
 {"id":"whereabouts.relief.deflect.00215","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Endlich mal ’ne Frage für {Verdaechtiger} und nicht mich!","temperament":["hard"]}
-{"id":"whereabouts.relief.deflect.00216","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"{Zeit}? Ha, jetzt fällt mir ein, du hast mir deinen Weg noch gar nicht gesagt!","temperament":["hard"]}
+{"id":"whereabouts.relief.deflect.00216","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"{Zeit}? Jetzt fällt mir ein, du hast mir deinen Weg noch gar nicht gesagt! So, jetzt bist du dran.","temperament":["hard"]}
 {"id":"whereabouts.relief.deflect.00217","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Gut, du willst ’nen Ort! Wo zum Teufel warst du selber?","temperament":["hard"]}
-{"id":"whereabouts.relief.deflect.00218","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Frag doch {Verdaechtiger}, dann ist der ganze Mist vom Tisch!","temperament":["hard"]}
+{"id":"whereabouts.relief.deflect.00218","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Frag doch {Verdaechtiger}, dann ist der ganze Mist vom Tisch!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.deflect.00219","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Endlich mal die Stiefel wechseln! Wo warst du denn, {Anrede}?","temperament":["hard"]}
 {"id":"whereabouts.relief.deflect.00220","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Beinah den ganzen Tag verdorben, bis mir {Verdaechtiger} eingefallen ist! Lauf mal!","temperament":["hard"]}
 {"id":"whereabouts.relief.deflect.00221","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Ein Glück, an dir klebt auch Schlamm! Woher?","temperament":["hard"]}
@@ -1438,13 +1438,13 @@
 {"id":"whereabouts.relief.deflect.00271","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Ich muss schmunzeln, jetzt kriegt {Verdaechtiger} die Frage und ich endlich Luft!","tags":["laugh"]}
 {"id":"whereabouts.relief.deflect.00272","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Auf dem Kirchenzettel ist mir ja doch noch ein Name eingefallen! Frag {Verdaechtiger}, dann ist uns beiden geholfen.","tags":["religious"]}
 {"id":"whereabouts.relief.deflect.00273","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Wie gut, dass der Herr dich mit zwei Füßen versehen hat. Geh zu {Verdaechtiger}!","tags":["religious"]}
-{"id":"whereabouts.relief.feign.00214","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ha, ich weiß den Grund wieder, warum ich mir keine Wege merk. Spart mir Arbeit!","temperament":["hard"]}
+{"id":"whereabouts.relief.feign.00214","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ich weiß wieder, wieso ich mir keine Wege merk. Spart mir Arbeit!","temperament":["hard"]}
 {"id":"whereabouts.relief.feign.00215","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Weiß der Henker, wo! Gut, dass du nur das wissen wolltest.","temperament":["hard"]}
 {"id":"whereabouts.relief.feign.00216","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Nur die Uhrzeit? Na, die ist mir entfallen!","temperament":["hard"]}
 {"id":"whereabouts.relief.feign.00217","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Was, das darf man vergessen? Na gut, dann bin ich ja verdammt fein raus!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.feign.00218","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"{Zeit}? Wenn ich’s genau überlege, ist da gar nichts. Gut so!","temperament":["hard"]}
 {"id":"whereabouts.relief.feign.00219","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Kein einziger Schritt fällt mir ein. Spart mir Arbeit!","temperament":["hard"]}
-{"id":"whereabouts.relief.feign.00220","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Verflucht, ich dachte, ich muss dir was erklären, dabei weiß ich’s gar nicht!","temperament":["hard"],"tags":["occult"]}
+{"id":"whereabouts.relief.feign.00220","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Verflucht, ich dachte, ich muss dir was erklären, dabei weiß ich’s gar nicht!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.feign.00221","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ich dachte schon, die Füße wollten nicht mehr. Dabei hat nur der Kopf den Weg vergessen!","temperament":["hard"]}
 {"id":"whereabouts.relief.feign.00222","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Was für ein Glück, dass ich keine zwei Schritte weit weiß, wo ich mich rumtreib!","temperament":["hard"]}
 {"id":"whereabouts.relief.feign.00223","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"So, jetzt atme ich durch und sag dir, dass mir nichts einfällt.","temperament":["hard"]}
@@ -1468,7 +1468,7 @@
 {"id":"whereabouts.relief.feign.00241","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Die Lücke betrifft nur den Ort. Der Rest meines Gedächtnisses ist erfreulich gesund.","temperament":["cold"]}
 {"id":"whereabouts.relief.feign.00242","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Eine ganz gewöhnliche Gedächtnislücke. Das gibt mir zu hoffen.","temperament":["cold"]}
 {"id":"whereabouts.relief.feign.00243","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Das beruhigt mich. Ich sollte meine Uhr kennen, aber die zeigt schon lange nichts Brauchbares an.","temperament":["cold"]}
-{"id":"whereabouts.relief.feign.00244","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ha, du willst wissen, ob ich’s weiß? Nein. So ein Glück!","temperament":["sly"]}
+{"id":"whereabouts.relief.feign.00244","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Du willst wissen, ob ich’s weiß? Nein. So ein Glück!","temperament":["sly"]}
 {"id":"whereabouts.relief.feign.00245","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ob mir der Weg wieder einfällt, weiß ich nicht. Aber die Füße tragen mich wenigstens noch!","temperament":["sly"]}
 {"id":"whereabouts.relief.feign.00246","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Einen Augenblick lang hätte ich die Uhrzeit beschworen! Wie gut, dass ich erst gemerkt hab, dass ich’s nicht weiß.","temperament":["sly"]}
 {"id":"whereabouts.relief.feign.00247","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Mir ist’s entfallen und ich hab’s heil überlebt! Was meinst du dazu?","temperament":["sly"]}
@@ -1498,7 +1498,7 @@
 {"id":"whereabouts.relief.feign.00271","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Mir fällt beim besten Willen die Stunde nicht ein. Jetzt darf ich wohl wieder lächeln, ja?","tags":["laugh"]}
 {"id":"whereabouts.relief.feign.00272","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Der Herr verzeiht vergessene Wege. Dann darf ich ja heute Nacht schlafen!","tags":["religious"]}
 {"id":"whereabouts.relief.feign.00273","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Dank sei dem Herrn, ich hab bloß die Uhrzeit nicht mehr im Gedächtnis. Den Psalm kann ich noch!","tags":["religious"]}
-{"id":"whereabouts.relief.lie.00214","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Puh, das ist einfach! Mein Hintern war {Zeit} {Ort} und ich mit ihm!","temperament":["hard"]}
+{"id":"whereabouts.relief.lie.00214","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Puh, das ist einfach! Mein Hintern war {Zeit} {Ort} und ich mit ihm!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.lie.00215","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Kein Grund zum Schwitzen, ich war {Ort}. Gottlob!","temperament":["hard"],"tags":["religious"]}
 {"id":"whereabouts.relief.lie.00216","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Herrgott, ich dachte, du wolltest was von mir. {Ort} war ich, ganz klar!","temperament":["hard"],"tags":["religious"]}
 {"id":"whereabouts.relief.lie.00217","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Das ist es ja, ich war {Ort}! So wahr ich hier wieder Luft kriege!","temperament":["hard"]}
@@ -1551,7 +1551,7 @@
 {"id":"whereabouts.relief.lie.00264","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Das ist genau die Zeit, wo ich {Ort} war! Ich hatte schon Angst, du fragst eine andere!","tags":["child"]}
 {"id":"whereabouts.relief.lie.00265","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Puh, ich kann’s dir sagen, ich war {Ort}! Ich hab’s mir extra gut gemerkt!","tags":["child"]}
 {"id":"whereabouts.relief.lie.00266","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Mir fällt ein ganzes Jahrzehnt vom Rücken, jetzt kann mir {Zeuge} bestätigen, wo ich war. {Ort}. Keine Minute anders!","tags":["old"]}
-{"id":"whereabouts.relief.lie.00267","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ha, noch bin ich nicht zu alt, dir auf Anhieb „{Ort}“ zu sagen! Da war ich nämlich!","tags":["old"]}
+{"id":"whereabouts.relief.lie.00267","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Noch bin ich nicht zu alt, dir auf Anhieb „{Ort}“ zu sagen! Da war ich nämlich!","tags":["old"]}
 {"id":"whereabouts.relief.lie.00268","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Schön, das ganze Dorf wird dasselbe sagen! {Ort} war ich, dabei bleibt’s!","tags":["gossip"]}
 {"id":"whereabouts.relief.lie.00269","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Sogar das Getuschel ist mir jetzt recht. Es war {Ort}, das kannst du ruhig weitererzählen!","tags":["gossip"]}
 {"id":"whereabouts.relief.lie.00270","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ich grins, weil ich dir die Sache so leicht machen kann. Ganz gewiss {Ort}!","tags":["laugh"]}
@@ -1559,7 +1559,7 @@
 {"id":"whereabouts.relief.lie.00272","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Der Herr hat mich {Ort} gehalten, als hätte er gewusst, was du fragen wirst!","tags":["religious"]}
 {"id":"whereabouts.relief.lie.00273","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Amen, die Wahrheit hat mir gutgetan. {Ort} war ich, ganz genau!","tags":["religious"]}
 {"id":"whereabouts.relief.truth.00214","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"{Zeit}? {Ort}! Das ist mal ’ne Frage, bei der man Luft kriegt!","temperament":["hard"]}
-{"id":"whereabouts.relief.truth.00215","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Ha, das kann ich dir ausnahmsweise sagen, ohne dass mir der Magen knurrt! Ich war {Ort}!","temperament":["hard"]}
+{"id":"whereabouts.relief.truth.00215","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Die Antwort gibt mir ausnahmsweise kein Magendrücken. Ich war {Ort}!","temperament":["hard"]}
 {"id":"whereabouts.relief.truth.00216","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Du hast mir vielleicht einen Schreck eingejagt! {Ort} bin ich gewesen!","temperament":["hard"]}
 {"id":"whereabouts.relief.truth.00217","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Na siehst du, halb so wild. Ich war {Ort}!","temperament":["hard"]}
 {"id":"whereabouts.relief.truth.00218","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Das ist leicht! Da brauch ich keinen Fluch, da reicht „{Ort}“!","temperament":["hard"],"tags":["occult"]}
@@ -1618,7 +1618,7 @@
 {"id":"whereabouts.relief.truth.00271","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"{Ort}, na bitte! Auf einmal weiß ich wieder, warum ich heute noch lachen wollte!","tags":["laugh"]}
 {"id":"whereabouts.relief.truth.00272","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Vergelt’s dir der Herr, dass du den Ton so milde hältst! {Ort} war ich.","tags":["religious"]}
 {"id":"whereabouts.relief.truth.00273","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"{Ort}. Das war ja eine ganz kleine Beichte!","tags":["religious"]}
-{"id":"whereabouts.relief.truth.00274","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"{Ort}! Ha, tat das gut, es mal rauszubellen!","temperament":["hard"]}
+{"id":"whereabouts.relief.truth.00274","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"{Ort}! Tat das gut, es mal rauszubellen!","temperament":["hard"]}
 {"id":"whereabouts.relief.truth.00275","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Da muss ich ja nicht mal die Zähne zusammenbeißen! {Ort}! Und ich sag’s gern noch mal!","temperament":["hard"]}
 {"id":"whereabouts.relief.truth.00276","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Ich hab gar nicht gemerkt, dass ich die Luft anhalt. {Ort} war ich, puh!","temperament":["soft"]}
 {"id":"whereabouts.relief.truth.00277","occasion":"whereabouts","feeling":"relief","stance":"truth","text":"Erst war mir so flau. Und jetzt fragst du bloß, wo ich war! {Ort}.","temperament":["soft"]}
@@ -1672,7 +1672,7 @@
 {"id":"whereabouts.relief.lie.00285","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Darauf trink ich jetzt! Ich war {Ort}, und {Zeuge} sagt nichts anderes!","tags":["drink"]}
 {"id":"whereabouts.relief.lie.00286","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Der Herr ist gnädig, du fragst gerade richtig! {Ort} und immer nur {Ort}!","tags":["religious"]}
 {"id":"whereabouts.relief.lie.00287","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Endlich darf man Platz nehmen! {Ort} war ich, da gibt’s nichts mehr zu fragen!","tags":["sitting"]}
-{"id":"whereabouts.relief.lie.00288","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ich hab mich da nicht fortgerührt, keine Spur! {Zeit} war ich {Ort}. Ha, gut!"}
+{"id":"whereabouts.relief.lie.00288","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ich hab mich da nicht fortgerührt, keine Spur! {Zeit} war ich {Ort}. Endlich ist das geklärt!"}
 {"id":"whereabouts.relief.lie.00289","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ach, {Ort} ist völlig richtig! Ich muss vor lauter Glück lachen!","tags":["laugh"]}
 {"id":"whereabouts.relief.lie.00290","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Niemand hat was anderes zu erzählen, {Zeit} war ich {Ort}. Das Schlimmste hätten wir hinter uns!","tags":["gossip"]}
 {"id":"whereabouts.relief.lie.00291","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"So angenehm, dass du darauf kommst! Ich war {Ort}, genauso sicher wie {Zeuge} sagt."}
@@ -1688,7 +1688,7 @@
 {"id":"whereabouts.relief.lie.00301","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ah, die leichte Frage! Sogar mein alter Kopf weiß ganz bestimmt, dass ich {Ort} war!","tags":["old"]}
 {"id":"whereabouts.relief.lie.00302","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Das Gebet aus Kindertagen hilft noch. {Zeuge} wird dir’s aufs Haar bestätigen, {Ort} war ich. Ich brauch mich mit meinen Jahren nicht zu fürchten.","tags":["old","religious"]}
 {"id":"whereabouts.relief.lie.00303","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Lass mich die alten Knochen ausruhen. Ich war {Ort}, das kann niemand bestreiten. Puh!","tags":["old","sitting"]}
-{"id":"whereabouts.relief.lie.00304","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Eine Wahrheit gibt’s, {Zeit} war ich {Ort}! Die Stühle hören auf zu hüpfen, na also!","temperament":["mad"]}
+{"id":"whereabouts.relief.lie.00304","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Eine Wahrheit gibt’s, {Zeit} war ich {Ort}! Die Stühle hören auf zu hüpfen, na also!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.relief.lie.00305","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"{Ort}! Nur da! Hörst du, der Schornstein atmet aus!","temperament":["mad"]}
 {"id":"whereabouts.relief.lie.00306","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Mein Glück, dass {Zeuge} so ein ausgezeichnetes Gedächtnis hat. Ich war {Ort}, ganz ohne Zweifel!","temperament":["sly"]}
 {"id":"whereabouts.relief.lie.00307","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Wenn du dieselbe Geschichte im Dorf hörst, kannst du mir jetzt schon glauben! {Ort}! Puh!","temperament":["sly"],"tags":["gossip"]}
@@ -1697,7 +1697,7 @@
 {"id":"whereabouts.relief.lie.00310","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Jetzt hat das Herzklopfen ein Ende! Ich war {Ort}, und so werd ich’s dir immer sagen!","temperament":["soft"]}
 {"id":"whereabouts.relief.lie.00311","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"{Ort}, ohne den leisesten Zweifel. Wie gut, dass du mich nicht weiter fragst!","temperament":["soft"]}
 {"id":"whereabouts.relief.lie.00312","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"War leicht! Ich war {Ort}! Hätt ich dir gleich schwören können!","temperament":["hard"]}
-{"id":"whereabouts.relief.lie.00313","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ha, ich war {Ort}. Erledigt, ohne eine verdammte Silbe zu viel, genau wie ich’s mir vorgenommen hab!","temperament":["hard"],"tags":["crude"]}
+{"id":"whereabouts.relief.lie.00313","occasion":"whereabouts","feeling":"relief","stance":"lie","text":"Ich war {Ort}. Erledigt, ohne eine verdammte Silbe zu viel, genau wie ich’s mir vorgenommen hab!","temperament":["hard"],"tags":["crude"]}
 {"id":"whereabouts.relief.deflect.00274","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Lass {Verdaechtiger} mal nachdenken! Puh, gut, dass mir das noch einfällt.","temperament":["hard"]}
 {"id":"whereabouts.relief.deflect.00275","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Du kennst dich besser aus als ich, was? Dann ist’s gut!","temperament":["hard"]}
 {"id":"whereabouts.relief.deflect.00276","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Ach, würdest du bei {Verdaechtiger} anfangen? Dann krieg ich wieder Luft!","temperament":["soft"]}
@@ -1727,7 +1727,7 @@
 {"id":"whereabouts.relief.deflect.00300","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Brauchst du meinen Stock? Ich kann’s doch noch ohne!","tags":["old"]}
 {"id":"whereabouts.relief.deflect.00301","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Du kannst mit dem Tempo meiner alten Beine Schritt halten? Dem Herrn sei Dank!","tags":["old","religious"]}
 {"id":"whereabouts.relief.deflect.00302","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Wie weit willst du mit mir altem Knochen noch laufen? Nur bis zur Tür? Puh!","tags":["old"]}
-{"id":"whereabouts.relief.deflect.00303","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Wer von uns beiden ist hier alt? Du brauchst ja länger als ich, ha!","tags":["old"]}
+{"id":"whereabouts.relief.deflect.00303","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Wer von uns beiden ist hier alt? Du brauchst ja länger als ich, da krieg ich gleich wieder Mut!","tags":["old"]}
 {"id":"whereabouts.relief.deflect.00304","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Du hörst das Ticken von innen auch? Gut, ich bin’s nicht allein!","temperament":["mad"]}
 {"id":"whereabouts.relief.deflect.00305","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Warum hast du die Frage nicht erst {Verdaechtiger} gestellt? Ach, es ist noch nicht zu spät dafür!","temperament":["sly"]}
 {"id":"whereabouts.relief.deflect.00306","occasion":"whereabouts","feeling":"relief","stance":"deflect","text":"Wie genau weißt du selbst noch, wo du {Zeit} warst? Gut, deine Erklärung genügt mir vollauf.","temperament":["cold"]}
@@ -1746,7 +1746,7 @@
 {"id":"whereabouts.relief.refuse.00279","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"{Zeit}? Dazu bin ich dir zum Glück nichts schuldig.","temperament":["cold"]}
 {"id":"whereabouts.relief.refuse.00280","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Die Leute wissen genug von mir. Jetzt hab ich Ruhe!","temperament":["sly"],"tags":["gossip"]}
 {"id":"whereabouts.relief.refuse.00281","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Nein! Ah, wie schön, dass du’s dabei belässt!","temperament":["sly"]}
-{"id":"whereabouts.relief.refuse.00282","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Der Zeiger hat losgelassen! Ich fass ihn nicht wieder an!","temperament":["mad"]}
+{"id":"whereabouts.relief.refuse.00282","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Der Zeiger hat losgelassen! Ich fass ihn nicht wieder an!","temperament":["mad"],"tags":["occult"]}
 {"id":"whereabouts.relief.refuse.00283","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Der Nebel ist weg. Ich breit ihn nicht noch mal aus!","temperament":["mad"],"tags":["moor"]}
 {"id":"whereabouts.relief.refuse.00284","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Nichts davon beim Essen. Wie gut, dass ich das hier bestimme!","tags":["food"]}
 {"id":"whereabouts.relief.refuse.00285","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ach, ich darf ja schweigen! Kann ich mich setzen?","tags":["sitting"]}
@@ -1763,7 +1763,7 @@
 {"id":"whereabouts.relief.refuse.00296","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Nein sagen darf man auch vorm Essen. Gut!","tags":["child","food"]}
 {"id":"whereabouts.relief.refuse.00297","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ach, wie schön leise das ist ohne Fragen. Keine Uhr mehr, bitte!","tags":["child"]}
 {"id":"whereabouts.relief.refuse.00298","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Die Uhr lass bitte weg, der Himmel hat mich grad erst gehört!","tags":["child","religious"]}
-{"id":"whereabouts.relief.refuse.00299","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Für solche Fragen bin ich zu alt. Ha, endlich nützt mir das was!","tags":["old"]}
+{"id":"whereabouts.relief.refuse.00299","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Für solche Fragen bin ich zu alt. Schön, dass mir die Jahre mal was ersparen!","tags":["old"]}
 {"id":"whereabouts.relief.refuse.00300","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Nein, ich setz die alten Knochen nicht schon wieder in Bewegung. Puh!","tags":["old"]}
 {"id":"whereabouts.relief.refuse.00301","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"In meinem Alter darf ich die Zeit für mich behalten. Wie gut!","tags":["old"]}
 {"id":"whereabouts.relief.refuse.00302","occasion":"whereabouts","feeling":"relief","stance":"refuse","text":"Ach, keinen Schwur nötig? Dann ruh ich die alte Zunge aus!","tags":["old"]}
@@ -1816,9 +1816,9 @@
 {"id":"whereabouts.relief.evade.00309","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Uff, du bist ja pünktlich! Noch ein bisschen länger, und ich hätt dich vermisst.","tags":["flirt"]}
 {"id":"whereabouts.relief.evade.00310","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Gut, dass wir die Uhr vom Tisch haben. Meinst du, du hättest noch einen Sonntag frei für uns?","tags":["flirt"]}
 {"id":"whereabouts.relief.evade.00311","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Mein Herz ist wieder am richtigen Fleck. Darf ich deins dazulegen?","tags":["flirt"]}
-{"id":"whereabouts.relief.evade.00312","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Dann haben wir ja Zeit genug! Willst du sehen, ob die Stühle nah genug beieinanderstehen?","tags":["flirt"]}
+{"id":"whereabouts.relief.evade.00312","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Dann haben wir ja Zeit genug! Willst du sehen, ob die Stühle nah genug beieinanderstehen?","tags":["flirt","sitting"]}
 {"id":"whereabouts.relief.evade.00313","occasion":"whereabouts","feeling":"relief","stance":"evade","text":"Wie gut, ich hab dich noch erwischt! Den Mund hab ich mir ganz umsonst verbrannt. Bleibst du mir zum Nachtisch?","tags":["flirt","food"]}
-{"id":"whereabouts.relief.feign.00274","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Die Stunde hab ich vergessen! Ha, eine Sorge bin ich wenigstens los!","temperament":["hard"]}
+{"id":"whereabouts.relief.feign.00274","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Die Stunde hab ich vergessen! Eine Sorge bin ich wenigstens los!","temperament":["hard"]}
 {"id":"whereabouts.relief.feign.00275","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Hab ich nichts von behalten. Darauf kann ich wieder pfeifen!","temperament":["hard"]}
 {"id":"whereabouts.relief.feign.00276","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ich fürchte, das hab ich … oh, es ist wirklich weg!","temperament":["soft"]}
 {"id":"whereabouts.relief.feign.00277","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Du meinst {Zeit}? Puh, dazu weiß ich ja gar nichts!","temperament":["soft"]}
@@ -1831,7 +1831,7 @@
 {"id":"whereabouts.relief.feign.00284","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Sobald ich wieder essen kann, fällt’s mir sicher ein. Oh, der Hunger kommt ja schon!","tags":["food"]}
 {"id":"whereabouts.relief.feign.00285","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Zum Glück hab ich den Gin nicht gefragt, wie spät es war!","tags":["drink"]}
 {"id":"whereabouts.relief.feign.00286","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Der Herr verzeihe mir die Lücke. Puh, auch beim zweiten Versuch fällt mir nichts ein!","tags":["religious"]}
-{"id":"whereabouts.relief.feign.00287","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ah, wenn ich mich setz, geht’s besser! Was wolltest du noch mal wissen?","tags":["sitting"]}
+{"id":"whereabouts.relief.feign.00287","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Ah, das Brett ist warm, da bleibt man gern länger. Was wolltest du noch mal wissen?","tags":["sitting"]}
 {"id":"whereabouts.relief.feign.00288","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Endlich seh ich wieder durch den Nebel! Vielleicht fällt mir jetzt ein, wo ich war.","tags":["moor"]}
 {"id":"whereabouts.relief.feign.00289","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Die Uhr? Ich dachte schon, ich soll Stunden zusammenzählen. Ich kann die doch gar nicht lesen!"}
 {"id":"whereabouts.relief.feign.00290","occasion":"whereabouts","feeling":"relief","stance":"feign","text":"Kein Schimmer! Wer klatscht denn da noch!","tags":["gossip"]}

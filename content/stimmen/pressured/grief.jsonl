@@ -43,8 +43,8 @@
 {"id":"pressured.grief.rage.00003","occasion":"pressured","feeling":"grief","stance":"rage","text":"Geh zu {Zeuge} und heul dich dort aus!"}
 {"id":"pressured.grief.rage.00004","occasion":"pressured","feeling":"grief","stance":"rage","text":"Noch einmal reibst du mir das nicht in die roten Augen!"}
 {"id":"pressured.grief.rage.00005","occasion":"pressured","feeling":"grief","stance":"rage","text":"Meine Tränen kriegst du nicht bescheinigt!"}
-{"id":"pressured.grief.rage.00006","occasion":"pressured","feeling":"grief","stance":"rage","text":"Konntest du nicht warten, bis ich zu Ende geheult hab, du Vieh?"}
-{"id":"pressured.grief.rage.00007","occasion":"pressured","feeling":"grief","stance":"rage","text":"Was für ein beschissener Tag zum Weiterleben!"}
+{"id":"pressured.grief.rage.00006","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich heul, bis der verdammte Tag vorüber ist! Und du bist gefälligst still dabei!","tags":["crude"]}
+{"id":"pressured.grief.rage.00007","occasion":"pressured","feeling":"grief","stance":"rage","text":"Was für ein beschissener Tag zum Weiterleben!","tags":["crude"]}
 {"id":"pressured.grief.rage.00008","occasion":"pressured","feeling":"grief","stance":"rage","text":"Mir langst du, {Anrede}! Bis hierher!"}
 {"id":"pressured.grief.rage.00009","occasion":"pressured","feeling":"grief","stance":"rage","text":"Einen nassen Ärmel hab ich für euch übrig!"}
 {"id":"pressured.grief.rage.00010","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich will jetzt meine verdammte Ruhe zum Heulen!","tags":["crude"]}
@@ -114,9 +114,9 @@
 {"id":"pressured.grief.break_down.00034","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Jetzt tut mir sogar das Runterschlucken weh. Dabei hab ich mein Lebtag alles runtergeschluckt.","tags":["old"]}
 {"id":"pressured.grief.break_down.00035","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Wenn das die Leute hören, lachen sie. Wenn sie mich sähen, würden sie’s hoffentlich nicht tun.","tags":["laugh","gossip"]}
 {"id":"pressured.grief.break_down.00036","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Keinen Gin, {Anrede}. Wasser für die Augen, die brennen so.","tags":["drink"]}
-{"id":"pressured.grief.break_down.00037","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Der unterste Knopf, hilfst du mir? Ich hab alle falsch zugemacht. Wenn ich den aufkrieg, kann ich mich vielleicht setzen."}
+{"id":"pressured.grief.break_down.00037","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Bevor ich hier ganz zusammensack, hilfst du mir, die Mantelknöpfe zu öffnen? Dann kann ich mich vielleicht setzen.","tags":["sitting"]}
 {"id":"pressured.grief.break_down.00038","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Was muss ich denn noch abgeben, eh du mit mir zufrieden bist? Mir bleibt doch nur das hier!"}
-{"id":"pressured.grief.break_down.00039","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Da sitzt einer und krümmt sich und kriegt keine Luft. Ich muss erst nach den Händen gucken, damit ich merk, dass ich das bin."}
+{"id":"pressured.grief.break_down.00039","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Da sitzt einer und krümmt sich und kriegt keine Luft. Ich muss erst nach den Händen gucken, damit ich merk, dass ich das bin.","tags":["sitting"]}
 {"id":"pressured.grief.break_down.00040","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich hätt so gern was zu beichten, das mir weniger weh tut. Fangen wir mit dem Kleinsten an?","tags":["religious"]}
 {"id":"pressured.grief.attack.00001","occasion":"pressured","feeling":"grief","stance":"attack","text":"Heul du mal, ich zeig dir wie!","tags":["threat"]}
 {"id":"pressured.grief.attack.00002","occasion":"pressured","feeling":"grief","stance":"attack","text":"Du hast mir wehgetan. Meine Reihe.","tags":["threat"]}
@@ -129,7 +129,7 @@
 {"id":"pressured.grief.attack.00009","occasion":"pressured","feeling":"grief","stance":"attack","text":"Wer mir ins Elend tritt, fliegt auf den Arsch!","tags":["crude","threat","violence"]}
 {"id":"pressured.grief.attack.00010","occasion":"pressured","feeling":"grief","stance":"attack","text":"Mein Kummer lässt mich nicht los. Du wirst gleich wissen, wie das ist!","tags":["threat"]}
 {"id":"pressured.grief.attack.00011","occasion":"pressured","feeling":"grief","stance":"attack","text":"Die Hand, die ich dir hinhalten wollte, ist mir zur Faust geworden. Schade für uns beide!","tags":["threat","violence"]}
-{"id":"pressured.grief.attack.00012","occasion":"pressured","feeling":"grief","stance":"attack","text":"Du gehst jetzt raus. Wenn du nicht weißt, wie du die Füße setzen sollst, trag ich dich!","tags":["threat"]}
+{"id":"pressured.grief.attack.00012","occasion":"pressured","feeling":"grief","stance":"attack","text":"Du gehst jetzt raus. Wenn du nicht weißt, wie du die Füße setzen sollst, trag ich dich!","tags":["threat","violence"]}
 {"id":"pressured.grief.attack.00013","occasion":"pressured","feeling":"grief","stance":"attack","text":"Ich hab immer gebetet, dass sich mal einer so elend fühlt wie ich. Jetzt helf ich selber nach!","tags":["threat","religious"]}
 {"id":"pressured.grief.attack.00014","occasion":"pressured","feeling":"grief","stance":"attack","text":"Gib mir das zurück, auch wenn ich die Schrift vor lauter Wasser nicht mehr lesen kann!","tags":["threat"]}
 {"id":"pressured.grief.attack.00015","occasion":"pressured","feeling":"grief","stance":"attack","text":"Du hast dir die falsche Schulter ausgesucht, gegen die du dich stemmen kannst. Jetzt pack ich dich an deiner!","tags":["threat","violence"]}
@@ -137,7 +137,7 @@
 {"id":"pressured.grief.attack.00017","occasion":"pressured","feeling":"grief","stance":"attack","text":"Dir geben sie morgen auch einen Namen zum Munkeln. Du wirst den eigenen nicht mehr hören können!","tags":["threat","gossip"]}
 {"id":"pressured.grief.attack.00018","occasion":"pressured","feeling":"grief","stance":"attack","text":"Spar dir dein Mitleid, du brauchst es gleich selber! So, rutsch mir nicht wieder aus den Händen!","tags":["threat"]}
 {"id":"pressured.grief.attack.00019","occasion":"pressured","feeling":"grief","stance":"attack","text":"Weißt du, wie’s unten auf den Dielen riecht, wenn man auf dem Gesicht liegt und heult? Komm, ich zeig’s dir!","tags":["threat","violence"]}
-{"id":"pressured.grief.attack.00020","occasion":"pressured","feeling":"grief","stance":"attack","text":"Mach schon Platz auf der Bank. Jetzt drück ich dich mal runter und du versuchst dabei, höflich zu lächeln!","tags":["threat"]}
+{"id":"pressured.grief.attack.00020","occasion":"pressured","feeling":"grief","stance":"attack","text":"Mach schon Platz auf der Bank. Jetzt drück ich dich mal runter und du versuchst dabei, höflich zu lächeln!","tags":["threat","violence","sitting"]}
 {"id":"pressured.grief.attack.00021","occasion":"pressured","feeling":"grief","stance":"attack","text":"Weg mit der verdammten Schreiberei! Ich sorg dafür, dass du heut aufhörst, wenn du schon keinen Anstand hast!","temperament":["hard"],"tags":["crude","threat"]}
 {"id":"pressured.grief.attack.00022","occasion":"pressured","feeling":"grief","stance":"attack","text":"Ich heul, und zum Festhalten langt die Kraft allemal. Her mit deinem Kragen!","temperament":["hard"],"tags":["threat","violence"]}
 {"id":"pressured.grief.attack.00023","occasion":"pressured","feeling":"grief","stance":"attack","text":"Bitte nimm’s mir nicht gar so übel. Mir tut alles weh, ich kann jetzt nicht mehr lieb zu dir sein.","temperament":["soft"],"tags":["threat"]}
@@ -170,7 +170,7 @@
 {"id":"pressured.grief.flee.00010","occasion":"pressured","feeling":"grief","stance":"flee","text":"So darf mich keiner sehen!"}
 {"id":"pressured.grief.flee.00011","occasion":"pressured","feeling":"grief","stance":"flee","text":"Du musst mir sagen, wo die Tür ist. Da, das Rechteck im Hellen? Danke, ich find allein hinaus."}
 {"id":"pressured.grief.flee.00012","occasion":"pressured","feeling":"grief","stance":"flee","text":"Den Lappen lass ich dir da. Wenn ich ihn mitnehm, seh ich daheim noch mal, wie viel ich heut verloren hab."}
-{"id":"pressured.grief.flee.00013","occasion":"pressured","feeling":"grief","stance":"flee","text":"Auf einmal wird mir ganz wichtig, dass daheim kein Feuer brennt. Verzeih, ich muss mich kümmern, sonst sitz ich nachher im Kalten."}
+{"id":"pressured.grief.flee.00013","occasion":"pressured","feeling":"grief","stance":"flee","text":"Auf einmal wird mir ganz wichtig, dass daheim kein Feuer brennt. Verzeih, ich muss mich kümmern, sonst sitz ich nachher im Kalten.","tags":["sitting"]}
 {"id":"pressured.grief.flee.00014","occasion":"pressured","feeling":"grief","stance":"flee","text":"Du wirst doch keinen festhalten, der nicht einmal mehr die Brühe schlucken kann. Ich geh jetzt, die Schüssel behalt du.","tags":["food"]}
 {"id":"pressured.grief.flee.00015","occasion":"pressured","feeling":"grief","stance":"flee","text":"Was ich zu {Zeuge} sag, wenn wir uns über den Weg laufen? Lieber nichts. Lass mich fort, {Anrede}."}
 {"id":"pressured.grief.flee.00016","occasion":"pressured","feeling":"grief","stance":"flee","text":"Kannst du recht laut mit den Stiefeln scharren, bis ich fort bin? Ich möcht nicht, dass du mich so winseln hörst."}
@@ -188,11 +188,11 @@
 {"id":"pressured.grief.flee.00028","occasion":"pressured","feeling":"grief","stance":"flee","text":"Wenn ich zurückkomm, bin ich wieder der alte Mensch. Du kannst lange warten.","temperament":["sly"]}
 {"id":"pressured.grief.flee.00029","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich muss dem toten Wind nach. Der redet nicht auf mich ein.","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.grief.flee.00030","occasion":"pressured","feeling":"grief","stance":"flee","text":"Die Glocke drinnen im Ohr hat angefangen. Ich muss hinaus, damit sie zu Ende schlägt.","temperament":["mad"],"tags":["occult"]}
-{"id":"pressured.grief.flee.00031","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich will mich jetzt irgendwo hinsetzen, wo ich ganz schlimm weinen darf!","tags":["child"]}
+{"id":"pressured.grief.flee.00031","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich will mich jetzt irgendwo hinsetzen, wo ich ganz schlimm weinen darf!","tags":["child","sitting"]}
 {"id":"pressured.grief.flee.00032","occasion":"pressured","feeling":"grief","stance":"flee","text":"Du sollst nicht sehen, wie ich heimlauf. Dreh dich zum Zählen um!","tags":["child"]}
 {"id":"pressured.grief.flee.00033","occasion":"pressured","feeling":"grief","stance":"flee","text":"Im Alter kostet einen jeder Abschied was. Diesen hier muss ich mir trotzdem leisten.","tags":["old","money"]}
 {"id":"pressured.grief.flee.00034","occasion":"pressured","feeling":"grief","stance":"flee","text":"Der Rücken war schon krumm, als du kamst. Tiefer beug ich ihn nur, wenn ich mich nach dem Stock zum Gehen bücke.","tags":["old"]}
-{"id":"pressured.grief.flee.00035","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich geh dorthin, wo man in der Bank das Gesicht verstecken darf und alle glauben, man betet.","tags":["religious"]}
+{"id":"pressured.grief.flee.00035","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich geh dorthin, wo man in der Bank das Gesicht verstecken darf und alle glauben, man betet.","tags":["religious","sitting"]}
 {"id":"pressured.grief.flee.00036","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich bin fort, bevor du den Nachbarn zeigen kannst, wen du heute zum Weinen gebracht hast.","tags":["gossip"]}
 {"id":"pressured.grief.flee.00037","occasion":"pressured","feeling":"grief","stance":"flee","text":"Wenn ich jetzt ganz schnell bin, krieg ich die Tränen noch mit bis unters Kissen."}
 {"id":"pressured.grief.flee.00038","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich hab dir zwei, drei gute Worte zugedacht, {Anrede}. Ich nehm sie wieder mit, ich kann sie besser brauchen als du."}
@@ -233,7 +233,7 @@
 {"id":"pressured.grief.lie_again.00033","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Die Trauerflore in meinem Schrank haben alle ein Loch von der gleichen Nadel. So lang halt ich schon mein Wort.","tags":["old"]}
 {"id":"pressured.grief.lie_again.00034","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Mit der Zeit vergisst man auch, wie man schwindelt. An all das, was ich vergessen sollte, denk ich jeden Tag.","tags":["old"]}
 {"id":"pressured.grief.lie_again.00035","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Wär ich falsch, könnt man mir das Weinen als Buße anrechnen. Ich werd’s wohl umsonst tun müssen.","tags":["religious"]}
-{"id":"pressured.grief.lie_again.00036","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Keinen Tropfen angerührt, obwohl ich ihn gebraucht hätte. Und jedes Wort hat gestimmt, {Anrede}.","tags":["drink"]}
+{"id":"pressured.grief.lie_again.00036","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ich bleib bei der Wahrheit, obwohl ich sie kaum runterkrieg, auch mit so viel Bier nicht.","tags":["drink"]}
 {"id":"pressured.grief.lie_again.00037","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ja, das war das ganze Unglück. Nein, ich hab dir kein Stück davon vorenthalten."}
 {"id":"pressured.grief.lie_again.00038","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ich könnt schwören, der halbe Ort würd am liebsten jemanden bezahlen, der mir eine Lüge nachweist. Da hab ich wenigstens eine Sorge nicht.","tags":["gossip","money"]}
 {"id":"pressured.grief.lie_again.00039","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ich hab mich so drauf gefreut, wenigstens bei dir nicht so tun zu müssen, als wär alles in Ordnung. Und jetzt nennst gerade du mich falsch."}
@@ -276,7 +276,7 @@
 {"id":"pressured.grief.confess.00076","occasion":"pressured","feeling":"grief","stance":"confess","text":"Da hat {Zeuge} recht. Halt mal das Tuch.","temperament":["soft"]}
 {"id":"pressured.grief.confess.00077","occasion":"pressured","feeling":"grief","stance":"confess","text":"Gestehe hiermit. Ich möchte die Augen schließen.","temperament":["cold"]}
 {"id":"pressured.grief.confess.00078","occasion":"pressured","feeling":"grief","stance":"confess","text":"Das letzte bisschen Stolz ist weg. Ich räum’s ein.","tags":["old"]}
-{"id":"pressured.grief.confess.00079","occasion":"pressured","feeling":"grief","stance":"confess","text":"Ich muss es sagen, auch wenn ich nur noch Wasser schluck.","tags":["food"]}
+{"id":"pressured.grief.confess.00079","occasion":"pressured","feeling":"grief","stance":"confess","text":"Ich muss es sagen, auch wenn ich nur noch Wasser schluck."}
 {"id":"pressured.grief.confess.00080","occasion":"pressured","feeling":"grief","stance":"confess","text":"Genug gebohrt. Ich sag ja und schäm mich in Grund und Boden.","temperament":["hard"]}
 {"id":"pressured.grief.confess.00081","occasion":"pressured","feeling":"grief","stance":"confess","text":"Das ist es. Nun kennst du meine traurige Wahrheit."}
 {"id":"pressured.grief.confess.00082","occasion":"pressured","feeling":"grief","stance":"confess","text":"Ich geb’s zu. Das Schluchzen war nicht gespielt.","temperament":["soft"]}
@@ -294,7 +294,7 @@
 {"id":"pressured.grief.confess.00094","occasion":"pressured","feeling":"grief","stance":"confess","text":"Ich halt die elenden Fragen nicht mehr aus. Ja, du hast recht."}
 {"id":"pressured.grief.confess.00095","occasion":"pressured","feeling":"grief","stance":"confess","text":"Von mir aus soll’s jeder hören. Ja, leider."}
 {"id":"pressured.grief.rage.00041","occasion":"pressured","feeling":"grief","stance":"rage","text":"Genug! Siehst du die Augen nicht?"}
-{"id":"pressured.grief.rage.00042","occasion":"pressured","feeling":"grief","stance":"rage","text":"Wühl doch in meinen Tränen, du Hund!","temperament":["hard"]}
+{"id":"pressured.grief.rage.00042","occasion":"pressured","feeling":"grief","stance":"rage","text":"Wühl doch in meinen Tränen, du Hund!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.rage.00043","occasion":"pressured","feeling":"grief","stance":"rage","text":"Mein Kummer reicht dir nicht, was?"}
 {"id":"pressured.grief.rage.00044","occasion":"pressured","feeling":"grief","stance":"rage","text":"Wie kannst du mir jetzt so kommen!","temperament":["soft"]}
 {"id":"pressured.grief.rage.00045","occasion":"pressured","feeling":"grief","stance":"rage","text":"Vor dem Herrn sollst du dich schämen! Heut noch!","tags":["religious"]}
@@ -328,7 +328,7 @@
 {"id":"pressured.grief.rage.00073","occasion":"pressured","feeling":"grief","stance":"rage","text":"Morgen weiß jeder, dass ich jetzt auch noch flenne!","tags":["gossip"]}
 {"id":"pressured.grief.rage.00074","occasion":"pressured","feeling":"grief","stance":"rage","text":"Der Herr vergebe dir’s, ich kann’s vor Kummer nicht!","tags":["religious"]}
 {"id":"pressured.grief.rage.00075","occasion":"pressured","feeling":"grief","stance":"rage","text":"Was willst du noch? Die letzte Träne auspressen?","temperament":["hard"]}
-{"id":"pressured.grief.rage.00076","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich schluck schon den ganzen Tag! Was denn noch?","tags":["food"]}
+{"id":"pressured.grief.rage.00076","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich schluck schon den ganzen Tag! Was denn noch?"}
 {"id":"pressured.grief.rage.00077","occasion":"pressured","feeling":"grief","stance":"rage","text":"Nicht mal das Schluchzen lässt du mir!","temperament":["soft"]}
 {"id":"pressured.grief.rage.00078","occasion":"pressured","feeling":"grief","stance":"rage","text":"Mit {Zeuge} kann ich’s aufnehmen, aber nicht mit euch beiden und dem Jammer!"}
 {"id":"pressured.grief.rage.00079","occasion":"pressured","feeling":"grief","stance":"rage","text":"Du hast dir die niederträchtigste Stunde ausgesucht!","temperament":["cold"]}
@@ -364,7 +364,7 @@
 {"id":"pressured.grief.break_down.00054","occasion":"pressured","feeling":"grief","stance":"break_down","text":"So alt und heul wie am ersten Tag.","tags":["old"]}
 {"id":"pressured.grief.break_down.00055","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Mein Mund macht einfach nicht mehr zu."}
 {"id":"pressured.grief.break_down.00056","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Nicht mal das Wasser bleibt …","tags":["food"]}
-{"id":"pressured.grief.break_down.00057","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Die verfluchten Augen! Ich hab doch …","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.grief.break_down.00057","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Die verfluchten Augen! Ich hab doch …","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.break_down.00058","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich verlier die Fassung. Schau weg.","temperament":["cold"]}
 {"id":"pressured.grief.break_down.00059","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Hätt ich’s nur {Zeuge} zuerst gesagt …","temperament":["soft"]}
 {"id":"pressured.grief.break_down.00060","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Lass mich, sonst wein ich durch den ganzen Tag."}
@@ -462,14 +462,14 @@
 {"id":"pressured.grief.flee.00042","occasion":"pressured","feeling":"grief","stance":"flee","text":"Warte nicht, bis ich wiederkomme.","temperament":["soft"]}
 {"id":"pressured.grief.flee.00043","occasion":"pressured","feeling":"grief","stance":"flee","text":"Die Tränen nehm ich mit."}
 {"id":"pressured.grief.flee.00044","occasion":"pressured","feeling":"grief","stance":"flee","text":"Weg von hier, bevor ich flenn!","temperament":["hard"]}
-{"id":"pressured.grief.flee.00045","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich brauch ’ne stille Bank zum Beten. Fort!","tags":["religious"]}
+{"id":"pressured.grief.flee.00045","occasion":"pressured","feeling":"grief","stance":"flee","text":"Allein beten kann ich noch. Aus dem Weg, ich such mir ein ruhiges Eck.","tags":["religious"]}
 {"id":"pressured.grief.flee.00046","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich geh zum Weinen raus.","tags":["child"]}
 {"id":"pressured.grief.flee.00047","occasion":"pressured","feeling":"grief","stance":"flee","text":"Meinen Kummer trage ich anderswohin.","temperament":["cold"]}
 {"id":"pressured.grief.flee.00048","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich lauf, bis das aufhört."}
 {"id":"pressured.grief.flee.00049","occasion":"pressured","feeling":"grief","stance":"flee","text":"Lass meine Hand los, ich muss heim.","temperament":["soft"]}
 {"id":"pressured.grief.flee.00050","occasion":"pressured","feeling":"grief","stance":"flee","text":"Keiner sieht mir länger beim Heulen zu!"}
 {"id":"pressured.grief.flee.00051","occasion":"pressured","feeling":"grief","stance":"flee","text":"Sag {Zeuge}, ich war zu feige zum Bleiben. Die Treppe schaff ich grad noch.","tags":["gossip"]}
-{"id":"pressured.grief.flee.00052","occasion":"pressured","feeling":"grief","stance":"flee","text":"Jetzt steh ich auf. Ich muss allein sein.","temperament":["soft"]}
+{"id":"pressured.grief.flee.00052","occasion":"pressured","feeling":"grief","stance":"flee","text":"Jetzt steh ich auf. Ich muss allein sein.","temperament":["soft"],"tags":["sitting"]}
 {"id":"pressured.grief.flee.00053","occasion":"pressured","feeling":"grief","stance":"flee","text":"Mir wird mein Alter schwer. Lass mich gehen.","tags":["old"]}
 {"id":"pressured.grief.flee.00054","occasion":"pressured","feeling":"grief","stance":"flee","text":"Geh mir aus der Sonne, auch wenn keine scheint!","temperament":["hard"]}
 {"id":"pressured.grief.flee.00055","occasion":"pressured","feeling":"grief","stance":"flee","text":"Kein Dach mehr überm Kopf beim Weinen. Raus."}
@@ -516,7 +516,7 @@
 {"id":"pressured.grief.lie_again.00041","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Nein. Auch wenn ich jetzt weine, nein."}
 {"id":"pressured.grief.lie_again.00042","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Meine Antwort bleibt dieselbe, leider.","temperament":["soft"]}
 {"id":"pressured.grief.lie_again.00043","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ach, wenn mir {Zeuge} doch glauben würde!"}
-{"id":"pressured.grief.lie_again.00044","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Das ist verflucht gelogen. Und tut weh.","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.grief.lie_again.00044","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Das ist verflucht noch mal eine Lüge. Eine, die mir wehtut.","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.lie_again.00045","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Deine Grausamkeit macht aus einem Nein kein Ja.","temperament":["cold"]}
 {"id":"pressured.grief.lie_again.00046","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ich schwör auf jedes Trauerband, ich hab nicht gelogen.","tags":["religious"]}
 {"id":"pressured.grief.lie_again.00047","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Das stimmt immer noch nicht! Ich heul nur so.","tags":["child"]}
@@ -580,7 +580,7 @@
 {"id":"pressured.grief.confess.00105","occasion":"pressured","feeling":"grief","stance":"confess","text":"Ich hör auf, mich zu wehren. Wie müde man vom Lügen wird!","temperament":["soft"]}
 {"id":"pressured.grief.confess.00106","occasion":"pressured","feeling":"grief","stance":"confess","text":"Mir wird das Haar noch weißer, {Anrede}. Ja, es ist wahr.","tags":["old"]}
 {"id":"pressured.grief.confess.00107","occasion":"pressured","feeling":"grief","stance":"confess","text":"Ich hatte gehofft, ich könnt’s wenigstens dir ersparen. Ja."}
-{"id":"pressured.grief.confess.00108","occasion":"pressured","feeling":"grief","stance":"confess","text":"Wenn du {Zeuge} gehört hast, kannst du mein Ja auch noch haben. Verflucht!","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.grief.confess.00108","occasion":"pressured","feeling":"grief","stance":"confess","text":"Wenn du {Zeuge} gehört hast, kannst du mein Ja auch noch haben. Verflucht!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.confess.00109","occasion":"pressured","feeling":"grief","stance":"confess","text":"Wie weit es mit mir gekommen ist! Ich nick ja schon.","temperament":["soft"]}
 {"id":"pressured.grief.confess.00110","occasion":"pressured","feeling":"grief","stance":"confess","text":"Und wenn ich weinend nein sag, macht’s das nicht richtig. Also ja.","temperament":["sly"]}
 {"id":"pressured.grief.confess.00111","occasion":"pressured","feeling":"grief","stance":"confess","text":"Selbst Mitleid würde nichts mehr helfen. Du hast recht behalten.","temperament":["cold"]}
@@ -631,7 +631,7 @@
 {"id":"pressured.grief.rage.00101","occasion":"pressured","feeling":"grief","stance":"rage","text":"Lass dem Herrn das Strafen! Hat er nicht genug getan?","tags":["religious"]}
 {"id":"pressured.grief.rage.00102","occasion":"pressured","feeling":"grief","stance":"rage","text":"Kann man bei euch nicht mal in Ruhe heulen?"}
 {"id":"pressured.grief.rage.00103","occasion":"pressured","feeling":"grief","stance":"rage","text":"Erst zischelt {Zeuge}, dann kommst du und trampelst auf mir rum!","tags":["gossip"]}
-{"id":"pressured.grief.rage.00104","occasion":"pressured","feeling":"grief","stance":"rage","text":"Kleb dir meine Tränen an den Hut und geh, du Vieh!","temperament":["hard"]}
+{"id":"pressured.grief.rage.00104","occasion":"pressured","feeling":"grief","stance":"rage","text":"Kleb dir meine Tränen an den Hut und geh, du Vieh!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.rage.00105","occasion":"pressured","feeling":"grief","stance":"rage","text":"Mir einen schwarzen Tag im Alter noch schwärzer machen! Schäm dich!","tags":["old"]}
 {"id":"pressured.grief.rage.00106","occasion":"pressured","feeling":"grief","stance":"rage","text":"Die Tränen muss ich mir abwischen, dich würd ich auch gern wegwischen!","temperament":["soft"]}
 {"id":"pressured.grief.rage.00107","occasion":"pressured","feeling":"grief","stance":"rage","text":"Fahr zur Hölle mit deinem Mitleid! Ich hab’s schon einmal genommen!","tags":["religious"]}
@@ -671,7 +671,7 @@
 {"id":"pressured.grief.rage.00141","occasion":"pressured","feeling":"grief","stance":"rage","text":"Könnt ich jetzt was sagen außer „geh“, würd ich dich aus vollem Hals ausschimpfen!","temperament":["soft"]}
 {"id":"pressured.grief.rage.00142","occasion":"pressured","feeling":"grief","stance":"rage","text":"Wer so mit gebrochenen Leuten umspringt, verdient Verachtung!","temperament":["cold"]}
 {"id":"pressured.grief.rage.00143","occasion":"pressured","feeling":"grief","stance":"rage","text":"Siehst du nicht, wie mir die alten Finger versagen? Aufhören!","tags":["old"]}
-{"id":"pressured.grief.rage.00144","occasion":"pressured","feeling":"grief","stance":"rage","text":"Drauf auf den, der am Boden liegt, was? Sauhund!","temperament":["hard"]}
+{"id":"pressured.grief.rage.00144","occasion":"pressured","feeling":"grief","stance":"rage","text":"Drauf auf den, der am Boden liegt, was? Sauhund!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.rage.00145","occasion":"pressured","feeling":"grief","stance":"rage","text":"Weil ich weine, hältst du mich für weich? Raus mit dir!"}
 {"id":"pressured.grief.rage.00146","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich will nicht mehr wegen dir ins Kissen schreien! Ich schrei gleich hier!","tags":["child"]}
 {"id":"pressured.grief.rage.00147","occasion":"pressured","feeling":"grief","stance":"rage","text":"Sag {Zeuge}, dass ich das Weinen gegen Fluchen getauscht hab. Zum Teufel!","tags":["religious"]}
@@ -706,7 +706,7 @@
 {"id":"pressured.grief.break_down.00121","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Was nützt denn das Schlucken? Es kommt doch alles wieder hoch."}
 {"id":"pressured.grief.break_down.00122","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich mag jetzt ganz klein sein. Ich möchte unter den Tisch, wo die andern mich nicht sehen.","tags":["child"]}
 {"id":"pressured.grief.break_down.00123","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Was reißt ihr die Fenster auf? Habt ihr noch nie jemanden weinen sehen?","tags":["gossip"]}
-{"id":"pressured.grief.break_down.00124","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Herr, mir ist, als würd ich nie mehr vom Boden aufstehen!","tags":["religious"]}
+{"id":"pressured.grief.break_down.00124","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Herr, mir ist, als würd ich nie mehr vom Boden aufstehen!","tags":["religious","sitting"]}
 {"id":"pressured.grief.break_down.00125","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Du hast mich kaputtgekriegt. Auf die feine Art auch noch.","temperament":["hard"]}
 {"id":"pressured.grief.break_down.00126","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Das hättest du mir ersparen können … ach, jetzt setzt’s ganz aus.","temperament":["soft"]}
 {"id":"pressured.grief.break_down.00127","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Die Tränen gehen mir schon in die Ohren, so krumm lieg ich da.","temperament":["soft"]}
@@ -762,7 +762,7 @@
 {"id":"pressured.grief.attack.00122","occasion":"pressured","feeling":"grief","stance":"attack","text":"Das hier wird die längste Beichte meines Lebens! Und du wirst mir jedes Wort übelnehmen.","tags":["threat","religious"]}
 {"id":"pressured.grief.attack.00123","occasion":"pressured","feeling":"grief","stance":"attack","text":"Weißt du, was man mit so einem Herzen noch anrichten kann? Halt still!","temperament":["sly"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00124","occasion":"pressured","feeling":"grief","stance":"attack","text":"Weil du mir den Jammer nicht abnimmst, bring ich ihn dir eben selber bei!","tags":["threat"]}
-{"id":"pressured.grief.attack.00125","occasion":"pressured","feeling":"grief","stance":"attack","text":"Dreh dich rum, du Hund! Ich bring dich auch zum Flennen!","temperament":["hard"],"tags":["threat"]}
+{"id":"pressured.grief.attack.00125","occasion":"pressured","feeling":"grief","stance":"attack","text":"Dreh dich rum, du Hund! Ich bring dich auch zum Flennen!","temperament":["hard"],"tags":["crude","threat"]}
 {"id":"pressured.grief.attack.00126","occasion":"pressured","feeling":"grief","stance":"attack","text":"Schluss mit der Demütigung. Selbst mit Tränen in den Augen treffe ich dich noch.","temperament":["cold"],"tags":["threat","violence"]}
 {"id":"pressured.grief.attack.00127","occasion":"pressured","feeling":"grief","stance":"attack","text":"Einmal noch alles, was in den alten Knochen drin ist! Für den ganzen Kummer!","tags":["old","threat"]}
 {"id":"pressured.grief.attack.00128","occasion":"pressured","feeling":"grief","stance":"attack","text":"Ich seh vor Tränen nicht, wohin ich lang. Dein Pech!","tags":["threat"]}
@@ -815,11 +815,11 @@
 {"id":"pressured.grief.flee.00120","occasion":"pressured","feeling":"grief","stance":"flee","text":"Von mir kriegen sie noch den Rücken zu sehen, die ganzen Klatschweiber!","tags":["gossip"]}
 {"id":"pressured.grief.flee.00121","occasion":"pressured","feeling":"grief","stance":"flee","text":"Wenn du mich bemitleiden willst, tu das aus der Ferne. Leb wohl.","temperament":["cold"]}
 {"id":"pressured.grief.flee.00122","occasion":"pressured","feeling":"grief","stance":"flee","text":"Es zieht mich fort. Hier hat alles schon genug von meinem Geheul."}
-{"id":"pressured.grief.flee.00123","occasion":"pressured","feeling":"grief","stance":"flee","text":"Pack deinen Trost ein! Ich such mir einen nassen Graben zum Sitzen.","temperament":["hard"]}
+{"id":"pressured.grief.flee.00123","occasion":"pressured","feeling":"grief","stance":"flee","text":"Pack deinen Trost ein! Ich such mir einen nassen Graben zum Sitzen.","temperament":["hard"],"tags":["sitting"]}
 {"id":"pressured.grief.flee.00124","occasion":"pressured","feeling":"grief","stance":"flee","text":"Du hörst mich ja sowieso noch schniefen, lass mich nur schon mal voraus!","tags":["child"]}
-{"id":"pressured.grief.flee.00125","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich such mir ’ne leere Bank zum Beten, {Anrede}. Lauf nicht mit.","tags":["religious"]}
+{"id":"pressured.grief.flee.00125","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich geh zu denen, die noch über mich wachen, wenn ich nicht mehr aufhören kann zu heulen. Der Herr verzeih mir die Eile!","tags":["religious"]}
 {"id":"pressured.grief.flee.00126","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich verpass den Abschied lieber. Noch einmal halt ich das nicht aus.","temperament":["soft"]}
-{"id":"pressured.grief.flee.00127","occasion":"pressured","feeling":"grief","stance":"flee","text":"Verflucht, ich muss fort, ehe was in mir ganz kaputtgeht!","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.grief.flee.00127","occasion":"pressured","feeling":"grief","stance":"flee","text":"Verflucht, ich muss fort, ehe was in mir ganz kaputtgeht!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.flee.00128","occasion":"pressured","feeling":"grief","stance":"flee","text":"Lass die Tür offen, wenn ich raus bin, sonst klingt das so endgültig."}
 {"id":"pressured.grief.flee.00129","occasion":"pressured","feeling":"grief","stance":"flee","text":"Dein Drängen veranlasst mich zu gehen. Mein Unglück sorgt für die Eile.","temperament":["cold"]}
 {"id":"pressured.grief.flee.00130","occasion":"pressured","feeling":"grief","stance":"flee","text":"Die guten Schuhe schmerzen, aber ich will schnell weit weg von hier.","tags":["old"]}
@@ -871,20 +871,20 @@
 {"id":"pressured.grief.lie_again.00121","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Auf meine arme Seele, nein. Die ist schon schwer genug.","tags":["religious"]}
 {"id":"pressured.grief.lie_again.00122","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ich verbitte mir diese Unwahrheit. Wenigstens bis ich mich wieder gefangen hab.","temperament":["cold"]}
 {"id":"pressured.grief.lie_again.00123","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Das mit {Zeuge} ist mir neu, und das tut weh. Meine Antwort bleibt.","tags":["gossip"]}
-{"id":"pressured.grief.lie_again.00124","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Verflucht! Das stimmt doch alles nicht, warum heul ich denn bloß?","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.grief.lie_again.00124","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Verflucht! Das stimmt doch alles nicht, warum heul ich denn bloß?","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.lie_again.00125","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Würdest du mir glauben, wenn ich mich abtrockne? Ich versuch’s noch mal. Nein.","tags":["child"]}
 {"id":"pressured.grief.lie_again.00126","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Was ich sagte, stimmt Wort für Wort. Ist das ein Lohn für alte Ehrlichkeit!","tags":["old","money"]}
 {"id":"pressured.grief.lie_again.00127","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ausgerechnet dir soll ich was vormachen? Niemals. Wer hätt mir denn sonst noch zuhören sollen?"}
 {"id":"pressured.grief.lie_again.00128","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Kein Krümel Wahrheit am Vorwurf. Gib mir bloß Zeit zum Luftholen.","temperament":["soft"]}
 {"id":"pressured.grief.lie_again.00129","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Das Nein von vorhin gilt noch. Bloß die Stimme ist schon fast hinüber."}
-{"id":"pressured.grief.lie_again.00130","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Sogar {Zeuge} hat sich gegen mich gestellt. Bleibt trotzdem Mist!","temperament":["hard"]}
+{"id":"pressured.grief.lie_again.00130","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Sogar {Zeuge} hat sich gegen mich gestellt. Bleibt trotzdem Mist!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.lie_again.00131","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ich muss dich enttäuschen, {Anrede}. Wie mich heute so viele enttäuscht haben. Nein.","temperament":["cold"]}
 {"id":"pressured.grief.lie_again.00132","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Jetzt sieht mein schönes Wort aus wie die letzte Lüge. Ist aber wahr!","temperament":["soft"]}
 {"id":"pressured.grief.lie_again.00133","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Mit einem Bein schon im Staub lüg ich nicht, Herr, du weißt es!","tags":["religious"]}
 {"id":"pressured.grief.lie_again.00134","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Wär ich nur taub bei dem Klatsch gewesen! Erlogen, {Anrede}.","tags":["gossip"]}
 {"id":"pressured.grief.lie_again.00135","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ich hab nichts weggelassen, bloß die Stelle, wo ich weinen muss.","tags":["child"]}
 {"id":"pressured.grief.lie_again.00136","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Alles ist, wie ich’s gesagt hab. Ich kann nur nicht mehr deine Hand nehmen dazu."}
-{"id":"pressured.grief.lie_again.00137","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Die Wahrheit von mir schmeckt nach Salz, ich weiß. Schluck sie halt runter!","temperament":["hard"],"tags":["food"]}
+{"id":"pressured.grief.lie_again.00137","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Die Wahrheit von mir schmeckt nach Salz, ich weiß. Schluck sie halt runter!","temperament":["hard"]}
 {"id":"pressured.grief.lie_again.00138","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Mir gehen die Lieder aus, die über so eine falsche Anschuldigung hinweghelfen.","tags":["old"]}
 {"id":"pressured.grief.lie_again.00139","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Das wär das Einzige, was ich noch hätt, dein Vertrauen. Und jetzt diese Lüge!","temperament":["soft"]}
 {"id":"pressured.grief.lie_again.00140","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Kein Widerruf, bloß Verwunderung über die Grausamkeit von {Zeuge}.","temperament":["cold"]}
@@ -906,7 +906,7 @@
 {"id":"pressured.grief.confess.00156","occasion":"pressured","feeling":"grief","stance":"confess","text":"Genug von dem Jammer! Ich bekenn mich dazu.","temperament":["hard"]}
 {"id":"pressured.grief.confess.00157","occasion":"pressured","feeling":"grief","stance":"confess","text":"Ja, ja, mach dein schwarzes Kreuz dahinter.","temperament":["hard"]}
 {"id":"pressured.grief.confess.00158","occasion":"pressured","feeling":"grief","stance":"confess","text":"Das Ja krieg ich noch über die Lippen.","temperament":["hard"]}
-{"id":"pressured.grief.confess.00159","occasion":"pressured","feeling":"grief","stance":"confess","text":"Alles richtig. Könnt mich in die Tonne setzen.","temperament":["hard"]}
+{"id":"pressured.grief.confess.00159","occasion":"pressured","feeling":"grief","stance":"confess","text":"Alles richtig. Könnt mich in die Tonne setzen.","temperament":["hard"],"tags":["sitting"]}
 {"id":"pressured.grief.confess.00160","occasion":"pressured","feeling":"grief","stance":"confess","text":"Raus mit der Wahrheit, eh ich ganz im Elend ersauf.","temperament":["hard"]}
 {"id":"pressured.grief.confess.00161","occasion":"pressured","feeling":"grief","stance":"confess","text":"So lass mich’s dir sagen und hinterher weinen.","temperament":["soft"]}
 {"id":"pressured.grief.confess.00162","occasion":"pressured","feeling":"grief","stance":"confess","text":"Ja, ich hab dich belogen, {Anrede}. Wärst du doch einfach weitergegangen.","temperament":["soft"]}
@@ -966,7 +966,7 @@
 {"id":"pressured.grief.rage.00156","occasion":"pressured","feeling":"grief","stance":"rage","text":"Pack deine ganze Scheiße wieder ein! Ich seh ja kaum noch, wo mein Tuch liegt!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.rage.00157","occasion":"pressured","feeling":"grief","stance":"rage","text":"Was weiß {Zeuge} von dem Loch hier drin?","temperament":["hard"]}
 {"id":"pressured.grief.rage.00158","occasion":"pressured","feeling":"grief","stance":"rage","text":"Kannst du einem beim Heulen nicht mal den Rücken zudrehen?","temperament":["hard"]}
-{"id":"pressured.grief.rage.00159","occasion":"pressured","feeling":"grief","stance":"rage","text":"Schau dir den Jammer an, du Hund!","temperament":["hard"]}
+{"id":"pressured.grief.rage.00159","occasion":"pressured","feeling":"grief","stance":"rage","text":"Leg meinen Jammer mit ins Buch, wenn du den Dreck schon allen zeigen willst!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.rage.00160","occasion":"pressured","feeling":"grief","stance":"rage","text":"Lass die Finger von meinem einzigen Trost!","temperament":["hard"]}
 {"id":"pressured.grief.rage.00161","occasion":"pressured","feeling":"grief","stance":"rage","text":"Du hast doch selber Augen! Schau, was du anrichtest!","temperament":["soft"]}
 {"id":"pressured.grief.rage.00162","occasion":"pressured","feeling":"grief","stance":"rage","text":"Und dafür hab ich dir mein Leid erzählt!","temperament":["soft"]}
@@ -1060,7 +1060,7 @@
 {"id":"pressured.grief.break_down.00190","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich rutsch dir schon aus der Hand, siehst du?","temperament":["sly"]}
 {"id":"pressured.grief.break_down.00191","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Das Wasser läuft und läuft, dreh’s ab.","temperament":["mad"]}
 {"id":"pressured.grief.break_down.00192","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Die Schultern knicken unter lauter Nichts ein.","temperament":["mad"]}
-{"id":"pressured.grief.break_down.00193","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich sitz auf dem Grund und heul.","temperament":["mad"]}
+{"id":"pressured.grief.break_down.00193","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich sitz auf dem Grund und heul.","temperament":["mad"],"tags":["sitting","occult"]}
 {"id":"pressured.grief.break_down.00194","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich halt den Regen nicht mehr drin.","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.grief.break_down.00195","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Mein Schatten kann mich auch nicht mehr tragen.","temperament":["mad"]}
 {"id":"pressured.grief.break_down.00196","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ganz nass bis auf den Knochen, von innen.","temperament":["mad"]}
@@ -1076,7 +1076,7 @@
 {"id":"pressured.grief.break_down.00206","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Herr, mir ist die Kraft ausgegangen.","tags":["religious"]}
 {"id":"pressured.grief.break_down.00207","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Lass sie tuscheln, ich krieg mich nicht mehr ein.","tags":["gossip"]}
 {"id":"pressured.grief.break_down.00208","occasion":"pressured","feeling":"grief","stance":"break_down","text":"So ein Scheiß, ich zerlauf dir noch.","tags":["crude"]}
-{"id":"pressured.grief.break_down.00209","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Kannst du dich zu mir auf den Boden setzen?","tags":["sitting"]}
+{"id":"pressured.grief.break_down.00209","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Lass mich bitte da unten, ich hab zu viel dran zu tragen. Der Hocker knickt womöglich ein.","tags":["sitting"]}
 {"id":"pressured.grief.break_down.00210","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Nimm den Teller fort. Das Weinen macht mich satt.","tags":["food"]}
 {"id":"pressured.grief.attack.00151","occasion":"pressured","feeling":"grief","stance":"attack","text":"Genug geheult! Jetzt mach ich dir Beine!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00152","occasion":"pressured","feeling":"grief","stance":"attack","text":"Du sollst sehen, wie laut der Jammer sein kann!","temperament":["hard"],"tags":["threat"]}
@@ -1141,7 +1141,7 @@
 {"id":"pressured.grief.flee.00151","occasion":"pressured","feeling":"grief","stance":"flee","text":"Weg hier, ehe ich losheule!","temperament":["hard"]}
 {"id":"pressured.grief.flee.00152","occasion":"pressured","feeling":"grief","stance":"flee","text":"Den Jammer nehm ich mit. Platz!","temperament":["hard"]}
 {"id":"pressured.grief.flee.00153","occasion":"pressured","feeling":"grief","stance":"flee","text":"Ich lauf mir das Elend aus dem Leib!","temperament":["hard"]}
-{"id":"pressured.grief.flee.00154","occasion":"pressured","feeling":"grief","stance":"flee","text":"Nichts hält mich mehr, verflucht!","temperament":["hard"],"tags":["occult"]}
+{"id":"pressured.grief.flee.00154","occasion":"pressured","feeling":"grief","stance":"flee","text":"Wie ich bloß so lang hab stillhalten können! Ich muss hier raus, die Augen trocknen.","temperament":["hard"]}
 {"id":"pressured.grief.flee.00155","occasion":"pressured","feeling":"grief","stance":"flee","text":"Aus den Augen, ich brauch Luft zum Heulen!","temperament":["hard"]}
 {"id":"pressured.grief.flee.00156","occasion":"pressured","feeling":"grief","stance":"flee","text":"Heut seh ich keinen mehr. Fort!","temperament":["hard"]}
 {"id":"pressured.grief.flee.00157","occasion":"pressured","feeling":"grief","stance":"flee","text":"Gib die Mütze, hier hält’s keiner mehr aus.","temperament":["hard"]}
@@ -1320,7 +1320,7 @@
 {"id":"pressured.grief.confess.00270","occasion":"pressured","feeling":"grief","stance":"confess","text":"Vor dir und vorm Herrn bekenn ich’s. Ich wünschte, einer von euch könnte mich trösten.","tags":["religious"]}
 {"id":"pressured.grief.rage.00211","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ausgerechnet jetzt trittst du noch mal drauf!","temperament":["hard"]}
 {"id":"pressured.grief.rage.00212","occasion":"pressured","feeling":"grief","stance":"rage","text":"Mein Elend reicht für zwei! Soll ich dir was abgeben?","temperament":["hard"]}
-{"id":"pressured.grief.rage.00213","occasion":"pressured","feeling":"grief","stance":"rage","text":"Hat {Zeuge} dir auch gesagt, wie beschissen ich schlafe?","temperament":["hard"]}
+{"id":"pressured.grief.rage.00213","occasion":"pressured","feeling":"grief","stance":"rage","text":"Hat {Zeuge} dir auch gesagt, wie beschissen ich schlafe?","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.rage.00214","occasion":"pressured","feeling":"grief","stance":"rage","text":"Erst wein ich, jetzt wringst du mich aus! Ich bin doch kein verdammter Waschlappen!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.rage.00215","occasion":"pressured","feeling":"grief","stance":"rage","text":"Weg mit deiner Fratze! Ich hab heut genug zu beklagen!","temperament":["hard"]}
 {"id":"pressured.grief.rage.00216","occasion":"pressured","feeling":"grief","stance":"rage","text":"Kann ich nicht mal den Kummer für mich haben? Nicht mal den?","temperament":["hard"]}
@@ -1354,7 +1354,7 @@
 {"id":"pressured.grief.rage.00244","occasion":"pressured","feeling":"grief","stance":"rage","text":"Du weißt ja, wo’s wehtut! Dreckspfoten weg von meinem letzten Rest an Stolz!","temperament":["sly"],"tags":["crude"]}
 {"id":"pressured.grief.rage.00245","occasion":"pressured","feeling":"grief","stance":"rage","text":"Gib mir deine Augen her, wenn du schon alles so gern wissen willst! Meine sind hin!","temperament":["sly"]}
 {"id":"pressured.grief.rage.00246","occasion":"pressured","feeling":"grief","stance":"rage","text":"Frag {Zeuge}, ob die Erde jetzt trockener wird, wenn ich hier auslaufe!","temperament":["sly"]}
-{"id":"pressured.grief.rage.00247","occasion":"pressured","feeling":"grief","stance":"rage","text":"Willst du’s in Flaschen füllen? Wie viel kriegst du für meine Tränen?","temperament":["sly"]}
+{"id":"pressured.grief.rage.00247","occasion":"pressured","feeling":"grief","stance":"rage","text":"Willst du’s in Flaschen füllen? Wie viel kriegst du für meine Tränen?","temperament":["sly"],"tags":["money"]}
 {"id":"pressured.grief.rage.00248","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich weiß nicht, was billiger war, dein Mitgefühl oder das von {Zeuge}!","temperament":["sly"],"tags":["money"]}
 {"id":"pressured.grief.rage.00249","occasion":"pressured","feeling":"grief","stance":"rage","text":"Mein Elend ist dir eine Unterhaltung! Geht dir dabei nicht mal der Tee kalt?","temperament":["sly"],"tags":["food"]}
 {"id":"pressured.grief.rage.00250","occasion":"pressured","feeling":"grief","stance":"rage","text":"Du bist ja immer noch nicht fort! Wann hast du denn genug von dem Schluchzen?","temperament":["sly"]}
@@ -1370,7 +1370,7 @@
 {"id":"pressured.grief.rage.00260","occasion":"pressured","feeling":"grief","stance":"rage","text":"Weg von der Tür! Der letzte gute Tag will raus!","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.grief.rage.00261","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich wein, weil du so gemein bist! Nicht wegen {Zeuge}!","tags":["child"]}
 {"id":"pressured.grief.rage.00262","occasion":"pressured","feeling":"grief","stance":"rage","text":"Hör endlich auf! Ich hab schon gar kein trockenes Stück Ärmel mehr!","tags":["child"]}
-{"id":"pressured.grief.rage.00263","occasion":"pressured","feeling":"grief","stance":"rage","text":"Man müsste in meinem Alter den Kopf anlehnen dürfen. Du lässt mich ja nicht mal sitzen!","tags":["old"]}
+{"id":"pressured.grief.rage.00263","occasion":"pressured","feeling":"grief","stance":"rage","text":"Man müsste in meinem Alter den Kopf anlehnen dürfen. Du lässt mich ja nicht mal sitzen!","tags":["old","sitting"]}
 {"id":"pressured.grief.rage.00264","occasion":"pressured","feeling":"grief","stance":"rage","text":"Meine grauen Haare sind nicht zum Trocknen von Tränen da!","tags":["old"]}
 {"id":"pressured.grief.rage.00265","occasion":"pressured","feeling":"grief","stance":"rage","text":"Du verdammtes Schwein fragst mich auch noch, warum ich heule!","tags":["crude"]}
 {"id":"pressured.grief.rage.00266","occasion":"pressured","feeling":"grief","stance":"rage","text":"Zum Kotzen, diese Trauerfeier für meinen guten Namen!","tags":["crude"]}
@@ -1391,10 +1391,10 @@
 {"id":"pressured.grief.break_down.00221","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Wenn ich nur eine Hand hätte, an die ich mich halten kann!","temperament":["soft"]}
 {"id":"pressured.grief.break_down.00222","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich hab mir das gute Tuch extra aufgespart und jetzt ist es durch und durch nass.","temperament":["soft"]}
 {"id":"pressured.grief.break_down.00223","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Vor dir ist es schon schlimm. Sag {Zeuge}, ich kann niemanden mehr sehen.","temperament":["soft"]}
-{"id":"pressured.grief.break_down.00224","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ach, wenn ich mich noch einmal in eine warme Küche setzen dürfte, ohne an alles zu denken …","temperament":["soft"]}
+{"id":"pressured.grief.break_down.00224","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ach, wenn ich mich noch einmal in eine warme Küche setzen dürfte, ohne an alles zu denken …","temperament":["soft"],"tags":["sitting"]}
 {"id":"pressured.grief.break_down.00225","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich schluchze so, ich krieg keine Luft mehr zwischen die Wörter!","temperament":["soft"]}
 {"id":"pressured.grief.break_down.00226","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Nie wollt ich dich anflehen. Bitte, bitte, hör auf.","temperament":["soft"]}
-{"id":"pressured.grief.break_down.00227","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Gibst du mir den Stuhl, {Anrede}? Es ist so tief bis zum Boden.","temperament":["soft"]}
+{"id":"pressured.grief.break_down.00227","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Gibst du mir den Stuhl, {Anrede}? Es ist so tief bis zum Boden.","temperament":["soft"],"tags":["sitting"]}
 {"id":"pressured.grief.break_down.00228","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Wie still es wird, wenn einem die Stimme … Kannst du mich noch hören?","temperament":["soft"]}
 {"id":"pressured.grief.break_down.00229","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Hat {Zeuge} auch geweint? Sag ja, sag mir bloß, dass ich nicht allein bin.","temperament":["soft"]}
 {"id":"pressured.grief.break_down.00230","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich dachte, schlimmer kann’s mir nicht gehen. Jetzt fühlt es sich an, als wär’s damals schön gewesen.","temperament":["soft"]}
@@ -1407,18 +1407,18 @@
 {"id":"pressured.grief.break_down.00237","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Wiederhole den Namen nicht. Meine Knie … Verzeihung, das ist sonst nie der Fall.","temperament":["cold"]}
 {"id":"pressured.grief.break_down.00238","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich hatte mit Beherrschung gerechnet. Es ist keine mehr da.","temperament":["cold"]}
 {"id":"pressured.grief.break_down.00239","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Setze einen Strich für jede Pause. Ich kann die Sätze nicht vollenden.","temperament":["cold"]}
-{"id":"pressured.grief.break_down.00240","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Bitte, geh voran. Ich schaffe die paar Schritte bis zum Stuhl nicht allein.","temperament":["cold"]}
+{"id":"pressured.grief.break_down.00240","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Bitte, geh voran. Ich schaffe die paar Schritte bis zum Stuhl nicht allein.","temperament":["cold"],"tags":["sitting"]}
 {"id":"pressured.grief.break_down.00241","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich wollt dir was Hübsches vormachen. Sieh, nicht mal das Lächeln bleibt sitzen.","temperament":["sly"]}
 {"id":"pressured.grief.break_down.00242","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Da kannst du lange nach dem Kniff suchen. Ich könnte grad nicht mal die Tränen verbergen.","temperament":["sly"]}
 {"id":"pressured.grief.break_down.00243","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Hat {Zeuge} gesagt, ich käm schon durch? Du siehst ja, wie weit ich komme.","temperament":["sly"]}
-{"id":"pressured.grief.break_down.00244","occasion":"pressured","feeling":"grief","stance":"break_down","text":"So viel Aufwand, um mich hinzusetzen … Ich kann nicht mehr hoch, {Anrede}.","temperament":["sly"]}
+{"id":"pressured.grief.break_down.00244","occasion":"pressured","feeling":"grief","stance":"break_down","text":"So viel Aufwand, um mich hinzusetzen … Ich kann nicht mehr hoch, {Anrede}.","temperament":["sly"],"tags":["sitting"]}
 {"id":"pressured.grief.break_down.00245","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Würdest du dich täuschen lassen, wenn ich jetzt sage, mir geht’s gut? Nein, ich mir selber auch nicht.","temperament":["sly"]}
 {"id":"pressured.grief.break_down.00246","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich dachte, wenn du schon alles weißt, könnte ich’s leichter machen. Ich krieg’s nicht hin.","temperament":["sly"]}
 {"id":"pressured.grief.break_down.00247","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Wie viel Kummer verträgt der Tisch? Ich lieg gleich drauf.","temperament":["sly"]}
 {"id":"pressured.grief.break_down.00248","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ein guter Trick gegen das Heulen wäre jetzt was wert, {Zeuge} wüsste bestimmt einen.","temperament":["sly"]}
 {"id":"pressured.grief.break_down.00249","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Wenn du mir Zeit gibst, denk ich mir eine Ausrede aus. Stunden brauch ich. Jahre.","temperament":["sly"]}
 {"id":"pressured.grief.break_down.00250","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Was vom guten Ruf noch da ist, wisch ich mir grad aus den Augen. Fertig, weg.","temperament":["sly"]}
-{"id":"pressured.grief.break_down.00251","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Der Nachtzug fährt mir durch den Bauch. Ich schaff’s nicht aufzustehen.","temperament":["mad"],"tags":["occult"]}
+{"id":"pressured.grief.break_down.00251","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Der Nachtzug fährt mir durch den Bauch. Ich schaff’s nicht aufzustehen.","temperament":["mad"],"tags":["sitting","occult"]}
 {"id":"pressured.grief.break_down.00252","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Ich lauf aus wie der alte Eimer unterm Dach. Halt die Hand drunter, wenn du kannst.","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.grief.break_down.00253","occasion":"pressured","feeling":"grief","stance":"break_down","text":"{Zeuge} hat die Nacht mitgebracht. Ich krieg die Augen nicht mehr auf.","temperament":["mad"],"tags":["occult"]}
 {"id":"pressured.grief.break_down.00254","occasion":"pressured","feeling":"grief","stance":"break_down","text":"Die Toten lehnen sich auf meinen Rücken. Ich kann die nicht alle tragen!","temperament":["mad"],"tags":["occult"]}
@@ -1441,7 +1441,7 @@
 {"id":"pressured.grief.attack.00211","occasion":"pressured","feeling":"grief","stance":"attack","text":"Genug geheult! Jetzt kriegst du meinen Kummer an den Hals!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00212","occasion":"pressured","feeling":"grief","stance":"attack","text":"Mir bleibt nicht viel, aber für dich reicht’s!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00213","occasion":"pressured","feeling":"grief","stance":"attack","text":"Ich steh nicht noch mal weinend vor dir. Das schwör ich dir!","temperament":["hard"],"tags":["threat"]}
-{"id":"pressured.grief.attack.00214","occasion":"pressured","feeling":"grief","stance":"attack","text":"Ich sorg jetzt dafür, dass du genauso gern allein im Dunkeln sitzt wie ich!","temperament":["hard"],"tags":["threat"]}
+{"id":"pressured.grief.attack.00214","occasion":"pressured","feeling":"grief","stance":"attack","text":"Ich sorg jetzt dafür, dass du genauso gern allein im Dunkeln sitzt wie ich!","temperament":["hard"],"tags":["threat","sitting"]}
 {"id":"pressured.grief.attack.00215","occasion":"pressured","feeling":"grief","stance":"attack","text":"Du wirst meine Tränen noch zählen lernen. Ich ruf dir jeden einzelnen Tropfen nach!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00216","occasion":"pressured","feeling":"grief","stance":"attack","text":"Komm, ich zeig dir, was ein Mensch noch kann, wenn’s sonst nichts mehr gibt!","temperament":["hard"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00217","occasion":"pressured","feeling":"grief","stance":"attack","text":"Jetzt bist du der Grund, weshalb ich mich aus dem Bett schleppe. Freu dich nicht zu früh!","temperament":["hard"],"tags":["threat"]}
@@ -1482,7 +1482,7 @@
 {"id":"pressured.grief.attack.00252","occasion":"pressured","feeling":"grief","stance":"attack","text":"Es reicht! Der schwarze Hund in mir hat deinen Namen behalten!","temperament":["mad"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00253","occasion":"pressured","feeling":"grief","stance":"attack","text":"Bleib vor mir! Der Regen aus meinen Augen kriecht dir ins Herz, ich helf ihm schon!","temperament":["mad"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00254","occasion":"pressured","feeling":"grief","stance":"attack","text":"Ich geb dem Moor deine laute Stimme und hol mir meine Stille wieder!","temperament":["mad"],"tags":["threat","moor"]}
-{"id":"pressured.grief.attack.00255","occasion":"pressured","feeling":"grief","stance":"attack","text":"Meine Toten haben einen Platz für deine Fragen. Komm, ich zeig ihn dir!","temperament":["mad"],"tags":["threat"]}
+{"id":"pressured.grief.attack.00255","occasion":"pressured","feeling":"grief","stance":"attack","text":"Meine Toten haben einen Platz für deine Fragen. Komm, ich zeig ihn dir!","temperament":["mad"],"tags":["threat","occult"]}
 {"id":"pressured.grief.attack.00256","occasion":"pressured","feeling":"grief","stance":"attack","text":"Mit meinen Tränen weiß ich nichts mehr anzufangen. Mit dir schon, sagt die Uhr!","temperament":["mad"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00257","occasion":"pressured","feeling":"grief","stance":"attack","text":"Der Kummer hat mir eine zweite Hand geliehen. Damit stell ich dich still!","temperament":["mad"],"tags":["threat"]}
 {"id":"pressured.grief.attack.00258","occasion":"pressured","feeling":"grief","stance":"attack","text":"Unter dem Fenster steht die Nacht und hält dir das schwarze Tuch hin! Los!","temperament":["mad"],"tags":["threat"]}
@@ -1562,7 +1562,7 @@
 {"id":"pressured.grief.lie_again.00212","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Elend ist mir, ja. Gewissensbisse hab ich keine.","temperament":["hard"]}
 {"id":"pressured.grief.lie_again.00213","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Das kannst du {Zeuge} erzählen! Mir ist zum Heulen, zum Lügen nicht!","temperament":["hard"]}
 {"id":"pressured.grief.lie_again.00214","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Und wenn ich mich blind wein, mein Wort gilt.","temperament":["hard"]}
-{"id":"pressured.grief.lie_again.00215","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Such dir für den Mist einen, der noch was verträgt. Bei mir stimmt alles!","temperament":["hard"]}
+{"id":"pressured.grief.lie_again.00215","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Such dir für den Mist einen, der noch was verträgt. Bei mir stimmt alles!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.lie_again.00216","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Nein, verdammt. Was mir wehtut, ist deine Frage!","temperament":["hard"],"tags":["crude"]}
 {"id":"pressured.grief.lie_again.00217","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Ich hab nichts zu bereuen. Bloß dass ich mit dir gesprochen hab.","temperament":["hard"]}
 {"id":"pressured.grief.lie_again.00218","occasion":"pressured","feeling":"grief","stance":"lie_again","text":"Das mit den Tränen ist der Wind. Ich hab dir alles gesagt, da ist nichts mehr, ganz bestimmt!","temperament":["hard"]}
@@ -1677,7 +1677,7 @@
 {"id":"pressured.grief.rage.00287","occasion":"pressured","feeling":"grief","stance":"rage","text":"Hätt ich dem Moor mein Leid geklagt, es hätt mich anständiger behandelt!","tags":["moor"]}
 {"id":"pressured.grief.rage.00288","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich brauch keinen Unterricht darin, wie man den Kopf hängen lässt!"}
 {"id":"pressured.grief.rage.00289","occasion":"pressured","feeling":"grief","stance":"rage","text":"Einmal möcht ich ungestört kaputtgehen! Einmal!"}
-{"id":"pressured.grief.rage.00290","occasion":"pressured","feeling":"grief","stance":"rage","text":"Du hättest mir auch noch ein Taschentuch verkaufen können, du Schuft!","tags":["money"]}
+{"id":"pressured.grief.rage.00290","occasion":"pressured","feeling":"grief","stance":"rage","text":"Du hättest mir auch noch ein Taschentuch verkaufen können, du Schuft!","tags":["crude","money"]}
 {"id":"pressured.grief.rage.00291","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich hasse dich, wenn du mich beim Weinen fragst!","tags":["child"]}
 {"id":"pressured.grief.rage.00292","occasion":"pressured","feeling":"grief","stance":"rage","text":"Ich war doch schon ganz schlimm dran!","tags":["child"]}
 {"id":"pressured.grief.rage.00293","occasion":"pressured","feeling":"grief","stance":"rage","text":"Du nimmst mir sogar den Appetit auf Kuchen!","tags":["child","food"]}
