@@ -490,7 +490,7 @@ export function lieAnswer(v: Villager, rng: () => number, not?: string): string 
  * The same answer again in other words (Nachhaken): same occasion, stance, feeling and facts, a
  * fresh block. With `to` the person answers in another stance: "truth" when they stop dodging (see canGiveIn).
  */
-export function rephrase(ctx: ReactionContext, v: Villager, a: Answer, rng: () => number, to?: Stance): Answer {
+export function rephrase(ctx: ReactionContext, v: Villager, a: Answer, rng: () => number, to?: Stance, towardAs?: Toward): Answer {
   // Die Standardlüge bleibt dieselbe Lüge; mit geschriebenen Antworten in anderen Worten, sonst wörtlich.
   if (a.blockId === "standardluege") return (v.standingLie.answers?.length ?? 0) > 1 ? { ...a, text: lieAnswer(v, rng, a.text) } : a;
   if (a.facts === undefined) return a;
@@ -498,7 +498,7 @@ export function rephrase(ctx: ReactionContext, v: Villager, a: Answer, rng: () =
   const target = a.about?.person !== undefined ? ctx.village.villagers.find((x) => x.id === a.about!.person) : undefined;
   const stance: Stance | null = to ?? a.stance;
   const truthful = to === undefined ? a.truthful : to === "truth" ? true : to === "lie" ? false : null;
-  const toward = target !== undefined ? towardOf(v, target, stance) : a.toward;
+  const toward = towardAs ?? (target !== undefined ? towardOf(v, target, stance) : a.toward);
   const again = speak(ctx, v, a.occasion, stance, a.feeling, a.facts, victimOf(ctx.village, ctx.cast), rng, ctx.investigatorSurname ?? "Brack", truthful, toward);
   return again.blockId === null ? a : { ...a, stance, truthful, toward, blockId: again.blockId, text: again.text };
 }
