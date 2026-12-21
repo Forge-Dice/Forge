@@ -134,9 +134,11 @@ export function reactionPool(general: readonly string[] | undefined, own: readon
 }
 
 /** Picks a line; with `said` (what the investigator already said in this case) one he has not used yet. */
-function pick(list: readonly string[], rng: () => number, said?: Set<string>): string {
-  const fresh = said === undefined ? list : list.filter((x) => !said.has(x));
-  const pool = fresh.length > 0 ? fresh : list;
+function pick(list: readonly string[], rng: () => number, said?: Set<string>, avoid?: (line: string) => boolean): string {
+  const usable = avoid === undefined ? list : list.filter((x) => !avoid(x));
+  const base = usable.length > 0 ? usable : list;
+  const fresh = said === undefined ? base : base.filter((x) => !said.has(x));
+  const pool = fresh.length > 0 ? fresh : base;
   const line = pool[Math.floor(rng() * pool.length)]!;
   said?.add(line);
   return line;
@@ -238,3 +240,5 @@ export function inVoice(text: string, speaker: Villager, investigatorSurname: st
 }
 
 export const pickLine = pick;
+
+export { namesTrade } from "./voice/voice.ts";
