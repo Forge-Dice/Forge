@@ -52,6 +52,8 @@ const LinesSchema = z.strictObject({
    */
   /** Honest answer to a counter-question about Brack himself that is not the question turned round („Hast du Freunde?“). */
   gegenfrageSelbst: lines.optional(),
+  /** Brack to a counter-question asking who else knows („Wer redet am meisten über Melling?“). */
+  gegenfrageWer: lines.optional(),
   /** The person's answer to „Was verschweigst du?“ once the secret behind their standing lie is out. */
   geheimnisBekannt: lines.optional(),
   /** A hint the person adds to an honest opinion when they know a secret of that person ({Name}), so the leverage is heard. */

@@ -1041,6 +1041,9 @@ function replyLine(s: InterrogationState, who: string, how: ReplyHow, rng: () =>
   const topic = name !== undefined && name.split(/\s+/).some((w) => w.length > 2 && text.includes(w));
   const personal = /\b(du|dir|dich|dein\w*)\b/i.test(text);
   if (!turned && !motive && !topic && personal && all.gegenfrageSelbst !== undefined) return pickLine(all.gegenfrageSelbst, rng, s.saidLines);
+  // „Wer redet am meisten über Melling?“ fragt nach anderen Leuten, nicht nach Bracks Meinung: vorher kam
+  // „Ich hab mir über Reginald Melling noch kein Urteil gebildet.“
+  if (!turned && /(^|[.!?]\s+|,\s*)wer (redet|weiß|kennt|sagt|hat|war|erzählt|kann)\b[^?]*\?/i.test(text) && all.gegenfrageWer !== undefined) return pickLine(all.gegenfrageWer, rng, s.saidLines);
   const pool = (turned ? zu.selbst! : zu.ehrlich).filter((l) => name !== undefined || !l.includes("{Person}"));
   if (pool.length === 0) return pickLine(all.gegenfrage[how], rng, s.saidLines);
   return tidy(pickLine(pool, rng, s.saidLines).replaceAll("{Person}", name ?? ""));
