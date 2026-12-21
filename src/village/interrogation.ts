@@ -1033,6 +1033,7 @@ function replyLine(s: InterrogationState, who: string, how: ReplyHow, rng: () =>
  * („Zu Hause also.“), the name („Bleiben wir bei Amelia.“), a dodge („Gut, dann was anderes.“). Without
  * it every question came fresh off a list and the talk read like a questionnaire (Seb 2026-12-19).
  */
+const HOME_PLACES: readonly string[] = ["zu Hause", "im Bett", "daheim"];
 function bridgeFor(s: InterrogationState, who: string, about: string | undefined, rng: () => number): string {
   const b = investigatorLines().bruecken;
   const last = [...s.log].reverse().find((e) => e.who === who);
@@ -1045,8 +1046,15 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
   if (a.stance !== null && DODGES.includes(a.stance)) return pickLine(b.ausweichen, rng, s.saidLines);
   if (a.occasion === "whereabouts" && a.facts?.Ort !== undefined) {
     // Mal ein Satz mit Charakter zum Ort („Auf dem Friedhof. Ruhige Zeugen hast du dir ausgesucht.“), mal ein schlichtes Aufnehmen.
-    const own = b.ortSpezial?.[a.facts.Ort];
-    if (own !== undefined && rng() < 0.5) return pickLine(own, rng, s.saidLines);
+    // Hat schon jemand anderes im Fall denselben Ort genannt, sagt Brack das: viermal „Zu Hause.“ hintereinander
+    // las sich wie ein Fragebogen, und die beiden Sätze zu „zu Hause“ kamen dabei doppelt (Seeds 1–60).
+    const ort = a.facts.Ort;
+    const before = s.log.find((e) => e.who !== who && e.answer?.occasion === "whereabouts" && e.answer.facts?.Ort === ort && e.answer.stance !== null && !DODGES.includes(e.answer.stance));
+    if (before !== undefined && b.ortWieder !== undefined && rng() < 0.8)
+      // Jeder bei sich zu Hause: dann nicht „ob ihr euch gesehen habt“.
+      return tidy(pickLine(b.ortWieder.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|halb Hagsend/.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Name}", person(s, before.who).name));
+    const own = b.ortSpezial?.[ort]?.filter((x) => !s.saidLines.has(x));
+    if (own !== undefined && own.length > 0 && rng() < 0.5) return pickLine(own, rng, s.saidLines);
     return fill(pickLine(b.ort, rng, s.saidLines), "{Ort}", a.facts.Ort);
   }
   if (a.occasion === "suspicion" && a.colour !== undefined && b.grund?.[a.colour] !== undefined && rng() < 0.6) return fill(pickLine(b.grund[a.colour]!, rng, s.saidLines), "{Name}", a.facts?.Verdaechtiger ?? a.facts?.Person ?? "");
