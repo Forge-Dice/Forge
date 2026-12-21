@@ -114,7 +114,7 @@ describe("Reaktionen nach Temperament (Auftrag 13)", () => {
         presses++;
         // Die Antwort geht auf den Vorwurf ein: nennt, von wem er kommt, oder beginnt mit einer Antwort auf einen Vorhalt.
         const [first, last] = m[1]!.split(" ");
-        const leads = Object.values(investigatorLines().vorhaltAntwort ?? {}).flatMap((r) => Object.values(r ?? {}).flat()).map((x) => (x ?? "").split("{Zeuge}")[0]!.slice(0, 12));
+        const leads = Object.values(investigatorLines().vorhaltAntwort ?? {}).flatMap((r) => Object.values(r ?? {}).flat()).map((x) => (x ?? "").split("{Zeuge}")[0]!.replace(/\s+…/g, "…").slice(0, 12));
         expect(answer.text.includes(first!) || answer.text.includes(last!) || leads.some((x) => x !== "" && answer.text.startsWith(x)), `${t.name}: ${answer.text}`).toBe(true);
       });
       const notes = t.lines.filter((l) => l.kind === "notiz").map((l) => l.text);

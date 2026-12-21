@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { TEMPERAMENTS, type Temperament, type Villager } from "./register.ts";
-import type { Block, Feeling, Occasion, Stance } from "./voice/blocks.ts";
+import { FEELINGS, type Block, type Feeling, type Occasion, type Stance } from "./voice/blocks.ts";
 import { tidy } from "./voice/voice.ts";
 
 // Der Ermittler redet mit (Seb 2026-12-18): nicht eine trockene Zeile je Frage, sondern mehrere
@@ -66,6 +66,11 @@ const LinesSchema = z.strictObject({
   farbe: z.strictObject({ ort: z.record(z.string(), lines), verdacht: z.record(z.string(), lines), meinung: z.record(z.string(), lines) }).optional(),
   /** Before the first question about the secret: a lead („Mir ist was zu Ohren gekommen.“) and the ask after the rumour. */
   geruecht: z.strictObject({ einleitung: lines, nachfrage: lines }).optional(),
+  /**
+   * Leaving the talk (Gesprächsnotiz: talks just stopped): Brack's line by register, the person's answer by
+   * feeling, `knapp` from someone whose patience is nearly gone.
+   */
+  abschied: z.strictObject({ saetze: z.strictObject({ sachlich: lines, sanft: lines, fest: lines, locker: lines }), antwort: z.partialRecord(z.enum(FEELINGS), lines), knapp: lines }).optional(),
   vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht"]), lines)).optional(),
   einwuerfe: z.record(
     z.enum(REMARK_TONES),
