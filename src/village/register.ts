@@ -68,6 +68,10 @@ export const BondSchema = z.strictObject({
   kind: z.enum(BOND_KINDS),
   strength: z.int().min(1).max(5),
   note: Text,
+  /** The tie in the person's own words, present tense, for talks ({Name} = the other). */
+  said: Text.optional(),
+  /** The tie in past tense, said when the other is the dead victim of the case ({Name}). */
+  mourn: Text.optional(),
 });
 
 /** Animal, object or place a person cannot replace (Herzstück); can be the target of a whole case. */
@@ -150,7 +154,8 @@ export const VillagerSchema = z.strictObject({
   trust: z.strictObject({ investigator: Trust, villagers: z.record(z.string(), Trust) }),
   /** `said`: the feud in the person's own words, for talks ({Name} = the other, as the speaker names them). */
   feuds: z.array(z.strictObject({ with: VillagerIdSchema, cause: Text, said: Text.optional() })),
-  protects: z.array(z.strictObject({ who: VillagerIdSchema, why: Text })),
+  /** `said`: what the person says to shield them when asked about them ({Name}). */
+  protects: z.array(z.strictObject({ who: VillagerIdSchema, why: Text, said: Text.optional() })),
   memories: z.array(MemorySchema),
   rumoursHeard: z.array(RumourSchema),
   temperament: z.enum(TEMPERAMENTS),
