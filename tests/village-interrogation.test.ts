@@ -461,6 +461,22 @@ describe("Wer einen Namen gesagt hat, kennt die Person (Gesprächsnotiz, Widersp
     expect(checked).toBeGreaterThan(50);
   });
 
+  it("eine Ortsangabe nennt den Ort, auch wenn die Antwort gekürzt wird", () => {
+    let checked = 0;
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 99);
+        const e = act(s, { kind: "ask", who, occasion: "whereabouts" });
+        const a = e.answer;
+        if (a === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts?.Ort === undefined) continue;
+        expect(e.text.toLowerCase()).toContain(a.facts.Ort.toLowerCase());
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
+
   it("wer eben jemanden beschuldigt hat, redet danach nicht warm über ihn", () => {
     let checked = 0;
     for (const c of cases) {

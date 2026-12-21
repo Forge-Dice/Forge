@@ -584,6 +584,9 @@ const FACT_OCCASIONS: readonly Occasion[] = ["whereabouts", "suspicion", "about_
 /** Share of fact answers that keep one colour sentence after the fact. */
 export const COLOUR_SHARE = 0.35;
 
+/** The fact a cut answer must keep, by question. */
+const KEY_FACT: Partial<Record<Occasion, keyof Facts>> = { whereabouts: "Ort", suspicion: "Verdaechtiger", about_person: "Person", about_victim: "Opfer" };
+
 /**
  * Keeps an answer to the point (Seb 2026-12-19, „ich kann das nicht lesen“): most bank lines say the
  * fact and then add a colour sentence that answers nothing („Ich war zu Hause. Brüll’s mir zurück,
@@ -595,7 +598,11 @@ function plain(text: string, occasion: Occasion, stance: Stance | null, facts: F
   const sentences = text.match(/[^.!?…]+[.!?…]+[“”"»]*\s*/g)?.map((x) => x.trim()) ?? [text];
   if (sentences.length < 2) return text;
   const values = Object.values(facts).filter((x): x is string => typeof x === "string" && x.length > 2).flatMap((x) => [x, ...x.split(/\s+/).filter((w) => w.length > 3)]);
-  const at = sentences.findIndex((x) => values.some((f) => x.includes(f)));
+  // Erst der Satz mit der eigentlichen Aussage: „Ich zitter bloß um Eldred, um mich nicht! Ich war am Bahnhof!“
+  // wurde nach dem Zeugen-Satz gekappt, und Brack antwortete „Am Bahnhof, merk ich mir“ auf etwas Ungesagtes.
+  const key = facts[KEY_FACT[occasion] ?? "Ort"];
+  const keyAt = key !== undefined && key.length > 2 ? sentences.findIndex((x) => x.toLowerCase().includes(key.toLowerCase())) : -1;
+  const at = keyAt >= 0 ? keyAt : sentences.findIndex((x) => values.some((f) => x.includes(f)));
   if (at < 0) return text;
   let h = 2166136261;
   for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
