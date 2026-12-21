@@ -18,6 +18,7 @@ Zweig `codex/bindungen-klar` von `origin/main` (Auftrag 13 ist dann schon gemerg
 3. **Höchstens eine Eigenheit**, und nur, wenn sie im Satz erklärt ist. Lieber gar keine als eine, die man nicht versteht.
 4. **Klingt wie gesprochen.** Lies den Satz laut hinter „Was hältst du von {Name}?“ oder hinter „Ich war zu Hause. Frag {Name}.“ Wenn ein Fremder nachfragen müsste, was gemeint ist, schreib ihn um.
 5. **Kurz:** höchstens 160 Zeichen, ein bis zwei Sätze.
+6. **Auf die Frage nach dem Opfer ist der Satz die ganze Antwort** (seit PR 146): `mourn` (und `said` bei lebenden Opfern) steht dann allein hinter „Was weißt du über {Name}?“. Er muss für sich stehen und den Menschen mit {Name} nennen, nicht nur „er“ oder „sie“. Bei Ort und Meinung hängt `said` dagegen hinter einer Antwort, die {Name} schon genannt hat: dort reicht {Name} einmal, am Anfang.
 
 Vorher und nachher:
 
