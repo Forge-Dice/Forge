@@ -484,7 +484,7 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   if (farbe === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts === undefined) return a;
   const rng = momentRng(s, "farbe", who, a.occasion);
   const v = person(s, who);
-  const told = feudLine(s, who, v, a, rng);
+  const told = feudLine(s, who, v, a, rng) ?? tieLine(s, who, v, a, rng);
   if (told !== undefined) return told;
   if (rng() >= RELATED_COLOUR) return a;
   let pool: readonly string[] | undefined;
@@ -542,6 +542,61 @@ function feudLine(s: InterrogationState, who: string, v: Villager, a: Answer, rn
   }
   return undefined;
 }
+
+export const TIE_TOLD = 0.7;
+
+/** Bond kinds whose own words fit an answer in that tone (a lie keeps the tone it pretends). */
+const TIE_TONE: Record<"warm" | "cold" | "neutral", readonly string[]> = {
+  warm: ["family", "love", "loyalty", "owed"],
+  cold: ["feud"],
+  neutral: ["owes", "owed", "complicity", "family"],
+};
+
+/**
+ * Bonds and the people someone shields, told in their own words, like feuds (Auftrag 13): asked about
+ * a person they shield, they shield them (protects.said); asked about kin, a lover, a debtor, they say
+ * what ties them (bonds.said, in the tone of the answer); asked about a dead victim they were tied to,
+ * they say it in the past tense (bonds.mourn). Once per pair and case.
+ */
+function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng: () => number): Answer | undefined {
+  if (a.facts === undefined) return undefined;
+  let line: string | undefined;
+  let other: string | undefined;
+  let name = "";
+  if (a.occasion === "about_person" && a.about?.person !== undefined) {
+    other = a.about.person;
+    name = a.facts.Person ?? "";
+    const shield = v.protects.find((p) => p.who === other && p.said !== undefined);
+    const tone = a.toward ?? "neutral";
+    const bond = v.bonds.find((b) => b.to === other && b.said !== undefined && TIE_TONE[tone].includes(b.kind));
+    line = shield?.said ?? bond?.said;
+  } else if (a.occasion === "whereabouts" && a.stance === "truth" && a.about?.witness !== undefined) {
+    // Wer einen Zeugen nennt, mit dem er verbunden ist, sagt, was die beiden verbindet („Frag Beatrice, meine Frau …“).
+    other = a.about.witness;
+    name = a.facts.Zeuge ?? "";
+    const bond = v.bonds.find((b) => b.to === other && b.said !== undefined && b.kind !== "feud" && b.kind !== "complicity");
+    line = bond?.said;
+  } else if (a.occasion === "about_victim" && a.stance === "truth" && s.cast.target === null) {
+    const dead = DEAD_CRIMES.includes(s.cast.crime);
+    for (const p of s.cast.participants.filter((x) => x.role === "victim")) {
+      const bond = v.bonds.find((b) => b.to === p.id && (dead ? b.mourn : b.said) !== undefined && b.kind !== "complicity");
+      if (bond === undefined) continue;
+      other = p.id;
+      name = person(s, p.id).name.split(/\s+/)[0]!;
+      line = dead ? bond.mourn : bond.said;
+      break;
+    }
+  }
+  if (line === undefined || other === undefined) return undefined;
+  const key = `tie|${who}|${other}`;
+  if (s.saidLines.has(key) || rng() >= TIE_TOLD) return undefined;
+  s.saidLines.add(key);
+  const said = inVoice(line.replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false);
+  return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person, a.facts.Zeuge])} ${said}`, colour: relationOf(v, person(s, other)) };
+}
+
+/** Crimes after which the victim is dead (a theft or curse leaves them alive). */
+const DEAD_CRIMES: readonly string[] = ["murder", "disappearance"];
 
 /** A line cut after the sentence that carries one of the facts (unchanged when none is found). */
 function toFact(text: string, facts: readonly (string | undefined)[]): string {

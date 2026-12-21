@@ -27,3 +27,7 @@ Gemeinsame Grundlagen: [regeln.md](regeln.md), [personenformat.md](personenforma
 11 [Gespräche](11-gespraeche.md): ganze Gespräche mit `npm run probe:gespraech` lesen, holprige Zeilen reparieren, fünf Pakete (`docs/codex/gespraeche/paket-1..5.md`) für Seb. Zweig `codex/gespraeche`.
 
 12 [Ausreden](12-ausreden.md): 8 ganze Antworten auf „Was verschweigst du?“ je Person (`standingLie.answers`), parallel zu 11. Zweig `codex/ausreden`.
+
+13 [Bindungen](13-bindungen.md): Bindungen und gedeckte Personen in eigenen Worten (`bonds[].said`, `bonds[].mourn`, `protects[].said`). Zweig `codex/bindungen`.
+
+14 [Eigene Antworten](14-eigene-antworten.md): rund 50 eigene Antworten je Person auf die vier Sachfragen, neuer Ordner `content/stimmen/antworten/`. Parallel zu 13. Zweig `codex/antworten`.

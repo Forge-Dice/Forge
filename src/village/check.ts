@@ -120,6 +120,18 @@ export function checkVillage(village: VillageState): VillageReport {
       if (f.said !== undefined && /\{(?!Name\})[^}]*\}/.test(f.said)) add("error", "FEUD_SAID_PLACEHOLDER", v, `feuds.said kennt nur {Name}: „${f.said}“`);
     }
     for (const p of v.protects) ref(p.who, "Deckt");
+    const onlyName = (field: string, x: string | undefined) => {
+      if (x === undefined) return;
+      if (/\{(?!Name\})[^}]*\}/.test(x)) add("error", "TIE_SAID_PLACEHOLDER", v, `${field} kennt nur {Name}: „${x}“`);
+      if (!x.includes("{Name}")) add("warning", "TIE_SAID_NO_NAME", v, `${field} nennt die andere Person nicht ({Name}): „${x}“`);
+      if (formalAddress(x, true)) add("error", "TIE_SAID_FORMAL", v, `Sie-Form in ${field} (der Ermittler wird geduzt): „${x}“`);
+      if (x.length > 260) add("warning", "TIE_SAID_LONG", v, `${field} zu lang (${x.length} Zeichen): „${x.slice(0, 60)}…“`);
+    };
+    for (const p of v.protects) onlyName("protects.said", p.said);
+    for (const b of v.bonds) {
+      onlyName("bonds.said", b.said);
+      onlyName("bonds.mourn", b.mourn);
+    }
     if ((hatedBy.get(v.id) ?? 0) === 0) add("warning", "NOBODY_HATES", v, "Niemand im Register will diese Person tot sehen (Prüffrage 4).");
 
     // Regel 8: Eine Sache ist komplett irre. Kern 2 bis 3 Eigenheiten, generiert 1.
