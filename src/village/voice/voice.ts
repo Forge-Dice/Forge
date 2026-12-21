@@ -236,12 +236,33 @@ export function pluralVictimVerb(text: string): string {
   });
 }
 
+/**
+ * A person's word swaps („Gott“ → „der Gärtner“, „Geld“ → „Wechselgeld“), on whole words only: as plain
+ * text replacement „Herrgott“ became „Herrder Gärtner“, „Gottlob“ „der Gärtnerlob“, „Wechselgeld“
+ * „WechselWechselgeld“ and „Ohren“ „Knieen“. Not after a preposition either, where the swap would need
+ * another case („vor der Gärtner“).
+ */
+export function replaceWords(text: string, rules: readonly { readonly from: string; readonly to: string }[]): string {
+  let t = text;
+  for (const r of rules) {
+    const esc = r.from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    t = t.replace(new RegExp(`(?<!\\p{L})(${esc})(?!\\p{L})`, "gu"), (all, _w: string, at: number, whole: string) => {
+      const before = whole.slice(0, at);
+      if (/(?<!\p{L})(bei|vor|mit|zu|von|für|um|gegen|ohne|an|auf|aus|nach|seit|über|unter|zum|beim|vom)\s+$/iu.test(before)) return all;
+      // Am Satzanfang groß: „Gott ist mein Zeuge“ → „Der Gärtner ist mein Zeuge“.
+      const start = /(^|[.!?…:„"»]\s*)$/.test(before);
+      return start ? r.to.charAt(0).toUpperCase() + r.to.slice(1) : r.to;
+    });
+  }
+  return t;
+}
+
 export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string, used?: Set<string>): string {
   const address = speaker.voiceRules.address.replaceAll("{Nachname}", investigatorSurname);
   let t = (facts.Opfer ?? "").includes(" und ") ? pluralVictimVerb(b.text) : b.text;
   if (address === "") t = t.replace(/,?\s*\{Anrede\}\s*,?/g, " ");
   t = t.replace(/\{([A-Za-z]+)\}/g, (_, p: string) => (p === "Anrede" ? address : (facts[p as Placeholder] ?? "")));
-  for (const r of speaker.voiceRules.replace) t = t.split(r.from).join(r.to);
+  t = replaceWords(t, speaker.voiceRules.replace);
   // Signatursätze sind schon in der Stimme geschrieben und bekommen keine Zusätze.
   // Not behind a question (it has to stay the last thing said), and at most every sixth line: a tic
   // glued onto every fourth answer made talks read random (Seb 2026-12-18).
