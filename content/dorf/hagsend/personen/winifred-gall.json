@@ -92,14 +92,14 @@
       "kind": "complicity",
       "strength": 3,
       "note": "Verkauft ihm, was die Gäste im Moorgin vergessen.",
-      "said": "{Name} bleibt gern stehen, bis der letzte Gast sein Glas vergisst. Dann lohnt sich für uns zwei das Aufräumen."
+      "said": "Mit dem Müller {Name} mach ich Geschäfte, wenn die Gäste weg sind. Für ein leeres Glas krieg ich von ihm manchmal mehr als für ein volles."
     },
     {
       "to": "villager:septimus-pettifer",
       "kind": "complicity",
       "strength": 4,
       "note": "Nimmt für Pettifers falsche Leichenschmäuse Handgeld. Wer es zurückverlangt, kriegt einen Gutschein für den echten.",
-      "said": "{Name} kriegt von mir die Namen fürs Essen. Wer sein Handgeld wiederhaben will, isst beim nächsten Mal umsonst."
+      "said": "{Name} und ich führen für ein Festessen eine zweite Liste. Wer sein Handgeld wiederhaben will, isst beim nächsten Mal umsonst."
     },
     {
       "to": "villager:hamish-crowle",
@@ -107,14 +107,14 @@
       "strength": 3,
       "note": "Hängt mit drei Monaten Schankgerede beim Müller zurück. Zählt zwei Gebete im Rausch als eine Beichte.",
       "said": "Drei Monate Gerede vom Tresen schuld ich {Name} noch. Zwei besoffene Gebete rechne ich ihm als eine Beichte an.",
-      "mourn": "Bei {Name} hing ich mit drei Monaten Schankgerede zurück. Heut hat einer nach zwei Gläsern die ganze Mühle verraten und ich kann’s keinem mehr anrechnen."
+      "mourn": "{Name} schuldete ich drei Monate Gerede vom Tresen. Heut hat einer nach zwei Gläsern die ganze Mühle verraten und ich kann’s keinem mehr anrechnen."
     },
     {
       "to": "villager:mercy-heskett",
       "kind": "owes",
       "strength": 3,
       "note": "Behält die halbe Sammlung für Mercys Flüchtige zurück, bis die Frauen auch ihre Zeche bezahlt haben.",
-      "said": "Die halbe Sammlung kriegt {Name} noch von mir. Erst zahlen mir die Frauen ihre Zeche, dann rück ich den Rest raus.",
+      "said": "{Name} kriegt von mir noch die halbe Sammlung für die Frauen. Erst zahlen mir die ihre Zeche, dann rück ich den Rest raus.",
       "mourn": "{Name} war ich die Hälfte der Sammlung schuldig. Das Geld für die Frauen liegt unterm Zapfhahn, wehe, einer zahlt mir damit sein Glas!"
     },
     {
@@ -122,21 +122,21 @@
       "kind": "complicity",
       "strength": 3,
       "note": "Ihre Londoner Zimmerrechnung hat einen Fleck vom Schnabel. Sie nennt ihn die Unterschrift des Gastes.",
-      "said": "{Name} und ich haben die Zimmerrechnung für den Gast aus London fertig. Der Fleck unten gilt als Unterschrift."
+      "said": "{Name} und ich sind uns einig, was als Unterschrift vom Londoner Gast gilt. Der Fleck unten auf der Zimmerrechnung reicht!"
     },
     {
       "to": "villager:martha-quick",
       "kind": "complicity",
       "strength": 5,
       "note": "Kruste und Feuer zahlt sie Quick bar, den Fisch rechnet sie freitags hinterm Tresen in Mercys Badmarken ab. Die Kerben zählt sie selber nach, so viel frisst der Kerl in der Backstube beim besten Willen nicht.",
-      "said": "Kruste und Feuer zahl ich {Name} bar. Beim Fisch zähl ich freitags hinterm Tresen die Kerben nach, so viel frisst kein Mensch allein."
+      "said": "Mit {Name} rechne ich die Fischpasteten freitags hinterm Tresen ab. Die Kruste zahl ich bar, den Rest geht hier keinen was an."
     },
     {
       "to": "villager:mark-ormiston",
       "kind": "owed",
       "strength": 4,
       "note": "Fürs Kalb zwischen den Bierfässern schuldet ihr der junge Ormiston drei Fuhren trockene Einstreu. Bis zur nächsten Pfändung hat er auszumisten, und zwar bevor der erste Gast fragt, was sie neuerdings für ein Bier hat.",
-      "said": "Drei Fuhren trockene Einstreu schuldet mir {Name} fürs Kalb im Keller. Ausgemistet wird vor dem ersten Glas, bis zur nächsten Pfändung!",
+      "said": "{Name} schuldet mir fürs Kalb im Keller drei Fuhren trockene Einstreu. Ausgemistet wird vor dem ersten Glas, bis zur nächsten Pfändung!",
       "mourn": "{Name} war mir fürs Kalb drei Fuhren Streu schuldig. Den Keller hab ich selber ausgemistet, seine Stiefel stehn noch unten."
     },
     {
@@ -144,23 +144,23 @@
       "kind": "owed",
       "strength": 3,
       "note": "Zwölf Schilling vom Vorschuss des Ratsherrn hat ihr Kellermeister ans Kalb verfüttert. Wenn Sproat jeden Sonnabend mit seinem einen Penny kommt, überlegt sie, wer von den beiden wohl früher ausgewachsen ist.",
-      "said": "Zwölf Schilling vom Vorschuss hat {Name} ans Kalb verfüttert. Jeden Sonnabend zahlt er einen Penny zurück, das Kalb wird früher groß.",
-      "mourn": "Zwölf Schilling hatte ich bei {Name} gut, einen Penny brachte er mir jeden Sonnabend. Zwei lagen heut in seiner Tasche, der Kerl war mir eine Woche voraus."
+      "said": "Mein Kellermeister {Name} schuldet mir zwölf Schilling, die hat er ans Kalb verfüttert. Jeden Sonnabend ein Penny, das Kalb wird früher groß!",
+      "mourn": "{Name} schuldete mir zwölf Schilling, einen Penny brachte er mir jeden Sonnabend. Zwei lagen heut in seiner Tasche, der Kerl war mir eine Woche voraus."
     },
     {
       "to": "villager:seth-sherratt",
       "kind": "owed",
       "strength": 3,
       "note": "Für Sherratts Träger hat sie am Vorabend sechs Teller Gerstensuppe angeschrieben. Sagt er ihr, welcher Steinbrecher die Nacht bei einem leeren Sarg saß, wischt sie mit einem Ärmel alle sechs Striche weg.",
-      "said": "Sechs Teller Gerstensuppe für die Träger hat {Name} bei mir offen. Für den Namen von einem Steinbrecher wisch ich alle sechs Striche weg.",
-      "mourn": "Für seine Träger war mir {Name} noch sechs Teller Gerstensuppe schuldig. Heut sind sie zu fünft gekommen und was mach ich jetzt mit dem sechsten?"
+      "said": "{Name} schuldet mir sechs Teller Gerstensuppe für die Träger. Für den Namen von einem Steinbrecher wisch ich alle sechs Striche weg.",
+      "mourn": "{Name} war mir sechs Teller Suppe für seine Träger schuldig. Heut sind sie zu fünft gekommen und was mach ich jetzt mit dem sechsten?"
     },
     {
       "to": "villager:wilmot-sproat",
       "kind": "owed",
       "strength": 3,
       "note": "Für den Ring, den sie der Witwe ausgelöst hat, muss Sproat vier Abende geigen, und seinen Hut hängt sie so hoch, dass der längste Gast keinen Penny hineinwerfen kann.",
-      "said": "Für den ausgelösten Ring der Witwe schuldet mir {Name} vier Abende Musik. Den Hut häng ich ihm hoch genug, da kommt kein Penny rein.",
+      "said": "Der Geiger {Name} schuldet mir vier Abende Musik für den Ring, den ich der Witwe ausgelöst hab. Seinen Hut häng ich hoch, da kommt kein Penny rein.",
       "mourn": "{Name} hat mir für den Ring der Witwe noch vier Abende geigen sollen. Sein Hut hängt überm Tresen, wer was reinwirft, zahlt sein Glas doppelt!"
     },
     {
@@ -168,14 +168,14 @@
       "kind": "complicity",
       "strength": 5,
       "note": "Als Selina den alten Kellerschlüssel verlangte, hat sie ihn ihr über den Tresen gereicht, ohne zu fragen. Das Klopfen schob sie aufs Bierfass, selbst als das Fass ihre Köchin beim Namen rief.",
-      "said": "Mit {Name} hab ich schon manchen Abend im Keller nach dem Rechten gesehn. Wenn was klopft, ist’s das Bier, auch wenn’s im Takt klopft."
+      "said": "{Name} und ich erzählen den Gästen dasselbe vom Keller. Wenn’s klopft, ist’s das Bier, auch wenn’s im Takt klopft!"
     },
     {
       "to": "villager:lemuel-ibbot",
       "kind": "complicity",
       "strength": 4,
       "note": "Hat mit Ibbot den letzten Hecht seiner Art verspeist und den Senf dazu spendiert. Falls die Gräten doch noch laichen, gehört ihr der Erlös der ersten Platte, den Preis hat sie schon an die Tafel geschrieben.",
-      "said": "Für {Name} steht ein Preis an der Tafel, bloß der Fisch dazu fehlt mir noch. Der Alte meint, ich soll warten, bis die Gräten Junge kriegen."
+      "said": "Mit {Name} hab ich hinter verschlossener Tür einen Hecht geteilt. Mein ist die erste Platte für die Gäste, falls die Gräten noch Junge kriegen."
     }
   ],
   "heartpieces": [

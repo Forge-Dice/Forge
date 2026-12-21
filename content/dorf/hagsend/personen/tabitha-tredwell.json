@@ -101,7 +101,7 @@
     {
       "who": "villager:susannah-tredwell",
       "why": "Auch nach einem ganzen Tag auf den Beinen bleibt Mutter bei der Frau, die nach ihrem zweiten Kind fragt, und wartet, bis sie schläft. Beim Pfarrer will Tabitha selber für das Geld geradestehen.",
-      "said": "Halt, meine Mutter {Name} bleibt hier, die hat nichts damit zu schaffen! Ich lauf selber zur Wache, ich kann mich unterwegs noch entscheiden, was ich alles gesteh."
+      "said": "Meine Mutter {Name} bleibt hier, die hat nichts damit zu schaffen! Ich lauf zur Wache, ich kann unterwegs entscheiden, was ich alles gesteh."
     }
   ],
   "bonds": [
@@ -110,39 +110,39 @@
       "kind": "family",
       "strength": 4,
       "note": "Großmutter legt ihr die sauberen Strümpfe in der Reihenfolge der Botengänge hin. Tabitha zieht die letzten zuerst an.",
-      "said": "Großmutter {Name} legt mir die Strümpfe nach den Botengängen raus. Ich zieh die letzten zuerst an, ich muss ja auch wieder heim!",
-      "mourn": "Bei Großmutter {Name} lagen die Strümpfe morgens in einer Reihe, für jeden Gang ein Paar. Ich hab alle durcheinandergebracht und keiner hat mich zurückgerufen."
+      "said": "Großmutter {Name} legt mir für jeden Botengang ein Paar Strümpfe raus. Ich zieh die letzten zuerst an, ich muss ja auch wieder heim!",
+      "mourn": "Bei Großmutter {Name} lagen die Strümpfe in einer Reihe, für jeden Gang ein Paar. Ich hab alle durcheinandergebracht und keiner hat mich zurückgerufen."
     },
     {
       "to": "villager:silas-tredwell",
       "kind": "family",
       "strength": 4,
       "note": "Vater hat ihr das Bild von der Wiege im Wartezimmer so tief gehängt, dass sie es auch von der Bank aus anschauen konnte. Dort legt sie ihm jetzt die Bestellungen hin.",
-      "said": "Die Bestellungen für Vater {Name} kommen unter das Bild von der Wiege. Das hat er mir so tief gehängt, dass ich’s schon als Kleine von der Bank aus sehen konnte.",
-      "mourn": "Vater {Name} hat im Wartezimmer das Bild von der Wiege für mich tiefer gehängt. Wer jetzt noch eine Bestellung bringt, legt sie selber unters Bild, ich renn ihm nicht mehr nach!"
+      "said": "Vater {Name} hängt mir das Bild mit der Wiege im Wartezimmer tiefer. Gleich darunter leg ich ihm die Bestellungen hin, da findet er sie selbst!",
+      "mourn": "Vater {Name} hat mir die Wiege im Bild so tief gehängt, dass ich drankam. Die Bestellungen legt ihr jetzt selber drunter, ich renn ihm nicht mehr nach!"
     },
     {
       "to": "villager:susannah-tredwell",
       "kind": "family",
       "strength": 5,
       "note": "Bei der Mutter im Erker darf sie das Licht ausmachen, wenn der letzte Gang getan ist. Bei zwei Adressen lässt sie das kleine Licht brennen.",
-      "said": "Nach dem letzten Gang mach ich bei Mutter {Name} im Erker das Licht aus. Bis auf das kleine, für zwei Häuser bleibt’s an.",
-      "mourn": "Für Mutter {Name} hab ich nach dem letzten Gang das Licht im Erker ausgemacht. Wer’s heut ausblasen will, kann sich den Atem sparen, das brennt bis morgen!"
+      "said": "Mutter {Name} lässt mich nach dem letzten Botengang das Licht im Erker ausmachen. Vorher greift mir keiner an die Lampe!",
+      "mourn": "Für Mutter {Name} hab ich abends das Licht im Erker ausgemacht. Wer’s heut ausblasen will, kann sich den Atem sparen, das brennt bis morgen!"
     },
     {
       "to": "villager:walter-tredwell",
       "kind": "family",
       "strength": 5,
       "note": "Ihr Bruder wartet, bis sie rückwärts an der Tür vorbeikommt, und hält ihr die Tasche auf. Er hat die kleine Locke im Kämmchen zuerst entdeckt.",
-      "said": "Wenn ich rückwärts an der Tür vorbeikomm, hält mein Bruder {Name} mir schon die Tasche auf. Hätt er bloß nicht so gute Augen für alles, was im Kamm hängt.",
-      "mourn": "Mein Bruder {Name} hat mir immer die Tasche aufgehalten, wenn ich rückwärts heimkam. Ich bin heut zweimal mit dem Ellbogen an die Tür, bis ich’s kapiert hab."
+      "said": "Mein Bruder {Name} hält mir an der Tür die Tasche auf, wenn ich rückwärts reinkomm. Gut so, zum Umdrehen hab ich keine Zeit!",
+      "mourn": "Mein Bruder {Name} hielt mir die Tasche auf, wenn ich rückwärts heimkam. Ich bin heut zweimal mit dem Ellbogen an die Tür, bis ich’s kapiert hab."
     },
     {
       "to": "villager:sarah-sturges",
       "kind": "complicity",
       "strength": 4,
       "note": "Die alte Frau saß beim Orgelspiel dicht hinterm Pfarrer und stellte nach dem letzten Ton eine Frage. Tabitha soll die Antwort nur der Mutter der Zwillinge bringen.",
-      "said": "{Name} hat mit ihrer Frage bis zum letzten Orgelton gewartet. Die Antwort trag ich an genau eine Tür, und da brauch ich keine Begleitung."
+      "said": "Für {Name} trag ich heimliche Botschaften aus. Der Zettel bleibt in meiner Faust, bis ich vor der richtigen Tür steh!"
     },
     {
       "to": "villager:nell-bunce",
@@ -150,7 +150,7 @@
       "strength": 3,
       "note": "Nell hat vor dem Vers die Murmel im Ärmel auf und ab rollen lassen. Erst als Tabitha die Faust hob, ging der Orgel die Luft aus.",
       "said": "Auf {Name} ist Verlass, die hält mir die Orgel in Gang, bis ich die Faust heb!",
-      "mourn": "Vor dem Vers hat {Name} die Murmel im Ärmel rollen lassen und auf mein Zeichen gewartet. Ich hatte die Faust heut schon oben, da hat sich auf der Empore nichts gerührt."
+      "mourn": "{Name} hat an der Orgel immer auf mein Zeichen gewartet. Heut hab ich die Faust so hoch gehalten, dass der ganze Chor es sehen musste!"
     }
   ],
   "heartpieces": [

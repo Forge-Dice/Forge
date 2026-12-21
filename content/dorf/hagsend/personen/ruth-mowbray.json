@@ -119,15 +119,15 @@
       "kind": "family",
       "strength": 5,
       "note": "Großvater setzte die Brille auf, wenn er ihr einen Splitter ziehen musste. Auch bei der Puppe wartet sie immer noch auf sein „Gleich ist’s gut“.",
-      "said": "Wenn Großvater {Name} die Brille aufsetzt, um mir einen Splitter zu ziehen, sagt er immer „Gleich ist’s gut“. Ich hätt so gern, dass die Puppe das auch könnte.",
-      "mourn": "Großvater {Name} hat mir mit der Brille auf der Nase die kleinsten Splitter gezogen. Ich hab der Puppe heut den Finger hingehalten und auf sein „Gleich ist’s gut“ gewartet."
+      "said": "Wenn Großvater {Name} mir einen Splitter zieht, sagt er immer „Gleich ist’s gut“. Könnt er das bitte schon sagen, bevor er die Nadel holt?",
+      "mourn": "Großvater {Name} hat mir die Splitter gezogen und immer „Gleich ist’s gut“ gesagt. Den Finger halt ich von selber noch hin."
     },
     {
       "to": "villager:nathaniel-mowbray",
       "kind": "family",
       "strength": 4,
       "note": "Der Vater bringt ihr den saubersten Hafer für die Probe und nimmt abends das Tuch weg, auf dem nichts wächst.",
-      "said": "Von Vater {Name} krieg ich den saubersten Hafer für die Probe. Abends nimmt er mir das Tuch weg, auf dem nichts wächst, ich brauch ihn gar nicht drum zu bitten.",
+      "said": "Vater {Name} bringt mir Hafer, damit ich prüf, ob er keimt. Das Tuch mit den tauben Körnern nimmt er abends weg, ehe ich mich grämen kann.",
       "mourn": "Mein Vater {Name} hat abends das Tuch mit den tauben Körnern weggenommen. Heut hab ich mich selber getraut, aber erst, als es ganz dunkel war."
     },
     {
@@ -136,31 +136,31 @@
       "strength": 5,
       "note": "Ihrer Mutter möchte sie zum Erntedank den Hof schenken. Wie sie den Großvater dazu bringt, will sie ihr erst nach der Unterschrift sagen.",
       "said": "Meiner Mutter {Name} möcht ich zum Erntedank den Hof schenken. Wie ich Großvater dazu bring, sag ich ihr, wenn sein Name druntersteht.",
-      "mourn": "Zum Erntedank wollte ich meiner Mutter {Name} den Hof schenken. Ich üb jetzt ihren Namen auf der Tafel, bloß damit ich ihn einmal unter dem vom Großvater seh."
+      "mourn": "Meiner Mutter {Name} wollte ich zum Erntedank den Hof schenken. Ich üb ihren Namen auf der Tafel, bloß damit er einmal unter Großvaters Namen steht."
     },
     {
       "to": "villager:roland-mowbray",
       "kind": "family",
       "strength": 3,
       "note": "An Rolands Stiefeln fand sie vor der Aussaat Halme vom Brachstreifen. Den Bruder fragt sie lieber, ob er gut schläft.",
-      "said": "An den Stiefeln von meinem Bruder {Name} erkenn ich jeden Halm vom Brachstreifen. Ich frag ihn lieber, ob er gut schläft, ich möcht so gern einmal ein Ja hören.",
-      "mourn": "Meinen Bruder {Name} hab ich abends gefragt, ob er gut schläft, und ihm die Halme von den Stiefeln gelesen. Einen hab ich für die Puppe aufgehoben, den längsten."
+      "said": "Meinen Bruder {Name} frag ich jeden Abend, ob er gut schläft. Ich möcht so gern einmal ein Ja hören, ein ganz leises würd mir reichen.",
+      "mourn": "Meinem Bruder {Name} hab ich abends die Halme von den Stiefeln gepflückt. Einen hab ich für meine Strohpuppe aufgehoben, den längsten."
     },
     {
       "to": "villager:olive-mowbray",
       "kind": "family",
       "strength": 4,
       "note": "Überlässt der kleinen Schwester die Spreu für die Gänsenester. Olive bringt ihr dafür jeden Abend eine Feder mit einer ordentlichen Spitze zum Schreiben.",
-      "said": "Meiner kleinen Schwester {Name} lass ich die Spreu für die Gänsenester. Abends bringt sie mir dafür eine Feder, immer eine mit einer guten Spitze, weil ich doch so viel üben muss.",
-      "mourn": "Jeden Abend hat meine kleine Schwester {Name} mir eine Feder für die Spreu gebracht, immer eine zum Schreiben. Die letzte würd ich gern behalten, auch wenn sie schon kratzt."
+      "said": "Meiner Schwester {Name} lass ich die Spreu für die Gänsenester. Abends bringt sie mir dafür eine Feder, immer eine mit einer guten Spitze zum Schreiben.",
+      "mourn": "Meine kleine Schwester {Name} brachte mir abends eine Gänsefeder zum Schreiben. Die letzte würd ich gern behalten, auch wenn sie schon kratzt."
     },
     {
       "to": "villager:peter-mowbray",
       "kind": "family",
       "strength": 5,
       "note": "Der kleine Bruder stellt ihr beim Üben Großvaters Hände nach. Wenn ihm die Finger müde werden, darf er der Puppe vorlesen.",
-      "said": "Mein kleiner Bruder {Name} macht mir beim Üben Großvaters Hände vor. Wenn die Finger müde sind, darf er der Puppe vorlesen und ich hör auch ein bisschen zu.",
-      "mourn": "Mein Bruder {Name} hat die Finger beim Üben so krumm gemacht wie Großvater. Wenn ich abends der Puppe vorles, leg ich meine Hand auf die Stelle, wo seine kleine lag."
+      "said": "Mein kleiner Bruder {Name} liest meiner Puppe aus Stroh vor, wenn ihm die Finger vom Spielen müde sind. Ich hör auch ein bisschen zu.",
+      "mourn": "Mein Bruder {Name} las abends meiner Strohpuppe vor. Jetzt les ich ihr selber vor, ganz langsam, so wie er nach jedem Wort Luft geholt hat."
     },
     {
       "to": "villager:daniel-eldred",
@@ -168,7 +168,7 @@
       "strength": 4,
       "note": "Daniel hat ihr gezeigt, wie man nach dem Speicherbrand den Geruch von Rauch aus dem Saatkorn kriegt. Ihm allein erzählt sie, wie wenig im Speicher geblieben ist.",
       "said": "Von {Name} weiß ich, wie man nach dem Brand den Rauchgeruch aus dem Saatkorn kriegt. Ihm allein sag ich, wie wenig uns geblieben ist.",
-      "mourn": "Mit {Name} hab ich dem Saatkorn nach dem Brand den Rauchgeruch ausgetrieben. Ich hab vorhin die Tür zugemacht und zum ersten Mal bloß für mich gezählt, was noch da ist."
+      "mourn": "Mit {Name} hab ich nach dem Brand den Rauch aus dem Korn gekriegt. Heut hab ich die Tür zugemacht und zum ersten Mal allein gezählt, was noch da ist."
     }
   ],
   "heartpieces": [
