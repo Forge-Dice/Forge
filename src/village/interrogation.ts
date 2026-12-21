@@ -533,7 +533,8 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
     if (secret === undefined || s.exposed.has(`${who}#${id}`)) return;
     s.exposed.add(`${who}#${id}`);
     effects.push(`Aufgeflogen: ${secret.text}`);
-    text += ` … ${say(s.ctx, v, "secret_exposed", null, "fear", facts, { ...victim, secret: id }, s.rng).text}`;
+    const exposed = say(s.ctx, v, "secret_exposed", null, "fear", facts, { ...victim, secret: id }, s.rng).text;
+    text += /…$/.test(text) ? ` ${exposed}` : ` … ${exposed}`;
   };
 
   if (response === "confess" || response === "break_down") {
