@@ -40,7 +40,7 @@ const LinesSchema = z.strictObject({
     egal: byTone.optional(),
     temperament: z.partialRecord(z.enum(TEMPERAMENTS), z.strictObject({ gut: byTone.optional(), egal: byTone.optional(), schlecht: byTone.optional() })).optional(),
   }),
-  fragen: z.strictObject({ whereabouts: byRegister, about_victim: byRegister, suspicion: byRegister, about_person: byRegister, about_person_offen: byRegister, own_secret: byRegister, heartpiece_lost: byRegister }),
+  fragen: z.strictObject({ whereabouts: byRegister, whereabouts_opfer: byRegister.optional(), about_victim: byRegister, suspicion: byRegister, about_person: byRegister, about_person_offen: byRegister, own_secret: byRegister, heartpiece_lost: byRegister }),
   nachfragen: lines,
   gegenfrage: z.strictObject({ ehrlich: lines, bestimmt: lines, abwinken: lines }),
   /** What the person says when the investigator answered their counter-question and they still will not answer. */
@@ -210,12 +210,13 @@ export function registerFor(feeling: Feeling, rng: () => number): Register {
   return rng() < 0.7 ? fitting : "sachlich";
 }
 
-export type QuestionFacts = { readonly Opfer?: string | undefined; readonly Person?: string | undefined };
+/** `opfer`: the person asked is the (living) victim, so „Ich muss auch nach dir fragen“ does not fit. */
+export type QuestionFacts = { readonly Opfer?: string | undefined; readonly Person?: string | undefined; readonly opfer?: boolean };
 
 /** What the investigator says when he asks; `again` puts a short "Das reicht mir nicht." in front. */
 export function questionLine(occasion: Occasion, feeling: Feeling, facts: QuestionFacts, again: boolean, rng: () => number, said?: Set<string>): string {
   const all = investigatorLines();
-  const key = occasion === "about_person" && facts.Person === undefined ? "about_person_offen" : occasion;
+  const key = occasion === "about_person" && facts.Person === undefined ? "about_person_offen" : occasion === "whereabouts" && facts.opfer === true && all.fragen.whereabouts_opfer !== undefined ? "whereabouts_opfer" : occasion;
   const cell = (all.fragen as Readonly<Record<string, Readonly<Record<Register | "kurz", readonly string[]>>>>)[key];
   if (cell === undefined) return "";
   const fill = (t: string) => t.replaceAll("{Opfer}", facts.Opfer ?? "das Opfer").replaceAll("{Person}", facts.Person ?? "");

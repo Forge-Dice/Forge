@@ -918,7 +918,8 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const lead = heard ? "" : `${pickLine(g.einleitung, rng, s.saidLines)} `;
     return `${bridge === "" ? "" : `${bridge} `}${lead}${rumour} ${pickLine(g.nachfrage, rng, s.saidLines)}`;
   }
-  const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name }, again, rng, s.saidLines);
+  const isVictim = s.cast.participants.some((p) => p.id === action.who && p.role === "victim");
+  const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name, opfer: isVictim }, again, rng, s.saidLines);
   return bridge === "" ? q : `${bridge} ${q}`;
 }
 
