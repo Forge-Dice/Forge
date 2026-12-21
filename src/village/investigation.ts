@@ -471,7 +471,33 @@ const MENTION_LINES: readonly ((names: string, many: boolean) => string)[] = [
   (n, many) => `Mehr als ich ${many ? "wissen" : "weiß"} bestimmt ${n}.`,
   (n) => `Wenn du was hören willst, versuch’s bei ${n}.`,
   (n) => `Frag auch bei ${n} nach. Augen im Kopf haben hier noch mehr Leute.`,
+  (n, many) => `${n} ${many ? "können" : "kann"} dir sicher auch was erzählen.`,
+  (n) => `Ich an deiner Stelle würd auch mit ${n} reden.`,
+  (n) => `Hast du schon mit ${n} gesprochen? Mach das ruhig.`,
+  (n, many) => `${n} ${many ? "wissen" : "weiß"} da mehr, glaub ich.`,
+  (n) => `Frag mal ${n}. Ich sag nicht, warum.`,
+  (n, many) => `Wenn einer was weiß, dann ${many ? "eher" : ""} ${n}.`,
+  (n) => `Schau auch bei ${n} vorbei.`,
 ];
+
+/** Said at goodbye: the people the person still wanted to name. */
+const FAREWELL_MENTIONS: readonly ((names: string, many: boolean) => string)[] = [
+  (n) => `Ach, und bevor du gehst: Red auch mit ${n}.`,
+  (n) => `Eins noch. Schau mal bei ${n} vorbei.`,
+  (n, many) => `Und frag ${n}. ${many ? "Die wissen" : "Da weißt du"} vielleicht mehr.`,
+  (n) => `Ach ja, ${n} solltest du auch noch fragen.`,
+];
+
+/** One mention line, not the same twice in a case (it came up to three times in six talks). */
+function mentionLine(s: InvestigationState, names: string, many: boolean, farewell: boolean): string {
+  const list = farewell ? FAREWELL_MENTIONS : MENTION_LINES;
+  const prefix = farewell ? "abschied" : "erwaehnung";
+  const free = list.map((_, i) => i).filter((i) => !s.verhoer.saidLines.has(`${prefix}|${i}`));
+  const pool = free.length > 0 ? free : list.map((_, i) => i);
+  const i = pool[Math.floor(s.rng() * pool.length)]!;
+  s.verhoer.saidLines.add(`${prefix}|${i}`);
+  return list[i]!(names, many).replace(/\s+/g, " ");
+}
 
 function learn(s: InvestigationState, ids: readonly string[], effects: string[]): void {
   const fresh = [...new Set(ids)].filter((id) => !s.known.has(id) && s.cast.participants.some((p) => p.id === id));
@@ -1069,7 +1095,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
       const sign = s.village.sects.find((x) => x.id === met.sect)?.sign ?? "";
       effects.push(`Dir fällt etwas auf: ${sign.charAt(0).toLowerCase()}${sign.slice(1)}`);
     }
-    let mentionLine = "";
+    let mentionText = "";
     // Wer zum ersten Mal mit dir redet, erwähnt zwei Leute aus dem Fall, mit denen er zu tun hat.
     // So führt jedes Gespräch zu neuen Leuten, und man fährt sich nicht fest (Seb 2026-12-18).
     // Gesagt wird das nicht schon beim Gruß, sondern mit der ersten echten Antwort: „Guten Tag, geh zu X und Y“
@@ -1086,7 +1112,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
       const inAnswer = (id: string) => person(s, id).name.split(/\s+/).slice(0, 1).some((w) => r.text.includes(w));
       const still = later.filter((id) => !s.known.has(id) && !s.dead.has(id) && !inAnswer(id)).map((id) => person(s, id));
       if (still.length > 0) {
-        mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(still.map((x) => x.name).join(" und "), still.length > 1);
+        mentionText = mentionLine(s, still.map((x) => x.name).join(" und "), still.length > 1, action.kind === "farewell");
         learn(s, still.map((x) => x.id), effects);
         for (const x of still) s.verhoer.spoken.add(`${action.who}|${x.id}`);
       }
@@ -1098,7 +1124,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
         .sort((a, b) => Math.abs(closeness(met, b)) - Math.abs(closeness(met, a)) || a.id.localeCompare(b.id))
         .slice(0, MENTIONS);
       if (mention.length > 0 && s.verhoer.closed.has(met.id)) {
-        mentionLine = MENTION_LINES[Math.floor(s.rng() * MENTION_LINES.length)]!(mention.map((x) => x.name).join(" und "), mention.length > 1);
+        mentionText = mentionLine(s, mention.map((x) => x.name).join(" und "), mention.length > 1, false);
         learn(s, mention.map((x) => x.id), effects);
         for (const x of mention) s.verhoer.spoken.add(`${met.id}|${x.id}`);
       } else if (mention.length > 0) s.mentionLater.set(met.id, mention.map((x) => x.id));
@@ -1118,7 +1144,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     if (!greeting && action.kind !== "remark" && action.kind !== "farewell" && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
     advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" || action.kind === "farewell" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
     // Die Erwähnung sagt die Person selbst, im Anschluss an ihre erste Antwort.
-    const e0 = done(mentionLine === "" ? r.text : `${r.text} ${mentionLine}`, action.who);
+    const e0 = done(mentionText === "" ? r.text : `${r.text} ${mentionText}`, action.who);
     const e: Entry = r.closing !== undefined || r.said !== undefined ? { ...e0, ...(r.closing !== undefined ? { closing: r.closing } : {}), ...(r.said !== undefined ? { said: r.said } : {}) } : e0;
     if (e !== e0) s.log[s.log.length - 1] = e;
     if (ans?.blockId?.startsWith("figur.") === true && !s.verhoer.closed.has(action.who)) {
