@@ -344,7 +344,8 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     ...(owner !== null && owner.id !== v.id ? { Besitzer: nameAs(v, owner.name) } : {}),
     ...(v.heartpieces[0] !== undefined ? { Herzstueck: v.heartpieces[0].name } : {}),
   };
-  const ally = village.villagers.find((x) => x.status === "alive" && x.id !== v.id && closeness(v, x) >= 3);
+  // Nicht das Opfer dieses Falls: „Frag Martha.“ über die ermordete Martha (8 von 1 312 Ortsangaben).
+  const ally = village.villagers.find((x) => x.status === "alive" && x.id !== v.id && closeness(v, x) >= 3 && !victims.some((w) => w.id === x.id));
   // A feud the person can tell in their own words comes first: they name whom they really fight with.
   const feudFoe = others.find((o) => !culprits.includes(o) && v.feuds.some((f) => f.with === o.id && f.said !== undefined));
   const enemy = feudFoe ?? others.find((o) => closeness(v, o) <= -3 && !culprits.includes(o)) ?? others.find((o) => closeness(v, o) < 0);
