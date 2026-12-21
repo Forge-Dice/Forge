@@ -798,6 +798,8 @@ function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng
   if (s.saidLines.has(key) || rng() >= TIE_TOLD) return undefined;
   s.saidLines.add(key);
   const said = inVoice(line.replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  // Übers Opfer steht die Bindung für sich: hinter „Ich kannte Clara kaum.“ widerspräche „Clara war meine Schwester.“
+  if (a.occasion === "about_victim") return { ...a, text: said, colour: relationOf(v, person(s, other)) };
   return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person, a.facts.Zeuge])} ${said}`, colour: relationOf(v, person(s, other)) };
 }
 
