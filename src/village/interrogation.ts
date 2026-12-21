@@ -206,6 +206,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     }
     a = o;
   }
+  if (occasion === "about_person" && a !== undefined) a = afterAccusation(s, who, a);
   if (occasion === "about_person") key = `${who}|about_person|${aboutId ?? a?.about?.person ?? ""}`;
   if (a === undefined) return { action, who, text: "(dazu kommt nichts)", effects };
   // Wer den Namen selbst schon gesagt hat, oder wer zur Familie gehört, kann nicht so tun, als kenne er die
@@ -447,6 +448,22 @@ const DODGE_NOTE: Partial<Record<string, string>> = {
   deflect: "dreht die Frage um, statt zu antworten.",
   feign: "stellt sich unwissend.",
 };
+
+/**
+ * Who has just accused someone does not speak warmly of them next: „Für mich war’s Grimshaw. Wenn ich dran
+ * denk, packt mich die Wut!“ and then „Grimshaw macht die Arbeit, die anfällt.“ (Seed 937). After an
+ * accusation the opinion is at most neutral, and cold from the victim or from someone angry.
+ */
+function afterAccusation(s: InterrogationState, who: string, a: Answer): Answer {
+  const target = a.about?.person;
+  if (target === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.toward === undefined) return a;
+  const accused = s.leverage.some((l) => l.kind === "accusation" && l.from === who && l.against === target);
+  if (!accused) return a;
+  const hot = s.cast.participants.find((p) => p.id === who)?.role === "victim" || s.reactions.get(who)?.feeling === "anger";
+  const want = hot ? "cold" : a.toward === "warm" ? "neutral" : a.toward;
+  if (want === a.toward) return a;
+  return rephrase(s.ctx, person(s, who), a, momentRng(s, "vorwurf", who, target), undefined, want);
+}
 
 /** Leverage from what one answer says: an accusation, a hinted secret, an alibi that does not hold. */
 function leverageFrom(s: InterrogationState, who: string, occasion: Occasion, a: Answer, effects: string[]): void {

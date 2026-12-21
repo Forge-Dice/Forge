@@ -460,6 +460,23 @@ describe("Wer einen Namen gesagt hat, kennt die Person (Gesprächsnotiz, Widersp
     }
     expect(checked).toBeGreaterThan(50);
   });
+
+  it("wer eben jemanden beschuldigt hat, redet danach nicht warm über ihn", () => {
+    let checked = 0;
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 99);
+        const named = act(s, { kind: "ask", who, occasion: "suspicion" }).answer?.about?.suspect;
+        if (named === undefined || !s.leverage.some((l) => l.kind === "accusation" && l.from === who) || !aboutTargets(s, who).includes(named)) continue;
+        const a = act(s, { kind: "ask", who, occasion: "about_person", about: named }).answer;
+        if (a?.toward === undefined) continue;
+        expect(a.toward).not.toBe("warm");
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(20);
+  });
 });
 
 describe("Abschied (Gesprächsnotiz: Gespräche brachen mitten im Satz ab)", () => {
