@@ -288,6 +288,13 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   return { action, who, text: said.text, effects, answer: said, ...(closing !== null ? { closing } : {}) };
 }
 
+const NAME_SLOT = /\{Name\}(?:(s)(?!\p{L}))?/gu;
+/** „{Name}s Damm“ with a name on s, x, z or sch: „Hamish’ Damm“, not „Hamishs Damm“ (Seed 966); sch is covered by sh. */
+function withGenitive(name: string, gen: string | undefined): string {
+  if (gen === undefined || gen === "") return name;
+  return /(s|ß|x|z|sh|ce)$/.test(name) ? `${name}’` : `${name}s`;
+}
+
 /**
  * A full name once per answer, then the first name: „Meinen besten Egel würd ich für Jonathan Laverick nicht
  * aufwecken. Jonathan Laverick hat den Stempel festgeleimt. … Jonathan Laverick hat auch so eine Geschichte“
@@ -334,7 +341,7 @@ export const DODGE_MAX = 110;
 function hintLine(s: InterrogationState, who: string, about: string): string {
   const v = person(s, who);
   const lines = investigatorLines().andeutung ?? ["Aber bei {Name} ist nicht alles, wie es aussieht."];
-  return inVoice(pickLine(lines, momentRng(s, "andeutung", who, about), s.saidLines, namesTrade(v)).replaceAll("{Name}", nameAs(v, person(s, about).name)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  return inVoice(pickLine(lines, momentRng(s, "andeutung", who, about), s.saidLines, namesTrade(v)).replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(nameAs(v, person(s, about).name), gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
 }
 
 /**
@@ -666,7 +673,7 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
     pool = farbe.meinung[rel];
   }
   if (pool === undefined || pool.length === 0) return a;
-  const line = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)).replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false);
+  const line = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)).replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Die passende Farbe ersetzt den Zufallssatz der Bank: erst bis zur Aussage kürzen, dann anhängen.
   return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, colour };
 }
@@ -692,7 +699,7 @@ function feudLine(s: InterrogationState, who: string, v: Villager, a: Answer, rn
     const key = `feud|${who}|${t.id}`;
     if (feud === undefined || s.saidLines.has(key) || rng() >= FEUD_TOLD) continue;
     s.saidLines.add(key);
-    const line = inVoice(feud.said!.replaceAll("{Name}", t.name), v, s.ctx.investigatorSurname ?? "Brack", false);
+    const line = inVoice(feud.said!.replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(t.name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
     return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, colour: "feind" };
   }
   return undefined;
@@ -748,7 +755,7 @@ function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng
   const key = `tie|${who}|${other}`;
   if (s.saidLines.has(key) || rng() >= TIE_TOLD) return undefined;
   s.saidLines.add(key);
-  const said = inVoice(line.replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false);
+  const said = inVoice(line.replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
   return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person, a.facts.Zeuge])} ${said}`, colour: relationOf(v, person(s, other)) };
 }
 
