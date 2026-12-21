@@ -214,9 +214,31 @@ export const AFFIX_REPEATS = 1;
  * Fills a block and puts the voice on it: address, word swaps, prefix or suffix, clean-up.
  * `used` (the case's repeat lock) keeps a tic from coming back in every other line.
  */
+/** Singular verb → plural, for the verbs bank lines put right after a sentence-initial {Opfer}. */
+const PLURAL_VERB: Readonly<Record<string, string>> = {
+  war: "waren", ist: "sind", hat: "haben", hatte: "hatten", konnte: "konnten", wollte: "wollten", sollte: "sollten",
+  musste: "mussten", wusste: "wussten", kam: "kamen", ging: "gingen", muss: "müssen", kann: "können", will: "wollen",
+  soll: "sollen", weiß: "wissen", wird: "werden", wurde: "wurden", lag: "lagen", liegt: "liegen", sah: "sahen",
+  hätte: "hätten", wäre: "wären", mochte: "mochten", mag: "mögen", schuldet: "schulden", sagt: "sagen", lebt: "leben",
+  darf: "dürfen", durfte: "durften", gehört: "gehören", gehörte: "gehörten", hielt: "hielten", stand: "standen",
+  steht: "stehen", geht: "gehen", kommt: "kommen", macht: "machen", machte: "machten", redet: "reden", redete: "redeten",
+  passt: "passen", passte: "passten", schien: "schienen", scheint: "scheinen", gab: "gaben", gibt: "geben",
+  tat: "taten", tut: "tun", lachte: "lachten", lacht: "lachen", sprach: "sprachen", spricht: "sprechen",
+};
+/**
+ * Two victims, and the bank line says „{Opfer} war mir manchmal zu viel“: „Noah und Peregrine war …“.
+ * Only where {Opfer} opens a sentence and is the subject; „Mit {Opfer} hatte ich …“ keeps its verb.
+ */
+export function pluralVictimVerb(text: string): string {
+  return text.replace(/(^|[.!?…]\s+|[„"»]\s*)\{Opfer\} (\p{Ll}+)(?!\p{L})/gu, (all, start: string, verb: string) => {
+    const pl = PLURAL_VERB[verb];
+    return pl === undefined ? all : `${start}{Opfer} ${pl}`;
+  });
+}
+
 export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string, used?: Set<string>): string {
   const address = speaker.voiceRules.address.replaceAll("{Nachname}", investigatorSurname);
-  let t = b.text;
+  let t = (facts.Opfer ?? "").includes(" und ") ? pluralVictimVerb(b.text) : b.text;
   if (address === "") t = t.replace(/,?\s*\{Anrede\}\s*,?/g, " ");
   t = t.replace(/\{([A-Za-z]+)\}/g, (_, p: string) => (p === "Anrede" ? address : (facts[p as Placeholder] ?? "")));
   for (const r of speaker.voiceRules.replace) t = t.split(r.from).join(r.to);

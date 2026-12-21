@@ -292,6 +292,17 @@ export function towardOf(v: Villager, target: Villager, stance: Stance | null): 
   return real === "warm" ? "cold" : "warm";
 }
 
+/**
+ * Two victims in one style: „Rhoda und Hodd“ came out when one needed the first name (a Rudge is in the
+ * case twice) and the other got the speaker's usual surname. If one is called by first name, both are.
+ */
+function victimNames(victims: readonly Villager[], callName: (x: Villager) => string): string {
+  const called = victims.map(callName);
+  if (victims.length > 1 && called.some((c, i) => c === victims[i]!.name.split(/\s+/)[0]))
+    return victims.map((x, i) => (called[i] === x.name ? x.name : x.name.split(/\s+/)[0]!)).join(" und ");
+  return called.join(" und ");
+}
+
 /** Works out the reaction of one participant and lets them answer the standard questions. */
 export function react(ctx: ReactionContext, participantId: string): Reaction {
   const { village, cast } = ctx;
@@ -327,7 +338,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   // Fakten, die diese Person kennt oder behauptet.
   const minutes = (21 * 60 + (hash(cast.caseId, "zeit") % 360)) % (24 * 60);
   const base: Facts = {
-    Opfer: cast.target !== null ? cast.target.heartpiece.name : victims.map((x) => callName(x)).join(" und "),
+    Opfer: cast.target !== null ? cast.target.heartpiece.name : victimNames(victims, callName),
     Tat: cast.target !== null ? HARM_DE[cast.target.harm] : CRIME_DE[cast.crime],
     Zeit: timeAs(v, minutes),
     ...(owner !== null && owner.id !== v.id ? { Besitzer: nameAs(v, owner.name) } : {}),
