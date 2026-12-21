@@ -54,6 +54,8 @@ const LinesSchema = z.strictObject({
   gegenfrageSelbst: lines.optional(),
   /** The person's answer to „Was verschweigst du?“ once the secret behind their standing lie is out. */
   geheimnisBekannt: lines.optional(),
+  /** A hint the person adds to an honest opinion when they know a secret of that person ({Name}), so the leverage is heard. */
+  andeutung: lines.optional(),
   gegenfrageZu: z.partialRecord(z.enum(["whereabouts", "about_victim", "about_person", "own_secret"]), z.strictObject({ ehrlich: lines, selbst: lines.optional() })).optional(),
   druck: lines,
   /**
