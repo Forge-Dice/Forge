@@ -461,6 +461,28 @@ describe("Wer einen Namen gesagt hat, kennt die Person (Gesprächsnotiz, Widersp
     expect(checked).toBeGreaterThan(50);
   });
 
+  it("wem Brack vorhält, dass X ihn beschuldigt, der redet danach nicht warm über X", () => {
+    let checked = 0;
+    for (const c of cases) {
+      const s = fresh(c);
+      for (const who of s.reactions.keys()) {
+        s.patience.set(who, 99);
+        act(s, { kind: "ask", who, occasion: "suspicion" });
+      }
+      for (const l of [...s.leverage]) {
+        if (l.kind !== "accusation" || s.closed.has(l.against) || !aboutTargets(s, l.against).includes(l.from)) continue;
+        s.patience.set(l.against, 99);
+        act(s, { kind: "press", who: l.against, leverage: l.id });
+        if (s.closed.has(l.against)) continue;
+        const a = act(s, { kind: "ask", who: l.against, occasion: "about_person", about: l.from }).answer;
+        if (a?.toward === undefined || (a.stance !== "truth" && a.stance !== "lie")) continue;
+        expect(a.toward).not.toBe("warm");
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(10);
+  });
+
   it("eine Ortsangabe nennt den Ort, auch wenn die Antwort gekürzt wird", () => {
     let checked = 0;
     for (const c of cases) {

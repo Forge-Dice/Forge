@@ -500,7 +500,7 @@ const DODGE_NOTE: Partial<Record<string, string>> = {
 };
 
 /**
- * Who has just accused someone does not speak warmly of them next: „Für mich war’s Grimshaw. Wenn ich dran
+ * Who has just accused someone does not speak warmly of them next (nor of someone Brack said accuses them): „Für mich war’s Grimshaw. Wenn ich dran
  * denk, packt mich die Wut!“ and then „Grimshaw macht die Arbeit, die anfällt.“ (Seed 937). After an
  * accusation the opinion is at most neutral, and cold from the victim or from someone angry.
  */
@@ -508,8 +508,10 @@ function afterAccusation(s: InterrogationState, who: string, a: Answer): Answer 
   const target = a.about?.person;
   if (target === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.toward === undefined) return a;
   const accused = s.leverage.some((l) => l.kind === "accusation" && l.from === who && l.against === target);
-  if (!accused) return a;
-  const hot = s.cast.participants.find((p) => p.id === who)?.role === "victim" || s.reactions.get(who)?.feeling === "anger";
+  // Ebenso umgekehrt: hat Brack der Person vorgehalten, dass der Gefragte sie beschuldigt, redet sie danach nicht warm über ihn.
+  const told = s.leverage.some((l) => l.kind === "accusation" && l.from === target && l.against === who && s.usedLeverage.has(l.id));
+  if (!accused && !told) return a;
+  const hot = s.cast.participants.find((p) => p.id === who)?.role === "victim" || s.reactions.get(who)?.feeling === "anger" || told;
   const want = hot ? "cold" : a.toward === "warm" ? "neutral" : a.toward;
   if (want === a.toward) return a;
   return rephrase(s.ctx, person(s, who), a, momentRng(s, "vorwurf", who, target), undefined, want);
