@@ -304,7 +304,8 @@ function withGenitive(name: string, gen: string | undefined): string {
 function echoOnce(s: InterrogationState, a: Answer): string {
   const victim = a.facts?.Opfer;
   if (victim === undefined || victim === "") return a.text;
-  const echo = `${victim}? `;
+  // Am Satzanfang groß: „die Nische unter dem Wehr“ → „Die Nische unter dem Wehr?“
+  const echo = `${victim.charAt(0).toUpperCase()}${victim.slice(1)}? `;
   if (!a.text.startsWith(echo)) return a.text;
   if (!s.saidLines.has("echo|opfer")) {
     s.saidLines.add("echo|opfer");
