@@ -976,7 +976,8 @@ function griefDodge(s: InterrogationState, who: string, v: Villager, a: Answer):
     const line = bond.mourn !== undefined && !s.saidLines.has(key) ? bond.mourn : pool !== undefined ? pickLine(pool, rng, s.saidLines) : undefined;
     if (line === undefined) return a;
     s.saidLines.add(key);
-    return { ...a, text: inVoice(line.replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false) };
+    // Ohne die Bank-Zeile auch ohne ihre Tags: die boten sonst Einwürfe zu einem Satz an, der nicht gesagt wurde.
+    return { ...a, blockId: null, text: inVoice(line.replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false) };
   }
   return a;
 }
@@ -990,7 +991,7 @@ function finderDodge(s: InterrogationState, who: string, v: Villager, a: Answer)
   s.saidLines.add(`tie|${who}|finder`);
   const name = s.cast.participants.filter((p) => p.role === "victim").map((p) => person(s, p.id).name.split(/\s+/)[0]!).join(" und ");
   const line = pickLine(pool.filter((x) => !(name.includes(" und ") && /\bfehlt\b/.test(x))), momentRng(s, "finder", who), s.saidLines).replaceAll("{Name}", name);
-  return { ...a, text: inVoice(line, v, s.ctx.investigatorSurname ?? "Brack", false) };
+  return { ...a, blockId: null, text: inVoice(line, v, s.ctx.investigatorSurname ?? "Brack", false) };
 }
 
 /** One of several bonds to the same person (a sister who is also a creditor), so none stays hidden. */
