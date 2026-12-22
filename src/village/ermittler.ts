@@ -75,6 +75,8 @@ const LinesSchema = z.strictObject({
   verweisAntwort: z.strictObject({ warm: lines, kalt: lines, neutral: lines }).optional(),
   /** After Brack was wounded (an ambush), the first person he greets in the case notices it, by how the tone lands. */
   verletzt: z.strictObject({ gut: lines, egal: lines, schlecht: lines }).optional(),
+  /** Brack greets the person who ambushed him the night before, and what they answer. */
+  ueberfall: z.strictObject({ brack: lines, antwort: lines }).optional(),
   /** Someone close to a victim of an earlier case: Brack's condolence and the answer by outcome ({Name}: the dead). */
   /** The question about the victim to whoever found them (tot) or reported them missing (weg). */
   finder: z.strictObject({ tot: lines, weg: lines, ausweichenTot: lines.optional(), ausweichenWeg: lines.optional() }).optional(),
