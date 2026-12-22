@@ -1044,6 +1044,9 @@ function farewell(s: InterrogationState, who: string): LogEntry {
 /** How often the goodbye picks up the talk when there is something to pick up. */
 export const FAREWELL_BACK = 0.5;
 
+/** Farewell hints that send Brack to someone he has not seen yet. */
+const GO_THERE = /\bgehst\b|\banfangen\b|\bfrag mal\b|\bwenn du rumfragst\b/i;
+
 function farewellBack(s: InterrogationState, who: string, lines: NonNullable<ReturnType<typeof investigatorLines>["abschied"]>, rng: () => number): string | undefined {
   if (rng() >= FAREWELL_BACK) return undefined;
   const v = person(s, who);
@@ -1052,7 +1055,10 @@ function farewellBack(s: InterrogationState, who: string, lines: NonNullable<Ret
   if (mine.some((e) => e.effects.some((f) => f.includes("Druckmittel war falsch")))) return say(lines.nachFalschemVorhalt);
   const accused = [...mine].reverse().find((e) => e.answer?.occasion === "suspicion" && (e.answer.stance === "truth" || e.answer.stance === "lie") && e.answer.about?.suspect !== undefined)?.answer?.about?.suspect;
   // Wie die Person sonst redet: wer „Upton“ sagt, sagt nicht beim Abschied „Theophilus“.
-  if (accused !== undefined) return say(lines.nachVerdacht, callIn(s, v, person(s, accused)));
+  // Mit wem Brack schon geredet hat, zu dem schickt man ihn nicht mehr hin: kein „Wenn du zu Unity gehst …“,
+  // wenn Unity die Erste war (Seed 3080).
+  const met = accused !== undefined && s.log.some((e) => e.who === accused);
+  if (accused !== undefined) return say(met ? lines.nachVerdacht?.filter((x) => !GO_THERE.test(x)) : lines.nachVerdacht, callIn(s, v, person(s, accused)));
   const dodges = mine.filter((e) => e.answer !== undefined && ["evade", "refuse", "feign", "deflect"].includes(e.answer.stance ?? "")).length;
   if (dodges >= 2) return say(lines.nachAusweichen);
   return undefined;
