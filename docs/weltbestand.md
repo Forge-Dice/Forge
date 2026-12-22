@@ -65,7 +65,7 @@ Bestandsaufnahme der Spielwelt, Stand 22.12.2026 (`main` bei `19ac138`). Beschri
 ### Der Bestand in Zahlen
 
 - **[fest]** 200 ausgeschriebene Personen, 100 Frauen und 100 Männer, 7 bis 86 Jahre alt. 30 sind unter 18. Fundstelle: `personen/`
-- **[fest]** 42 Nachnamen kommen mehrfach vor. Am größten sind Ackroyd, Gawber und Mowbray mit je sieben Personen. Fundstelle: `personen/`
+- **[fest]** 38 Nachnamen kommen mehrfach vor. Am größten sind Ackroyd, Gawber und Mowbray mit je sieben Personen. Fundstelle: `personen/`
 - **[fest]** Jede Person hat Geheimnisse, eine feste Lüge, Eigenheiten, Feinde, jemanden, den sie deckt, Bindungen und mindestens ein „Herzstück“ (Tier, Ding oder Ort). Fundstelle: `personen/`, Format in `src/village/register.ts`, Prüfung in `src/village/check.ts`
 - **[fest]** 59 Personen sind zu Mord fähig, 17 haben schon getötet. Fundstelle: `personen/` (`capableOf`, `hasKilled`)
 - **[fest]** Kinder unter 14 sind nie Täter und in keiner Sekte. Fundstelle: `src/village/check.ts`, `src/village/casting.ts`
@@ -472,8 +472,8 @@ Markiert ist hier, worauf die Frage beruht: auf festem Bestand oder auf einer An
 
 - **[fest]** Sollen Moorwasser und Namensruf Spielregeln werden oder Erzählstoff bleiben? Fundstelle: `dorf.json` (`laws`)
 - **[angedeutet]** Was ist der Nebel, und warum erreicht er den Ermittler aus dessen alter Welt? Fundstelle: `src/play/investigation-page.ts`
-- **[angedeutet]** Woher kommt Brack, und was hat er dort verloren oder getan? Fundstelle: `src/play/web-page.ts`
-- **[angedeutet]** Hat das Moor einen eigenen Willen, und ist es der Partner des „Pakts“? Fundstelle: `dorf.json`, `src/village/trial.ts`
+- **[angedeutet]** Woher kommt Brack genau? Über seine alte Welt sagt das Spiel nichts. Fundstelle: `src/play/web-page.ts`
+- **[angedeutet]** Hat das Moor einen eigenen Willen? Und mit wem schließt man den „Pakt“? Fundstelle: `dorf.json`, `src/village/trial.ts`
 - **[fest]** Seit wann fährt der Nachtzug? Das Gesetz sagt nicht, ob er älter ist als das Unglück. Fundstelle: `dorf.json`
 - **[fest]** Wann wurde der Mühlendamm gebaut? Ein Jahr fehlt. Fundstelle: `orte.json`, `personen/lettice-gawber.json`
 - **[angedeutet]** Wer sitzt im Gemeinderat, und gibt es einen Bürgermeister? Bekannt ist nur sein Stuhl unter Wasser. Fundstelle: `orte.json` (`ratssteg`)
