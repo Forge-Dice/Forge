@@ -365,7 +365,16 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     if (occasion === "own_secret" && a.stance === "evade") said = { ...said, text: dodgeSecret(s, v, said, key) };
   }
   if (!repeat) said = withColour(s, who, said);
-  if (occasion === "about_victim") said = finderDodge(s, who, v, griefDodge(s, who, v, said));
+  if (occasion === "about_victim") {
+    const before = said.text;
+    said = finderDodge(s, who, v, griefDodge(s, who, v, said));
+    // Wer mit seiner Trauer oder dem Fund ausweicht, stellt sich nicht unwissend: die Notiz sagt „weicht aus“.
+    if (said.text !== before && said.stance === "feign") {
+      said = { ...said, stance: "evade" };
+      const i = effects.findIndex((x) => x.endsWith(`${v.name} ${DODGE_NOTE.feign}`) || x.startsWith(`${v.name} ${DODGE_NOTE.feign}`));
+      if (i >= 0) effects[i] = effects[i]!.replace(DODGE_NOTE.feign!, DODGE_NOTE.evade!);
+    }
+  }
   if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against)}` };
   said = { ...said, text: onceInFull(s, said.text) };
   if (!repeat && occasion === "about_victim") said = { ...said, text: echoOnce(s, said) };
