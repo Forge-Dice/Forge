@@ -79,7 +79,7 @@ export class WeltSzene extends Phaser.Scene {
     this.buildAtmosphere();
     this.buildTueren();
     this.buildFall();
-    this.wegweiser = this.add.graphics(...this.bildEcke()).setScrollFactor(0).setDepth(2600);
+    this.wegweiser = this.add.graphics().setPosition(...this.bildEcke()).setScrollFactor(0).setDepth(2600);
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,B,M,ESC,SPACE');
     this.input.keyboard.on('keydown-B', () => this.welt.ui?.buch?.());
     this.input.keyboard.on('keydown-ESC', () => this.welt.ui?.schliessen?.());
@@ -345,11 +345,12 @@ export class WeltSzene extends Phaser.Scene {
       g.fillPoints(p, true).strokePoints(p, true, true);
     };
     const rand = 16;
-    if (x > rand && x < VIEW.w - rand && y > rand && y < VIEW.h - rand) { pfeil(x, y - 16 + Math.sin(time * 0.006) * 2.5, Math.PI / 2); return; }
+    const oben = 46; // darüber liegen Uhr und Knöpfe
+    if (x > rand && x < VIEW.w - rand && y > oben && y < VIEW.h - rand) { pfeil(x, y - 16 + Math.sin(time * 0.006) * 2.5, Math.PI / 2); return; }
     const mx = VIEW.w / 2;
     const my = VIEW.h / 2;
     const w = Math.atan2(y - my, x - mx);
-    const k = Math.min((mx - rand) / Math.abs(Math.cos(w) || 1e-6), (my - rand) / Math.abs(Math.sin(w) || 1e-6));
+    const k = Math.min((mx - rand) / Math.abs(Math.cos(w) || 1e-6), (Math.sin(w) < 0 ? my - oben : my - rand) / Math.abs(Math.sin(w) || 1e-6));
     pfeil(mx + Math.cos(w) * k, my + Math.sin(w) * k, w);
   }
 
@@ -404,12 +405,16 @@ export class WeltSzene extends Phaser.Scene {
     for (const l of this.lighting.lights) l.glow.setVisible(false);
     this.fogA.setVisible(false);
     this.fogB.setVisible(false);
-    cam.setZoom(VIEW.r * Math.min(VIEW.w / this.mapW, VIEW.h / this.mapH));
+    const klein = Math.min(VIEW.w / this.mapW, VIEW.h / this.mapH);
+    cam.setZoom(VIEW.r * klein);
     cam.centerOn(this.mapW / 2, this.mapH / 2);
     this.gebietsNamen = Object.values(this.dorf.gebiete).map((g) => {
       const [x0, y0, x1, y1] = g.rect;
-      return this.add.text((x0 + x1) / 2 * TILE, (y0 + y1) / 2 * TILE, g.name, { fontFamily: 'Georgia, serif', fontSize: '120px', color: '#f0e0b0', stroke: '#000', strokeThickness: 16 }).setOrigin(0.5).setDepth(5000);
+      // In Bildgröße gezeichnet und mit der Karte gegengezoomt, damit die Schrift scharf bleibt.
+      return this.add.text((x0 + x1) / 2 * TILE, (y0 + y1) / 2 * TILE, g.name, { fontFamily: 'Georgia, serif', fontSize: '10px', color: '#f0e0b0', stroke: '#000', strokeThickness: 2, align: 'center', wordWrap: { width: (x1 - x0) * TILE * klein }, resolution: VIEW.r }).setOrigin(0.5).setScale(1 / klein).setDepth(5000);
     });
+    // Wo man selbst steht
+    this.gebietsNamen.push(this.add.circle(this.player.x, this.player.y, 3 / klein, 0xf0c860).setStrokeStyle(1 / klein, 0x1a1408).setDepth(5001));
   }
 
   padDir() {

@@ -225,12 +225,22 @@ function spielStarten() {
       neuEinpassen();
     }, 250);
   });
-  // Schafft das Gerät keine flüssigen 40 Bilder, wird das Bild etwas gröber, höchstens zweimal.
+  // Ruckelt es, wird das Bild einmal gröber. Hilft das nicht (der Energiesparmodus deckelt oft auf 30 Bilder),
+  // liegt es nicht an der Auflösung, und das scharfe Bild kommt zurück.
+  let vorher = 0;
   const waechter = setInterval(() => {
-    if (document.hidden || tafel.offen || welt.szene?.wechselt || game.loop.actualFps >= 40) return;
-    feinheit = feinheit > 2 ? 2 : 1.4;
+    if (document.hidden || tafel.offen || welt.szene?.wechselt) return;
+    const bilder = game.loop.actualFps;
+    if (!vorher && bilder >= 40) return;
+    if (vorher) {
+      clearInterval(waechter);
+      if (bilder > vorher * 1.2) return;
+      feinheit = FEINHEIT;
+    } else {
+      vorher = bilder;
+      feinheit = 1.7;
+    }
     neuEinpassen();
-    if (feinheit < 2) clearInterval(waechter);
   }, 6000);
 }
 

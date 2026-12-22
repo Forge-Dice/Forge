@@ -37,6 +37,9 @@ ein ganzer Run spielen, vom ersten Fall bis zur Neumondnacht.
 - `tafel.js`: Gespräch, Suchort, Markt, Notizbuch, Urteil und Neumondnacht als HTML über der Karte.
 - `speicher.js`: letzter Run der Karte im Browser; Chronik, Rang und Markierungen teilt sie mit dem Tester.
 - Die Uhr des Falls führt. Laufen kostet keine Zeit; Licht und Tagespläne folgen der Fall-Uhr nach jeder Handlung.
+- Bildschärfe: `VIEW` (`engine/WeltSzene.js`) ist der Ausschnitt in Welteinheiten, `VIEW.r` die Bildpunkte je Einheit; die
+  Kamera zoomt um `r`. Dinge mit `scrollFactor(0)` beginnen deshalb bei `bildEcke()`, nicht bei 0,0. Ruckelt es, wird das
+  Bild einmal gröber (`main.js`).
 - Wer noch von niemandem genannt wurde, grüßt nur. Tote, Verbannte und Geflohene laufen nicht mehr herum.
 
 ## Was aus Nebelakten stammt
