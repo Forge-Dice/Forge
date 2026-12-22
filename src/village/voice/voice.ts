@@ -276,11 +276,13 @@ export function replaceWords(text: string, rules: readonly { readonly from: stri
  * („Genug, Fremder. Geh jetzt.“ → „Genug. Geh jetzt.“). Ob noch ein „Fremder“ übrig bleibt, sagt STRANGER_WORD.
  */
 export function unstrange(text: string): string {
+  // Auch „Ankömmling“ und „Durchreisender“ (voiceRules.address): ab dem zweiten Fall ist Brack keiner mehr.
+  const w = "(?:Fremde[r]?|Fremdling|(?:Neu)?[Aa]nkömmling|Durchreisende[r]?)";
   return text
-    .replace(/,\s*Fremde[r]?(?=\s*[.!?…,])/g, "")
-    .replace(/(^|[.!?…]\s+)Fremde[r]?,\s*(\p{Ll})/gu, (_, pre: string, c: string) => `${pre}${c.toUpperCase()}`);
+    .replace(new RegExp(`,\\s*${w}(?=\\s*[.!?…,])`, "g"), "")
+    .replace(new RegExp(`(^|[.!?…]\\s+)${w},\\s*(\\p{Ll})`, "gu"), (_, pre: string, c: string) => `${pre}${c.toUpperCase()}`);
 }
-export const STRANGER_WORD = /\bFremde[nr]?\b|\bFremdling/;
+export const STRANGER_WORD = /\bFremde[nr]?\b|\bFremdling|\b(?:Neu)?[Aa]nkömmling|\bDurchreisende[r]?\b/;
 
 export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string, used?: Set<string>): string {
   const address = speaker.voiceRules.address.replaceAll("{Nachname}", investigatorSurname);
