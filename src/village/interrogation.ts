@@ -1171,7 +1171,11 @@ function farewell(s: InterrogationState, who: string): LogEntry {
   const rng = momentRng(s, "abschied", who);
   const curt = (s.patience.get(who) ?? 0) <= 1;
   const owned = s.confessed.has(who) ? lines?.gestaendnis?.antwort : undefined;
-  const pool = owned ?? (lines === undefined ? ["Ja. Bis dann."] : curt ? lines.knapp : (lines.antwort[r.feeling] ?? lines.knapp));
+  const drawn = owned ?? (lines === undefined ? ["Ja. Bis dann."] : curt ? lines.knapp : (lines.antwort[r.feeling] ?? lines.knapp));
+  // Wem Brack eben eine Beschuldigung vorgehalten hat, der dankt ihm zum Abschied nicht („Danke. Du warst freundlich.“, Seed 3905).
+  const pressed = s.log.some((e) => e.who === who && e.action.kind === "press");
+  const cool = pressed && owned === undefined ? drawn.filter((x) => !/Danke|freundlich|gedrängelt|zugehört|lieb von dir|Gern geschehen/i.test(x)) : drawn;
+  const pool = cool.length > 0 ? cool : drawn;
   s.remarkable.delete(who);
   const bye = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Der Abschied greift das Gespräch auf: wen die Person beschuldigt hat, dass sie ausgewichen ist, ein falscher Vorhalt.
