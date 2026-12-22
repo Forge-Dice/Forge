@@ -64,6 +64,17 @@ const LinesSchema = z.strictObject({
    * victim) and a sentence in his tone instead of introducing himself again. `antwort`: the person's reaction
    * by how the tone lands, `zu` after a talk that ended with a shut door or with a grudge.
    */
+  /**
+   * After a verdict in an earlier case: the person Brack accused (`selbst` acquitted, `selbstVerurteilt`) or
+   * someone close to the convicted ({Name}: `galgen` hanged, `fort` locked up or banished). Brack's lead and the
+   * person's first words before the greeting.
+   */
+  urteil: z
+    .strictObject({
+      brack: z.strictObject({ selbst: lines, selbstVerurteilt: lines, galgen: lines, fort: lines }),
+      antwort: z.strictObject({ selbst: lines, selbstVerurteilt: lines, galgen: lines, fort: lines }),
+    })
+    .optional(),
   wiedersehen: z
     .strictObject({
       bekannt: lines,

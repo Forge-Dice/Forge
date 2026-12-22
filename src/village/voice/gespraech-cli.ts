@@ -25,10 +25,10 @@ for (let seed = from; seed <= (to ?? from); seed++) {
     const parts = [`# Seed ${seed}, ganzer Lauf (${run.cases.length} Fälle)`, "", `Nachspielen: \`npm run probe:gespraech -- ${seed}-${seed} <Ordner> lauf\``, ""];
     for (const c of run.cases) {
       const victim = c.cast.participants.find((p) => p.role === "victim")?.id;
-      const t = transcribe(c.before, c.cast, bank, seed * 10 + c.index, { carry });
-      // Die Mitschrift klagt niemanden an: ohne Urteil sänke der Ruf jeden Fall, und spätere Fälle wären nach zwei Fragen vorbei.
+      const t = transcribe(c.before, c.cast, bank, seed * 10 + c.index, { carry, accuse: true });
+      // Der Ruf bleibt stehen: die Mitschrift spielt nur Gespräche, und ein angeschlagener Ruf beendete spätere Fälle nach zwei Fragen.
       carry = { ...t.carry, standing: 0 };
-      parts.push(`## Fall ${c.index}: ${village.villagers.find((v) => v.id === victim)?.name ?? "?"}`, "", ...t.carried.map((x) => `> _${x}_`), ...(t.carried.length > 0 ? [""] : []), ...t.talks.map((x) => talkMarkdown(x, notes === "alles")));
+      parts.push(`## Fall ${c.index}: ${village.villagers.find((v) => v.id === victim)?.name ?? "?"}`, "", ...t.carried.map((x) => `> _${x}_`), ...(t.carried.length > 0 ? [""] : []), ...t.talks.map((x) => talkMarkdown(x, notes === "alles")), ...(t.verdict !== undefined ? [`> _Anklage: ${t.verdict}_`, ""] : []));
     }
     writeFileSync(`${dir}/seed-${seed}-lauf.md`, parts.join("\n"));
     files++;

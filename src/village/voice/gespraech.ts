@@ -13,7 +13,7 @@ import { carryOut, startInvestigation, step, type Action, type Carry, type Entry
 export type Line = { readonly speaker: string; readonly text: string; readonly kind: "ermittler" | "person" | "notiz" };
 export type Talk = { readonly who: string; readonly name: string; readonly trade?: string; readonly role: string; readonly feeling: string; readonly lines: Line[] };
 /** How often each kind of move happened, so a reader can pick varied transcripts. */
-export type Transcript = { readonly talks: Talk[]; readonly end: string; readonly moves: Record<string, number>; /** What this case hands on to the next one of the run. */ readonly carry: Carry; /** Notes from earlier cases shown at the start (grudges, the dead, a judge's letter). */ readonly carried: readonly string[] };
+export type Transcript = { readonly talks: Talk[]; readonly end: string; /** The verdict when the transcript accused someone (run mode). */ readonly verdict?: string; readonly moves: Record<string, number>; /** What this case hands on to the next one of the run. */ readonly carry: Carry; /** Notes from earlier cases shown at the start (grudges, the dead, a judge's letter). */ readonly carried: readonly string[] };
 
 const INVESTIGATOR = "Brack";
 
@@ -29,7 +29,7 @@ function rngFrom(seed: number): () => number {
 }
 
 /** Plays one case like a talking player and returns every conversation as lines. */
-export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: number, opts: { maxTalks?: number; carry?: Carry } = {}): Transcript {
+export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: number, opts: { maxTalks?: number; carry?: Carry; accuse?: boolean } = {}): Transcript {
   const s = startInvestigation(village, cast, bank, opts.carry !== undefined ? { carry: opts.carry } : {});
   const rng = rngFrom(seed * 7919 + 13);
   const pick = <T>(xs: readonly T[]): T => xs[Math.floor(rng() * xs.length)]!;
@@ -116,6 +116,14 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
     // Wer noch redet, wird verabschiedet; sonst brach jedes Gespräch mitten im Satz ab (Gesprächsnotiz).
     if (open()) doo({ kind: "farewell", who });
   }
+  // Im Lauf klagt die Mitschrift am Ende an, meist richtig: sonst hätte kein Urteil Folgen für die nächsten Fälle.
+  let verdict: string | undefined;
+  if (opts.accuse === true && s.ended === null) {
+    const culprit = s.cast.participants.find((p) => p.role === "culprit")?.id;
+    const open = s.evidence.suspects.filter((id) => s.known.has(id) && !s.dead.has(id));
+    const who = culprit !== undefined && open.includes(culprit) && rng() < 0.7 ? culprit : open.length > 0 ? pick(open) : undefined;
+    if (who !== undefined) verdict = step(s, { kind: "accuse", who, church: false }).text;
+  }
   const moves: Record<string, number> = {};
   for (const e of s.verhoer.log) {
     const k = e.action.kind === "ask" ? (e.action.occasion === "greeting" ? "begruessung" : "frage") : e.action.kind === "reply" ? "gegenfrage" : e.action.kind === "remark" ? "einwurf" : e.action.kind === "farewell" ? "abschied" : "druck";
@@ -123,7 +131,7 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
   }
   const keys = s.verhoer.log.filter((e) => e.action.kind === "ask").map((e) => JSON.stringify(e.action));
   moves.nachhaken = keys.length - new Set(keys).size;
-  return { talks, end: s.ended?.text ?? "", moves, carry: carryOut(s), carried: [...s.carried] };
+  return { talks, end: s.ended?.text ?? "", ...(verdict !== undefined ? { verdict } : {}), moves, carry: carryOut(s), carried: [...s.carried] };
 }
 
 const ROLE: Readonly<Record<string, string>> = { victim: "Opfer", culprit: "Täter", involved: "beteiligt" };
