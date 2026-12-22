@@ -32,7 +32,6 @@ type Page = Root & {
   reload(): Promise<unknown>;
   frameLocator(sel: string): Root;
   evaluate<T>(fn: string): Promise<T>;
-  addInitScript(script: string): Promise<void>;
   on(event: "pageerror", fn: (e: Error) => void): void;
 };
 type Browser = { newPage(): Promise<Page>; close(): Promise<void> };
@@ -133,8 +132,10 @@ describe.skipIf(playwright === null)("best score in the browser", () => {
       const page = await browser.newPage();
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
-      await page.addInitScript(`try { localStorage.setItem("kriminalfaelle.intro", "gesehen"); } catch {}`);
+      // Set once after loading, not in an init script: writing while a file:// page starts can make
+      // Chromium drop everything else stored for it, saves included. No player does that.
       await page.goto(url());
+      await page.evaluate(`localStorage.setItem("kriminalfaelle.intro", "gesehen")`);
       const ui = rootOf(page);
       const stored = () => page.evaluate<Best | null>(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}) || "null")`);
       const card = ui.locator('[data-best="lernfall"]');

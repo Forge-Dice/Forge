@@ -870,12 +870,14 @@ function search(s: InvestigationState, placeId: PlaceId, effects: string[]): str
   }
   if (exhausted(s)) effects.push("Du bist übermüdet. Dir entgeht etwas, du weißt nur nicht was.");
   if ((s.path === "schluessel" && lines.length > 0) || (s.path === "echo" && (placeId === "totennacht" || placeId === "leiche"))) digest(s, effects);
+  // Hat der Täter hier eine Spur beseitigt, merkt man das: Sonst hält man den Ort für unwichtig.
+  const cleared = here.some((t) => s.destroyed.has(t.id));
   const frag = fragmentHere(s, placeId);
   if (frag !== null) {
     s.plotFound.push(s.plot!.caseIndex);
     effects.push(`Etwas, das nicht zu diesem Fall gehört (Hauptakte): ${frag}`);
   }
-  return lines.length === 0 ? (frag !== null ? "Zu diesem Fall liegt hier nichts." : "Nichts, was dir auffällt.") : lines.join(" · ");
+  return lines.length === 0 ? (cleared ? "Hier war schon jemand vor dir: Der Staub ist verwischt, und was hier lag, ist weg." : frag !== null ? "Zu diesem Fall liegt hier nichts." : "Nichts, was dir auffällt.") : lines.join(" · ");
 }
 
 function read(s: InvestigationState, traceId: string, readerId: string, effects: string[]): string {
@@ -1070,7 +1072,7 @@ function check(s: InvestigationState, who: string, kind: CheckKind, effects: str
     if (!result.success) return entry(`${head} ${v.name} gibt dir nichts zu lesen.`);
     const lies = asked.filter((a) => a.truthful === false);
     if (asked.length === 0) return entry(`${head} Du hast ${v.sex === "f" ? "sie" : "ihn"} noch nichts gefragt, was man lesen könnte.`);
-    return entry(`${head} ${lies.length === 0 ? `Was ${v.sex === "f" ? "sie" : "er"} bisher gesagt hat, glaubt ${v.sex === "f" ? "sie" : "er"} selbst.` : `Gelogen hat ${v.sex === "f" ? "sie" : "er"} bei: ${lies.map((a) => QUESTION_DE[a.occasion] ?? a.occasion).join(", ")}.`}`);
+    return entry(`${head} ${lies.length === 0 ? `Was ${v.sex === "f" ? "sie" : "er"} bisher gesagt hat, glaubt ${v.sex === "f" ? "sie" : "er"} selbst.` : `Gelogen hat ${v.sex === "f" ? "sie" : "er"} bei: ${lies.map((a) => `„${QUESTION_DE[a.occasion] ?? a.occasion}“`).join(", ")}.`}`);
   }
   if (kind === "persuade") {
     const max = (s.verhoer.maxPatience.get(who) ?? 1) + 3;

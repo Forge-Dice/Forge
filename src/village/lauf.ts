@@ -19,7 +19,7 @@ const HARM = { killed: "getötet", stolen: "gestohlen", desecrated: "geschändet
 export function caseTitle(village: VillageState, cast: Cast): string {
   const name = (id: string) => village.villagers.find((v) => v.id === id)?.name ?? id;
   const victims = cast.participants.filter((p) => p.role === "victim").map((p) => name(p.id));
-  return cast.target === null ? `${CRIME[cast.crime]} ${cast.crime === "disappearance" ? "von" : "an"} ${victims.join(" und ")}` : `${cast.target.heartpiece.name} von ${name(cast.target.owner)} ${HARM[cast.target.harm]}`;
+  return cast.target === null ? `${CRIME[cast.crime]} ${{ murder: "an", theft: "bei", curse: "über", disappearance: "von", heartpiece: "von" }[cast.crime]} ${victims.join(" und ")}` : `${cast.target.heartpiece.name} von ${name(cast.target.owner)} ${HARM[cast.target.harm]}`;
 }
 
 export type PlayedCase = {
