@@ -517,7 +517,7 @@ const MENTION_LINES: readonly ((names: string, many: boolean) => string)[] = [
   (n, many) => `Und ${n}? ${many ? "Die haben" : "Hat"} bestimmt auch was gesehen.`,
   (n) => `Ich würd noch zu ${n} gehen, an deiner Stelle.`,
   (n) => `Vergiss ${n} nicht, wenn du schon rumfragst.`,
-  (n, many) => `Bei ${n} ${many ? "sind" : "ist"} die Fenster nachts länger hell als bei mir.`,
+  (n) => `Bei ${n} sind die Fenster nachts länger hell als bei mir.`,
   (n) => `Frag ${n}. Mehr sag ich dazu nicht.`,
 ];
 
