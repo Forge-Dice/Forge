@@ -996,7 +996,26 @@ function farewell(s: InterrogationState, who: string): LogEntry {
   const curt = (s.patience.get(who) ?? 0) <= 1;
   const pool = lines === undefined ? ["Ja. Bis dann."] : curt ? lines.knapp : (lines.antwort[r.feeling] ?? lines.knapp);
   s.remarkable.delete(who);
-  return { action, who, text: inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false), effects: [] };
+  const bye = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  // Der Abschied greift das Gespräch auf: wen die Person beschuldigt hat, dass sie ausgewichen ist, ein falscher Vorhalt.
+  const back = curt || lines === undefined ? undefined : farewellBack(s, who, lines, rng);
+  return { action, who, text: back === undefined ? bye : `${bye} ${back}`, effects: [] };
+}
+
+/** How often the goodbye picks up the talk when there is something to pick up. */
+export const FAREWELL_BACK = 0.5;
+
+function farewellBack(s: InterrogationState, who: string, lines: NonNullable<ReturnType<typeof investigatorLines>["abschied"]>, rng: () => number): string | undefined {
+  if (rng() >= FAREWELL_BACK) return undefined;
+  const v = person(s, who);
+  const mine = s.log.filter((e) => e.who === who);
+  const say = (pool: readonly string[] | undefined, name = "") => (pool === undefined || pool.length === 0 ? undefined : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)).replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false));
+  if (mine.some((e) => e.effects.some((f) => f.includes("Druckmittel war falsch")))) return say(lines.nachFalschemVorhalt);
+  const accused = [...mine].reverse().find((e) => e.answer?.occasion === "suspicion" && (e.answer.stance === "truth" || e.answer.stance === "lie") && e.answer.about?.suspect !== undefined)?.answer?.about?.suspect;
+  if (accused !== undefined) return say(lines.nachVerdacht, person(s, accused).name.split(/\s+/)[0]!);
+  const dodges = mine.filter((e) => e.answer !== undefined && ["evade", "refuse", "feign", "deflect"].includes(e.answer.stance ?? "")).length;
+  if (dodges >= 2) return say(lines.nachAusweichen);
+  return undefined;
 }
 
 /**
