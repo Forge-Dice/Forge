@@ -715,6 +715,14 @@ export const RELATED_COLOUR = 0.55;
  * the place someone names, or about how they stand to the person they accuse or describe. Instead of
  * the bank's random add-on sentence, the extra sentence now follows from the answer.
  */
+/** Colour lines that say nobody else was there. */
+const ALONE = /\ballein\b|\bnur ich\b|\bkeiner (mehr|da|gesehen)\b|redet einem keiner/i;
+
+/** Whether a line names someone of the village other than the speaker. */
+function namesSomeone(s: InterrogationState, who: string, text: string): boolean {
+  return s.village.villagers.some((x) => x.id !== who && x.name.split(/\s+/).some((n) => n.length > 2 && new RegExp(`\\b${n}\\b`).test(text)));
+}
+
 function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   const farbe = investigatorLines().farbe;
   if (farbe === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts === undefined) return a;
@@ -753,7 +761,9 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   const target = a.occasion === "suspicion" ? a.about?.suspect : a.occasion === "about_person" ? a.about?.person : undefined;
   const told = target === undefined ? undefined : `farbe|${who}|${target}`;
   if (told !== undefined && s.saidLines.has(told)) return a;
-  const fresh = pool?.filter((x) => !s.saidLines.has(x));
+  // Wer eben einen Zeugen genannt hat („Nathaniel natürlich!“), sagt danach nicht „Allein. Schreib das ruhig auf.“
+  const withSomeone = a.occasion === "whereabouts" && namesSomeone(s, who, a.text);
+  const fresh = pool?.filter((x) => !s.saidLines.has(x) && !(withSomeone && ALONE.test(x)));
   if (fresh === undefined || fresh.length === 0) return a;
   if (told !== undefined) s.saidLines.add(told);
   pool = fresh;
