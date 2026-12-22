@@ -940,7 +940,8 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   // Ist Brack verletzt, sieht man es ihm an: der Erste, den er in diesem Fall begrüßt, sagt etwas dazu.
   let seenHurt: string | undefined;
   const hurt = all.verletzt?.[outcome];
-  if (s.wounded && hurt !== undefined && grief === undefined && !s.saidLines.has("verletzt|gesehen") && r.feeling !== "madness") {
+  // Nach einem Urteil oder beim Wiedersehen antwortet die Person darauf; die Verletzung sieht dann der Nächste.
+  if (s.wounded && hurt !== undefined && grief === undefined && tie === undefined && m === undefined && !s.saidLines.has("verletzt|gesehen") && r.feeling !== "madness") {
     s.saidLines.add("verletzt|gesehen");
     const seen = inVoice(pickLine(hurt, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
     seenHurt = seen;
