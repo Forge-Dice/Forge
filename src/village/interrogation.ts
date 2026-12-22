@@ -616,7 +616,7 @@ function checkAlibis(s: InterrogationState, effects: string[]): void {
     const witness = a?.about?.witness;
     if (a === undefined || witness === undefined || a.truthful !== false) continue;
     // Nur ein Zeuge, dessen Namen die Person ausgesprochen hat; sonst stand er bloß intern fest (Gesprächsnotiz 1, Hosea).
-    if (!s.spoken.has(`${who}|${witness}`)) continue;
+    if (!s.spoken.has(`${who}|${witness}`) || !namedInClaim(s, a.text, witness)) continue;
     if (!s.asked.has(`${witness}|whereabouts`)) continue;
     const w = answerOf(s, witness, "whereabouts");
     // Wer das Alibi gegenseitig mitlügt („bei dir“ – „bei mir“), widerspricht nicht.
@@ -1386,14 +1386,19 @@ function replyLine(s: InterrogationState, who: string, how: ReplyHow, rng: () =>
  * Whether someone earlier in the case named `who` as their witness, and whether what `who` now says fits:
  * a contradiction is the alibi leverage, a fit is `who` naming them back (with them or as witness).
  */
+/** Whether a whereabouts answer names this person in the claim itself, not only in an appended „Frag auch …“. */
+function namedInClaim(s: InterrogationState, text: string, id: string): boolean {
+  const parts = person(s, id).name.split(/\s+/).filter((x) => x.length > 2);
+  const claim = text.replace(/(Frag auch|Wenn du schon fragst|Red mal mit|Hast du schon mit|Geh danach zu|Schau auch bei|Ich an deiner Stelle|Wenn du was hören willst|Wenn einer was weiß|Mehr als ich wissen)[^.!?]*[.!?]?.*$/s, "");
+  return parts.some((x) => new RegExp(`\\b${x}\\b`).test(claim));
+}
+
 function zeugeFuer(s: InterrogationState, who: string, a: Answer): { readonly by: string; readonly fits: boolean } | undefined {
   for (const e of s.log) {
     const c = e.who;
     if (c === who || e.answer?.occasion !== "whereabouts" || e.answer.about?.witness !== who || !s.spoken.has(`${c}|${who}`)) continue;
     // Der Zeuge muss in der Ortsangabe selbst stehen, nicht nur im angehängten „Frag auch Joseph Lunt.“ (Seed 3203).
-    const parts = person(s, who).name.split(/\s+/).filter((x) => x.length > 2);
-    const claim = e.answer.text.replace(/(Frag auch|Wenn du schon fragst|Red mal mit|Hast du schon mit|Geh danach zu|Schau auch bei|Ich an deiner Stelle|Wenn du was hören willst|Wenn einer was weiß|Mehr als ich wissen)[^.!?]*[.!?]?.*$/s, "");
-    if (!parts.some((x) => new RegExp(`\\b${x}\\b`).test(claim))) continue;
+    if (!namedInClaim(s, e.answer.text, who)) continue;
     if (s.leverage.some((l) => l.kind === "alibi" && l.against === c && l.from === who)) return { by: c, fits: false };
     if (a.about?.place === `with:${c}` || a.about?.witness === c) return { by: c, fits: true };
   }
