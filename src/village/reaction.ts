@@ -1,7 +1,7 @@
 import type { Cast, Participant } from "./casting.ts";
 import { genusOf, prng, type BondKind, type Genus, type VillageState, type Villager } from "./register.ts";
 import { type Bank, type Feeling, type Occasion, type Stance, type Toward, type VictimKind } from "./voice/blocks.ts";
-import { nameAs, pickBlock, renderBlock, timeAs, type Facts } from "./voice/voice.ts";
+import { nameAs, pickBlock, renderBlock, STRANGER_WORD, timeAs, unstrange, type Facts } from "./voice/voice.ts";
 
 // Reaktion (reaction): how one villager meets one case. Step 1 ("Was") works out what the person
 // feels and how they answer each question, from their ties to victim and culprit and what they
@@ -70,6 +70,8 @@ export type ReactionContext = {
   readonly investigatorSurname?: string | undefined;
   /** All standard answers, without stopping at the patience limit (the interrogation keeps its own meter). */
   readonly allAnswers?: boolean | undefined;
+  /** Not the first case of the run: the investigator is no stranger in the village any more. */
+  readonly laterCase?: boolean | undefined;
 };
 
 const POSITIVE: readonly BondKind[] = ["family", "love", "loyalty"];
@@ -572,7 +574,10 @@ function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: St
     for (let i = 0; i < 6 && block !== null && STRANGER.test(renderBlock(block, v, facts, () => 0, surname, new Set())); i++) block = draw() ?? block;
   const t = toward !== undefined ? { toward } : {};
   if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful, ...t };
+  if (ctx.laterCase === true)
+    for (let i = 0; i < 6 && block !== null && STRANGER_WORD.test(unstrange(renderBlock(block, v, facts, () => 0, surname, new Set()))); i++) block = draw() ?? block;
   let text = plain(renderBlock(block, v, facts, rng, surname, ctx.used), occasion, stance, facts, block.id);
+  if (ctx.laterCase === true) text = unstrange(text);
   let shown: Feeling = feeling;
   if (clear && block.feeling !== "madness" && rng() < MAD_FLAVOUR) {
     const mad = pickBlock(ctx.bank, query("madness"), v, facts, ctx.used, rng);
