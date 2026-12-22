@@ -884,6 +884,15 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const tie = verdictTie(s, who);
   const pool = tie !== undefined && all.urteil !== undefined ? all.urteil.antwort[tie.kind].map((x) => x.replaceAll("{Name}", tie.name)) : m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
   let lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  // Hat Brack gesagt, wer ihn schickt, antwortet die Person manchmal darauf, je nachdem, wie sie zu dem steht.
+  const from = s.referred.get(who);
+  const va = all.verweisAntwort;
+  if (from !== undefined && va !== undefined && s.saidLines.has(`verweis|${who}|${from}`) && rng() < 0.6) {
+    const rel = relationOf(v, person(s, from));
+    const other = person(s, from).name.split(/\s+/)[0]!;
+    const replyTo = (WARM.includes(rel) ? va.warm : COLD.includes(rel) ? va.kalt : va.neutral).map((x) => x.replaceAll("{Name}", other));
+    lead = inVoice(pickLine(replyTo, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  }
   // Ist Brack verletzt, sieht man es ihm an: der Erste, den er in diesem Fall begrüßt, sagt etwas dazu.
   const hurt = all.verletzt?.[outcome];
   if (s.wounded && hurt !== undefined && !s.saidLines.has("verletzt|gesehen") && r.feeling !== "madness") {
@@ -1172,6 +1181,7 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const ref = all.verweisGruss;
     if (again === undefined && from !== undefined && ref !== undefined && rng() < REFERRAL_GREETING) {
       const lead = pickLine(ref, rng, s.saidLines, avoid).replaceAll("{Name}", person(s, from).name);
+      s.saidLines.add(`verweis|${action.who}|${from}`);
       const intro = all.einstiege[action.tone ?? "amtlich"].saetze.filter((x) => !s.laterCase || !NEW_HERE.test(x));
       return `${lead} ${pickLine(intro, rng, s.saidLines, avoid)}`;
     }
