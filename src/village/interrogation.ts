@@ -604,7 +604,10 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
 
   // Erst ein Satz, der auf den Vorhalt antwortet und den Namen nennt; sonst klingt die Druckzeile wie
   // aus einem anderen Gespräch („Die Nachtwache hat sich selber Striche gemacht.“, Seb 2026-12-19).
-  const reaktion = !lev.true ? "falsch" : PRESS_REACTION[v.pressureResponse];
+  // Wer bei einer wahren Anschuldigung nur eine kleinere Sünde zugibt (unten), sagt nicht „Dann weißt du’s ja.“,
+  // sondern lenkt ab: sonst las sich das Geheimnis wie das Geständnis der Tat (Seed 3043, Dorcas Blackett).
+  const deflects = lev.true && lev.kind === "accusation" && lev.secretId === undefined && (v.pressureResponse === "break_down" || (v.pressureResponse === "confess" && !isCulprit(s, who))) && v.secrets.some((x) => !s.exposed.has(`${who}#${x.id}`));
+  const reaktion = !lev.true ? "falsch" : deflects && investigatorLines().vorhaltAntwort?.accusation?.ablenken !== undefined ? "ablenken" : PRESS_REACTION[v.pressureResponse];
   const leadPool = investigatorLines().vorhaltAntwort?.[lev.kind]?.[reaktion] ?? investigatorLines().vorhaltAntwort?.accusation?.[reaktion];
   const withLead = (a: Answer) => {
     const line = a.text;

@@ -140,7 +140,7 @@ const LinesSchema = z.strictObject({
       nachFalschemVorhalt: lines.optional(),
     })
     .optional(),
-  vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht"]), lines)).optional(),
+  vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht", "ablenken"]), lines)).optional(),
   einwuerfe: z.record(
     z.enum(REMARK_TONES),
     z.strictObject({
