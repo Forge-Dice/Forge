@@ -1,11 +1,12 @@
 # Weltkarte (Hagsend)
 
 Begehbare Karte für Hagsend: Phaser 3 + Vite, eigene Seite neben dem Fall-Tester (Pages: `/welt/`).
-Fall-Logik, Verhör und Textbank kommen unverändert aus `src/village`; die Karte zeigt Fälle, Spuren und Gespräche.
+Fall-Logik, Verhör und Textbank kommen unverändert aus `src/village`; auf der Karte lässt sich
+ein ganzer Run spielen, vom ersten Fall bis zur Neumondnacht.
 
 - `npm run welt`: lokal starten. `npm run build:welt`: nach `dist/welt` bauen.
-- URL-Parameter: `?zeit=400` (Startzeit in Sekunden, ab 300 ist Nacht), `?debug` (Kollisionen zeigen), `?ohneIntro`.
-- Tasten: E/Leertaste ansprechen, Türen davor nach oben laufen oder antippen, M ganze Karte, N vorspulen.
+- URL-Parameter: der Spielstand (siehe unten), dazu `?debug` (Kollisionen zeigen), `?ohneIntro`.
+- Tasten: E/Leertaste ansprechen, Türen davor nach oben laufen oder antippen, B Notizbuch, M ganze Karte, Esc schließen.
 
 ## Dorfkonzept (`dorf/`)
 
@@ -18,16 +19,25 @@ Fall-Logik, Verhör und Textbank kommen unverändert aus `src/village`; die Kart
 - Jedes Gebäude ist betretbar: `innenraum()` erzeugt den Raum nach Art (Taverne, Kirche, Wache, Werkstatt ...).
 - `tagesplan.js`: Morgen, Tag, Abend, Nacht je Person aus `orte.json` (Haus, Fläche oder draußen im Gebiet).
 - Start-Area: Kutschenhalt vor der Wachstube, dort wartet der Wachtmeister mit dem ersten Fall.
-- `faelle.js`: derselbe Run wie im Fall-Tester (`?seed=`, `?fall=`; ohne Seed wird gewürfelt). Fall-Logik unverändert aus
-  `src/village` (Casting, Spuren); Tatort und jede Spur bekommen einen Ort auf der Karte (Mordfundorte, Wohnhäuser,
-  Taverne, Mühle/Schuldbuch, Kirche/Kirchenbuch, Leichenhalle/Totennacht, Weg zum Tatort). Tote und Verschwundene
-  laufen nicht mehr herum; die Leiche liegt am Tatort. Der Wachtmeister gibt den Fall, mit Link zum Tester.
+- `faelle.js`: legt einen Fall auf die Karte: Tatort, Suchorte der Fall-Logik (`evidence.places`) und Leiche (in der
+  Leichenhalle) bekommen je ein Haus oder eine Kachel.
 - Vite-Plugin `virtual:hagsend`: das Dorfregister wie `src/village/hagsend.ts` es lädt.
-- `gespraech.js`: Ansprechen öffnet ein Gespräch. Wer zum Fall gehört, wird mit der Verhör-Engine des Fall-Testers befragt
-  (dieselben Antworten, Geduld, Nachhaken mit neuen Worten, „Was hältst du von …?“ über bekannte Namen, Druckmittel).
-  Alle anderen grüßen mit einem Satz aus der Textbank, jedes Mal einem anderen. Die Textbank (`content/stimmen`) liegt als
-  `stimmen.json` neben der Seite (Vite-Plugin `stimmen`, ~29 MB, gzip ~4,7 MB) und wird beim ersten Ansprechen geladen.
-- Konsole/Tests: `window.__hagsend` (`ui`, `fall`, `dorf`).
+- Vite-Plugin `dateien`: ersetzt `node:fs` im Bündel, damit `ermittler.ts` seine Zeilen auch im Browser hat.
+- `gespraech.js`: lädt die Textbank (`content/stimmen`, als `stimmen.json` neben der Seite) und gibt Unbeteiligten
+  Grüße, ohne den Spielstand zu verändern.
+- Konsole/Tests: `window.__hagsend` (`welt`, `tafel`, `run`, `dorf`).
+
+## Ein Run auf der Karte
+
+- `sitzung.js`: ein Fall des Runs. Spielstand ist wie im Fall-Tester je Fall eine Liste von Handlungen in der URL
+  (`seed`, `fall`, `l1`–`l5`, `offen`, `rang`, `rivale`), derselbe Link geht in beiden. Jede Handlung läuft durch
+  `deskStep` (`src/village/akte.ts`); jeder Fall wird mit den Folgen der früheren besetzt (`playCase`).
+- Was gerade möglich ist, sagt `src/village/angebot.ts` für Karte und Tester; das Finale kommt aus `finale.ts`.
+  Neue Handlungen also dort anbieten, nicht in `tafel.js` nachbauen.
+- `tafel.js`: Gespräch, Suchort, Markt, Notizbuch, Urteil und Neumondnacht als HTML über der Karte.
+- `speicher.js`: letzter Run der Karte im Browser; Chronik, Rang und Markierungen teilt sie mit dem Tester.
+- Die Uhr des Falls führt. Laufen kostet keine Zeit; Licht und Tagespläne folgen der Fall-Uhr nach jeder Handlung.
+- Wer noch von niemandem genannt wurde, grüßt nur. Tote, Verbannte und Geflohene laufen nicht mehr herum.
 
 ## Was aus Nebelakten stammt
 

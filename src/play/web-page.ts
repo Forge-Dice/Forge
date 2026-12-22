@@ -105,6 +105,7 @@ export function renderStart(): string {
     "Hagsend: Ermittlungen",
     `<header class="masthead">${SIGIL}<p class="kicker">Pfadgänger im Dienst des Kreisrichters</p><h1>Hagsend</h1><p class="place">Ein Moordorf, zweihundert Seelen, fünf Fälle</p><p class="lead">Die Bahn fährt nicht mehr, also bringt dich die Postkutsche, mit kleiner Börse und einem Bestallungsschreiben des Kreisrichters. Aus deiner alten Welt hast du nur Erinnerungen mitgebracht, noch keinen Trank. Jeder Run schneidet fünf Fälle aus demselben Dorf: andere Opfer, andere Täter, dieselben Leute. Was du anrichtest, holt dich ein oder zwei Fälle später ein.</p>
 <form method="post" action="/dorf/neu">${hidden}<p><button type="submit" class="primary big">Neuen Run starten <span aria-hidden="true">→</span></button></p><p class="muted">Du kommst ohne Pfad. Der kommt später.</p></form>
+<p data-welt hidden><a class="button ghost" href="welt/" target="_top">Auf der Karte spielen (auch am Handy)</a></p>
 <form method="post" action="/dorf/neu" class="seed-form">${hidden}<label for="seed">Oder einen bestimmten Seed</label><input id="seed" name="seed" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="z. B. 4711" autocomplete="off"><button type="submit">Diesen Run öffnen</button></form></header>
 <main class="start">
 <div id="meta-panel"><p class="card muted">Lade deinen Stand …</p></div>

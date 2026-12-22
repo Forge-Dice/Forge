@@ -7,16 +7,27 @@ import { TILE, TILE_INDEX, SOLID_KEYS, TEX_SCALE, createTextures, createCharacte
 import { tileIndexFor, pruefeKarte } from './tiles.js';
 import { Lighting, DEPTH } from './Lighting.js';
 import { lichtLage } from './lichtPlan.js';
-import { isNightAt, uhrzeit, DAY_SECONDS } from './clock.js';
+import { isNightAt, DAY_SECONDS } from './clock.js';
 import { TapMove } from './TapMove.js';
 import { Einwohner } from './Einwohner.js';
 import { innenraum } from '../dorf/plan.js';
 import { abschnitt } from '../dorf/tagesplan.js';
 
-export const VIEW_W = 480;
-export const VIEW_H = 270;
+/** Bildausschnitt in Welteinheiten: kurze Seite 270, die lange nach dem Fenster (Handy hochkant oder Bildschirm quer). */
+export const VIEW = { w: 480, h: 270 };
+export function passeAusschnittAn(breite, hoehe) {
+  const lang = Math.round(270 * Math.min(2.2, Math.max(breite, hoehe) / Math.min(breite, hoehe)));
+  const [w, h] = breite >= hoehe ? [lang, 270] : [270, lang];
+  const neu = w !== VIEW.w || h !== VIEW.h;
+  VIEW.w = w;
+  VIEW.h = h;
+  return neu;
+}
 const SPEED = 72;
 const DIRS = ['down', 'left', 'right', 'up'];
+
+/** Tageszeit der Szene aus der Falluhr (Minuten seit Mitternacht vor Tag 1). */
+export const spielzeitAus = (t) => ((((t - 360) % 1440) + 1440) % 1440) / 1440 * DAY_SECONDS;
 
 /** Stunde (0-23) aus der Spielzeit: ein Spieltag (10 Minuten) beginnt um 06:00. */
 export function stundeAus(playTime) {
@@ -27,7 +38,7 @@ export class WeltSzene extends Phaser.Scene {
   constructor() { super('welt'); }
 
   /**
-   * welt: { dorf, plaene, wo, playTime, ui } (bleibt über Szenenwechsel), ort: 'aussen' oder Gebäude-Id,
+   * welt: { dorf, plaene, wo, playTime, zielZeit, fall, markt, ziel, ui } (bleibt über Szenenwechsel), ort: 'aussen' oder Gebäude-Id,
    * spawn: Kachel, an der der Spieler steht.
    */
   init({ welt, ort = 'aussen', spawn }) {
@@ -49,6 +60,7 @@ export class WeltSzene extends Phaser.Scene {
   isNight() { return isNightAt(this.playTime); }
 
   create() {
+    this.welt.szene = this;
     const fehler = pruefeKarte({ rows: this.mapDef.rows });
     if (fehler.length) throw new Error(`Karte ${this.mapDef.id}: ${fehler.slice(0, 5).join('; ')}`);
     createTextures(this);
@@ -59,8 +71,10 @@ export class WeltSzene extends Phaser.Scene {
     this.buildAtmosphere();
     this.buildTueren();
     this.buildFall();
-    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,N,M,SPACE');
-    this.input.keyboard.on('keydown-N', () => { this.welt.playTime += 150; }); // Testhilfe: halbe Phase vorspulen
+    this.wegweiser = this.add.graphics().setScrollFactor(0).setDepth(2600);
+    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,B,M,ESC,SPACE');
+    this.input.keyboard.on('keydown-B', () => this.welt.ui?.buch?.());
+    this.input.keyboard.on('keydown-ESC', () => this.welt.ui?.schliessen?.());
     this.input.keyboard.on('keydown-M', () => this.uebersicht());
     this.input.keyboard.on('keydown-E', () => this.sprechen());
     this.input.keyboard.on('keydown-SPACE', () => this.sprechen());
@@ -100,7 +114,7 @@ export class WeltSzene extends Phaser.Scene {
   }
 
   buildLights() {
-    this.lighting = new Lighting(this, { width: VIEW_W, height: VIEW_H });
+    this.lighting = new Lighting(this, { width: VIEW.w, height: VIEW.h });
     this.forEachTile(['L'], (tx, ty) => {
       const x = tx * TILE + 8;
       const y = ty * TILE + 15;
@@ -134,18 +148,18 @@ export class WeltSzene extends Phaser.Scene {
     this.physics.add.collider(this.player, this.groundLayer);
     this.physics.add.collider(this.player, this.blockers);
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, Math.max(this.mapW, VIEW_W), Math.max(this.mapH, VIEW_H));
-    if (this.mapW < VIEW_W || this.mapH < VIEW_H) cam.centerOn(this.mapW / 2, this.mapH / 2);
+    cam.setBounds(0, 0, Math.max(this.mapW, VIEW.w), Math.max(this.mapH, VIEW.h));
+    if (this.mapW < VIEW.w || this.mapH < VIEW.h) cam.centerOn(this.mapW / 2, this.mapH / 2);
     else cam.startFollow(this.player, true, 0.15, 0.15);
-    if (this.mapW < VIEW_W || this.mapH < VIEW_H) cam.setBounds((this.mapW - VIEW_W) / 2, (this.mapH - VIEW_H) / 2, VIEW_W, VIEW_H);
+    if (this.mapW < VIEW.w || this.mapH < VIEW.h) cam.setBounds((this.mapW - VIEW.w) / 2, (this.mapH - VIEW.h) / 2, VIEW.w, VIEW.h);
     cam.setBackgroundColor('#06070d');
     this.lighting.add({ follow: this.player, offsetX: 0, offsetY: -14, radius: 46, intensity: 0.6, color: 0xffc888, glowAlpha: 0.12, flicker: 0.06 });
   }
 
   buildAtmosphere() {
     const fog = this.innen ? 0 : this.mapDef.ambient?.fog ?? 0.4;
-    this.fogA = this.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'fog_a').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog);
-    this.fogB = this.add.tileSprite(0, 0, VIEW_W, VIEW_H, 'fog_b').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog * 0.6);
+    this.fogA = this.add.tileSprite(0, 0, VIEW.w, VIEW.h, 'fog_a').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog);
+    this.fogB = this.add.tileSprite(0, 0, VIEW.w, VIEW.h, 'fog_b').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog * 0.6);
   }
 
   /** Türen als antippbare Ziele: draußen jede Haustür, drinnen der Ausgang. */
@@ -168,7 +182,7 @@ export class WeltSzene extends Phaser.Scene {
     return p[Math.abs(h) % p.length];
   }
 
-  /** Tatort, Leiche und Spuren des laufenden Falls, soweit sie an diesem Ort liegen. */
+  /** Tatort, Leiche, Suchorte und Markt, soweit sie an diesem Ort liegen. */
   buildFall() {
     const fall = this.welt.fall;
     if (!fall) return;
@@ -187,30 +201,71 @@ export class WeltSzene extends Phaser.Scene {
       this.add.text(x, y - 26, `Tatort: ${t.name}`, { fontFamily: 'Georgia, serif', fontSize: '9px', color: '#ffb0a0', backgroundColor: '#000a', padding: { x: 3, y: 1 } }).setOrigin(0.5).setDepth(2450);
     }
     // Leiche
+    const belegt = new Set();
+    if (tk && this.innen) belegt.add(tk.join());
     for (const l of fall.leiche) {
       if (!hier(l.ort)) continue;
-      const k = l.ort.kachel ?? this.platzDrinnen(`leiche:${l.id}`);
-      const [x, y] = mitte(k);
+      const [x, y] = mitte(this.freierPlatz(`leiche:${l.id}`, belegt));
       createCharacterSheet(this, 'leiche', { coat: '#4a4a52', skin: '#a8a8a0' });
-      const spr = this.add.sprite(x, y + 2, 'leiche', 0).setScale(TEX_SCALE).setAngle(90).setDepth(90).setTint(0xb0b0b0);
-      this.interactables.push({ kind: 'leiche', x, y, reach: 20, active: true, leiche: l, spr });
+      this.add.sprite(x, y + 2, 'leiche', 0).setScale(TEX_SCALE).setAngle(90).setDepth(90).setTint(0xb0b0b0);
+      this.interactables.push({ kind: 'leiche', x, y, reach: 20, active: true, leiche: l });
     }
-    // Spuren: ein schwaches Glitzern, gefundene bleiben matt sichtbar
-    for (const sp of fall.spuren) {
-      if (!hier(sp.ort)) continue;
-      const k = sp.ort.kachel ?? this.platzDrinnen(`spur:${sp.id}`);
-      const [x, y] = mitte(k);
-      const g = this.add.graphics().setDepth(95);
-      const zeichne = (gefunden) => {
-        g.clear();
-        const c = gefunden ? 0x8a9aa8 : 0xfff2c8;
-        g.fillStyle(c, gefunden ? 0.5 : 0.95).fillRect(x - 0.5, y - 4, 1, 8).fillRect(x - 4, y - 0.5, 8, 1);
-        g.fillStyle(c, 0.5).fillRect(x - 1.5, y - 1.5, 3, 3);
-      };
-      zeichne(this.welt.gefunden.has(sp.id));
-      if (!this.welt.gefunden.has(sp.id)) this.tweens.add({ targets: g, alpha: 0.3, duration: 700 + (x % 300), yoyo: true, repeat: -1 });
-      this.interactables.push({ kind: 'spur', x, y, reach: 16, active: true, spur: sp, zeichne, g });
+    // Suchorte: ein Schimmer am Boden, matt, wenn hier schon gesucht wurde. Liegt einer in einem Haus, schimmert die Tür.
+    this.suchPlatz = new Map();
+    const tueren = new Set();
+    for (const o of fall.suchorte) {
+      const gesucht = () => this.welt.gesucht?.(o.id) === true;
+      if (!hier(o.ort)) {
+        if (!this.innen && !gesucht() && !tueren.has(o.ort.haus)) {
+          tueren.add(o.ort.haus);
+          this.schimmer(...mitte(this.dorf.gebaeude.find((g) => g.id === o.ort.haus).tuer), false, 0.6);
+        }
+        continue;
+      }
+      const [x, y] = mitte(o.id === 'tatort' ? tk : o.ort.kachel ?? this.freierPlatz(`ort:${o.id}`, belegt));
+      this.suchPlatz.set(o.id, [x, y]);
+      let bild = this.schimmer(x, y, gesucht());
+      if (o.id !== 'tatort') this.schild(x, y - 16, o.name, '#f0e0b0');
+      const auffrischen = () => { bild.destroy(); bild = this.schimmer(x, y, gesucht()); };
+      this.interactables.push({ kind: 'suchort', x, y, reach: 18, active: true, suchort: o, auffrischen });
     }
+    if (!this.innen && this.welt.markt) this.buildMarkt(mitte(this.welt.markt.kachel));
+  }
+
+  schild(x, y, text, color) {
+    return this.add.text(x, y, text, { fontFamily: 'Georgia, serif', fontSize: '8px', color, backgroundColor: '#000a', padding: { x: 3, y: 1 } }).setOrigin(0.5).setDepth(2450);
+  }
+
+  /** Wie platzDrinnen, aber jeder Platz nur einmal. */
+  freierPlatz(key, belegt) {
+    const p = this.innen.plaetze;
+    const start = p.indexOf(this.platzDrinnen(key));
+    for (let i = 0; i < p.length; i++) {
+      const k = p[(start + i) % p.length];
+      if (belegt.has(k.join())) continue;
+      belegt.add(k.join());
+      return k;
+    }
+    return p[start];
+  }
+
+  schimmer(x, y, matt, groesse = 1) {
+    const g = this.add.graphics({ x, y }).setDepth(2250).setScale(groesse);
+    const c = matt ? 0x8a9aa8 : 0xfff2c8;
+    g.fillStyle(c, matt ? 0.5 : 0.95).fillRect(-0.5, -5, 1, 10).fillRect(-5, -0.5, 10, 1);
+    g.fillStyle(c, 0.5).fillRect(-2, -2, 4, 4);
+    if (!matt) this.tweens.add({ targets: g, alpha: 0.35, duration: 700 + (x % 300), yoyo: true, repeat: -1 });
+    return g;
+  }
+
+  /** Marktstand (Platzhalter: Tisch mit gestreifter Plane). */
+  buildMarkt([x, y]) {
+    const g = this.add.graphics({ x, y }).setDepth(100 + y);
+    g.fillStyle(0x5a4430).fillRect(-14, -8, 28, 10);
+    for (let i = 0; i < 7; i++) g.fillStyle(i % 2 ? 0x8a3a30 : 0xd8c8a0).fillRect(-14 + i * 4, -22, 4, 6);
+    g.fillStyle(0x3a2a20).fillRect(-14, -16, 1.5, 18).fillRect(12.5, -16, 1.5, 18);
+    this.addBlocker(x, y - 3, 28, 8);
+    this.interactables.push({ kind: 'markt', x, y, reach: 26, active: true });
   }
 
   /** Betritt ein Gebäude oder geht hinaus. */
@@ -220,6 +275,65 @@ export class WeltSzene extends Phaser.Scene {
     const spawn = t.ziel === 'aussen' ? this.dorf.gebaeude.find((h) => h.id === this.ort).vor : null;
     this.cameras.main.fadeOut(180, 6, 7, 13);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart({ welt: this.welt, ort: t.ziel, spawn }));
+  }
+
+  /** Baut die Szene mit kurzer Blende neu auf: nach langer Zeit, einem neuen Fall oder um an einen Ort zu springen. */
+  neuAufbauen({ ort = this.ort, spawn = ort === this.ort ? this.kachel() : null } = {}) {
+    this.naechste = { ort, spawn };
+    if (this.wechselt) return;
+    this.wechselt = true;
+    this.cameras.main.fadeOut(260, 6, 7, 13);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.welt.playTime = this.welt.zielZeit;
+      this.scene.restart({ welt: this.welt, ...this.naechste });
+    });
+  }
+
+  kachel() { return [Math.floor(this.player.x / TILE), Math.floor((this.player.y - 3) / TILE)]; }
+
+  /** Nach einer Handlung: Uhr nachziehen, Suchorte auffrischen, wer fort ist, verschwindet. */
+  nachHandlung() {
+    const vor = this.welt.zielZeit - this.welt.playTime;
+    if (vor < 0 || vor > DAY_SECONDS / 6) { this.neuAufbauen(); return; }
+    for (const i of this.interactables) i.auffrischen?.();
+    this.einwohner.aussortieren();
+  }
+
+  /** Punkt in dieser Szene, der zum Ziel des Wegweisers führt: die Person selbst, der Suchort oder die nächste Tür. */
+  zielPunkt(ziel) {
+    const mitte = (k) => [k[0] * TILE + 8, k[1] * TILE + 8];
+    const tuer = (haus) => mitte(haus === this.ort ? this.innen.eingang : this.innen ? this.innen.ausgang : this.dorf.gebaeude.find((g) => g.id === haus).vor);
+    if (ziel.person) {
+      const e = this.einwohner.list.get(ziel.person);
+      if (e?.spr.active) return [e.spr.x, e.spr.y - 14];
+      const ort = this.welt.wo.get(ziel.person);
+      if (!ort) return null;
+      return ort === 'aussen' ? (this.innen ? mitte(this.innen.ausgang) : null) : tuer(ort);
+    }
+    if (ziel.ort.haus) return (ziel.ort.haus === this.ort && this.suchPlatz?.get(ziel.suchort)) || tuer(ziel.ort.haus);
+    return mitte(this.innen ? this.innen.ausgang : ziel.ort.kachel);
+  }
+
+  /** Goldener Pfeil: über dem Ziel, wenn es im Bild ist, sonst am Bildrand in seine Richtung. */
+  zeichneWegweiser(time) {
+    const g = this.wegweiser.clear();
+    const z = this.welt.ziel && !this.uebersichtAn ? this.zielPunkt(this.welt.ziel) : null;
+    if (!z) return;
+    const v = this.cameras.main.worldView;
+    const x = z[0] - v.x;
+    const y = z[1] - v.y;
+    g.fillStyle(0xf0c860, 0.95).lineStyle(1, 0x1a1408, 0.9);
+    const pfeil = (px, py, w) => {
+      const p = [[7, 0], [-4, -5], [-4, 5]].map(([a, b]) => ({ x: px + a * Math.cos(w) - b * Math.sin(w), y: py + a * Math.sin(w) + b * Math.cos(w) }));
+      g.fillPoints(p, true).strokePoints(p, true, true);
+    };
+    const rand = 16;
+    if (x > rand && x < VIEW.w - rand && y > rand && y < VIEW.h - rand) { pfeil(x, y - 16 + Math.sin(time * 0.006) * 2.5, Math.PI / 2); return; }
+    const mx = VIEW.w / 2;
+    const my = VIEW.h / 2;
+    const w = Math.atan2(y - my, x - mx);
+    const k = Math.min((mx - rand) / Math.abs(Math.cos(w) || 1e-6), (my - rand) / Math.abs(Math.sin(w) || 1e-6));
+    pfeil(mx + Math.cos(w) * k, my + Math.sin(w) * k, w);
   }
 
   ortsName() {
@@ -246,10 +360,9 @@ export class WeltSzene extends Phaser.Scene {
       .sort((a, b) => Phaser.Math.Distance.Between(p.x, p.y, a.x, a.y) - Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y))[0];
     if (!it) return;
     if (it.kind === 'tuer') this.wechseln(it.tuer);
-    else if (it.kind === 'spur') {
-      if (!this.welt.gefunden.has(it.spur.id)) { this.welt.gefunden.add(it.spur.id); this.tweens.killTweensOf(it.g); it.g.setAlpha(1); it.zeichne(true); }
-      this.welt.ui?.spur?.(it.spur, this.welt.gefunden.size);
-    } else if (it.kind === 'leiche') this.welt.ui?.leiche?.(it.leiche);
+    else if (it.kind === 'suchort') this.welt.ui?.suchort?.(it.suchort);
+    else if (it.kind === 'markt') this.welt.ui?.markt?.();
+    else if (it.kind === 'leiche') this.welt.ui?.leiche?.(it.leiche);
     else this.welt.ui?.person?.(it.person, this.welt);
   }
 
@@ -274,7 +387,7 @@ export class WeltSzene extends Phaser.Scene {
     for (const l of this.lighting.lights) l.glow.setVisible(false);
     this.fogA.setVisible(false);
     this.fogB.setVisible(false);
-    cam.setZoom(Math.min(VIEW_W / this.mapW, VIEW_H / this.mapH));
+    cam.setZoom(Math.min(VIEW.w / this.mapW, VIEW.h / this.mapH));
     cam.centerOn(this.mapW / 2, this.mapH / 2);
     this.gebietsNamen = Object.values(this.dorf.gebiete).map((g) => {
       const [x0, y0, x1, y1] = g.rect;
@@ -291,7 +404,9 @@ export class WeltSzene extends Phaser.Scene {
   }
 
   update(time, delta) {
-    this.welt.playTime += delta / 1000;
+    // Die Falluhr führt: Laufen kostet keine Zeit, nach einer Handlung zieht das Licht in ein bis zwei Sekunden nach.
+    const rest = this.welt.zielZeit - this.welt.playTime;
+    if (rest > 0) this.welt.playTime = Math.min(this.welt.zielZeit, this.welt.playTime + (delta / 1000) * Math.max(8, rest * 2.5));
     const blocked = this.wechselt || this.uebersichtAn || this.welt.ui?.offen?.();
     const k = this.keys;
     let vx = 0;
@@ -329,6 +444,7 @@ export class WeltSzene extends Phaser.Scene {
     if (ab !== this.abschnitt) { this.abschnitt = ab; this.einwohner.planen(ab, false); }
     this.einwohner.update(delta, this.grid.grid, this.grid.w, this.grid.h, this.player);
 
+    this.zeichneWegweiser(time);
     const cam = this.cameras.main;
     this.fogA.setTilePosition(cam.scrollX * 0.9 + time * 0.006, cam.scrollY * 0.9 + time * 0.002);
     this.fogB.setTilePosition(cam.scrollX * 1.1 - time * 0.004, cam.scrollY * 1.1);
@@ -336,10 +452,7 @@ export class WeltSzene extends Phaser.Scene {
     if (!this.uebersichtAn) this.lighting.update(time);
     if (time > (this.hudZeit ?? 0)) {
       this.hudZeit = time + 250;
-      const da = this.einwohner.list.size;
-      const f = this.welt.fall;
-      const fallText = f ? `  ·  Fall ${f.index} · Spuren ${this.welt.gefunden.size}/${f.spuren.length}` : '';
-      this.welt.ui?.hud?.(`${this.ortsName()}  ·  ${uhrzeit(this.playTime)} (${ab})  ·  ${da} Leute hier${fallText}`);
+      this.welt.ui?.hud?.(this.ortsName(), this.einwohner.list.size);
     }
   }
 }

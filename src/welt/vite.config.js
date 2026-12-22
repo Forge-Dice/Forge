@@ -1,5 +1,6 @@
 // Eigene Vite-Seite für die Weltkarte; Ausgabe nach dist/welt (Pages: /welt/).
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readVillageDir } from '../village/load.ts';
 import { loadBankFiles, BANK_DIR } from '../village/voice/bank-files.ts';
@@ -47,9 +48,32 @@ function stimmenDatei() {
   };
 }
 
+/**
+ * `node:fs` im Browser: src/village/ermittler.ts liest die Zeilen des Ermittlers aus content/stimmen/ermittler/zeilen.json.
+ * Der Text steckt im Bündel; jede andere Datei wäre ein Fehler und meldet sich.
+ */
+function dateien() {
+  const zeilen = new URL('../../content/stimmen/ermittler/zeilen.json', import.meta.url);
+  return {
+    name: 'dateien',
+    enforce: 'pre',
+    resolveId: (id) => (id === 'node:fs' ? '\0virtual:fs' : null),
+    load(id) {
+      if (id !== '\0virtual:fs') return null;
+      this.addWatchFile(fileURLToPath(zeilen));
+      return `const zeilen = ${JSON.stringify(readFileSync(zeilen, 'utf8'))};
+export function readFileSync(datei) {
+  if (/zeilen[^/]*\\.json$/.test(String(datei))) return zeilen;
+  throw new Error('Nicht im Bündel der Weltkarte: ' + datei);
+}
+export function readdirSync(ordner) { throw new Error('Nicht im Bündel der Weltkarte: ' + ordner); }`;
+    },
+  };
+}
+
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   base: './',
-  plugins: [hagsendModul(), stimmenDatei()],
+  plugins: [dateien(), hagsendModul(), stimmenDatei()],
   build: { outDir: fileURLToPath(new URL('../../dist/welt', import.meta.url)), emptyOutDir: true, chunkSizeWarningLimit: 4000 },
 });

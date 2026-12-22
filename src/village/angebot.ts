@@ -150,6 +150,11 @@ export function showOffers(s: InvestigationState, id: string): readonly Offer[] 
     .map((t) => ({ action: { kind: "read", trace: t.id, reader: id }, label: short(t.text, 70) }));
 }
 
+/** Explained traces this person could give a second opinion on. */
+export function secondOffers(s: InvestigationState, id: string): readonly Offer[] {
+  return foundTraces(s).flatMap((t) => (s.readings.has(t.id) ? traceView(s, t).ask.filter((x) => x.reader === id).map((x) => ({ action: x.action, label: short(t.text, 70) })) : []));
+}
+
 /** Traces to offer quietly to the person one is talking to; null when it is not the time for it. */
 export function sellOffers(s: InvestigationState, id: string): readonly Offer[] | null {
   if (s.talkingTo !== id || s.ended !== null) return null;

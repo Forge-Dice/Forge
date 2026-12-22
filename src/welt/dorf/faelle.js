@@ -1,10 +1,9 @@
-// Fälle in der Welt: derselbe Run wie im Fall-Tester (gleicher Seed -> gleiche Fälle), dazu wo Tatort und Spuren
-// auf der Karte liegen. Die Fall-Logik selbst kommt unverändert aus src/village (Casting, Spuren).
-import { KIND_DE } from '../../village/evidence.ts';
+// Fälle in der Welt: wo Tatort, Leiche und Suchorte eines Falls auf der Karte liegen. Die Fall-Logik selbst kommt
+// unverändert aus src/village; gespielt wird ein Run über sitzung.js.
 import { planRun } from '../../village/plan.ts';
 import { hashText } from './plan.js';
 
-/** Die Fälle eines Runs, dieselben wie in generateRun (beide nehmen planRun), nur ohne die Reaktionstexte. */
+/** Die Fälle eines Runs, als wäre nie jemand verurteilt worden: nur für Prüfungen (check:orte, Tests), nicht zum Spielen. */
 export const faelleDesRuns = (start, seed, total = 5, maxHeart = 2) => planRun(start, seed, total, maxHeart).cases;
 
 /**
@@ -26,8 +25,8 @@ export const MORD_ORTE = {
   'keine zwanzig Schritt von der Wachstube': { nahe: 'wachstube', name: 'Nahe der Wachstube' },
 };
 
-/** Feste Orte der Spuren (evidence.ts PlaceId) -> Gebäude. */
-export const SPUR_HAEUSER = { taverne: 'taverne', schuldbuch: 'muehle', kirchenbuch: 'kirche', totennacht: 'leichenhalle' };
+/** Suchorte (evidence.ts PlaceId) mit festem Gebäude. Die Leiche kommt gleich in die Leichenhalle. */
+export const SPUR_HAEUSER = { leiche: 'leichenhalle', taverne: 'taverne', schuldbuch: 'muehle', kirchenbuch: 'kirche', totennacht: 'leichenhalle' };
 
 const BEGEHBAR = '.,pgsP';
 
@@ -47,7 +46,7 @@ function freieKachelNahe(dorf, [x, y], seed) {
 }
 
 /**
- * Legt einen Fall auf die Karte: Tatort (draußen oder in einem Gebäude) und jede Spur an einem Ort.
+ * Legt einen Fall auf die Karte: Tatort (draußen oder in einem Gebäude), jeden Suchort und die Leiche.
  * Ort: { haus } (drinnen, Platz wird in der Szene gewählt) oder { kachel } (draußen).
  */
 export function fallAufKarte(dorf, fall) {
@@ -73,26 +72,22 @@ export function fallAufKarte(dorf, fall) {
   }
   // Der Weg zum Tatort: draußen ein paar Schritte weiter, bei einem Haus vor dessen Tür
   const wegStart = tatort.kachel ?? dorf.gebaeude.find((g) => g.id === tatort.haus).vor;
-  const spuren = evidence.traces.map((t, i) => {
-    let ort;
-    if (t.place === 'tatort' || t.place === 'leiche') ort = tatort.haus ? { haus: tatort.haus } : { kachel: freieKachelNahe(dorf, tatort.kachel, 10 + i) };
-    else if (t.place === 'weg') ort = { kachel: freieKachelNahe(dorf, [wegStart[0] + 5, wegStart[1] + 2], 20 + i) };
-    else if (t.place === 'nachlass' && victims[0]) ort = { haus: hausVon(victims[0]) };
-    else if (SPUR_HAEUSER[t.place]) ort = { haus: SPUR_HAEUSER[t.place] };
-    else if (t.place.startsWith('home:') && byId.has(t.place.slice(5))) ort = { haus: hausVon(byId.get(t.place.slice(5))) };
-    else ort = tatort.haus ? { haus: tatort.haus } : { kachel: freieKachelNahe(dorf, tatort.kachel, 30 + i) };
-    const ortName = ort.haus ? dorf.gebaeude.find((g) => g.id === ort.haus)?.name : tatort.kachel && t.place !== 'weg' ? tatort.name : 'Weg zum Tatort';
-    return {
-      id: t.id, art: KIND_DE[t.kind] ?? t.kind, text: t.text, ort, ortName,
-      deuten: t.readBy.map((id) => byId.get(id)?.name).filter(Boolean), gewicht: t.weight, verfall: t.decayText,
-    };
+  const ortVon = (id) => {
+    if (id === 'weg') return { kachel: freieKachelNahe(dorf, [wegStart[0] + 5, wegStart[1] + 2], 20) };
+    if (id === 'nachlass' && victims[0]) return { haus: hausVon(victims[0]) };
+    if (SPUR_HAEUSER[id]) return { haus: SPUR_HAEUSER[id] };
+    return tatort.haus ? { haus: tatort.haus } : { kachel: tatort.kachel };
+  };
+  const suchorte = evidence.places.map((p) => {
+    const ort = ortVon(p.id);
+    return { id: p.id, name: p.name, ort, ortName: ort.haus ? dorf.gebaeude.find((g) => g.id === ort.haus)?.name : 'draußen' };
   });
-  const leiche = cast.crime === 'murder' ? victims.map((v) => ({ id: v.id, name: v.name, ort: tatort })) : [];
-  const verbrechen = { murder: 'Mord', theft: 'Diebstahl', curse: 'Fluch', disappearance: 'Verschwinden', heartpiece: 'Herzstück' }[cast.crime] ?? cast.crime;
-  return { index: fall.index, verbrechen, bericht: rep.text, tatort, spuren, leiche, bekannt: rep.known.map((id) => byId.get(id)?.name).filter(Boolean) };
+  const leiche = cast.crime === 'murder' ? victims.map((v) => ({ id: v.id, name: v.name, ort: { haus: SPUR_HAEUSER.leiche } })) : [];
+  return { index: fall.index, tatort, suchorte, leiche };
 }
 
-/** Wer nach den Taten bis einschließlich dieses Falls nicht mehr herumläuft (tot oder verschwunden). */
-export function nichtMehrDa(fall) {
-  return new Set(fall.after.villagers.filter((v) => v.status === 'dead' || v.status === 'missing').map((v) => v.id));
+/** Wo morgens der Markt steht. */
+export function marktOrt(dorf) {
+  const f = dorf.flaechen.find((x) => x.id === 'markt') ?? dorf.flaechen.find((x) => x.art === 'platz');
+  return { kachel: freieKachelNahe(dorf, [f.rect[0] + Math.floor(f.rect[2] / 2), f.rect[1] + Math.floor(f.rect[3] / 2)], 3), name: f.name };
 }

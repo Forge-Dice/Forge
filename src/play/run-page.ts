@@ -1,4 +1,4 @@
-import type { Cast } from "../village/casting.ts";
+import { caseTitle } from "../village/lauf.ts";
 import type { Run } from "../village/run.ts";
 import type { Reaction } from "../village/reaction.ts";
 import type { VillageState } from "../village/register.ts";
@@ -8,9 +8,7 @@ import { escape, layout } from "./web-page.ts";
 // Run page of the case tester: five cases carved from the village by one seed, and how every
 // participant reacts in each of them (feeling, stance, generated answers). German only for now.
 
-const CRIME = { murder: "Mord", theft: "Diebstahl", curse: "Fluch", disappearance: "Verschwinden", heartpiece: "Herzstück" } as const;
 const MECHANISM = { ordinary: "Rein menschlich", mixed: "Gemischt menschlich und übernatürlich", supernatural: "Übernatürlich" } as const;
-const HARM = { killed: "getötet", stolen: "gestohlen", desecrated: "geschändet" } as const;
 const ROLE = { culprit: "Täter", victim: "Opfer", involved: "beteiligt" } as const;
 const TEMPER = { soft: "weich", hard: "hart", cold: "kalt", sly: "verschlagen", mad: "wahnhaft" } as const;
 const OCCASION: Readonly<Record<Occasion, string>> = {
@@ -55,13 +53,6 @@ function reactionCard(r: Reaction): string {
 <p class="meta">${ROLE[r.role]} · ${TEMPER[v.temperament]} · ${FEELING_DE[r.feeling]}, dazu ${FEELING_DE[r.secondFeeling]} · Geduld ${r.patience}</p>
 <p class="why">Nähe zum Opfer ${s.victimCloseness}, zum Täter ${s.culpritTie}, eigenes Risiko ${s.ownRisk}${r.why.length === 0 ? "" : `: ${escape(r.why.join("; "))}`}</p>
 ${gm}${r.answers.length === 0 ? `<p class="muted">${r.role === "victim" ? "Spricht nicht mehr." : "Sagt nichts."}</p>` : `<ul class="answers">${answers}</ul>`}</section>`;
-}
-
-/** One line on what happened in a case: "Mord an …" or "… von … gestohlen". */
-export function caseTitle(village: VillageState, cast: Cast): string {
-  const name = (id: string) => village.villagers.find((v) => v.id === id)?.name ?? id;
-  const victims = cast.participants.filter((p) => p.role === "victim").map((p) => name(p.id));
-  return cast.target === null ? `${CRIME[cast.crime]} an ${victims.join(" und ")}` : `${cast.target.heartpiece.name} von ${name(cast.target.owner)} ${HARM[cast.target.harm]}`;
 }
 
 export function renderRun(start: VillageState, run: Run, opts: { next: number; padded: boolean; meta?: string }): string {

@@ -2,37 +2,71 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-  <title>Hagsend – Weltkarte (Engine-Test)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hagsend – Weltkarte</title>
   <style>
     html, body { margin: 0; height: 100%; background: #06070d; color: #e8dcc0; font-family: Georgia, serif; overflow: hidden; }
     #spiel { position: fixed; inset: 0; }
-    #hud { position: fixed; left: 8px; top: 6px; z-index: 5; font: 13px monospace; background: #000a; padding: 3px 7px; border-radius: 3px; }
-    #zurueck { position: fixed; right: 8px; top: 6px; z-index: 5; color: #e8c070; font-size: 13px; }
-    #ortstext { position: fixed; left: 8px; top: 30px; z-index: 5; max-width: min(460px, 80vw); font-size: 13px; line-height: 1.35; background: #000b; padding: 5px 9px; border-radius: 3px; color: #d8ccb0; }
+    #hud { position: fixed; left: 8px; top: 6px; z-index: 5; max-width: calc(100vw - 200px); font-size: 13px; background: #000a; padding: 4px 8px; border-radius: 3px; }
+    #hud:empty { display: none; }
+    #knoepfe { position: fixed; right: 8px; top: 6px; z-index: 5; display: flex; gap: 6px; }
+    #ortstext { position: fixed; left: 8px; top: 52px; z-index: 5; max-width: min(460px, 80vw); font-size: 13px; line-height: 1.35; background: #000b; padding: 5px 9px; border-radius: 3px; color: #d8ccb0; pointer-events: none; }
     #ortstext b { color: #f0d890; }
-    #tafel { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; width: min(560px, 92vw); background: #14121ae8; border: 1px solid #6a5a40; border-radius: 6px; padding: 10px 16px; box-shadow: 0 6px 24px #000a; }
-    #tafel h2 { margin: 4px 0 6px; font-size: 20px; color: #f0d890; }
+    [hidden] { display: none !important; }
+    button, .knopf { font: 15px Georgia, serif; background: #3a3020; color: #f0e0b8; border: 1px solid #7a6440; border-radius: 4px; padding: 8px 12px; cursor: pointer; text-decoration: none; text-align: left; touch-action: manipulation; }
+    button:hover, .knopf:hover { background: #4a3c26; }
+    button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid #f0d890; outline-offset: 2px; }
+    button.leise { background: none; font-size: 13px; padding: 6px 9px; }
+    button.stark { background: #6a4a1c; border-color: #e8c070; }
+    button.scharf { background: #7a2a1e; border-color: #e08060; }
+    #tafel { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6; box-sizing: border-box; width: min(640px, 96vw); max-height: 66vh; max-height: 66dvh; overflow-y: auto; overscroll-behavior: contain; background: #14121af2; border: 1px solid #6a5a40; border-radius: 6px; padding: 10px 16px 14px; box-shadow: 0 6px 24px #000a; font-size: 16px; }
+    #tafel.buch { width: min(820px, 96vw); max-height: 88vh; max-height: 88dvh; }
+    #tafel h2 { margin: 4px 44px 6px 0; font-size: 20px; color: #f0d890; }
+    #tafel h4 { margin: 12px 0 5px; font-size: 14px; color: #d8c08a; }
     #tafel p { margin: 6px 0; line-height: 1.4; }
-    #tafel .klein { font-size: 13px; color: #b8ac90; }
-    #tafel .fall { border-left: 3px solid #a04030; padding-left: 8px; }
+    #tafel ul { margin: 6px 0; padding-left: 20px; line-height: 1.4; }
+    #tafel li { margin: 4px 0; }
     #tafel a { color: #e8c070; }
-    #tafel { max-height: 70vh; overflow-y: auto; }
+    #tafel .klein { font-size: 14px; color: #b8ac90; }
+    #tafel .fall { border-left: 3px solid #a04030; padding-left: 8px; }
+    #tafel .fund { border-left: 3px solid #e8c070; padding: 2px 0 2px 8px; }
+    #tafel .warn { color: #f0a070; }
+    #tafel .zu { position: sticky; float: right; top: 0; z-index: 2; margin: -2px -8px 0 8px; width: 38px; height: 38px; padding: 0; text-align: center; font-size: 22px; line-height: 1; }
+    #tafel nav { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+    #tafel nav button { white-space: nowrap; font-size: 14px; padding: 8px 10px; }
+    #tafel nav button[aria-current] { background: #6a4a1c; border-color: #e8c070; }
+    #tafel summary { cursor: pointer; padding: 7px 0; color: #d8c08a; font-size: 14px; }
+    #tafel .knoepfe { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 8px; }
     #tafel .gespraech { list-style: none; padding: 0; margin: 8px 0; }
-    #tafel .gespraech li { margin: 5px 0; padding: 5px 9px; border-radius: 6px; line-height: 1.4; }
-    #tafel .gespraech .du { background: #2a2a38; color: #c8c0d8; margin-left: 18%; font-size: 14px; }
-    #tafel .gespraech .sie { background: #2c2418; margin-right: 10%; }
-    #tafel .gespraech .sie.eigen { border-left: 3px solid #c99a4b; }
-    #tafel .notiz { display: block; font-size: 12px; color: #d89060; margin-top: 3px; }
-    #tafel .knoepfe { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
-    #tafel button { font: 13px Georgia, serif; background: #3a3020; color: #f0e0b8; border: 1px solid #7a6440; border-radius: 4px; padding: 4px 9px; cursor: pointer; }
-    #tafel button:hover { background: #4a3c26; }
+    #tafel .gespraech li { margin: 6px 0; padding: 6px 10px; border-radius: 6px; line-height: 1.4; }
+    #tafel .gespraech .du { background: #2a2a38; color: #c8c0d8; margin-left: 14%; }
+    #tafel .gespraech .sie { background: #2c2418; margin-right: 8%; }
+    #tafel .gespraech .tat { font-style: italic; color: #c8bc9c; }
+    #tafel .notiz { display: block; font-size: 13px; font-style: normal; color: #d89868; margin-top: 4px; }
+    #tafel .chip { font-size: 12px; padding: 2px 7px; border-radius: 9px; background: #444; color: #fff; }
+    #tafel .chip.st-new { background: #7a5a18; }
+    #tafel .chip.st-open { background: #2f6340; }
+    #tafel .mensch, #tafel .spur { border: 1px solid #4a4030; border-radius: 5px; padding: 8px 11px; margin: 8px 0; background: #1c1820; }
+    #tafel .spur { border-color: #8a6a34; }
+    #tafel .spur.body { border-color: #8a3a30; }
+    #tafel .spur.document { border-color: #6b6440; }
+    #tafel .spur.statement { border-color: #3f6c9a; }
+    #tafel .spur.supernatural { border-color: #6a4aa8; }
+    #tafel .deutung { background: #0004; padding: 5px 8px; border-radius: 4px; font-style: italic; }
+    #tafel .kundig { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin: 6px 0; }
+    #tafel .weg { display: flex; gap: 6px; }
+    #tafel .marken { float: right; display: flex; gap: 4px; margin-left: 8px; }
+    #tafel .marke { width: 32px; height: 32px; padding: 0; text-align: center; background: none; border-style: dashed; }
+    #tafel .marke[aria-pressed=true] { border-style: solid; color: #fff; }
+    #tafel .marke.ja[aria-pressed=true] { background: #2f6d8f; }
+    #tafel .marke.nein[aria-pressed=true] { background: #8a2b1f; }
+    #tafel .marke.frage[aria-pressed=true] { background: #7a4f9a; }
   </style>
 </head>
 <body>
   <div id="hud"></div>
   <div id="ortstext" hidden></div>
-  <a id="zurueck" href="../">← Zum Fall-Tester</a>
+  <div id="knoepfe" hidden><button type="button" id="buch">Notizbuch</button><button type="button" id="karte">Karte</button></div>
   <div id="spiel"></div>
   <div id="tafel" hidden></div>
   <script type="module" src="./main.js"></script>

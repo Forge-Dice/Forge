@@ -1,4 +1,5 @@
 import { replayDesk, type Desk } from "./akte.ts";
+import type { Cast } from "./casting.ts";
 import { runCalendar } from "./clock.ts";
 import { carryOut, encodeInvestigation, FRESH_CARRY, startInvestigation, type Action, type Carry, type InvestigationState } from "./investigation.ts";
 import { runMetaQuery, NO_META, type RunMeta } from "./paths.ts";
@@ -10,6 +11,16 @@ import type { Bank } from "./voice/blocks.ts";
 // Gespielter Lauf: ein Fall eines Runs mit allem, was die früheren Fälle hinterlassen haben. Der
 // Spielstand ist nur die Liste der Handlungen je Fall; hier wird sie nachgespielt. Fall-Tester
 // (web.ts) und Weltkarte (src/welt) benutzen dasselbe, darum geht ein Stand in beiden weiter.
+
+const CRIME = { murder: "Mord", theft: "Diebstahl", curse: "Fluch", disappearance: "Verschwinden", heartpiece: "Herzstück" } as const;
+const HARM = { killed: "getötet", stolen: "gestohlen", desecrated: "geschändet" } as const;
+
+/** One line on what happened in a case: "Mord an …" or "… von … gestohlen". */
+export function caseTitle(village: VillageState, cast: Cast): string {
+  const name = (id: string) => village.villagers.find((v) => v.id === id)?.name ?? id;
+  const victims = cast.participants.filter((p) => p.role === "victim").map((p) => name(p.id));
+  return cast.target === null ? `${CRIME[cast.crime]} an ${victims.join(" und ")}` : `${cast.target.heartpiece.name} von ${name(cast.target.owner)} ${HARM[cast.target.harm]}`;
+}
 
 export type PlayedCase = {
   readonly case: PlannedCase;

@@ -62,7 +62,7 @@ function blattFuer(scene, b) {
 
 export class Einwohner {
   /**
-   * welt: { dorf, plaene: Map(id -> Tagesplan), wo: Map(id -> Ort) } (bleibt über Szenenwechsel erhalten)
+   * welt: { dorf, plaene: Map(id -> Tagesplan), wo: Map(id -> Ort), aktive, imGespraech } (bleibt über Szenenwechsel erhalten)
    * ort: 'aussen' oder Gebäude-Id dieser Szene; tueren: Ort -> Kachel, an der man diesen Ort betritt/verlässt;
    * plaetze: freie Kacheln drinnen.
    */
@@ -140,6 +140,8 @@ export class Einwohner {
     }
     for (const e of this.list.values()) {
       if (!e.spr.active) continue;
+      // Mit wem man redet, der bleibt stehen.
+      if (e.b.id === this.welt.imGespraech) { e.spr.setVelocity(0, 0); e.spr.anims.stop(); continue; }
       if (!e.path.length) {
         if (e.geht) { this.weg(e); continue; }
         // vor Ort schlendern: drinnen und auf Plätzen draußen ab und zu ein paar Schritte
@@ -153,6 +155,12 @@ export class Einwohner {
       }
       this.step(e);
     }
+  }
+
+  /** Wer nicht mehr im Dorf ist (tot, verhaftet, geflohen), verschwindet. */
+  aussortieren() {
+    const da = new Set((this.welt.aktive ?? this.welt.dorf.bewohner).map((b) => b.id));
+    for (const e of [...this.list.values()]) if (!da.has(e.b.id)) this.weg(e);
   }
 
   weg(e) {
