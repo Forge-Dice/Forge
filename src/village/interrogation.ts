@@ -1269,7 +1269,9 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     if (again === undefined && from !== undefined && ref !== undefined && rng() < REFERRAL_GREETING) {
       const lead = pickLine(ref, rng, s.saidLines, avoid).replaceAll("{Name}", person(s, from).name);
       s.saidLines.add(`verweis|${action.who}|${from}`);
-      const intro = all.einstiege[action.tone ?? "amtlich"].saetze.filter((x) => !s.laterCase || !NEW_HERE.test(x));
+      // Kein „X hat mich zu dir geschickt. Der Kreisrichter hat mich hergeschickt …“.
+      const sent = /geschickt/.test(lead);
+      const intro = all.einstiege[action.tone ?? "amtlich"].saetze.filter((x) => (!s.laterCase || !NEW_HERE.test(x)) && !(sent && /geschickt/.test(x)));
       return `${lead} ${pickLine(intro, rng, s.saidLines, avoid)}`;
     }
     // Ab dem zweiten Fall ist Brack nicht mehr „neu in Hagsend“.
@@ -1298,7 +1300,9 @@ function investigatorSays(s: InterrogationState, action: Action): string {
         : heard
           ? ""
           : `${pickLine(g.einleitung, rng, s.saidLines, avoid)} `;
-    return `${bridge === "" ? "" : `${bridge} `}${lead}${rumour} ${pickLine(g.nachfrage, rng, s.saidLines, avoid)}`;
+    // „Über dich reden die Leute. … Und? Lügen die Leute?“: die Nachfrage wiederholt kein Wort der Einleitung.
+    const ask = g.nachfrage.filter((x) => !(/\bLeute\b/.test(lead + rumour) && /\bLeute\b/.test(x)) && !(/\bwahr\b/i.test(lead + rumour) && /\bwahr\b/i.test(x)));
+    return `${bridge === "" ? "" : `${bridge} `}${lead}${rumour} ${pickLine(ask.length > 0 ? ask : g.nachfrage, rng, s.saidLines, avoid)}`;
   }
   const isVictim = s.cast.participants.some((p) => p.id === action.who && p.role === "victim");
   const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name, opfer: isVictim }, again, rng, s.saidLines);
