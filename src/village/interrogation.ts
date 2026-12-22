@@ -824,9 +824,9 @@ function feudLine(s: InterrogationState, who: string, v: Villager, a: Answer, rn
     const leads = investigatorLines().farbe?.fehdeOpfer;
     if (a.occasion === "about_victim" && leads !== undefined && leads.length > 0) {
       const lead = inVoice(pickLine(leads, rng, s.saidLines, namesTrade(v)).replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(t.name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
-      return { ...a, text: `${lead} ${line}`, colour: "feind" };
+      return { ...a, text: pronounsIn(`${lead} ${line}`, person(s, t.id)), colour: "feind" };
     }
-    return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, colour: "feind" };
+    return { ...a, text: pronounsIn(`${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person])} ${line}`, person(s, t.id)), colour: "feind" };
   }
   return undefined;
 }
@@ -847,6 +847,29 @@ const TIE_TONE: Record<"warm" | "cold" | "neutral", readonly string[]> = {
  * what ties them (bonds.said, in the tone of the answer); asked about a dead victim they were tied to,
  * they say it in the past tense (bonds.mourn). Once per pair and case.
  */
+/**
+ * „Frag Abel Ackroyd. Abel Ackroyd hat mir geholfen.“: endet der Satz davor mit dem Namen, beginnt der nächste
+ * mit „Er“/„Sie“ statt mit dem Namen noch einmal.
+ */
+function pronounAfter(before: string, line: string, other: Villager): string {
+  const parts = other.name.split(/\s+/);
+  const forms = [other.name, parts[0]!, parts.at(-1)!].filter((x) => x.length > 2);
+  const ends = forms.some((n) => new RegExp(`\\b${n}[.!]\\s*$`).test(before));
+  if (!ends) return line;
+  for (const n of forms) {
+    const m = line.match(new RegExp(`^${n}\\s+(?=\\p{Ll})`, "u"));
+    if (m !== null) return `${other.sex === "f" ? "Sie" : "Er"} ${line.slice(m[0].length)}`;
+  }
+  return line;
+}
+
+/** pronounAfter for each pair of neighbouring sentences of a line. */
+function pronounsIn(text: string, other: Villager): string {
+  const parts = text.split(/(?<=[.!?])\s+/);
+  for (let i = 1; i < parts.length; i++) parts[i] = pronounAfter(parts[i - 1]!, parts[i]!, other);
+  return parts.join(" ");
+}
+
 function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng: () => number): Answer | undefined {
   if (a.facts === undefined) return undefined;
   let line: string | undefined;
@@ -887,7 +910,8 @@ function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng
   const said = inVoice(line.replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Übers Opfer steht die Bindung für sich: hinter „Ich kannte Clara kaum.“ widerspräche „Clara war meine Schwester.“
   if (a.occasion === "about_victim") return { ...a, text: said, colour: relationOf(v, person(s, other)) };
-  return { ...a, text: `${toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person, a.facts.Zeuge])} ${said}`, colour: relationOf(v, person(s, other)) };
+  const fact = toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person, a.facts.Zeuge]);
+  return { ...a, text: pronounsIn(`${fact} ${said}`, person(s, other)), colour: relationOf(v, person(s, other)) };
 }
 
 /** One of several bonds to the same person (a sister who is also a creditor), so none stays hidden. */
