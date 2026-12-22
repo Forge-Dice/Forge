@@ -56,6 +56,40 @@ describe("Tatnacht", () => {
   });
 });
 
+describe("Besuch in der Tatnacht", () => {
+  const visits = nights.flatMap(({ c, n }) => [...n.stays].filter(([, x]) => x.claim.startsWith("with:")).map(([guest, x]) => {
+    const host = x.claim.slice(5);
+    return { n, guest, host, guilty: c.cast.participants.some((p) => p.id === host && p.role === "culprit"), denied: confirmOf(n, host, guest)?.kind !== "there" };
+  }));
+
+  it("„Ich war bei X“ verrät den Täter nicht, weder bestätigt noch bestritten", () => {
+    for (const denied of [true, false]) {
+      const some = visits.filter((v) => v.denied === denied);
+      expect(some.some((v) => v.guilty)).toBe(true);
+      expect(some.filter((v) => !v.guilty).length / some.length).toBeGreaterThan(0.25);
+    }
+  });
+
+  // Bestritten ist auch: „Bei mir? Der ist mir draußen begegnet.“
+  it("wer Besuch hatte, nennt ihn von sich aus, und wer ihn bestreitet, nicht", () => {
+    for (const v of visits) expect(sawOf(v.n, v.host).some((x) => x.who === v.guest && x.t.kind === "there")).toBe(!v.denied);
+  });
+
+  it("ehrlicher Besuch wird immer bestätigt", () => {
+    const honest = visits.filter((v) => !v.n.stays.get(v.guest)!.lies);
+    expect(honest.length).toBeGreaterThan(3);
+    for (const v of honest) expect(v.denied).toBe(false);
+  });
+
+  it("wer Besuch hatte, sagt nicht, er sei allein gewesen", () => {
+    for (const { c, n } of nights) for (const host of new Set([...n.stays.values()].flatMap((x) => (x.claim.startsWith("with:") ? [x.claim.slice(5)] : [])))) {
+      const s = startInvestigation(c.before, c.cast, bank, {});
+      s.known.add(host);
+      expect(step(s, { kind: "ask", who: host, occasion: "whereabouts" }).text).not.toContain("Allein, falls");
+    }
+  });
+});
+
 describe("Fragen nach der Nacht", () => {
   const play = (i: number) => {
     const c = cases[i]!;

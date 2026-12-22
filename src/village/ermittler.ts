@@ -165,7 +165,7 @@ const LinesSchema = z.strictObject({
    */
   nacht: z.strictObject({
     frage: lines, frageWieder: lines, pruefen: lines, pruefenWieder: lines,
-    dort: lines, beiIhm: lines, draussen: lines, niemandHeim: lines, niemandOrt: lines, vage: lines, ausweichen: lines, nachgeben: lines, schonGesagt: lines,
+    dort: lines, beiIhm: lines, beiMir: lines, draussen: lines, niemandHeim: lines, niemandOrt: lines, vage: lines, ausweichen: lines, nachgeben: lines, schonGesagt: lines,
     ja: lines, jaBei: lines, jaBeiMir: lines, neinDa: lines, neinDraussen: lines, vielleichtDraussen: lines, neinWoanders: lines, neinBeiIhm: lines, neinBeiMir: lines, weissNicht: lines, weissNichtHeim: lines, licht: lines, freund: lines, grund: lines,
     vorhalt: z.strictObject({ da: lines, draussen: lines, woanders: lines, beiMir: lines }),
   }),

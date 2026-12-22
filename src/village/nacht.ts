@@ -12,6 +12,8 @@ import { prng, type VillageState, type Villager } from "./register.ts";
 // - innocent liars were mostly somewhere with others, so a caught lie is not yet the culprit: the same
 //   witness who breaks the lie also clears them of the deed. Some of them were met outside as well,
 //   like the culprit; whom nobody saw indoors stays under suspicion,
+// - some honest people spent the night at a friend's house, and some innocent liars say so of a host who
+//   denies it: when only accomplices were „bei X“, those two words named the culprit in every case,
 // - whoever shields the culprit confirms his story, and whoever frames an enemy claims to have seen him.
 // Deterministic per cast; own random stream.
 
@@ -57,6 +59,9 @@ const AT_HOME = 0.4;
 const LIGHT = { true: 0.5, false: 0.25 };
 /** How often a liar is met outside, by who he is and whether he claims a place or his own house. */
 const MET = { culprit: { home: 0.7, spot: 0.3 }, innocent: { home: 0.6, spot: 0.25 } };
+
+/** How often an honest person who was at home spent the night with another who was, and how often an innocent liar says so of someone who then denies it. */
+const VISIT = { true: 0.6, false: 0.5 };
 
 /** The house someone lives in: „Arzthaus am Markt, Stube hinter der Praxis“ and „…, Kammer am Hintereingang“ are one. */
 const houseOf = (v: Villager): string => v.home.split(",")[0]!.trim();
@@ -139,6 +144,30 @@ function buildNight(village: VillageState, cast: Cast): Night {
     else claims.set(id, falseClaim(id));
   }
 
+  // Besuch in der Nacht, unter Unschuldigen. Eigener Zufallsstrom: die übrigen Aussagen des Falls bleiben, wie sie waren.
+  const chance = prng(cast.seed ^ 0x6b57);
+  const victim = (id: string) => cast.participants.some((p) => p.id === id && p.role === "victim");
+  const hosts = new Set<string>();
+  const hostFor = (id: string): string | undefined => {
+    const free = honest.filter((h) => h !== id && !child(h) && real.get(h) === HOME && !hosts.has(h) && houseOf(get(h)) !== houseOf(get(id)) && closeness(get(id), get(h)) >= 0);
+    const near = free.filter((h) => closeness(get(id), get(h)) > 0);
+    const pool = near.length > 0 ? near : free;
+    return pool[Math.floor(chance() * pool.length)];
+  };
+  for (const id of honest) {
+    if (child(id) || victim(id) || real.get(id) !== HOME || hosts.has(id) || chance() >= VISIT.true) continue;
+    const host = hostFor(id);
+    if (host === undefined) continue;
+    hosts.add(host);
+    real.set(id, `with:${host}`);
+    claims.set(id, { claim: `with:${host}`, witness: host });
+  }
+  for (const id of liars) {
+    if (claims.get(id)!.claim !== HOME || chance() >= VISIT.false) continue;
+    const host = hostFor(id);
+    if (host !== undefined) claims.set(id, { claim: `with:${host}`, witness: host });
+  }
+
   const stays = new Map<string, Stay>();
   for (const p of people) stays.set(p.id, { real: real.get(p.id)!, ...claims.get(p.id)!, lies: !honest.includes(p.id) });
 
@@ -212,6 +241,13 @@ export function contradicts(claim: string, t: Testimony): boolean | null {
   return claim === HOME || claim.startsWith("with:") ? true : null;
 }
 
+/** Who says they spent the night at this person's house, where this person says so too. */
+export function guestsOf(n: Night, who: string): string[] {
+  const s = n.stays.get(who);
+  if (s === undefined || s.claim !== HOME) return [];
+  return [...n.stays].filter(([, o]) => o.claim === `with:${who}` && (s.lies || o.real === o.claim)).map(([id]) => id);
+}
+
 /** Whom this person was with or met, as they tell it when asked „Wen hast du in der Nacht gesehen?“. */
 export function sawOf(n: Night, who: string): { readonly who: string; readonly t: Testimony }[] {
   const s = n.stays.get(who);
@@ -219,6 +255,9 @@ export function sawOf(n: Night, who: string): { readonly who: string; readonly t
   const out: { who: string; t: Testimony }[] = [];
   // „Ich war bei ihm“ sagt er in jedem Fall. Will der andere woanders gewesen sein, haben sie sich nicht abgesprochen, und das fällt auf.
   for (const id of n.shields.get(who) ?? []) if (s.claim === `with:${id}`) out.push({ who: id, t: { kind: "there", place: n.stays.get(id)!.claim === `with:${who}` ? `with:${who}` : HOME } });
+  if (!s.lies && s.real.startsWith("with:")) out.push({ who: s.real.slice(5), t: { kind: "there", place: HOME } });
+  // Wer Besuch hatte, nennt ihn. Der Täter auch, wenn sie sich abgesprochen haben.
+  for (const id of guestsOf(n, who)) out.push({ who: id, t: { kind: "there", place: `with:${who}` } });
   if (!s.lies) for (const [id, o] of n.stays) if (id !== who && s.real !== HOME && o.real === s.real) out.push({ who: id, t: { kind: "there", place: s.real } });
   for (const m of n.met.get(who) ?? []) out.push({ who: m.who, t: { kind: "outside", hour: m.hour } });
   return out;
@@ -232,7 +271,8 @@ export function confirmOf(n: Night, who: string, about: string): Testimony | nul
   const seen = sawOf(n, who).find((x) => x.who === about)?.t;
   if (seen !== undefined) return seen;
   // „X sagt, er war bei dir.“ Der Täter bestätigt das, wenn es zu seiner eigenen Aussage passt.
-  if (o.claim === `with:${who}`) return s.lies && s.claim === HOME ? { kind: "there", place: o.claim } : { kind: "absent", place: o.claim };
+  // Hatten sie sich abgesprochen, steht der Besuch schon in „seen“.
+  if (o.claim === `with:${who}`) return { kind: "absent", place: o.claim };
   // Wer sich an denselben Ort lügt, war nicht dort: mal nickt er vorsichtshalber, mal hat er „auf Gesichter nicht geachtet“.
   if (s.lies && s.claim === o.claim && s.claim !== HOME && [...`${who}${about}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, n.hour) % 5 < 2) return { kind: "there", place: o.claim };
   if (!s.lies && s.real === o.claim && s.real !== HOME) return { kind: "absent", place: o.claim };

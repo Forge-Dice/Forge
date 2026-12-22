@@ -531,7 +531,7 @@ export const exhausted = (s: InvestigationState) => s.t - s.awakeSince > AWAKE_L
 export function placeOpen(s: InvestigationState, p: Place): string | null {
   const echo = s.path === "echo" && p.id === "totennacht";
   if (echo) return p.until !== undefined && s.t >= p.until + (1 + power(s)) * 24 * 60 ? "vorbei" : null;
-  if (s.path !== "schluessel" && p.phases !== undefined && !p.phases.includes(phaseOf(s.t))) return `nur ${p.phases.map((x) => ({ morning: "morgens", day: "tagsüber", evening: "abends", night: "nachts" })[x]).join(" oder ")}`;
+  if (s.path !== "schluessel" && p.phases !== undefined && !p.phases.includes(phaseOf(s.t))) return `nur ${p.phases.map((x) => ({ morning: "morgens (6 bis 12 Uhr)", day: "tagsüber (12 bis 18 Uhr)", evening: "abends (18 bis 22 Uhr)", night: "nachts (22 bis 6 Uhr)" })[x]).join(" oder ")}`;
   if (p.until !== undefined && s.t >= p.until) return "vorbei";
   return null;
 }
