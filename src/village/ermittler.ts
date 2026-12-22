@@ -91,7 +91,8 @@ const LinesSchema = z.strictObject({
       /** Met before, and now the victim of this case. */
       jetztOpfer: lines.optional(),
       einstiege: byTone,
-      antwort: z.strictObject({ gut: lines, egal: lines, schlecht: lines, zu: lines }),
+      /** versoehnt: the talk ended badly last time, and Brack's tone wins the person over now. */
+      antwort: z.strictObject({ gut: lines, egal: lines, schlecht: lines, zu: lines, versoehnt: lines.optional() }),
     })
     .optional(),
   gegenfrageZu: z.partialRecord(z.enum(["whereabouts", "about_victim", "about_person", "own_secret"]), z.strictObject({ ehrlich: lines, selbst: lines.optional() })).optional(),
