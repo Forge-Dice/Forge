@@ -5,14 +5,15 @@ import { generateEvidence } from "./evidence.ts";
 import { oracleHours, playBot } from "./balance.ts";
 import { startInvestigation } from "./investigation.ts";
 
-// npm run probe:schwere -- [Seeds=20] [rival]: plays every case of N runs with the bot and prints how hard they are.
+// npm run probe:schwere -- [Seeds=20] [rival] [ab=erster Seed] [q=Fragen je Person]: plays every case of N runs with the bot and prints how hard they are.
 const n = Number(process.argv[2] ?? 20);
+const from = Number(process.argv.find((a) => a.startsWith("ab="))?.slice(3) ?? 1);
 const withRival = process.argv.includes("rival");
 const questions = Number(process.argv.find((a) => a.startsWith("q="))?.slice(2) ?? 0);
 const bank = defaultBank();
 const village = hagsend();
 const rows: { seed: number; i: number; sus: number; chains: number; oracle: number; end: string; right: boolean; hours: number; deadline: number; rivalH: number; temp: string }[] = [];
-for (let seed = 1; seed <= n; seed++) {
+for (let seed = from; seed < from + n; seed++) {
   const run = generateRun(village, seed, { bank });
   for (const c of run.cases) {
     const e = generateEvidence(c.before, c.cast);

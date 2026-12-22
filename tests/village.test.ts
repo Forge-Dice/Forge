@@ -97,10 +97,10 @@ describe("casting", () => {
     }
   });
 
-  it("uses a supernatural-touched culprit for every non-ordinary case", () => {
+  it("uses a supernatural-touched culprit for every non-ordinary case, in a mixed one also a sect member", () => {
     for (const c of casts.filter((x) => x.mechanism !== "ordinary")) {
       const lead = village.villagers.find((v) => v.id === c.participants.find((p) => p.culpritRole === "direct_actor")!.id)!;
-      expect(lead.supernatural !== "none" || lead.capableOf.includes("curse")).toBe(true);
+      expect(lead.supernatural !== "none" || lead.capableOf.includes("curse") || (c.mechanism === "mixed" && lead.sect !== null)).toBe(true);
     }
   });
 

@@ -1,3 +1,4 @@
+import { SECT_ENEMIES } from "./sects.ts";
 import { prng, type Capability, type Heartpiece, type VillageState, type Villager, type VillagerId } from "./register.ts";
 
 // Besetzung (casting): draws the people of one case from the village register. Deterministic
@@ -12,8 +13,18 @@ export type Crime = (typeof CRIMES)[number];
 export const MECHANISMS = ["ordinary", "mixed", "supernatural"] as const;
 
 /** How often a case has one anchor figure (priest, constable …) among the involved. */
-export const ANCHOR_CHANCE = 0.35;
+export const ANCHOR_CHANCE = 0.25;
 export type Mechanism = (typeof MECHANISMS)[number];
+
+/** Why the culprit did it. "chance" is a victim without any tie, picked by opportunity. */
+export const MOTIVES = ["feud", "silence", "debt", "family", "love", "complicity", "shield", "sect", "faction", "chance"] as const;
+export type Motive = (typeof MOTIVES)[number];
+/** Share of each motive among those that fit; feud and silence have the best stories in the register. */
+const MOTIVE_WEIGHT: Readonly<Record<Motive, number>> = { feud: 1.5, silence: 1.2, debt: 1.2, family: 0.7, love: 1, complicity: 0.8, shield: 1, sect: 0.6, faction: 0.5, chance: 0.3 };
+
+/** What earlier cases of the run already used, so this one looks different. */
+export type Past = { readonly features: readonly string[]; readonly places: readonly string[] };
+
 export type CulpritRole = "direct_actor" | "planner" | "facilitator";
 
 export type LieMotive = "culprit" | "cover" | "frame" | "own_secret";
@@ -38,6 +49,9 @@ export type CastOptions = {
   readonly excludeHeartpieces?: ReadonlySet<string>;
   /** Crimes this case may have; default all. */
   readonly crimes?: readonly Crime[];
+  /** How many cases of the run each person was already in: those come up less often. */
+  readonly seen?: ReadonlyMap<string, number>;
+  readonly past?: Past;
   readonly caseId?: string;
 };
 
@@ -51,6 +65,9 @@ export type Cast = {
   /** A crime that looks like a curse but is a human act (falscher Spuk). */
   readonly fakeHaunting: boolean;
   readonly participants: readonly Participant[];
+  /** Why the culprit did it; the player learns the reason after a right verdict. */
+  readonly motive: { readonly kind: Motive; readonly reason: string };
+  readonly past?: Past;
   /** Pairs that quarrel instead of answering when questioned together. */
   readonly forbiddenPairs: readonly (readonly [VillagerId, VillagerId])[];
   readonly liarShare: number;
@@ -81,7 +98,9 @@ function canCommit(v: Villager, crime: Crime, mechanism: Mechanism, hp?: Heartpi
   const needs = crime === "heartpiece" ? (hp === undefined ? [] : HEARTPIECE_NEEDS[hp.kind]) : NEEDS[crime];
   if (!needs.some((c) => v.capableOf.includes(c))) return false;
   // Behind almost every supernatural act stands a human who used it.
-  if (mechanism !== "ordinary" && !touchesSupernatural(v)) return false;
+  // A mixed one needs no gift of one's own: a sect has its rites and its helpers.
+  if (mechanism === "supernatural" && !touchesSupernatural(v)) return false;
+  if (mechanism === "mixed" && !touchesSupernatural(v) && v.sect === null) return false;
   return true;
 }
 
@@ -117,6 +136,47 @@ function tiesOf(v: Villager, culprits: readonly Villager[], victims: readonly Vi
   return out;
 }
 
+/** Why `a` would do something to `b`, as far as the register knows: every motive that fits, with its reason. */
+export function motivesOf(village: VillageState, a: Villager, b: Villager): { readonly kind: Motive; readonly reason: string }[] {
+  const out: { kind: Motive; reason: string }[] = [];
+  const own = a.feuds.find((f) => f.with === b.id);
+  const theirs = b.feuds.find((f) => f.with === a.id);
+  if (own !== undefined) out.push({ kind: "feud", reason: `${a.name} lag mit ${b.name} im Streit. ${own.cause}` });
+  else if (theirs !== undefined) out.push({ kind: "feud", reason: `${b.name} lag mit ${a.name} im Streit. ${theirs.cause}` });
+  const secret = a.secrets.filter((s) => !s.exposed && s.severity >= 3 && s.knownBy.includes(b.id)).sort((x, y) => y.severity - x.severity)[0];
+  if (secret !== undefined) out.push({ kind: "silence", reason: `${b.name} wusste zu viel über ${a.name}. ${secret.text}` });
+  const bond = (...kinds: readonly string[]) => a.bonds.find((x) => x.to === b.id && kinds.includes(x.kind));
+  const debt = bond("owes", "owed");
+  if (debt !== undefined) out.push({ kind: "debt", reason: `Zwischen ${a.name} und ${b.name} war eine Schuld offen. ${debt.note}` });
+  const family = bond("family");
+  if (family !== undefined) out.push({ kind: "family", reason: `${a.name} und ${b.name} sind eine Familie, und das hat nicht geholfen. ${family.note}` });
+  const love = bond("love", "loyalty");
+  if (love !== undefined) out.push({ kind: "love", reason: `${a.name} und ${b.name} standen sich nah. Nah genug, um enttäuscht zu werden. ${love.note}` });
+  const shared = bond("complicity");
+  if (shared !== undefined) out.push({ kind: "complicity", reason: `${a.name} und ${b.name} hatten eine gemeinsame Sache, und einer von beiden wollte aussteigen. ${shared.note}` });
+  const ward = a.protects.find((p) => p.who !== b.id && b.feuds.some((f) => f.with === p.who));
+  if (ward !== undefined) {
+    const name = village.villagers.find((v) => v.id === ward.who)?.name;
+    if (name !== undefined) out.push({ kind: "shield", reason: `${b.name} hatte es auf ${name} abgesehen, und ${name} steht unter dem Schutz von ${a.name}. ${ward.why}` });
+  }
+  if (a.sect !== null && b.sect !== null && (SECT_ENEMIES[a.sect] ?? []).includes(b.sect)) out.push({ kind: "sect", reason: `${a.name} gehört zu „${sectName(village, a.sect)}“, ${b.name} zu „${sectName(village, b.sect)}“. Die beiden vertragen sich nicht.` });
+  const camp = village.factions.find((f) => f.id === a.faction);
+  if (camp !== undefined && camp.hates === b.faction) out.push({ kind: "faction", reason: `Alter Hass zwischen den Lagern. ${camp.hatesWhy}` });
+  return out;
+}
+const sectName = (village: VillageState, id: string) => village.sects.find((s) => s.id === id)?.name ?? id;
+const CHANCE = (b: Villager) => ({ kind: "chance" as const, reason: `Es hätte jeden treffen können. ${b.name} war nur zur falschen Zeit am falschen Ort.` });
+
+/** How likely each crime is by mechanism: a curse is never ordinary and a theft never purely supernatural. */
+const CRIME_WEIGHT: Readonly<Record<Mechanism, Readonly<Record<Crime, number>>>> = {
+  ordinary: { murder: 1, theft: 1.6, curse: 0, disappearance: 1, heartpiece: 1 },
+  mixed: { murder: 1, theft: 1, curse: 0.8, disappearance: 1, heartpiece: 1 },
+  supernatural: { murder: 0.8, theft: 0, curse: 1.2, disappearance: 0.9, heartpiece: 1 },
+};
+
+/** Weight of someone who was already in earlier cases of the run. */
+const SEEN = [1, 0.5, 0.15] as const;
+
 /** Extra weight for someone who feuds with a person already in the case. */
 export const FEUD_PULL = 1;
 
@@ -133,23 +193,24 @@ export function castCase(village: VillageState, seed: number, opts: CastOptions 
   const mechanism = MECHANISMS[Math.floor(rng() * MECHANISMS.length)]!;
   const crimes = allowed.filter((c) => {
     if (c === "heartpiece") return hearts.some((t) => heartCulprits(mechanism, t).length > 0);
-    return (mechanism === "ordinary" ? c !== "curse" : c !== "theft") && culpritPool.some((v) => canCommit(v, c, mechanism));
+    return CRIME_WEIGHT[mechanism][c] > 0 && culpritPool.some((v) => canCommit(v, c, mechanism));
   });
   if (crimes.length === 0) return { ok: false, reason: `Niemand im Dorf kann eine Tat mit Mechanismus „${mechanism}“ begehen.` };
-  const crime = crimes[Math.floor(rng() * crimes.length)]!;
+  const crime = weighted(rng, crimes.map((c) => [c, CRIME_WEIGHT[mechanism][c]] as const));
+  const fresh = (v: Villager) => SEEN[Math.min(opts.seen?.get(v.id) ?? 0, SEEN.length - 1)]!;
 
   let target: HeartpieceTarget | null = null;
   let lead: Villager;
   if (crime === "heartpiece") {
     const options = hearts.filter((t) => heartCulprits(mechanism, t).length > 0);
-    const t = weighted(rng, options.map((o) => [o, o.h.strength] as const));
+    const t = weighted(rng, options.map((o) => [o, o.h.strength * fresh(o.owner)] as const));
     target = { owner: t.owner.id, heartpiece: t.h, harm: HARM[t.h.kind] };
-    // Täter: wer den Besitzer hasst, zuerst.
-    lead = weighted(rng, heartCulprits(mechanism, t).map((v) => [v, 1 + (hates(v, t.owner) ? 5 : 0) + (v.feuds.length > 0 ? 1 : 0)] as const));
+    // Täter: wer einen Grund hat, zuerst.
+    lead = weighted(rng, heartCulprits(mechanism, t).map((v) => [v, (1 + (motivesOf(village, v, t.owner).some((m) => m.kind !== "faction") ? 20 : 0)) * fresh(v)] as const));
   } else {
-    // Täter: fähig, bevorzugt mit Fehden und Blut an den Händen.
+    // Täter: fähig, mit leichtem Vorzug für Blut an den Händen. Mehr Vorzug gab immer dieselben Täter.
     const capable = culpritPool.filter((v) => canCommit(v, crime, mechanism));
-    lead = weighted(rng, capable.map((v) => [v, 1 + (v.feuds.length > 0 ? 2 : 0) + (v.hasKilled ? 2 : 0)] as const));
+    lead = weighted(rng, capable.map((v) => [v, (1 + (v.hasKilled ? 0.3 : 0)) * fresh(v)] as const));
   }
   const culprits: Villager[] = [lead];
   const roles = new Map<string, CulpritRole>([[lead.id, "direct_actor"]]);
@@ -162,20 +223,28 @@ export function castCase(village: VillageState, seed: number, opts: CastOptions 
     roles.set(a.id, rng() < 0.5 ? "planner" : "facilitator");
   }
 
-  // Opfer: nie Anker, bevorzugt Feinde des Täters und Leute aus verhassten Lagern. Beim Herzstück der Besitzer.
+  // Opfer: nie Anker. Zuerst fällt der Grund, unter allen, die der Täter bei irgendwem hat, dann das
+  // Opfer, zu dem er passt: so sind die Gründe gemischt und kaum ein Opfer ist beliebig. Beim Herzstück der Besitzer.
   const victims: Villager[] = [];
+  let motiveKind: Motive | null = null;
   if (target !== null) {
     victims.push(alive.find((v) => v.id === target!.owner)!);
   } else {
     const victimPool = alive.filter((v) => v.tier !== "anchor" && !culprits.includes(v));
     if (victimPool.length === 0) return { ok: false, reason: "Es gibt kein mögliches Opfer." };
     const victimCount = (crime === "murder" || crime === "disappearance") && victimPool.length > 1 && rng() < 0.2 ? 2 : 1;
-    const factionHates = new Map(village.factions.map((f) => [f.id as string, f.hates as string]));
+    const reasons = new Map(victimPool.map((v) => [v, motivesOf(village, lead, v).map((m) => m.kind)] as const));
     while (victims.length < victimCount) {
       const pool = victimPool.filter((v) => !victims.includes(v));
-      victims.push(weighted(rng, pool.map((v) => [v, 1 + (culprits.some((c) => hates(c, v)) ? 5 : 0) + (factionHates.get(lead.faction) === v.faction ? 2 : 0)] as const)));
+      const kinds = MOTIVES.filter((k) => k === "chance" || pool.some((v) => reasons.get(v)!.includes(k)));
+      const kind = weighted(rng, kinds.map((k) => [k, MOTIVE_WEIGHT[k]] as const));
+      const matching = kind === "chance" ? pool : pool.filter((v) => reasons.get(v)!.includes(kind));
+      if (victims.length === 0) motiveKind = kind;
+      victims.push(weighted(rng, matching.map((v) => [v, fresh(v)] as const)));
     }
   }
+  const fitting = motivesOf(village, lead, victims[0]!);
+  const motive = (motiveKind === null ? (fitting.length > 0 ? weighted(rng, fitting.map((m) => [m, MOTIVE_WEIGHT[m.kind]] as const)) : undefined) : fitting.find((m) => m.kind === motiveKind)) ?? CHANCE(victims[0]!);
 
   // Weitere Beteiligte: 5 bis 9 (Seb 2026-12-18: 3 bis 7 waren zu wenige zum Befragen). Bevorzugt Leute mit Verbindungen.
   const taken = new Set<string>([...culprits, ...victims].map((v) => v.id));
@@ -185,12 +254,13 @@ export function castCase(village: VillageState, seed: number, opts: CastOptions 
   // Höchstens eine Ankerfigur (Pfarrer, Wachtmeister …) und nur in gut einem Drittel der Fälle: sonst
   // stehen in jedem Fall dieselben Leute (Seb 2026-12-18: „immer dieselben Personen beim Fall 1“).
   const anchors = rest.filter((v) => v.tier === "anchor");
-  if (anchors.length > 0 && rng() < ANCHOR_CHANCE) involved.push(anchors[Math.floor(rng() * anchors.length)]!);
+  if (anchors.length > 0 && rng() < ANCHOR_CHANCE) involved.push(weighted(rng, anchors.map((v) => [v, fresh(v)] as const)));
   while (involved.length < wanted) {
-    const pool = rest.filter((v) => !involved.includes(v));
+    const pool = rest.filter((v) => v.tier !== "anchor" && !involved.includes(v));
+    if (pool.length === 0) break;
     // Wer mit einem schon Beteiligten verfeindet ist, kommt eher dazu: dann hat er im Gespräch etwas zu erzählen (Seb 2026-12-19).
     const feudsIn = (v: Villager) => ([...involved, ...culprits, ...victims].some((x) => hates(v, x) || hates(x, v)) ? FEUD_PULL : 0);
-    involved.push(weighted(rng, pool.map((v) => [v, 1 + 3 * tiesOf(v, culprits, victims).length + (victims.some((x) => x.faction === v.faction) ? 1 : 0) + feudsIn(v)] as const)));
+    involved.push(weighted(rng, pool.map((v) => [v, (1 + 3 * tiesOf(v, culprits, victims).length + (victims.some((x) => x.faction === v.faction) ? 1 : 0) + feudsIn(v)) * fresh(v)] as const)));
   }
 
   // Wer lügt warum. Nur der Täter lügt aus dem Grund, den der Spieler sucht.
@@ -234,6 +304,8 @@ export function castCase(village: VillageState, seed: number, opts: CastOptions 
       target,
       fakeHaunting,
       participants,
+      motive,
+      ...(opts.past === undefined ? {} : { past: opts.past }),
       forbiddenPairs,
       liarShare,
       problems,

@@ -1,7 +1,8 @@
+import type { Toll } from "./plan.ts";
 import type { Cast } from "./casting.ts";
 import { at, AWAKE_LIMIT, clockText, DAY as DAY_MIN, MINUTES, newMoonNight, nextHour, phaseOf, START } from "./clock.ts";
 import { generateEvidence, type CaseEvidence, type Place, type PlaceId, type Trace } from "./evidence.ts";
-import { act, decodeActions as decodeVerhoer, encodeActions as encodeVerhoer, metRecords, startInterrogation, type Action as VerhoerAction, type InterrogationState, type Met } from "./interrogation.ts";
+import { act, decodeActions as decodeVerhoer, encodeActions as encodeVerhoer, metRecords, startInterrogation, type Action as VerhoerAction, type InterrogationState, type Met, type PastVerdict } from "./interrogation.ts";
 import { closeness } from "./reaction.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import type { Bank } from "./voice/blocks.ts";
@@ -73,7 +74,11 @@ export type Carry = {
   readonly buyers: readonly string[];
   /** Everyone the investigator talked to in earlier cases (latest talk per person), so a reunion is one. */
   readonly met?: readonly Met[];
+  /** Accusations of earlier cases and their verdicts, so the accused and their people remember. */
+  readonly verdicts?: readonly PastVerdict[];
   readonly dead: readonly string[];
+  /** People who left the village alive: banished, locked up or fled. Like the dead they are in no later case. */
+  readonly gone?: Toll["gone"];
   /** Wrong verdicts not yet surfaced; `wait` is how many cases until the judge's letter (1: the next one). */
   readonly refunds: readonly { readonly name: string; readonly amount: number; readonly wait: number }[];
   /** Lost standing with all factions (0 or negative). */
@@ -96,7 +101,7 @@ export type Reading = { readonly reader: string; readonly text: string; readonly
 
 export type CulpritMove = { readonly t: number; readonly text: string };
 
-export type CaseEnd = { readonly t: number; readonly kind: "fled" | "verdict" | "dropped" | "mob" | "deal" | "murdered" | "rival"; readonly text: string; readonly verdict?: Verdict; /** The rival hanged this innocent person. */ readonly rivalHanged?: string };
+export type CaseEnd = { readonly t: number; readonly kind: "fled" | "verdict" | "dropped" | "mob" | "deal" | "murdered" | "rival"; readonly text: string; readonly verdict?: Verdict; /** The rival hanged this innocent person. */ readonly rivalHanged?: string; /** The rival had the real culprit locked up. */ readonly rivalCaught?: string };
 
 export type InvestigationState = {
   readonly cast: Cast;
@@ -197,7 +202,7 @@ const leadOf = (cast: Cast) => cast.participants.find((p) => p.role === "culprit
 
 export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry; path?: PathId | null; open?: readonly PathId[]; rank?: number; rival?: string | null; plot?: Plot | null } = {}): InvestigationState {
   const evidence = generateEvidence(village, cast);
-  const verhoer = startInterrogation(village, cast, bank, opts.carry?.met !== undefined ? { met: opts.carry.met } : {});
+  const verhoer = startInterrogation(village, cast, bank, { ...(opts.carry?.met !== undefined ? { met: opts.carry.met } : {}), ...(opts.carry?.verdicts !== undefined ? { verdicts: opts.carry.verdicts } : {}), laterCase: opts.carry !== undefined && opts.carry !== FRESH_CARRY });
   const lead = village.villagers.find((v) => v.id === leadOf(cast))!;
   const runDay = opts.runDay ?? 0;
   const moonAge = opts.moonAge ?? 10;
@@ -304,6 +309,7 @@ export const formulasHere = (s: InvestigationState): boolean => s.path === null 
 function wound(s: InvestigationState): boolean {
   if (s.path === "eisen" || s.wounded) return false;
   s.wounded = true;
+  s.verhoer.wounded = true;
   return true;
 }
 
@@ -377,7 +383,8 @@ function applyCarry(s: InvestigationState, c: Carry): void {
   // Rache, die jetzt fällig ist, trifft auch, wenn der Rächer nicht in diesem Fall steckt.
   for (const id of striking) {
     const v = person(s, id);
-    if (s.verhoer.reactions.has(id)) continue;
+    // Wer selbst tot oder fort ist, rächt sich nicht mehr.
+    if (s.verhoer.reactions.has(id) || (v.status !== "alive" && v.status !== "cursed")) continue;
     if ((v.temperament === "hard" || v.temperament === "mad") && !s.wounded) {
       s.carried.push(wound(s) ? `Rache: ${v.name} hat dir aufgelauert. Du bist verletzt.` : `Rache: ${v.name} hat dir aufgelauert. Du hast dich gewehrt, ohne einen Kratzer.`);
     } else s.carried.push(`Rache: ${v.name} erzählt überall, was du getan hast.`), (s.standing -= 1);
@@ -419,6 +426,14 @@ export function carryOut(s: InvestigationState): Carry {
     if (ov !== undefined && ov.convicted && /Galgen/.test(ov.sentence)) dead.add(ov.accused);
     if (ov !== undefined && ov.convicted && ov.right) standing += 1;
   }
+  // Wer verbannt, eingesperrt oder geflohen ist, steckt in keinem späteren Fall mehr.
+  const gone = new Map((s.carry.gone ?? []).map((g) => [g.id, g] as const));
+  for (const x of old === null ? [s] : [s, old]) {
+    const w = x.ended?.verdict;
+    if (w !== undefined && w.convicted && !/Galgen/.test(w.sentence)) gone.set(w.accused, { id: w.accused, status: /Verbannung/.test(w.sentence) ? "banished" : "jailed" });
+    if (x.ended?.kind === "fled") gone.set(leadOf(x.cast), { id: leadOf(x.cast), status: "missing" });
+    if (x.ended?.rivalCaught !== undefined) gone.set(x.ended.rivalCaught, { id: x.ended.rivalCaught, status: "jailed" });
+  }
   const name = (id: string) => person(s, id).name;
   return {
     purse: s.purse,
@@ -431,7 +446,9 @@ export function carryOut(s: InvestigationState): Carry {
     avengers: [...s.pending.avengers, ...[...(v?.avengers ?? []), ...(ov?.avengers ?? [])].map((id) => ({ id, wait: delay(s, id) }))],
     buyers: [...s.buyers],
     met: [...(s.carry.met ?? []).filter((m) => !s.verhoer.log.some((e) => e.who === m.id)), ...metRecords(s.verhoer)],
+    verdicts: [...(s.carry.verdicts ?? []), ...[v, ov].filter((x) => x !== undefined).map((x) => ({ id: x.accused, convicted: x.convicted, hanged: x.convicted && /Galgen/.test(x.sentence) }))],
     dead: [...dead],
+    gone: [...gone.values()].filter((g) => !dead.has(g.id)),
     refunds: [...s.pending.refunds, ...(v !== undefined && v.convicted && !v.right ? [{ name: name(v.accused), amount: Math.round(FEE * 1.5), wait: delay(s, v.accused) }] : [])],
     standing,
     over: s.ended?.kind === "murdered" ? s.ended.text : s.carry.over,
@@ -553,7 +570,7 @@ function rivalEvening(s: InvestigationState, effects: string[]): void {
   const text = right
     ? `${s.rival} war schneller: Er klagt ${v.name} an, und ${v.sex === "f" ? "sie" : "er"} war es. Das Honorar geht an ihn, sein Name steht im Bericht.`
     : `${s.rival} war schneller: Er klagt ${v.name} an, das Gericht folgt ihm, und ${v.name} hängt bei Sonnenaufgang. Unschuldig. Der Täter bleibt im Dorf, und der Kreisrichter liest nur den Namen des Rivalen.`;
-  s.ended = { t: s.t, kind: "rival", text, ...(right ? {} : { rivalHanged: who }) };
+  s.ended = { t: s.t, kind: "rival", text, ...(right ? { rivalCaught: who } : { rivalHanged: who }) };
   s.moves.push({ t: s.t, text: `Der Rivale klagt ${v.name} an (${right ? "richtig" : "falsch"}).` });
   effects.push(text);
 }
@@ -1119,6 +1136,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
         mentionText = mentionLine(s, still.map((x) => x.name).join(" und "), still.length > 1, action.kind === "farewell");
         learn(s, still.map((x) => x.id), effects);
         for (const x of still) s.verhoer.spoken.add(`${action.who}|${x.id}`);
+        for (const x of still) if (!s.verhoer.referred.has(x.id)) s.verhoer.referred.set(x.id, action.who);
       }
     }
     if (isGreeting && first) {
@@ -1131,6 +1149,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
         mentionText = mentionLine(s, mention.map((x) => x.name).join(" und "), mention.length > 1, false);
         learn(s, mention.map((x) => x.id), effects);
         for (const x of mention) s.verhoer.spoken.add(`${met.id}|${x.id}`);
+        for (const x of mention) if (!s.verhoer.referred.has(x.id)) s.verhoer.referred.set(x.id, met.id);
       } else if (mention.length > 0) s.mentionLater.set(met.id, mention.map((x) => x.id));
     }
     // Wen die Antwort nennt, steht danach im Notizbuch.

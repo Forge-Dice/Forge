@@ -311,3 +311,45 @@ describe("Wiedersehen in einem späteren Fall des Laufs", () => {
     expect(reunions).toBeGreaterThan(3);
   });
 });
+
+describe("Urteil aus einem früheren Fall", () => {
+  it("wen Brack angeklagt hat, und wer jemandem nahesteht, den er an den Galgen gebracht hat, sagt das zuerst", async () => {
+    const { startInterrogation, act } = await import("../src/village/interrogation.ts");
+    const u = investigatorLines().urteil!;
+    const c = runs[0]!.run.cases[1]!;
+    const people = c.cast.participants.filter((p) => p.role !== "victim").map((p) => p.id);
+    const accused = people[0]!;
+    let s = startInterrogation(c.before, c.cast, bank, { verdicts: [{ id: accused, convicted: false, hanged: false }] });
+    let e = act(s, { kind: "ask", who: accused, occasion: "greeting", tone: "amtlich" });
+    expect(u.brack.selbst).toContain(e.said);
+    expect(u.antwort.selbst.some((x) => e.text.startsWith(x))).toBe(true);
+    // Jemand mit enger Bindung an einen Gehenkten.
+    const close = c.before.villagers.find((v) => people.includes(v.id) && v.bonds.some((b) => (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3 && !people.includes(b.to)));
+    expect(close).toBeDefined();
+    if (close === undefined) return;
+    const bond = close.bonds.find((b) => (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3 && !people.includes(b.to))!;
+    const name = c.before.villagers.find((v) => v.id === bond.to)!.name.split(" ")[0]!;
+    s = startInterrogation(c.before, c.cast, bank, { verdicts: [{ id: bond.to, convicted: true, hanged: true }] });
+    e = act(s, { kind: "ask", who: close.id, occasion: "greeting", tone: "freundlich" });
+    expect(e.said).toContain(name);
+    expect(u.antwort.galgen.map((x) => x.replaceAll("{Name}", name)).some((x) => e.text.startsWith(x))).toBe(true);
+  });
+});
+
+describe("Spätere Fälle des Laufs", () => {
+  it("ab dem zweiten Fall ist Brack nicht mehr neu in Hagsend", async () => {
+    const { startInterrogation, act } = await import("../src/village/interrogation.ts");
+    for (const { run } of runs) {
+      for (const c of run.cases) {
+        const s = startInterrogation(c.before, c.cast, bank, { laterCase: true });
+        for (const p of c.cast.participants) {
+          if (!s.reactions.has(p.id)) continue;
+          for (const tone of ["freundlich", "amtlich", "locker"] as const) {
+            const e = act(s, { kind: "ask", who: p.id, occasion: "greeting", tone });
+            expect(e.said ?? "").not.toMatch(/neu in Hagsend|noch schlecht aus/);
+          }
+        }
+      }
+    }
+  });
+});

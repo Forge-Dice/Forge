@@ -106,6 +106,14 @@ export type InterrogationState = {
   readonly spoken: Set<string>;
   /** People the investigator already talked to in an earlier case of the run (latest meeting). */
   readonly met: ReadonlyMap<string, Met>;
+  /** Verdicts of earlier cases of the run: whom Brack accused, whether they were convicted and hanged. */
+  readonly verdicts: readonly PastVerdict[];
+  /** The investigator is wounded (set by the investigation); the first person he greets notices it. */
+  wounded: boolean;
+  /** Not the first case of the run: Brack is no longer new in Hagsend. */
+  readonly laterCase: boolean;
+  /** Who first sent the investigator to this person in this case (a mention: „Red mal mit X“). */
+  readonly referred: Map<string, string>;
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -117,13 +125,22 @@ export type InterrogationState = {
  */
 export type Met = { readonly id: string; readonly opfer?: string; readonly wasVictim: boolean; readonly ended: "gut" | "zu" | "vorgehalten"; readonly used: readonly string[] };
 
+/** How often Brack opens with who sent him, when someone did. */
+export const REFERRAL_GREETING = 0.5;
+
+/** Opening lines that only fit the first days in the village. */
+const NEW_HERE = /neu in Hagsend|neu hier|noch schlecht aus|gerade angekommen|erst angekommen/;
+
+/** An accusation of an earlier case of the run and how it ended. */
+export type PastVerdict = { readonly id: string; readonly convicted: boolean; readonly hanged: boolean };
+
 /** Questions the investigator can ask. */
 export const QUESTIONS: readonly Occasion[] = ["whereabouts", "about_victim", "suspicion", "about_person", "own_secret"];
 
 /** Patience cost of an action. */
 export const COST = { ask: 1, press: 1, wrongPress: 3, repeat: 1 } as const;
 
-export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string; met?: readonly Met[] } = {}): InterrogationState {
+export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string; met?: readonly Met[]; verdicts?: readonly PastVerdict[]; laterCase?: boolean } = {}): InterrogationState {
   // Wen Brack schon kennt, der sagt nicht dieselben Sätze wie im letzten Fall („In Wachs krieg ich aus dem Kopf
   // grad noch die Ohren hin.“ zweimal, Lauf-Mitschriften 12-22).
   const met = new Map((opts.met ?? []).filter((m) => cast.participants.some((p) => p.id === m.id)).map((m) => [m.id, m] as const));
@@ -158,6 +175,10 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     saidLines: new Set([...met.values()].flatMap((m) => m.used.filter(told).map((k) => (k.startsWith("said|") ? k.slice(5) : k)))),
     spoken: new Set(),
     met,
+    verdicts: opts.verdicts ?? [],
+    wounded: false,
+    laterCase: opts.laterCase ?? false,
+    referred: new Map(),
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -860,8 +881,27 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   // Wiedersehen: die Person erkennt Brack („Du schon wieder.“), nach einer zugeschlagenen Tür kühl.
   const m = s.met.get(who);
   const w = all.wiedersehen;
-  const pool = m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
-  const lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  const tie = verdictTie(s, who);
+  const pool = tie !== undefined && all.urteil !== undefined ? all.urteil.antwort[tie.kind].map((x) => x.replaceAll("{Name}", tie.name)) : m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
+  let lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  // Hat Brack gesagt, wer ihn schickt, antwortet die Person manchmal darauf, je nachdem, wie sie zu dem steht.
+  const from = s.referred.get(who);
+  const va = all.verweisAntwort;
+  if (from !== undefined && va !== undefined && s.saidLines.has(`verweis|${who}|${from}`) && rng() < 0.6) {
+    const rel = relationOf(v, person(s, from));
+    const other = person(s, from).name.split(/\s+/)[0]!;
+    const replyTo = (WARM.includes(rel) ? va.warm : COLD.includes(rel) ? va.kalt : va.neutral).map((x) => x.replaceAll("{Name}", other));
+    lead = inVoice(pickLine(replyTo, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  }
+  // Ist Brack verletzt, sieht man es ihm an: der Erste, den er in diesem Fall begrüßt, sagt etwas dazu.
+  const hurt = all.verletzt?.[outcome];
+  if (s.wounded && hurt !== undefined && !s.saidLines.has("verletzt|gesehen") && r.feeling !== "madness") {
+    s.saidLines.add("verletzt|gesehen");
+    const seen = inVoice(pickLine(hurt, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+    // Statt der Reaktion auf den Ton: drei Dinge in einer Blase („Dich hat’s erwischt. Ich hol dir ein Tuch. So einen
+    // hab ich lang nicht gehabt. Komm rein.“) waren zu viel; der Satz zur Verletzung zeigt schon, wie der Ton ankam.
+    lead = seen;
+  }
   const left = s.patience.get(who) ?? 0;
   if (outcome === "gut") {
     s.patience.set(who, left + 1);
@@ -971,7 +1011,26 @@ function farewell(s: InterrogationState, who: string): LogEntry {
   const curt = (s.patience.get(who) ?? 0) <= 1;
   const pool = lines === undefined ? ["Ja. Bis dann."] : curt ? lines.knapp : (lines.antwort[r.feeling] ?? lines.knapp);
   s.remarkable.delete(who);
-  return { action, who, text: inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false), effects: [] };
+  const bye = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  // Der Abschied greift das Gespräch auf: wen die Person beschuldigt hat, dass sie ausgewichen ist, ein falscher Vorhalt.
+  const back = curt || lines === undefined ? undefined : farewellBack(s, who, lines, rng);
+  return { action, who, text: back === undefined ? bye : `${bye} ${back}`, effects: [] };
+}
+
+/** How often the goodbye picks up the talk when there is something to pick up. */
+export const FAREWELL_BACK = 0.5;
+
+function farewellBack(s: InterrogationState, who: string, lines: NonNullable<ReturnType<typeof investigatorLines>["abschied"]>, rng: () => number): string | undefined {
+  if (rng() >= FAREWELL_BACK) return undefined;
+  const v = person(s, who);
+  const mine = s.log.filter((e) => e.who === who);
+  const say = (pool: readonly string[] | undefined, name = "") => (pool === undefined || pool.length === 0 ? undefined : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)).replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false));
+  if (mine.some((e) => e.effects.some((f) => f.includes("Druckmittel war falsch")))) return say(lines.nachFalschemVorhalt);
+  const accused = [...mine].reverse().find((e) => e.answer?.occasion === "suspicion" && (e.answer.stance === "truth" || e.answer.stance === "lie") && e.answer.about?.suspect !== undefined)?.answer?.about?.suspect;
+  if (accused !== undefined) return say(lines.nachVerdacht, person(s, accused).name.split(/\s+/)[0]!);
+  const dodges = mine.filter((e) => e.answer !== undefined && ["evade", "refuse", "feign", "deflect"].includes(e.answer.stance ?? "")).length;
+  if (dodges >= 2) return say(lines.nachAusweichen);
+  return undefined;
 }
 
 /**
@@ -1047,6 +1106,23 @@ function sentenceRuns(text: string): string[] {
   return [text, ...parts, ...parts.slice(1).map((x, i) => `${parts[i]} ${x}`)];
 }
 
+/**
+ * How an earlier verdict stands between Brack and this person: they were the accused (acquitted or
+ * convicted), or someone close to them (family, love, loyalty, or whom they protect) was convicted.
+ */
+export function verdictTie(s: InterrogationState, who: string): { readonly kind: "selbst" | "selbstVerurteilt" | "galgen" | "fort"; readonly name: string } | undefined {
+  const own = [...s.verdicts].reverse().find((x) => x.id === who);
+  if (own !== undefined) return { kind: own.convicted ? "selbstVerurteilt" : "selbst", name: "" };
+  const v = person(s, who);
+  for (const x of [...s.verdicts].reverse()) {
+    if (!x.convicted) continue;
+    const close = v.bonds.some((b) => b.to === x.id && (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3) || v.protects.some((p) => p.who === x.id);
+    const other = s.village.villagers.find((y) => y.id === x.id);
+    if (close && other !== undefined) return { kind: x.hanged ? "galgen" : "fort", name: other.name.split(/\s+/)[0]! };
+  }
+  return undefined;
+}
+
 /** What this case leaves for the next one: everyone Brack talked to, with how it ended and what they said. */
 export function metRecords(s: InterrogationState): Met[] {
   const talked = new Set(s.log.map((e) => e.who));
@@ -1095,8 +1171,24 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   }
   if (action.occasion === "greeting") {
     if (s.asked.has(`${action.who}|greeting`)) return "Ich hätte noch eine Frage.";
+    // Nach einem Urteil steht das zwischen beiden, vor jedem Wiedersehen: „Ich weiß, was das Urteil über Kate für dich bedeutet.“
+    const tie = verdictTie(s, action.who);
+    const u = all.urteil;
+    if (tie !== undefined && u !== undefined) return pickLine(u.brack[tie.kind], rng, s.saidLines, avoid).replaceAll("{Name}", tie.name);
     const again = reunionLine(s, action.who, action.tone ?? "amtlich", rng);
-    return again ?? pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines, avoid);
+    // Wen jemand aus dem Fall genannt hat, dem sagt Brack, woher er kommt: so hängt das Gespräch am vorigen.
+    const from = s.referred.get(action.who);
+    const ref = all.verweisGruss;
+    if (again === undefined && from !== undefined && ref !== undefined && rng() < REFERRAL_GREETING) {
+      const lead = pickLine(ref, rng, s.saidLines, avoid).replaceAll("{Name}", person(s, from).name);
+      s.saidLines.add(`verweis|${action.who}|${from}`);
+      const intro = all.einstiege[action.tone ?? "amtlich"].saetze.filter((x) => !s.laterCase || !NEW_HERE.test(x));
+      return `${lead} ${pickLine(intro, rng, s.saidLines, avoid)}`;
+    }
+    // Ab dem zweiten Fall ist Brack nicht mehr „neu in Hagsend“.
+    const intro = all.einstiege[action.tone ?? "amtlich"].saetze;
+    const fresh = s.laterCase ? intro.filter((x) => !NEW_HERE.test(x)) : intro;
+    return again ?? pickLine(fresh.length > 0 ? fresh : intro, rng, s.saidLines, avoid);
   }
   const r = s.reactions.get(action.who);
   const about = action.about;

@@ -1,7 +1,8 @@
 // Gegenprüfung: jeder Ort, den die Fälle nennen, muss es im Dorfkonzept (orte.json) geben, und wer laut Spuren
 // „am Friedhof / am Moor / an der Mühle / am Bahnhof wohnt“, wohnt auf der Karte auch dort (gleiches oder
 // benachbartes Gebiet). Läuft in npm run check:orte und in tests/welt-karte.test.js.
-import { MURDER_PLACES, HOME_AREAS, PLACE_IDS } from '../../village/evidence.ts';
+import { HOME_AREAS, PLACE_IDS } from '../../village/evidence.ts';
+import { MURDER_PLACES } from '../../village/meldung.ts';
 import { ELSEWHERE } from '../../village/reaction.ts';
 import { MORD_ORTE, SPUR_HAEUSER } from './faelle.js';
 

@@ -64,6 +64,23 @@ const LinesSchema = z.strictObject({
    * victim) and a sentence in his tone instead of introducing himself again. `antwort`: the person's reaction
    * by how the tone lands, `zu` after a talk that ended with a shut door or with a grudge.
    */
+  /**
+   * After a verdict in an earlier case: the person Brack accused (`selbst` acquitted, `selbstVerurteilt`) or
+   * someone close to the convicted ({Name}: `galgen` hanged, `fort` locked up or banished). Brack's lead and the
+   * person's first words before the greeting.
+   */
+  /** Brack's first sentence to someone another person sent him to in this case ({Name}: who mentioned them). */
+  verweisGruss: lines.optional(),
+  /** The person's answer when Brack said who sent him, by how they stand to that person ({Name}). */
+  verweisAntwort: z.strictObject({ warm: lines, kalt: lines, neutral: lines }).optional(),
+  /** After Brack was wounded (an ambush), the first person he greets in the case notices it, by how the tone lands. */
+  verletzt: z.strictObject({ gut: lines, egal: lines, schlecht: lines }).optional(),
+  urteil: z
+    .strictObject({
+      brack: z.strictObject({ selbst: lines, selbstVerurteilt: lines, galgen: lines, fort: lines }),
+      antwort: z.strictObject({ selbst: lines, selbstVerurteilt: lines, galgen: lines, fort: lines }),
+    })
+    .optional(),
   wiedersehen: z
     .strictObject({
       bekannt: lines,
@@ -109,7 +126,20 @@ const LinesSchema = z.strictObject({
    * Leaving the talk (Gesprächsnotiz: talks just stopped): Brack's line by register, the person's answer by
    * feeling, `knapp` from someone whose patience is nearly gone.
    */
-  abschied: z.strictObject({ saetze: z.strictObject({ sachlich: lines, sanft: lines, fest: lines, locker: lines }), antwort: z.partialRecord(z.enum(FEELINGS), lines), knapp: lines }).optional(),
+  /**
+   * Farewell. `nachVerdacht` ({Name}: whom the person accused in this talk), `nachAusweichen` (dodged twice or more),
+   * `nachFalschemVorhalt` (Brack pressed them with something wrong): the person's goodbye picks up the talk.
+   */
+  abschied: z
+    .strictObject({
+      saetze: z.strictObject({ sachlich: lines, sanft: lines, fest: lines, locker: lines }),
+      antwort: z.partialRecord(z.enum(FEELINGS), lines),
+      knapp: lines,
+      nachVerdacht: lines.optional(),
+      nachAusweichen: lines.optional(),
+      nachFalschemVorhalt: lines.optional(),
+    })
+    .optional(),
   vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht"]), lines)).optional(),
   einwuerfe: z.record(
     z.enum(REMARK_TONES),

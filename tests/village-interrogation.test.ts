@@ -511,7 +511,8 @@ describe("Wer einen Namen gesagt hat, kennt die Person (Gesprächsnotiz, Widersp
         const named = act(s, { kind: "ask", who, occasion: "suspicion" }).answer?.about?.suspect;
         if (named === undefined || !s.leverage.some((l) => l.kind === "accusation" && l.from === who) || !aboutTargets(s, who).includes(named)) continue;
         const a = act(s, { kind: "ask", who, occasion: "about_person", about: named }).answer;
-        if (a?.toward === undefined) continue;
+        // Ausweichen sagt nichts über die Person: die Regel gilt für Antworten (afterAccusation).
+        if (a?.toward === undefined || (a.stance !== "truth" && a.stance !== "lie")) continue;
         expect(a.toward).not.toBe("warm");
         checked++;
       }

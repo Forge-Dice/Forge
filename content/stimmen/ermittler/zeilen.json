@@ -3875,6 +3875,30 @@
       "Schon recht.",
       "Ja, geh.",
       "Hm."
+    ],
+    "nachVerdacht": [
+      "Und schau dir {Name} genau an.",
+      "Vergiss {Name} nicht, wenn du rumfragst.",
+      "Frag mal, wo {Name} in der Nacht war.",
+      "Ich hab dir gesagt, was ich von {Name} halte. Mach was draus.",
+      "Wenn du zu {Name} gehst, sag nicht, dass du von mir kommst.",
+      "Bei {Name} würd ich anfangen.",
+      "{Name}. Merk dir den Namen."
+    ],
+    "nachAusweichen": [
+      "Mehr kriegst du von mir nicht.",
+      "Und frag nicht noch mal dasselbe.",
+      "Ich hab gesagt, was ich sagen wollte.",
+      "Den Rest musst du dir woanders holen.",
+      "Mehr als das weiß ich nicht. Oder will ich nicht wissen.",
+      "Du hast deine Antworten. Mehr gibt’s nicht."
+    ],
+    "nachFalschemVorhalt": [
+      "Und nächstes Mal komm mit Beweisen.",
+      "Und frag dich mal, wer dir solchen Unsinn erzählt.",
+      "Den Vorwurf vergess ich dir nicht so schnell.",
+      "Beim nächsten Mal glaub nicht gleich jedem.",
+      "Und sag dem, der das über mich erzählt, er soll’s mir ins Gesicht sagen."
     ]
   },
   "gegenfrageZu": {
@@ -4097,6 +4121,107 @@
       "Ich hätte dich lieber aus einem anderen Grund wiedergesehen.",
       "Wir haben schon einmal geredet. Dass es jetzt dich trifft, tut mir leid.",
       "Schon wieder ich, und diesmal geht’s um dich."
+    ]
+  },
+  "urteil": {
+    "brack": {
+      "selbst": [
+        "Ich hab dich angeklagt, und man hat dich freigesprochen. Ich weiß, dass du mir das nachträgst.",
+        "Das letzte Mal stand ich gegen dich vor Gericht. Heute geht’s um was anderes.",
+        "Ich weiß, ich hab dich vor Gericht gebracht. Das Urteil war ein Freispruch.",
+        "Nach der Anklage bin ich der Letzte, den du sehen willst. Ich weiß."
+      ],
+      "selbstVerurteilt": [
+        "Ich weiß, du hast wegen mir gesessen.",
+        "Wir haben uns zuletzt vor Gericht gesehen.",
+        "Nach dem Urteil bin ich der Letzte, den du sehen willst."
+      ],
+      "galgen": [
+        "Ich weiß, was das Urteil über {Name} für dich bedeutet.",
+        "Es tut mir nicht leid, dass ich die Wahrheit gesucht hab. Aber {Name} tut mir leid.",
+        "Ich komm nicht wegen {Name}. Es geht um etwas anderes.",
+        "Ich weiß, dass du mich wegen {Name} hasst."
+      ],
+      "fort": [
+        "Ich weiß, dass {Name} wegen meiner Anklage nicht mehr hier ist.",
+        "Ich komm nicht wegen {Name}. Es geht um etwas anderes.",
+        "Ich weiß, du nimmst mir das Urteil über {Name} übel."
+      ]
+    },
+    "antwort": {
+      "selbst": [
+        "Du hast mich angeklagt. Und jetzt willst du reden?",
+        "Erst zerrst du mich vor Gericht, dann klopfst du an.",
+        "Freigesprochen hat man mich. Vergessen hab ich’s nicht.",
+        "Du traust dich was. Nach der Anklage.",
+        "Ich weiß noch genau, was du mir vorgeworfen hast."
+      ],
+      "selbstVerurteilt": [
+        "Reicht dir das Urteil nicht?",
+        "Du schon wieder. Ich hab meine Strafe gehabt.",
+        "Was willst du noch? Ich hab bezahlt."
+      ],
+      "galgen": [
+        "Du hast {Name} an den Galgen gebracht.",
+        "Wegen dir liegt {Name} unter der Erde.",
+        "{Name} ist tot, und du stehst vor meiner Tür.",
+        "Ich red mit dem Mann, der {Name} hängen ließ? Na gut. Kurz.",
+        "Für {Name} hast du kein Wort übrig gehabt. Für mich wirst du auch keins haben."
+      ],
+      "fort": [
+        "Wegen dir ist {Name} nicht mehr hier.",
+        "Du hast mir {Name} weggenommen.",
+        "Seit deinem Urteil sitz ich allein. {Name} fehlt.",
+        "Ich hab dir das mit {Name} nicht verziehen."
+      ]
+    }
+  },
+  "verletzt": {
+    "gut": [
+      "Du siehst ja übel aus. Setz dich lieber erst mal.",
+      "Dich hat’s aber erwischt. Ich hol dir ein Tuch.",
+      "Um Himmels willen, wer hat dich so zugerichtet? Setz dich.",
+      "Du blutest ja noch. Komm rein, bevor du umfällst."
+    ],
+    "egal": [
+      "Dich hat einer erwischt, hm. Geht mich nichts an.",
+      "Du humpelst. Wird wohl nicht der erste Hieb gewesen sein.",
+      "Hast dir wohl Feinde gemacht. Kommt vor.",
+      "Siehst mitgenommen aus. Na ja."
+    ],
+    "schlecht": [
+      "Dich hat schon einer verdroschen. Ich hätt’s auch gern getan.",
+      "Wer überall rumschnüffelt, holt sich eben Beulen.",
+      "Geschieht dir recht, so wie du aussiehst.",
+      "Einer hat dir schon gezeigt, was man hier von dir hält."
+    ]
+  },
+  "verweisGruss": [
+    "{Name} hat mich zu dir geschickt.",
+    "{Name} meinte, ich soll mit dir reden.",
+    "Dein Name ist bei {Name} gefallen.",
+    "Ich komm gerade von {Name}.",
+    "{Name} sagt, du weißt vielleicht was.",
+    "Bei {Name} hab ich deinen Namen gehört."
+  ],
+  "verweisAntwort": {
+    "warm": [
+      "Wenn {Name} dich schickt, komm rein.",
+      "{Name} schickt dich? Dann hör ich dir zu.",
+      "Auf {Name} geb ich was. Frag.",
+      "Für {Name} nehm ich mir die Zeit."
+    ],
+    "kalt": [
+      "Ausgerechnet {Name} schickt dich? Na, das kann ja was werden.",
+      "Was {Name} über mich erzählt, glaub lieber nicht.",
+      "{Name}? Dann weiß ich ja, woher der Wind weht.",
+      "Wenn {Name} dich schickt, sei auf der Hut."
+    ],
+    "neutral": [
+      "{Name} also. Na gut.",
+      "Hat {Name} das gesagt? Wundert mich.",
+      "So, {Name} hat von mir geredet.",
+      "Schön, dass {Name} an mich denkt. Glaub ich."
     ]
   }
 }
