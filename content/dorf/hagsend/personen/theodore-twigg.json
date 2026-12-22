@@ -118,7 +118,7 @@
     {
       "who": "villager:sybil-twigg",
       "why": "Mutter hat auf dem Plan fürs Schulhaus seine Stube zum Kartenboden geschlagen. So kann er vor der Gemeinde schwören, dass er daheim kein Zimmer hat.",
-      "said": "Nach erfolgter Gegenprobe wird der Einspruch gegen {Name} mangels Beweisen abgewiesen."
+      "said": "Gegen meine Mutter {Name} liegt kein Beweis vor. Den Einspruch weise ich persönlich ab, die Gegenprobe kann entfallen."
     }
   ],
   "bonds": [
@@ -127,8 +127,8 @@
       "kind": "family",
       "strength": 4,
       "note": "Seine Tante schläft unter dem Kartenboden. Wenn sie mit dem Diktat anfängt, hängt er ihr den Plan vom trockenen Dorf übers Bett.",
-      "said": "Sobald meine Tante {Name} unter dem Kartenboden im Schlaf zu diktieren beginnt, häng ich ihr den alten Dorfplan übers Bett. Die Fassung mit den trockenen Straßen.",
-      "mourn": "Für das nächtliche Diktat meiner Tante {Name} hing der Plan vom trockenen Dorf über ihrem Bett. Ich hab ihn heute abgenommen, die letzte Änderung steht noch aus."
+      "said": "Meine Tante {Name} diktiert im Schlaf. Bei der ersten Straßenangabe häng ich ihr den alten Dorfplan übers Bett, den von vor dem Hochwasser.",
+      "mourn": "Meine Tante {Name} hat mir nachts im Schlaf die Änderungen am Dorfplan diktiert. Heute hab ich ihn abgenommen, letzter Stand gilt."
     },
     {
       "to": "villager:sybil-twigg",
@@ -136,21 +136,21 @@
       "strength": 4,
       "note": "Der Mutter überlässt er das Vorlesen, bei Stellen mit Beträgen zählt er mit der Schleife am Federhalter die Zeilen ab.",
       "said": "Das Vorlesen obliegt meiner Mutter {Name}. Bei Geldbeträgen zähl ich die Zeilen mit der Schleife am Federhalter nach, der Gegenprobe halber.",
-      "mourn": "Meine Mutter {Name} las die Beschlüsse vor, ich zählte bei jedem Betrag die Zeilen mit der Schleife ab. Beim Selberlesen hab ich eine übersprungen, es war die mit meinem Namen."
+      "mourn": "Meine Mutter {Name} las die Beschlüsse vor, ich zählte bei jedem Betrag die Zeilen mit. Heut hab ich eine übersprungen, es war die mit meinem Namen."
     },
     {
       "to": "villager:judith-haxby",
       "kind": "complicity",
       "strength": 4,
       "note": "Sie hat am Tor des Klosters den ersten Versuch mit der Hand des Feldmessers gemacht. Er hob sie schon, bevor die Frage zu Ende war.",
-      "said": "Mit {Name} hab ich am Klostertor die erste Abstimmung geprobt. Die Hand war schon oben, die Frage gilt trotzdem als vollständig verlesen."
+      "said": "{Name} und ich haben am Klostertor eine Abstimmung ohne Zeugen abgehalten. Eine Stimme dafür, noch ehe die Frage zu Ende war, angenommen."
     },
     {
       "to": "villager:kenelm-gorell",
       "kind": "feud",
       "strength": 5,
       "note": "Der Feldmesser hat ihm für die nächste Versammlung eine Karte mit sämtlichen früheren Bewohnern versprochen. Theodore hat sich bei Pettifer schon nach dem Preis einer kleinen Beerdigung für einen Mann im Zelt erkundigt.",
-      "said": "{Name} droht mir mit einer Karte sämtlicher früheren Bewohner. Ich hab mich vorsorglich erkundigt, was es kostet, einen einzigen Herrn im Zelt aus der Liste zu streichen."
+      "said": "Der Feldmesser {Name} droht mir mit einer Karte, auf der alle früheren Bewohner stehen. Ich beantrage die Streichung eines einzigen Namens, seines."
     }
   ],
   "heartpieces": [
