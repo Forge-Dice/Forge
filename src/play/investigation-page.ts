@@ -217,7 +217,7 @@ ${(() => {
     if (e === undefined || s.ended !== null || !["wait", "buy", "bribe", "appease", "plot", "path", "scout"].includes(e.action.kind)) return "";
     return `<p class="last">${escape(e.text)}${e.effects.map((f) => `<br><span class="muted">${escape(f)}</span>`).join("")}</p>`;
   })()}
-${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${nextCaseLink()}` : ""}
+${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${nextCaseLink()}${s.night !== null ? `<p><button type="button" class="button" onclick="document.getElementById('neumond').scrollIntoView({block:'start'})">${s.finale === null ? "Zur Neumondnacht" : "Zum Ende des Runs"}</button></p>` : ""}` : ""}
 <p>Börse: <b>${s.purse} Schilling</b>${s.debt > 0 ? ` · Schulden beim Kreisrichter: ${s.debt}` : ""}${[...s.bag].filter(([, n]) => n > 0).length > 0 ? ` · In der Tasche: ${escape([...s.bag].filter(([, n]) => n > 0).map(([g, n]) => `${n}× ${GIFTS.find((x) => x.id === g)?.name ?? g}`).join(", "))}` : ""}</p>
 ${s.bribe !== null && s.ended === null ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="acts">${btn({ kind: "bribe", accept: true }, "Annehmen (der Fall ist dann vorbei)", false)}${btn({ kind: "bribe", accept: false }, "Verbrennen")}</div>` : ""}
 ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><div class="acts">${GIFTS.map((g) => btn({ kind: "buy", gift: g.id }, `${g.name} (${g.price})`)).join("")}</div>` : ""}
@@ -398,14 +398,14 @@ ${s.moves.length > 0 ? `<p>Züge des Täters:</p><ul>${s.moves.map((m) => `<li>$
 
   // Wer gerade angesprochen wurde: die Seite springt zum Gespräch (sonst bleibt sie stehen).
   const lastAct = o.actions.at(-1);
-  const jump = lastAct?.kind === "ask" && lastAct.occasion === "greeting" && s.talkingTo === lastAct.who && s.ended === null ? `p-${lastAct.who.replace("villager:", "")}` : null;
+  const jump = lastAct?.kind === "ask" && lastAct.occasion === "greeting" && s.talkingTo === lastAct.who && s.ended === null ? `p-${lastAct.who.replace("villager:", "")}` : lastAct?.kind === "night" ? "neumond" : null;
   const caseLinks = Array.from({ length: o.cases }, (_, i) => (i + 1 === o.caseIndex ? `<b>Fall ${i + 1}</b>` : `<a href="${href(o, [], i + 1)}">Fall ${i + 1}</a>`)).join(" · ");
   return layout(
     `Ermittlung · Fall ${o.caseIndex} · Run ${o.seed}`,
     `<header class="topbar"><a class="home" href="/"><span aria-hidden="true">←</span> Startseite</a><div class="case-title"><p class="kicker">${o.oldView !== undefined ? `Alte Akte · Run ${o.seed} · Fall ${o.oldView.file.index}, wieder aufgeschlagen in Fall ${o.caseIndex}` : `Ermittlung · Run ${o.seed} · Fall ${o.caseIndex}`} · ${escape(PHASE_DE[phaseOf(s.t)])}</p><h1>${escape(o.title)}</h1></div></header>
 <main class="village ermittlung desk3" data-key="${o.seed}:${o.caseIndex}${o.oldView !== undefined ? ":akte" : ""}"${jump === null ? "" : ` data-jump="${jump}"`}>
 <div class="col col-lage">
-${nightCard}${oldBanner}${fileCard}
+${oldBanner}${fileCard}
 ${head.replace('<section class="card">', `<section class="card"><p class="meta">${caseLinks} · <a href="${href(o, [])}">Von vorn</a></p>`)}
 <section class="card"><h2>Orte</h2><ul class="places">${places}</ul></section>
 ${plotCard}
@@ -417,6 +417,7 @@ ${plotCard}
     .join("")}</ul><p class="muted">Wer ein Mitglied entlarvt, macht sich die Sekte zum Feind und ihre Feinde zu Freunden. Vor einem Mord kommt immer eine Warnung.</p></section>
 </div>
 <div class="col col-talk">
+${nightCard}
 <h2>Notizbuch</h2>
 <p class="legend">${Object.entries(TALK_STATE_DE).map(([k, t]) => `<span class="chip ${k}">${t}</span>`).join("")}</p>
 <p class="legend hint">✓ ✗ ? oben rechts an jeder Karte: deine eigenen Markierungen, nur zum Merken.</p>
