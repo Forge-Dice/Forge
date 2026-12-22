@@ -157,6 +157,13 @@ export function mournedTie(s: InterrogationState, who: string): string | undefin
   return undefined;
 }
 
+/** Brack's greeting and remark lines said in this case, to carry into the next (only whole pool lines). */
+export function brackLines(s: InterrogationState): string[] {
+  const all = investigatorLines();
+  const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze)]);
+  return [...s.saidLines].filter((x) => pools.has(x));
+}
+
 /** An accusation of an earlier case of the run and how it ended. */
 export type PastVerdict = { readonly id: string; readonly convicted: boolean; readonly hanged: boolean };
 
@@ -166,7 +173,7 @@ export const QUESTIONS: readonly Occasion[] = ["whereabouts", "about_victim", "s
 /** Patience cost of an action. */
 export const COST = { ask: 1, press: 1, wrongPress: 3, repeat: 1 } as const;
 
-export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string; met?: readonly Met[]; verdicts?: readonly PastVerdict[]; mourned?: readonly string[]; laterCase?: boolean } = {}): InterrogationState {
+export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string; met?: readonly Met[]; verdicts?: readonly PastVerdict[]; mourned?: readonly string[]; brackSaid?: readonly string[]; laterCase?: boolean } = {}): InterrogationState {
   // Wen Brack schon kennt, der sagt nicht dieselben Sätze wie im letzten Fall („In Wachs krieg ich aus dem Kopf
   // grad noch die Ohren hin.“ zweimal, Lauf-Mitschriften 12-22).
   const met = new Map((opts.met ?? []).filter((m) => cast.participants.some((p) => p.id === m.id)).map((m) => [m.id, m] as const));
@@ -198,7 +205,8 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     pending: new Map(),
     remarkable: new Map(),
     remarkBonus: new Map(),
-    saidLines: new Set([...met.values()].flatMap((m) => m.used.filter(told).map((k) => (k.startsWith("said|") ? k.slice(5) : k)))),
+    // Bracks Einstiege und Einwürfe aus früheren Fällen: dieselben Witze nicht in jedem Fall („weil ich so gern fremde Leute aufhalte“).
+    saidLines: new Set([...(opts.brackSaid ?? []), ...[...met.values()].flatMap((m) => m.used.filter(told).map((k) => (k.startsWith("said|") ? k.slice(5) : k)))]),
     spoken: new Set(),
     met,
     verdicts: opts.verdicts ?? [],
