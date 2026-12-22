@@ -185,11 +185,14 @@ function farewellPools(all: ReturnType<typeof investigatorLines>): string[] {
   return [...Object.values(a.antwort ?? {}).flat(), ...(a.knapp ?? []), ...(a.nachVerdacht ?? []), ...(a.nachAusweichen ?? []), ...(a.nachFalschemVorhalt ?? [])];
 }
 
+/** Lines about the night that would be heard several times in one run. */
+const NIGHT_POOLS = ["frage", "pruefen", "dort", "draussen", "niemandHeim", "vage", "weissNicht", "weissNichtHeim", "grund"] as const;
+
 export function brackLines(s: InterrogationState): string[] {
   const all = investigatorLines();
   // Auch die Ortsfarben („Hab noch Strümpfe gestopft, bis die Kerze aus war.“) und die Farben zu Verdacht und Meinung
   // („Frag mich nicht warum. Mein Bauch sagt’s.“): sonst sagten sie im selben Lauf drei Leute.
-  const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze), ...Object.values(all.farbe?.ort ?? {}).flat(), ...Object.values(all.farbe?.verdacht ?? {}).flat(), ...Object.values(all.farbe?.meinung ?? {}).flat(), ...farewellPools(all)]);
+  const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze), ...Object.values(all.farbe?.ort ?? {}).flat(), ...Object.values(all.farbe?.verdacht ?? {}).flat(), ...Object.values(all.farbe?.meinung ?? {}).flat(), ...farewellPools(all), ...NIGHT_POOLS.flatMap((k) => all.nacht[k])]);
   // Die Hinweissätze („Red mal mit … Da erfährst du vielleicht mehr als bei mir.“) auch: als eigene Schlüssel für den Lauf.
   return [...s.saidLines].flatMap((x) => (pools.has(x) ? [x] : /^(erwaehnung|abschied)\|\d+$/.test(x) ? [`lauf:${x}`] : []));
 }
@@ -725,9 +728,9 @@ function placeText(s: InterrogationState, place: string): string {
   return place.startsWith("with:") ? `bei ${person(s, place.slice(5)).name}` : place;
 }
 
-/** Whose story one can ask this person about: everyone who told Brack where they were, unless it is answered already. */
+/** Whose story one can ask this person about: everyone who told Brack where they were, unless this person has spoken about it already. */
 export function witnessTargets(s: InterrogationState, who: string): string[] {
-  return [...s.placed].filter((id) => id !== who && !s.slain.has(id) && !s.asked.has(`${who}|stimmt|${id}|fertig`));
+  return [...s.placed].filter((id) => id !== who && !s.slain.has(id) && !s.asked.has(`${who}|stimmt|${id}|fertig`) && !s.testimonies.some((x) => x.from === who && x.about === id));
 }
 
 /** One line of the board „Wer war wo?“: what someone claims, and who backs or breaks it. */
@@ -850,6 +853,7 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
     t.kind === "light" ? line(l.licht, { id: about })
     : t.kind === "outside" ? line(against === true ? l.neinDraussen : l.vielleichtDraussen, { id: about, hour: t.hour, ort })
     : t.kind === "absent" ? (claim === `with:${who}` ? line(l.neinBeiMir, { id: about }) : line(l.neinDa, { id: about, ort }))
+    : against === true && stay.claim === `with:${about}` ? line(l.neinBeiIhm, { id: about, ort })
     : against === true ? line(l.neinWoanders, { id: about, ort, dort: placeText(s, t.place) })
     : claim === `with:${who}` ? line(l.jaBeiMir, { id: about })
     : stay.claim === `with:${about}` ? line(l.jaBei, { id: about })
@@ -1606,7 +1610,7 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     // „Hast du ihn da gesehen?“ fragt man nicht, wenn er im eigenen Bett gelegen haben will.
     const pruefen = claim === HOME ? all.nacht.pruefen.filter((l) => !l.includes("da gesehen")) : all.nacht.pruefen;
     return upperStarts(pickLine(again ? all.nacht.pruefenWieder : pruefen, rng, s.saidLines, avoid)
-      .replaceAll("{Name}", x.name).replaceAll("{er}", f ? "sie" : "er").replaceAll("{ihn}", f ? "sie" : "ihn").replaceAll("{Ort}", claim === `with:${action.who}` ? "bei dir" : placeText(s, claim)));
+      .replaceAll("{Name}", x.name).replaceAll("{er}", f ? "sie" : "er").replaceAll("{Er}", f ? "Sie" : "Er").replaceAll("{ihn}", f ? "sie" : "ihn").replaceAll("{Ort}", claim === `with:${action.who}` ? "bei dir" : placeText(s, claim)));
   }
   if (action.kind === "remark") {
     const said = all.einwuerfe[action.tone].saetze;

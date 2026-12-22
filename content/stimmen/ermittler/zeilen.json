@@ -4454,15 +4454,25 @@
   "nacht": {
     "frage": [
       "Wen hast du in der Nacht gesehen?",
-      "Ist dir in der Nacht jemand begegnet?",
-      "Wer war in der Nacht noch unterwegs? Hast du wen gesehen?",
-      "Denk an die Nacht. Hast du jemanden gesehen?",
-      "Hast du in der Nacht jemanden gehört oder gesehen?",
-      "War in der Nacht jemand bei dir oder in deiner Nähe?",
-      "Wem bist du in der Nacht über den Weg gelaufen?",
+      "Denk an die Nacht. Wen hast du gesehen?",
+      "Hast du in der Nacht jemanden gesehen?",
       "Gibt’s jemanden, den du in der Nacht gesehen hast?",
       "Nur die Namen: Wen hast du in der Nacht gesehen?",
-      "Wer war da, wo du warst?"
+      "Wen hast du gesehen, drinnen oder draußen?",
+      "Wer war in der Nacht noch unterwegs? Hast du wen gesehen?",
+      "Wen könnte ich noch nach der Nacht fragen? Hast du wen gesehen?",
+      "Hast du irgendwen gesehen, bevor es hell wurde?",
+      "Wen hast du in der Nacht gesehen? Mir reicht ein Vorname.",
+      "Sag mir, wen du in der Nacht gesehen hast. Auch wenn’s nichts bedeutet.",
+      "Einer sieht immer was. Wen hast du in der Nacht gesehen?",
+      "Mir geht’s um jeden, der nachts auf den Beinen war. Wen hast du gesehen?",
+      "Hast du in der Nacht wen gesehen, den ich fragen sollte?",
+      "Überleg in Ruhe: Wen hast du in der Nacht gesehen?",
+      "Ich sammel Namen für diese Nacht. Wen hast du gesehen?",
+      "Hast du in der Nacht ein Gesicht gesehen, das du kennst?",
+      "Wen hast du gesehen, als es passiert sein muss?",
+      "Und wen hast du in dieser Nacht gesehen?",
+      "Hast du nachts noch jemanden gesehen? Egal, wo."
     ],
     "frageWieder": [
       "Noch einmal: Wen hast du in der Nacht gesehen?",
@@ -4477,7 +4487,18 @@
       "Mir hat {Name} gesagt, {er} war {Ort}. Was sagst du dazu?",
       "Eine Sache prüf ich nach: War {Name} wirklich {Ort}?",
       "{Name} sagt, {er} war {Ort}. Hast du {ihn} da gesehen?",
-      "Glaubst du {Name}, dass {er} {Ort} war?"
+      "Glaubst du {Name}, dass {er} {Ort} war?",
+      "{Name} hat mir gesagt, {er} war {Ort}. Kann das sein?",
+      "Noch was. {Name} will {Ort} gewesen sein. Weißt du es anders?",
+      "Bei mir steht: {Name} war {Ort}. Stimmt das so?",
+      "{Name} war {Ort}, sagt {er}. Hast du was anderes gesehen?",
+      "Kannst du mir sagen, ob {Name} {Ort} war?",
+      "Ich hab da eine Aussage. {Name} war {Ort}. Passt das zu dem, was du weißt?",
+      "War {Name} in der Nacht {Ort}? {Er} sagt ja.",
+      "Es geht um {Name}. {Er} will {Ort} gewesen sein. Was weißt du?",
+      "Einmal zu {Name}. War {er} {Ort}, wie {er} sagt?",
+      "{Name} schwört, {er} war {Ort}. Schwörst du mit?",
+      "Hilf mir bei {Name}. {Er} sagt, {er} war {Ort}."
     ],
     "pruefenWieder": [
       "Noch einmal wegen {Name}: War {er} {Ort} oder nicht?",
@@ -4492,7 +4513,12 @@
       "{Namen}. {Ort}, da war ich nämlich selber.",
       "Gesehen hab ich {Namen}. Das war {Ort}.",
       "Ich war {Ort} nicht allein. {Namen} {war} auch dort.",
-      "{Ort} {war} auch {Namen}. Mehr hab ich nicht gezählt."
+      "{Ort} {war} auch {Namen}. Mehr hab ich nicht gezählt.",
+      "Gesehen hab ich {Namen}, und zwar {Ort}.",
+      "{Ort} hab ich {Namen} getroffen.",
+      "Ich war {Ort}. Von dort kann ich dir {Namen} nennen.",
+      "Da kann ich dir helfen. {Namen} {war} {Ort}, genau wie ich.",
+      "{Ort} {war} {Namen}. Das weiß ich, weil ich da war."
     ],
     "beiIhm": [
       "Nur {Name}. Ich war ja bei {ihm}.",
@@ -4508,15 +4534,25 @@
       "{Name} war gegen {Zeit} noch draußen. Ich hab {ihn} am Gang erkannt.",
       "Da war {Name}, gegen {Zeit}, allein auf der Gasse.",
       "Einmal ging draußen wer, und das war {Name}. Gegen {Zeit}, ungefähr.",
-      "{Name} hab ich gesehen. Draußen, gegen {Zeit}, und eilig hatte {er} es auch."
+      "{Name} hab ich gesehen. Draußen, gegen {Zeit}, und eilig hatte {er} es auch.",
+      "Gegen {Zeit} lief mir {Name} über den Weg, draußen.",
+      "{Name}. Draußen, gegen {Zeit}. Wohin {er} wollte, weiß ich nicht.",
+      "Gegen {Zeit} ist {Name} auf der Gasse an mir vorbei.",
+      "Ich hab {Name} draußen gesehen. Das muss gegen {Zeit} gewesen sein."
     ],
     "niemandHeim": [
       "Keinen. Ich war {Ort}, und die Läden waren zu.",
       "Niemanden. Ich war {Ort}.",
       "Ich war {Ort}. Da kommt nachts keiner vorbei.",
       "Keinen Menschen. Ich hab {Ort} auch nicht aus dem Fenster geschaut.",
-      "Nein. Ich war {Ort} und hab nichts gehört.",
-      "Ich war {Ort}, da seh ich höchstens meine eigenen Wände."
+      "Keinen. Ich war {Ort} und hab auch nichts gehört.",
+      "Ich war {Ort}, da seh ich höchstens meine eigenen Wände.",
+      "Niemanden. Ich war {Ort} und hab geschlafen.",
+      "Gar keinen. Wer {Ort} bleibt, sieht nichts und hört wenig.",
+      "Niemanden, tut mir leid. Ich war {Ort}.",
+      "Da kann ich dir keinen nennen. Ich war {Ort}.",
+      "Keine Seele. Ich war {Ort}, von abends bis früh.",
+      "Ich war {Ort}. Wenn draußen einer ging, hab ich’s verpasst."
     ],
     "niemandOrt": [
       "Keinen. Ich war {Ort}, aber sonst hab ich da niemanden gesehen.",
@@ -4529,7 +4565,12 @@
       "Ich schau nicht, wer wo sitzt.",
       "Keine Ahnung. Es war dunkel, und ich hatte zu tun.",
       "Wen man eben so sieht. Ich hab mir keinen gemerkt.",
-      "Ich hab mich um meine Sachen gekümmert. Wer noch da war, weiß ich nicht mehr."
+      "Ich hab mich um meine Sachen gekümmert. Wer noch da war, weiß ich nicht mehr.",
+      "Den einen oder anderen. Frag mich nicht, wen.",
+      "Kann ich dir nicht mehr sagen. Ich war mit dem Kopf woanders.",
+      "Irgendwer ist immer da. Ich hab nicht aufgepasst.",
+      "Ein paar Leute. Ich hab keinem ins Gesicht geschaut.",
+      "Weiß ich nicht mehr. Ich hab nicht mitgezählt."
     ],
     "ausweichen": [
       "Ich will keinen hineinreiten.",
@@ -4602,12 +4643,27 @@
       "Weiß ich nicht. Ich war selber {Ort}.",
       "Da kann ich nichts zu sagen. Ich war {Ort}.",
       "Ich war {Ort}. Wo {Name} war, musst du jemand anderen fragen.",
-      "Kann sein, kann nicht sein. Ich war {Ort}."
+      "Kann sein, kann nicht sein. Ich war {Ort}.",
+      "Dazu kann ich nichts sagen. Ich war {Ort}.",
+      "{Name}? Nicht gesehen. Aber ich war ja {Ort}.",
+      "Das musst du wen fragen, der dabei war. Ich war {Ort}.",
+      "Woher soll ich das wissen? Ich war {Ort}.",
+      "Ich war {Ort}. Von {Name} weiß ich da nichts.",
+      "Mag stimmen. Ich war {Ort} und hab {ihn} nicht gesehen.",
+      "Ich sag nichts, was ich nicht gesehen hab. Ich war {Ort}.",
+      "Das kann ich dir weder bestätigen noch bestreiten. Ich war {Ort}.",
+      "Bei {Name} bin ich überfragt. Ich war {Ort}."
     ],
     "weissNichtHeim": [
       "Wer kann schon sagen, ob ein anderer daheim war? Ich nicht.",
       "Ob {Name} wirklich da war, hab ich nicht gesehen.",
-      "Das weiß nur {Name} selbst. Ich war nicht dabei."
+      "Das weiß nur {Name} selbst. Ich war nicht dabei.",
+      "Ich seh {Name} nicht durch die Wand. Kann schon sein.",
+      "Wenn {er} das sagt. Gesehen hab ich {ihn} nicht.",
+      "Das glaub ich, bis mir einer was anderes erzählt. Gesehen hab ich nichts.",
+      "Bei {ihm} an der Tür war ich nicht. Also weiß ich’s nicht.",
+      "{Name} daheim? Möglich. Beschwören tu ich’s nicht.",
+      "Dafür müsst ich bei {ihm} gewesen sein. War ich nicht."
     ],
     "licht": [
       "Gesehen hab ich {ihn} nicht. Aber bei {ihm} hat Licht gebrannt.",
@@ -4627,7 +4683,9 @@
       "{Er} war in der Nacht draußen, gegen {Zeit}. Ich hab {ihn} gesehen.",
       "Ich hab {ihn} nachts draußen gesehen, gegen {Zeit}.",
       "Gegen {Zeit} ging {er} draußen vorbei. Was macht man da um die Zeit?",
-      "Wer gegen {Zeit} draußen herumläuft, hat was vor. {Er} lief."
+      "Gegen {Zeit} war {er} noch draußen. Um die Zeit hat da keiner was verloren.",
+      "{Er} war gegen {Zeit} auf der Gasse. Mir kam das gleich komisch vor.",
+      "Weil ich {ihn} gegen {Zeit} draußen gesehen hab. Darum."
     ],
     "vorhalt": {
       "da": [
@@ -4646,6 +4704,11 @@
       "beiMir": [
         "Du sagst, du warst bei {Zeuge}. {Zeuge} sagt, das stimmt nicht."
       ]
-    }
+    },
+    "neinBeiIhm": [
+      "Nein. {Name} war daheim, und ich war bei {ihm}.",
+      "{Ort}? {Er} war doch mit mir daheim.",
+      "Das muss {er} verwechseln. Ich war bei {ihm} zu Hause."
+    ]
   }
 }
