@@ -619,7 +619,7 @@ function afterAccusation(s: InterrogationState, who: string, a: Answer): Answer 
   // Wer fest beschuldigt hat, sagt danach nicht „An Gideon fällt mir wenig auf“ (Blindtest Seed 131042, Katherine).
   // Nur wer selbst sagt, es sei bloß ein Gefühl, bleibt neutral.
   const claim = [...s.log].reverse().find((e) => e.who === who && e.answer?.occasion === "suspicion" && e.answer.about?.suspect === target)?.text ?? "";
-  const hedged = /Gefühl|kaum|weiß nicht|vielleicht|glaub ich|nur so\b|frag mich/i.test(claim);
+  const hedged = HEDGED.test(claim);
   const want = hot ? "cold" : a.toward === "warm" ? "neutral" : accused && !hedged ? "cold" : a.toward;
   if (want === a.toward) return a;
   return rephrase(s.ctx, person(s, who), a, momentRng(s, "vorwurf", who, target), undefined, want);
@@ -1204,6 +1204,12 @@ function farewell(s: InterrogationState, who: string): LogEntry {
   return { action, who, text: back === undefined ? bye : `${bye} ${back}`, effects: [] };
 }
 
+/** An accusation said with a hedge: „Ist nur so ein Gefühl.“, „Ich kenn Theodora ja kaum.“ */
+const HEDGED = /Gefühl|kaum|weiß nicht|vielleicht|glaub ich|nur so\b|frag mich/i;
+
+/** Farewell reminders that insist on the name: not after a hedged accusation. */
+const INSIST = /Merk dir den Namen|würd ich anfangen|was ich von \{Name\} halte/;
+
 /** How often the goodbye picks up the talk when there is something to pick up. */
 export const FAREWELL_BACK = 0.5;
 
@@ -1216,14 +1222,17 @@ function farewellBack(s: InterrogationState, who: string, lines: NonNullable<Ret
   const mine = s.log.filter((e) => e.who === who);
   const say = (pool: readonly string[] | undefined, name = "") => (pool === undefined || pool.length === 0 ? undefined : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)).replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false));
   if (mine.some((e) => e.effects.some((f) => f.includes("Druckmittel war falsch")))) return say(lines.nachFalschemVorhalt);
-  const accused = [...mine].reverse().find((e) => e.answer?.occasion === "suspicion" && (e.answer.stance === "truth" || e.answer.stance === "lie") && e.answer.about?.suspect !== undefined)?.answer?.about?.suspect;
+  const accusing = [...mine].reverse().find((e) => e.answer?.occasion === "suspicion" && (e.answer.stance === "truth" || e.answer.stance === "lie") && e.answer.about?.suspect !== undefined);
+  const accused = accusing?.answer?.about?.suspect;
+  // „Vielleicht tu ich da wem unrecht.“ und zum Abschied „Theodora Yeo. Merk dir den Namen.“ passt nicht zusammen (Seed 4203, Fall 2).
+  const hedge = HEDGED.test(accusing?.text ?? "");
   // Wie die Person sonst redet: wer „Upton“ sagt, sagt nicht beim Abschied „Theophilus“.
   // Mit wem Brack schon geredet hat, zu dem schickt man ihn nicht mehr hin: kein „Wenn du zu Unity gehst …“,
   // wenn Unity die Erste war (Seed 3080).
   const met = accused !== undefined && s.log.some((e) => e.who === accused);
   // Hat Brack den Namen schon vorgehalten und war nichts dran, kein „Tilly. Merk dir den Namen.“ zum Abschied (Seed 4109, Fall 5).
   const cleared = accused !== undefined && s.log.some((e) => e.who === accused && e.action.kind === "press" && e.effects.some((f) => f.includes("Druckmittel war falsch")));
-  if (accused !== undefined && !cleared) return say(met ? lines.nachVerdacht?.filter((x) => !GO_THERE.test(x)) : lines.nachVerdacht, callIn(s, v, person(s, accused)));
+  if (accused !== undefined && !cleared) return say(lines.nachVerdacht?.filter((x) => !(met && GO_THERE.test(x)) && !(hedge && INSIST.test(x))), callIn(s, v, person(s, accused)));
   const dodges = mine.filter((e) => e.answer !== undefined && ["evade", "refuse", "feign", "deflect"].includes(e.answer.stance ?? "")).length;
   // „Du hast deine Antworten. Mehr gibt’s nicht.“ ist trotzig: das sagt keiner, der Angst hat oder trauert (Seed 3085, Fanny als Opfer).
   const feeling = s.reactions.get(who)?.feeling;
