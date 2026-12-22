@@ -69,6 +69,8 @@ const LinesSchema = z.strictObject({
    * someone close to the convicted ({Name}: `galgen` hanged, `fort` locked up or banished). Brack's lead and the
    * person's first words before the greeting.
    */
+  /** Brack's first sentence to someone another person sent him to in this case ({Name}: who mentioned them). */
+  verweisGruss: lines.optional(),
   /** After Brack was wounded (an ambush), the first person he greets in the case notices it, by how the tone lands. */
   verletzt: z.strictObject({ gut: lines, egal: lines, schlecht: lines }).optional(),
   urteil: z
