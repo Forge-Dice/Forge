@@ -789,6 +789,8 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
     const rel = relationOf(v, person(s, a.about.suspect));
     // Ohne Beziehung bleibt nur „ein Gefühl“: seltener, sonst sagt das jeder Zweite.
     if (rel === "fremd" && rng() < 0.6) return a;
+    // Wer eben „das ist die einzige richtige Antwort“ gesagt hat, sagt nicht „ist nur so ein Gefühl“ (Seed 3722, Sybil).
+    if (rel === "fremd" && /einzig|sicher|bestimmt|ganz klar|genau|kein Zweifel|ohne Zweifel|keinen, der dagegen|wett|schwör/i.test(a.text)) return a;
     colour = rel;
     name = a.facts.Verdaechtiger ?? "";
     pool = farbe.verdacht[rel];
