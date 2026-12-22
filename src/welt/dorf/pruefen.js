@@ -88,7 +88,7 @@ if (dorf) {
   for (let seed = 1; seed <= 20; seed++) {
     for (const f of faelleDesRuns(village, seed)) {
       const k = fallAufKarte(dorf, f);
-      for (const [was, ort] of [['Tatort', k.tatort], ...k.spuren.map((s) => [s.id, s.ort])]) {
+      for (const [was, ort] of [['Tatort', k.tatort], ...k.suchorte.map((s) => [s.id, s.ort])]) {
         if (ort.haus ? !haeuser.has(ort.haus) : !ok.has(ort.kachel.join(','))) fehler.push(`Fall seed ${seed}/${f.index}: ${was} liegt an keinem erreichbaren Ort`);
       }
     }

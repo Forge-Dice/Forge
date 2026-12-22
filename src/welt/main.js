@@ -1,46 +1,130 @@
-// Einstieg der Hagsend-Weltkarte (eigene Seite neben dem Fall-Tester).
+// Einstieg der Hagsend-Weltkarte: ein ganzer Run, begehbar. Fall-Logik und Spielstand kommen aus src/village
+// (dorf/sitzung.js), hier werden Karte, Tafel und Spielstand verbunden.
 import Phaser from 'phaser';
 import hagsendInput from 'virtual:hagsend';
 import { parseVillage } from '../village/register.ts';
-import { WeltSzene, VIEW_W, VIEW_H } from './engine/WeltSzene.js';
+import { clockText } from '../village/clock.ts';
+import { WeltSzene, VIEW, passeAusschnittAn, spielzeitAus, stundeAus } from './engine/WeltSzene.js';
 import orte from '../../content/dorf/hagsend/orte.json';
 import { baueDorf } from './dorf/karte.js';
-import { tagesplan } from './dorf/tagesplan.js';
-import { faelleDesRuns, fallAufKarte, nichtMehrDa } from './dorf/faelle.js';
-import { gespraeche, ladeBank } from './dorf/gespraech.js';
+import { abschnitt, aufenthalt, tagesplan } from './dorf/tagesplan.js';
+import { fallAufKarte, marktOrt } from './dorf/faelle.js';
+import { gruesse, ladeBank } from './dorf/gespraech.js';
+import { sitzung, standAusLink } from './dorf/sitzung.js';
+import { letzterRun, merkeBerichte, merkeRun, neuerRun } from './dorf/speicher.js';
+import { Tafel, esc } from './dorf/tafel.js';
 
 const params = new URLSearchParams(location.search);
 const village = parseVillage(hagsendInput);
-const bewohnerListe = village.villagers.map((v) => ({ id: v.id, name: v.name, home: v.home, trade: v.trade, age: v.age, sex: v.sex, faction: v.faction }));
-const dorf = baueDorf(bewohnerListe, orte);
+const dorf = baueDorf(village.villagers.map((v) => ({ id: v.id, name: v.name, home: v.home, trade: v.trade, age: v.age, sex: v.sex, faction: v.faction })), orte);
 const plaene = new Map(dorf.bewohner.map((b) => [b.id, tagesplan(dorf, b)]));
 
-// Run und Fall: derselbe Seed wie im Fall-Tester liefert dieselben Fälle. Ohne Seed wird einer gewürfelt und in die Adresse geschrieben.
-let seed = Number(params.get('seed'));
-if (!/^[0-9]{1,9}$/.test(params.get('seed') ?? '')) {
-  seed = Math.floor(Math.random() * 1_000_000);
-  params.set('seed', String(seed));
-  history.replaceState(null, '', `?${params}`);
-}
-const faelle = faelleDesRuns(village, seed);
-const fallNr = Math.min(Math.max(1, Number(params.get('fall') ?? 1)), faelle.length);
-const fall = faelle[fallNr - 1] ? fallAufKarte(dorf, faelle[fallNr - 1]) : null;
-const weg = fall ? nichtMehrDa(faelle[fallNr - 1]) : new Set();
-const aktive = dorf.bewohner.filter((b) => !weg.has(b.id));
-const link = (n) => { const q = new URLSearchParams(params); q.set('fall', String(n)); q.set('ohneIntro', '1'); return `?${q}`; };
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-// Gespräche: die Textbank kommt beim ersten Ansprechen (stimmen.json), danach redet jeder aus ihr.
-let reden = null;
-const redenLaden = () => ladeBank().then((bank) => (reden ??= gespraeche(bank, village, faelle[fallNr - 1] ?? null)));
-const LAGER = { 'faction:kirchspiel': 'Kirchspiel', 'faction:muehle': 'Mühle', 'faction:moorleute': 'Moorleute', 'faction:bahnleute': 'Bahnleute' };
+const $ = (id) => document.getElementById(id);
+const hud = $('hud');
+const ortsText = $('ortstext');
+const knoepfe = $('knoepfe');
 
-const hud = document.getElementById('hud');
-const tafel = document.getElementById('tafel');
-const ortsText = document.getElementById('ortstext');
+let bank = null;
+let run = null; // Sitzung des laufenden Falls
+let gruss = () => '';
+let game = null;
+let liegt = null; // welcher geplante Fall gerade auf der Karte liegt
+
+const welt = {
+  dorf, plaene, wo: new Map(), aktive: dorf.bewohner, playTime: 25, zielZeit: 25, fall: null, markt: marktOrt(dorf), ziel: null, imGespraech: null, szene: null,
+  gesucht: (id) => run?.s.log.some((e) => e.action.kind === 'search' && e.action.place === id && !e.text.startsWith('(')) ?? false,
+};
+
+/** Wo jemand gerade ist: Ort der Karte und lesbarer Name. */
+function aufenthaltVon(id) {
+  const a = aufenthalt(plaene.get(id), abschnitt(stundeAus(welt.zielZeit)));
+  if (a.ort !== 'aussen') return { haus: a.ort, name: dorf.gebaeude.find((g) => g.id === a.ort)?.name ?? a.ort };
+  const f = dorf.flaechen.find(({ rect: [x, y, w, h] }) => a.kachel[0] >= x && a.kachel[0] < x + w && a.kachel[1] >= y && a.kachel[1] < y + h);
+  const g = dorf.gebiete[plaene.get(id)[abschnitt(stundeAus(welt.zielZeit))].gebiet];
+  return { kachel: a.kachel, name: f?.name ?? `draußen, ${g?.name ?? 'im Dorf'}` };
+}
+
+/** 'person:<id>', 'ort:<suchort>' oder 'markt' als Ziel des Wegweisers. */
+function zielAus(text) {
+  if (text === 'markt') return { ort: { kachel: welt.markt.kachel } };
+  if (text.startsWith('person:')) return { person: text.slice(7) };
+  const o = welt.fall.suchorte.find((x) => x.id === text.slice(4));
+  return { ort: o.ort, suchort: o.id };
+}
+
+/** Alles, was die Karte vom Fall wissen muss, aus der Sitzung übernehmen. */
+function uebernimm() {
+  welt.zielZeit = spielzeitAus(run.s.t);
+  const fort = run.fort();
+  welt.aktive = dorf.bewohner.filter((b) => !fort.has(b.id));
+  if (liegt !== run.geplant) {
+    liegt = run.geplant;
+    welt.fall = fallAufKarte(dorf, run.geplant);
+    welt.ziel = null;
+    return true;
+  }
+  return false;
+}
+
+function sichern() {
+  history.replaceState(null, '', `?${run.stand()}`);
+  merkeRun(run.stand(), `Run ${run.seed}, Fall ${run.fallNr}: ${run.titel}`, run.vorbei);
+  merkeBerichte(run.berichte());
+}
+
+const tafel = new Tafel($('tafel'), {
+  sitzung: () => run,
+  gruss: (id) => gruss(id),
+  wo: (id) => aufenthaltVon(id).name,
+  tu(action) {
+    const vorher = run.s;
+    const endete = run.s.ended;
+    run.tu(action);
+    const neuerFall = uebernimm();
+    sichern();
+    const fertig = vorher.ended !== null && endete === null;
+    if (fertig) tafel.zeige({ art: 'ende' });
+    else if (action.kind === 'file') { tafel.blatt = 'fall'; tafel.zeige({ art: 'buch' }); } else tafel.zeichne();
+    // Ist die alte Akte zu Ende, liegt wieder der laufende Fall auf der Karte: das Urteil bleibt trotzdem lesbar.
+    if (neuerFall) {
+      if (fertig) tafel.text(`<h2>${esc(run.altTitel)}</h2><p>${esc(vorher.ended.text)}</p><ul>${vorher.log.at(-1).effects.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="klein">Vor dir liegt wieder der laufende Fall: ${esc(run.titel)}.</p>`);
+      welt.szene?.neuAufbauen();
+    } else welt.szene?.nachHandlung();
+  },
+  zeigeWeg(ziel) { welt.ziel = zielAus(ziel); },
+  geheHin(ziel) {
+    const z = zielAus(ziel);
+    welt.ziel = z;
+    const o = z.person ? aufenthaltVon(z.person) : z.ort;
+    welt.szene?.neuAufbauen(o.haus ? { ort: o.haus, spawn: null } : { ort: 'aussen', spawn: danebenFrei(o.kachel) });
+  },
+  weiter() {
+    tafel.text('<p>Ein paar Tage vergehen …</p>');
+    setTimeout(() => {
+      const n = run.weiter();
+      if (!n) { tafel.text('<p>Hagsend gibt keinen weiteren Fall her: Es leben zu wenige, die noch etwas anstellen könnten.</p><div class="knoepfe"><button type="button" data-neu>Neuer Run</button></div>'); return; }
+      oeffne(n);
+      welt.szene.neuAufbauen({ ort: 'aussen', spawn: dorf.start });
+      ankunft();
+    }, 50);
+  },
+  neu() { tafel.welt.starte(neuerRun()); },
+  starte(link) { starte(new URLSearchParams(link)); },
+});
+
+/** Freie Kachel unter oder neben einer anderen. */
+function danebenFrei([x, y]) {
+  for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, 2], [1, 1], [-1, 1], [0, -1]]) if ('.,pgsP'.includes(dorf.rows[y + dy]?.[x + dx] ?? '#')) return [x + dx, y + dy];
+  return [x, y];
+}
+
 const ui = {
-  offen: () => !tafel.hidden,
-  schliessen: () => { tafel.hidden = true; tafel.onclick = null; delete tafel.dataset.person; },
-  hud: (t) => { hud.textContent = t; },
+  offen: () => tafel.offen,
+  schliessen: () => { tafel.schliessen(); welt.imGespraech = null; },
+  buch: () => (tafel.offen && tafel.seite?.art === 'buch' ? tafel.schliessen() : tafel.zeige({ art: 'buch' })),
+  hud(ort, leute) {
+    if (run) hud.textContent = `${ort} · ${clockText(run.s.t)} · ${leute === 1 ? '1 Person' : `${leute} Leute`} hier`;
+  },
   ort(name, haus) {
     // Beim Betreten: Beschreibung des Orts aus orte.json kurz einblenden
     clearTimeout(ortsText.timer);
@@ -51,86 +135,99 @@ const ui = {
     }
   },
   person(b) {
-    const haus = dorf.gebaeude.find((h) => h.id === b.haus);
-    const erster = b.trade === 'Wachtmeister' && fall
-      ? `<p class="fall"><b>${fall.index === 1 ? 'Erster Fall' : `Fall ${fall.index}`}: ${esc(fall.verbrechen)}.</b> „${fall.index === 1 ? 'Sie sind also der Neue vom Kreisrichter. ' : ''}${esc(fall.bericht)}“</p>
-         <p>Tatort: <b>${esc(fall.tatort.name)}</b> (auf der Karte rot markiert). ${fall.spuren.length} Spuren liegen irgendwo im Dorf.${fall.bekannt.length ? ` Bekannt: ${esc(fall.bekannt.join(', '))}.` : ''}</p>
-         <p class="klein"><a href="../#/dorf/ermittlung?seed=${seed}&fall=${fall.index}">Diesen Fall im Fall-Tester ermitteln</a>${fall.index < faelle.length ? ` · <a href="${link(fall.index + 1)}">Nächster Fall</a>` : ''}${fall.index > 1 ? ` · <a href="${link(fall.index - 1)}">Vorheriger Fall</a>` : ''}</p>`
-      : '';
-    const kopf = `<h2>${esc(b.name)}</h2><p class="klein">${esc(b.trade)} · ${esc(LAGER[b.faction] ?? '')} · ${b.age} Jahre · wohnt: ${esc(b.home)}${haus && haus.name !== b.home ? ` (${esc(haus.name)})` : ''}</p>${erster}`;
-    tafel.dataset.person = b.id;
-    tafel.innerHTML = `${kopf}<p class="klein">…</p>`;
-    tafel.hidden = false;
-    redenLaden()
-      .then((r) => {
-        if (tafel.dataset.person !== b.id) return;
-        r.ansprechen(b.id);
-        zeigeGespraech(b, kopf);
-      })
-      .catch((err) => { tafel.innerHTML = `${kopf}<p class="klein">Die Textbank ließ sich nicht laden: ${esc(err.message)}</p>`; });
+    welt.imGespraech = b.id;
+    if (welt.ziel?.person === b.id) welt.ziel = null;
+    tafel.zeige({ art: 'person', id: b.id });
   },
+  suchort(o) {
+    if (welt.ziel?.suchort === o.id) welt.ziel = null;
+    tafel.zeige({ art: 'ort', id: o.id });
+  },
+  markt() { welt.ziel = null; tafel.zeige({ art: 'markt' }); },
+  leiche: (l) => tafel.zeige({ art: 'leiche', name: l.name }),
 };
-/** Gespräch auf der Tafel: Verlauf als Sprechblasen, darunter Fragen, „Was hältst du von …?“ und Druckmittel. */
-function zeigeGespraech(b, kopf) {
-  const st = reden.stand(b.id);
-  const blasen = st.verlauf.slice(-6).map((z) => `<li class="du">${esc(z.frage)}</li><li class="sie${z.eigen ? ' eigen' : ''}">${esc(z.text)}${z.abschied ? `</li><li class="sie">${esc(z.abschied)}` : ''}${z.notizen.map((n) => `<span class="notiz">${esc(n)}</span>`).join('')}</li>`).join('');
-  const knopf = (data, label, nochmal) => `<button type="button" ${data}>${esc(label)}${nochmal ? ' (nachhaken)' : ''}</button>`;
-  let unten = '';
-  if (st.befragbar && !st.geschlossen) {
-    unten = `<p class="klein">Geduld ${st.geduld[0]}/${st.geduld[1]}${st.gestanden ? ' · hat gestanden' : ''}</p>
-      ${st.antworten.length ? `<p class="klein">Auf die Gegenfrage antworten</p><div class="knoepfe">${st.antworten.map((a) => knopf(`data-antwort="${a.how}"`, a.label, false)).join('')}</div>` : ''}
-      <div class="knoepfe">${st.fragen.map((f) => knopf(`data-frage="${f.occasion}"`, f.label, f.nochmal)).join('')}</div>
-      ${st.ueber.length ? `<p class="klein">Was hältst du von …?</p><div class="knoepfe">${st.ueber.map((u) => knopf(`data-ueber="${esc(u.about)}"`, u.label, u.nochmal)).join('')}</div>` : ''}
-      ${st.druck.length ? `<p class="klein">Druck machen</p><div class="knoepfe">${st.druck.map((d) => knopf(`data-druck="${d.id}" title="${esc(d.text)}"`, d.label, false)).join('')}</div>` : ''}`;
-  } else if (st.geschlossen) unten = `<p class="klein">Redet in diesem Fall nicht mehr mit dir.</p>`;
-  else unten = `<p class="klein">Mehr als ein paar Worte gibt es hier gerade nicht.</p>`;
-  tafel.innerHTML = `${kopf}<ol class="gespraech">${blasen}</ol>${unten}${st.druckmittel.length ? `<details class="klein"><summary>Druckmittel (${st.druckmittel.length})</summary>${st.druckmittel.map((t) => `<div>${esc(t)}</div>`).join('')}</details>` : ''}`;
-  tafel.scrollTop = tafel.scrollHeight;
-  tafel.onclick = (e) => {
-    const k = e.target.closest('button');
-    if (!k) return;
-    e.stopPropagation();
-    if (k.dataset.frage) reden.fragen(b.id, k.dataset.frage);
-    else if (k.dataset.ueber) reden.fragen(b.id, 'about_person', k.dataset.ueber);
-    else if (k.dataset.druck) reden.druck(b.id, Number(k.dataset.druck));
-    else if (k.dataset.antwort) reden.antworten(b.id, k.dataset.antwort);
-    zeigeGespraech(b, kopf);
-  };
+welt.ui = ui;
+
+function oeffne(s) {
+  run = s;
+  gruss = gruesse(bank, run.geplant);
+  uebernimm();
+  welt.playTime = welt.zielZeit;
+  tafel.blatt = 'fall';
+  sichern();
 }
-ui.spur = (t, gefunden) => {
-  tafel.innerHTML = `<h2>${esc(t.art)}</h2><p>${esc(t.text)}</p>
-    <p class="klein">Fundort: ${esc(t.ortName)} · Gewicht ${t.gewicht}${t.deuten.length ? ` · Deuten können: ${esc(t.deuten.slice(0, 4).join(', '))}${t.deuten.length > 4 ? ' …' : ''}` : ' · spricht für sich'}</p>
-    ${t.verfall ? '<p class="klein">Vergänglich: diese Spur hält nicht lange.</p>' : ''}<p class="klein">Spuren gefunden: ${gefunden} von ${fall.spuren.length}</p>`;
-  tafel.hidden = false;
-};
-ui.leiche = (l) => {
-  tafel.innerHTML = `<h2>${esc(l.name)}</h2><p>Tot. Jemand hat die Augen nicht zugedrückt.</p><p class="klein">Die Leiche liegt noch am Tatort. Spuren am Körper findest du daneben.</p>`;
-  tafel.hidden = false;
-};
-tafel.addEventListener('click', (e) => { if (!e.target.closest('a, button, details')) ui.schliessen(); });
 
-const welt = { dorf, aktive, plaene, wo: new Map(), playTime: Number(params.get('zeit') ?? 30), ui, fall, gefunden: new Set() };
-const game = new Phaser.Game({
-  type: Phaser.AUTO,
-  parent: 'spiel',
-  width: VIEW_W,
-  height: VIEW_H,
-  backgroundColor: '#06070d',
-  pixelArt: false,
-  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  physics: { default: 'arcade', arcade: { debug: params.has('debug') } },
-  input: { gamepad: true },
-  scene: [],
-});
-game.scene.add('welt', WeltSzene, true, { welt });
-window.__welt = game;
-// Für Tests und Konsole: Tafel und Fall von außen erreichbar.
-window.__hagsend = { ui, fall: faelle[fallNr - 1] ?? null, dorf };
+/** Was der Spieler sieht, wenn ein Fall beginnt oder weitergeht. */
+function ankunft() {
+  const { s, fallNr } = run;
+  const frisch = s.log.length === 0;
+  if (!frisch || run.alt) { tafel.zeige({ art: s.ended ? 'ende' : 'buch' }); return; }
+  tafel.text(`<h2>${fallNr === 1 ? 'Hagsend' : `Fall ${fallNr}: ${esc(run.titel)}`}</h2>
+    ${fallNr === 1 ? '<p>Die Postkutsche hält am Kutschenhalt vor der Wachstube. Der Kutscher wirft deinen Koffer in den Schlamm und fährt, ohne zu wenden. Jemand drückt dir einen Zettel in die Hand:</p>' : ''}
+    <p class="fall">${esc(s.evidence.report.text)}</p>
+    ${s.carried.length ? `<ul>${s.carried.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+    <div class="knoepfe"><button type="button" class="stark" data-zu>Losgehen</button><button type="button" data-seite='{"art":"buch"}'>Notizbuch</button></div>
+    ${fallNr === 1 ? '<p class="klein">Tippen oder WASD zum Laufen, E oder Antippen zum Ansprechen und Suchen, B Notizbuch, M ganze Karte. Im Notizbuch steht, wen du kennst und wo du suchen kannst; „Hingehen“ bringt dich gleich dorthin.</p>' : ''}`);
+}
 
-if (!params.has('ohneIntro')) {
-  tafel.innerHTML = `<h2>Hagsend</h2><p>Die Postkutsche hält am Kutschenhalt vor der Wachstube. Der Kutscher wirft deinen Koffer in den Schlamm und fährt, ohne zu wenden.</p>
-    <p>Neben der Wachstube wartet der Wachtmeister. Er hat deinen ersten Fall.</p>
-    <p class="klein">Run ${seed}. Der Fall ist derselbe wie im Fall-Tester mit diesem Seed.</p>
-    <p class="klein">Laufen: WASD/Pfeile, Gamepad oder Tippen. E/Leertaste: ansprechen. Türen: davor nach oben laufen oder antippen. M: ganze Karte. N: Zeit vorspulen.</p>`;
-  tafel.hidden = false;
+async function starte(q) {
+  const stand = standAusLink(q);
+  tafel.text('<p>Hagsend wacht auf …</p>');
+  try {
+    bank ??= await ladeBank();
+    await new Promise((r) => { setTimeout(r, 30); }); // erst zeichnen, dann rechnen
+    const s = sitzung(village, bank, stand);
+    if (!s) throw new Error('Diesen Fall gibt es in diesem Run nicht.');
+    oeffne(s);
+  } catch (err) {
+    tafel.text(`<h2>Das hat nicht geklappt</h2><p>${esc(err.message)}</p><div class="knoepfe"><button type="button" data-start="${esc(q.toString())}">Nochmal versuchen</button><button type="button" data-neu>Neuer Run</button></div>`);
+    return;
+  }
+  knoepfe.hidden = false;
+  if (welt.szene) welt.szene.neuAufbauen({ ort: 'aussen', spawn: dorf.start });
+  else spielStarten();
+  if (params.has('ohneIntro')) tafel.schliessen(); else ankunft();
+}
+
+function spielStarten() {
+  passeAusschnittAn(innerWidth, innerHeight);
+  game = new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: 'spiel',
+    width: VIEW.w,
+    height: VIEW.h,
+    backgroundColor: '#06070d',
+    pixelArt: false,
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    physics: { default: 'arcade', arcade: { debug: params.has('debug') } },
+    input: { gamepad: true },
+    scene: [],
+  });
+  game.scene.add('welt', WeltSzene, true, { welt });
+  window.__welt = game;
+  // Handy gedreht oder Fenster verändert: Ausschnitt anpassen und die Szene an derselben Stelle neu aufbauen.
+  let spaeter = 0;
+  addEventListener('resize', () => {
+    clearTimeout(spaeter);
+    spaeter = setTimeout(() => {
+      if (!passeAusschnittAn(innerWidth, innerHeight)) return;
+      game.scale.setGameSize(VIEW.w, VIEW.h);
+      welt.szene?.neuAufbauen();
+    }, 250);
+  });
+}
+
+// Neben die Tafel tippen schließt sie.
+$('spiel').addEventListener('pointerdown', () => { if (tafel.offen && run) ui.schliessen(); });
+$('tafel').addEventListener('click', () => { if (!tafel.offen) welt.imGespraech = null; });
+$('buch').addEventListener('click', (e) => { e.currentTarget.blur(); ui.buch(); });
+$('karte').addEventListener('click', (e) => { e.currentTarget.blur(); ui.schliessen(); welt.szene?.uebersicht(); });
+
+// Für Tests und Konsole.
+window.__hagsend = { welt, tafel, dorf, get run() { return run; } };
+
+if (standAusLink(params)) starte(params);
+else {
+  const alt = letzterRun();
+  tafel.text(`<h2>Hagsend</h2><p>Ein Moordorf, zweihundert Leute, fünf Fälle.</p><div class="knoepfe">${alt && !alt.vorbei ? `<button type="button" class="stark" data-start="${esc(alt.link)}">Weiterspielen (${esc(alt.titel)})</button>` : ''}<button type="button"${alt && !alt.vorbei ? '' : ' class="stark"'} data-neu>Neuer Run</button></div>`);
 }
