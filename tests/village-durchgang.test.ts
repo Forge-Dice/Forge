@@ -3,7 +3,7 @@ import { accuseView, tooYoung } from "../src/village/angebot.ts";
 import { companions } from "../src/village/finale.ts";
 import { hagsend } from "../src/village/hagsend.ts";
 import { carryOut, COURT_AGE, FRESH_CARRY, ofAge, startInvestigation, step, type InvestigationState } from "../src/village/investigation.ts";
-import { confirmOf, HOME, nightOf } from "../src/village/nacht.ts";
+import { confirmOf, HOME, nightOf, sawOf } from "../src/village/nacht.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
 import { caseAgainst, courtInfo, courtOf, hold, weigher } from "../src/village/trial.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
@@ -180,6 +180,42 @@ describe("Folgen eines Urteils", () => {
     const out = { ...carryOut(s), met: [{ id, name: person(s, id).name, ended: "gut" as const, times: 1, case: 1 }] } as unknown as ReturnType<typeof carryOut>;
     expect(companions(s, out).map((v) => v.id)).toContain(id);
     expect(companions(s, { ...out, foes: [id] }).map((v) => v.id)).not.toContain(id);
+  });
+});
+
+describe("Zeugen und Spuren", () => {
+  it("wer andere am selben Ort gesehen hat, nennt alle", () => {
+    let many = 0;
+    for (const c of cases) {
+      const n = nightOf(c.before, c.cast);
+      for (const [who, stay] of n.stays) {
+        const there = sawOf(n, who).filter((x) => x.t.kind === "there");
+        if (stay.lies || there.length < 3) continue;
+        const s = startInvestigation(c.before, c.cast, bank);
+        s.known.add(who);
+        step(s, { kind: "ask", who, occasion: "greeting" });
+        step(s, { kind: "witness", who });
+        const said = `${step(s, { kind: "witness", who }).text} ${s.log.map((e) => e.text).join(" ")}`;
+        if (s.verhoer.closed.has(who)) continue;
+        many++;
+        for (const x of there) expect(said).toContain(person(s, x.who).name);
+      }
+    }
+    expect(many).toBeGreaterThan(0);
+  });
+
+  it("eine beseitigte Spur hinterlässt eine Lücke, und eine erklärte zählt vor Gericht nicht", () => {
+    const s = cases.map((c) => startInvestigation(c.before, c.cast, bank)).find((x) => x.evidence.traces.some((t) => t.source.kind === "secret" && t.kind === "physical"))!;
+    for (const t of s.evidence.traces) if (t.place === "tatort") s.destroyed.add(t.id);
+    if (s.evidence.traces.some((t) => t.place === "tatort")) expect(step(s, { kind: "search", place: "tatort" }).text).toContain("jemand vor dir");
+    const t = s.evidence.traces.find((x) => x.source.kind === "secret" && x.kind === "physical")!;
+    if (t.source.kind !== "secret") throw new Error("unreachable");
+    s.found.set(t.id, s.t);
+    s.readings.set(t.id, { reader: "x", text: "", names: [...t.pointsTo], lied: false });
+    const other = s.evidence.suspects.find((id) => !t.pointsTo.includes(id) && ofAge(s, id))!;
+    expect(hold(s, other, true).exhibits.some((e) => e.what.includes(t.text))).toBe(true);
+    s.verhoer.exposed.add(`${t.source.person}#${t.source.secretId}`);
+    expect(hold(s, other, true).exhibits.some((e) => e.what.includes(t.text))).toBe(false);
   });
 });
 

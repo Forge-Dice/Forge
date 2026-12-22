@@ -778,7 +778,7 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
   const line = (pool: readonly string[], o?: { id?: string; ids?: readonly string[]; hour?: number; ort?: string; dort?: string }) => {
     const x = o?.id === undefined ? undefined : person(s, o.id);
     const f = x?.sex === "f";
-    const names = (o?.ids ?? []).map((id) => person(s, id).name).join(" und ");
+    const names = (o?.ids ?? []).map((id) => person(s, id).name).join(", ").replace(/, ([^,]*)$/, " und $1");
     for (const id of [...(o?.ids ?? []), ...(o?.id !== undefined ? [o.id] : [])]) if (!named.includes(id)) named.push(id);
     const t = pickLine(pool, rng, s.saidLines, namesTrade(v))
       .replaceAll("{Namen}", names).replaceAll("{Name}", x?.name ?? "").replaceAll("{war}", (o?.ids ?? []).length > 1 ? "waren" : "war")
@@ -813,7 +813,8 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
       return done(line(spot && (vague || rng() < 0.6) ? l.vage : l.ausweichen), false);
     }
     s.asked.add(`${key}|fertig`);
-    const there = seen.filter((x) => x.t.kind === "there").slice(0, 2);
+    // Alle nennen, die dort waren: Wer nur zwei von dreien nennt, macht den dritten zu Unrecht verdächtig.
+    const there = seen.filter((x) => x.t.kind === "there");
     const outside = seen.find((x) => x.t.kind === "outside");
     const parts: string[] = [];
     let place = false;

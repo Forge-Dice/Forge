@@ -1,6 +1,6 @@
 import { closeness } from "./reaction.ts";
 import type { Villager } from "./register.ts";
-import type { InvestigationState } from "./investigation.ts";
+import { explainedBy, type InvestigationState } from "./investigation.ts";
 import type { Leverage } from "./interrogation.ts";
 import { HOME } from "./nacht.ts";
 
@@ -86,6 +86,8 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
   // Beweise: jede gedeutete Spur, die den Angeklagten nennt; selbsterklärende, die auf ihn passen.
   for (const [id, r] of s.readings) {
     const t = [...s.evidence.traces, ...s.forged].find((x) => x.id === id)!;
+    // Was ein aufgeflogenes Geheimnis erklärt, gehört nicht zur Tat: Es belastet keinen und entlastet keinen.
+    if (explainedBy(s, t) !== null) continue;
     // Eine zweite Meinung zählt mit: Verschweigt der erste Fachmann den Angeklagten, reicht einer, der ihn nennt.
     const naming = r.reader === "" ? (t.pointsTo.includes(accusedId) ? t.pointsTo : undefined) : [r, ...(s.secondOpinions.get(id) ?? [])].find((x) => x.names.includes(accusedId))?.names;
     if (naming === undefined) {
