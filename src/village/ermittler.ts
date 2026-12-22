@@ -71,6 +71,8 @@ const LinesSchema = z.strictObject({
       zu: lines,
       vorgehalten: lines,
       opfer: lines,
+      /** Met before, and now the victim of this case. */
+      jetztOpfer: lines.optional(),
       einstiege: byTone,
       antwort: z.strictObject({ gut: lines, egal: lines, schlecht: lines, zu: lines }),
     })
