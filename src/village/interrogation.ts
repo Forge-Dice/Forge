@@ -1189,7 +1189,8 @@ function farewell(s: InterrogationState, who: string): LogEntry {
   const r = s.reactions.get(who)!;
   const lines = investigatorLines().abschied;
   const rng = momentRng(s, "abschied", who);
-  const curt = (s.patience.get(who) ?? 0) <= 1;
+  // Wer Angst hat oder trauert, sagt mit wenig Geduld nicht „Wurde auch Zeit.“, sondern bleibt bei den eigenen Sätzen (Seed 4111, Fall 5).
+  const curt = (s.patience.get(who) ?? 0) <= 1 && !["fear", "grief"].includes(r.feeling);
   const owned = s.confessed.has(who) ? lines?.gestaendnis?.antwort : undefined;
   const drawn = owned ?? (lines === undefined ? ["Ja. Bis dann."] : curt ? lines.knapp : (lines.antwort[r.feeling] ?? lines.knapp));
   // Wem Brack eben eine Beschuldigung vorgehalten hat, der dankt ihm zum Abschied nicht („Danke. Du warst freundlich.“, Seed 3905).
