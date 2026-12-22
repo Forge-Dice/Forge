@@ -271,6 +271,17 @@ export function replaceWords(text: string, rules: readonly { readonly from: stri
   return t;
 }
 
+/**
+ * Ab dem zweiten Fall ist der Ermittler im Dorf kein Fremder mehr: die Anrede „Fremder“ fällt weg
+ * („Genug, Fremder. Geh jetzt.“ → „Genug. Geh jetzt.“). Ob noch ein „Fremder“ übrig bleibt, sagt STRANGER_WORD.
+ */
+export function unstrange(text: string): string {
+  return text
+    .replace(/,\s*Fremde[r]?(?=\s*[.!?…,])/g, "")
+    .replace(/(^|[.!?…]\s+)Fremde[r]?,\s*(\p{Ll})/gu, (_, pre: string, c: string) => `${pre}${c.toUpperCase()}`);
+}
+export const STRANGER_WORD = /\bFremde[nr]?\b|\bFremdling/;
+
 export function renderBlock(b: Block, speaker: Villager, facts: Facts, rng: () => number, investigatorSurname: string, used?: Set<string>): string {
   const address = speaker.voiceRules.address.replaceAll("{Nachname}", investigatorSurname);
   let t = (facts.Opfer ?? "").includes(" und ") ? pluralVictimVerb(b.text) : b.text;

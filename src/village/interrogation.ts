@@ -3,7 +3,7 @@ import { genusOf, prng, type Genus, type VillageState, type Villager } from "./r
 import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimAlive, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
 import { inVoice, investigatorLines, namesTrade, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
-import { nameAs, tidy } from "./voice/voice.ts";
+import { nameAs, tidy, unstrange } from "./voice/voice.ts";
 
 // Verhör (interrogation): the player questions the people of one case. Two rules from Seb:
 // pressure is only possible with leverage, and leverage only comes from others (an accusation, a
@@ -182,7 +182,7 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
   // grad noch die Ohren hin.“ zweimal, Lauf-Mitschriften 12-22).
   const met = new Map((opts.met ?? []).filter((m) => cast.participants.some((p) => p.id === m.id)).map((m) => [m.id, m] as const));
   const told = (k: string) => /^(rumour|feud|tie|farbe|said)\|/.test(k);
-  const ctx: ReactionContext = { village, cast, bank, used: new Set([...met.values()].flatMap((m) => m.used.filter((k) => !told(k)))), allAnswers: true, investigatorSurname: opts.investigatorSurname };
+  const ctx: ReactionContext = { village, cast, bank, used: new Set([...met.values()].flatMap((m) => m.used.filter((k) => !told(k)))), allAnswers: true, investigatorSurname: opts.investigatorSurname, laterCase: opts.laterCase ?? false };
   const reactions = new Map<string, Reaction>();
   const patience = new Map<string, number>();
   for (const p of cast.participants) {
@@ -1012,7 +1012,9 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   // Wer gerade erst jemanden verloren hat, sagt nicht „Das Leben geht weiter, sagen sie.“
   const fresh = lost !== undefined && s.cast.participants.some((p) => p.id === lost && p.role === "victim");
   const grief = lost === undefined ? undefined : all.trauer?.antwort[outcome].filter((x) => !(fresh && /geht weiter/.test(x))).map((x) => x.replaceAll("{Name}", callIn(s, v, person(s, lost))));
-  let lead = (grief ?? pool) === undefined ? "" : inVoice(pickLine((grief ?? pool)!, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  // „Du gefällst mir schon besser als die meisten Fremden.“ nur im ersten Fall (Seed 3743).
+  const leadPool = (grief ?? pool)?.filter((x) => !s.laterCase || !NEW_HERE.test(x));
+  let lead = (grief ?? pool) === undefined ? "" : inVoice(pickLine(leadPool !== undefined && leadPool.length > 0 ? leadPool : (grief ?? pool)!, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Hat Brack gesagt, wer ihn schickt, antwortet die Person manchmal darauf, je nachdem, wie sie zu dem steht.
   const from = s.referred.get(who);
   const va = all.verweisAntwort;
@@ -1121,7 +1123,10 @@ function remark(s: InterrogationState, who: string, tone: RemarkTone, said = "")
   const rng = momentRng(s, "einwurf", who, tone);
   // Auf genau diesen Satz, wenn es dafür Antworten gibt: „Mein Vater hat mich aus der Schmiede gescheucht.“ → „Dein Vater war Schmied?“
   const own = lines.antworten?.[said]?.[outcome];
-  const pool = own !== undefined && rng() < 0.8 ? own : (reactionPool(lines[outcome], lines.temperament?.[v.temperament]?.[outcome], rng) ?? lines[outcome]);
+  const drawn = own !== undefined && rng() < 0.8 ? own : (reactionPool(lines[outcome], lines.temperament?.[v.temperament]?.[outcome], rng) ?? lines[outcome]);
+  // Ab dem zweiten Fall ist Brack kein Fremder mehr: „Fromme Worte von einem Fremden.“ (Seed 3722, Fall 4).
+  const kept = s.laterCase ? drawn.filter((x) => !NEW_HERE.test(x)) : drawn;
+  const pool = kept.length > 0 ? kept : drawn;
   const text = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack");
   let closing: string | null = null;
   if (outcome === "gut") {
@@ -1542,7 +1547,8 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
       const names = all.slice(-2).map((x) => person(s, x).name);
       return tidy(pickLine(b.ortMehrmals.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|Versammlung/.test(x)) && !(all.length > 2 && /dritten/.test(x)) && !(soft && SPITZ.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Namen}", `${names[0]} und ${names[1]}`));
     }
-    if (before !== undefined && b.ortWieder !== undefined && rng() < 0.8)
+    // Waren schon mehrere dort, nicht nur den Ersten nennen („Dasselbe hat mir Theodore erzählt“ beim Fünften).
+    if (before !== undefined && all.length < 2 && b.ortWieder !== undefined && rng() < 0.8)
       // Jeder bei sich zu Hause: dann nicht „ob ihr euch gesehen habt“.
       return tidy(pickLine(b.ortWieder.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|halb Hagsend/.test(x)) && !(soft && SPITZ.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Name}", person(s, before.who).name));
     // Die spitzen Sätze zum Ort („Im Bett. Schön für dich.“) nicht zu jemandem, der trauert oder Angst hat, und nicht zum Opfer.
@@ -1621,7 +1627,8 @@ export function act(s: InterrogationState, action: Action): LogEntry {
   // Auf den Ton der letzten Zeile kann der Ermittler einmal eingehen; ein Einwurf selbst öffnet keinen neuen.
   if (action.kind !== "remark" && e.answer !== undefined && !s.closed.has(action.who)) s.remarkable.set(action.who, { blockId: e.answer.blockId, feeling: e.answer.feeling, stance: e.answer.stance, text: e.text });
   else s.remarkable.delete(action.who);
-  const entry: LogEntry = { ...e, said };
+  // Ab dem zweiten Fall redet keiner Brack mit „Fremder“ an (Hamish Crowle: „Genug, Fremder.“, Seed 3701).
+  const entry: LogEntry = { ...e, ...(s.laterCase ? { text: unstrange(e.text) } : {}), said };
   s.log.push(entry);
   return entry;
 }
