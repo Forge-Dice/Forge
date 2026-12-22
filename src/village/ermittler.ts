@@ -77,7 +77,7 @@ const LinesSchema = z.strictObject({
   verletzt: z.strictObject({ gut: lines, egal: lines, schlecht: lines }).optional(),
   /** Someone close to a victim of an earlier case: Brack's condolence and the answer by outcome ({Name}: the dead). */
   /** The question about the victim to whoever found them (tot) or reported them missing (weg). */
-  finder: z.strictObject({ tot: lines, weg: lines }).optional(),
+  finder: z.strictObject({ tot: lines, weg: lines, ausweichenTot: lines.optional(), ausweichenWeg: lines.optional() }).optional(),
   /** `frage`: the question about the victim to someone who just lost them in this case. */
   trauer: z.strictObject({ brack: lines, antwort: z.strictObject({ gut: lines, egal: lines, schlecht: lines }), frage: lines.optional(), ausweichen: lines.optional() }).optional(),
   /** The first person greeted has heard what an avenger tells about Brack ({Name}: the avenger). */

@@ -361,7 +361,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     if (occasion === "own_secret" && a.stance === "evade") said = { ...said, text: dodgeSecret(s, v, said, key) };
   }
   if (!repeat) said = withColour(s, who, said);
-  if (occasion === "about_victim") said = griefDodge(s, who, v, said);
+  if (occasion === "about_victim") said = finderDodge(s, who, v, griefDodge(s, who, v, said));
   if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against)}` };
   said = { ...said, text: onceInFull(s, said.text) };
   if (!repeat && occasion === "about_victim") said = { ...said, text: echoOnce(s, said) };
@@ -951,6 +951,18 @@ function griefDodge(s: InterrogationState, who: string, v: Villager, a: Answer):
     return { ...a, text: inVoice(line.replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false) };
   }
   return a;
+}
+
+/** Wer den Toten gefunden hat, stellt sich nicht unwissend („Was soll ich wissen?“ auf „Du hast Sally gefunden.“). */
+function finderDodge(s: InterrogationState, who: string, v: Villager, a: Answer): Answer {
+  const f = investigatorLines().finder;
+  if (who !== s.finder || f === undefined || a.stance === null || !DODGES.includes(a.stance) || s.saidLines.has(`tie|${who}|finder`) || !s.saidLines.has("finder|gefragt")) return a;
+  const pool = s.cast.crime === "murder" ? f.ausweichenTot : f.ausweichenWeg;
+  if (pool === undefined) return a;
+  s.saidLines.add(`tie|${who}|finder`);
+  const name = s.cast.participants.filter((p) => p.role === "victim").map((p) => person(s, p.id).name.split(/\s+/)[0]!).join(" und ");
+  const line = pickLine(pool.filter((x) => !(name.includes(" und ") && /\bfehlt\b/.test(x))), momentRng(s, "finder", who), s.saidLines).replaceAll("{Name}", name);
+  return { ...a, text: inVoice(line, v, s.ctx.investigatorSurname ?? "Brack", false) };
 }
 
 /** One of several bonds to the same person (a sister who is also a creditor), so none stays hidden. */
