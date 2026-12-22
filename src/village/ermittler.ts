@@ -71,6 +71,8 @@ const LinesSchema = z.strictObject({
    */
   /** Brack's first sentence to someone another person sent him to in this case ({Name}: who mentioned them). */
   verweisGruss: lines.optional(),
+  /** The person's answer when Brack said who sent him, by how they stand to that person ({Name}). */
+  verweisAntwort: z.strictObject({ warm: lines, kalt: lines, neutral: lines }).optional(),
   /** After Brack was wounded (an ambush), the first person he greets in the case notices it, by how the tone lands. */
   verletzt: z.strictObject({ gut: lines, egal: lines, schlecht: lines }).optional(),
   urteil: z
