@@ -715,7 +715,8 @@ function culpritDeadline(s: InvestigationState, effects: string[]): void {
   const v = person(s, lead);
   if (v.temperament === "hard" && !s.struckAgain) {
     s.struckAgain = true;
-    const knows = s.cast.participants.filter((p) => p.role === "involved" && !s.dead.has(p.id) && person(s, p.id).tier !== "anchor");
+    // Wer gerade vor dem Ermittler steht, kann nicht anderswo tot aufgefunden werden.
+    const knows = s.cast.participants.filter((p) => p.role === "involved" && p.id !== s.talkingTo && !s.dead.has(p.id) && person(s, p.id).tier !== "anchor");
     const victim = knows.find((p) => v.secrets.some((x) => x.knownBy.includes(p.id))) ?? knows[0];
     if (victim !== undefined) {
       s.dead.add(victim.id);
@@ -1256,7 +1257,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
         if (ended !== null) return done(`Du schickst nach dem Kreisrichter. ${ended.text}`);
       } else advance(s, t, effects);
     }
-    const text = `${person(s, action.who).name} vor ${COURT_DE[v.court].name}. ${v.story.join(" ")} Urteil: ${v.sentence}`;
+    const text = `${person(s, action.who).name} vor ${COURT_DE[v.court].before}. ${v.story.join(" ")} Urteil: ${v.sentence}`;
     s.ended = { t: s.t, kind: "verdict", text, verdict: v };
     if (s.path === "uhr" && v.convicted && v.right && s.t < s.deadline) digest(s, effects, 2);
     if (v.convicted) {

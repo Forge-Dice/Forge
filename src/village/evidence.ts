@@ -628,7 +628,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       id: `s${traces.length + 1}`,
       kind: "supernatural",
       place: "totennacht",
-      text: `Gegen drei bewegt die Leiche die Lippen. „…${f.whisper ?? f.label}…“, mehr kommt nicht.`,
+      text: `Mitten in der Nacht bewegt die Leiche die Lippen. „…${f.whisper ?? f.label}…“, mehr kommt nicht.`,
       reading: `Der Tote meint: ${f.label}.`,
       feature: f.id,
       pointsTo: fits(f),

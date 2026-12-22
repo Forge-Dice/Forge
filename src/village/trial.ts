@@ -9,11 +9,11 @@ import type { InvestigationState } from "./investigation.ts";
 export const COURTS = ["kirche", "waage", "moor", "kreisrichter"] as const;
 export type Court = (typeof COURTS)[number];
 
-export const COURT_DE: Readonly<Record<Court, { name: string; counts: string }>> = {
-  kirche: { name: "Dorfversammlung in der Kirche, der Pfarrer leitet", counts: "Beweise und Kirchenblut: wer dort laut lügt, blutet." },
-  waage: { name: "Die Waage in der Mühle: Hamish Crowle wiegt Schuld gegen Beweise", counts: "Schriftstücke, Schulden, Geld. Wer Crowle etwas schuldet, wird geschont." },
-  moor: { name: "Das Moorurteil: nachts über den Bohlenweg", counts: "Vorher bewiesene Schuld, sonst entscheidet das Moor, und es irrt in einem von drei Fällen." },
-  kreisrichter: { name: "Der Kreisrichter, per Postkutsche, in der alten Wartehalle", counts: "Nur Sachspuren und Schriftstücke, kein Gerede. Dauert zwei Tage." },
+export const COURT_DE: Readonly<Record<Court, { name: string; /** „vor …“, in the dative. */ before: string; counts: string }>> = {
+  kirche: { name: "Dorfversammlung in der Kirche, der Pfarrer leitet", before: "der Dorfversammlung in der Kirche", counts: "Beweise und Kirchenblut: wer dort laut lügt, blutet." },
+  waage: { name: "Die Waage in der Mühle: Hamish Crowle wiegt Schuld gegen Beweise", before: "der Waage in der Mühle", counts: "Schriftstücke, Schulden, Geld. Wer Crowle etwas schuldet, wird geschont." },
+  moor: { name: "Das Moorurteil: nachts über den Bohlenweg", before: "dem Moorurteil", counts: "Vorher bewiesene Schuld, sonst entscheidet das Moor, und es irrt in einem von drei Fällen." },
+  kreisrichter: { name: "Der Kreisrichter, per Postkutsche, in der alten Wartehalle", before: "dem Kreisrichter", counts: "Nur Sachspuren und Schriftstücke, kein Gerede. Dauert zwei Tage." },
 };
 
 const COURT_OF: Readonly<Record<string, Court>> = { "faction:kirchspiel": "kirche", "faction:muehle": "waage", "faction:moorleute": "moor", "faction:bahnleute": "kreisrichter" };
@@ -68,8 +68,9 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
   // Beweise: jede gedeutete Spur, die den Angeklagten nennt; selbsterklärende, die auf ihn passen.
   for (const [id, r] of s.readings) {
     const t = [...s.evidence.traces, ...s.forged].find((x) => x.id === id)!;
-    const fits = r.reader === "" ? t.pointsTo.includes(accusedId) : r.names.includes(accusedId);
-    if (!fits) {
+    // Eine zweite Meinung zählt mit: Verschweigt der erste Fachmann den Angeklagten, reicht einer, der ihn nennt.
+    const naming = r.reader === "" ? (t.pointsTo.includes(accusedId) ? t.pointsTo : undefined) : [r, ...(s.secondOpinions.get(id) ?? [])].find((x) => x.names.includes(accusedId))?.names;
+    if (naming === undefined) {
       // Die Verteidigung hält jede gefundene Spur dagegen, die nicht auf den Angeklagten passt.
       if (t.kind === "physical" || t.kind === "body" || t.kind === "document") exhibits.push({ what: `Dagegen: ${t.text}`, weight: -Math.ceil(t.weight / 2), counted: true });
       continue;
@@ -77,8 +78,7 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
     const gossip = t.kind === "statement";
     const counted = !(materialOnly && (gossip || t.kind === "supernatural"));
     // Je weniger Leute eine Spur nennt, desto mehr wiegt sie gegen jeden davon.
-    const named = r.reader === "" ? t.pointsTo.length : Math.max(1, r.names.length);
-    exhibits.push({ what: t.text, weight: Math.max(1, Math.round((t.weight * 3) / named)), counted });
+    exhibits.push({ what: t.text, weight: Math.max(1, Math.round((t.weight * 3) / Math.max(1, naming.length))), counted });
   }
   for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId)) {
     const w = l.kind === "alibi" ? 2 : l.kind === "accusation" ? 1 : l.kind === "lie" ? 1 : 0;
@@ -134,7 +134,7 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
       convicted = errs ? !right : right;
       if (errs) consequences.push("Das Moor hat sich geirrt. Es schuldet jetzt jemandem etwas.");
     }
-    story.push(convicted ? "Auf halbem Weg gibt das Holz nach. Das Moor nimmt die Schuldigen." : "Am Morgen steht der Angeklagte am anderen Ufer, nass bis zur Brust. Das Moor hat ihn nicht gewollt.");
+    story.push(convicted ? `Auf halbem Weg gibt das Holz nach. Das Moor hat geantwortet, und die Moorleute ziehen ${accused.sex === "f" ? "sie" : "ihn"} nur für die Strafe wieder heraus.` : "Am Morgen steht der Angeklagte am anderen Ufer, nass bis zur Brust. Das Moor hat ihn nicht gewollt.");
   } else {
     if (court === "kreisrichter") story.push("Der Kreisrichter liest nur, was man anfassen kann. Gerede und Gespenster legt er beiseite.");
     if (level === "high") convicted = true;
@@ -156,7 +156,9 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
   let avengerIds: string[] = [];
   // Fehde: wer am Verurteilten hing, vergisst es nicht. Beim Herzstück rächt sich der Besitzer oft selbst.
   if (convicted) {
-    const avengers = s.village.villagers.filter((x) => x.status === "alive" && x.id !== accusedId && !s.dead.has(x.id) && (x.bonds.some((b) => b.to === accusedId && (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3) || x.protects.some((p) => p.who === accusedId)));
+    // Das Opfer des Falls lebt nicht mehr (oder hat selbst Klage geführt) und rächt seinen Täter nicht.
+    const victims = new Set<string>(s.cast.participants.filter((p) => p.role === "victim").map((p) => p.id));
+    const avengers = s.village.villagers.filter((x) => x.status === "alive" && x.id !== accusedId && !s.dead.has(x.id) && !victims.has(x.id) && (x.bonds.some((b) => b.to === accusedId && (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3) || x.protects.some((p) => p.who === accusedId)));
     avengerIds = avengers.map((x) => x.id);
     if (avengers.length > 0) consequences.push(`Rache: ${avengers.map((x) => x.name).join(", ")} ${avengers.length === 1 ? "wird" : "werden"} dir das heimzahlen, ${right ? "auch wenn das Urteil stimmt" : "und diesmal zu Recht"}. Daraus kann ein späterer Fall werden.`);
     if (s.cast.target !== null) {
