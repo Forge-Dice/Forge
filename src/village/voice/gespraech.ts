@@ -109,7 +109,8 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
       after();
     }
     // Nach dem Geheimnis fragt man nicht mehr, wenn es eben herausgekommen ist.
-    if (open() && rng() < 0.5 && !secretOut(s.verhoer, who)) {
+    // Und nicht nach einem Gerücht, wenn die Person eben die Tat gestanden hat (Seed 3401, Josiah Jopling).
+    if (open() && rng() < 0.5 && !secretOut(s.verhoer, who) && !s.verhoer.confessed.has(who)) {
       doo({ kind: "ask", who, occasion: "own_secret" });
       after();
     }
