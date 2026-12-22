@@ -58,6 +58,8 @@ const LinesSchema = z.strictObject({
   geheimnisBekannt: lines.optional(),
   /** A hint the person adds to an honest opinion when they know a secret of that person ({Name}), so the leverage is heard. */
   andeutung: lines.optional(),
+  /** The same hint once the answer has named the person twice already ({Er}/{er}: their pronoun). */
+  andeutungOhneName: lines.optional(),
   /**
    * Meeting someone again in a later case of the run. Brack: a lead (`bekannt`, `bezug` with {Opfer} of the
    * earlier case, `zu` when they shut him out, `vorgehalten` when he pressed them, `opfer` when they were the
