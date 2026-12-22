@@ -387,7 +387,11 @@ function applyCarry(s: InvestigationState, c: Carry): void {
     if (s.verhoer.reactions.has(id) || (v.status !== "alive" && v.status !== "cursed")) continue;
     if ((v.temperament === "hard" || v.temperament === "mad") && !s.wounded) {
       s.carried.push(wound(s) ? `Rache: ${v.name} hat dir aufgelauert. Du bist verletzt.` : `Rache: ${v.name} hat dir aufgelauert. Du hast dich gewehrt, ohne einen Kratzer.`);
-    } else s.carried.push(`Rache: ${v.name} erzählt überall, was du getan hast.`), (s.standing -= 1);
+    } else {
+      s.carried.push(`Rache: ${v.name} erzählt überall, was du getan hast.`);
+      s.standing -= 1;
+      s.verhoer.gossip ??= id;
+    }
   }
   for (const id of new Set([...c.grudges, ...striking])) {
     if (!s.verhoer.reactions.has(id) || s.dead.has(id)) continue;
