@@ -54,7 +54,8 @@ function zielAus(text) {
 
 /** Alles, was die Karte vom Fall wissen muss, aus der Sitzung übernehmen. */
 function uebernimm() {
-  welt.zielZeit = spielzeitAus(run.s.t);
+  // Nach dem letzten Fall wartet das Dorf auf Neumond: Auf der Karte bleibt es Nacht.
+  welt.zielZeit = spielzeitAus(run.s.night ? 23 * 60 : run.s.t);
   const fort = run.fort();
   welt.aktive = dorf.bewohner.filter((b) => !fort.has(b.id));
   if (liegt !== run.geplant) {
@@ -72,6 +73,9 @@ function sichern() {
   merkeBerichte(run.berichte());
 }
 
+/** Ist die alte Akte zu Ende, liegt wieder der laufende Fall auf der Karte: das Urteil bleibt trotzdem lesbar. */
+const altesUrteil = (alt) => `<h2>${esc(run.altTitel)}</h2><p>${esc(alt.ended.text)}</p><ul>${alt.log.at(-1).effects.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="klein">Vor dir liegt wieder der laufende Fall: ${esc(run.titel)}.</p>`;
+
 const tafel = new Tafel($('tafel'), {
   sitzung: () => run,
   gruss: (id) => gruss(id),
@@ -79,17 +83,17 @@ const tafel = new Tafel($('tafel'), {
   tu(action) {
     const vorher = run.s;
     const endete = run.s.ended;
+    const gelesen = action.kind === 'night' ? run.nacht?.lines.length : 0;
     run.tu(action);
     const neuerFall = uebernimm();
     sichern();
     const fertig = vorher.ended !== null && endete === null;
-    if (fertig) tafel.zeige({ art: 'ende' });
+    if (action.kind === 'night') tafel.zeige({ art: 'nacht', gelesen });
+    else if (fertig && neuerFall) tafel.text(altesUrteil(vorher));
+    else if (fertig) tafel.zeige({ art: 'ende' });
     else if (action.kind === 'file') { tafel.blatt = 'fall'; tafel.zeige({ art: 'buch' }); } else tafel.zeichne();
-    // Ist die alte Akte zu Ende, liegt wieder der laufende Fall auf der Karte: das Urteil bleibt trotzdem lesbar.
-    if (neuerFall) {
-      if (fertig) tafel.text(`<h2>${esc(run.altTitel)}</h2><p>${esc(vorher.ended.text)}</p><ul>${vorher.log.at(-1).effects.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="klein">Vor dir liegt wieder der laufende Fall: ${esc(run.titel)}.</p>`);
-      welt.szene?.neuAufbauen();
-    } else welt.szene?.nachHandlung();
+    if (neuerFall) welt.szene?.neuAufbauen();
+    else welt.szene?.nachHandlung();
   },
   zeigeWeg(ziel) { welt.ziel = zielAus(ziel); },
   geheHin(ziel) {
@@ -123,7 +127,7 @@ const ui = {
   schliessen: () => { tafel.schliessen(); welt.imGespraech = null; },
   buch: () => (tafel.offen && tafel.seite?.art === 'buch' ? tafel.schliessen() : tafel.zeige({ art: 'buch' })),
   hud(ort, leute) {
-    if (run) hud.textContent = `${ort} · ${clockText(run.s.t)} · ${leute === 1 ? '1 Person' : `${leute} Leute`} hier`;
+    if (run) hud.textContent = `${ort} · ${run.s.night ? 'Neumond' : clockText(run.s.t)} · ${leute === 1 ? '1 Person' : `${leute} Leute`} hier`;
   },
   ort(name, haus) {
     // Beim Betreten: Beschreibung des Orts aus orte.json kurz einblenden
@@ -161,7 +165,7 @@ function oeffne(s) {
 function ankunft() {
   const { s, fallNr } = run;
   const frisch = s.log.length === 0;
-  if (!frisch || run.alt) { tafel.zeige({ art: s.ended ? 'ende' : 'buch' }); return; }
+  if (!frisch || run.alt) { tafel.zeige({ art: s.night ? 'nacht' : s.ended ? 'ende' : 'buch' }); return; }
   tafel.text(`<h2>${fallNr === 1 ? 'Hagsend' : `Fall ${fallNr}: ${esc(run.titel)}`}</h2>
     ${fallNr === 1 ? '<p>Die Postkutsche hält am Kutschenhalt vor der Wachstube. Der Kutscher wirft deinen Koffer in den Schlamm und fährt, ohne zu wenden. Jemand drückt dir einen Zettel in die Hand:</p>' : ''}
     <p class="fall">${esc(s.evidence.report.text)}</p>

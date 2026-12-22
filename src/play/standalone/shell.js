@@ -141,6 +141,8 @@
     const doc = frame.contentDocument;
     if (!doc) return;
     document.title = doc.title || "Kriminalfälle";
+    // Die Weltkarte liegt nur neben der veröffentlichten Seite (Pages: /welt/), nicht neben der einzelnen Datei.
+    if (location.protocol === "https:") for (const el of doc.querySelectorAll("[data-welt]")) el.hidden = false;
     doc.addEventListener("click", (e) => {
       const a = e.target.closest && e.target.closest("a[href]");
       if (!a || e.defaultPrevented || !a.getAttribute("href").startsWith("/")) return;

@@ -4,7 +4,8 @@
 import { accuseView, foundTraces, LEVERAGE_DE, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, traceView } from '../../village/angebot.ts';
 import { clockText, moonOn, phaseOf } from '../../village/clock.ts';
 import { KIND_DE } from '../../village/evidence.ts';
-import { decodeInvestigation, DIGEST_AT, encodeInvestigation, exhausted, formulasHere, placeOpen, searchMinutes } from '../../village/investigation.ts';
+import { signsOfRun } from '../../village/finale.ts';
+import { carryOut, decodeInvestigation, DIGEST_AT, encodeInvestigation, exhausted, formulasHere, placeOpen, searchMinutes } from '../../village/investigation.ts';
 import { PATHS } from '../../village/paths.ts';
 import { FRAGMENTS } from '../../village/plot.ts';
 import { GIFTS } from '../../village/purse.ts';
@@ -73,6 +74,7 @@ export class Tafel {
     else if (p.art === 'ort') this.rahmen(this.suchort(p.id), 'karte');
     else if (p.art === 'markt') this.rahmen(this.markt(), 'karte');
     else if (p.art === 'leiche') this.rahmen(`<h2>${esc(p.name)}</h2><p>Tot. Jemand hat die Augen nicht zugedrückt.</p><p class="klein">Wer die Leiche genauer ansehen will, sucht daneben.</p>`, 'karte');
+    else if (p.art === 'nacht') this.rahmen(this.nacht(), 'buch');
     else if (p.art === 'ende') this.rahmen(this.ende(), 'karte');
     else this.rahmen(this.notizbuch(), 'buch');
     if (!neu) for (const d of this.el.querySelectorAll('details')) if (auf.has(d.querySelector('summary').textContent)) d.open = true;
@@ -131,7 +133,9 @@ export class Tafel {
     }
     const p = personView(s, id);
     const status = `<p class="klein"><span class="chip ${p.state}">${esc(p.closed ? p.status : TALK_STATE_DE[p.state])}</span>${p.closed ? '' : ` ${esc(p.status)}`}</p>`;
-    const rest = `${this.sekte(s, id)}${this.anklage(s, id)}`;
+    // Eine Spur erklären auch Leute, die gerade nicht reden oder nicht mehr reden wollen (wie im Fall-Tester).
+    const fach = gruppe('Spur zeigen (1 Std.)', showOffers(s, id)) + gruppe('Zweite Meinung zu einer Spur (1 Std.)', kundig);
+    const rest = `${p.talking ? '' : fach}${this.sekte(s, id)}${this.anklage(s, id)}`;
     if (p.closed) return `${kopf}${status}${bote}${verlauf}${rest}`;
     if (!p.talking) {
       const o = openOffers(s, id);
@@ -243,7 +247,7 @@ export class Tafel {
     const formeln = s.path === null && !s.ended && formulasHere(s)
       ? `<div class="spur supernatural"><p><b>Ein Paket ohne Absender.</b> In der Postkutsche lag ein Bündel Formeln und Zutaten. Für einen Trank reicht es. Wer ihn trinkt, betritt einen Pfad und kommt nicht mehr zurück.</p>${PATHS.filter((x) => s.open.includes(x.id)).map((x) => `<p class="klein">${tat({ kind: 'path', path: x.id }, `${x.title} (1 Std.)`, { sicher: true })} ${esc(x.does)}</p>`).join('')}</div>` : '';
     const totennacht = s.evidence.places.some((p) => p.id === 'totennacht' && placeOpen(s, p) !== 'vorbei');
-    return `${s.ended ? `<p><b>${esc(s.ended.text)}</b></p><div class="knoepfe"><button type="button" data-seite='{"art":"ende"}'>Urteil und Folgen</button></div>` : ''}
+    return `${s.ended ? `<p><b>${esc(s.ended.text)}</b></p><div class="knoepfe"><button type="button" data-seite='{"art":"ende"}'>Urteil und Folgen</button>${this.nachtKnopf(w)}</div>` : ''}
       <p><b>${esc(clockText(s.t))}</b>${exhausted(s) ? ' · <b class="warn">übermüdet</b>' : ''}${s.wounded ? ' · <b class="warn">verletzt</b>' : ''} · Mond: ${mond}</p>
       ${ereignis}
       <p class="fall">${esc(s.evidence.report.text)}</p>
@@ -303,11 +307,39 @@ export class Tafel {
     const p = s.plot;
     const teile = p ? (FRAGMENTS[p.sect] ?? []) : [];
     const liste = [...s.plotFound].sort((a, b) => a - b).map((i) => `<li><b>Fall ${i}:</b> ${esc(teile[Math.min(teile.length - 1, i - 1)])}</li>`).join('');
+    const zeichen = signsOfRun(s, carryOut(s));
     const melden = !s.ended && s.named === null && s.plotFound.length >= 2 && s.finale === null;
-    return `<p class="klein">Etwas zieht sich durch alle Fälle dieses Runs. Eine der fünf Sekten hat einen Plan, und im letzten Fall ist das Finale.</p>
+    return `<p class="klein">Etwas zieht sich durch alle Fälle dieses Runs. Eine der fünf Sekten hat einen Plan, und nach dem letzten Fall ist das Finale.</p>
+      ${p && p.caseIndex === p.cases && !s.ended ? '<p><b>Letzter Fall.</b> Sobald er vorbei ist, kommt die Neumondnacht, und du bist dabei.</p>' : ''}
       ${liste ? `<ul>${liste}</ul>` : '<p>Noch kein Bruchstück. In jedem Fall vor dem letzten liegt eins an einem der Suchorte.</p>'}
-      ${s.named !== null ? `<p>Gemeldet: <b>${esc(sectNameOf(s, s.named))}</b>.</p>` : melden ? `<h4>Dem Kreisrichter melden, wer dahintersteckt</h4><p class="klein">Nur einmal pro Run.</p>${reihe(s.village.sects.map((x) => ({ action: { kind: 'plot', sect: x.id }, label: x.name })), { sicher: true })}` : '<p class="klein">Ab zwei Bruchstücken kannst du dem Kreisrichter melden, welche Sekte dahintersteckt.</p>'}
+      ${s.named !== null ? `<p>Gemeldet: <b>${esc(sectNameOf(s, s.named))}</b>.${s.finale === null ? ' Ob du recht hast, zeigt sich nach dem letzten Fall bei Neumond.' : ''}</p>` : melden ? `<h4>Dem Kreisrichter melden, wer dahintersteckt</h4><p class="klein">Nur einmal pro Run. Richtig gemeldet, stehen im Finale Konstabler neben dir; falsch gemeldet, suchen sie woanders.</p>${reihe(s.village.sects.map((x) => ({ action: { kind: 'plot', sect: x.id }, label: x.name })), { sicher: true })}` : '<p class="klein">Ab zwei Bruchstücken kannst du dem Kreisrichter melden, welche Sekte dahintersteckt.</p>'}
+      ${zeichen.length ? `<h4>Zeichen, die du in diesem Run gesehen hast</h4><ul>${zeichen.map((x) => `<li><b>${esc(x.name)}</b>${x.away ? ' (tot oder fort)' : ''}: ${esc(x.sign)}</li>`).join('')}</ul>` : ''}
+      ${s.night ? '' : klapp('Was im Finale zählt', '<p class="klein">Nach dem letzten Fall entscheidest du, wohin du gehst, wen du mitnimmst und was du tust: verhindern, verändern oder mitmachen. Es helfen Bruchstücke, eine richtige Meldung, richtig gelöste Fälle, erkannte Zeichen und Leute, mit denen du dich gut verstanden hast. Es schaden gehenkte Unschuldige, Wunden und Käuflichkeit.</p>')}
       <h4>Sekten</h4><ul>${s.village.sects.map((x) => { const f = s.favour.get(x.id) ?? 0; return `<li><b>${esc(x.name)}</b>: ${esc(BAND_DE[bandOf(f)])}${s.sectsKnown.has(x.id) ? ` · ihr Zeichen: ${esc(x.sign)}` : ''}${f < 0 && !s.ended ? ` ${tat({ kind: 'appease', sect: x.id }, 'Gefallen tun (3 Std.)', { leise: true })}` : ''}</li>`; }).join('')}</ul>`;
+  }
+
+  // --- Finale ----------------------------------------------------------------------
+
+  nachtKnopf(w) {
+    return w.s.night ? `<button type="button" class="stark" data-seite='{"art":"nacht"}'>${w.s.finale === null ? 'Zur Neumondnacht' : 'Zum Ende des Runs'}</button>` : '';
+  }
+
+  /** Die Neumondnacht nach dem letzten Fall und danach der Abschlussbericht; Texte und Auswahl aus finale.ts. */
+  nacht() {
+    const w = this.welt.sitzung();
+    const { s } = w;
+    const v = w.nacht;
+    // Was vor der letzten Entscheidung geschah, ist schon gelesen und bleibt zugeklappt.
+    const alt = this.seite.gelesen ?? 0;
+    const absaetze = (l) => l.map((x) => `<p>${esc(x)}</p>`).join('');
+    const teile = v.stage === 'ort' && s.plotFound.length ? `<ul>${[...s.plotFound].sort((a, b) => a - b).map((i) => `<li>${esc(FRAGMENTS[s.plot.sect]?.[i - 1])}</li>`).join('')}</ul>` : '';
+    const st = v.strength;
+    const waage = st ? `<div class="spur supernatural"><p><b>Wenn du dazwischengehst: ${st.total} von ${st.need}.</b> ${esc(st.forecast)}</p><ul>${st.factors.map((f) => `<li><b>${f.value > 0 ? '+' : '−'}${Math.abs(f.value)}</b> ${esc(f.label)}</li>`).join('')}</ul></div>` : '';
+    const wort = (c) => ({ ort: 'Dorthin gehen', begleitung: c.choice === 'allein' ? 'Allein gehen' : 'Mitnehmen', tat: 'Das tust du' })[v.stage];
+    const wahl = v.question ? `<h4>${esc(v.question)}</h4>${v.options.map((c) => `<section class="mensch"><b>${esc(c.label)}</b><p class="klein">${esc(c.note)}</p>${c.blocked === null ? tat({ kind: 'night', choice: c.choice }, wort(c), { sicher: true }) : `<p class="klein warn">${esc(c.blocked)}</p>`}</section>`).join('')}` : '';
+    const r = v.report;
+    const bericht = r ? `<h4>Abschlussbericht an den Kreisrichter</h4><ul>${r.cases.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p><b>Hauptakte:</b> ${esc(r.finale)}</p><p>${esc(r.verdict)}</p>${r.left === null ? '' : `<p>${esc(r.left)}</p>`}<div class="knoepfe"><button type="button" class="stark" data-neu>Neuer Run</button><a class="knopf" href="../">Chronik ansehen</a></div>` : '';
+    return `<h2>${v.stage === 'vorbei' ? 'Ende des Runs' : 'Die Neumondnacht'}</h2>${alt ? klapp('Bisher in dieser Nacht', absaetze(v.lines.slice(0, alt))) : ''}${absaetze(v.lines.slice(alt))}${teile}${waage}${wahl}${bericht}`;
   }
 
   // --- Ende ------------------------------------------------------------------------
@@ -320,7 +352,7 @@ export class Tafel {
     const taeter = v && v.right && s.cast.participants.some((p) => p.id === v.accused && p.culpritRole === 'direct_actor');
     const urteil = v ? `${taeter ? `<p><b>Der Grund:</b> ${esc(s.cast.motive.reason)}</p>` : ''}
       ${klapp(`Vorgelegt (Beweiskraft ${v.weight}, ${{ high: 'hoch', medium: 'mittel', low: 'niedrig' }[v.level]})`, `<p class="klein">${esc(COURT_DE[v.court].counts)}</p><ul>${v.exhibits.map((e) => `<li>${esc(e.what)} (${e.weight}${e.counted ? '' : ', zählt hier nicht'})</li>`).join('')}</ul>`)}` : '';
-    const danach = w.alt ? '' : w.vorbei
+    const danach = w.alt ? '' : s.night ? `<div class="knoepfe">${this.nachtKnopf(w)}</div>` : w.vorbei
       ? `<p><b>${s.ended.kind === 'murdered' ? 'Der Run ist vorbei.' : 'Das war der letzte Fall dieses Runs.'}</b></p><div class="knoepfe"><button type="button" data-neu>Neuer Run</button><a class="knopf" href="../">Chronik ansehen</a></div>`
       : `<div class="knoepfe"><button type="button" class="stark" data-weiter>Weiter zu Fall ${w.fallNr + 1}, mit allen Folgen</button></div>`;
     return `<h2>${esc(w.alt ? w.altTitel : w.titel)}</h2><p>${esc(s.ended.text)}</p>${urteil}${effekte.filter((x) => x !== s.ended.text).length ? `<ul>${effekte.filter((x) => x !== s.ended.text).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${danach}`;

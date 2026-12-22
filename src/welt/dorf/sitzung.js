@@ -2,6 +2,7 @@
 // Jede Handlung geht durch deskStep (akte.ts), also durch dieselbe Fall-Logik mit derselben Uhr. Darum lässt sich ein
 // Stand mit seinem Link in beiden weiterspielen. Keine Darstellung hier, nur Zustand und Auskunft.
 import { activeCase, deskStep, reopenable } from '../../village/akte.ts';
+import { finaleOpen, finaleView } from '../../village/finale.ts';
 import { carryOut, decodeInvestigation } from '../../village/investigation.ts';
 import { caseTitle, playCase, runQuery } from '../../village/lauf.ts';
 import { caseRecord } from '../../village/meta.ts';
@@ -51,7 +52,9 @@ export function sitzung(village, bank, stand) {
     stand: () => link(fall),
     /** Der nächste Fall mit allen Folgen, oder null, wenn es keinen mehr gibt. */
     weiter: () => (desk.current.ended && desk.current.ended.kind !== 'murdered' && fall < cases ? sitzung(village, bank, { seed, fall: fall + 1, logs, meta }) : null),
-    get vorbei() { return desk.current.ended !== null && (desk.current.ended.kind === 'murdered' || fall >= cases); },
+    get vorbei() { return desk.current.ended !== null && (desk.current.ended.kind === 'murdered' || (fall >= cases && !finaleOpen(desk.current))); },
+    /** Die Neumondnacht nach dem letzten Fall (finale.ts), oder null, solange er läuft. */
+    get nacht() { return finaleView(desk.current, carryOut(desk.current)); },
     /** Wer nicht mehr durchs Dorf läuft: Tote und Verschwundene, Verbannte, Eingesperrte, Geflohene. */
     fort() {
       const out = new Set(gespielt.case.after.villagers.filter((v) => v.status !== 'alive' && v.status !== 'cursed').map((v) => v.id));
@@ -68,7 +71,7 @@ export function sitzung(village, bank, stand) {
     berichte() {
       const tester = (n) => (n <= cases ? `/dorf/ermittlung?${link(n)}` : null);
       const out = [];
-      if (desk.current.ended) out.push(caseRecord(desk.current, { seed, caseIndex: fall, cases, title: titel, next: tester(fall + 1) }));
+      if (desk.current.ended) out.push(caseRecord(desk.current, { seed, caseIndex: fall, cases, title: titel, next: tester(finaleOpen(desk.current) ? fall : fall + 1) }));
       if (desk.old?.reopened && desk.old.ended) out.push(caseRecord(desk.old, { seed, caseIndex: previous.index, cases, title: caseTitle(previous.before, previous.cast), next: tester(fall) }));
       return out;
     },
