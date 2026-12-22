@@ -4,7 +4,7 @@ import Phaser from 'phaser';
 import hagsendInput from 'virtual:hagsend';
 import { parseVillage } from '../village/register.ts';
 import { clockText } from '../village/clock.ts';
-import { WeltSzene, VIEW, passeAusschnittAn, spielzeitAus, stundeAus } from './engine/WeltSzene.js';
+import { FEINHEIT, WeltSzene, leinwand, passeAusschnittAn, spielzeitAus, stundeAus } from './engine/WeltSzene.js';
 import orte from '../../content/dorf/hagsend/orte.json';
 import { baueDorf } from './dorf/karte.js';
 import { abschnitt, aufenthalt, tagesplan } from './dorf/tagesplan.js';
@@ -194,12 +194,15 @@ async function starte(q) {
 }
 
 function spielStarten() {
-  passeAusschnittAn(innerWidth, innerHeight);
+  let feinheit = FEINHEIT;
+  const passeAn = () => passeAusschnittAn(innerWidth, innerHeight, devicePixelRatio || 1, feinheit);
+  passeAn();
+  const [breite, hoehe] = leinwand();
   game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'spiel',
-    width: VIEW.w,
-    height: VIEW.h,
+    width: breite,
+    height: hoehe,
     backgroundColor: '#06070d',
     pixelArt: false,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
@@ -209,16 +212,26 @@ function spielStarten() {
   });
   game.scene.add('welt', WeltSzene, true, { welt });
   window.__welt = game;
+  const neuEinpassen = () => {
+    if (!passeAn()) return;
+    game.scale.setGameSize(...leinwand());
+    welt.szene?.neuAufbauen();
+  };
   // Handy gedreht oder Fenster verändert: Ausschnitt anpassen und die Szene an derselben Stelle neu aufbauen.
   let spaeter = 0;
   addEventListener('resize', () => {
     clearTimeout(spaeter);
     spaeter = setTimeout(() => {
-      if (!passeAusschnittAn(innerWidth, innerHeight)) return;
-      game.scale.setGameSize(VIEW.w, VIEW.h);
-      welt.szene?.neuAufbauen();
+      neuEinpassen();
     }, 250);
   });
+  // Schafft das Gerät keine flüssigen 40 Bilder, wird das Bild etwas gröber, höchstens zweimal.
+  const waechter = setInterval(() => {
+    if (document.hidden || tafel.offen || welt.szene?.wechselt || game.loop.actualFps >= 40) return;
+    feinheit = feinheit > 2 ? 2 : 1.4;
+    neuEinpassen();
+    if (feinheit < 2) clearInterval(waechter);
+  }, 6000);
 }
 
 // Neben die Tafel tippen schließt sie.
