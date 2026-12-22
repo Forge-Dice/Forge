@@ -98,7 +98,7 @@
     {
       "who": "villager:edwin-blackett",
       "why": "Ihr Bruder kennt als Einziger den Ton des Herrn Direktors gut genug, um sie am Sonntag zu vertreten.",
-      "said": "Für {Name} liegt die Entlastung schriftlich vor. Die Ausfertigung obliegt mir, und von mir bekommt der Mann sogar zwei."
+      "said": "Für meinen Bruder {Name} liegt die Entlastung schriftlich vor. Die stell ich ihm aus, auf Wunsch auch doppelt."
     }
   ],
   "bonds": [
@@ -107,23 +107,23 @@
       "kind": "loyalty",
       "strength": 2,
       "note": "Dunnage hat ihr den Amtsschlüssel auch nach der Kündigung gelassen. Sie hält ihn seither für ihren einzigen Untergebenen.",
-      "said": "{Name} ließ mir nach der Kündigung den Amtsschlüssel. Dafür genießt er als mein einziger Untergebener meine volle Fürsorge.",
-      "mourn": "Der Amtsschlüssel blieb mir nach der Kündigung auf Anweisung von {Name}. Ich geb jetzt einen Befehl nach dem andern und mein einziger Untergebener meldet keinen Vollzug mehr."
+      "said": "Dem Wachtmeister {Name} halt ich die Treue. Auf seine Anweisung durfte ich nach der Kündigung den Schlüssel zum Telegrafenamt behalten.",
+      "mourn": "{Name} hat mir nach der Kündigung den Amtsschlüssel gelassen. Jetzt hab ich ein ganzes Telegrafenamt für mich und keinen, dem ich befehlen kann."
     },
     {
       "to": "villager:edwin-blackett",
       "kind": "family",
       "strength": 5,
       "note": "Ihr jüngerer Bruder darf bei seinen Meldungen zwei Mal stottern, ehe sie ihm das Wort abschneidet.",
-      "said": "Zwei Anläufe frei für {Name}. Beim dritten nehm ich meinem kleinen Bruder die Meldung aus dem Mund.",
-      "mourn": "{Name} hat bei Meldungen gestottert, und ich durfte meinem kleinen Bruder ins Wort fallen. Jetzt hab ich jedes Mal das letzte Wort, ohne mich anstrengen zu müssen."
+      "said": "Mein kleiner Bruder {Name} darf bei einer Meldung zweimal stottern. Beim dritten Mal beende ich den Satz dienstlich.",
+      "mourn": "Meinem kleinen Bruder {Name} hab ich beim Stottern immer den Satz zu Ende gesprochen. Jetzt hab ich das letzte Wort ganz ohne Mühe."
     },
     {
       "to": "villager:dorcas-blackett",
       "kind": "family",
       "strength": 3,
       "note": "Hat für die älteste Tochter einen Brief an den Himmel geklopft, damit es vorerst trocken bleibt.",
-      "said": "Für meine Älteste {Name} hab ich dem Himmel schon die Bitte um trockenes Wetter geklopft.",
+      "said": "Für meine Tochter {Name} schick ich sogar dem Himmel ein Telegramm, wenn sie trocken heimkommen will.",
       "mourn": "Für meine Tochter {Name} hatte ich beim Himmel um Aufschub für den Regen ersucht. Die Antwort tropft mir seit heut früh auf die Taste."
     },
     {
@@ -132,15 +132,15 @@
       "strength": 4,
       "note": "Ihr Junge trägt noch ihre alte Amtsmütze. Sie streicht die Nummer nach, wenn er sie abkratzt.",
       "said": "Mein Junge {Name} trägt meine alte Amtsmütze. Er kratzt die Nummer ab und auf höhere Weisung mal ich sie wieder hin.",
-      "mourn": "{Name} hat mir jede Woche die Nummer von der Mütze gekratzt. Ich hab meinem Jungen heut eine neue draufgeschrieben, ganz dünn, damit er’s leichter hat."
+      "mourn": "Mein Junge {Name} hat jede Woche die Nummer von meiner alten Amtsmütze gekratzt. Heut hab ich sie dünner draufgemalt, damit er’s leichter hat."
     },
     {
       "to": "villager:alice-blackett",
       "kind": "family",
       "strength": 5,
       "note": "In der guten Stunde vor dem Schlafengehen gehört die Behörde der jüngsten Tochter.",
-      "said": "Eine Stunde vorm Schlafengehen gehört das ganze Amt meiner Jüngsten {Name}. Sogar der Direktor muss dann der Königin die Schuhe ausziehen.",
-      "mourn": "{Name} war vor dem Schlafengehen eine Stunde lang meine Vorgesetzte. Der Direktor fragt nach meiner Tochter und ich bring’s nicht übers Herz, ihn aus dem Märchenbuch zu nehmen."
+      "said": "Meine Jüngste {Name} bestimmt vorm Schlafengehen eine Stunde lang, was im Amt geschieht. Auf höhere Weisung les ich dann Märchen vor.",
+      "mourn": "Meine Tochter {Name} war beim Vorlesen meine Vorgesetzte. Jetzt darf ich das Buch zuklappen, wann ich will, und sitz noch immer vor derselben Seite."
     }
   ],
   "heartpieces": [

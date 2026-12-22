@@ -393,7 +393,7 @@ describe("voices", () => {
         for (const a of r.answers) {
           if (a.blockId === null) continue;
           all++;
-          if (a.blockId.startsWith("figur.")) {
+          if (a.blockId.startsWith("figur.") || a.blockId.startsWith("antwort.")) {
             own++;
             expect(a.blockId).toContain(r.villager.id.replace("villager:", ""));
             expect(a.text).not.toMatch(/\{[A-Za-z]+\}/);

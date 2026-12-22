@@ -106,7 +106,7 @@
       "kind": "complicity",
       "strength": 3,
       "note": "Der Pfarrer duldet das Ross auf dem Kirchacker. Sie erklärt dafür, warum die Armenfahrt schon wieder ausfällt.",
-      "said": "{Name} und ich kümmern uns um die Armenfahrt. Er hat die Weide, ich hab jeden Sonntag eine neue Auskunft über das werte Befinden der Gäule."
+      "said": "Pfarrer {Name} und ich sprechen uns vor der Armenfahrt ab. Fragt einer, wo der zweite Gaul bleibt, geb ich Auskunft und er sagt Amen!"
     },
     {
       "to": "villager:francis-chislett",
@@ -114,15 +114,15 @@
       "strength": 3,
       "note": "Ihr Mann darf über den Preis für die Tiere reden. Bei der Auswahl zeigt sie ihm den Ausgang.",
       "said": "Mein Mann {Name} darf den Preis fürs Pferd aushandeln, aber beim Aussuchen bleibt er vorm Tor.",
-      "mourn": "Mit {Name} hab ich um jeden Gaul gestritten, ehe mein Mann auch nur den Preis wusste. Heut hab ich einen gekauft und keiner hat das Maul aufgemacht."
+      "mourn": "Mit meinem Mann {Name} hab ich um jeden Gaul gestritten, ehe wir den Preis wussten. Heut hab ich einen gekauft und keiner hat das Maul aufgemacht."
     },
     {
       "to": "villager:bernard-chislett",
       "kind": "family",
       "strength": 5,
       "note": "Ihr ältester Sohn musste ihr schwören, nur die Spitzen abzuschneiden. Dass er ihr Knie mitträgt, merkt sie am Gang.",
-      "said": "Meinem Ältesten {Name} erlaub ich nur die Spitzen, das hat er schwören müssen. Warum der jetzt genau wie ich mit dem Knie wegknickt, möcht ich wissen.",
-      "mourn": "{Name} hat mir geschworen, nur die Spitzen zu schneiden. Mein ältester Junge knickte mit mir ein, jetzt muss mein Knie für beide halten."
+      "said": "Mein ältester Sohn {Name} schert die Pferde. An meinen Wallach darf er nur, wenn er schwört, der herrlichen Mähne bloß die Spitzen zu kürzen.",
+      "mourn": "Mein Ältester {Name} hat den Pferden nur die Spitzen der Mähne geschnitten. Jetzt kommt mir keiner mehr mit der Schere in den Stall!"
     },
     {
       "to": "villager:dinah-chislett",
@@ -130,14 +130,14 @@
       "strength": 4,
       "note": "Schickt der Tochter bei schlechtem Wetter den Stallburschen bis zur ersten trockenen Stelle entgegen.",
       "said": "Bei Regen schick ich meiner Tochter {Name} den Stallburschen entgegen. Bis unters erste trockene Dach, weiter soll er sich nicht wagen.",
-      "mourn": "Wenn {Name} mit den Eseln im Regen steckte, musste der Bursche meiner Tochter entgegen. Steht der Kerl heut schon wieder mit dem Mantel da!"
+      "mourn": "Meiner Tochter {Name} hab ich bei Regen den Stallburschen entgegengeschickt. Steht der Kerl heut schon wieder mit dem Mantel da!"
     },
     {
       "to": "villager:alfie-chislett",
       "kind": "family",
       "strength": 5,
       "note": "Lässt ihrem Jüngsten den Hut für den Sieger. Vor der Preisverleihung muss er das Futter abdecken.",
-      "said": "Mein Jüngster {Name} kriegt meinen Hut für den Sieger beim Froschspringen. Erst deckt er mir den Hafer ab, dann wird gekrönt.",
+      "said": "Mein Jüngster {Name} kriegt meinen Hut als Kutsche für den Sieger beim Froschspringen. Der Herr reist standesgemäß.",
       "mourn": "Zur Siegerehrung hat mein Jüngster {Name} sich meinen Hut geholt. Wer mir den Frosch da jetzt rausschmeißt, fliegt hinterher!"
     },
     {
@@ -145,23 +145,23 @@
       "kind": "owes",
       "strength": 3,
       "note": "Die zwei Schilling für Samsons Eisen schuldet sie Noah Rawdon noch. Will er sie wirklich haben, kann er gleich mit zur Bahn gehen und die Zahnlücke des geretteten Wallachs erklären.",
-      "said": "Zwei Schilling schulde ich {Name} für Samsons Eisen. Soll er ruhig mit mir zur Bahn gehen und dem Herrn dort die herrliche Zahnlücke des Wallachs zeigen.",
-      "mourn": "Die zwei Schilling für den Beschlag war ich {Name} noch schuldig. Das herrliche Tier lässt mich seitdem nicht mehr an den Huf, dabei wollt ich bloß nach seinem Zeichen sehen."
+      "said": "Zwei Schilling schulde ich {Name} für die Hufeisen meines blinden Wallachs. Erst prüf ich den Sitz, dann zahl ich!",
+      "mourn": "Zwei Schilling war ich {Name} fürs Beschlagen meines Wallachs schuldig. Jetzt lässt das herrliche Tier keinen andern mehr an den Huf."
     },
     {
       "to": "villager:peregrine-rawdon",
       "kind": "complicity",
       "strength": 4,
       "note": "Bescheinigt Peregrine Rawdon jeden Beschlag, solange der ihr die zu hohen Eisen für die Versteigerung einwickelt, ohne nach dem Namen des Pferdes zu fragen.",
-      "said": "Mit {Name} bin ich rasch einig über den Beschlag. Wenn er mir die Eisen einpackt, braucht das liebe Vieh noch keinen Namen."
+      "said": "Mit {Name} mach ich Geschäfte, die bleiben in der Schmiede. Wenn ich Hufeisen hol, fragt er nie nach dem Pferd."
     },
     {
       "to": "villager:nathaniel-mowbray",
       "kind": "owed",
       "strength": 3,
       "note": "Nach dem Brand hat sie den eigenen Gäulen Platz für Mowbrays Stuten abgeknapst. Die sechs Fuhren Hafer schuldet er ihr bis vor die Stalltür, und wehe, der lädt schon am Tor ab.",
-      "said": "Seit ich nach dem Brand seine Stuten aufgenommen hab, schuldet mir {Name} sechs Fuhren Hafer. Bis an die Stalltür, wehe, der kippt mir den ans Tor!",
-      "mourn": "Sechs Fuhren Hafer war mir {Name} für den Platz im Stall schuldig. Die Stuten haben sich wenigstens bedankt, jede beim Rausgehen mit der Nase an meiner Hand."
+      "said": "{Name} schuldet mir sechs Fuhren Hafer, weil ich seine Stuten nach dem Brand aufgenommen hab. Bis an die Stalltür, wehe, der kippt mir den ans Tor!",
+      "mourn": "Sechs Fuhren Hafer war mir {Name} für den Stall schuldig. Die Stuten haben sich wenigstens bedankt, jede mit der Nase an meiner Hand."
     }
   ],
   "heartpieces": [
