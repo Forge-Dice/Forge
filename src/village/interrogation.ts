@@ -1563,7 +1563,9 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
     // Die spitzen Sätze zum Ort („Im Bett. Schön für dich.“) nicht zu jemandem, der trauert oder Angst hat, und nicht zum Opfer.
     const feeling = s.reactions.get(who)?.feeling;
     const tender = soft || s.cast.participants.some((p) => p.id === who && p.role === "victim");
-    const own = tender ? undefined : b.ortSpezial?.[ort]?.filter((x) => !s.saidLines.has(x));
+    // „Dann war ganz Hagsend zu Hause, so wie’s klingt.“ erst, wenn schon jemand im Fall dasselbe gesagt hat;
+    // „Das sagen hier alle.“ auch ab dem zweiten Fall (Seed 3743, Fall 4: der Erste des Falls).
+    const own = tender ? undefined : b.ortSpezial?.[ort]?.filter((x) => !s.saidLines.has(x) && !(/ganz Hagsend/.test(x) && before === undefined) && !(/sagen hier alle/.test(x) && before === undefined && !s.laterCase));
     if (own !== undefined && own.length > 0 && rng() < 0.5) return pickLine(own, rng, s.saidLines);
     return fill(pickLine(b.ort, rng, s.saidLines), "{Ort}", a.facts.Ort);
   }
