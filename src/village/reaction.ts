@@ -341,7 +341,8 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     Opfer: cast.target !== null ? cast.target.heartpiece.name : victimNames(victims, callName),
     Tat: cast.target !== null ? HARM_DE[cast.target.harm] : CRIME_DE[cast.crime],
     Zeit: timeAs(v, minutes),
-    ...(owner !== null && owner.id !== v.id ? { Besitzer: nameAs(v, owner.name) } : {}),
+    // Wie die anderen Namen: Florence Cripps sagt über den Glaser Elijah Cripps nicht „vor Cripps“.
+    ...(owner !== null && owner.id !== v.id ? { Besitzer: callName(owner) } : {}),
     ...(v.heartpieces[0] !== undefined ? { Herzstueck: v.heartpieces[0].name } : {}),
   };
   // Nicht das Opfer dieses Falls: „Frag Martha.“ über die ermordete Martha (8 von 1 312 Ortsangaben).
