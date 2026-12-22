@@ -127,7 +127,7 @@ export type InterrogationState = {
  * person was the victim, how it ended, and the person's lines then (`used`, keys of the repeat lock), so
  * they do not say the same sentences again and Brack does not introduce himself twice.
  */
-export type Met = { readonly id: string; readonly opfer?: string; readonly wasVictim: boolean; readonly ended: "gut" | "zu" | "vorgehalten"; readonly used: readonly string[] };
+export type Met = { readonly id: string; readonly opfer?: string; readonly wasVictim: boolean; readonly ended: "gut" | "zu" | "vorgehalten"; readonly used: readonly string[]; /** Their accusation, held against someone, proved wrong. */ readonly misled?: boolean };
 
 /** How often Brack opens with who sent him, when someone did. */
 export const REFERRAL_GREETING = 0.5;
@@ -955,7 +955,7 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const m = s.met.get(who);
   const w = all.wiedersehen;
   const tie = verdictTie(s, who);
-  const pool = tie !== undefined && all.urteil !== undefined ? all.urteil.antwort[tie.kind].map((x) => x.replaceAll("{Name}", tie.name)) : m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : m.ended !== "gut" && outcome === "gut" && w.antwort.versoehnt !== undefined ? w.antwort.versoehnt : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
+  const pool = tie !== undefined && all.urteil !== undefined ? all.urteil.antwort[tie.kind].map((x) => x.replaceAll("{Name}", tie.name)) : m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : m.ended !== "gut" && outcome === "gut" && w.antwort.versoehnt !== undefined ? w.antwort.versoehnt : m.ended === "gut" && m.misled === true && !m.wasVictim && w.antwort.irregefuehrt !== undefined && !s.cast.participants.some((p) => p.id === who && p.role === "victim") ? w.antwort.irregefuehrt : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
   // Auf Bracks Beileid antwortet die Person darauf, nicht auf seinen Ton.
   const lost = s.saidLines.has(`trauer|${who}`) ? mournedTie(s, who) : undefined;
   const grief = lost === undefined ? undefined : all.trauer?.antwort[outcome].map((x) => x.replaceAll("{Name}", callIn(s, v, person(s, lost))));
@@ -1195,13 +1195,15 @@ function reunionLine(s: InterrogationState, who: string, tone: OpenTone, rng: ()
       ? pickLine(w.zu, rng, s.saidLines, avoid)
       : m.ended === "vorgehalten"
         ? pickLine(w.vorgehalten, rng, s.saidLines, avoid)
+        : m.misled === true && w.irregefuehrt !== undefined
+          ? pickLine(w.irregefuehrt, rng, s.saidLines, avoid)
         : m.opfer !== undefined && rng() < 0.6
           ? pickLine(w.bezug, rng, s.saidLines, avoid).replaceAll("{Opfer}", m.opfer)
           : pickLine(w.bekannt, rng, s.saidLines, avoid);
   // Nach einer zugeschlagenen Tür, einem Vorhalt oder beim Opfer steht der erste Satz für sich: „Wir sind nicht gut
   // auseinandergegangen. Ich freu mich, dass du da bist.“ las sich wie zwei Leute.
   const toneLines = w.einstiege[tone];
-  if (toneLines === undefined || m.wasVictim || victimNow || m.ended !== "gut") return lead;
+  if (toneLines === undefined || m.wasVictim || victimNow || m.ended !== "gut" || (m.misled === true && w.irregefuehrt !== undefined)) return lead;
   return `${lead} ${pickLine(toneLines, rng, s.saidLines, avoid)}`;
 }
 
@@ -1238,6 +1240,8 @@ export function metRecords(s: InterrogationState): Met[] {
     id,
     ...(opfer !== undefined ? { opfer } : {}),
     wasVictim: victims.some((p) => p.id === id),
+    // Hat Brack jemandem die Beschuldigung dieser Person vorgehalten, und sie war falsch, weiß er das beim nächsten Mal.
+    ...(s.log.some((e) => e.action.kind === "press" && e.effects.some((f) => f.includes("Druckmittel war falsch")) && s.leverage.some((l) => l.id === (e.action as { leverage: number }).leverage && l.kind === "accusation" && l.from === id)) ? { misled: true } : {}),
     ended: s.closed.has(id) ? "zu" : s.log.some((e) => e.who === id && e.action.kind === "press") ? "vorgehalten" : "gut",
     // Was die Person erzählt hat (Fehde, Bindung, Beziehung) und das Gerücht, das Brack ihr schon vorgehalten hat,
     // ist im nächsten Fall keine Neuigkeit; die Standardlüge kommt dann mit dem anderen Anfang.
