@@ -671,7 +671,7 @@ const NIGHT = [20, 21, 22, 23, 0, 1, 2, 3, 4, 5] as const;
 export const inWindow = (from: number, h: number) => (h - from + 24) % 24 < 2;
 
 export function tatzeitText(from: number): string {
-  return `Passiert sein muss es zwischen ${hourText(from)} und ${hourText((from + 2) % 24)}.`;
+  return `Passiert sein muss es in der Nacht, zwischen ${hourText(from)} und ${hourText((from + 2) % 24)}.`;
 }
 
 /** The time phrase a reading ends with. */

@@ -238,3 +238,43 @@ describe("Unter einem Dach", () => {
     expect(pairs).toBeGreaterThan(0);
   });
 });
+
+describe("Was der nächste Fall erzählt", () => {
+  it("sagt, warum der Ruf gesunken ist", () => {
+    const c = cases[0]!;
+    const next = cases[1]!;
+    const dropped = startInvestigation(c.before, c.cast, bank);
+    step(dropped, { kind: "drop" });
+    expect(startInvestigation(next.before, next.cast, bank, { carry: carryOut(dropped) }).carried.join(" ")).toContain("aufgegeben");
+
+    let hanged = 0;
+    for (const x of cases) {
+      const s = startInvestigation(x.before, x.cast, bank, { rival: "Silas Fenwick" });
+      for (let i = 0; i < 12 && s.ended === null; i++) step(s, { kind: "wait", until: "sleep" });
+      if (s.ended?.kind !== "rival") continue;
+      const slip = carryOut(s).slip!;
+      expect(slip).toContain("Silas Fenwick");
+      if (s.ended.rivalHanged === undefined) continue;
+      expect(slip).toContain(person(s, s.ended.rivalHanged).name);
+      hanged++;
+    }
+    expect(hanged).toBeGreaterThan(0);
+  });
+
+  it("ein richtiges Urteil kostet nichts und erklärt nichts", () => {
+    expect(carryOut(startInvestigation(cases[0]!.before, cases[0]!.cast, bank)).slip).toBeUndefined();
+  });
+
+  it("dieselbe Begegnung steht nur einmal im Notizbuch", () => {
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      for (const id of s.verhoer.reactions.keys()) {
+        s.known.add(id);
+        s.verhoer.patience.set(id, 99);
+        for (const a of [{ kind: "witness", who: id }, { kind: "witness", who: id }, { kind: "ask", who: id, occasion: "suspicion" }] as const) step(s, a);
+      }
+      const keys = s.verhoer.testimonies.map((x) => `${x.from}|${x.about}|${x.t.kind}`);
+      expect(new Set(keys).size).toBe(keys.length);
+    }
+  });
+});

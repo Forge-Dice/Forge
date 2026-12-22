@@ -144,7 +144,7 @@ export function motivesOf(village: VillageState, a: Villager, b: Villager): { re
   if (own !== undefined) out.push({ kind: "feud", reason: `${a.name} lag mit ${b.name} im Streit. ${own.cause}` });
   else if (theirs !== undefined) out.push({ kind: "feud", reason: `${b.name} lag mit ${a.name} im Streit. ${theirs.cause}` });
   const secret = a.secrets.filter((s) => !s.exposed && s.severity >= 3 && s.knownBy.includes(b.id)).sort((x, y) => y.severity - x.severity)[0];
-  if (secret !== undefined) out.push({ kind: "silence", reason: `${b.name} wusste zu viel über ${a.name}. ${secret.text}` });
+  if (secret !== undefined) out.push({ kind: "silence", reason: `${b.name} wusste zu viel über ${a.name}: „${secret.text}“` });
   const bond = (...kinds: readonly string[]) => a.bonds.find((x) => x.to === b.id && kinds.includes(x.kind));
   const debt = bond("owes", "owed");
   if (debt !== undefined) out.push({ kind: "debt", reason: `Zwischen ${a.name} und ${b.name} war eine Schuld offen. ${debt.note}` });
