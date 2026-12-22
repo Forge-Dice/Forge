@@ -22,7 +22,6 @@ import {
   type Game,
 } from "./game.ts";
 import { parseRunMeta, runMetaQuery } from "../village/paths.ts";
-import { plotSectOf } from "../village/plot.ts";
 import { renderCaseList, renderGame, renderHelp, renderStart, renderAkte, type Feedback } from "./web-page.ts";
 import { PLAY_CASES, loadPlayPackage, loadSaveInLang, playCaseName, type PlayCaseName } from "./cases.ts";
 import { DEFAULT_LANG, MESSAGES, parseLang, type Lang } from "./messages.ts";
@@ -35,12 +34,10 @@ import { caseTitle, renderRun } from "./run-page.ts";
 import { renderInterrogation } from "./interrogation-page.ts";
 import { decodeActions, replay } from "../village/interrogation.ts";
 import { generateRun } from "../village/run.ts";
-import { RUN_CASES, runPlanner, type PlannedCase } from "../village/plan.ts";
+import { playCase } from "../village/lauf.ts";
 import { padVillage } from "../village/filler.ts";
 import { defaultBank } from "../village/voice/bank-files.ts";
-import { runCalendar } from "../village/clock.ts";
-import { carryOut, decodeInvestigation, FRESH_CARRY, startInvestigation, type Action as InvestigationAction, type Carry, type InvestigationState } from "../village/investigation.ts";
-import { replayDesk } from "../village/akte.ts";
+import { decodeInvestigation } from "../village/investigation.ts";
 import { renderInvestigation } from "./investigation-page.ts";
 import { renderVillage } from "./village-page.ts";
 import { hagsend } from "../village/hagsend.ts";
@@ -478,37 +475,14 @@ export function createWebHandler(
       const village = padded ? padVillage(hagsend(), 200, 7) : hagsend();
       const bank = defaultBank();
       const index = Number(rawCase);
-      const cases = RUN_CASES;
-      const noCase = () => text(404, "Diesen Fall gibt es in diesem Run nicht.");
-      if (index > cases) return noCase();
-      // Jeder Fall wird erst besetzt, wenn feststeht, wen die früheren gekostet haben: Gehenkte kommen nicht wieder.
-      const planner = runPlanner(village, seed);
-      const cal = runCalendar(seed, cases);
       const meta = parseRunMeta(url.searchParams);
-      // Die früheren Fälle des Runs werden nachgespielt; ihre Folgen kommen im nächsten an.
-      const logOf = (i: number) => decodeInvestigation(url.searchParams.get(`l${i}`) ?? (i === index ? (url.searchParams.get("log") ?? "") : ""));
-      let carry: Carry = FRESH_CARRY;
-      const earlier: InvestigationAction[][] = [];
-      // Jeder Fall wird mit dem vorigen nachgespielt: Dessen Akte lässt sich wieder aufschlagen (akte.ts).
-      let prevState: InvestigationState | null = null;
-      const caseOpts = (i: number) => ({ runDay: cal.startDays[i - 1] ?? 0, moonAge: cal.moonAge, carry, ...meta, plot: { sect: plotSectOf(seed), caseIndex: i, cases } });
-      let prevCase: PlannedCase | null = null;
-      for (let i = 1; i < index; i++) {
-        const prev = planner.next(carry);
-        if (prev === null) return noCase();
-        prevCase = prev;
-        const acts = logOf(prev.index);
-        earlier.push(acts);
-        const desk = replayDesk(startInvestigation(prev.before, prev.cast, bank, caseOpts(prev.index)), prevState, acts);
-        carry = carryOut(desk.current);
-        prevState = desk.current;
-      }
-      const c = planner.next(carry);
-      if (c === null) return noCase();
-      const actions = logOf(c.index);
-      const desk = replayDesk(startInvestigation(c.before, c.cast, bank, caseOpts(c.index)), prevState, actions);
-      const file = desk.old !== null && prevCase !== null ? { index: prevCase.index, title: caseTitle(prevCase.before, prevCase.cast), state: desk.old, focus: desk.focus, news: desk.news } : undefined;
-      return html(renderInvestigation(desk.current, { seed, caseIndex: c.index, cases, padded, actions, earlier, title: caseTitle(c.before, c.cast), meta, ...(file !== undefined ? { file } : {}) }));
+      // Jeder Fall wird mit den früheren nachgespielt (lauf.ts); ihre Folgen kommen im nächsten an.
+      const logs = Array.from({ length: index }, (_, k) => decodeInvestigation(url.searchParams.get(`l${k + 1}`) ?? (k + 1 === index ? (url.searchParams.get("log") ?? "") : "")));
+      const played = playCase(village, bank, seed, index, logs, meta);
+      if (played === null) return text(404, "Diesen Fall gibt es in diesem Run nicht.");
+      const { case: c, desk, previous } = played;
+      const file = desk.old !== null && previous !== null ? { index: previous.index, title: caseTitle(previous.before, previous.cast), state: desk.old, focus: desk.focus, news: desk.news } : undefined;
+      return html(renderInvestigation(desk.current, { seed, caseIndex: c.index, cases: played.cases, padded, actions: logs[index - 1]!, earlier: logs.slice(0, -1), title: caseTitle(c.before, c.cast), meta, ...(file !== undefined ? { file } : {}) }));
     }
     if (method === "GET" && url.pathname === "/sprache") {
       // Only the app's own pages: never another host (a tab or newline after "/" is dropped by
