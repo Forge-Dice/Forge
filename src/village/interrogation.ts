@@ -1060,7 +1060,9 @@ function farewellBack(s: InterrogationState, who: string, lines: NonNullable<Ret
   const met = accused !== undefined && s.log.some((e) => e.who === accused);
   if (accused !== undefined) return say(met ? lines.nachVerdacht?.filter((x) => !GO_THERE.test(x)) : lines.nachVerdacht, callIn(s, v, person(s, accused)));
   const dodges = mine.filter((e) => e.answer !== undefined && ["evade", "refuse", "feign", "deflect"].includes(e.answer.stance ?? "")).length;
-  if (dodges >= 2) return say(lines.nachAusweichen);
+  // „Du hast deine Antworten. Mehr gibt’s nicht.“ ist trotzig: das sagt keiner, der Angst hat oder trauert (Seed 3085, Fanny als Opfer).
+  const feeling = s.reactions.get(who)?.feeling;
+  if (dodges >= 2 && feeling !== "fear" && feeling !== "grief") return say(lines.nachAusweichen);
   return undefined;
 }
 
