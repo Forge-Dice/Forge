@@ -79,7 +79,7 @@ ${closed ? "" : `<div class="acts">${asks}${presses}</div>`}</section>`;
       ? `<p class="muted">Noch nichts gefragt.</p>`
       : `<ol class="log">${s.log
           .map((e) => {
-            const what = e.action.kind === "ask" ? (QUESTION_DE[e.action.occasion] ?? e.action.occasion) : e.action.kind === "press" ? `Druck mit #${e.action.leverage}` : e.action.kind === "remark" ? `Einwurf: ${e.action.tone}` : e.action.kind === "farewell" ? "Abschied" : `Gegenfrage: ${e.action.how}`;
+            const what = e.action.kind === "witness" ? (e.action.about === undefined ? "Wen gesehen?" : `Stimmt das mit ${name(e.action.about)}?`) : e.action.kind === "ask" ? (QUESTION_DE[e.action.occasion] ?? e.action.occasion) : e.action.kind === "press" ? `Druck mit #${e.action.leverage}` : e.action.kind === "remark" ? `Einwurf: ${e.action.tone}` : e.action.kind === "farewell" ? "Abschied" : `Gegenfrage: ${e.action.how}`;
             return `<li><span class="who">${escape(name(e.who))} · ${escape(what)}</span>„${escape(fullText(e))}“${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`;
           })
           .join("")}</ol>`;

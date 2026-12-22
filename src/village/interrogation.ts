@@ -739,7 +739,7 @@ export function nightBoard(s: InterrogationState): NightNote[] {
   return ids.map((id) => {
     const claim = s.placed.has(id) ? s.night.stays.get(id)!.claim : undefined;
     const mine = s.testimonies.filter((x) => x.about === id);
-    const say = (t: Testimony) => (t.kind === "outside" ? `gegen ${hourText(t.hour)} draußen gesehen` : t.kind === "there" ? `${placeText(s, t.place)} gesehen` : "dort nicht gesehen");
+    const say = (t: Testimony) => (t.kind === "outside" ? `gegen ${hourText(t.hour)} draußen gesehen` : t.kind === "there" ? `${placeText(s, t.place)} gesehen` : t.kind === "light" ? "im Haus brannte Licht" : "dort nicht gesehen");
     return {
       who: id,
       claim: claim === undefined ? "" : placeText(s, claim),
@@ -750,7 +750,8 @@ export function nightBoard(s: InterrogationState): NightNote[] {
 }
 
 /** How likely someone with something to tell about the night holds back at first, by feeling. */
-const NIGHT_SHY: Partial<Record<Answer["feeling"], number>> = { fear: 0.4, anger: 0.25, greed: 0.25, grief: 0.15 };
+const NIGHT_SHY: Partial<Record<Answer["feeling"], number>> = { fear: 0.4, anger: 0.25, greed: 0.25, grief: 0.2 };
+const NIGHT_SHY_ELSE = 0.15;
 
 /** The question about the night: whom did you see, or is it true what X says. */
 function witness(s: InterrogationState, who: string, about: string | undefined): LogEntry {
@@ -798,9 +799,12 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
 
   if (about === undefined) {
     const seen = sawOf(s.night, who).filter((x) => !s.slain.has(x.who));
-    if (seen.length > 0 && !again && !stay.lies && rng() < (NIGHT_SHY[feeling] ?? 0.08)) {
+    // Wer lügt, bleibt vage; wer sich nur nicht traut, klingt beim ersten Mal manchmal genauso. Erst das Nachhaken trennt die beiden.
+    const spot = (SPOTS as readonly string[]).includes(stay.claim);
+    const vague = seen.length === 0 && stay.lies && spot;
+    if (!again && (vague || (seen.length > 0 && !stay.lies && rng() < (NIGHT_SHY[feeling] ?? NIGHT_SHY_ELSE)))) {
       effects.push(`${v.name} weicht der Frage aus. Nachhaken lohnt sich vielleicht.`);
-      return done(line(l.ausweichen), false);
+      return done(line(spot && (vague || rng() < 0.6) ? l.vage : l.ausweichen), false);
     }
     s.asked.add(`${key}|fertig`);
     const there = seen.filter((x) => x.t.kind === "there").slice(0, 2);
@@ -817,11 +821,10 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
       parts.push(line(l.draussen, { id: outside.who, hour: outside.t.hour }));
     }
     if (parts.length === 0) {
-      const spot = (SPOTS as readonly string[]).includes(stay.claim);
-      place = !(stay.lies && spot);
+      place = !vague;
       parts.push(line(stay.claim === HOME ? l.niemandHeim : place ? l.niemandOrt : l.vage));
     }
-    return done(`${lead}${parts.join(" ")}`, place);
+    return done(`${vague ? "" : lead}${parts.join(" ")}`, place);
   }
 
   const claim = s.night.stays.get(about)!.claim;
@@ -835,13 +838,16 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
   s.asked.add(`${key}|fertig`);
   const ort = placeText(s, claim);
   if (t === null) {
+    if (stay.claim === claim && claim !== HOME) return done(`${lead}${line(l.vage)}`, false);
     const home = claim === HOME && rng() < 0.5;
     return done(`${lead}${home ? line(l.weissNichtHeim, { id: about }) : line(l.weissNicht, { id: about })}`, !home);
   }
   tell(about, t);
-  if (against === false) effects.push(`${v.name} bestätigt, was ${person(s, about).name} über die Nacht sagt.`);
+  if (t.kind === "light") effects.push(`Bei ${person(s, about).name} brannte Licht. Das passt zur Aussage, beweist sie aber nicht.`);
+  else if (against === false) effects.push(`${v.name} bestätigt, was ${person(s, about).name} über die Nacht sagt.`);
   const text =
-    t.kind === "outside" ? line(against === true ? l.neinDraussen : l.vielleichtDraussen, { id: about, hour: t.hour, ort })
+    t.kind === "light" ? line(l.licht, { id: about })
+    : t.kind === "outside" ? line(against === true ? l.neinDraussen : l.vielleichtDraussen, { id: about, hour: t.hour, ort })
     : t.kind === "absent" ? (claim === `with:${who}` ? line(l.neinBeiMir, { id: about }) : line(l.neinDa, { id: about, ort }))
     : against === true ? line(l.neinWoanders, { id: about, ort, dort: placeText(s, t.place) })
     : claim === `with:${who}` ? line(l.jaBeiMir, { id: about })
@@ -923,8 +929,9 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
       if (smaller !== undefined) exposeSecret(smaller.id);
     }
   } else if (response === "lie_again") {
-    effects.push(`${v.name} bleibt bei der Lüge. Mit einem zweiten Druckmittel bricht es vielleicht.`);
-    if (s.usedLeverage.size > 0 && s.leverage.filter((l) => l.against === who && s.usedLeverage.has(l.id)).length >= 2 && lev.secretId !== undefined) exposeSecret(lev.secretId);
+    const second = s.leverage.filter((l) => l.against === who && s.usedLeverage.has(l.id)).length >= 2;
+    effects.push(`${v.name} bleibt bei der Lüge.${second ? "" : " Mit einem zweiten Druckmittel bricht es vielleicht."}`);
+    if (second && lev.secretId !== undefined) exposeSecret(lev.secretId);
   } else if (response === "rage" || response === "attack") {
     effects.push(response === "attack" ? `${v.name} geht auf dich los. ${v.pressureText}` : `${v.name} tobt. ${v.pressureText}`);
     if (lev.secretId !== undefined && response === "rage") exposeSecret(lev.secretId);
@@ -1595,7 +1602,9 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const x = person(s, action.about);
     const claim = s.night.stays.get(action.about)?.claim ?? HOME;
     const f = x.sex === "f";
-    return upperStarts(pickLine(again ? all.nacht.pruefenWieder : all.nacht.pruefen, rng, s.saidLines, avoid)
+    // „Hast du ihn da gesehen?“ fragt man nicht, wenn er im eigenen Bett gelegen haben will.
+    const pruefen = claim === HOME ? all.nacht.pruefen.filter((l) => !l.includes("da gesehen")) : all.nacht.pruefen;
+    return upperStarts(pickLine(again ? all.nacht.pruefenWieder : pruefen, rng, s.saidLines, avoid)
       .replaceAll("{Name}", x.name).replaceAll("{er}", f ? "sie" : "er").replaceAll("{ihn}", f ? "sie" : "ihn").replaceAll("{Ort}", claim === `with:${action.who}` ? "bei dir" : placeText(s, claim)));
   }
   if (action.kind === "remark") {

@@ -1,7 +1,7 @@
 import { CHECK_DE, CHECK_WHAT, CHECKS } from "./checks.ts";
 import { investigatorLines, OPEN_TONES } from "./ermittler.ts";
 import type { Trace } from "./evidence.ts";
-import { aboutTargets, canFarewell, canReply, QUESTIONS, remarkOptions, REPLIES, REPLY_DE } from "./interrogation.ts";
+import { aboutTargets, canFarewell, canReply, QUESTIONS, nightBoard, remarkOptions, REPLIES, REPLY_DE, witnessTargets } from "./interrogation.ts";
 import { allTraces, explainedBy, power, priceFor, type Action, type Entry, type InvestigationState, type Reading } from "./investigation.ts";
 import { GIFTS } from "./purse.ts";
 import type { Villager } from "./register.ts";
@@ -31,6 +31,7 @@ export const ASK_SAY: Readonly<Partial<Record<Occasion, string>>> = {
   own_secret: "Was verschweigst du mir?",
   heartpiece_lost: "Was ist passiert?",
 };
+export const WITNESS_LABEL = "Wen hast du nachts gesehen?";
 export const LEVERAGE_DE = { accusation: "Beschuldigung", secret: "Geheimnis", alibi: "Alibi hält nicht", lie: "Lüge" } as const;
 /** How far a talk is, at a glance. */
 export const TALK_STATE_DE = { "st-new": "noch nicht gesprochen", "st-open": "redet noch", "st-done": "redet nicht mehr" } as const;
@@ -93,6 +94,8 @@ export type TalkOffers = {
   readonly questions: readonly Offer[];
   /** „Was hältst du von …?“ about the known people of the case. */
   readonly about: readonly Offer[];
+  /** „Stimmt das mit …?“: the story of someone who has said where they were (nacht.ts). */
+  readonly confirm: readonly Offer[];
   /** Leverage against this person. */
   readonly press: readonly Offer[];
   readonly farewell: Offer | null;
@@ -115,6 +118,8 @@ export function talkOffers(s: InvestigationState, id: string): TalkOffers {
   // „Was hältst du von …?“ über jede bekannte Person des Falls, nicht nur über die, die sie selbst nennen würde.
   const targets = aboutTargets(s.verhoer, id).filter((t) => s.known.has(t));
   if (targets.length === 0) questions.push({ action: { kind: "ask", who: id, occasion: "about_person" }, label: `${ASK_LABEL.about_person}${again(`${id}|about_person`)}` });
+  // Die Nacht: wen jemand gesehen hat. Ist das erzählt, verschwindet die Frage.
+  if (!s.verhoer.asked.has(`${id}|gesehen|fertig`)) questions.splice(1, 0, { action: { kind: "witness", who: id }, label: `${WITNESS_LABEL}${again(`${id}|gesehen`)}` });
   return {
     // Auf eine Gegenfrage kann man antworten: ehrlich, bestimmt oder gar nicht.
     replies: canReply(s.verhoer, id) ? REPLIES.map((how) => ({ action: { kind: "reply", who: id, how }, label: REPLY_DE[how].label })) : [],
@@ -122,6 +127,7 @@ export function talkOffers(s: InvestigationState, id: string): TalkOffers {
     remarks: remarkOptions(s.verhoer, id).map((tone) => ({ action: { kind: "remark", who: id, tone }, label: investigatorLines().einwuerfe[tone].label })),
     questions,
     about: targets.map((t) => ({ action: { kind: "ask", who: id, occasion: "about_person", about: t }, label: `${nameOf(s, t)}${again(`${id}|about_person|${t}`)}` })),
+    confirm: witnessTargets(s.verhoer, id).filter((t) => s.known.has(t)).map((t) => ({ action: { kind: "witness", who: id, about: t }, label: `${nameOf(s, t)}${again(`${id}|stimmt|${t}`)}`, hint: `Will ${nightBoard(s.verhoer).find((n) => n.who === t)?.claim ?? "irgendwo"} gewesen sein.` })),
     press: s.verhoer.leverage
       .filter((l) => l.against === id && !s.verhoer.usedLeverage.has(l.id))
       .map((l) => ({ action: { kind: "press", who: id, leverage: l.id }, label: `${LEVERAGE_DE[l.kind]} #${l.id} vorhalten`, hint: l.text })),
@@ -194,14 +200,15 @@ export function talkLines(s: InvestigationState, id: string): readonly TalkLine[
     .filter((e) => e.who === id || (e.action.kind === "read" && e.action.reader === id))
     .map((entry) => {
       const a = entry.action;
-      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark" || a.kind === "farewell") return { entry, said: entry.said !== undefined && entry.said !== "" ? entry.said : saidFor(s, a), story: "" };
+      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark" || a.kind === "witness" || a.kind === "farewell") return { entry, said: entry.said !== undefined && entry.said !== "" ? entry.said : saidFor(s, a), story: "" };
       const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du fragst, was eine Spur bedeutet." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
       return { entry, said: null, story };
     });
 }
 
-function saidFor(s: InvestigationState, a: Extract<Action, { kind: "ask" | "press" | "reply" | "remark" | "farewell" }>): string {
+function saidFor(s: InvestigationState, a: Extract<Action, { kind: "ask" | "press" | "reply" | "remark" | "witness" | "farewell" }>): string {
   if (a.kind === "farewell") return "Das war’s fürs Erste.";
+  if (a.kind === "witness") return a.about === undefined ? "Wen hast du in der Nacht gesehen?" : `Stimmt das, was ${nameOf(s, a.about)} über die Nacht sagt?`;
   if (a.kind === "remark") return investigatorLines().einwuerfe[a.tone].label;
   if (a.kind === "reply") return REPLY_DE[a.how].say;
   if (a.kind === "press") return `Man erzählt sich etwas über dich: ${s.verhoer.leverage.find((l) => l.id === a.leverage)?.text ?? `#${a.leverage}`}`;
@@ -212,6 +219,21 @@ function saidFor(s: InvestigationState, a: Extract<Action, { kind: "ask" | "pres
   if (a.occasion === "about_person" && a.about !== undefined) return `Was hältst du von ${nameOf(s, a.about)}?`;
   return ASK_SAY[a.occasion] ?? a.occasion;
 }
+
+export type NightRow = {
+  readonly id: string;
+  readonly name: string;
+  /** Where the person says they were; empty while they have not said it. */
+  readonly claim: string;
+  /** Names of those who back it. */
+  readonly backed: readonly string[];
+  /** What others say against it, or of someone who has not said anything yet. */
+  readonly against: readonly { readonly name: string; readonly text: string }[];
+};
+
+/** „Wer war wo?“: everything the investigator has heard about the night, person by person, only as it was told. */
+export const nightRows = (s: InvestigationState): readonly NightRow[] =>
+  nightBoard(s.verhoer).filter((n) => s.known.has(n.who)).map((n) => ({ id: n.who, name: nameOf(s, n.who), claim: n.claim, backed: n.fits.map((x) => nameOf(s, x)), against: n.against.map((x) => ({ name: nameOf(s, x.from), text: x.text })) }));
 
 /** Traces in the investigator's hands (found and not sold). */
 export const foundTraces = (s: InvestigationState): readonly Trace[] => allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));

@@ -10,7 +10,8 @@ import { prng, type VillageState, type Villager } from "./register.ts";
 // - whoever lies names a place too: one where others really were (they miss him there) or home (someone
 //   met him outside),
 // - innocent liars were mostly somewhere with others, so a caught lie is not yet the culprit: the same
-//   witness who breaks the lie also clears them of the deed. Nobody saw the culprit anywhere but outside,
+//   witness who breaks the lie also clears them of the deed. Some of them were met outside as well,
+//   like the culprit; whom nobody saw indoors stays under suspicion,
 // - whoever shields the culprit confirms his story, and whoever frames an enemy claims to have seen him.
 // Deterministic per cast; own random stream.
 
@@ -42,12 +43,18 @@ export type Night = {
   readonly met: ReadonlyMap<string, readonly Meeting[]>;
   /** Whom a person shields: they confirm that person's story whatever they know. */
   readonly shields: ReadonlyMap<string, readonly string[]>;
+  /** In whose house each person saw light at that hour: speaks for „zu Hause“, but proves nobody was in. */
+  readonly lights: ReadonlyMap<string, readonly string[]>;
 };
 
 /** How often someone who only guards an own secret lies about the night. */
 const SECRET_LIE = 0.5;
 /** How often an honest person was at home. */
 const AT_HOME = 0.4;
+/** How often someone at home saw light in the house of another who says he was at home: when he was, and when he was not. */
+const LIGHT = { true: 0.5, false: 0.25 };
+/** How often a liar is met outside, by who he is and whether he claims a place or his own house. */
+const MET = { culprit: { home: 0.7, spot: 0.3 }, innocent: { home: 0.6, spot: 0.25 } };
 
 const CACHE = new WeakMap<Cast, Night>();
 
@@ -134,29 +141,30 @@ function buildNight(village: VillageState, cast: Cast): Night {
   const met = new Map<string, Meeting[]>();
   const meet = (by: string, m: Meeting) => met.set(by, [...(met.get(by) ?? []), m]);
   const inside = () => (hour + (rng() < 0.5 ? 0 : 1)) % 24;
-  const neutral = (of: string) => honest.filter((w) => w !== of && closeness(get(w), get(of)) < 3 && (met.get(w) ?? []).length === 0);
+  // Wer mit ihm am selben Ort war, erzählt nicht auch noch, er sei ihm draußen begegnet.
+  const neutral = (of: string) => honest.filter((w) => w !== of && closeness(get(w), get(of)) < 3 && (met.get(w) ?? []).length === 0 && (real.get(w) === HOME || real.get(w) !== real.get(of)));
   for (const id of culprits) {
     const w = neutral(id);
     const s = stays.get(id)!;
-    // Wer sich an einen Ort lügt, dem widersprechen schon die Leute dort; dann braucht es nicht immer noch eine Begegnung.
-    if (w.length > 0 && (!spots.includes(s.claim) || rng() < 0.4)) meet(pick(w), { who: id, hour: inside(), invented: false });
+    // Wer sich an einen Ort lügt, dem widersprechen schon die Leute dort; dann braucht es seltener noch eine Begegnung.
+    if (w.length > 0 && rng() < (spots.includes(s.claim) ? MET.culprit.spot : MET.culprit.home)) meet(pick(w), { who: id, hour: inside(), invented: false });
   }
   for (const id of liars) {
     const s = stays.get(id)!;
-    const seenThere = honest.some((w) => real.get(w) === s.real);
     const w = neutral(id);
-    if (w.length > 0 && !seenThere && !spots.includes(s.claim)) meet(pick(w), { who: id, hour: rng() < 0.6 ? inside() : (hour + 22) % 24, invented: false });
+    // Auch wer nur ein Geheimnis hütet, lief draußen herum. Sonst wäre jede Begegnung der Täter.
+    if (w.length > 0 && rng() < (spots.includes(s.claim) ? MET.innocent.spot : MET.innocent.home)) meet(pick(w), { who: id, hour: rng() < 0.6 ? inside() : (hour + 22) % 24, invented: false });
   }
   // Auch wer die Wahrheit sagt, wird gesehen: auf dem Weg dorthin.
   for (const id of honest.filter((x) => spots.includes(real.get(x)!))) {
     if (rng() >= 0.2) continue;
     const w = neutral(id).filter((x) => real.get(x) !== real.get(id));
-    if (w.length > 0) meet(pick(w), { who: id, hour: (hour + 22) % 24, invented: false });
+    if (w.length > 0) meet(pick(w), { who: id, hour: rng() < 0.4 ? inside() : (hour + 22) % 24, invented: false });
   }
   // Wer einen Feind hineinreiten will (auch der Täter), will ihn draußen gesehen haben.
   for (const p of people) {
     if (p.lie?.motive !== "frame" && p.id !== lead) continue;
-    const enemy = people.filter((x) => x.id !== p.id && x.role === "involved" && get(p.id).feuds.some((f) => f.with === x.id));
+    const enemy = people.filter((x) => x.id !== p.id && x.role === "involved" && get(p.id).feuds.some((f) => f.with === x.id) && (real.get(x.id) === HOME || real.get(x.id) !== real.get(p.id)));
     if (enemy.length > 0 && rng() < 0.5) meet(p.id, { who: pick(enemy).id, hour: inside(), invented: true });
   }
 
@@ -165,7 +173,13 @@ function buildNight(village: VillageState, cast: Cast): Night {
     const for_ = culprits.filter((c) => c !== p.id && (p.lie?.motive === "cover" || p.role === "culprit") && closeness(get(p.id), get(c)) > 0);
     if (for_.length > 0) shields.set(p.id, for_);
   }
-  return { hour, stays, met, shields };
+  // Licht im Fenster gegenüber: wer daheim war, sah es bei anderen, die daheim gewesen sein wollen. Brennen kann es auch in einem leeren Haus.
+  const lights = new Map<string, string[]>();
+  for (const by of honest.filter((id) => real.get(id) === HOME)) {
+    const lit = people.map((p) => p.id as string).filter((id) => id !== by && stays.get(id)!.claim === HOME && rng() < (real.get(id) === HOME ? LIGHT.true : LIGHT.false));
+    if (lit.length > 0) lights.set(by, lit);
+  }
+  return { hour, stays, met, shields, lights };
 }
 
 /** What a witness says about another person's night. */
@@ -175,11 +189,14 @@ export type Testimony =
   /** „Ich war selber dort, X nicht.“ */
   | { readonly kind: "absent"; readonly place: string }
   /** „X ist mir draußen begegnet, gegen zwei.“ */
-  | { readonly kind: "outside"; readonly hour: number };
+  | { readonly kind: "outside"; readonly hour: number }
+  /** „Bei X hat Licht gebrannt.“ */
+  | { readonly kind: "light" };
 
 /** Whether a statement speaks against what the person claims (true), for it (false), or neither (null). */
 export function contradicts(claim: string, t: Testimony): boolean | null {
   if (t.kind === "there") return t.place !== claim;
+  if (t.kind === "light") return claim === HOME ? false : null;
   if (t.kind === "absent") return t.place === claim ? true : null;
   // Draußen gesehen: wer zu Hause oder bei jemandem gewesen sein will, hat ein Problem. Wer in die Taverne ging, war eben unterwegs.
   return claim === HOME || claim.startsWith("with:") ? true : null;
@@ -206,8 +223,9 @@ export function confirmOf(n: Night, who: string, about: string): Testimony | nul
   if (seen !== undefined) return seen;
   // „X sagt, er war bei dir.“ Der Täter bestätigt das, wenn es zu seiner eigenen Aussage passt.
   if (o.claim === `with:${who}`) return s.lies && s.claim === HOME ? { kind: "there", place: o.claim } : { kind: "absent", place: o.claim };
-  // Wer sich an denselben Ort lügt, war nicht dort und nickt vorsichtshalber.
-  if (s.lies && s.claim === o.claim && s.claim !== HOME) return { kind: "there", place: o.claim };
+  // Wer sich an denselben Ort lügt, war nicht dort: mal nickt er vorsichtshalber, mal hat er „auf Gesichter nicht geachtet“.
+  if (s.lies && s.claim === o.claim && s.claim !== HOME && [...`${who}${about}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, n.hour) % 5 < 2) return { kind: "there", place: o.claim };
   if (!s.lies && s.real === o.claim && s.real !== HOME) return { kind: "absent", place: o.claim };
+  if (o.claim === HOME && (n.lights.get(who) ?? []).includes(about)) return { kind: "light" };
   return null;
 }

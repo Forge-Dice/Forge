@@ -166,7 +166,7 @@ const LinesSchema = z.strictObject({
   nacht: z.strictObject({
     frage: lines, frageWieder: lines, pruefen: lines, pruefenWieder: lines,
     dort: lines, beiIhm: lines, draussen: lines, niemandHeim: lines, niemandOrt: lines, vage: lines, ausweichen: lines, nachgeben: lines, schonGesagt: lines,
-    ja: lines, jaBei: lines, jaBeiMir: lines, neinDa: lines, neinDraussen: lines, vielleichtDraussen: lines, neinWoanders: lines, neinBeiMir: lines, weissNicht: lines, weissNichtHeim: lines, freund: lines, grund: lines,
+    ja: lines, jaBei: lines, jaBeiMir: lines, neinDa: lines, neinDraussen: lines, vielleichtDraussen: lines, neinWoanders: lines, neinBeiMir: lines, weissNicht: lines, weissNichtHeim: lines, licht: lines, freund: lines, grund: lines,
     vorhalt: z.strictObject({ da: lines, draussen: lines, woanders: lines, beiMir: lines }),
   }),
   vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht", "ablenken"]), lines)).optional(),
