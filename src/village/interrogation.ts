@@ -1,7 +1,7 @@
 import type { Cast } from "./casting.ts";
 import { genusOf, prng, type Genus, type VillageState, type Villager } from "./register.ts";
 import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimAlive, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
-import { inVoice, investigatorLines, namesTrade, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
+import { inVoice, investigatorLines, namesTrade, OPEN_TONES, openOutcome, pickLine, pickLine as pickShared, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
 import { nameAs, tidy, unstrange } from "./voice/voice.ts";
 
@@ -139,7 +139,7 @@ export type Met = { readonly id: string; readonly opfer?: string; readonly wasVi
 export const REFERRAL_GREETING = 0.5;
 
 /** Opening lines that only fit the first days in the village. */
-const NEW_HERE = /neu in Hagsend|neu hier|noch schlecht aus|gerade angekommen|erst angekommen|\bFremde[nr]?\b|in der Kutsche|Bis man mich hier kennt/;
+const NEW_HERE = /neu in Hagsend|neu hier|noch schlecht aus|gerade angekommen|erst angekommen|\bFremde[nr]?\b|in der Kutsche|Bis man mich hier kennt|fremd hier/i;
 
 /**
  * How the speaker names someone in a line of the engine: by first name when they share a surname or
@@ -1482,6 +1482,9 @@ const TURNED: Partial<Record<Occasion, RegExp>> = {
  * secret, or for himself when the question was turned on him); firmly or waving it off, in general lines.
  */
 function replyLine(s: InterrogationState, who: string, how: ReplyHow, rng: () => number): string {
+  // Ab dem zweiten Fall sagt Brack nicht mehr „Ich bin fremd hier.“
+  const known = (l: string) => s.laterCase && NEW_HERE.test(l);
+  const pickLine = (list: readonly string[], r: () => number, said?: Set<string>) => pickShared(list, r, said, known);
   const all = investigatorLines();
   const pend = s.pending.get(who);
   const occasion = pend?.answer.occasion;
