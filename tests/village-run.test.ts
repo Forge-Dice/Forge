@@ -22,7 +22,7 @@ const person = (v: VillageState, slug: string) => v.villagers.find((x) => x.id =
 const block = (b: Partial<Block> & Pick<Block, "text">): Block => ({ id: "t.001", occasion: "greeting", feeling: "*", stance: "*", tags: [], weight: 1, ...b });
 
 function cast(over: Partial<Cast> & Pick<Cast, "participants" | "crime">): Cast {
-  return { caseId: "test-1", seed: 1, mechanism: "ordinary", target: null, fakeHaunting: false, forbiddenPairs: [], liarShare: 1, problems: [], ...over };
+  return { caseId: "test-1", seed: 1, mechanism: "ordinary", target: null, fakeHaunting: false, motive: { kind: "chance", reason: "-" }, forbiddenPairs: [], liarShare: 1, problems: [], ...over };
 }
 
 describe("village from content files", () => {

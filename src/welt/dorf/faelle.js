@@ -1,49 +1,14 @@
 // Fälle in der Welt: derselbe Run wie im Fall-Tester (gleicher Seed -> gleiche Fälle), dazu wo Tatort und Spuren
 // auf der Karte liegen. Die Fall-Logik selbst kommt unverändert aus src/village (Casting, Spuren).
-import { castCase } from '../../village/casting.ts';
-import { generateEvidence, KIND_DE } from '../../village/evidence.ts';
-import { afterCrime } from '../../village/run.ts';
-import { prng } from '../../village/register.ts';
+import { KIND_DE } from '../../village/evidence.ts';
+import { planRun } from '../../village/plan.ts';
 import { hashText } from './plan.js';
 
-/**
- * Die Fälle eines Runs, genau wie generateRun in src/village/run.ts sie schnitzt (gleiche Zufallsfolge), nur ohne
- * die Reaktionstexte (die brauchen die Textbank). tests/welt-karte.test.js prüft, dass beide dieselben Fälle liefern.
- */
-export function faelleDesRuns(start, seed, total = 5, maxHeart = 2) {
-  const rng = prng(seed ^ 0x5eed);
-  let village = structuredClone(start);
-  const culprits = new Set();
-  const heartpieces = new Set();
-  const cases = [];
-  let heartCases = 0;
-  for (let i = 0; i < total; i++) {
-    const crimes = heartCases >= maxHeart ? ['murder', 'theft', 'curse', 'disappearance'] : ['murder', 'theft', 'curse', 'disappearance', 'heartpiece'];
-    let best = null;
-    let bestScore = Infinity;
-    let bestEv = null;
-    for (let a = 0; a < 40; a++) {
-      const caseSeed = Math.floor(rng() * 1_000_000_000);
-      const r = castCase(village, caseSeed, { excludeCulprits: culprits, excludeHeartpieces: heartpieces, crimes, caseId: `run-${seed}-${i + 1}` });
-      if (!r.ok) continue;
-      const ev = generateEvidence(village, r.cast);
-      const score = r.cast.problems.length + ev.problems.length;
-      if (best === null || score < bestScore) { best = r.cast; bestScore = score; bestEv = ev; }
-      if (bestScore === 0) break;
-    }
-    if (best === null) break;
-    const before = village;
-    village = afterCrime(village, best);
-    cases.push({ index: i + 1, cast: best, before, after: village, evidence: bestEv });
-    if (best.crime === 'heartpiece') heartCases++;
-    for (const p of best.participants) if (p.role === 'culprit') culprits.add(p.id);
-    if (best.target !== null) heartpieces.add(`${best.target.owner}#${best.target.heartpiece.id}`);
-  }
-  return cases;
-}
+/** Die Fälle eines Runs, dieselben wie in generateRun (beide nehmen planRun), nur ohne die Reaktionstexte. */
+export const faelleDesRuns = (start, seed, total = 5, maxHeart = 2) => planRun(start, seed, total, maxHeart).cases;
 
 /**
- * Fundorte der Mordberichte (evidence.ts MURDER_PLACES) auf der Karte: draußen nahe einem Ort (Gebäude: vor der Tür,
+ * Fundorte der Mordberichte (meldung.ts MURDER_PLACES) auf der Karte: draußen nahe einem Ort (Gebäude: vor der Tür,
  * Fläche: darauf) oder drinnen. Die Ids sind feste Orte (konzept.js FESTE_ORTE), die jedes orte.json haben muss.
  */
 export const MORD_ORTE = {
@@ -53,6 +18,12 @@ export const MORD_ORTE = {
   'am Torfstich': { nahe: 'torfstich', name: 'Torfstich' },
   'im Hof hinter der Taverne': { nahe: 'taverne', name: 'Hof hinter der Taverne' },
   'an der Schleuse des Mühlgrabens': { nahe: 'schleusenhaus', name: 'Schleuse am Mühlgraben' },
+  'hinter dem Schulhaus': { nahe: 'schulhaus', name: 'Hinter dem Schulhaus' },
+  'im leeren Schulzimmer': { haus: 'schulhaus', name: 'Schulzimmer' },
+  'neben der Kirchentür': { nahe: 'kirche', name: 'Kirchentür' },
+  'in der letzten Kirchenbank': { haus: 'kirche', name: 'Letzte Kirchenbank' },
+  'vor der Leichenhalle': { nahe: 'leichenhalle', name: 'Vor der Leichenhalle' },
+  'keine zwanzig Schritt von der Wachstube': { nahe: 'wachstube', name: 'Nahe der Wachstube' },
 };
 
 /** Feste Orte der Spuren (evidence.ts PlaceId) -> Gebäude. */

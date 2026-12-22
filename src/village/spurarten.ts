@@ -27,6 +27,8 @@ export type Feature = {
   readonly variants: readonly Variant[];
   /** Passt auf große Teile des Dorfs (Geschlecht, Alter, Armut …): wird für Ketten und Nebenspuren seltener gewählt. */
   readonly generic?: boolean;
+  /** Zwischen besonders und Allerwelt (0 bis 1): Merkmale, die sonst in zu vielen Fällen stehen. */
+  readonly common?: number;
   /** Was der Tote in der Totennacht murmelt, ohne den Satz zu Ende zu bringen. */
   readonly whisper?: string;
 };
@@ -150,6 +152,7 @@ export const MORE_KINDS: readonly Feature[] = [
   },
   {
     id: "has:pet",
+    common: 0.6,
     label: "jemand mit einem Tier, an dem er hängt",
     whisper: "das Tier",
     test: animal,
