@@ -108,6 +108,10 @@ export type InterrogationState = {
   readonly met: ReadonlyMap<string, Met>;
   /** Verdicts of earlier cases of the run: whom Brack accused, whether they were convicted and hanged. */
   readonly verdicts: readonly PastVerdict[];
+  /** The investigator is wounded (set by the investigation); the first person he greets notices it. */
+  wounded: boolean;
+  /** Not the first case of the run: Brack is no longer new in Hagsend. */
+  readonly laterCase: boolean;
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -119,6 +123,9 @@ export type InterrogationState = {
  */
 export type Met = { readonly id: string; readonly opfer?: string; readonly wasVictim: boolean; readonly ended: "gut" | "zu" | "vorgehalten"; readonly used: readonly string[] };
 
+/** Opening lines that only fit the first days in the village. */
+const NEW_HERE = /neu in Hagsend|neu hier|noch schlecht aus|gerade angekommen|erst angekommen/;
+
 /** An accusation of an earlier case of the run and how it ended. */
 export type PastVerdict = { readonly id: string; readonly convicted: boolean; readonly hanged: boolean };
 
@@ -128,7 +135,7 @@ export const QUESTIONS: readonly Occasion[] = ["whereabouts", "about_victim", "s
 /** Patience cost of an action. */
 export const COST = { ask: 1, press: 1, wrongPress: 3, repeat: 1 } as const;
 
-export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string; met?: readonly Met[]; verdicts?: readonly PastVerdict[] } = {}): InterrogationState {
+export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string; met?: readonly Met[]; verdicts?: readonly PastVerdict[]; laterCase?: boolean } = {}): InterrogationState {
   // Wen Brack schon kennt, der sagt nicht dieselben Sätze wie im letzten Fall („In Wachs krieg ich aus dem Kopf
   // grad noch die Ohren hin.“ zweimal, Lauf-Mitschriften 12-22).
   const met = new Map((opts.met ?? []).filter((m) => cast.participants.some((p) => p.id === m.id)).map((m) => [m.id, m] as const));
@@ -164,6 +171,8 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     spoken: new Set(),
     met,
     verdicts: opts.verdicts ?? [],
+    wounded: false,
+    laterCase: opts.laterCase ?? false,
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -868,7 +877,16 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const w = all.wiedersehen;
   const tie = verdictTie(s, who);
   const pool = tie !== undefined && all.urteil !== undefined ? all.urteil.antwort[tie.kind].map((x) => x.replaceAll("{Name}", tie.name)) : m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
-  const lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  let lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  // Ist Brack verletzt, sieht man es ihm an: der Erste, den er in diesem Fall begrüßt, sagt etwas dazu.
+  const hurt = all.verletzt?.[outcome];
+  if (s.wounded && hurt !== undefined && !s.saidLines.has("verletzt|gesehen") && r.feeling !== "madness") {
+    s.saidLines.add("verletzt|gesehen");
+    const seen = inVoice(pickLine(hurt, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+    // Statt der Reaktion auf den Ton: drei Dinge in einer Blase („Dich hat’s erwischt. Ich hol dir ein Tuch. So einen
+    // hab ich lang nicht gehabt. Komm rein.“) waren zu viel; der Satz zur Verletzung zeigt schon, wie der Ton ankam.
+    lead = seen;
+  }
   const left = s.patience.get(who) ?? 0;
   if (outcome === "gut") {
     s.patience.set(who, left + 1);
@@ -1124,7 +1142,10 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const u = all.urteil;
     if (tie !== undefined && u !== undefined) return pickLine(u.brack[tie.kind], rng, s.saidLines, avoid).replaceAll("{Name}", tie.name);
     const again = reunionLine(s, action.who, action.tone ?? "amtlich", rng);
-    return again ?? pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines, avoid);
+    // Ab dem zweiten Fall ist Brack nicht mehr „neu in Hagsend“.
+    const intro = all.einstiege[action.tone ?? "amtlich"].saetze;
+    const fresh = s.laterCase ? intro.filter((x) => !NEW_HERE.test(x)) : intro;
+    return again ?? pickLine(fresh.length > 0 ? fresh : intro, rng, s.saidLines, avoid);
   }
   const r = s.reactions.get(action.who);
   const about = action.about;
