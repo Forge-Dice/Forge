@@ -143,6 +143,8 @@ const LinesSchema = z.strictObject({
       nachVerdacht: lines.optional(),
       nachAusweichen: lines.optional(),
       nachFalschemVorhalt: lines.optional(),
+      /** After a confession: Brack's goodbye and the culprit's answer. */
+      gestaendnis: z.strictObject({ brack: lines, antwort: lines }).optional(),
     })
     .optional(),
   vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht", "ablenken"]), lines)).optional(),
