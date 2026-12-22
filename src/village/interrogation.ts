@@ -1064,11 +1064,12 @@ function farewell(s: InterrogationState, who: string): LogEntry {
   const lines = investigatorLines().abschied;
   const rng = momentRng(s, "abschied", who);
   const curt = (s.patience.get(who) ?? 0) <= 1;
-  const pool = lines === undefined ? ["Ja. Bis dann."] : curt ? lines.knapp : (lines.antwort[r.feeling] ?? lines.knapp);
+  const owned = s.confessed.has(who) ? lines?.gestaendnis?.antwort : undefined;
+  const pool = owned ?? (lines === undefined ? ["Ja. Bis dann."] : curt ? lines.knapp : (lines.antwort[r.feeling] ?? lines.knapp));
   s.remarkable.delete(who);
   const bye = inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Der Abschied greift das Gespräch auf: wen die Person beschuldigt hat, dass sie ausgewichen ist, ein falscher Vorhalt.
-  const back = curt || lines === undefined ? undefined : farewellBack(s, who, lines, rng);
+  const back = curt || lines === undefined || owned !== undefined ? undefined : farewellBack(s, who, lines, rng);
   return { action, who, text: back === undefined ? bye : `${bye} ${back}`, effects: [] };
 }
 
@@ -1231,7 +1232,9 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     // Dem Opfer sagt Brack nicht „Aber ich behalt dich im Auge.“: statt fest dann sachlich.
     const reg = registerFor(s.reactions.get(action.who)?.feeling ?? "indifference", rng);
     const victim = s.cast.participants.some((p) => p.id === action.who && p.role === "victim");
-    const bye = lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[victim && reg === "fest" ? "sachlich" : reg], rng, s.saidLines, avoid);
+    // Wer gestanden hat, dem sagt Brack nicht „Bis bald.“ oder „Ich bin nicht schwer zu finden.“
+    const owned = s.confessed.has(action.who) ? all.abschied?.gestaendnis?.brack : undefined;
+    const bye = owned !== undefined ? pickLine(owned, rng, s.saidLines, avoid) : lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[victim && reg === "fest" ? "sachlich" : reg], rng, s.saidLines, avoid);
     const after = pressBridge(s, action.who, rng);
     // Kein „Gut. … Gut. Mehr will ich nicht.“: der Abschied verliert sein eigenes „Gut.“ hinter der Folgerung.
     const rest = bye.replace(/^(Gut|Schön|Na schön|Na gut|Also gut|Danke)[.,!]\s+/, "");
