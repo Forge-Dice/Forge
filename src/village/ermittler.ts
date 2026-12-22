@@ -122,7 +122,20 @@ const LinesSchema = z.strictObject({
    * Leaving the talk (Gesprächsnotiz: talks just stopped): Brack's line by register, the person's answer by
    * feeling, `knapp` from someone whose patience is nearly gone.
    */
-  abschied: z.strictObject({ saetze: z.strictObject({ sachlich: lines, sanft: lines, fest: lines, locker: lines }), antwort: z.partialRecord(z.enum(FEELINGS), lines), knapp: lines }).optional(),
+  /**
+   * Farewell. `nachVerdacht` ({Name}: whom the person accused in this talk), `nachAusweichen` (dodged twice or more),
+   * `nachFalschemVorhalt` (Brack pressed them with something wrong): the person's goodbye picks up the talk.
+   */
+  abschied: z
+    .strictObject({
+      saetze: z.strictObject({ sachlich: lines, sanft: lines, fest: lines, locker: lines }),
+      antwort: z.partialRecord(z.enum(FEELINGS), lines),
+      knapp: lines,
+      nachVerdacht: lines.optional(),
+      nachAusweichen: lines.optional(),
+      nachFalschemVorhalt: lines.optional(),
+    })
+    .optional(),
   vorhaltAntwort: z.partialRecord(z.enum(["accusation", "secret", "alibi", "lie"]), z.partialRecord(z.enum(["falsch", "leugnen", "wut", "einknicken", "flucht"]), lines)).optional(),
   einwuerfe: z.record(
     z.enum(REMARK_TONES),
