@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { hagsend } from '../src/village/hagsend.ts';
 import { defaultBank } from '../src/village/voice/bank-files.ts';
 import { generateRun } from '../src/village/run.ts';
-import { startInterrogation } from '../src/village/interrogation.ts';
+import { mournedTie, startInterrogation } from '../src/village/interrogation.ts';
 import { faelleDesRuns } from '../src/welt/dorf/faelle.js';
 import { gespraeche } from '../src/welt/dorf/gespraech.js';
 
@@ -20,6 +20,8 @@ describe('Gespräche in der Welt', () => {
     const r = gespraeche(bank, village, fall);
     for (const id of tester.reactions.keys()) {
       r.ansprechen(id);
+      // Wer um das Opfer trauert, antwortet zuerst auf Bracks Beileid.
+      if (mournedTie(tester, id) !== undefined) continue;
       expect(r.stand(id).verlauf[0].text).toBe(tester.reactions.get(id).answers.find((a) => a.occasion === 'greeting').text);
     }
   });

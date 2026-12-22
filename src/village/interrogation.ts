@@ -301,7 +301,8 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   s.asked.add(`${who}|${occasion}`);
   // Die Begrüßung kostet keine Geduld und liefert nichts; wer schon begrüßt ist, nickt nur.
   if (occasion === "greeting") {
-    if (repeat) return { action, who, text: `${v.name} sieht dich wieder an. „Noch was?“`, effects, answer: a };
+    // Nur was die Person sagt: „Newton Ormiston sieht dich wieder an. „Noch was?““ stand als Rede in ihrer Blase (Blindtest Seed 131042).
+    if (repeat) return { action, who, text: pickLine(AGAIN_REPLIES, momentRng(s, "weiterreden", who, String(s.log.length)), s.saidLines), effects, answer: a };
     const greeted = open(s, who, tone ?? "amtlich", a, effects);
     noteSpoken(s, who, { ...a, text: greeted.text });
     return { action, who, effects, answer: a, ...greeted };
@@ -601,6 +602,9 @@ function afterAccusation(s: InterrogationState, who: string, a: Answer): Answer 
   if (want === a.toward) return a;
   return rephrase(s.ctx, person(s, who), a, momentRng(s, "vorwurf", who, target), undefined, want);
 }
+
+/** What someone says when Brack comes back to them in the same case („Ich hätte noch eine Frage.“). */
+const AGAIN_REPLIES: readonly string[] = ["Noch was?", "Ja? Was gibt’s noch?", "Hm. Frag.", "Du schon wieder? Na gut.", "Was denn noch?", "Ich hör.", "Schon wieder? Dann frag."];
 
 /** Leverage from what one answer says: an accusation, a hinted secret, an alibi that does not hold. */
 function leverageFrom(s: InterrogationState, who: string, occasion: Occasion, a: Answer, effects: string[]): void {
