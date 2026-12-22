@@ -24,7 +24,8 @@ import { EVIDENCE_PRICE, FEE, GIFTS, giftEffect, infoPrice, priceOf, SEEN, START
 // - One clock: every action costs minutes, the day has four phases, traces decay, sleep is needed.
 // - The culprit has a deadline the player does not see. Asking loudly about him warns him: in the
 //   evening he destroys a trace or plants one on an enemy, and his deadline comes closer. At the
-//   deadline a hard culprit strikes again once, then everyone flees (Nachtzug at new moon).
+//   deadline a hard culprit strikes again once, then everyone flees by night (Nachtzug at new moon);
+//   the evening before he goes, the village notices that someone is packing.
 // Like the interrogation, the state is rebuilt by replaying the action list.
 
 export type Action =
@@ -90,6 +91,10 @@ export type Carry = {
   readonly refunds: readonly { readonly name: string; readonly amount: number; readonly wait: number }[];
   /** Lost standing with all factions (0 or negative). */
   readonly standing: number;
+  /** The last verdict was right and made up for some lost standing. */
+  readonly mended?: boolean;
+  /** People who took revenge or bear a grudge: they do not come along on the night of the finale. */
+  readonly foes?: readonly string[];
   /** The investigator is dead: the run is over. */
   readonly over: string | null;
   /** Hauptakte: cases (1-based) whose fragment was found, and the sect reported to the judge. */
@@ -157,6 +162,8 @@ export type InvestigationState = {
   /** Whom the investigator is talking to right now (the last person he asked, pressed, paid or checked). */
   talkingTo: string | null;
   readonly grudges: Set<string>;
+  /** People who took revenge on the investigator during this run. */
+  readonly foes: Set<string>;
   readonly buyers: Set<string>;
   debt: number;
   standing: number;
@@ -167,10 +174,16 @@ export type InvestigationState = {
   readonly carried: string[];
   /** Fear in the village: every night without an accusation and every new victim raise it. */
   fear: number;
+  /** The village has said that it wants a name soon; only after that does it hang someone itself. */
+  mobWarned: boolean;
+  /** Someone is accused and the case waits for the judge: neither the village nor the rival acts any more. */
+  charged: boolean;
   readonly mobAt: number;
   /** The last evening that was already processed. */
   lastEvening: number;
   deadline: number;
+  /** The culprit leaves tonight, and the village has noticed that someone does. */
+  leaving: boolean;
   struckAgain: boolean;
   ended: CaseEnd | null;
   readonly moves: CulpritMove[];
@@ -222,8 +235,8 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
   const moonAge = opts.moonAge ?? 10;
   const schwere = schwereOf(evidence).grade;
   let deadline = DEADLINE[lead.temperament] + CULPRIT_GRACE[schwere] * 60;
-  // Ein wahnhafter Täter wartet auf Neumond, wenn er in den nächsten Tagen kommt.
-  if (lead.temperament === "mad") for (let d = 1; d <= 5; d++) if (newMoonNight(moonAge, runDay, d)) { deadline = at(d + 1, 0, 14); break; }
+  // Ein wahnhafter Täter wartet auf Neumond, wenn er in den nächsten Tagen kommt. Nicht schon in der ersten Nacht: Da wäre der Fall vorbei, ehe er anfängt.
+  if (lead.temperament === "mad") for (let d = 2; d <= 5; d++) if (newMoonNight(moonAge, runDay, d)) { deadline = at(d + 1, 0, 14); break; }
   const s: InvestigationState = {
     cast,
     village,
@@ -257,6 +270,7 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     paid: new Set(),
     talkingTo: null,
     grudges: new Set(opts.carry?.grudges ?? []),
+    foes: new Set(opts.carry?.foes ?? []),
     buyers: new Set(opts.carry?.buyers ?? []),
     debt: opts.carry?.debt ?? 0,
     standing: opts.carry?.standing ?? 0,
@@ -264,9 +278,12 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     pending: { refunds: [], avengers: [] },
     carried: [],
     fear: 0,
+    mobWarned: false,
+    charged: false,
     mobAt: 3 + Math.floor(prng(cast.seed ^ 0x30b)() * 3),
     lastEvening: -1,
     deadline,
+    leaving: false,
     struckAgain: false,
     ended: null,
     moves: [],
@@ -385,15 +402,13 @@ function applyCarry(s: InvestigationState, c: Carry): void {
     s.verhoer.closed.add(id);
     s.carried.push(`${name(id)} ist seit einem früheren Fall tot.`);
   }
-  // Ruf bei den Lagern: jeder Verlust kostet jeden Beteiligten Geduld.
-  if (s.standing < 0) {
-    for (const [id, p] of s.verhoer.patience) s.verhoer.patience.set(id, Math.max(1, p + s.standing));
-    s.carried.push(`Dein Ruf ist angeschlagen (${s.standing}): alle haben weniger Geduld mit dir.`);
-  }
   const striking = new Set<string>();
   for (const a of c.avengers) {
     if (a.wait > 1 || s.dead.has(a.id)) s.pending.avengers.push({ ...a, wait: Math.max(1, a.wait - 1) });
-    else striking.add(a.id);
+    else {
+      striking.add(a.id);
+      s.foes.add(a.id);
+    }
   }
   // Rache, die jetzt fällig ist, trifft auch, wenn der Rächer nicht in diesem Fall steckt.
   for (const id of striking) {
@@ -407,6 +422,12 @@ function applyCarry(s: InvestigationState, c: Carry): void {
       s.standing -= 1;
       s.verhoer.gossip ??= id;
     }
+  }
+  // Ruf bei den Lagern: jeder Verlust kostet jeden Beteiligten Geduld. Erst jetzt, mit allem, was die Rächer erzählt haben.
+  if (c.mended === true) s.carried.push(s.standing < 0 ? "Dein letztes Urteil hat gestimmt, und das spricht sich herum. Dein Ruf erholt sich ein Stück." : "Dein letztes Urteil hat gestimmt, und das spricht sich herum. Dein Ruf ist wieder sauber.");
+  if (s.standing < 0) {
+    for (const [id, p] of s.verhoer.patience) s.verhoer.patience.set(id, Math.max(1, p + s.standing));
+    s.carried.push(`Dein Ruf ist angeschlagen (${s.standing}): alle haben weniger Geduld mit dir.`);
   }
   for (const id of new Set([...c.grudges, ...striking])) {
     if (!s.verhoer.reactions.has(id) || s.dead.has(id)) continue;
@@ -446,6 +467,11 @@ export function carryOut(s: InvestigationState): Carry {
     if (ov !== undefined && ov.convicted && /Galgen/.test(ov.sentence)) dead.add(ov.accused);
     if (ov !== undefined && ov.convicted && ov.right) standing += 1;
   }
+  // Ein richtiges Urteil macht wieder gut, was frühere Fälle gekostet haben; mehr als sauber wird der Ruf nicht.
+  const mended = v !== undefined && v.convicted && v.right && !v.movedToChurch && standing < 0;
+  // Wer einem Lager sein Gericht wegnimmt, zahlt mit seinem Ruf, wie es am Knopf steht.
+  if (v?.movedToChurch === true) standing -= 1;
+  if (mended) standing += 1;
   // Wer verbannt, eingesperrt oder geflohen ist, steckt in keinem späteren Fall mehr.
   const gone = new Map((s.carry.gone ?? []).map((g) => [g.id, g] as const));
   for (const x of old === null ? [s] : [s, old]) {
@@ -473,6 +499,8 @@ export function carryOut(s: InvestigationState): Carry {
     gone: [...gone.values()].filter((g) => !dead.has(g.id)),
     refunds: [...s.pending.refunds, ...(v !== undefined && v.convicted && !v.right ? [{ name: name(v.accused), amount: Math.round(FEE * 1.5), wait: delay(s, v.accused) }] : [])],
     standing,
+    mended,
+    foes: [...new Set([...s.foes, ...s.grudges])],
     over: s.ended?.kind === "murdered" ? s.ended.text : s.carry.over,
     plotFound: [...s.plotFound],
     named: s.named,
@@ -492,6 +520,9 @@ const person = (s: InvestigationState, id: string) => s.village.villagers.find((
 export function explainedBy(s: InvestigationState, t: Trace): string | null {
   return t.source.kind === "secret" && s.verhoer.exposed.has(`${t.source.person}#${t.source.secretId}`) ? t.source.person : null;
 }
+/** Children are never culprits (check.ts), and nobody in Hagsend puts one before a court or on a rope. */
+export const COURT_AGE = 14;
+export const ofAge = (s: InvestigationState, id: string): boolean => person(s, id).age >= COURT_AGE;
 const isCulprit = (s: InvestigationState, id: string) => s.cast.participants.some((p) => p.id === id && p.role === "culprit");
 export const allTraces = (s: InvestigationState): readonly Trace[] => [...s.evidence.traces, ...s.forged];
 export const exhausted = (s: InvestigationState) => s.t - s.awakeSince > AWAKE_LIMIT;
@@ -562,11 +593,12 @@ function learn(s: InvestigationState, ids: readonly string[], effects: string[])
   if (fresh.length > 0) effects.push(`Neu im Notizbuch: ${fresh.map((id) => person(s, id).name).join(", ")}.`);
 }
 
-/** Lets the clock run to `to`, with everything that happens on the way (evenings, deadline). */
-function advance(s: InvestigationState, to: number, effects: string[]): void {
+/** Lets the clock run to `to`, with everything that happens on the way (evenings, deadline). `awake`: stop when someone is seen packing. */
+function advance(s: InvestigationState, to: number, effects: string[], awake = false): void {
   while (s.ended === null) {
     const evening = nextHour(Math.max(s.t - 1, s.lastEvening), 20);
     const next = Math.min(evening, s.deadline);
+    const known = s.leaving;
     if (next > to) break;
     s.t = next;
     if (next === s.deadline) culpritDeadline(s, effects);
@@ -574,7 +606,10 @@ function advance(s: InvestigationState, to: number, effects: string[]): void {
       s.lastEvening = next;
       culpritEvening(s, effects);
       if (s.ended === null && s.reopened === null) rivalEvening(s, effects);
+      if (s.ended === null && !s.leaving && leavesTonight(s)) packing(s, effects);
     }
+    // Wer schlafen wollte, hört davon und kann noch etwas tun.
+    if (awake && !known && s.leaving && s.ended === null) return;
   }
   if (s.ended === null) s.t = to;
 }
@@ -585,7 +620,7 @@ function advance(s: InvestigationState, to: number, effects: string[]): void {
  * someone himself. Sometimes he is right. The evening before he says so in the tavern.
  */
 function rivalEvening(s: InvestigationState, effects: string[]): void {
-  if (s.rival === null) return;
+  if (s.rival === null || s.charged) return;
   const day = Math.floor(s.t / 1440);
   if (day < s.rivalEvening - 1) {
     if (day === 0) effects.push(`${s.rival}, der andere Pfadgänger des Kreisgerichts, ist auch im Dorf. Er hört sich um, aber der Fall ist ${SCHWERE_DE[s.schwere]}. Noch meldet er nichts.`);
@@ -598,7 +633,7 @@ function rivalEvening(s: InvestigationState, effects: string[]): void {
   const alive = s.evidence.suspects.filter((id) => !s.dead.has(id));
   if (alive.length === 0) return;
   const culprits = alive.filter((id) => isCulprit(s, id));
-  const innocents = alive.filter((id) => !isCulprit(s, id));
+  const innocents = alive.filter((id) => !isCulprit(s, id) && ofAge(s, id));
   const right = culprits.length > 0 && (innocents.length === 0 || s.rng() < 0.4);
   const pool = right ? culprits : innocents;
   const who = pool[Math.floor(s.rng() * pool.length)]!;
@@ -614,13 +649,17 @@ function rivalEvening(s: InvestigationState, effects: string[]): void {
 /** In the evening the village talks about the day's questions, and a warned culprit acts. */
 function culpritEvening(s: InvestigationState, effects: string[]): void {
   // In einer wieder aufgenommenen Akte hat das Dorf seinen Gehenkten schon; Sekten handeln im laufenden Fall.
-  if (s.reopened === null) {
+  if (s.reopened === null && !s.charged) {
     s.fear++;
-    if (s.fear >= s.mobAt) {
+    if (s.fear >= s.mobAt && s.mobWarned) {
       mob(s, effects);
-      return;
+      if (s.ended !== null) return;
     }
-    if (s.fear === s.mobAt - 1) effects.push("In der Taverne wird nicht mehr geflüstert. Sie wollen einen Namen, und zwar bald.");
+    // Ein zweiter Toter kann die Furcht über zwei Stufen heben: Gewarnt wird trotzdem immer einen Abend vorher.
+    if (s.fear >= s.mobAt - 1 && !s.mobWarned) {
+      s.mobWarned = true;
+      effects.push("In der Taverne wird nicht mehr geflüstert. Sie wollen einen Namen, und zwar bis morgen Abend. Sonst suchen sie sich selbst einen.");
+    }
     sectsEvening(s, effects);
   }
   if (s.ended !== null || s.heat === 0) return;
@@ -723,7 +762,7 @@ function mob(s: InvestigationState, effects: string[]): void {
   const counts = new Map<string, number>();
   for (const r of s.verhoer.reactions.values()) {
     const sus = r.answers.find((a) => a.occasion === "suspicion")?.about?.suspect;
-    if (sus !== undefined && !s.dead.has(sus) && s.cast.participants.some((p) => p.id === sus && p.role !== "victim")) counts.set(sus, (counts.get(sus) ?? 0) + 1);
+    if (sus !== undefined && !s.dead.has(sus) && ofAge(s, sus) && s.cast.participants.some((p) => p.id === sus && p.role !== "victim")) counts.set(sus, (counts.get(sus) ?? 0) + 1);
   }
   const target = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
   if (target === undefined) return;
@@ -755,12 +794,38 @@ function culpritDeadline(s: InvestigationState, effects: string[]): void {
       return;
     }
   }
-  let train = false;
-  for (let d = 1; d <= Math.ceil(s.t / (24 * 60)); d++) if (newMoonNight(s.moonAge, s.runDay, d)) train = true;
-  const how = train ? "mit dem Nachtzug um 0:14, bei Neumond" : v.faction === "faction:moorleute" ? "über das Moor" : "mit der Postkutsche vor Morgengrauen";
+  if (!s.leaving) {
+    // Am helllichten Tag geht keiner: Er wartet auf die Nacht, und am Abend fällt es auf.
+    if (s.t % DAY_MIN >= 20 * 60) packing(s, effects);
+    else s.deadline = nextHour(s.t, 20) + 60;
+    return;
+  }
+  const how = wayOut(s).how;
   s.ended = { t: s.t, kind: "fled", text: `Zu spät. Jemand hat Hagsend verlassen, ${how}. Die Spuren sind kalt.` };
   s.moves.push({ t: s.t, text: `${v.name} flieht ${how}.` });
   effects.push(s.ended.text);
+}
+
+/** How the culprit gets away in the night that begins on the evening of the current day, and when. */
+function wayOut(s: InvestigationState): { readonly at: number; readonly how: string; readonly sign: string } {
+  // Kurz nach Mitternacht gehört die Uhr noch zur Nacht des Vortags.
+  const day = Math.floor(s.t / DAY_MIN) + (s.t % DAY_MIN < 6 * 60 ? 0 : 1);
+  if (newMoonNight(s.moonAge, s.runDay, day)) return { at: at(day + 1, 0, 14), how: "mit dem Nachtzug um 0:14, bei Neumond", sign: "Am Bahnhof hat heute jemand eine Karte für den Nachtzug um 0:14 gekauft, ohne Rückfahrt. Der Schalterbeamte sagt nur, dass die Hände gezittert haben." };
+  if (person(s, leadOf(s.cast)).faction === "faction:moorleute") return { at: at(day + 1, 1), how: "über das Moor", sign: "Am Bohlenweg liegt ein gepacktes Bündel unter dem Geländer. Jemand will heute Nacht über das Moor, ohne Abschied." };
+  return { at: at(day + 1, 4), how: "mit der Postkutsche vor Morgengrauen", sign: "Für die Postkutsche um vier Uhr früh hat jemand einen Platz bezahlt, ohne Rückfahrt. Einen Namen hat der Kutscher nicht verlangt." };
+}
+
+/** Whether the culprit's time runs out before the next morning (a hard one strikes again first). */
+function leavesTonight(s: InvestigationState): boolean {
+  if (s.deadline >= nextHour(s.t, 6)) return false;
+  return s.struckAgain || person(s, leadOf(s.cast)).temperament !== "hard";
+}
+
+function packing(s: InvestigationState, effects: string[]): void {
+  const way = wayOut(s);
+  s.leaving = true;
+  s.deadline = way.at;
+  effects.push(`${way.sign} Wenn du jemanden anklagen willst, dann heute noch.`);
 }
 
 /** The Hauptakte fragment lying at this place in this case, if not found yet. */
@@ -810,7 +875,7 @@ function search(s: InvestigationState, placeId: PlaceId, effects: string[]): str
     s.plotFound.push(s.plot!.caseIndex);
     effects.push(`Etwas, das nicht zu diesem Fall gehört (Hauptakte): ${frag}`);
   }
-  return lines.length === 0 ? "Nichts, was dir auffällt." : lines.join(" · ");
+  return lines.length === 0 ? (frag !== null ? "Zu diesem Fall liegt hier nichts." : "Nichts, was dir auffällt.") : lines.join(" · ");
 }
 
 function read(s: InvestigationState, traceId: string, readerId: string, effects: string[]): string {
@@ -1004,8 +1069,8 @@ function check(s: InvestigationState, who: string, kind: CheckKind, effects: str
   if (kind === "insight") {
     if (!result.success) return entry(`${head} ${v.name} gibt dir nichts zu lesen.`);
     const lies = asked.filter((a) => a.truthful === false);
-    if (asked.length === 0) return entry(`${head} Du hast sie noch nichts gefragt, was man lesen könnte.`);
-    return entry(`${head} ${lies.length === 0 ? "Was sie bisher gesagt hat, glaubt sie selbst." : `Gelogen hat sie bei: ${lies.map((a) => QUESTION_DE[a.occasion] ?? a.occasion).join(", ")}.`}`);
+    if (asked.length === 0) return entry(`${head} Du hast ${v.sex === "f" ? "sie" : "ihn"} noch nichts gefragt, was man lesen könnte.`);
+    return entry(`${head} ${lies.length === 0 ? `Was ${v.sex === "f" ? "sie" : "er"} bisher gesagt hat, glaubt ${v.sex === "f" ? "sie" : "er"} selbst.` : `Gelogen hat ${v.sex === "f" ? "sie" : "er"} bei: ${lies.map((a) => QUESTION_DE[a.occasion] ?? a.occasion).join(", ")}.`}`);
   }
   if (kind === "persuade") {
     const max = (s.verhoer.maxPatience.get(who) ?? 1) + 3;
@@ -1252,16 +1317,16 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     return done(s.ended.text);
   }
   if (action.kind === "accuse") {
-    if (!s.known.has(action.who) || !s.evidence.suspects.includes(action.who) || s.dead.has(action.who)) return done("(diese Person kannst du nicht anklagen)");
+    if (!s.known.has(action.who) || !s.evidence.suspects.includes(action.who) || s.dead.has(action.who) || !ofAge(s, action.who)) return done("(diese Person kannst du nicht anklagen)");
     const v = hold(s, action.who, action.church);
-    // Der Kreisrichter braucht zwei Tage; wer schuldig ist und Zeit hat, flieht vorher.
+    // Der Kreisrichter braucht zwei Tage. So lange sitzt der Angeklagte in der Wartehalle fest.
     if (v.court === "kreisrichter") {
-      const t = s.t + 2 * 24 * 60;
-      if (v.right && s.deadline < t) {
-        advance(s, t, effects);
-        const ended = s.ended as CaseEnd | null;
-        if (ended !== null) return done(`Du schickst nach dem Kreisrichter. ${ended.text}`);
-      } else advance(s, t, effects);
+      // Bis dahin hat das Dorf seinen Namen: kein Mob, kein Rivale. Und der Täter bleibt: Er sitzt fest, oder es trifft den Falschen, und er fühlt sich sicher.
+      s.charged = true;
+      s.deadline = Infinity;
+      advance(s, s.t + 2 * 24 * 60, effects);
+      const ended = s.ended as CaseEnd | null;
+      if (ended !== null) return done(`Du schickst nach dem Kreisrichter und wartest zwei Tage. ${ended.text}`, action.who);
     }
     const text = `${person(s, action.who).name} vor ${COURT_DE[v.court].before}. ${v.story.join(" ")} Urteil: ${v.sentence}`;
     s.ended = { t: s.t, kind: "verdict", text, verdict: v };
@@ -1296,7 +1361,9 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     advance(s, nextHour(s.t, 22), effects);
     return done("Du bleibst wach, bis im Dorf die letzten Lampen ausgehen.");
   }
-  advance(s, nextHour(s.t, 6), effects);
+  const morning = nextHour(s.t, 6);
+  advance(s, morning, effects, true);
+  if (s.ended === null && s.t < morning) return done("Du willst schlafen gehen, aber vor der Tür reden sie. Du bleibst noch auf.");
   if (s.ended === null) s.awakeSince = s.t;
   return done("Du schläfst. Hagsend nicht.");
 }

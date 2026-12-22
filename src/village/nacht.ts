@@ -45,6 +45,8 @@ export type Night = {
   readonly shields: ReadonlyMap<string, readonly string[]>;
   /** In whose house each person saw light at that hour: speaks for „zu Hause“, but proves nobody was in. */
   readonly lights: ReadonlyMap<string, readonly string[]>;
+  /** People of the case living under the same roof: at home, they know who else was. */
+  readonly housemates: ReadonlyMap<string, readonly string[]>;
 };
 
 /** How often someone who only guards an own secret lies about the night. */
@@ -55,6 +57,9 @@ const AT_HOME = 0.4;
 const LIGHT = { true: 0.5, false: 0.25 };
 /** How often a liar is met outside, by who he is and whether he claims a place or his own house. */
 const MET = { culprit: { home: 0.7, spot: 0.3 }, innocent: { home: 0.6, spot: 0.25 } };
+
+/** The house someone lives in: „Arzthaus am Markt, Stube hinter der Praxis“ and „…, Kammer am Hintereingang“ are one. */
+const houseOf = (v: Villager): string => v.home.split(",")[0]!.trim();
 
 const CACHE = new WeakMap<Cast, Night>();
 
@@ -179,7 +184,12 @@ function buildNight(village: VillageState, cast: Cast): Night {
     const lit = people.map((p) => p.id as string).filter((id) => id !== by && stays.get(id)!.claim === HOME && rng() < (real.get(id) === HOME ? LIGHT.true : LIGHT.false));
     if (lit.length > 0) lights.set(by, lit);
   }
-  return { hour, stays, met, shields, lights };
+  const housemates = new Map<string, string[]>();
+  for (const p of people) {
+    const mates = people.filter((x) => x.id !== p.id && houseOf(get(x.id)) === houseOf(get(p.id))).map((x) => x.id as string);
+    if (mates.length > 0) housemates.set(p.id, mates);
+  }
+  return { hour, stays, met, shields, lights, housemates };
 }
 
 /** What a witness says about another person's night. */
@@ -226,6 +236,8 @@ export function confirmOf(n: Night, who: string, about: string): Testimony | nul
   // Wer sich an denselben Ort lügt, war nicht dort: mal nickt er vorsichtshalber, mal hat er „auf Gesichter nicht geachtet“.
   if (s.lies && s.claim === o.claim && s.claim !== HOME && [...`${who}${about}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, n.hour) % 5 < 2) return { kind: "there", place: o.claim };
   if (!s.lies && s.real === o.claim && s.real !== HOME) return { kind: "absent", place: o.claim };
+  // Wer unter demselben Dach wohnt und daheim war, weiß, ob der andere auch da war. Wer das selbst nur behauptet oder ihn deckt, nickt.
+  if (o.claim === HOME && s.claim === HOME && (n.housemates.get(who) ?? []).includes(about)) return s.lies || o.real === HOME || (n.shields.get(who) ?? []).includes(about) ? { kind: "there", place: HOME } : { kind: "absent", place: HOME };
   if (o.claim === HOME && (n.lights.get(who) ?? []).includes(about)) return { kind: "light" };
   return null;
 }

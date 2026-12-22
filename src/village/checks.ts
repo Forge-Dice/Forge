@@ -50,8 +50,11 @@ export type CheckInput = {
 
 export type CheckResult = { readonly difficulty: number; readonly difficultyWhy: readonly Factor[]; readonly factors: readonly Factor[]; readonly total: number; readonly success: boolean };
 
+const TEMPER_DE: Readonly<Record<Villager["temperament"], string>> = { hard: "hart", soft: "weich", sly: "verschlagen", cold: "kalt", mad: "wirr" };
+
 export function judge(c: CheckInput): CheckResult {
-  const difficultyWhy: Factor[] = [{ label: `Temperament (${c.person.temperament})`, value: BASE[c.kind][c.person.temperament] }];
+  const [Er, er, ihm] = c.person.sex === "f" ? ["Sie", "sie", "ihr"] : ["Er", "er", "ihm"];
+  const difficultyWhy: Factor[] = [{ label: `Temperament: ${TEMPER_DE[c.person.temperament]}`, value: BASE[c.kind][c.person.temperament] }];
   if (c.grudge) difficultyWhy.push({ label: "Groll aus einem früheren Fall", value: 2 });
   if (c.kind === "insight" && c.person.supernatural === "afflicted") difficultyWhy.push({ label: "Etwas anderes schaut mit aus den Augen", value: 1 });
   const difficulty = difficultyWhy.reduce((a, f) => a + f.value, 0);
@@ -60,18 +63,18 @@ export function judge(c: CheckInput): CheckResult {
   const add = (label: string, value: number) => value !== 0 && f.push({ label, value });
   add("Druckmittel gegen die Person", Math.min(4, c.leverage * 2));
   add("Spuren, die auf die Person zeigen", Math.min(3, c.tracesNaming));
-  if (c.secretExposed) add("Ein Geheimnis von ihr ist schon aufgeflogen", 2);
-  if (c.paid && c.kind !== "intimidate") add("Du hast ihr etwas gegeben", 1);
+  if (c.secretExposed) add(`Ein Geheimnis von ${ihm} ist schon aufgeflogen`, 2);
+  if (c.paid && c.kind !== "intimidate") add(`Du hast ${ihm} etwas gegeben`, 1);
   if (c.evening && c.kind !== "intimidate") add("Abend, Gin, lockere Zungen", 1);
   if (c.night && c.kind === "intimidate") add("Nachts, allein, an der Tür", 1);
   if (c.exhausted) add("Du bist übermüdet", -2);
-  if (c.wounded) add(c.kind === "intimidate" ? "Du bist verletzt und sie sieht es" : "Du bist verletzt", c.kind === "intimidate" ? -2 : -1);
-  if (c.feeling === "fear") add("Sie hat Angst", c.kind === "intimidate" ? 2 : c.kind === "insight" ? 1 : 0);
-  if (c.feeling === "anger") add("Sie ist wütend", c.kind === "persuade" ? -2 : c.kind === "intimidate" ? -1 : 0);
-  if (c.feeling === "glee") add("Sie freut sich zu sehr", c.kind === "insight" ? 2 : 0);
-  if (c.feeling === "grief") add("Sie trauert", c.kind === "persuade" ? 1 : c.kind === "intimidate" ? -1 : 0);
+  if (c.wounded) add(c.kind === "intimidate" ? `Du bist verletzt, und ${er} sieht es` : "Du bist verletzt", c.kind === "intimidate" ? -2 : -1);
+  if (c.feeling === "fear") add(`${Er} hat Angst`, c.kind === "intimidate" ? 2 : c.kind === "insight" ? 1 : 0);
+  if (c.feeling === "anger") add(`${Er} ist wütend`, c.kind === "persuade" ? -2 : c.kind === "intimidate" ? -1 : 0);
+  if (c.feeling === "glee") add(`${Er} freut sich zu sehr`, c.kind === "insight" ? 2 : 0);
+  if (c.feeling === "grief") add(`${Er} trauert`, c.kind === "persuade" ? 1 : c.kind === "intimidate" ? -1 : 0);
   if (c.feeling === "madness") add("Wahn", c.kind === "insight" ? -1 : 0);
-  if (c.patienceLeft <= 1) add(c.kind === "intimidate" ? "Ihre Nerven liegen blank" : "Sie will dich loswerden", c.kind === "intimidate" ? 1 : -1);
+  if (c.patienceLeft <= 1) add(c.kind === "intimidate" ? `${Er} hat blanke Nerven` : `${Er} will dich loswerden`, c.kind === "intimidate" ? 1 : -1);
   if (c.bonus !== undefined) add(c.bonus.label, c.bonus.value);
   add("Schon einmal versucht", -c.tries);
   const total = f.reduce((a, x) => a + x.value, 0);

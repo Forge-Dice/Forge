@@ -1,7 +1,7 @@
 // Die Tafel der Weltkarte: Gespräche, Suchorte, Markt, Notizbuch und Urteil als HTML über der Karte. Was gerade
 // möglich ist, sagt src/village/angebot.ts (dasselbe Angebot wie im Fall-Tester); jeder Knopf trägt die Handlung als
 // Kürzel des Spielstands (encodeInvestigation) und gibt sie an `welt.tu` weiter. Keine Fall-Logik hier.
-import { accuseView, foundTraces, LEVERAGE_DE, nightRows, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, traceView } from '../../village/angebot.ts';
+import { accuseView, kindOf, foundTraces, LEVERAGE_DE, nightRows, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, TOO_YOUNG, tooYoung, traceView } from '../../village/angebot.ts';
 import { clockText, moonOn, phaseOf } from '../../village/clock.ts';
 import { KIND_DE } from '../../village/evidence.ts';
 import { signsOfRun } from '../../village/finale.ts';
@@ -11,7 +11,7 @@ import { FRAGMENTS } from '../../village/plot.ts';
 import { GIFTS } from '../../village/purse.ts';
 import { SCHWERE_DE } from '../../village/schwere.ts';
 import { BAND_DE, bandOf } from '../../village/sects.ts';
-import { COURT_DE } from '../../village/trial.ts';
+import { courtInfo } from '../../village/trial.ts';
 import { marken, setzeMarke } from './speicher.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
@@ -177,7 +177,8 @@ export class Tafel {
 
   anklage(s, id) {
     const a = accuseView(s, id);
-    return a ? klapp('Anklagen', `<p class="klein">Gericht: ${esc(COURT_DE[a.court].name)}. ${esc(COURT_DE[a.court].counts)}</p>${reihe(a.offers, { sicher: true })}`) : '';
+    if (tooYoung(s, id)) return absatz('klein', TOO_YOUNG);
+    return a ? klapp('Anklagen', `<p class="klein">Gericht: ${esc(a.name)}. ${esc(a.counts)}</p><p class="klein"><b>${esc(a.proof)}</b></p>${reihe(a.offers, { sicher: true })}`) : '';
   }
 
   // --- Suchorte, Spuren, Markt ------------------------------------------------------
@@ -250,6 +251,7 @@ export class Tafel {
     return `${s.ended ? `<p><b>${esc(s.ended.text)}</b></p><div class="knoepfe"><button type="button" data-seite='{"art":"ende"}'>Urteil und Folgen</button>${this.nachtKnopf(w)}</div>` : ''}
       <p><b>${esc(clockText(s.t))}</b>${exhausted(s) ? ' · <b class="warn">übermüdet</b>' : ''}${s.wounded ? ' · <b class="warn">verletzt</b>' : ''} · Mond: ${mond}</p>
       ${ereignis}
+      ${s.leaving && !s.ended ? '<p class="warn"><b>Heute Nacht reist jemand ab.</b> Danach ist der Fall verloren.</p>' : ''}
       <p class="fall">${esc(s.evidence.report.text)}</p>
       <p class="klein">Der Fall gilt als <b>${esc(SCHWERE_DE[s.schwere])}</b>.${s.rival && !s.ended && !s.reopened ? ` Rivale im Dorf: ${esc(s.rival)}. Am Abend von Tag ${s.rivalEvening + 1} (20 Uhr) meldet er selbst einen Namen.` : ''}</p>
       ${s.carried.length ? `<h4>Aus früheren Fällen</h4><ul>${s.carried.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
@@ -281,7 +283,7 @@ export class Tafel {
       const p = personView(s, id);
       const da = !p.dead;
       return `<section class="mensch ${p.state}"><div class="marken">${knopf(id, 'ja', '✓', 'passt')}${knopf(id, 'nein', '✗', 'passt nicht')}${knopf(id, 'frage', '?', 'unklar')}</div><b>${esc(p.person.name)}</b> <span class="chip ${p.state}">${esc(p.dead ? p.status : TALK_STATE_DE[p.state])}</span>
-        <p class="klein">${esc(p.person.trade)} · ${p.person.sex === 'f' ? 'Frau' : 'Mann'}, ${p.person.age} · ${esc(LAGER(s, p.person.faction))} · wohnt: ${esc(p.person.home)}${p.dead ? '' : ` · ${esc(p.status)}`}</p>
+        <p class="klein">${esc(p.person.trade)} · ${kindOf(p.person)}, ${p.person.age} · ${esc(LAGER(s, p.person.faction))} · wohnt: ${esc(p.person.home)}${p.dead ? '' : ` · ${esc(p.status)}`}</p>
         ${da ? `<div class="kundig"><span class="klein">Gerade: ${esc(this.welt.wo(id))}</span>${wegweiser(`person:${id}`)}</div>` : ''}
         ${klapp(`Gespräch mit ${esc(p.person.name)}`, this.verlauf(s, id))}${da ? this.sekte(s, id) + this.anklage(s, id) : ''}</section>`;
     }).join('')}`;
@@ -358,7 +360,7 @@ export class Tafel {
     const effekte = s.log.at(-1)?.effects ?? [];
     const taeter = v && v.right && s.cast.participants.some((p) => p.id === v.accused && p.culpritRole === 'direct_actor');
     const urteil = v ? `${taeter ? `<p><b>Der Grund:</b> ${esc(s.cast.motive.reason)}</p>` : ''}
-      ${klapp(`Vorgelegt (Beweiskraft ${v.weight}, ${{ high: 'hoch', medium: 'mittel', low: 'niedrig' }[v.level]})`, `<p class="klein">${esc(COURT_DE[v.court].counts)}</p><ul>${v.exhibits.map((e) => `<li>${esc(e.what)} (${e.weight}${e.counted ? '' : ', zählt hier nicht'})</li>`).join('')}</ul>`)}` : '';
+      ${klapp(`Vorgelegt (Beweiskraft ${v.weight}, ${{ high: 'hoch', medium: 'mittel', low: 'niedrig' }[v.level]})`, `<p class="klein">${esc(courtInfo(s, v.court, v.accused).counts)}</p><ul>${v.exhibits.map((e) => `<li>${esc(e.what)} (${e.weight}${e.counted ? '' : ', zählt hier nicht'})</li>`).join('')}</ul>`)}` : '';
     const danach = w.alt ? '' : s.night ? `<div class="knoepfe">${this.nachtKnopf(w)}</div>` : w.vorbei
       ? `<p><b>${s.ended.kind === 'murdered' ? 'Der Run ist vorbei.' : 'Das war der letzte Fall dieses Runs.'}</b></p><div class="knoepfe"><button type="button" data-neu>Neuer Run</button><a class="knopf" href="../">Chronik ansehen</a></div>`
       : `<div class="knoepfe"><button type="button" class="stark" data-weiter>Weiter zu Fall ${w.fallNr + 1}, mit allen Folgen</button></div>`;

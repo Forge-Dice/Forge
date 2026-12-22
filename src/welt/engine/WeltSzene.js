@@ -18,7 +18,9 @@ import { abschnitt } from '../dorf/tagesplan.js';
  * r: Bildpunkte je Welteinheit. Die Leinwand ist r-mal so fein wie der Ausschnitt, die Kamera zoomt um r. So ist das
  * Bild so scharf wie der Bildschirm, gedeckelt auf `hoechstens` (mehr sieht man kaum, es kostet aber Akku).
  */
-export const VIEW = { w: 480, h: 270, r: 1 };
+export const VIEW = { w: 480, h: 270, r: 1, css: 2 };
+/** Schriftgröße in Welteinheiten für Schilder auf der Karte: auf jedem Bildschirm etwa so groß wie die Schrift der Tafel. */
+const schrift = (punkte = 13) => `${Math.min(9, Math.max(4, punkte / VIEW.css)).toFixed(1)}px`;
 export const FEINHEIT = 3;
 export const leinwand = () => [Math.floor(VIEW.w * VIEW.r), Math.floor(VIEW.h * VIEW.r)];
 export function passeAusschnittAn(breite, hoehe, punkte = 1, hoechstens = FEINHEIT) {
@@ -27,6 +29,7 @@ export function passeAusschnittAn(breite, hoehe, punkte = 1, hoechstens = FEINHE
   const r = Math.max(1, Math.min(hoechstens, Math.min(breite, hoehe) * punkte / 270));
   const neu = w !== VIEW.w || h !== VIEW.h || r !== VIEW.r;
   VIEW.r = r;
+  VIEW.css = Math.min(breite, hoehe) / 270;
   VIEW.w = w;
   VIEW.h = h;
   return neu;
@@ -47,9 +50,10 @@ export class WeltSzene extends Phaser.Scene {
 
   /**
    * welt: { dorf, plaene, wo, playTime, zielZeit, fall, markt, ziel, ui } (bleibt über Szenenwechsel), ort: 'aussen' oder Gebäude-Id,
-   * spawn: Kachel, an der der Spieler steht.
+   * spawn: Kachel, an der der Spieler steht. bei: Ziel des Wegweisers, neben dem er steht und das er gleich anspricht.
    */
-  init({ welt, ort = 'aussen', spawn }) {
+  init({ welt, ort = 'aussen', spawn, bei = null }) {
+    this.bei = bei;
     this.welt = welt;
     this.ort = ort;
     this.dorf = welt.dorf;
@@ -94,7 +98,24 @@ export class WeltSzene extends Phaser.Scene {
     });
     this.abschnitt = abschnitt(stundeAus(this.playTime));
     this.einwohner.planen(this.abschnitt, true);
+    this.schildNah = this.schild(0, 0, '', '#fff2d0').setDepth(2460).setVisible(false);
     this.welt.ui?.ort?.(this.ortsName(), this.haus);
+    if (this.bei) this.stelleDaneben(this.bei);
+  }
+
+  /** „Hingehen“: neben die Person oder den Suchort stellen und gleich ansprechen. */
+  stelleDaneben(ziel) {
+    const it = this.interactables.find((i) => (ziel.person ? i.person?.id === ziel.person : ziel.suchort ? i.suchort?.id === ziel.suchort : i.kind === 'markt'));
+    if (!it) return;
+    const { grid, w, h } = this.grid;
+    const [zx, zy] = [Math.floor(it.x / TILE), Math.floor(it.y / TILE)];
+    const frei = [[0, 1], [-1, 0], [1, 0], [-1, 1], [1, 1], [0, 2], [0, -1]].map(([dx, dy]) => [zx + dx, zy + dy])
+      .find(([x, y]) => x >= 0 && y >= 0 && x < w && y < h && !grid[y * w + x]);
+    if (frei) {
+      this.player.setPosition(frei[0] * TILE + 8, frei[1] * TILE + 11);
+      this.facing = frei[1] > zy ? 'up' : frei[1] < zy ? 'down' : frei[0] < zx ? 'right' : 'left';
+    }
+    this.sprechen(it);
   }
 
   /** Linke obere Bildecke für Dinge mit scrollFactor 0: Die Kamera zoomt um die Bildmitte. */
@@ -164,10 +185,11 @@ export class WeltSzene extends Phaser.Scene {
     this.physics.add.collider(this.player, this.blockers);
     const cam = this.cameras.main;
     cam.setZoom(VIEW.r);
-    cam.setBounds(0, 0, Math.max(this.mapW, VIEW.w), Math.max(this.mapH, VIEW.h));
-    if (this.mapW < VIEW.w || this.mapH < VIEW.h) cam.centerOn(this.mapW / 2, this.mapH / 2);
-    else cam.startFollow(this.player, true, 0.15, 0.15);
-    if (this.mapW < VIEW.w || this.mapH < VIEW.h) cam.setBounds((this.mapW - VIEW.w) / 2, (this.mapH - VIEW.h) / 2, VIEW.w, VIEW.h);
+    // Ist die Karte in einer Richtung kleiner als das Bild, steht sie dort mittig; in der anderen folgt die Kamera.
+    const breit = Math.max(this.mapW, VIEW.w);
+    const hoch = Math.max(this.mapH, VIEW.h);
+    cam.setBounds((this.mapW - breit) / 2, (this.mapH - hoch) / 2, breit, hoch);
+    cam.startFollow(this.player, true, 0.15, 0.15);
     cam.setBackgroundColor('#06070d');
     this.lighting.add({ follow: this.player, offsetX: 0, offsetY: -14, radius: 46, intensity: 0.6, color: 0xffc888, glowAlpha: 0.12, flicker: 0.06 });
   }
@@ -215,7 +237,7 @@ export class WeltSzene extends Phaser.Scene {
       const ring = this.add.graphics().setDepth(60);
       ring.lineStyle(2, 0xc03020, 0.9).strokeEllipse(x, y + 4, 28, 12);
       this.tweens.add({ targets: ring, alpha: 0.35, duration: 900, yoyo: true, repeat: -1 });
-      this.add.text(x, y - 26, `Tatort: ${t.name}`, { fontFamily: 'Georgia, serif', fontSize: '9px', color: '#ffb0a0', backgroundColor: '#000a', padding: { x: 3, y: 1 }, resolution: VIEW.r }).setOrigin(0.5).setDepth(2450);
+      this.insBild(this.schild(x, y - 26, `Tatort: ${t.name}`, '#ffb0a0').setFontSize(schrift(15)));
     }
     // Leiche
     const belegt = new Set();
@@ -242,7 +264,7 @@ export class WeltSzene extends Phaser.Scene {
       const [x, y] = mitte(o.id === 'tatort' ? tk : o.ort.kachel ?? this.freierPlatz(`ort:${o.id}`, belegt));
       this.suchPlatz.set(o.id, [x, y]);
       let bild = this.schimmer(x, y, gesucht());
-      if (o.id !== 'tatort') this.schild(x, y - 16, o.name, '#f0e0b0');
+      if (o.id !== 'tatort') this.insBild(this.schild(x, y - 16, o.name, '#f0e0b0'));
       const auffrischen = () => { bild.destroy(); bild = this.schimmer(x, y, gesucht()); };
       this.interactables.push({ kind: 'suchort', x, y, reach: 18, active: true, suchort: o, auffrischen });
     }
@@ -250,7 +272,14 @@ export class WeltSzene extends Phaser.Scene {
   }
 
   schild(x, y, text, color) {
-    return this.add.text(x, y, text, { fontFamily: 'Georgia, serif', fontSize: '8px', color, backgroundColor: '#000a', padding: { x: 3, y: 1 }, resolution: VIEW.r }).setOrigin(0.5).setDepth(2450);
+    return this.add.text(x, y, text, { fontFamily: 'Georgia, serif', fontSize: schrift(), color, backgroundColor: '#000a', padding: { x: 3, y: 1 }, resolution: VIEW.r }).setOrigin(0.5).setDepth(2450);
+  }
+
+  /** Schiebt ein Schild so weit zur Seite, dass es am Kartenrand nicht abgeschnitten wird. */
+  insBild(t) {
+    const breit = Math.max(this.mapW, VIEW.w);
+    const links = (this.mapW - breit) / 2;
+    return t.setX(Phaser.Math.Clamp(t.x, links + t.width / 2 + 2, links + breit - t.width / 2 - 2));
   }
 
   /** Wie platzDrinnen, aber jeder Platz nur einmal. */
@@ -291,19 +320,26 @@ export class WeltSzene extends Phaser.Scene {
     this.wechselt = true;
     const spawn = t.ziel === 'aussen' ? this.dorf.gebaeude.find((h) => h.id === this.ort).vor : null;
     this.cameras.main.fadeOut(180, 6, 7, 13);
-    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart({ welt: this.welt, ort: t.ziel, spawn }));
+    this.cameras.main.once('camerafadeoutcomplete', () => this.neustart({ ort: t.ziel, spawn }));
   }
 
   /** Baut die Szene mit kurzer Blende neu auf: nach langer Zeit, einem neuen Fall oder um an einen Ort zu springen. */
-  neuAufbauen({ ort = this.ort, spawn = ort === this.ort ? this.kachel() : null } = {}) {
-    this.naechste = { ort, spawn };
+  neuAufbauen({ ort = this.ort, spawn = ort === this.ort ? this.kachel() : null, bei = null } = {}) {
+    this.naechste = { ort, spawn, bei };
     if (this.wechselt) return;
     this.wechselt = true;
     this.cameras.main.fadeOut(260, 6, 7, 13);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       this.welt.playTime = this.welt.zielZeit;
-      this.scene.restart({ welt: this.welt, ...this.naechste });
+      this.neustart(this.naechste);
     });
+  }
+
+  /** Eine neue Bildgröße (welt.umbau) gilt erst hier, bei schwarzem Bild: Vorher passte die alte Szene nicht zur neuen Leinwand. */
+  neustart(args) {
+    this.welt.umbau?.();
+    this.welt.umbau = null;
+    this.scene.restart({ welt: this.welt, ...args });
   }
 
   kachel() { return [Math.floor(this.player.x / TILE), Math.floor((this.player.y - 3) / TILE)]; }
@@ -369,13 +405,28 @@ export class WeltSzene extends Phaser.Scene {
     return 'Hauptweg';
   }
 
+  /** Was gerade in Reichweite ist, das Nächste zuerst. */
+  inReichweite() {
+    const p = this.player;
+    return this.interactables
+      .filter((i) => i.active && Phaser.Math.Distance.Between(p.x, p.y - 3, i.x, i.y) < i.reach + 6)
+      .sort((a, b) => Phaser.Math.Distance.Between(p.x, p.y, a.x, a.y) - Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y))[0];
+  }
+
+  /** Schild über dem, was E oder ein Tippen jetzt tun würde: Name der Person, des Hauses oder „Hier suchen“. */
+  zeichneNah(frei) {
+    const it = frei ? this.inReichweite() : null;
+    const text = !it ? '' : it.kind === 'tuer' ? it.tuer.name : it.kind === 'suchort' ? 'Hier suchen' : it.kind === 'markt' ? 'Marktstand' : it.kind === 'leiche' ? it.leiche.name : this.welt.bekannt?.(it.person.id) ? '' : it.person.name;
+    this.schildNah.setVisible(text !== '');
+    if (text === '') return;
+    if (this.schildNah.text !== text) this.schildNah.setText(text);
+    this.insBild(this.schildNah.setPosition(it.x, it.y + (it.kind === 'suchort' ? 12 : -32)));
+  }
+
   /** Spricht die nächste Person an (E/Leertaste) oder nimmt die Tür, vor der man steht. */
   sprechen(ziel) {
     if (this.welt.ui?.offen?.()) { this.welt.ui.schliessen(); return; }
-    const p = this.player;
-    const it = ziel ?? this.interactables
-      .filter((i) => i.active && Phaser.Math.Distance.Between(p.x, p.y - 3, i.x, i.y) < i.reach + 6)
-      .sort((a, b) => Phaser.Math.Distance.Between(p.x, p.y, a.x, a.y) - Phaser.Math.Distance.Between(p.x, p.y, b.x, b.y))[0];
+    const it = ziel ?? this.inReichweite();
     if (!it) return;
     if (it.kind === 'tuer') this.wechseln(it.tuer);
     else if (it.kind === 'suchort') this.welt.ui?.suchort?.(it.suchort);
@@ -466,6 +517,7 @@ export class WeltSzene extends Phaser.Scene {
     if (ab !== this.abschnitt) { this.abschnitt = ab; this.einwohner.planen(ab, false); }
     this.einwohner.update(delta, this.grid.grid, this.grid.w, this.grid.h, this.player);
 
+    this.zeichneNah(!blocked);
     this.zeichneWegweiser(time);
     const cam = this.cameras.main;
     this.fogA.setTilePosition(cam.scrollX * 0.9 + time * 0.006, cam.scrollY * 0.9 + time * 0.002);

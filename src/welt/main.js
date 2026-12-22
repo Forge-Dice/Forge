@@ -4,7 +4,7 @@ import Phaser from 'phaser';
 import hagsendInput from 'virtual:hagsend';
 import { parseVillage } from '../village/register.ts';
 import { clockText } from '../village/clock.ts';
-import { FEINHEIT, WeltSzene, leinwand, passeAusschnittAn, spielzeitAus, stundeAus } from './engine/WeltSzene.js';
+import { FEINHEIT, VIEW, WeltSzene, leinwand, passeAusschnittAn, spielzeitAus, stundeAus } from './engine/WeltSzene.js';
 import orte from '../../content/dorf/hagsend/orte.json';
 import { baueDorf } from './dorf/karte.js';
 import { abschnitt, aufenthalt, tagesplan } from './dorf/tagesplan.js';
@@ -32,6 +32,7 @@ let liegt = null; // welcher geplante Fall gerade auf der Karte liegt
 
 const welt = {
   dorf, plaene, wo: new Map(), aktive: dorf.bewohner, playTime: 25, zielZeit: 25, fall: null, markt: marktOrt(dorf), ziel: null, imGespraech: null, szene: null,
+  bekannt: (id) => run?.s.known.has(id) ?? false,
   gesucht: (id) => run?.s.log.some((e) => e.action.kind === 'search' && e.action.place === id && !e.text.startsWith('(')) ?? false,
 };
 
@@ -100,7 +101,7 @@ const tafel = new Tafel($('tafel'), {
     const z = zielAus(ziel);
     welt.ziel = z;
     const o = z.person ? aufenthaltVon(z.person) : z.ort;
-    welt.szene?.neuAufbauen(o.haus ? { ort: o.haus, spawn: null } : { ort: 'aussen', spawn: danebenFrei(o.kachel) });
+    welt.szene?.neuAufbauen(o.haus ? { ort: o.haus, spawn: null, bei: z } : { ort: 'aussen', spawn: danebenFrei(o.kachel), bei: z });
   },
   weiter() {
     tafel.text('<p>Ein paar Tage vergehen …</p>');
@@ -213,9 +214,14 @@ function spielStarten() {
   game.scene.add('welt', WeltSzene, true, { welt });
   window.__welt = game;
   const neuEinpassen = () => {
+    const alt = { ...VIEW };
     if (!passeAn()) return;
-    game.scale.setGameSize(...leinwand());
-    welt.szene?.neuAufbauen();
+    const neu = { ...VIEW };
+    const umbau = () => { Object.assign(VIEW, neu); game.scale.setGameSize(...leinwand()); };
+    if (!welt.szene) { umbau(); return; }
+    Object.assign(VIEW, alt);
+    welt.umbau = umbau;
+    welt.szene.neuAufbauen();
   };
   // Handy gedreht oder Fenster verändert: Ausschnitt anpassen und die Szene an derselben Stelle neu aufbauen.
   let spaeter = 0;

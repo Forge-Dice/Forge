@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { hagsend } from "../src/village/hagsend.ts";
-import { carryOut, startInvestigation, step, type Carry } from "../src/village/investigation.ts";
+import { carryOut, ofAge, startInvestigation, step, type Carry } from "../src/village/investigation.ts";
 import { planRun, RUN_CASES, runPlanner } from "../src/village/plan.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
 
@@ -12,7 +12,7 @@ describe("Gehenkte bleiben tot", () => {
   it("whoever a verdict takes out of the village is in no later case", () => {
     let taken = 0;
     let changed = 0;
-    for (let seed = 1; seed <= 8; seed++) {
+    for (let seed = 1; seed <= 12; seed++) {
       const planner = runPlanner(village, seed);
       const plain = planRun(village, seed);
       let carry: Carry | undefined;
@@ -27,7 +27,7 @@ describe("Gehenkte bleiben tot", () => {
         for (let k = 0; k < 8; k++) step(s, { kind: "scout" });
         // Abwechselnd den Täter und einen Unschuldigen anklagen.
         const lead = c.cast.participants.find((p) => p.culpritRole === "direct_actor")!.id;
-        const other = s.evidence.suspects.find((x) => s.known.has(x) && x !== lead)!;
+        const other = s.evidence.suspects.find((x) => s.known.has(x) && x !== lead && ofAge(s, x))!;
         step(s, { kind: "accuse", who: i % 2 === 0 && s.known.has(lead) ? lead : other, church: false });
         carry = { ...carryOut(s), over: null };
         for (const id of [...carry.dead, ...(carry.gone ?? []).map((g) => g.id)]) out.add(id);
