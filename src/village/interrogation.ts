@@ -318,7 +318,10 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     if (repeat) return { action, who, text: pickLine(AGAIN_REPLIES, momentRng(s, "weiterreden", who, String(s.log.length)), s.saidLines), effects, answer: a };
     const greeted = open(s, who, tone ?? "amtlich", a, effects);
     noteSpoken(s, who, { ...a, text: greeted.text });
-    return { action, who, effects, answer: a, ...greeted };
+    // Steht die Begrüßung aus der Textbank nicht mehr in der Blase (Wiedersehen: „Ach, du. Was ist diesmal passiert?“),
+    // bieten ihre Tags keine Einwürfe an: sonst kam „Der Herr hat Geduld mit uns.“ (Seed 4204, Fall 5).
+    const shown = greeted.text.includes(a.text.split(/(?<=[.!?…])\s+/)[0]!.trim());
+    return { action, who, effects, answer: shown ? a : { ...a, blockId: null }, ...greeted };
   }
 
   // Ist das Geheimnis hinter der Standardlüge schon heraus, lügt die Person nicht weiter darüber
