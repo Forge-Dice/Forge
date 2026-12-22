@@ -939,7 +939,9 @@ function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng
     // „Marl und ich springen heimlich füreinander ein.“ nach „Marl. Wir haben unsere Geschichten.“ (Seed 4111, Fall 3).
     const accused = s.leverage.some((l) => l.kind === "accusation" && l.from === who && l.against === other);
     const bond = anyOf(v.bonds.filter((b) => b.to === other && b.said !== undefined && TIE_TONE[tone].includes(b.kind) && !(accused && ["family", "love", "loyalty", "complicity"].includes(b.kind))), rng);
-    line = (accused ? undefined : shield?.said) ?? bond?.said;
+    // Wer kalt über jemanden redet („Von Marl nehm ich nicht mal einen Apfel.“), stellt sich nicht im selben Atemzug
+    // schützend vor ihn („Dem armen Marl hängt man hier jeden Dreck an.“, Seed 4404, Fall 4).
+    line = (accused || tone === "cold" ? undefined : shield?.said) ?? bond?.said;
   } else if (a.occasion === "whereabouts" && a.stance === "truth" && a.about?.witness !== undefined) {
     // Wer einen Zeugen nennt, mit dem er verbunden ist, sagt, was die beiden verbindet („Frag Beatrice, meine Frau …“).
     other = a.about.witness;
