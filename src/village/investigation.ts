@@ -1136,6 +1136,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
         mentionText = mentionLine(s, still.map((x) => x.name).join(" und "), still.length > 1, action.kind === "farewell");
         learn(s, still.map((x) => x.id), effects);
         for (const x of still) s.verhoer.spoken.add(`${action.who}|${x.id}`);
+        for (const x of still) if (!s.verhoer.referred.has(x.id)) s.verhoer.referred.set(x.id, action.who);
       }
     }
     if (isGreeting && first) {
@@ -1148,6 +1149,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
         mentionText = mentionLine(s, mention.map((x) => x.name).join(" und "), mention.length > 1, false);
         learn(s, mention.map((x) => x.id), effects);
         for (const x of mention) s.verhoer.spoken.add(`${met.id}|${x.id}`);
+        for (const x of mention) if (!s.verhoer.referred.has(x.id)) s.verhoer.referred.set(x.id, met.id);
       } else if (mention.length > 0) s.mentionLater.set(met.id, mention.map((x) => x.id));
     }
     // Wen die Antwort nennt, steht danach im Notizbuch.

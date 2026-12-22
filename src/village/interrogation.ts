@@ -112,6 +112,8 @@ export type InterrogationState = {
   wounded: boolean;
   /** Not the first case of the run: Brack is no longer new in Hagsend. */
   readonly laterCase: boolean;
+  /** Who first sent the investigator to this person in this case (a mention: „Red mal mit X“). */
+  readonly referred: Map<string, string>;
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -122,6 +124,9 @@ export type InterrogationState = {
  * they do not say the same sentences again and Brack does not introduce himself twice.
  */
 export type Met = { readonly id: string; readonly opfer?: string; readonly wasVictim: boolean; readonly ended: "gut" | "zu" | "vorgehalten"; readonly used: readonly string[] };
+
+/** How often Brack opens with who sent him, when someone did. */
+export const REFERRAL_GREETING = 0.5;
 
 /** Opening lines that only fit the first days in the village. */
 const NEW_HERE = /neu in Hagsend|neu hier|noch schlecht aus|gerade angekommen|erst angekommen/;
@@ -173,6 +178,7 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     verdicts: opts.verdicts ?? [],
     wounded: false,
     laterCase: opts.laterCase ?? false,
+    referred: new Map(),
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -1161,6 +1167,14 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const u = all.urteil;
     if (tie !== undefined && u !== undefined) return pickLine(u.brack[tie.kind], rng, s.saidLines, avoid).replaceAll("{Name}", tie.name);
     const again = reunionLine(s, action.who, action.tone ?? "amtlich", rng);
+    // Wen jemand aus dem Fall genannt hat, dem sagt Brack, woher er kommt: so hängt das Gespräch am vorigen.
+    const from = s.referred.get(action.who);
+    const ref = all.verweisGruss;
+    if (again === undefined && from !== undefined && ref !== undefined && rng() < REFERRAL_GREETING) {
+      const lead = pickLine(ref, rng, s.saidLines, avoid).replaceAll("{Name}", person(s, from).name);
+      const intro = all.einstiege[action.tone ?? "amtlich"].saetze.filter((x) => !s.laterCase || !NEW_HERE.test(x));
+      return `${lead} ${pickLine(intro, rng, s.saidLines, avoid)}`;
+    }
     // Ab dem zweiten Fall ist Brack nicht mehr „neu in Hagsend“.
     const intro = all.einstiege[action.tone ?? "amtlich"].saetze;
     const fresh = s.laterCase ? intro.filter((x) => !NEW_HERE.test(x)) : intro;
