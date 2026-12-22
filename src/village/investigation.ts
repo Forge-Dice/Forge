@@ -93,6 +93,8 @@ export type Carry = {
   readonly standing: number;
   /** The last verdict was right and made up for some lost standing. */
   readonly mended?: boolean;
+  /** Why the last case cost standing, as the next one tells it. */
+  readonly slip?: string | undefined;
   /** People who took revenge or bear a grudge: they do not come along on the night of the finale. */
   readonly foes?: readonly string[];
   /** The investigator is dead: the run is over. */
@@ -423,6 +425,7 @@ function applyCarry(s: InvestigationState, c: Carry): void {
       s.verhoer.gossip ??= id;
     }
   }
+  if (c.slip !== undefined) s.carried.push(c.slip);
   // Ruf bei den Lagern: jeder Verlust kostet jeden Beteiligten Geduld. Erst jetzt, mit allem, was die Rächer erzählt haben.
   if (c.mended === true) s.carried.push(s.standing < 0 ? "Dein letztes Urteil hat gestimmt, und das spricht sich herum. Dein Ruf erholt sich ein Stück." : "Dein letztes Urteil hat gestimmt, und das spricht sich herum. Dein Ruf ist wieder sauber.");
   if (s.standing < 0) {
@@ -450,6 +453,21 @@ function applyCarry(s: InvestigationState, c: Carry): void {
 
 /** One or two cases, fixed per case and person. */
 const delay = (s: InvestigationState, id: string) => (prng(s.cast.seed ^ [...id].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619), 2166136261))() < 0.6 ? 1 : 2);
+
+/** Why this case costs standing with everyone; undefined when it does not. */
+function slipOf(s: InvestigationState): string | undefined {
+  const v = s.ended?.verdict;
+  if (v !== undefined) return v.convicted ? undefined : `${person(s, v.accused).name} ist freigesprochen worden, und das hängt dir nach. Das kostet dich Ruf.`;
+  const hanged = s.ended?.rivalHanged;
+  if (hanged !== undefined) return `${s.rival} hat ${person(s, hanged).name} an den Galgen gebracht, unschuldig, und du hattest keinen anderen Namen. Das kostet dich Ruf.`;
+  switch (s.ended?.kind) {
+    case "rival": return `Den letzten Fall hat ${s.rival} gelöst, nicht du. Das kostet dich Ruf.`;
+    case "mob": return "Im letzten Fall hat das Dorf selbst gerichtet, weil von dir kein Name kam. Das kostet dich Ruf.";
+    case "fled": return "Im letzten Fall ist dir der Täter davongefahren. Das kostet dich Ruf.";
+    case "dropped": return "Den letzten Fall hast du aufgegeben. Das kostet dich Ruf.";
+    default: return undefined;
+  }
+}
 
 /** What this case leaves for the next one of the run. */
 export function carryOut(s: InvestigationState): Carry {
@@ -500,6 +518,7 @@ export function carryOut(s: InvestigationState): Carry {
     refunds: [...s.pending.refunds, ...(v !== undefined && v.convicted && !v.right ? [{ name: name(v.accused), amount: Math.round(FEE * 1.5), wait: delay(s, v.accused) }] : [])],
     standing,
     mended,
+    slip: slipOf(s),
     foes: [...new Set([...s.foes, ...s.grudges])],
     over: s.ended?.kind === "murdered" ? s.ended.text : s.carry.over,
     plotFound: [...s.plotFound],
@@ -848,7 +867,7 @@ function search(s: InvestigationState, placeId: PlaceId, effects: string[]): str
   const closed = placeOpen(s, p);
   if (closed !== null) return `(${p.name}: ${closed})`;
   advance(s, s.t + searchMinutes(s, p), effects);
-  if (s.ended !== null) return "(zu spät)";
+  if (s.ended !== null) return "Dazu kommt es nicht mehr.";
   const here = allTraces(s).filter((t) => t.place === placeId && !s.found.has(t.id));
   const lines: string[] = [];
   for (const t of here) {
@@ -890,7 +909,7 @@ function read(s: InvestigationState, traceId: string, readerId: string, effects:
   if (earlier !== undefined && (earlier.reader === readerId || (s.secondOpinions.get(traceId) ?? []).some((r) => r.reader === readerId))) return "(das hat dir diese Person schon erklärt)";
   advance(s, s.t + (s.path === "faden" ? 30 - 5 * power(s) : MINUTES.read), effects);
   if (s.path === "faden") digest(s, effects);
-  if (s.ended !== null) return "(zu spät)";
+  if (s.ended !== null) return "Dazu kommt es nicht mehr.";
   const reader = person(s, readerId);
   const lead = leadOf(s.cast);
   // Wer den Täter deckt oder selbst Täter ist, deutet falsch: er lässt den Täter weg und nennt einen Feind.
@@ -930,7 +949,7 @@ function read(s: InvestigationState, traceId: string, readerId: string, effects:
  */
 function scout(s: InvestigationState, effects: string[]): string {
   advance(s, s.t + MINUTES.read, effects);
-  if (s.ended !== null) return "(zu spät)";
+  if (s.ended !== null) return "Dazu kommt es nicht mehr.";
   const victims = s.cast.participants.filter((p) => p.role === "victim").map((p) => person(s, p.id));
   const tie = (v: Villager) => Math.max(0, ...victims.map((x) => Math.abs(closeness(v, x))));
   const open = s.cast.participants
@@ -1002,7 +1021,7 @@ function pay(s: InvestigationState, who: string, means: string, effects: string[
   if (means === "favour") {
     if (!price.takes.includes("favour")) return `${v.name} will keinen Gefallen von dir.`;
     advance(s, s.t + 120, effects);
-    if (s.ended !== null) return "(zu spät)";
+    if (s.ended !== null) return "Dazu kommt es nicht mehr.";
     change(3);
     if (s.path === "maske") digest(s, effects);
     return `Du erledigst, was ${v.name} verlangt: ${price.favourAsk}`;
@@ -1064,7 +1083,7 @@ function check(s: InvestigationState, who: string, kind: CheckKind, effects: str
     s.log.push(e);
     return e;
   };
-  if (s.ended !== null) return entry("(zu spät)");
+  if (s.ended !== null) return entry("Dazu kommt es nicht mehr.");
   const head = `${CHECK_DE[kind]}: ${result.total} gegen ${result.difficulty}, ${result.success ? "gelingt" : "misslingt"}.`;
   if (result.success && PATH_BONUS[s.path ?? ""]?.[kind] !== undefined) digest(s, effects);
   const asked = r.answers.filter((a) => s.verhoer.asked.has(`${who}|${a.occasion}`) && a.truthful !== null);
@@ -1107,7 +1126,7 @@ function expose(s: InvestigationState, who: string, sectId: string, effects: str
   if (s.exposedMembers.has(who)) return "(das weiß das Dorf schon)";
   const v = person(s, who);
   advance(s, s.t + 30, effects);
-  if (s.ended !== null) return "(zu spät)";
+  if (s.ended !== null) return "Dazu kommt es nicht mehr.";
   s.verhoer.closed.add(who);
   s.fear++;
   if (v.sect === sectId) {
@@ -1128,7 +1147,7 @@ function sell(s: InvestigationState, traceId: string, to: string, effects: strin
   if (s.talkingTo !== to) return `(du redest gerade nicht mit ${person(s, to).name}; verkaufen kannst du nur im Gespräch)`;
   const v = person(s, to);
   advance(s, s.t + 30, effects);
-  if (s.ended !== null) return "(zu spät)";
+  if (s.ended !== null) return "Dazu kommt es nicht mehr.";
   // Kaufen will nur, wem die Spur schadet: der Täter, auf den sie zeigt, wer ein eigenes Geheimnis
   // darin sieht, oder wer einen Täter deckt, auf den sie zeigt. Allen anderen ist sie egal (Seb 2026-12-18).
   // Ein Kauf verrät also, dass die Person mit der Spur zu tun hat, aber nicht wie, und die Spur ist weg:
@@ -1270,7 +1289,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     if (sect === undefined) return done("(diese Sekte gibt es nicht)");
     if ((s.favour.get(sect.id) ?? 0) >= 0) return done(`(${sect.name} schuldet dir nichts und du ihr nichts)`);
     advance(s, s.t + 180, effects);
-    if (s.ended !== null) return done("(zu spät)");
+    if (s.ended !== null) return done("Dazu kommt es nicht mehr.");
     s.favour.set(sect.id, (s.favour.get(sect.id) ?? 0) + 2);
     return done(`Du tust ${sect.name} einen Gefallen, über den du nie reden wirst. ${sect.ritual.split(".")[0]}. Die Gunst steigt.`);
   }
@@ -1281,7 +1300,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     if (!formulasHere(s)) return done("(du hast noch keine Formel)");
     if (!s.open.includes(action.path)) return done("(diese Formel hast du nicht)");
     advance(s, s.t + 60, effects);
-    if (s.ended !== null) return done("(zu spät)");
+    if (s.ended !== null) return done("Dazu kommt es nicht mehr.");
     s.path = action.path;
     s.seq = 9;
     s.digest = 0;
@@ -1296,7 +1315,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     const sect = s.village.sects.find((x) => x.id === action.sect);
     if (sect === undefined) return done("(diese Sekte gibt es nicht)");
     advance(s, s.t + 30, effects);
-    if (s.ended !== null) return done("(zu spät)");
+    if (s.ended !== null) return done("Dazu kommt es nicht mehr.");
     s.named = sect.id;
     return done(`Du schreibst dem Kreisrichter, wer hinter allem steckt: ${sect.name}. Der Brief geht mit der Postkutsche. Ob du recht hast, zeigt sich nach dem letzten Fall, bei Neumond.`);
   }

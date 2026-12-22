@@ -17,7 +17,7 @@ describe("Tatzeit und Fallschwere", () => {
     let sideOut = 0;
     for (const c of cases) {
       const e = generateEvidence(c.before, c.cast);
-      expect(e.report.text).toMatch(/Passiert sein muss es zwischen/);
+      expect(e.report.text).toMatch(/Passiert sein muss es in der Nacht, zwischen/);
       const from = e.report.hour!;
       for (const t of e.traces) {
         if (t.hour === null || t.hour === undefined) continue;

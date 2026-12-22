@@ -357,7 +357,8 @@ export class Tafel {
     const w = this.welt.sitzung();
     const { s } = w;
     const v = s.ended.verdict;
-    const effekte = s.log.at(-1)?.effects ?? [];
+    // War der Rivale schneller, ist der Fall zu: Drohungen vom selben Abend gehen ins Leere.
+    const effekte = s.ended.kind === 'rival' ? [] : (s.log.at(-1)?.effects ?? []);
     const taeter = v && v.right && s.cast.participants.some((p) => p.id === v.accused && p.culpritRole === 'direct_actor');
     const urteil = v ? `${taeter ? `<p><b>Der Grund:</b> ${esc(s.cast.motive.reason)}</p>` : ''}
       ${klapp(`Vorgelegt (Beweiskraft ${v.weight}, ${{ high: 'hoch', medium: 'mittel', low: 'niedrig' }[v.level]})`, `<p class="klein">${esc(courtInfo(s, v.court, v.accused).counts)}</p><ul>${v.exhibits.map((e) => `<li>${esc(e.what)} (${e.weight}${e.counted ? '' : ', zählt hier nicht'})</li>`).join('')}</ul>`)}` : '';

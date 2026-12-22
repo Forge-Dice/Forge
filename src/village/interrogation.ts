@@ -1009,7 +1009,8 @@ function nightReason(s: InterrogationState, who: string, a: Answer, effects: str
   const v = person(s, who);
   const line = pickLine(investigatorLines().nacht.grund, momentRng(s, "grund", who), s.saidLines)
     .replaceAll("{er}", f ? "sie" : "er").replaceAll("{Er}", f ? "Sie" : "Er").replaceAll("{ihn}", f ? "sie" : "ihn").replaceAll("{Zeit}", hourText(seen.hour).replace(/ (abends|früh)$/, ""));
-  s.testimonies.push({ from: who, about: target, t: seen });
+  // Hat die Person das schon auf die Frage nach der Nacht erzählt, steht es nicht zweimal im Notizbuch.
+  if (!s.testimonies.some((x) => x.from === who && x.about === target && x.t.kind === "outside")) s.testimonies.push({ from: who, about: target, t: seen });
   checkNight(s, effects);
   return { ...a, text: `${toFact(a.text, [a.facts.Verdaechtiger])} ${inVoice(line, v, s.ctx.investigatorSurname ?? "Brack", false)}` };
 }
