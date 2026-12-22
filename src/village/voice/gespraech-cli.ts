@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { hagsend } from "../hagsend.ts";
 import { generateRun } from "../run.ts";
+import { RUN_CASES, runPlanner } from "../plan.ts";
 import { FRESH_CARRY, type Carry } from "../investigation.ts";
 import { defaultBank } from "./bank-files.ts";
 import { talkMarkdown, transcribe } from "./gespraech.ts";
@@ -19,11 +20,12 @@ const village = hagsend();
 mkdirSync(dir, { recursive: true });
 let files = 0;
 for (let seed = from; seed <= (to ?? from); seed++) {
-  const run = generateRun(village, seed, { bank });
   if (which === "lauf") {
     let carry: Carry = FRESH_CARRY;
-    const parts = [`# Seed ${seed}, ganzer Lauf (${run.cases.length} Fälle)`, "", `Nachspielen: \`npm run probe:gespraech -- ${seed}-${seed} <Ordner> lauf\``, ""];
-    for (const c of run.cases) {
+    const parts = [`# Seed ${seed}, ganzer Lauf (${RUN_CASES} Fälle)`, "", `Nachspielen: \`npm run probe:gespraech -- ${seed}-${seed} <Ordner> lauf\``, ""];
+    // Besetzt wie im Spiel: Fall für Fall, ohne die, die frühere Urteile gekostet haben.
+    const planner = runPlanner(village, seed);
+    for (let c = planner.next(); c !== null; c = c.index < RUN_CASES ? planner.next(carry) : null) {
       const victim = c.cast.participants.find((p) => p.role === "victim")?.id;
       const t = transcribe(c.before, c.cast, bank, seed * 10 + c.index, { carry, accuse: true });
       // Der Ruf bleibt stehen: die Mitschrift spielt nur Gespräche, und ein angeschlagener Ruf beendete spätere Fälle nach zwei Fragen.
@@ -34,6 +36,7 @@ for (let seed = from; seed <= (to ?? from); seed++) {
     files++;
     continue;
   }
+  const run = generateRun(village, seed, { bank });
   const c = run.cases.find((x) => x.index === Number(which)) ?? run.cases[0]!;
   const victim = c.cast.participants.find((p) => p.role === "victim")?.id;
   const vname = village.villagers.find((v) => v.id === victim)?.name ?? "?";
