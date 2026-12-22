@@ -1448,7 +1448,12 @@ export function toFace(s: InterrogationState, l: Leverage): string {
     }
     return `${from} hat mir erzählt, was du verbirgst.`;
   }
-  if (l.kind === "alibi") return `Du sagst, du warst mit ${from} zusammen. ${from} war aber woanders.`;
+  if (l.kind === "alibi") {
+    // Haben sich zwei auf denselben Zeugen berufen, sagt Brack dem Zweiten nicht wortgleich dasselbe (Seed 3144).
+    const again = s.saidLines.has(`alibi|${l.from}`);
+    s.saidLines.add(`alibi|${l.from}`);
+    return again ? `Auch du willst mit ${from} zusammen gewesen sein. ${from} erzählt mir was anderes.` : `Du sagst, du warst mit ${from} zusammen. ${from} war aber woanders.`;
+  }
   return `${from} sagt, du hast gelogen, als du mit dem Finger gezeigt hast.`;
 }
 
