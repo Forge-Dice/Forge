@@ -3,7 +3,7 @@
 // Aufbau nach dem Muster der Nebelakten-WorldScene, neu und schlank geschrieben; Lighting, lichtPlan und TapMove
 // sind aus Nebelakten übernommen. Keine Grafik aus Nebelakten: alles kommt aus platzhalter.js.
 import Phaser from 'phaser';
-import { TILE, TILE_INDEX, SOLID_KEYS, TEX_SCALE, createTextures, createCharacterSheet } from './platzhalter.js';
+import { TILE, TILE_INDEX, SOLID_KEYS, TEX_SCALE, TILE_RAND, createTextures, createCharacterSheet } from './platzhalter.js';
 import { tileIndexFor, pruefeKarte } from './tiles.js';
 import { Lighting, DEPTH } from './Lighting.js';
 import { lichtLage } from './lichtPlan.js';
@@ -13,12 +13,20 @@ import { Einwohner } from './Einwohner.js';
 import { innenraum } from '../dorf/plan.js';
 import { abschnitt } from '../dorf/tagesplan.js';
 
-/** Bildausschnitt in Welteinheiten: kurze Seite 270, die lange nach dem Fenster (Handy hochkant oder Bildschirm quer). */
-export const VIEW = { w: 480, h: 270 };
-export function passeAusschnittAn(breite, hoehe) {
+/**
+ * Bildausschnitt in Welteinheiten: kurze Seite 270, die lange nach dem Fenster (Handy hochkant oder Bildschirm quer).
+ * r: Bildpunkte je Welteinheit. Die Leinwand ist r-mal so fein wie der Ausschnitt, die Kamera zoomt um r. So ist das
+ * Bild so scharf wie der Bildschirm, gedeckelt auf `hoechstens` (mehr sieht man kaum, es kostet aber Akku).
+ */
+export const VIEW = { w: 480, h: 270, r: 1 };
+export const FEINHEIT = 3;
+export const leinwand = () => [Math.floor(VIEW.w * VIEW.r), Math.floor(VIEW.h * VIEW.r)];
+export function passeAusschnittAn(breite, hoehe, punkte = 1, hoechstens = FEINHEIT) {
   const lang = Math.round(270 * Math.min(2.2, Math.max(breite, hoehe) / Math.min(breite, hoehe)));
   const [w, h] = breite >= hoehe ? [lang, 270] : [270, lang];
-  const neu = w !== VIEW.w || h !== VIEW.h;
+  const r = Math.max(1, Math.min(hoechstens, Math.min(breite, hoehe) * punkte / 270));
+  const neu = w !== VIEW.w || h !== VIEW.h || r !== VIEW.r;
+  VIEW.r = r;
   VIEW.w = w;
   VIEW.h = h;
   return neu;
@@ -71,7 +79,7 @@ export class WeltSzene extends Phaser.Scene {
     this.buildAtmosphere();
     this.buildTueren();
     this.buildFall();
-    this.wegweiser = this.add.graphics().setScrollFactor(0).setDepth(2600);
+    this.wegweiser = this.add.graphics().setPosition(...this.bildEcke()).setScrollFactor(0).setDepth(2600);
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,B,M,ESC,SPACE');
     this.input.keyboard.on('keydown-B', () => this.welt.ui?.buch?.());
     this.input.keyboard.on('keydown-ESC', () => this.welt.ui?.schliessen?.());
@@ -89,6 +97,12 @@ export class WeltSzene extends Phaser.Scene {
     this.welt.ui?.ort?.(this.ortsName(), this.haus);
   }
 
+  /** Linke obere Bildecke für Dinge mit scrollFactor 0: Die Kamera zoomt um die Bildmitte. */
+  bildEcke() {
+    const cam = this.cameras.main;
+    return [(cam.width - VIEW.w) / 2, (cam.height - VIEW.h) / 2];
+  }
+
   buildMap() {
     const rows = this.mapDef.rows;
     this.mapW = rows[0].length * TILE;
@@ -96,7 +110,7 @@ export class WeltSzene extends Phaser.Scene {
     const data = rows.map((row, y) => [...row].map((_, x) => tileIndexFor(rows, x, y)));
     const S = TILE / TEX_SCALE;
     const map = this.make.tilemap({ data, tileWidth: S, tileHeight: S });
-    const tileset = map.addTilesetImage('tiles', 'tiles', S, S, 0, 0);
+    const tileset = map.addTilesetImage('tiles', 'tiles', S, S, TILE_RAND, 2 * TILE_RAND);
     this.groundLayer = map.createLayer(0, tileset, 0, 0).setDepth(0).setScale(TEX_SCALE);
     this.groundLayer.setCollision(SOLID_KEYS.map((k) => TILE_INDEX[k]));
     this.physics.world.setBounds(0, 0, this.mapW, this.mapH);
@@ -115,6 +129,7 @@ export class WeltSzene extends Phaser.Scene {
 
   buildLights() {
     this.lighting = new Lighting(this, { width: VIEW.w, height: VIEW.h });
+    this.lighting.darkness.setPosition(...this.bildEcke());
     this.forEachTile(['L'], (tx, ty) => {
       const x = tx * TILE + 8;
       const y = ty * TILE + 15;
@@ -148,6 +163,7 @@ export class WeltSzene extends Phaser.Scene {
     this.physics.add.collider(this.player, this.groundLayer);
     this.physics.add.collider(this.player, this.blockers);
     const cam = this.cameras.main;
+    cam.setZoom(VIEW.r);
     cam.setBounds(0, 0, Math.max(this.mapW, VIEW.w), Math.max(this.mapH, VIEW.h));
     if (this.mapW < VIEW.w || this.mapH < VIEW.h) cam.centerOn(this.mapW / 2, this.mapH / 2);
     else cam.startFollow(this.player, true, 0.15, 0.15);
@@ -158,8 +174,9 @@ export class WeltSzene extends Phaser.Scene {
 
   buildAtmosphere() {
     const fog = this.innen ? 0 : this.mapDef.ambient?.fog ?? 0.4;
-    this.fogA = this.add.tileSprite(0, 0, VIEW.w, VIEW.h, 'fog_a').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog);
-    this.fogB = this.add.tileSprite(0, 0, VIEW.w, VIEW.h, 'fog_b').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog * 0.6);
+    const ecke = this.bildEcke();
+    this.fogA = this.add.tileSprite(...ecke, VIEW.w, VIEW.h, 'fog_a').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog);
+    this.fogB = this.add.tileSprite(...ecke, VIEW.w, VIEW.h, 'fog_b').setOrigin(0).setScrollFactor(0).setDepth(DEPTH.fog).setAlpha(fog * 0.6);
   }
 
   /** Türen als antippbare Ziele: draußen jede Haustür, drinnen der Ausgang. */
@@ -198,7 +215,7 @@ export class WeltSzene extends Phaser.Scene {
       const ring = this.add.graphics().setDepth(60);
       ring.lineStyle(2, 0xc03020, 0.9).strokeEllipse(x, y + 4, 28, 12);
       this.tweens.add({ targets: ring, alpha: 0.35, duration: 900, yoyo: true, repeat: -1 });
-      this.add.text(x, y - 26, `Tatort: ${t.name}`, { fontFamily: 'Georgia, serif', fontSize: '9px', color: '#ffb0a0', backgroundColor: '#000a', padding: { x: 3, y: 1 } }).setOrigin(0.5).setDepth(2450);
+      this.add.text(x, y - 26, `Tatort: ${t.name}`, { fontFamily: 'Georgia, serif', fontSize: '9px', color: '#ffb0a0', backgroundColor: '#000a', padding: { x: 3, y: 1 }, resolution: VIEW.r }).setOrigin(0.5).setDepth(2450);
     }
     // Leiche
     const belegt = new Set();
@@ -233,7 +250,7 @@ export class WeltSzene extends Phaser.Scene {
   }
 
   schild(x, y, text, color) {
-    return this.add.text(x, y, text, { fontFamily: 'Georgia, serif', fontSize: '8px', color, backgroundColor: '#000a', padding: { x: 3, y: 1 } }).setOrigin(0.5).setDepth(2450);
+    return this.add.text(x, y, text, { fontFamily: 'Georgia, serif', fontSize: '8px', color, backgroundColor: '#000a', padding: { x: 3, y: 1 }, resolution: VIEW.r }).setOrigin(0.5).setDepth(2450);
   }
 
   /** Wie platzDrinnen, aber jeder Platz nur einmal. */
@@ -328,11 +345,12 @@ export class WeltSzene extends Phaser.Scene {
       g.fillPoints(p, true).strokePoints(p, true, true);
     };
     const rand = 16;
-    if (x > rand && x < VIEW.w - rand && y > rand && y < VIEW.h - rand) { pfeil(x, y - 16 + Math.sin(time * 0.006) * 2.5, Math.PI / 2); return; }
+    const oben = 46; // darüber liegen Uhr und Knöpfe
+    if (x > rand && x < VIEW.w - rand && y > oben && y < VIEW.h - rand) { pfeil(x, y - 16 + Math.sin(time * 0.006) * 2.5, Math.PI / 2); return; }
     const mx = VIEW.w / 2;
     const my = VIEW.h / 2;
     const w = Math.atan2(y - my, x - mx);
-    const k = Math.min((mx - rand) / Math.abs(Math.cos(w) || 1e-6), (my - rand) / Math.abs(Math.sin(w) || 1e-6));
+    const k = Math.min((mx - rand) / Math.abs(Math.cos(w) || 1e-6), (Math.sin(w) < 0 ? my - oben : my - rand) / Math.abs(Math.sin(w) || 1e-6));
     pfeil(mx + Math.cos(w) * k, my + Math.sin(w) * k, w);
   }
 
@@ -371,7 +389,7 @@ export class WeltSzene extends Phaser.Scene {
     const cam = this.cameras.main;
     if (this.uebersichtAn) {
       this.uebersichtAn = false;
-      cam.setZoom(1);
+      cam.setZoom(VIEW.r);
       cam.setBounds(0, 0, this.mapW, this.mapH);
       cam.startFollow(this.player, true, 0.15, 0.15);
       this.fogA.setVisible(true);
@@ -387,12 +405,16 @@ export class WeltSzene extends Phaser.Scene {
     for (const l of this.lighting.lights) l.glow.setVisible(false);
     this.fogA.setVisible(false);
     this.fogB.setVisible(false);
-    cam.setZoom(Math.min(VIEW.w / this.mapW, VIEW.h / this.mapH));
+    const klein = Math.min(VIEW.w / this.mapW, VIEW.h / this.mapH);
+    cam.setZoom(VIEW.r * klein);
     cam.centerOn(this.mapW / 2, this.mapH / 2);
     this.gebietsNamen = Object.values(this.dorf.gebiete).map((g) => {
       const [x0, y0, x1, y1] = g.rect;
-      return this.add.text((x0 + x1) / 2 * TILE, (y0 + y1) / 2 * TILE, g.name, { fontFamily: 'Georgia, serif', fontSize: '120px', color: '#f0e0b0', stroke: '#000', strokeThickness: 16 }).setOrigin(0.5).setDepth(5000);
+      // In Bildgröße gezeichnet und mit der Karte gegengezoomt, damit die Schrift scharf bleibt.
+      return this.add.text((x0 + x1) / 2 * TILE, (y0 + y1) / 2 * TILE, g.name, { fontFamily: 'Georgia, serif', fontSize: '10px', color: '#f0e0b0', stroke: '#000', strokeThickness: 2, align: 'center', wordWrap: { width: (x1 - x0) * TILE * klein }, resolution: VIEW.r }).setOrigin(0.5).setScale(1 / klein).setDepth(5000);
     });
+    // Wo man selbst steht
+    this.gebietsNamen.push(this.add.circle(this.player.x, this.player.y, 3 / klein, 0xf0c860).setStrokeStyle(1 / klein, 0x1a1408).setDepth(5001));
   }
 
   padDir() {

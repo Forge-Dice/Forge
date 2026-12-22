@@ -146,20 +146,26 @@ function nebel(scene, key, seed) {
   tex.refresh();
 }
 
+/** Rand um jede Kachel im Tileset, mit ihren eigenen Randpunkten gefüllt: sonst scheint beim Zoomen die Nachbarkachel durch. */
+export const TILE_RAND = 4;
+
 /** Legt alle Platzhalter-Texturen an. */
 export function createTextures(scene) {
   if (!scene.textures.exists('tiles')) {
-    const { c, ctx } = leinwand(TILE_KEYS.length * S, S);
+    const { c, ctx } = leinwand(TILE_KEYS.length * (S + 2 * TILE_RAND), S + 2 * TILE_RAND);
     TILE_KEYS.forEach((k, i) => {
       const [farbe, muster] = KACHELN[k];
-      ctx.save();
-      ctx.translate(i * S, 0);
-      ctx.fillStyle = farbe;
-      ctx.fillRect(0, 0, S, S);
-      if (muster) MUSTER[muster](ctx, farbe);
-      ctx.restore();
+      const { c: kachel, ctx: k2 } = leinwand(S, S);
+      k2.fillStyle = farbe;
+      k2.fillRect(0, 0, S, S);
+      if (muster) MUSTER[muster](k2, farbe);
+      const R = TILE_RAND;
+      const x = i * (S + 2 * R);
+      // Erst die Randpunkte nach außen ziehen (Ecken inbegriffen), dann die Kachel selbst.
+      for (const [sx, dx, w, dw] of [[0, 0, 1, R], [0, R, S, S], [S - 1, R + S, 1, R]]) {
+        for (const [sy, dy, h, dh] of [[0, 0, 1, R], [0, R, S, S], [S - 1, R + S, 1, R]]) ctx.drawImage(kachel, sx, sy, w, h, x + dx, dy, dw, dh);
+      }
     });
-    scene.textures.addSpriteSheet('tiles_src', c, { frameWidth: S, frameHeight: S });
     scene.textures.addCanvas('tiles', c);
   }
   if (!scene.textures.exists('lampe')) {

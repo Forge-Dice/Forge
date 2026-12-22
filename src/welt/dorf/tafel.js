@@ -1,7 +1,7 @@
 // Die Tafel der Weltkarte: Gespräche, Suchorte, Markt, Notizbuch und Urteil als HTML über der Karte. Was gerade
 // möglich ist, sagt src/village/angebot.ts (dasselbe Angebot wie im Fall-Tester); jeder Knopf trägt die Handlung als
 // Kürzel des Spielstands (encodeInvestigation) und gibt sie an `welt.tu` weiter. Keine Fall-Logik hier.
-import { accuseView, foundTraces, LEVERAGE_DE, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, traceView } from '../../village/angebot.ts';
+import { accuseView, foundTraces, LEVERAGE_DE, nightRows, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, traceView } from '../../village/angebot.ts';
 import { clockText, moonOn, phaseOf } from '../../village/clock.ts';
 import { KIND_DE } from '../../village/evidence.ts';
 import { signsOfRun } from '../../village/finale.ts';
@@ -145,7 +145,7 @@ export class Tafel {
     const verkauf = sellOffers(s, id) ?? [];
     return `${kopf}${status}${bote}${verlauf}
       ${gruppe('Auf die Gegenfrage antworten', t.replies)}${gruppe('Auf den Ton eingehen', t.remarks)}${gruppe('Fragen', t.questions)}
-      ${gruppe('Stimmt das?', t.confirm)}${gruppe('Was hältst du von …?', t.about)}${this.druck(t.press)}
+      ${gruppe('Was hältst du von …?', t.about)}${gruppe('Stimmt das mit … in der Nacht? (15 Min.)', t.confirm)}${this.druck(t.press)}
       ${gruppe(`Spur zeigen (${t.showMinutes} Min.)`, t.show)}${gruppe('Zweite Meinung zu einer Spur (1 Std.)', kundig)}
       ${t.farewell ? `<div class="knoepfe">${tat(t.farewell.action, t.farewell.label, { leise: true })}</div>` : ''}
       ${klapp('Proben', t.checks.map((c) => `<p class="klein">${tat(c.action, c.label)} ${esc(c.hint)}</p>`).join(''))}
@@ -232,8 +232,8 @@ export class Tafel {
   notizbuch() {
     const w = this.welt.sitzung();
     const { s } = w;
-    const blaetter = { fall: 'Fall', leute: `Leute (${s.known.size})`, spuren: `Spuren (${foundTraces(s).length})`, orte: 'Orte', druck: 'Druck', akte: 'Hauptakte' };
-    const inhalt = { fall: () => this.blattFall(w), leute: () => this.blattLeute(s), spuren: () => this.blattSpuren(s), orte: () => this.blattOrte(s), druck: () => this.blattDruck(s), akte: () => this.blattAkte(s) }[this.blatt]();
+    const blaetter = { fall: 'Fall', leute: `Leute (${s.known.size})`, spuren: `Spuren (${foundTraces(s).length})`, orte: 'Orte', nacht: 'Wer war wo?', druck: 'Druck', akte: 'Hauptakte' };
+    const inhalt = { fall: () => this.blattFall(w), leute: () => this.blattLeute(s), spuren: () => this.blattSpuren(s), orte: () => this.blattOrte(s), nacht: () => this.blattNacht(s), druck: () => this.blattDruck(s), akte: () => this.blattAkte(s) }[this.blatt]();
     return `<h2>${w.alt ? `Alte Akte, Fall ${w.altNr}: ${esc(w.altTitel)}` : `Fall ${w.fallNr}: ${esc(w.titel)}`}</h2><nav>${Object.entries(blaetter).map(([k, t]) => `<button type="button" data-blatt="${k}"${k === this.blatt ? ' aria-current="page"' : ''}>${t}</button>`).join('')}</nav>${inhalt}`;
   }
 
@@ -295,6 +295,13 @@ export class Tafel {
   blattOrte(s) {
     return `${s.evidence.places.map((p) => `<section class="mensch"><b>${esc(p.name)}</b><p class="klein">${searchMinutes(s, p)} Min. · ${esc(p.note)}${placeOpen(s, p) !== null ? ` · gerade nicht: ${esc(placeOpen(s, p))}` : ''}</p>${this.gesucht(s, p.id, foundTraces(s).filter((t) => t.place === p.id))}<div class="kundig"><span></span>${wegweiser(`ort:${p.id}`)}</div></section>`).join('')}
       <section class="mensch"><b>Marktstand</b><p class="klein">Nur morgens. Gaben für Leute, die keine Geduld mehr haben.</p><div class="kundig"><span></span>${wegweiser('markt')}</div></section>`;
+  }
+
+  /** Was über die Tatnacht gesagt wurde, Person für Person. Bewertet wird nichts. */
+  blattNacht(s) {
+    const zeilen = nightRows(s);
+    if (!zeilen.length) return '<p>Noch nichts. Frag die Leute, wo sie waren und wen sie gesehen haben. Dann kannst du bei anderen nachprüfen, ob es stimmt.</p>';
+    return `${zeilen.map((r) => `<section class="mensch"><b>${esc(r.name)}</b><p>${r.claim ? esc(r.claim) : '<span class="klein">hat selbst noch nichts gesagt</span>'}</p>${r.backed.length ? absatz('klein', `✓ Bestätigt von ${esc(r.backed.join(', '))}`) : ''}${r.against.map((x) => absatz('klein warn', `${esc(x.name)}: ${esc(x.text)}`)).join('')}${s.dead.has(r.id) ? '' : `<div class="kundig"><span class="klein">Gerade: ${esc(this.welt.wo(r.id))}</span>${wegweiser(`person:${r.id}`)}</div>`}</section>`).join('')}<p class="klein">Wer lügt, hat nicht unbedingt die Tat zu verbergen. Und auch eine Bestätigung kann gelogen sein.</p>`;
   }
 
   blattDruck(s) {
