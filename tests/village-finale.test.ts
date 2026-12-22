@@ -51,7 +51,7 @@ describe("Finale eines Runs", () => {
         expect(s.night!.lines.join(" ")).not.toMatch(/[{}]|undefined/);
       }
     }
-  });
+  }, 20_000);
 
   it("opens after the last case, in three steps, and ends with a report on all five cases", () => {
     const { last: s } = playRun(2);

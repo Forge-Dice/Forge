@@ -207,8 +207,8 @@ export function sawOf(n: Night, who: string): { readonly who: string; readonly t
   const s = n.stays.get(who);
   if (s === undefined) return [];
   const out: { who: string; t: Testimony }[] = [];
-  // „Ich war bei ihm“ hilft nur, wenn der andere zu Hause gewesen sein will.
-  for (const id of n.shields.get(who) ?? []) if (s.claim === `with:${id}` && n.stays.get(id)!.claim === HOME) out.push({ who: id, t: { kind: "there", place: HOME } });
+  // „Ich war bei ihm“ sagt er in jedem Fall. Will der andere woanders gewesen sein, haben sie sich nicht abgesprochen, und das fällt auf.
+  for (const id of n.shields.get(who) ?? []) if (s.claim === `with:${id}`) out.push({ who: id, t: { kind: "there", place: n.stays.get(id)!.claim === `with:${who}` ? `with:${who}` : HOME } });
   if (!s.lies) for (const [id, o] of n.stays) if (id !== who && s.real !== HOME && o.real === s.real) out.push({ who: id, t: { kind: "there", place: s.real } });
   for (const m of n.met.get(who) ?? []) out.push({ who: m.who, t: { kind: "outside", hour: m.hour } });
   return out;
