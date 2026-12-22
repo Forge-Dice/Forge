@@ -335,3 +335,21 @@ describe("Urteil aus einem früheren Fall", () => {
     expect(u.antwort.galgen.map((x) => x.replaceAll("{Name}", name)).some((x) => e.text.startsWith(x))).toBe(true);
   });
 });
+
+describe("Spätere Fälle des Laufs", () => {
+  it("ab dem zweiten Fall ist Brack nicht mehr neu in Hagsend", async () => {
+    const { startInterrogation, act } = await import("../src/village/interrogation.ts");
+    for (const { run } of runs) {
+      for (const c of run.cases) {
+        const s = startInterrogation(c.before, c.cast, bank, { laterCase: true });
+        for (const p of c.cast.participants) {
+          if (!s.reactions.has(p.id)) continue;
+          for (const tone of ["freundlich", "amtlich", "locker"] as const) {
+            const e = act(s, { kind: "ask", who: p.id, occasion: "greeting", tone });
+            expect(e.said ?? "").not.toMatch(/neu in Hagsend|noch schlecht aus/);
+          }
+        }
+      }
+    }
+  });
+});

@@ -199,7 +199,7 @@ const leadOf = (cast: Cast) => cast.participants.find((p) => p.role === "culprit
 
 export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry; path?: PathId | null; open?: readonly PathId[]; rank?: number; rival?: string | null; plot?: Plot | null } = {}): InvestigationState {
   const evidence = generateEvidence(village, cast);
-  const verhoer = startInterrogation(village, cast, bank, { ...(opts.carry?.met !== undefined ? { met: opts.carry.met } : {}), ...(opts.carry?.verdicts !== undefined ? { verdicts: opts.carry.verdicts } : {}) });
+  const verhoer = startInterrogation(village, cast, bank, { ...(opts.carry?.met !== undefined ? { met: opts.carry.met } : {}), ...(opts.carry?.verdicts !== undefined ? { verdicts: opts.carry.verdicts } : {}), laterCase: opts.carry !== undefined && opts.carry !== FRESH_CARRY });
   const lead = village.villagers.find((v) => v.id === leadOf(cast))!;
   const runDay = opts.runDay ?? 0;
   const moonAge = opts.moonAge ?? 10;
@@ -306,6 +306,7 @@ export const formulasHere = (s: InvestigationState): boolean => s.path === null 
 function wound(s: InvestigationState): boolean {
   if (s.path === "eisen" || s.wounded) return false;
   s.wounded = true;
+  s.verhoer.wounded = true;
   return true;
 }
 
