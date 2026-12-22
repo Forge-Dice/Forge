@@ -44,6 +44,8 @@ function playRun(seed: number, path: PathId | null, rival: string | null, name: 
       step(s, { kind: "plot", sect: name === "right" ? plotSectOf(seed) : PLOT_SECTS.find((x) => x !== plotSectOf(seed))! });
     }
     play(s);
+    // Die Neumondnacht nach dem letzten Fall: an den richtigen Ort, allein, dazwischengehen.
+    if (s.night !== null && s.finale === null) for (const choice of [`ort-${plotSectOf(seed).slice(5)}`, "allein", "halt"]) step(s, { kind: "night", choice });
     out.push(caseRecord(s, { seed, caseIndex: c.index, cases: run.cases.length, title: `Fall ${c.index}`, next: null }));
     if (s.ended?.kind === "murdered") break;
     carry = carryOut(s);
@@ -83,7 +85,8 @@ describe("meta progression", () => {
         const last = recs[recs.length - 1]!;
         if (last.case !== 5 || last.runOver) continue;
         expect(last.fragments!).toBeGreaterThanOrEqual(2);
-        if (recs[3]!.fragments! >= 2) expect(last.finale).toBe(name === "right" ? "prevented" : "happened");
+        expect(["prevented", "happened"]).toContain(last.finale);
+        expect(last.finaleOpen).toBe(false);
         if (last.finale === "prevented") prevented++;
         if (last.finale === "happened") happened++;
         expect(last.plan).not.toBeNull();
