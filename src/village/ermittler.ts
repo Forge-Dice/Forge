@@ -76,7 +76,8 @@ const LinesSchema = z.strictObject({
   /** After Brack was wounded (an ambush), the first person he greets in the case notices it, by how the tone lands. */
   verletzt: z.strictObject({ gut: lines, egal: lines, schlecht: lines }).optional(),
   /** Someone close to a victim of an earlier case: Brack's condolence and the answer by outcome ({Name}: the dead). */
-  trauer: z.strictObject({ brack: lines, antwort: z.strictObject({ gut: lines, egal: lines, schlecht: lines }) }).optional(),
+  /** `frage`: the question about the victim to someone who just lost them in this case. */
+  trauer: z.strictObject({ brack: lines, antwort: z.strictObject({ gut: lines, egal: lines, schlecht: lines }), frage: lines.optional() }).optional(),
   /** The first person greeted has heard what an avenger tells about Brack ({Name}: the avenger). */
   gerede: z.strictObject({ gut: lines, egal: lines, schlecht: lines }).optional(),
   urteil: z

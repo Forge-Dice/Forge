@@ -350,7 +350,8 @@ describe("der Ermittler redet mit", () => {
           const want = openOutcome(tone, r.villager.temperament, r.feeling);
           expect(e.outcome).toBe(want);
           expect(s.patience.get(who)).toBe(want === "gut" ? before + 1 : want === "schlecht" ? Math.max(1, before - 1) : before);
-          expect(investigatorLines().einstiege[tone].saetze).toContain(e.said);
+          // Wer im Fall einen Angehörigen verloren hat, bekommt zuerst Bracks Beileid.
+          if (!s.saidLines.has(`trauer|${who}`)) expect(investigatorLines().einstiege[tone].saetze).toContain(e.said);
           if (tone === "amtlich") expect(want).toBe("egal");
           outcomes.add(want);
         }

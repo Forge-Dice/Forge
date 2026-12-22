@@ -1,6 +1,6 @@
 import type { Cast } from "./casting.ts";
 import { genusOf, prng, type Genus, type VillageState, type Villager } from "./register.ts";
-import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
+import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimAlive, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
 import { inVoice, investigatorLines, namesTrade, OPEN_TONES, openOutcome, pickLine, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
 import { nameAs, tidy } from "./voice/voice.ts";
@@ -212,7 +212,9 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     verdicts: opts.verdicts ?? [],
     wounded: false,
     gossip: undefined,
-    mourned: opts.mourned ?? [],
+    // Auch wer gerade im Fall einen Angehörigen verloren hat, bekommt Bracks Beileid: Seth Sherratt wurde nach dem Tod
+    // seines Vaters mit einem Witz über den Pfarrer begrüßt (Seed 3304, Fall 4).
+    mourned: [...(opts.mourned ?? []), ...(victimAlive(cast) || cast.target !== null ? [] : cast.participants.filter((p) => p.role === "victim").map((p) => p.id))],
     laterCase: opts.laterCase ?? false,
     referred: new Map(),
     ctx,
@@ -958,7 +960,9 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const pool = tie !== undefined && all.urteil !== undefined ? all.urteil.antwort[tie.kind].map((x) => x.replaceAll("{Name}", tie.name)) : m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : m.ended !== "gut" && outcome === "gut" && w.antwort.versoehnt !== undefined ? w.antwort.versoehnt : m.ended === "gut" && m.misled === true && !m.wasVictim && w.antwort.irregefuehrt !== undefined && !s.cast.participants.some((p) => p.id === who && p.role === "victim") ? w.antwort.irregefuehrt : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
   // Auf Bracks Beileid antwortet die Person darauf, nicht auf seinen Ton.
   const lost = s.saidLines.has(`trauer|${who}`) ? mournedTie(s, who) : undefined;
-  const grief = lost === undefined ? undefined : all.trauer?.antwort[outcome].map((x) => x.replaceAll("{Name}", callIn(s, v, person(s, lost))));
+  // Wer gerade erst jemanden verloren hat, sagt nicht „Das Leben geht weiter, sagen sie.“
+  const fresh = lost !== undefined && s.cast.participants.some((p) => p.id === lost && p.role === "victim");
+  const grief = lost === undefined ? undefined : all.trauer?.antwort[outcome].filter((x) => !(fresh && /geht weiter/.test(x))).map((x) => x.replaceAll("{Name}", callIn(s, v, person(s, lost))));
   let lead = (grief ?? pool) === undefined ? "" : inVoice(pickLine((grief ?? pool)!, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   // Hat Brack gesagt, wer ihn schickt, antwortet die Person manchmal darauf, je nachdem, wie sie zu dem steht.
   const from = s.referred.get(who);
@@ -1299,8 +1303,11 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const tr = all.trauer;
     if (lost !== undefined && tr !== undefined) {
       s.saidLines.add(`trauer|${action.who}`);
+      const condolence = pickLine(tr.brack, rng, s.saidLines, avoid).replaceAll("{Name}", callIn(s, person(s, action.who), person(s, lost)));
+      // Kein Witz und keine Drohung hinter dem Beileid („Wenn Fragen hier Zoll kosten, bin ich vor Abend blank.“).
+      if (action.tone === "locker" || action.tone === "schroff") return condolence;
       const intro = all.einstiege[action.tone ?? "amtlich"].saetze.filter((x) => !NEW_HERE.test(x));
-      return `${pickLine(tr.brack, rng, s.saidLines, avoid).replaceAll("{Name}", callIn(s, person(s, action.who), person(s, lost)))} ${pickLine(intro, rng, s.saidLines, avoid)}`;
+      return `${condolence} ${pickLine(intro, rng, s.saidLines, avoid)}`;
     }
     // Wen jemand aus dem Fall genannt hat, dem sagt Brack, woher er kommt: so hängt das Gespräch am vorigen.
     const from = s.referred.get(action.who);
@@ -1344,6 +1351,13 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     return `${bridge === "" ? "" : `${bridge} `}${lead}${rumour} ${pickLine(ask.length > 0 ? ask : g.nachfrage, rng, s.saidLines, avoid)}`;
   }
   const isVictim = s.cast.participants.some((p) => p.id === action.who && p.role === "victim");
+  // Wer gerade erst den Vater verloren hat, wird nicht gefragt „Was hast du über William Sherratt gehört?“ (Seed 3304).
+  const lost = action.occasion === "about_victim" && !again && s.saidLines.has(`trauer|${action.who}`) ? mournedTie(s, action.who) : undefined;
+  const tf = all.trauer?.frage;
+  if (lost !== undefined && tf !== undefined && s.cast.participants.some((p) => p.id === lost && p.role === "victim")) {
+    const q = pickLine(tf, rng, s.saidLines, avoid).replaceAll("{Name}", callIn(s, person(s, action.who), person(s, lost)));
+    return bridge === "" ? q : `${bridge} ${q}`;
+  }
   const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name, opfer: isVictim }, again, rng, s.saidLines);
   return bridge === "" ? q : `${bridge} ${q}`;
 }
@@ -1457,19 +1471,22 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
     // Hat schon jemand anderes im Fall denselben Ort genannt, sagt Brack das: viermal „Zu Hause.“ hintereinander
     // las sich wie ein Fragebogen, und die beiden Sätze zu „zu Hause“ kamen dabei doppelt (Seeds 1–60).
     const ort = a.facts.Ort;
+    // Zu jemandem, der trauert oder Angst hat, nicht spitz („Das wundert mich langsam nicht mehr.“).
+    const soft = ["grief", "fear"].includes(s.reactions.get(who)?.feeling ?? "") || s.saidLines.has(`trauer|${who}`);
+    const SPITZ = /wundert|langsam eng|Versammlung|halb Hagsend|gesehen habt|nicht mehr wie Zufall/;
     const before = s.log.find((e) => e.who !== who && e.answer?.occasion === "whereabouts" && e.answer.facts?.Ort === ort && e.answer.stance !== null && !DODGES.includes(e.answer.stance));
     // Schon zwei vorher am selben Ort: nicht wieder nur den Ersten nennen („Auch zu Hause. Wie Susannah Tredwell.“ beim Dritten).
     const all = [...new Set(s.log.filter((e) => e.who !== who && e.answer?.occasion === "whereabouts" && e.answer.facts?.Ort === ort && e.answer.stance !== null && !DODGES.includes(e.answer.stance)).map((e) => e.who))];
     if (all.length >= 2 && b.ortMehrmals !== undefined && rng() < 0.8) {
       const names = all.slice(-2).map((x) => person(s, x).name);
-      return tidy(pickLine(b.ortMehrmals.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|Versammlung/.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Namen}", `${names[0]} und ${names[1]}`));
+      return tidy(pickLine(b.ortMehrmals.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|Versammlung/.test(x)) && !(all.length > 2 && /dritten/.test(x)) && !(soft && SPITZ.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Namen}", `${names[0]} und ${names[1]}`));
     }
     if (before !== undefined && b.ortWieder !== undefined && rng() < 0.8)
       // Jeder bei sich zu Hause: dann nicht „ob ihr euch gesehen habt“.
-      return tidy(pickLine(b.ortWieder.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|halb Hagsend/.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Name}", person(s, before.who).name));
+      return tidy(pickLine(b.ortWieder.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|halb Hagsend/.test(x)) && !(soft && SPITZ.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Name}", person(s, before.who).name));
     // Die spitzen Sätze zum Ort („Im Bett. Schön für dich.“) nicht zu jemandem, der trauert oder Angst hat, und nicht zum Opfer.
     const feeling = s.reactions.get(who)?.feeling;
-    const tender = feeling === "grief" || feeling === "fear" || s.cast.participants.some((p) => p.id === who && p.role === "victim");
+    const tender = soft || s.cast.participants.some((p) => p.id === who && p.role === "victim");
     const own = tender ? undefined : b.ortSpezial?.[ort]?.filter((x) => !s.saidLines.has(x));
     if (own !== undefined && own.length > 0 && rng() < 0.5) return pickLine(own, rng, s.saidLines);
     return fill(pickLine(b.ort, rng, s.saidLines), "{Ort}", a.facts.Ort);
