@@ -115,6 +115,10 @@ const headUsed = (b: Block, used: Set<string>) => {
   return h !== "" && used.has(`head|${h}`);
 };
 
+/** A speaker naming themselves with a gendered article („bin ich die Nächste“, „ich bin der Einzige“). */
+const SELF_FEMININE = /\b(bin ich|ich bin|war ich|wär ich)\s+(?:\p{Ll}+\s+){0,2}die\s+(Nächste|Erste|Letzte|Einzige|Falsche|Richtige|Dumme|Blöde)\b/u;
+const SELF_MASCULINE = /\b(bin ich|ich bin|war ich|wär ich)\s+(?:\p{Ll}+\s+){0,2}der\s+(Nächste|Erste|Letzte|Einzige|Falsche|Richtige|Dumme|Blöde)\b/u;
+
 function fits(b: Block, q: BlockQuery, speaker: Villager, facts: Facts, feeling: Feeling): boolean {
   if (b.feeling !== "*" && b.feeling !== feeling) return false;
   if (b.stance !== "*" && b.stance !== q.stance) return false;
@@ -125,6 +129,8 @@ function fits(b: Block, q: BlockQuery, speaker: Villager, facts: Facts, feeling:
   if (shape.formal) return false;
   if (q.question === true && !shape.question) return false;
   if (b.villager !== undefined && b.villager !== speaker.id) return false;
+  // „Wenn ich darüber red, bin ich die Nächste.“ sagt kein Mann, „Bin ich der Einzige?“ keine Frau.
+  if ((speaker.sex === "m" ? SELF_FEMININE : SELF_MASCULINE).test(b.text)) return false;
   if (b.temperament !== undefined && !b.temperament.includes(speaker.temperament)) return false;
   if (b.victimKind !== undefined && !b.victimKind.includes(q.victimKind)) return false;
   if (q.alive === true && q.occasion === "about_victim" && DEATH_WORDS.test(b.text)) return false;
