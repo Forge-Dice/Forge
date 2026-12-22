@@ -96,6 +96,8 @@ const LinesSchema = z.strictObject({
       jetztOpfer: lines.optional(),
       /** Met before, and their accusation then proved wrong when Brack held it against someone. */
       irregefuehrt: lines.optional(),
+      /** Met before, and their accusation then brought a confession. */
+      geholfen: lines.optional(),
       einstiege: byTone,
       /** versoehnt: the talk ended badly last time, and Brack's tone wins the person over now. */
       antwort: z.strictObject({ gut: lines, egal: lines, schlecht: lines, zu: lines, versoehnt: lines.optional(), irregefuehrt: lines.optional() }),
