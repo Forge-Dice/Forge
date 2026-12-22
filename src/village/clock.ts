@@ -41,8 +41,9 @@ export const MINUTES = { greet: 10, remark: 5, ask: 30, confirm: 15, press: 45, 
 /** Awake longer than this without sleep: exhausted, every third material trace is overlooked. */
 export const AWAKE_LIMIT = 18 * 60;
 
-// Mondkalender: the five cases of a run spread over about a month, so one of them falls near new
-// moon (Nachtzug 0:14, Neumondmesse). The player sees the calendar and can plan for it.
+// Mondkalender: the five cases of a run spread over about a month and lead up to the new moon
+// (Nachtzug 0:14, Neumondmesse): it falls a few nights into the last case, and the finale of the run
+// is that night (finale.ts). The player sees the calendar and can plan for it.
 
 export const LUNATION = 29.53;
 export type MoonDay = { readonly offset: number; readonly phase: "new" | "waxing" | "full" | "waning"; readonly symbol: string };
@@ -56,7 +57,9 @@ export function runCalendar(seed: number, cases: number): { readonly startDays: 
     startDays.push(d);
     d += 3 + Math.floor(rng() * 6); // ein paar Tage bis gut eine Woche
   }
-  return { startDays, moonAge: rng() * LUNATION };
+  // Neumond in der fünften oder sechsten Nacht nach Beginn des letzten Falls: die meisten sind dann gerade vorbei.
+  const newMoon = startDays.at(-1)! + 4 + Math.floor(rng() * 2);
+  return { startDays, moonAge: (((-newMoon % LUNATION) + LUNATION) % LUNATION) };
 }
 
 export function moonOn(moonAge: number, runDay: number): MoonDay {

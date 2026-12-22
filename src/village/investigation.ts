@@ -10,7 +10,8 @@ import { COURT_DE, hold, type Verdict } from "./trial.ts";
 import { CHECK_DE, judge, type CheckKind, type CheckResult } from "./checks.ts";
 import { ATTACK, bandOf, exposeEffect, MURDER, SECT_ENEMIES, WARNING } from "./sects.ts";
 import { PATH_FROM_CASE, PATHS, START_PATHS, type PathId } from "./paths.ts";
-import { FINALE_HAPPENS, FINALE_PREVENTED, FRAGMENTS, PLAN, plotPlace, type Plot } from "./plot.ts";
+import { nightStep, openNight, resultOf, type CaseResult, type Ending, type Night } from "./finale.ts";
+import { FRAGMENTS, plotPlace, type Plot } from "./plot.ts";
 import { CULPRIT_GRACE, RIVAL_EVENING, schwereOf, SCHWERE_DE, type Schwere } from "./schwere.ts";
 import { EVIDENCE_PRICE, FEE, GIFTS, giftEffect, infoPrice, priceOf, SEEN, START_PURSE, wealthOf } from "./purse.ts";
 
@@ -51,6 +52,8 @@ export type Action =
   | { readonly kind: "bribe"; readonly accept: boolean }
   /** Report the run's mastermind to the district judge (Hauptakte). */
   | { readonly kind: "plot"; readonly sect: string }
+  /** A choice in the finale of the run, after the last case (finale.ts). */
+  | { readonly kind: "night"; readonly choice: string }
   /** Brew and drink the first potion: enter a path (from the third case on). */
   | { readonly kind: "path"; readonly path: PathId }
   /** Take up the previous case's file again (a rival hanged an innocent there), or put it away (akte.ts). */
@@ -92,6 +95,9 @@ export type Carry = {
   /** Hauptakte: cases (1-based) whose fragment was found, and the sect reported to the judge. */
   readonly plotFound?: readonly number[];
   readonly named?: string | null;
+  /** Signs noticed in earlier cases (person, sect), and how those cases ended: both matter in the finale. */
+  readonly signs?: readonly (readonly [string, string])[];
+  readonly results?: readonly CaseResult[];
   /** Path sequence (9 at the start, down to 7) and digestion points of the run. */
   readonly seq?: number;
   readonly digest?: number;
@@ -179,7 +185,9 @@ export type InvestigationState = {
   readonly plot: Plot | null;
   plotFound: number[];
   named: string | null;
-  finale: "prevented" | "happened" | null;
+  finale: Ending | null;
+  /** The night of the finale, open once the last case of the run is over (finale.ts). */
+  night: Night | null;
   /** Sequence of the path (9 → 7) and digestion points; each step strengthens the path. */
   seq: number;
   digest: number;
@@ -271,6 +279,7 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     plotFound: [...(opts.carry?.plotFound ?? [])],
     named: opts.carry?.named ?? null,
     finale: null,
+    night: null,
     seq: opts.carry?.seq ?? 9,
     digest: opts.carry?.digest ?? 0,
     survivedAttack: false,
@@ -467,6 +476,11 @@ export function carryOut(s: InvestigationState): Carry {
     over: s.ended?.kind === "murdered" ? s.ended.text : s.carry.over,
     plotFound: [...s.plotFound],
     named: s.named,
+    signs: [...new Map([...(s.carry.signs ?? []), ...s.signs, ...(old?.signs ?? [])])],
+    results: [
+      ...(s.carry.results ?? []).map((r) => (old !== null && r.index === s.carry.results!.length ? resultOf(old, r.index) : r)),
+      ...(s.ended !== null ? [resultOf(s, (s.carry.results?.length ?? 0) + 1)] : []),
+    ],
     seq: s.seq,
     digest: s.digest,
     path: s.path,
@@ -559,7 +573,6 @@ function advance(s: InvestigationState, to: number, effects: string[]): void {
     else {
       s.lastEvening = next;
       culpritEvening(s, effects);
-      if (s.ended === null && s.reopened === null) finale(s, effects);
       if (s.ended === null && s.reopened === null) rivalEvening(s, effects);
     }
   }
@@ -757,27 +770,6 @@ export function fragmentHere(s: InvestigationState, placeId: string): string | n
   if (plotPlace(s.evidence.places.map((x) => x.id), s.cast.seed) !== placeId) return null;
   const list = FRAGMENTS[p.sect] ?? [];
   return list[Math.min(list.length - 1, p.caseIndex - 1)] ?? null;
-}
-
-/** The finale of the Hauptakte, once in the last case: in its first evening, or when it ends earlier. */
-function finale(s: InvestigationState, effects: string[]): void {
-  const p = s.plot;
-  if (p === null || p.caseIndex !== p.cases || s.finale !== null || s.carry.over !== null) return;
-  const sectName = s.village.sects.find((x) => x.id === p.sect)?.name ?? p.sect;
-  if (s.named === p.sect) {
-    s.finale = "prevented";
-    s.favour.set(p.sect, Math.max(-6, (s.favour.get(p.sect) ?? 0) - 3));
-    for (const e of SECT_ENEMIES[p.sect] ?? []) s.favour.set(e, Math.min(5, (s.favour.get(e) ?? 0) + 1));
-    effects.push(`Finale der Hauptakte, ${sectName}: ${FINALE_PREVENTED[p.sect] ?? "verhindert."} ${sectName} vergisst dir das nicht.`);
-    s.moves.push({ t: s.t, text: `Finale verhindert (${sectName}).` });
-    return;
-  }
-  s.finale = "happened";
-  s.fear++;
-  const hurt = (p.sect === "sect:fahrgaeste" || p.sect === "sect:haarbund") && wound(s);
-  const wrong = s.named !== null ? ` Du hattest dem Kreisrichter ${s.village.sects.find((x) => x.id === s.named)?.name ?? "die Falschen"} gemeldet.` : "";
-  effects.push(`Finale der Hauptakte, ${sectName}: ${FINALE_HAPPENS[p.sect] ?? "Es geschieht."}${hurt ? " Du bist verletzt." : ""}${wrong} Der Plan: ${PLAN[p.sect] ?? ""}`);
-  s.moves.push({ t: s.t, text: `Finale geschehen (${sectName}).` });
 }
 
 export function searchMinutes(s: InvestigationState, p: Place): number {
@@ -1105,10 +1097,9 @@ function buyerReason(s: InvestigationState, t: Trace, to: string): "culprit" | "
 }
 
 export function step(s: InvestigationState, action: Action): Entry {
-  const wasOpen = s.ended === null;
   const e = stepCore(s, action);
-  // Endet der letzte Fall vor seinem ersten Abend, kommt das Finale gleich danach.
-  if (wasOpen && s.ended !== null) finale(s, e.effects as string[]);
+  // Ist der letzte Fall vorbei, kommt die Nacht des Finales.
+  openNight(s);
   return e;
 }
 
@@ -1124,6 +1115,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     return e;
   };
   if (action.kind === "file") return done("(eine alte Akte gibt es nur im nächsten Fall)");
+  if (action.kind === "night") return done(nightStep(s, carryOut(s), action.choice));
   if (s.ended !== null) return done("(der Fall ist vorbei)");
   if (action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark" || action.kind === "witness" || action.kind === "farewell") {
     if (!s.known.has(action.who)) return done("(diese Person kennst du noch nicht)");
@@ -1239,7 +1231,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     advance(s, s.t + 30, effects);
     if (s.ended !== null) return done("(zu spät)");
     s.named = sect.id;
-    return done(`Du schreibst dem Kreisrichter, wer hinter allem steckt: ${sect.name}. Der Brief geht mit der Postkutsche. Ob du recht hast, zeigt sich im letzten Fall, bei Neumond.`);
+    return done(`Du schreibst dem Kreisrichter, wer hinter allem steckt: ${sect.name}. Der Brief geht mit der Postkutsche. Ob du recht hast, zeigt sich nach dem letzten Fall, bei Neumond.`);
   }
   if (action.kind === "bribe") {
     if (s.bribe === null) return done("(niemand hat dir etwas angeboten)");
@@ -1313,6 +1305,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
 export function passTime(s: InvestigationState, t: number): string[] {
   const effects: string[] = [];
   if (s.ended === null && t > s.t) advance(s, t, effects);
+  openNight(s);
   return effects;
 }
 
@@ -1361,6 +1354,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "sell") return `v:${a.trace}:${slug(a.to)}`;
       if (a.kind === "bribe") return a.accept ? "b:ja" : "b:nein";
       if (a.kind === "plot") return `h:${a.sect.replace(/^sect:/, "")}`;
+      if (a.kind === "night") return `n:${a.choice}`;
       if (a.kind === "path") return `f:${a.path}`;
       if (a.kind === "expose") return `e:${slug(a.who)}:${a.sect.replace(/^sect:/, "")}`;
       if (a.kind === "check") return `c:${slug(a.who)}:${a.check}`;
@@ -1376,7 +1370,7 @@ const PLACES: readonly PlaceId[] = ["tatort", "leiche", "nachlass", "taverne", "
 export function decodeInvestigation(raw: string, max = 300): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    if (/^[alnpqt]:/.test(part)) {
+    if (/^[ajlpqt]:/.test(part)) {
       out.push(...decodeVerhoer(part, 1));
       continue;
     }
@@ -1418,6 +1412,8 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
     if (part === "w:schlaf") out.push({ kind: "wait", until: "sleep" });
     const f = /^f:([a-z]{1,20})$/.exec(part);
     if (f !== null && (PATHS as readonly { id: string }[]).some((x) => x.id === f[1])) out.push({ kind: "path", path: f[1] as PathId });
+    const n = /^n:([a-z0-9-]{1,70})$/.exec(part);
+    if (n !== null) out.push({ kind: "night", choice: n[1]! });
     const h = /^h:([a-z]{1,30})$/.exec(part);
     if (h !== null) out.push({ kind: "plot", sect: `sect:${h[1]}` });
   }

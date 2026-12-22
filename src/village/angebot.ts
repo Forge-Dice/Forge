@@ -233,7 +233,7 @@ export type NightRow = {
 
 /** „Wer war wo?“: everything the investigator has heard about the night, person by person, only as it was told. */
 export const nightRows = (s: InvestigationState): readonly NightRow[] =>
-  nightBoard(s.verhoer).filter((n) => s.known.has(n.who)).map((n) => ({ id: n.who, name: nameOf(s, n.who), claim: n.claim, backed: n.fits.map((x) => nameOf(s, x)), against: n.against.map((x) => ({ name: nameOf(s, x.from), text: x.text })) }));
+  nightBoard(s.verhoer).filter((n) => s.known.has(n.who)).map((n) => ({ id: n.who, name: nameOf(s, n.who), claim: n.claim, backed: [...n.fits.map((x) => nameOf(s, x)), ...n.lit.map((x) => `${nameOf(s, x)} (hat nur Licht gesehen)`)], against: n.against.map((x) => ({ name: nameOf(s, x.from), text: x.text })) }));
 
 /** Traces in the investigator's hands (found and not sold). */
 export const foundTraces = (s: InvestigationState): readonly Trace[] => allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));

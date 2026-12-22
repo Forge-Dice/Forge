@@ -731,7 +731,7 @@ export function witnessTargets(s: InterrogationState, who: string): string[] {
 }
 
 /** One line of the board „Wer war wo?“: what someone claims, and who backs or breaks it. */
-export type NightNote = { readonly who: string; readonly claim: string; readonly fits: readonly string[]; readonly against: readonly { readonly from: string; readonly text: string }[] };
+export type NightNote = { readonly who: string; readonly claim: string; readonly fits: readonly string[]; /** Saw light in the house: fits „zu Hause“, proves nothing. */ readonly lit: readonly string[]; readonly against: readonly { readonly from: string; readonly text: string }[] };
 
 /** What Brack has heard about the night so far, person by person (also people only others have spoken of). */
 export function nightBoard(s: InterrogationState): NightNote[] {
@@ -739,12 +739,13 @@ export function nightBoard(s: InterrogationState): NightNote[] {
   return ids.map((id) => {
     const claim = s.placed.has(id) ? s.night.stays.get(id)!.claim : undefined;
     const mine = s.testimonies.filter((x) => x.about === id);
-    const say = (t: Testimony) => (t.kind === "outside" ? `gegen ${hourText(t.hour)} draußen gesehen` : t.kind === "there" ? `${placeText(s, t.place)} gesehen` : t.kind === "light" ? "im Haus brannte Licht" : "dort nicht gesehen");
+    const say = (t: Testimony) => (t.kind === "outside" ? `gegen ${hourText(t.hour)} draußen gesehen` : t.kind === "there" ? `${placeText(s, t.place)} gesehen` : "dort nicht gesehen");
     return {
       who: id,
       claim: claim === undefined ? "" : placeText(s, claim),
-      fits: claim === undefined ? [] : mine.filter((x) => contradicts(claim, x.t) === false).map((x) => x.from),
-      against: mine.filter((x) => claim === undefined || contradicts(claim, x.t) !== false).map((x) => ({ from: x.from, text: say(x.t) })),
+      fits: claim === undefined ? [] : mine.filter((x) => contradicts(claim, x.t) === false && x.t.kind !== "light").map((x) => x.from),
+      lit: mine.filter((x) => x.t.kind === "light").map((x) => x.from),
+      against: mine.filter((x) => x.t.kind !== "light" && (claim === undefined || contradicts(claim, x.t) !== false)).map((x) => ({ from: x.from, text: say(x.t) })),
     };
   });
 }
@@ -1967,7 +1968,7 @@ export function replay(village: VillageState, cast: Cast, bank: Bank, actions: r
 }
 
 /**
- * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>`, `a:<slug>:greeting:<tone>`, `p:<slug>:<leverage>`, `q:<slug>:<reply>`, `l:<slug>:abschied`, `n:<slug>:gesehen`, `n:<slug>:stimmt:<slug>` and `t:<slug>:<remark>` (the villager
+ * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>`, `a:<slug>:greeting:<tone>`, `p:<slug>:<leverage>`, `q:<slug>:<reply>`, `l:<slug>:abschied`, `j:<slug>:gesehen`, `j:<slug>:stimmt:<slug>` and `t:<slug>:<remark>` (the villager
  * id without `villager:`), joined by commas. Unknown or malformed parts are dropped.
  */
 export function encodeActions(actions: readonly Action[]): string {
@@ -1981,7 +1982,7 @@ export function encodeActions(actions: readonly Action[]): string {
           : a.kind === "remark"
             ? `t:${slug(a.who)}:${a.tone}`
             : a.kind === "witness"
-              ? `n:${slug(a.who)}:${a.about === undefined ? "gesehen" : `stimmt:${slug(a.about)}`}`
+              ? `j:${slug(a.who)}:${a.about === undefined ? "gesehen" : `stimmt:${slug(a.about)}`}`
             : a.kind === "farewell"
               ? `l:${slug(a.who)}:abschied`
               : `q:${slug(a.who)}:${a.how}`,
@@ -1992,7 +1993,7 @@ export function encodeActions(actions: readonly Action[]): string {
 export function decodeActions(raw: string, max = 200): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    const m = /^([alnpqt]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
+    const m = /^([ajlpqt]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
     if (m === null) continue;
     const [, kind, slug, rest, about] = m as unknown as [string, string, string, string, string | undefined];
     const who = `villager:${slug}`;
@@ -2001,8 +2002,8 @@ export function decodeActions(raw: string, max = 200): Action[] {
     else if (kind === "t" && about === undefined && (REMARK_TONES as readonly string[]).includes(rest)) out.push({ kind: "remark", who, tone: rest as RemarkTone });
     else if (kind === "a" && about === undefined && (rest === "greeting" || rest === "heartpiece_lost" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
     else if (kind === "p" && /^[0-9]+$/.test(rest)) out.push({ kind: "press", who, leverage: Number(rest) });
-    else if (kind === "n" && rest === "gesehen" && about === undefined) out.push({ kind: "witness", who });
-    else if (kind === "n" && rest === "stimmt" && about !== undefined) out.push({ kind: "witness", who, about: `villager:${about}` });
+    else if (kind === "j" && rest === "gesehen" && about === undefined) out.push({ kind: "witness", who });
+    else if (kind === "j" && rest === "stimmt" && about !== undefined) out.push({ kind: "witness", who, about: `villager:${about}` });
     else if (kind === "l" && about === undefined && rest === "abschied") out.push({ kind: "farewell", who });
     else if (kind === "q" && about === undefined && (REPLIES as readonly string[]).includes(rest)) out.push({ kind: "reply", who, how: rest as ReplyHow });
   }

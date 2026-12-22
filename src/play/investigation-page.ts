@@ -3,13 +3,14 @@ import { KIND_DE, type Trace } from "../village/evidence.ts";
 import { accuseView, ASK_LABEL, foundTraces, LEVERAGE_DE, nightRows, openOffers, payLabel, personView, sectNameOf, sectView, sellOffers, TALK_STATE_DE, talkLines, talkOffers, traceView, type Offer } from "../village/angebot.ts";
 import { REPLY_DE } from "../village/interrogation.ts";
 import { investigatorLines } from "../village/ermittler.ts";
-import { allTraces, DIGEST_AT, exhausted, formulasHere, placeOpen, power, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
+import { allTraces, carryOut, DIGEST_AT, exhausted, formulasHere, placeOpen, power, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import { escape, layout } from "./web-page.ts";
 import { COURT_DE } from "../village/trial.ts";
 import { GIFTS } from "../village/purse.ts";
 import { NO_META, PATHS, runMetaQuery, type RunMeta } from "../village/paths.ts";
 import { caseRecord, recordScript } from "../village/meta.ts";
-import { FINALE_HAPPENS, FINALE_PREVENTED, FRAGMENTS, PLAN, plotPlace } from "../village/plot.ts";
+import { finaleOpen, finaleView, signsOfRun } from "../village/finale.ts";
+import { FRAGMENTS, plotPlace } from "../village/plot.ts";
 import { runQuery } from "../village/lauf.ts";
 import { SCHWERE_DE } from "../village/schwere.ts";
 import { BAND_DE, bandOf } from "../village/sects.ts";
@@ -113,6 +114,12 @@ const STYLE = `
 .ermittlung .formula .paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.5em}
 .ermittlung .formula .path{padding:.5em .7em;border:1px solid rgba(28,24,20,.2);border-radius:6px;background:rgba(255,255,255,.5)}
 .ermittlung .formula .path span{display:block;font-size:.88em;margin:.2em 0 .4em}
+.ermittlung .night{border:2px solid #5a3e8a}
+.ermittlung .night .paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(13em,1fr));gap:.5em}
+.ermittlung .night .path{padding:.5em .7em;border:1px solid rgba(28,24,20,.2);border-radius:6px;background:rgba(255,255,255,.5)}
+.ermittlung .night .path span{display:block;font-size:.88em;margin:.2em 0 .4em}
+.ermittlung .night .path em{font-size:.88em;opacity:.75}
+.ermittlung .night .scale,.ermittlung .night .report{border-top:1px solid rgba(28,24,20,.2);margin-top:.8em;padding-top:.4em}
 .ermittlung .plotnote{color:#5a3e8a;font-style:italic}
 .ermittlung .plot{border-left:4px solid #5a3e8a}
 .ermittlung .last{padding:.5em .8em;border-left:3px solid #8a2b1f;background:rgba(255,255,255,.45)}
@@ -210,7 +217,7 @@ ${(() => {
     if (e === undefined || s.ended !== null || !["wait", "buy", "bribe", "appease", "plot", "path", "scout"].includes(e.action.kind)) return "";
     return `<p class="last">${escape(e.text)}${e.effects.map((f) => `<br><span class="muted">${escape(f)}</span>`).join("")}</p>`;
   })()}
-${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${nextCaseLink()}` : ""}
+${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${nextCaseLink()}${s.night !== null ? `<p><button type="button" class="button" onclick="document.getElementById('neumond').scrollIntoView({block:'start'})">${s.finale === null ? "Zur Neumondnacht" : "Zum Ende des Runs"}</button></p>` : ""}` : ""}
 <p>Börse: <b>${s.purse} Schilling</b>${s.debt > 0 ? ` · Schulden beim Kreisrichter: ${s.debt}` : ""}${[...s.bag].filter(([, n]) => n > 0).length > 0 ? ` · In der Tasche: ${escape([...s.bag].filter(([, n]) => n > 0).map(([g, n]) => `${n}× ${GIFTS.find((x) => x.id === g)?.name ?? g}`).join(", "))}` : ""}</p>
 ${s.bribe !== null && s.ended === null ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="acts">${btn({ kind: "bribe", accept: true }, "Annehmen (der Fall ist dann vorbei)", false)}${btn({ kind: "bribe", accept: false }, "Verbrennen")}</div>` : ""}
 ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><div class="acts">${GIFTS.map((g) => btn({ kind: "buy", gift: g.id }, `${g.name} (${g.price})`)).join("")}</div>` : ""}
@@ -323,11 +330,25 @@ ${closed ? "" : `<div class="talk-acts">${group("Auf die Gegenfrage antworten", 
       : `<ul>${rows.map((r) => `<li><b>${escape(r.name)}</b>: ${r.claim === "" ? '<span class="muted">hat selbst noch nichts gesagt</span>' : escape(r.claim)}${r.backed.length > 0 ? ` · bestätigt von ${escape(r.backed.join(", "))}` : ""}${r.against.map((x) => ` · ${escape(x.name)}: ${escape(x.text)}`).join("")}</li>`).join("")}</ul><p class="muted">Wer lügt, hat nicht unbedingt die Tat zu verbergen. Und auch eine Bestätigung kann gelogen sein.</p>`;
 
   const what = (a: Action) =>
-    a.kind === "witness" ? `${name(a.who)} · ${a.about === undefined ? "Wen gesehen?" : `Stimmt das mit ${name(a.about)}?`}` : a.kind === "ask" ? `${name(a.who)} · ${ASK_LABEL[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "reply" ? `${name(a.who)} · Gegenfrage: ${REPLY_DE[a.how].label}` : a.kind === "remark" ? `${name(a.who)} · Einwurf: ${investigatorLines().einwuerfe[a.tone].label}` : a.kind === "farewell" ? `${name(a.who)} · Verabschiedet` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "scout" ? "Im Dorf herumgefragt" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.kind === "path" ? `Trank getrunken: ${PATHS.find((x) => x.id === a.path)?.title ?? a.path}` : a.kind === "file" ? (a.open ? "Alte Akte aufgeschlagen" : "Alte Akte weggelegt") : a.until === "evening" ? "Warten" : "Schlafen";
+    a.kind === "witness" ? `${name(a.who)} · ${a.about === undefined ? "Wen gesehen?" : `Stimmt das mit ${name(a.about)}?`}` : a.kind === "ask" ? `${name(a.who)} · ${ASK_LABEL[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "reply" ? `${name(a.who)} · Gegenfrage: ${REPLY_DE[a.how].label}` : a.kind === "remark" ? `${name(a.who)} · Einwurf: ${investigatorLines().einwuerfe[a.tone].label}` : a.kind === "farewell" ? `${name(a.who)} · Verabschiedet` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "scout" ? "Im Dorf herumgefragt" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.kind === "path" ? `Trank getrunken: ${PATHS.find((x) => x.id === a.path)?.title ?? a.path}` : a.kind === "file" ? (a.open ? "Alte Akte aufgeschlagen" : "Alte Akte weggelegt") : a.kind === "night" ? "Neumondnacht" : a.until === "evening" ? "Warten" : "Schlafen";
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`
       : `<ol class="log">${s.log.map((e) => `<li><span class="who">${time(e.t)} · ${escape(what(e.action))}${e.ownVoice === true ? ' · <span title="Signatursatz dieser Person">✦ eigene Stimme</span>' : ""}</span>${escape(e.text)}${e.check !== undefined ? `<p class="fx">Schwierigkeit ${e.check.difficulty} (${escape(e.check.difficultyWhy.map((f) => `${f.label} ${f.value}`).join(", "))}) · Anhaltspunkte ${e.check.total}${e.check.factors.length > 0 ? ` (${escape(e.check.factors.map((f) => `${f.label} ${f.value > 0 ? "+" : ""}${f.value}`).join(", "))})` : " (keine)"}</p>` : ""}${e.effects.map((f) => `<p class="fx">${escape(f)}</p>`).join("")}</li>`).join("")}</ol>`;
+
+  // Das Finale: die Neumondnacht nach dem letzten Fall und danach der Abschlussbericht (finale.ts).
+  const nightCard = (() => {
+    const v = finaleView(s, carryOut(s));
+    if (v === null) return "";
+    const story = v.lines.map((l) => `<p>${escape(l)}</p>`).join("");
+    const st = v.strength;
+    const scale = st === null ? "" : `<div class="scale"><p><b>Wenn du dazwischengehst: ${st.total} von ${st.need}.</b> ${escape(st.forecast)}</p><ul>${st.factors.map((f) => `<li><b>${f.value > 0 ? "+" : "−"}${Math.abs(f.value)}</b> ${escape(f.label)}</li>`).join("")}</ul></div>`;
+    const choices = v.options.map((c) => `<div class="path"><b>${escape(c.label)}</b><span>${escape(c.note)}</span>${c.blocked === null ? `<a class="button" href="${href(o, [...o.actions, { kind: "night", choice: c.choice }])}">${{ ort: "Dorthin gehen", begleitung: c.choice === "allein" ? "Allein gehen" : "Mitnehmen", tat: "Das tust du", vorbei: "" }[v.stage]}</a>` : `<em>${escape(c.blocked)}</em>`}</div>`).join("");
+    const ask = v.question === null ? "" : `<p class="ask"><b>${escape(v.question)}</b></p><div class="paths">${choices}</div>`;
+    const frags = v.stage !== "ort" || s.plotFound.length === 0 ? "" : `<ul>${[...s.plotFound].sort((a, b) => a - b).map((i) => `<li>${escape(FRAGMENTS[s.plot!.sect]?.[i - 1] ?? "")}</li>`).join("")}</ul>`;
+    const rep = v.report === null ? "" : `<div class="report"><h3>Abschlussbericht an den Kreisrichter</h3><ul>${v.report.cases.map((c) => `<li>${escape(c)}</li>`).join("")}</ul><p><b>Hauptakte:</b> ${escape(v.report.finale)}</p><p>${escape(v.report.verdict)}</p>${v.report.left === null ? "" : `<p>${escape(v.report.left)}</p>`}<p><a class="button" href="/">Zur Startseite</a></p></div>`;
+    return `<section class="card night" id="neumond"><h2>${v.stage === "vorbei" ? "Ende des Runs" : "Die Neumondnacht"}</h2>${story}${frags}${scale}${ask}${rep}</section>`;
+  })();
 
   // Hauptakte: Bruchstücke aus diesem und früheren Fällen, melden, Finale.
   const plotCard = (() => {
@@ -337,12 +358,14 @@ ${closed ? "" : `<div class="talk-acts">${group("Auf die Gegenfrage antworten", 
     const found = [...s.plotFound].sort((a, b) => a - b);
     const last = p.caseIndex === p.cases;
     const list = found.length === 0 ? `<p class="muted">Noch nichts. In jedem Fall vor dem letzten liegt irgendwo ein Bruchstück, das nicht zum Fall gehört.</p>` : `<ul>${found.map((i) => `<li><b>Fall ${i}:</b> ${escape(frags[Math.min(frags.length - 1, i - 1)] ?? "")}</li>`).join("")}</ul>`;
-    const named = s.named !== null ? `<p>Gemeldet: <b>${escape(sectName(s.named))}</b>.${s.finale === null ? " Ob du recht hast, zeigt sich im letzten Fall bei Neumond." : ""}</p>` : "";
-    const fin = s.finale === "prevented" ? `<p><b>Finale verhindert.</b> ${escape(FINALE_PREVENTED[p.sect] ?? "")}</p>` : s.finale === "happened" ? `<p><b>Finale geschehen.</b> ${escape(FINALE_HAPPENS[p.sect] ?? "")}</p><p class="muted">Drahtzieher war ${escape(sectName(p.sect))}: ${escape(PLAN[p.sect] ?? "")}</p>` : "";
-    const can = s.ended === null && s.named === null && found.length >= 2 && s.finale === null;
-    const act = can ? `<details><summary>Dem Kreisrichter melden, wer dahintersteckt …</summary><p class="muted">Nur einmal pro Run. Richtig gemeldet, verhindern die Konstabler das Finale; falsch oder gar nicht, geschieht es.</p><div class="acts">${s.village.sects.map((x) => btn({ kind: "plot", sect: x.id }, x.name)).join("")}</div></details>` : s.named === null && s.finale === null ? `<p class="muted">Ab zwei Bruchstücken kannst du dem Kreisrichter melden, welche Sekte dahintersteckt.</p>` : "";
-    const warn = last && s.finale === null && s.ended === null ? `<p><b>Letzter Fall: heute Nacht ist es so weit.</b></p>` : "";
-    return `<section class="card plot"><h2>Hauptakte</h2><p class="muted">Etwas zieht sich durch alle Fälle dieses Runs. Eine der fünf Sekten hat einen Plan, und im letzten Fall ist das Finale.</p>${warn}${list}${named}${act}${fin}</section>`;
+    const named = s.named !== null ? `<p>Gemeldet: <b>${escape(sectName(s.named))}</b>.${s.finale === null ? " Ob du recht hast, zeigt sich nach dem letzten Fall bei Neumond." : ""}</p>` : "";
+    const can = s.ended === null && s.named === null && found.length >= 2;
+    const act = can ? `<details><summary>Dem Kreisrichter melden, wer dahintersteckt …</summary><p class="muted">Nur einmal pro Run. Richtig gemeldet, stehen im Finale Konstabler neben dir; falsch gemeldet, suchen sie woanders.</p><div class="acts">${s.village.sects.map((x) => btn({ kind: "plot", sect: x.id }, x.name)).join("")}</div></details>` : s.named === null && s.ended === null ? `<p class="muted">Ab zwei Bruchstücken kannst du dem Kreisrichter melden, welche Sekte dahintersteckt.</p>` : "";
+    const signs = signsOfRun(s, carryOut(s));
+    const seen = signs.length === 0 ? "" : `<p>Zeichen, die du in diesem Run gesehen hast:</p><ul>${signs.map((x) => `<li><b>${escape(x.name)}</b>${x.away ? " (tot oder fort)" : ""}: ${escape(x.sign)}</li>`).join("")}</ul>`;
+    const warn = last && s.ended === null ? `<p><b>Letzter Fall.</b> Sobald er vorbei ist, kommt die Neumondnacht, und du bist dabei.</p>` : "";
+    const help = s.night !== null ? "" : `<details class="help"><summary class="muted">Was im Finale zählt</summary><p class="muted">Nach dem letzten Fall entscheidest du, wohin du gehst, wen du mitnimmst und was du tust: verhindern, verändern oder mitmachen. Es helfen Bruchstücke, eine richtige Meldung, richtig gelöste Fälle, erkannte Zeichen und Leute, mit denen du dich gut verstanden hast. Es schaden gehenkte Unschuldige, Wunden und Käuflichkeit.</p></details>`;
+    return `<section class="card plot"><h2>Hauptakte</h2><p class="muted">Etwas zieht sich durch alle Fälle dieses Runs. Eine der fünf Sekten hat einen Plan, und nach dem letzten Fall ist das Finale.</p>${warn}${list}${seen}${named}${act}${help}</section>`;
   })();
 
   // Spielleitung.
@@ -377,12 +400,12 @@ ${s.moves.length > 0 ? `<p>Züge des Täters:</p><ul>${s.moves.map((m) => `<li>$
   const currentRecord = (() => {
     const c = o.oldView?.current;
     if (c === undefined || c.ended === null) return "";
-    return recordScript(caseRecord(c, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.oldView!.currentTitle, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null }));
+    return recordScript(caseRecord(c, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.oldView!.currentTitle, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : finaleOpen(c) ? href(o, o.actions) : null }));
   })();
 
   // Wer gerade angesprochen wurde: die Seite springt zum Gespräch (sonst bleibt sie stehen).
   const lastAct = o.actions.at(-1);
-  const jump = lastAct?.kind === "ask" && lastAct.occasion === "greeting" && s.talkingTo === lastAct.who && s.ended === null ? `p-${lastAct.who.replace("villager:", "")}` : null;
+  const jump = lastAct?.kind === "ask" && lastAct.occasion === "greeting" && s.talkingTo === lastAct.who && s.ended === null ? `p-${lastAct.who.replace("villager:", "")}` : lastAct?.kind === "night" ? "neumond" : null;
   const caseLinks = Array.from({ length: o.cases }, (_, i) => (i + 1 === o.caseIndex ? `<b>Fall ${i + 1}</b>` : `<a href="${href(o, [], i + 1)}">Fall ${i + 1}</a>`)).join(" · ");
   return layout(
     `Ermittlung · Fall ${o.caseIndex} · Run ${o.seed}`,
@@ -401,6 +424,7 @@ ${plotCard}
     .join("")}</ul><p class="muted">Wer ein Mitglied entlarvt, macht sich die Sekte zum Feind und ihre Feinde zu Freunden. Vor einem Mord kommt immer eine Warnung.</p></section>
 </div>
 <div class="col col-talk">
+${nightCard}
 <h2>Notizbuch</h2>
 <p class="legend">${Object.entries(TALK_STATE_DE).map(([k, t]) => `<span class="chip ${k}">${t}</span>`).join("")}</p>
 <p class="legend hint">✓ ✗ ? oben rechts an jeder Karte: deine eigenen Markierungen, nur zum Merken.</p>
@@ -413,7 +437,7 @@ ${plotCard}
 <details class="card"><summary><b>Verlauf</b> <span class="muted">(alle Handlungen der Reihe nach)</span></summary>${log}</details>
 ${gm}
 </div>
-</main>${COL_SCROLL}${JUMP}${MARKS}${oldRecord}${currentRecord}${s.ended !== null && o.oldView === undefined ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : null })) : ""}`,
+</main>${COL_SCROLL}${JUMP}${MARKS}${oldRecord}${currentRecord}${s.ended !== null && o.oldView === undefined ? recordScript(caseRecord(s, { seed: o.seed, caseIndex: o.caseIndex, cases: o.cases, title: o.title, next: o.caseIndex < o.cases ? href(o, o.actions, o.caseIndex + 1) : finaleOpen(s) ? href(o, o.actions) : null })) : ""}`,
     "",
     STYLE,
   );

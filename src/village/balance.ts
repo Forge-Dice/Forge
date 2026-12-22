@@ -87,6 +87,7 @@ export type BotResult = {
   readonly convicted: boolean;
   /** Hours from the report to the end of the case. */
   readonly hours: number;
+  readonly state: InvestigationState;
 };
 
 export type BotOptions = {
@@ -99,13 +100,15 @@ export type BotOptions = {
   readonly questions?: number;
   /** Uses the talks about the night: asks everyone whom they saw and checks the claims of the leading suspects. */
   readonly night?: boolean;
+  /** How the case starts within a run (carry, calendar, plot …); without it the case stands alone. */
+  readonly start?: Parameters<typeof startInvestigation>[3];
 };
 
 /** How many people at most the bot asks whether one claim is true. */
 const CHECKS_PER_CLAIM = 3;
 
 export function playBot(village: VillageState, cast: Cast, bank: Bank, opts: BotOptions = {}): BotResult {
-  const s = startInvestigation(village, cast, bank, { rival: opts.rival ?? null });
+  const s = startInvestigation(village, cast, bank, { ...opts.start, rival: opts.rival ?? null });
   const margin = opts.margin ?? 2.5;
   const actions: Action[] = [];
   const doo = (a: Action) => {
@@ -217,6 +220,7 @@ export function playBot(village: VillageState, cast: Cast, bank: Bank, opts: Bot
     right: v?.right ?? false,
     convicted: v?.convicted ?? false,
     hours: Math.round(((s.ended?.t ?? s.t) - START) / 6) / 10,
+    state: s,
   };
 }
 
