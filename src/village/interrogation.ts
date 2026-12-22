@@ -921,10 +921,12 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
     lead = inVoice(pickLine(replyTo, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   }
   // Ist Brack verletzt, sieht man es ihm an: der Erste, den er in diesem Fall begrüßt, sagt etwas dazu.
+  let seenHurt: string | undefined;
   const hurt = all.verletzt?.[outcome];
   if (s.wounded && hurt !== undefined && !s.saidLines.has("verletzt|gesehen") && r.feeling !== "madness") {
     s.saidLines.add("verletzt|gesehen");
     const seen = inVoice(pickLine(hurt, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
+    seenHurt = seen;
     // Statt der Reaktion auf den Ton: drei Dinge in einer Blase („Dich hat’s erwischt. Ich hol dir ein Tuch. So einen
     // hab ich lang nicht gehabt. Komm rein.“) waren zu viel; der Satz zur Verletzung zeigt schon, wie der Ton ankam.
     lead = seen;
@@ -932,7 +934,8 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   // Erzählt jemand im Dorf herum, was Brack getan hat, hat der Erste, den er begrüßt, davon gehört; nicht beim
   // Wiedersehen oder nach einem Urteil, da steht schon etwas Eigenes zwischen beiden.
   const talk = all.gerede?.[outcome];
-  if (s.gossip !== undefined && talk !== undefined && !s.saidLines.has("verletzt|gesehen") && !s.saidLines.has("gerede|gehoert") && m === undefined && tie === undefined && r.feeling !== "madness" && s.gossip !== who) {
+  // Hat der Erste schon zur Verletzung etwas gesagt, hat der Nächste vom Gerede gehört.
+  if (s.gossip !== undefined && talk !== undefined && lead !== seenHurt && !s.saidLines.has("gerede|gehoert") && m === undefined && tie === undefined && r.feeling !== "madness" && s.gossip !== who) {
     s.saidLines.add("gerede|gehoert");
     lead = inVoice(pickLine(talk, rng, s.saidLines, namesTrade(v)).replaceAll("{Name}", callIn(s, v, person(s, s.gossip))), v, s.ctx.investigatorSurname ?? "Brack", false);
   }
