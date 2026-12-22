@@ -106,6 +106,8 @@ export type InterrogationState = {
   readonly spoken: Set<string>;
   /** People the investigator already talked to in an earlier case of the run (latest meeting). */
   readonly met: ReadonlyMap<string, Met>;
+  /** Verdicts of earlier cases of the run: whom Brack accused, whether they were convicted and hanged. */
+  readonly verdicts: readonly PastVerdict[];
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -117,13 +119,16 @@ export type InterrogationState = {
  */
 export type Met = { readonly id: string; readonly opfer?: string; readonly wasVictim: boolean; readonly ended: "gut" | "zu" | "vorgehalten"; readonly used: readonly string[] };
 
+/** An accusation of an earlier case of the run and how it ended. */
+export type PastVerdict = { readonly id: string; readonly convicted: boolean; readonly hanged: boolean };
+
 /** Questions the investigator can ask. */
 export const QUESTIONS: readonly Occasion[] = ["whereabouts", "about_victim", "suspicion", "about_person", "own_secret"];
 
 /** Patience cost of an action. */
 export const COST = { ask: 1, press: 1, wrongPress: 3, repeat: 1 } as const;
 
-export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string; met?: readonly Met[] } = {}): InterrogationState {
+export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string; met?: readonly Met[]; verdicts?: readonly PastVerdict[] } = {}): InterrogationState {
   // Wen Brack schon kennt, der sagt nicht dieselben Sätze wie im letzten Fall („In Wachs krieg ich aus dem Kopf
   // grad noch die Ohren hin.“ zweimal, Lauf-Mitschriften 12-22).
   const met = new Map((opts.met ?? []).filter((m) => cast.participants.some((p) => p.id === m.id)).map((m) => [m.id, m] as const));
@@ -158,6 +163,7 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     saidLines: new Set([...met.values()].flatMap((m) => m.used.filter(told).map((k) => (k.startsWith("said|") ? k.slice(5) : k)))),
     spoken: new Set(),
     met,
+    verdicts: opts.verdicts ?? [],
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -860,7 +866,8 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   // Wiedersehen: die Person erkennt Brack („Du schon wieder.“), nach einer zugeschlagenen Tür kühl.
   const m = s.met.get(who);
   const w = all.wiedersehen;
-  const pool = m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
+  const tie = verdictTie(s, who);
+  const pool = tie !== undefined && all.urteil !== undefined ? all.urteil.antwort[tie.kind].map((x) => x.replaceAll("{Name}", tie.name)) : m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
   const lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   const left = s.patience.get(who) ?? 0;
   if (outcome === "gut") {
@@ -1047,6 +1054,23 @@ function sentenceRuns(text: string): string[] {
   return [text, ...parts, ...parts.slice(1).map((x, i) => `${parts[i]} ${x}`)];
 }
 
+/**
+ * How an earlier verdict stands between Brack and this person: they were the accused (acquitted or
+ * convicted), or someone close to them (family, love, loyalty, or whom they protect) was convicted.
+ */
+export function verdictTie(s: InterrogationState, who: string): { readonly kind: "selbst" | "selbstVerurteilt" | "galgen" | "fort"; readonly name: string } | undefined {
+  const own = [...s.verdicts].reverse().find((x) => x.id === who);
+  if (own !== undefined) return { kind: own.convicted ? "selbstVerurteilt" : "selbst", name: "" };
+  const v = person(s, who);
+  for (const x of [...s.verdicts].reverse()) {
+    if (!x.convicted) continue;
+    const close = v.bonds.some((b) => b.to === x.id && (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3) || v.protects.some((p) => p.who === x.id);
+    const other = s.village.villagers.find((y) => y.id === x.id);
+    if (close && other !== undefined) return { kind: x.hanged ? "galgen" : "fort", name: other.name.split(/\s+/)[0]! };
+  }
+  return undefined;
+}
+
 /** What this case leaves for the next one: everyone Brack talked to, with how it ended and what they said. */
 export function metRecords(s: InterrogationState): Met[] {
   const talked = new Set(s.log.map((e) => e.who));
@@ -1095,6 +1119,10 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   }
   if (action.occasion === "greeting") {
     if (s.asked.has(`${action.who}|greeting`)) return "Ich hätte noch eine Frage.";
+    // Nach einem Urteil steht das zwischen beiden, vor jedem Wiedersehen: „Ich weiß, was das Urteil über Kate für dich bedeutet.“
+    const tie = verdictTie(s, action.who);
+    const u = all.urteil;
+    if (tie !== undefined && u !== undefined) return pickLine(u.brack[tie.kind], rng, s.saidLines, avoid).replaceAll("{Name}", tie.name);
     const again = reunionLine(s, action.who, action.tone ?? "amtlich", rng);
     return again ?? pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines, avoid);
   }

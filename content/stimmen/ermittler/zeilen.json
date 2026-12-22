@@ -4098,5 +4098,58 @@
       "Wir haben schon einmal geredet. Dass es jetzt dich trifft, tut mir leid.",
       "Schon wieder ich, und diesmal geht’s um dich."
     ]
+  },
+  "urteil": {
+    "brack": {
+      "selbst": [
+        "Ich hab dich angeklagt, und man hat dich freigesprochen. Ich weiß, dass du mir das nachträgst.",
+        "Das letzte Mal stand ich gegen dich vor Gericht. Heute geht’s um was anderes.",
+        "Ich weiß, ich hab dich vor Gericht gebracht. Das Urteil war ein Freispruch.",
+        "Nach der Anklage bin ich der Letzte, den du sehen willst. Ich weiß."
+      ],
+      "selbstVerurteilt": [
+        "Ich weiß, du hast wegen mir gesessen.",
+        "Wir haben uns zuletzt vor Gericht gesehen.",
+        "Nach dem Urteil bin ich der Letzte, den du sehen willst."
+      ],
+      "galgen": [
+        "Ich weiß, was das Urteil über {Name} für dich bedeutet.",
+        "Es tut mir nicht leid, dass ich die Wahrheit gesucht hab. Aber {Name} tut mir leid.",
+        "Ich komm nicht wegen {Name}. Es geht um etwas anderes.",
+        "Ich weiß, dass du mich wegen {Name} hasst."
+      ],
+      "fort": [
+        "Ich weiß, dass {Name} wegen meiner Anklage nicht mehr hier ist.",
+        "Ich komm nicht wegen {Name}. Es geht um etwas anderes.",
+        "Ich weiß, du nimmst mir das Urteil über {Name} übel."
+      ]
+    },
+    "antwort": {
+      "selbst": [
+        "Du hast mich angeklagt. Und jetzt willst du reden?",
+        "Erst zerrst du mich vor Gericht, dann klopfst du an.",
+        "Freigesprochen hat man mich. Vergessen hab ich’s nicht.",
+        "Du traust dich was. Nach der Anklage.",
+        "Ich weiß noch genau, was du mir vorgeworfen hast."
+      ],
+      "selbstVerurteilt": [
+        "Reicht dir das Urteil nicht?",
+        "Du schon wieder. Ich hab meine Strafe gehabt.",
+        "Was willst du noch? Ich hab bezahlt."
+      ],
+      "galgen": [
+        "Du hast {Name} an den Galgen gebracht.",
+        "Wegen dir liegt {Name} unter der Erde.",
+        "{Name} ist tot, und du stehst vor meiner Tür.",
+        "Ich red mit dem Mann, der {Name} hängen ließ? Na gut. Kurz.",
+        "Für {Name} hast du kein Wort übrig gehabt. Für mich wirst du auch keins haben."
+      ],
+      "fort": [
+        "Wegen dir ist {Name} nicht mehr hier.",
+        "Du hast mir {Name} weggenommen.",
+        "Seit deinem Urteil sitz ich allein. {Name} fehlt.",
+        "Ich hab dir das mit {Name} nicht verziehen."
+      ]
+    }
   }
 }
