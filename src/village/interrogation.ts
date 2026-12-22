@@ -1340,7 +1340,7 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const bye = owned !== undefined ? pickLine(owned, rng, s.saidLines, avoid) : lines === undefined ? "Gut, das war’s fürs Erste." : pickLine(lines[victim && reg === "fest" ? "sachlich" : reg], rng, s.saidLines, avoid);
     const after = pressBridge(s, action.who, rng);
     // Kein „Gut. … Gut. Mehr will ich nicht.“: der Abschied verliert sein eigenes „Gut.“ hinter der Folgerung.
-    const rest = bye.replace(/^(Gut|Schön|Na schön|Na gut|Also gut|Danke)[.,!]\s+/, "");
+    const rest = bye.replace(/^(Gut|Schön|Na schön|Na gut|Also gut|Danke|Na also|Schon gut|Fein|So)[.,!]\s+/, "");
     return after === "" ? bye : `${after} ${rest.charAt(0).toUpperCase()}${rest.slice(1)}`;
   }
   if (action.occasion === "greeting") {
@@ -1494,7 +1494,9 @@ function pressBridge(s: InterrogationState, who: string, rng: () => number): str
   const lev = s.leverage.find((l) => l.id === id);
   if (lev === undefined || !s.usedLeverage.has(lev.id)) return "";
   const fx = last.effects.join(" ");
-  const pool = !lev.true ? b.druckFalsch : /bleibt bei der Lüge/.test(fx) ? b.druckBleibt : /Aufgeflogen|gesteht/.test(fx) ? b.druckRaus : undefined;
+  // Hat der Zeuge gelogen („hat dir etwas aufgebunden“), sagt Brack nicht „Dann hat er sich wohl geirrt“ (Seed 3722).
+  const lied = /aufgebunden/.test(fx);
+  const pool = !lev.true ? (lied && b.druckGelogen !== undefined ? b.druckGelogen : lied ? b.druckFalsch?.filter((x) => !/geirrt/.test(x)) : b.druckFalsch) : /bleibt bei der Lüge/.test(fx) ? b.druckBleibt : /Aufgeflogen|gesteht/.test(fx) ? b.druckRaus : undefined;
   if (pool === undefined || pool.length === 0) return "";
   return tidy(pickLine(pool, rng, s.saidLines).replaceAll("{Zeuge}", person(s, lev.from).name));
 }
