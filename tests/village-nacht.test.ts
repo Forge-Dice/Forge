@@ -105,6 +105,37 @@ describe("Fragen nach der Nacht", () => {
     expect(pressed).toBe(5);
   });
 
+  it("Fragen und Antworten sind ausgefüllt, und wer schon etwas über jemanden gesagt hat, wird nicht noch einmal gefragt", () => {
+    let asked = 0;
+    for (let i = 0; i < 12; i++) {
+      const { s, doo } = play(i);
+      for (const id of s.verhoer.reactions.keys()) (s.known.add(id), s.verhoer.patience.set(id, 99), doo({ kind: "ask", who: id, occasion: "whereabouts" }));
+      for (const who of s.verhoer.reactions.keys()) {
+        const e = doo({ kind: "witness", who });
+        expect(`${e.said} ${e.text}`).not.toMatch(/[{}]/);
+        const told = s.verhoer.testimonies.filter((x) => x.from === who).map((x) => x.about);
+        for (const about of witnessTargets(s.verhoer, who)) {
+          expect(told).not.toContain(about);
+          const c = doo({ kind: "witness", who, about });
+          expect(`${c.said} ${c.text}`).not.toMatch(/[{}]/);
+          asked++;
+        }
+      }
+    }
+    expect(asked).toBeGreaterThan(100);
+  });
+
+  it("wer jemanden deckt, sagt nicht, er habe bei ihm keinen gesehen", () => {
+    let n = 0;
+    for (const { n: night } of nights) for (const [who, s] of night.stays) {
+      const id = s.claim.startsWith("with:") ? s.claim.slice(5) : undefined;
+      if (id === undefined || !(night.shields.get(who) ?? []).includes(id)) continue;
+      expect(sawOf(night, who).some((x) => x.who === id && x.t.kind === "there")).toBe(true);
+      n++;
+    }
+    expect(n).toBeGreaterThan(0);
+  });
+
   it("Knöpfe, Übersicht und Link", () => {
     const { s, actions, doo } = play(0);
     const [first] = [...s.known];

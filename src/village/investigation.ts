@@ -1182,7 +1182,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     const greeting = action.kind === "ask" && action.occasion === "greeting";
     if (greeting && first && s.path === "moor" && met.faction === "faction:moorleute") digest(s, effects);
     if (!greeting && action.kind !== "remark" && action.kind !== "farewell" && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
-    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" || action.kind === "farewell" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : action.kind === "witness" ? (action.about === undefined ? MINUTES.ask : MINUTES.confirm) : MINUTES.press), effects);
+    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" || action.kind === "farewell" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : action.kind === "witness" ? MINUTES.night : MINUTES.press), effects);
     // Die Erwähnung sagt die Person selbst, im Anschluss an ihre erste Antwort.
     const e0 = done(mentionText === "" ? r.text : `${r.text} ${mentionText}`, action.who);
     const e: Entry = r.closing !== undefined || r.said !== undefined ? { ...e0, ...(r.closing !== undefined ? { closing: r.closing } : {}), ...(r.said !== undefined ? { said: r.said } : {}) } : e0;
