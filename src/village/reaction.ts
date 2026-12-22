@@ -565,7 +565,11 @@ function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: St
   // Wer wirr ist, beantwortet die Frage trotzdem klar; das Wirre ist nur Beigeschmack. Vorher kam auf „Wie stehst du
   // zu Abel?“ bloß „Für Abel heb ich den hellen Traum auf.“ (Seb 2026-12-19, Screenshot Sidney Yarrow).
   const clear = feeling === "madness" && FACT_OCCASIONS.includes(occasion) && (stance === "truth" || stance === "lie");
-  const block = (clear ? pickBlock(ctx.bank, query(CLEAR_FEELING), v, facts, ctx.used, rng) : null) ?? pickBlock(ctx.bank, query(feeling), v, facts, ctx.used, rng);
+  const draw = () => (clear ? pickBlock(ctx.bank, query(CLEAR_FEELING), v, facts, ctx.used, rng) : null) ?? pickBlock(ctx.bank, query(feeling), v, facts, ctx.used, rng);
+  let block = draw();
+  // Über die eigene Schwester nicht „Wenn’s um Rose geht, kann ich dir bisher nur den Namen …“ (Seed 37xx, Minnie Rawdon).
+  if (occasion === "about_person" && kinOf(ctx, v, facts.Person))
+    for (let i = 0; i < 6 && block !== null && STRANGER.test(renderBlock(block, v, facts, () => 0, surname, new Set())); i++) block = draw() ?? block;
   const t = toward !== undefined ? { toward } : {};
   if (block === null) return { occasion, stance, feeling, blockId: null, text: `[kein Baustein für ${occasion} / ${feeling} / ${stance ?? "*"}]`, truthful, ...t };
   let text = plain(renderBlock(block, v, facts, rng, surname, ctx.used), occasion, stance, facts, block.id);
@@ -582,6 +586,18 @@ function speak(ctx: ReactionContext, v: Villager, occasion: Occasion, stance: St
   } else if (clear && block.feeling !== "madness") shown = block.feeling === "*" ? CLEAR_FEELING : block.feeling;
   // Ohne wirren Beigeschmack zeigt die Antwort auch kein wirres Gefühl: sonst geht der Ermittler auf Spuk ein, den keiner sah.
   return { occasion, stance, feeling: shown, blockId: block.id, text, truthful, ...t };
+}
+
+/** Lines that say the speaker barely knows the person asked about. */
+const STRANGER = /\bkaum\b|kenn ich nur|nie begegnet|Keine Ahnung, was .* für|nur vom Sehen|von weitem|noch nicht aus|vorläufig ein Name|bisher nur|nur über den Schalter|nur den Namen|weiß ich noch nicht viel|Viel weiß ich über .* noch nicht/i;
+
+/** Whether the person named is close kin or a lover of the speaker. */
+function kinOf(ctx: ReactionContext, v: Villager, name: string | undefined): boolean {
+  if (name === undefined) return false;
+  return v.bonds.some((b) => {
+    const full = ctx.village.villagers.find((x) => x.id === b.to)?.name ?? "";
+    return (b.kind === "family" || b.kind === "love") && b.strength >= 3 && (full === name || full.split(/\s+/)[0] === name);
+  });
 }
 
 /** Feeling whose lines a confused person answers with, and how often a confused sentence follows as flavour. */
