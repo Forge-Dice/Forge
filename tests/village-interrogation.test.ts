@@ -616,7 +616,8 @@ describe("Andeutung (Gesprächsnotiz 1: das Buch wusste mehr als das Gespräch)"
           const before = s.leverage.length;
           const e = act(s, { kind: "ask", who, occasion: "about_person", about: t });
           if (!s.leverage.slice(before).some((l) => l.kind === "secret")) continue;
-          const lines = investigatorLines().andeutung!.map((l) => l.split("{Name}")[0]!.trim()).filter((x) => x.length > 3);
+          // Mit dem Namen oder, wenn er schon zweimal gefallen ist, ohne ihn (andeutungOhneName).
+          const lines = [...investigatorLines().andeutung!, ...(investigatorLines().andeutungOhneName ?? [])].map((l) => l.split(/\{Name\}|\{er\}|\{Er\}/)[0]!.trim()).filter((x) => x.length > 3);
           expect(lines.some((l) => e.text.includes(l)), e.text).toBe(true);
           hints++;
         }
