@@ -166,7 +166,8 @@ export function mournedTie(s: InterrogationState, who: string): string | undefin
 /** Brack's greeting and remark lines said in this case, to carry into the next (only whole pool lines). */
 export function brackLines(s: InterrogationState): string[] {
   const all = investigatorLines();
-  const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze)]);
+  // Auch die Ortsfarben („Hab noch Strümpfe gestopft, bis die Kerze aus war.“): sonst sagten sie im selben Lauf drei Leute.
+  const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze), ...Object.values(all.farbe?.ort ?? {}).flat()]);
   return [...s.saidLines].filter((x) => pools.has(x));
 }
 
