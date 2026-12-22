@@ -353,3 +353,20 @@ describe("Spätere Fälle des Laufs", () => {
     }
   });
 });
+
+describe("Gerede nach einem Urteil", () => {
+  it("wer herumerzählt, was Brack getan hat: der Erste, den Brack begrüßt, hat davon gehört, der Zweite sagt es nicht noch mal", async () => {
+    const { startInterrogation, act } = await import("../src/village/interrogation.ts");
+    const g = investigatorLines().gerede!;
+    const c = runs[0]!.run.cases[1]!;
+    const people = c.cast.participants.filter((p) => p.role !== "victim").map((p) => p.id);
+    const teller = c.before.villagers.find((v) => !c.cast.participants.some((p) => p.id === v.id) && v.status === "alive")!;
+    const s = startInterrogation(c.before, c.cast, bank);
+    s.gossip = teller.id;
+    const first = act(s, { kind: "ask", who: people[0]!, occasion: "greeting", tone: "amtlich" });
+    const said = [...g.gut, ...g.egal, ...g.schlecht];
+    expect(said.some((x) => [teller.name, teller.name.split(" ")[0]!, teller.name.split(" ").at(-1)!].some((n) => first.text.startsWith(x.replaceAll("{Name}", n))))).toBe(true);
+    const second = act(s, { kind: "ask", who: people[1]!, occasion: "greeting", tone: "amtlich" });
+    expect(said.some((x) => second.text.includes(x.split("{Name}")[1]!.trim() || x))).toBe(false);
+  });
+});
