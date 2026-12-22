@@ -62,7 +62,7 @@ function blattFuer(scene, b) {
 
 export class Einwohner {
   /**
-   * welt: { dorf, plaene: Map(id -> Tagesplan), wo: Map(id -> Ort), aktive, imGespraech } (bleibt über Szenenwechsel erhalten)
+   * welt: { dorf, plaene: Map(id -> Tagesplan), wo: Map(id -> Ort), aktive, imGespraech, bekannt(id) } (bleibt über Szenenwechsel erhalten)
    * ort: 'aussen' oder Gebäude-Id dieser Szene; tueren: Ort -> Kachel, an der man diesen Ort betritt/verlässt;
    * plaetze: freie Kacheln drinnen.
    */
@@ -133,6 +133,12 @@ export class Einwohner {
     }
   }
 
+  /** Wer im Notizbuch steht, trägt seinen Namen über dem Kopf. Die anderen erkennt man erst aus der Nähe. */
+  beschriften(e) {
+    if (!e.schild && this.welt.bekannt?.(e.b.id)) e.schild = this.scene.schild(0, 0, e.b.name, '#f0e0b0');
+    e.schild?.setPosition(e.spr.x, e.spr.y - 36);
+  }
+
   update(delta, grid, w, h, player) {
     for (let i = 0; i < WEGE_PRO_BILD && this.wegeQueue.length; i++) {
       const e = this.wegeQueue.shift();
@@ -140,6 +146,7 @@ export class Einwohner {
     }
     for (const e of this.list.values()) {
       if (!e.spr.active) continue;
+      this.beschriften(e);
       // Mit wem man redet, der bleibt stehen.
       if (e.b.id === this.welt.imGespraech) { e.spr.setVelocity(0, 0); e.spr.anims.stop(); continue; }
       if (!e.path.length) {
@@ -165,6 +172,7 @@ export class Einwohner {
 
   weg(e) {
     e.spr.destroy();
+    e.schild?.destroy();
     this.list.delete(e.b.id);
     const i = this.scene.interactables.findIndex((it) => it.person === e.b);
     if (i >= 0) this.scene.interactables.splice(i, 1);

@@ -24,7 +24,8 @@ import { EVIDENCE_PRICE, FEE, GIFTS, giftEffect, infoPrice, priceOf, SEEN, START
 // - One clock: every action costs minutes, the day has four phases, traces decay, sleep is needed.
 // - The culprit has a deadline the player does not see. Asking loudly about him warns him: in the
 //   evening he destroys a trace or plants one on an enemy, and his deadline comes closer. At the
-//   deadline a hard culprit strikes again once, then everyone flees (Nachtzug at new moon).
+//   deadline a hard culprit strikes again once, then everyone flees by night (Nachtzug at new moon);
+//   the evening before he goes, the village notices that someone is packing.
 // Like the interrogation, the state is rebuilt by replaying the action list.
 
 export type Action =
@@ -181,6 +182,8 @@ export type InvestigationState = {
   /** The last evening that was already processed. */
   lastEvening: number;
   deadline: number;
+  /** The culprit leaves tonight, and the village has noticed that someone does. */
+  leaving: boolean;
   struckAgain: boolean;
   ended: CaseEnd | null;
   readonly moves: CulpritMove[];
@@ -232,8 +235,8 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
   const moonAge = opts.moonAge ?? 10;
   const schwere = schwereOf(evidence).grade;
   let deadline = DEADLINE[lead.temperament] + CULPRIT_GRACE[schwere] * 60;
-  // Ein wahnhafter Täter wartet auf Neumond, wenn er in den nächsten Tagen kommt.
-  if (lead.temperament === "mad") for (let d = 1; d <= 5; d++) if (newMoonNight(moonAge, runDay, d)) { deadline = at(d + 1, 0, 14); break; }
+  // Ein wahnhafter Täter wartet auf Neumond, wenn er in den nächsten Tagen kommt. Nicht schon in der ersten Nacht: Da wäre der Fall vorbei, ehe er anfängt.
+  if (lead.temperament === "mad") for (let d = 2; d <= 5; d++) if (newMoonNight(moonAge, runDay, d)) { deadline = at(d + 1, 0, 14); break; }
   const s: InvestigationState = {
     cast,
     village,
@@ -280,6 +283,7 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     mobAt: 3 + Math.floor(prng(cast.seed ^ 0x30b)() * 3),
     lastEvening: -1,
     deadline,
+    leaving: false,
     struckAgain: false,
     ended: null,
     moves: [],
@@ -464,7 +468,9 @@ export function carryOut(s: InvestigationState): Carry {
     if (ov !== undefined && ov.convicted && ov.right) standing += 1;
   }
   // Ein richtiges Urteil macht wieder gut, was frühere Fälle gekostet haben; mehr als sauber wird der Ruf nicht.
-  const mended = v !== undefined && v.convicted && v.right && standing < 0;
+  const mended = v !== undefined && v.convicted && v.right && !v.movedToChurch && standing < 0;
+  // Wer einem Lager sein Gericht wegnimmt, zahlt mit seinem Ruf, wie es am Knopf steht.
+  if (v?.movedToChurch === true) standing -= 1;
   if (mended) standing += 1;
   // Wer verbannt, eingesperrt oder geflohen ist, steckt in keinem späteren Fall mehr.
   const gone = new Map((s.carry.gone ?? []).map((g) => [g.id, g] as const));
@@ -516,8 +522,6 @@ export function explainedBy(s: InvestigationState, t: Trace): string | null {
 }
 /** Children are never culprits (check.ts), and nobody in Hagsend puts one before a court or on a rope. */
 export const COURT_AGE = 14;
-/** Minutes: a culprit who would have fled within this time gets away before he is locked up for the judge. */
-const PACKED = 12 * 60;
 export const ofAge = (s: InvestigationState, id: string): boolean => person(s, id).age >= COURT_AGE;
 const isCulprit = (s: InvestigationState, id: string) => s.cast.participants.some((p) => p.id === id && p.role === "culprit");
 export const allTraces = (s: InvestigationState): readonly Trace[] => [...s.evidence.traces, ...s.forged];
@@ -589,11 +593,12 @@ function learn(s: InvestigationState, ids: readonly string[], effects: string[])
   if (fresh.length > 0) effects.push(`Neu im Notizbuch: ${fresh.map((id) => person(s, id).name).join(", ")}.`);
 }
 
-/** Lets the clock run to `to`, with everything that happens on the way (evenings, deadline). */
-function advance(s: InvestigationState, to: number, effects: string[]): void {
+/** Lets the clock run to `to`, with everything that happens on the way (evenings, deadline). `awake`: stop when someone is seen packing. */
+function advance(s: InvestigationState, to: number, effects: string[], awake = false): void {
   while (s.ended === null) {
     const evening = nextHour(Math.max(s.t - 1, s.lastEvening), 20);
     const next = Math.min(evening, s.deadline);
+    const known = s.leaving;
     if (next > to) break;
     s.t = next;
     if (next === s.deadline) culpritDeadline(s, effects);
@@ -601,7 +606,10 @@ function advance(s: InvestigationState, to: number, effects: string[]): void {
       s.lastEvening = next;
       culpritEvening(s, effects);
       if (s.ended === null && s.reopened === null) rivalEvening(s, effects);
+      if (s.ended === null && !s.leaving && leavesTonight(s)) packing(s, effects);
     }
+    // Wer schlafen wollte, hört davon und kann noch etwas tun.
+    if (awake && !known && s.leaving && s.ended === null) return;
   }
   if (s.ended === null) s.t = to;
 }
@@ -786,12 +794,38 @@ function culpritDeadline(s: InvestigationState, effects: string[]): void {
       return;
     }
   }
-  let train = false;
-  for (let d = 1; d <= Math.ceil(s.t / (24 * 60)); d++) if (newMoonNight(s.moonAge, s.runDay, d)) train = true;
-  const how = train ? "mit dem Nachtzug um 0:14, bei Neumond" : v.faction === "faction:moorleute" ? "über das Moor" : "mit der Postkutsche vor Morgengrauen";
+  if (!s.leaving) {
+    // Am helllichten Tag geht keiner: Er wartet auf die Nacht, und am Abend fällt es auf.
+    if (s.t % DAY_MIN >= 20 * 60) packing(s, effects);
+    else s.deadline = nextHour(s.t, 20) + 60;
+    return;
+  }
+  const how = wayOut(s).how;
   s.ended = { t: s.t, kind: "fled", text: `Zu spät. Jemand hat Hagsend verlassen, ${how}. Die Spuren sind kalt.` };
   s.moves.push({ t: s.t, text: `${v.name} flieht ${how}.` });
   effects.push(s.ended.text);
+}
+
+/** How the culprit gets away in the night that begins on the evening of the current day, and when. */
+function wayOut(s: InvestigationState): { readonly at: number; readonly how: string; readonly sign: string } {
+  // Kurz nach Mitternacht gehört die Uhr noch zur Nacht des Vortags.
+  const day = Math.floor(s.t / DAY_MIN) + (s.t % DAY_MIN < 6 * 60 ? 0 : 1);
+  if (newMoonNight(s.moonAge, s.runDay, day)) return { at: at(day + 1, 0, 14), how: "mit dem Nachtzug um 0:14, bei Neumond", sign: "Am Bahnhof hat heute jemand eine Karte für den Nachtzug um 0:14 gekauft, ohne Rückfahrt. Der Schalterbeamte sagt nur, dass die Hände gezittert haben." };
+  if (person(s, leadOf(s.cast)).faction === "faction:moorleute") return { at: at(day + 1, 1), how: "über das Moor", sign: "Am Bohlenweg liegt ein gepacktes Bündel unter dem Geländer. Jemand will heute Nacht über das Moor, ohne Abschied." };
+  return { at: at(day + 1, 4), how: "mit der Postkutsche vor Morgengrauen", sign: "Für die Postkutsche um vier Uhr früh hat jemand einen Platz bezahlt, ohne Rückfahrt. Einen Namen hat der Kutscher nicht verlangt." };
+}
+
+/** Whether the culprit's time runs out before the next morning (a hard one strikes again first). */
+function leavesTonight(s: InvestigationState): boolean {
+  if (s.deadline >= nextHour(s.t, 6)) return false;
+  return s.struckAgain || person(s, leadOf(s.cast)).temperament !== "hard";
+}
+
+function packing(s: InvestigationState, effects: string[]): void {
+  const way = wayOut(s);
+  s.leaving = true;
+  s.deadline = way.at;
+  effects.push(`${way.sign} Wenn du jemanden anklagen willst, dann heute noch.`);
 }
 
 /** The Hauptakte fragment lying at this place in this case, if not found yet. */
@@ -1285,11 +1319,11 @@ function stepCore(s: InvestigationState, action: Action): Entry {
   if (action.kind === "accuse") {
     if (!s.known.has(action.who) || !s.evidence.suspects.includes(action.who) || s.dead.has(action.who) || !ofAge(s, action.who)) return done("(diese Person kannst du nicht anklagen)");
     const v = hold(s, action.who, action.church);
-    // Der Kreisrichter braucht zwei Tage. So lange sitzt der Angeklagte in der Wartehalle fest; nur wer ohnehin gerade packt, ist schneller.
+    // Der Kreisrichter braucht zwei Tage. So lange sitzt der Angeklagte in der Wartehalle fest.
     if (v.court === "kreisrichter") {
       // Bis dahin hat das Dorf seinen Namen: kein Mob, kein Rivale. Und der Täter bleibt: Er sitzt fest, oder es trifft den Falschen, und er fühlt sich sicher.
       s.charged = true;
-      if (!v.right || s.deadline > s.t + PACKED) s.deadline = Infinity;
+      s.deadline = Infinity;
       advance(s, s.t + 2 * 24 * 60, effects);
       const ended = s.ended as CaseEnd | null;
       if (ended !== null) return done(`Du schickst nach dem Kreisrichter und wartest zwei Tage. ${ended.text}`, action.who);
@@ -1327,7 +1361,9 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     advance(s, nextHour(s.t, 22), effects);
     return done("Du bleibst wach, bis im Dorf die letzten Lampen ausgehen.");
   }
-  advance(s, nextHour(s.t, 6), effects);
+  const morning = nextHour(s.t, 6);
+  advance(s, morning, effects, true);
+  if (s.ended === null && s.t < morning) return done("Du willst schlafen gehen, aber vor der Tür reden sie. Du bleibst noch auf.");
   if (s.ended === null) s.awakeSince = s.t;
   return done("Du schläfst. Hagsend nicht.");
 }

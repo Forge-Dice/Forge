@@ -5,7 +5,7 @@ import { hagsend } from "../src/village/hagsend.ts";
 import { carryOut, COURT_AGE, FRESH_CARRY, ofAge, startInvestigation, step, type InvestigationState } from "../src/village/investigation.ts";
 import { confirmOf, HOME, nightOf } from "../src/village/nacht.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
-import { courtOf, hold } from "../src/village/trial.ts";
+import { caseAgainst, courtInfo, courtOf, hold, weigher } from "../src/village/trial.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
 
 // Blinder Durchgang 2026-12-22: was einem Spieler über einen ganzen Run hinweg unfair oder falsch vorkam.
@@ -32,13 +32,36 @@ describe("Warten auf den Kreisrichter", () => {
     }
   });
 
-  it("lässt nur den entkommen, der schon gepackt hat", () => {
-    const c = railway.find((x) => x.before.villagers.find((v) => v.id === leadOf(x))!.temperament !== "hard")!;
+  it("hält auch den fest, der in dieser Nacht fahren wollte", () => {
+    const c = railway[0]!;
     const s = startInvestigation(c.before, c.cast, bank);
     s.known.add(leadOf(c));
     s.deadline = s.t + 6 * 60;
     step(s, { kind: "accuse", who: leadOf(c), church: false });
-    expect(s.ended?.kind).toBe("fled");
+    expect(s.ended?.kind).toBe("verdict");
+  });
+});
+
+describe("Flucht", () => {
+  it("nur nachts, zur Abfahrtszeit, und am Abend davor fällt es auf", () => {
+    const zeiten = new Set<number>();
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank, { moonAge: c.index % 2 === 0 ? 28 : 10 });
+      const said: string[] = [];
+      for (let i = 0; i < 20 && s.ended === null; i++) {
+        const known = s.leaving;
+        said.push(...step(s, { kind: "wait", until: "sleep" }).effects);
+        // Wer schlafen will und davon hört, steht am selben Abend noch einmal vor der Wahl.
+        if (s.leaving && !known) expect(s.ended).toBeNull();
+      }
+      const end = s.ended as InvestigationState["ended"];
+      if (end?.kind !== "fled") continue;
+      expect(said.join(" ")).toContain("dann heute noch");
+      zeiten.add(end.t % 1440);
+      expect(end.t).toBeGreaterThan(30 * 60);
+    }
+    expect([...zeiten].every((t) => [14, 60, 240].includes(t))).toBe(true);
+    expect(zeiten.size).toBeGreaterThan(1);
   });
 });
 
@@ -83,6 +106,33 @@ describe("Kinder", () => {
   });
 });
 
+describe("Vor der Anklage", () => {
+  it("sagt, wie stark die Beweise sind, und das Gericht wiegt sie genauso", () => {
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      for (const id of s.evidence.suspects.filter((x) => ofAge(s, x))) {
+        expect(caseAgainst(s, id, false).level).toBe("low");
+        // Ein Geständnis ist vor jedem Gericht stark, und niemand erfährt vorher, ob jemand schuldig ist.
+        s.verhoer.confessed.add(id);
+        expect(caseAgainst(s, id, false).level).toBe("high");
+        expect(hold(s, id, false).level).toBe("high");
+        s.verhoer.confessed.delete(id);
+      }
+    }
+  });
+
+  it("niemand sitzt über sich selbst zu Gericht", () => {
+    const s = startInvestigation(cases[0]!.before, cases[0]!.cast, bank);
+    const miller = s.village.villagers.find((v) => v.trade === "Müller")!;
+    const priest = s.village.villagers.find((v) => v.trade === "Pfarrer")!;
+    expect(weigher(s, miller.id)).toBeUndefined();
+    expect(courtInfo(s, "waage", miller.id).name).toContain("Ohne Hamish Crowle");
+    expect(courtInfo(s, "kirche", priest.id).name).toContain("ohne den Pfarrer");
+    s.dead.add(miller.id);
+    expect(weigher(s, priest.id)).toBeUndefined();
+  });
+});
+
 describe("Folgen eines Urteils", () => {
   it("nach einem richtigen rächt sich höchstens einer, nach einem falschen höchstens drei", () => {
     for (const c of cases) {
@@ -111,6 +161,16 @@ describe("Folgen eines Urteils", () => {
       }
     }
     expect(mended).toBeGreaterThan(0);
+  });
+
+  it("in der Kirche statt vor dem eigenen Gericht anklagen kostet Ruf", () => {
+    const c = cases.find((x) => courtOf(x.before.villagers.find((v) => v.id === leadOf(x))!) !== "kirche")!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    s.known.add(leadOf(c));
+    s.verhoer.confessed.add(leadOf(c));
+    step(s, { kind: "accuse", who: leadOf(c), church: true });
+    expect(s.ended?.verdict?.convicted).toBe(true);
+    expect(carryOut(s).standing).toBe(-1);
   });
 
   it("wer sich gerächt hat, zieht in der Neumondnacht nicht mit", () => {

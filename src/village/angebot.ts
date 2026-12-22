@@ -5,7 +5,7 @@ import { aboutTargets, canFarewell, canReply, QUESTIONS, nightBoard, remarkOptio
 import { allTraces, explainedBy, ofAge, power, priceFor, type Action, type Entry, type InvestigationState, type Reading } from "./investigation.ts";
 import { GIFTS } from "./purse.ts";
 import type { Villager } from "./register.ts";
-import { courtOf, type Court } from "./trial.ts";
+import { caseAgainst, courtInfo, courtOf } from "./trial.ts";
 import type { Occasion } from "./voice/blocks.ts";
 
 // Angebot: was der Spieler gerade tun und sehen kann, als Daten ohne Darstellung. Fall-Tester
@@ -186,11 +186,14 @@ export const TOO_YOUNG = "Unter vierzehn stellt in Hagsend niemand vor ein Geric
 export const tooYoung = (s: InvestigationState, id: string): boolean => s.ended === null && !s.dead.has(id) && s.evidence.suspects.includes(id) && !ofAge(s, id);
 
 /** Accusing someone: before the court of their own faction, or in the church on demand. Null: not possible. */
-export function accuseView(s: InvestigationState, id: string): { readonly court: Court; readonly offers: readonly Offer[] } | null {
+export function accuseView(s: InvestigationState, id: string): { readonly name: string; readonly counts: string; /** How strong the evidence is right now. */ readonly proof: string; readonly offers: readonly Offer[] } | null {
   if (s.ended !== null || s.dead.has(id) || !s.evidence.suspects.includes(id) || !ofAge(s, id)) return null;
   const court = courtOf(personOf(s, id)!);
+  const { name, counts } = courtInfo(s, court, id);
   return {
-    court,
+    name,
+    counts,
+    proof: caseAgainst(s, id, false).text,
     offers: [
       { action: { kind: "accuse", who: id, church: false }, label: "Anklagen" },
       ...(court !== "kirche" ? [{ action: { kind: "accuse", who: id, church: true }, label: "In der Kirche anklagen (kostet Ruf)" } as const] : []),

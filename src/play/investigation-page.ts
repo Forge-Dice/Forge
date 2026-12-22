@@ -5,7 +5,7 @@ import { REPLY_DE } from "../village/interrogation.ts";
 import { investigatorLines } from "../village/ermittler.ts";
 import { allTraces, carryOut, DIGEST_AT, exhausted, formulasHere, placeOpen, power, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import { escape, layout } from "./web-page.ts";
-import { COURT_DE } from "../village/trial.ts";
+import { courtInfo } from "../village/trial.ts";
 import { GIFTS } from "../village/purse.ts";
 import { NO_META, PATHS, runMetaQuery, type RunMeta } from "../village/paths.ts";
 import { caseRecord, recordScript } from "../village/meta.ts";
@@ -41,6 +41,9 @@ const STYLE = `
 .ermittlung .col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .ermittlung .col > h2{margin:0;color:var(--paper);font:700 22px var(--display);font-variant:small-caps;letter-spacing:.12em;text-align:center}
 .ermittlung .acts{gap:6px}
+.ermittlung .card .ghost,.ermittlung .card .ghost:hover{color:var(--ink-soft);border-color:rgba(70,48,28,.4)}
+.ermittlung .card .ghost:hover{color:var(--ink);background:rgba(0,0,0,.05)}
+.ermittlung .card .meta a:not(.button){color:inherit}
 .ermittlung .acts .button{padding:5px 11px;font-size:13.5px;min-height:0;line-height:1.3}
 .ermittlung .trace.explained{opacity:.62}
 .ermittlung .col-lage .card,.ermittlung .col-akte .card{padding:16px 18px}
@@ -189,7 +192,7 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
     // Warum er es war, erfährt nur, wer den Täter selbst vor Gericht gebracht hat (nicht nur einen Helfer).
     const lead = s.cast.participants.some((p) => p.id === v.accused && p.culpritRole === "direct_actor");
     const why = v.right && lead ? `<p><b>Der Grund:</b> ${escape(s.cast.motive.reason)}</p>` : "";
-    return `${why}<p>${escape(COURT_DE[v.court].counts)}</p><p>Vorgelegt (Beweiskraft ${v.weight}, ${lvl}):</p><ul>${v.exhibits.map((e) => `<li>${escape(e.what)} (${e.weight}${e.counted ? "" : ", zählt hier nicht"})</li>`).join("")}</ul>${v.consequences.length > 0 ? `<p>Folgen:</p><ul>${v.consequences.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}`;
+    return `${why}<p>${escape(courtInfo(s, v.court, v.accused).counts)}</p><p>Vorgelegt (Beweiskraft ${v.weight}, ${lvl}):</p><ul>${v.exhibits.map((e) => `<li>${escape(e.what)} (${e.weight}${e.counted ? "" : ", zählt hier nicht"})</li>`).join("")}</ul>${v.consequences.length > 0 ? `<p>Folgen:</p><ul>${v.consequences.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}`;
   };
 
   // Die Formeln kommen: ab dem dritten Fall einen ersten Trank brauen und einen Pfad betreten.
@@ -220,6 +223,7 @@ ${(() => {
 ${s.ended !== null ? `<p><b>${escape(s.ended.text)}</b></p>${verdictBlock()}${nextCaseLink()}${s.night !== null ? `<p><button type="button" class="button" onclick="document.getElementById('neumond').scrollIntoView({block:'start'})">${s.finale === null ? "Zur Neumondnacht" : "Zum Ende des Runs"}</button></p>` : ""}` : ""}
 <p>Börse: <b>${s.purse} Schilling</b>${s.debt > 0 ? ` · Schulden beim Kreisrichter: ${s.debt}` : ""}${[...s.bag].filter(([, n]) => n > 0).length > 0 ? ` · In der Tasche: ${escape([...s.bag].filter(([, n]) => n > 0).map(([g, n]) => `${n}× ${GIFTS.find((x) => x.id === g)?.name ?? g}`).join(", "))}` : ""}</p>
 ${s.bribe !== null && s.ended === null ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="acts">${btn({ kind: "bribe", accept: true }, "Annehmen (der Fall ist dann vorbei)", false)}${btn({ kind: "bribe", accept: false }, "Verbrennen")}</div>` : ""}
+${s.leaving && s.ended === null ? "<p><b>Heute Nacht reist jemand ab.</b> Danach ist der Fall verloren.</p>" : ""}
 ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><div class="acts">${GIFTS.map((g) => btn({ kind: "buy", gift: g.id }, `${g.name} (${g.price})`)).join("")}</div>` : ""}
 ${s.ended !== null ? "" : `<div class="acts">${btn({ kind: "scout" }, "Im Dorf herumfragen (1 Std.)")}${phaseOf(s.t) !== "evening" ? btn({ kind: "wait", until: "evening" }, "Warten bis Abend") : ""}${phaseOf(s.t) !== "night" && s.evidence.places.some((p) => p.id === "totennacht" && placeOpen(s, p) !== "vorbei") ? btn({ kind: "wait", until: "night" }, "Wach bleiben bis 22 Uhr") : ""}${btn({ kind: "wait", until: "sleep" }, "Schlafen bis 6 Uhr")}${s.reopened === null ? btn({ kind: "drop" }, "Niemanden anklagen") : ""}</div>`}
 <details class="help"><summary class="muted">Wie die Zeit läuft</summary><p class="muted">Jede Handlung kostet Zeit: Frage 30 Min. (nach der Nacht nur 15), Druck 45, Suchen 45 bis 120, Spur erklären lassen 60. Nichts wird als wichtig markiert, und keine Spur zeigt auf nur eine Person. Proben (Durchschauen, Einschüchtern, Überreden) würfeln nicht: Sie gelingen, wenn die Lage genug hergibt.</p></details></section>`;
@@ -255,7 +259,7 @@ ${s.ended !== null ? "" : `<div class="acts">${btn({ kind: "scout" }, "Im Dorf h
   const accuseActs = (id: string) => {
     const a = accuseView(s, id);
     if (tooYoung(s, id)) return `<p class="meta">${TOO_YOUNG}</p>`;
-    return a === null ? "" : `<p class="meta"><b>Gericht:</b> ${escape(COURT_DE[a.court].name)}. ${escape(COURT_DE[a.court].counts)}</p><div class="acts">${offers(a.offers)}</div>`;
+    return a === null ? "" : `<p class="meta"><b>Gericht:</b> ${escape(a.name)}. ${escape(a.counts)}</p><p class="meta"><b>${escape(a.proof)}</b></p><div class="acts">${offers(a.offers)}</div>`;
   };
 
   // Notizbuch: Personen. Wer gerade im Gespräch ist, bekommt die ganze Breite, das Gespräch als
