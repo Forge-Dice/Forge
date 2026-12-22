@@ -8,6 +8,7 @@ import { at, moonOn, phaseOf, runCalendar } from "../src/village/clock.ts";
 import { judge } from "../src/village/checks.ts";
 import { allTraces, carryOut, FRESH_CARRY, decodeInvestigation, encodeInvestigation, placeOpen, replayInvestigation, startInvestigation, step, type Action } from "../src/village/investigation.ts";
 import { closeness } from "../src/village/reaction.ts";
+import { hold } from "../src/village/trial.ts";
 import { createWebHandler } from "../src/play/web.ts";
 
 const bank = defaultBank();
@@ -544,6 +545,56 @@ describe("Neue Leute finden (Überarbeitung 2026-12-18)", () => {
       checked++;
     }
     expect(checked).toBeGreaterThan(0);
+  });
+});
+
+describe("Befunde aus dem blinden Durchgang", () => {
+  it("vor Gericht zählt die zweite Meinung, wenn der erste Fachmann den Täter verschweigt", () => {
+    let checked = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      const culprit = lead(c);
+      const t = s.evidence.traces.find((x) => x.source.kind === "crime" && x.readBy.length > 0 && x.pointsTo.length >= 2);
+      if (t === undefined) continue;
+      s.found.set(t.id, s.t);
+      s.readings.set(t.id, { reader: "villager:a", text: "", names: t.pointsTo.filter((x) => x !== culprit), lied: true });
+      const against = () => hold(s, culprit, false).exhibits.find((x) => x.what.includes(t.text));
+      expect(against()?.weight ?? 0).toBeLessThanOrEqual(0);
+      s.secondOpinions.set(t.id, [{ reader: "villager:b", text: "", names: [...t.pointsTo], lied: false }]);
+      expect(against()?.weight).toBeGreaterThan(0);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it("das Opfer rächt den Verurteilten nicht", () => {
+    let related = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      const culprit = lead(c);
+      s.verhoer.confessed.add(culprit);
+      const victims = c.cast.participants.filter((p) => p.role === "victim").map((p) => p.id as string);
+      const v = hold(s, culprit, false);
+      if (v.convicted && c.before.villagers.some((x) => victims.includes(x.id) && x.bonds.some((b) => b.to === culprit && b.kind === "family" && b.strength >= 3))) related++;
+      for (const id of victims) expect(v.avengers).not.toContain(id);
+    }
+    expect(related).toBeGreaterThan(0);
+  });
+
+  it("wer gerade im Gespräch ist, wird nicht tot aufgefunden", () => {
+    let struck = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      if (c.before.villagers.find((v) => v.id === lead(c))!.temperament !== "hard") continue;
+      const who = c.cast.participants.find((p) => p.role === "involved" && s.verhoer.reactions.has(p.id))!.id;
+      s.known.add(who);
+      step(s, { kind: "ask", who, occasion: "greeting" });
+      s.deadline = s.t + 10;
+      step(s, { kind: "ask", who, occasion: "whereabouts" });
+      expect(s.dead.has(who)).toBe(false);
+      if (s.struckAgain) struck++;
+    }
+    expect(struck).toBeGreaterThan(0);
   });
 });
 
