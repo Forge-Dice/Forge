@@ -1210,7 +1210,9 @@ function farewellBack(s: InterrogationState, who: string, lines: NonNullable<Ret
   // Mit wem Brack schon geredet hat, zu dem schickt man ihn nicht mehr hin: kein „Wenn du zu Unity gehst …“,
   // wenn Unity die Erste war (Seed 3080).
   const met = accused !== undefined && s.log.some((e) => e.who === accused);
-  if (accused !== undefined) return say(met ? lines.nachVerdacht?.filter((x) => !GO_THERE.test(x)) : lines.nachVerdacht, callIn(s, v, person(s, accused)));
+  // Hat Brack den Namen schon vorgehalten und war nichts dran, kein „Tilly. Merk dir den Namen.“ zum Abschied (Seed 4109, Fall 5).
+  const cleared = accused !== undefined && s.log.some((e) => e.who === accused && e.action.kind === "press" && e.effects.some((f) => f.includes("Druckmittel war falsch")));
+  if (accused !== undefined && !cleared) return say(met ? lines.nachVerdacht?.filter((x) => !GO_THERE.test(x)) : lines.nachVerdacht, callIn(s, v, person(s, accused)));
   const dodges = mine.filter((e) => e.answer !== undefined && ["evade", "refuse", "feign", "deflect"].includes(e.answer.stance ?? "")).length;
   // „Du hast deine Antworten. Mehr gibt’s nicht.“ ist trotzig: das sagt keiner, der Angst hat oder trauert (Seed 3085, Fanny als Opfer).
   const feeling = s.reactions.get(who)?.feeling;
