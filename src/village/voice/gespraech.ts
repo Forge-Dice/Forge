@@ -3,7 +3,7 @@ import type { Cast } from "../casting.ts";
 import type { Bank } from "./blocks.ts";
 import { aboutTargets, canReply, remarkOptions, secretOut, type Action as VerhoerAction } from "../interrogation.ts";
 import { OPEN_TONES } from "../ermittler.ts";
-import { startInvestigation, step, type Action, type Entry, type InvestigationState } from "../investigation.ts";
+import { carryOut, startInvestigation, step, type Action, type Carry, type Entry, type InvestigationState } from "../investigation.ts";
 
 // Gesprächs-Mitschrift: spielt einen Fall so, wie ein Mensch redet (Ton wählen, fragen, auf Ausweichen
 // nachhaken, Gegenfragen beantworten, ab und zu auf den Ton eingehen, Druckmittel vorhalten), und schreibt
@@ -13,7 +13,7 @@ import { startInvestigation, step, type Action, type Entry, type InvestigationSt
 export type Line = { readonly speaker: string; readonly text: string; readonly kind: "ermittler" | "person" | "notiz" };
 export type Talk = { readonly who: string; readonly name: string; readonly trade?: string; readonly role: string; readonly feeling: string; readonly lines: Line[] };
 /** How often each kind of move happened, so a reader can pick varied transcripts. */
-export type Transcript = { readonly talks: Talk[]; readonly end: string; readonly moves: Record<string, number> };
+export type Transcript = { readonly talks: Talk[]; readonly end: string; readonly moves: Record<string, number>; /** What this case hands on to the next one of the run. */ readonly carry: Carry; /** Notes from earlier cases shown at the start (grudges, the dead, a judge's letter). */ readonly carried: readonly string[] };
 
 const INVESTIGATOR = "Brack";
 
@@ -29,8 +29,8 @@ function rngFrom(seed: number): () => number {
 }
 
 /** Plays one case like a talking player and returns every conversation as lines. */
-export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: number, opts: { maxTalks?: number } = {}): Transcript {
-  const s = startInvestigation(village, cast, bank);
+export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: number, opts: { maxTalks?: number; carry?: Carry } = {}): Transcript {
+  const s = startInvestigation(village, cast, bank, opts.carry !== undefined ? { carry: opts.carry } : {});
   const rng = rngFrom(seed * 7919 + 13);
   const pick = <T>(xs: readonly T[]): T => xs[Math.floor(rng() * xs.length)]!;
   const name = (id: string) => village.villagers.find((v) => v.id === id)?.name ?? id;
@@ -123,7 +123,7 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
   }
   const keys = s.verhoer.log.filter((e) => e.action.kind === "ask").map((e) => JSON.stringify(e.action));
   moves.nachhaken = keys.length - new Set(keys).size;
-  return { talks, end: s.ended?.text ?? "", moves };
+  return { talks, end: s.ended?.text ?? "", moves, carry: carryOut(s), carried: [...s.carried] };
 }
 
 const ROLE: Readonly<Record<string, string>> = { victim: "Opfer", culprit: "Täter", involved: "beteiligt" };

@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { hagsend } from "../hagsend.ts";
 import { generateRun } from "../run.ts";
+import { FRESH_CARRY, type Carry } from "../investigation.ts";
 import { defaultBank } from "./bank-files.ts";
 import { talkMarkdown, transcribe } from "./gespraech.ts";
 
@@ -9,6 +10,7 @@ import { talkMarkdown, transcribe } from "./gespraech.ts";
 //   npm run probe:gespraech -- [seeds, default 1-5] [Ordner, default gespraeche] [Fall 1-5, default 1]
 //   npm run probe:gespraech -- 1-20 gespraeche 1
 // A fourth argument "alles" keeps every note (patience, notebook, leverage); default is the reading version.
+// Fall "lauf" plays every case of the run in order (what one case leaves behind reaches the next) into one file per seed.
 
 const [range = "1-5", dir = "gespraeche", which = "1", notes = "lesen"] = process.argv.slice(2);
 const [from, to] = range.split("-").map(Number) as [number, number];
@@ -18,6 +20,20 @@ mkdirSync(dir, { recursive: true });
 let files = 0;
 for (let seed = from; seed <= (to ?? from); seed++) {
   const run = generateRun(village, seed, { bank });
+  if (which === "lauf") {
+    let carry: Carry = FRESH_CARRY;
+    const parts = [`# Seed ${seed}, ganzer Lauf (${run.cases.length} Fälle)`, "", `Nachspielen: \`npm run probe:gespraech -- ${seed}-${seed} <Ordner> lauf\``, ""];
+    for (const c of run.cases) {
+      const victim = c.cast.participants.find((p) => p.role === "victim")?.id;
+      const t = transcribe(c.before, c.cast, bank, seed * 10 + c.index, { carry });
+      // Die Mitschrift klagt niemanden an: ohne Urteil sänke der Ruf jeden Fall, und spätere Fälle wären nach zwei Fragen vorbei.
+      carry = { ...t.carry, standing: 0 };
+      parts.push(`## Fall ${c.index}: ${village.villagers.find((v) => v.id === victim)?.name ?? "?"}`, "", ...t.carried.map((x) => `> _${x}_`), ...(t.carried.length > 0 ? [""] : []), ...t.talks.map((x) => talkMarkdown(x, notes === "alles")));
+    }
+    writeFileSync(`${dir}/seed-${seed}-lauf.md`, parts.join("\n"));
+    files++;
+    continue;
+  }
   const c = run.cases.find((x) => x.index === Number(which)) ?? run.cases[0]!;
   const victim = c.cast.participants.find((p) => p.role === "victim")?.id;
   const vname = village.villagers.find((v) => v.id === victim)?.name ?? "?";

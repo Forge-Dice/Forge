@@ -100,7 +100,7 @@
     {
       "who": "villager:thomasin-bettany",
       "why": "Thomasin lässt die Frauen auch dann unter Dach, wenn Dinah ihnen noch keine Decke besorgen konnte.",
-      "said": "Mit {Name} hat das nichts zu tun. Grauer, wir beide stellen uns vor ihre Tür, ja?"
+      "said": "Für {Name} steh ich ein. Wenn einer mit der Wache kommt, stell ich mich mit meinem Esel vor ihre Tür."
     }
   ],
   "bonds": [
@@ -109,24 +109,24 @@
       "kind": "loyalty",
       "strength": 5,
       "note": "Findet das Versteck am Torfschuppen im Dunkeln. Thomasin stellt ihr die sauberen Bezüge immer nach ganz unten.",
-      "said": "Bei {Name} find ich die frischen Bezüge im Dunkeln, ganz unten am Torfschuppen. Ein bisschen in die Knie, Grauer, dann hab ich sie.",
-      "mourn": "{Name} hat die sauberen Bezüge immer ganz unten für mich hingestellt. Ich bin im Dunkeln gleich hingelangt, bis an die nackte Wand vom Schuppen."
+      "said": "{Name} legt mir frische Bettbezüge unten an den Torfschuppen, wo ich sie auch im Dunkeln find. Das erspart meinem Esel den langen Weg durchs Dorf.",
+      "mourn": "{Name} hat mir die frischen Bettbezüge immer am Torfschuppen hingelegt. Heut hab ich im Dunkeln hingelangt, bis an die nackte Wand."
     },
     {
       "to": "villager:constance-chislett",
       "kind": "family",
       "strength": 4,
       "note": "Von der Mutter hat sie das Geheimnis der hohen Eisen. Ihr eigener Esel ist schon viermal für lahm erklärt worden.",
-      "said": "Die hohen Eisen kenn ich von Mutter, von {Name}. Viermal haben sie meinen Esel schon für lahm erklärt, dabei gehen wir zwei doch so schön, nicht wahr, Grauer?",
-      "mourn": "Mutter {Name} hat mir gezeigt, wie hoch ein Eisen sein muss, damit der Esel lahmt. Gemach, Grauer, wir gehen das Stück bis zu ihr jetzt ganz langsam."
+      "said": "Mutter {Name} hat mir gezeigt, wie man einem Esel zu hohe Eisen anlegt. Viermal haben sie dich schon für lahm gehalten, mein Grauer.",
+      "mourn": "Mutter {Name} hat mir gezeigt, wie hoch ein Eisen sein muss, damit der Esel lahmt. Gemach, Grauer, bis zu ihr gehen wir ganz langsam."
     },
     {
       "to": "villager:francis-chislett",
       "kind": "family",
       "strength": 3,
       "note": "Früher hielt der Vater jedes Mal an, wenn ein Kissen vom Karren fiel. Jetzt wirft sie ihm welche runter.",
-      "said": "Fiel ein Kissen vom Karren, hielt Vater {Name} immer an. Ich helf jetzt manchmal nach, nur so ein kleiner Schubs.",
-      "mourn": "{Name} hielt den Wagen für jedes Kissen an, das ich runterwarf. Was mach ich denn jetzt mit meinen vollen Armen, wenn mein Vater nirgends mehr hält?"
+      "said": "Vater {Name} hält für jedes Kissen an, das vom Karren fällt. Ich helf manchmal nach, nur so ein kleiner Schubs.",
+      "mourn": "Vater {Name} hielt den Wagen für jedes Kissen an, das ich runterwarf. Was mach ich denn jetzt mit den vollen Armen, wenn er nirgends mehr hält?"
     },
     {
       "to": "villager:bernard-chislett",
@@ -134,14 +134,14 @@
       "strength": 4,
       "note": "Bürstet dem Bruder nach der Schur die Ärmel über einer Schüssel aus. Keins seiner Haare soll verloren gehen.",
       "said": "Meinem Bruder {Name} bürst ich nach der Schur die Ärmel über einer Schüssel aus, kein Haar darf fehlen.",
-      "mourn": "{Name} hat mir immer die Ärmel hingehalten, wenn ich nach der Schur mit der Bürste kam. Ach, ein Haar von meinem Bruder wird doch noch in der Schüssel sein."
+      "mourn": "Mein Bruder {Name} hat mir nach der Pferdeschur die Ärmel zum Abbürsten hingehalten. Ein Haar von ihm wird doch noch in der Bürste sein."
     },
     {
       "to": "villager:alfie-chislett",
       "kind": "family",
       "strength": 4,
       "note": "Zeigt dem kleinen Bruder, wo die Kaulquappen bis Mai bleiben. Er verrät dafür den Weg zum Moor nicht.",
-      "said": "Mein kleiner Bruder {Name} kennt meine Wege, bis zu den Kaulquappen hab ich sie ihm selber gezeigt. Gemach, Grauer, den Rest verrät er schon nicht.",
+      "said": "Meinem kleinen Bruder {Name} zeig ich, wo sich die Kaulquappen verstecken. Dafür verrät er keinem, welchen Weg wir durchs Moor nehmen.",
       "mourn": "Kein Wort hat mein kleiner Bruder {Name} über unsern Weg zum Moor verraten. Seine Kaulquappen haben schon Beinchen, wem sag ich das denn jetzt?"
     }
   ],

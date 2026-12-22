@@ -58,6 +58,25 @@ const LinesSchema = z.strictObject({
   geheimnisBekannt: lines.optional(),
   /** A hint the person adds to an honest opinion when they know a secret of that person ({Name}), so the leverage is heard. */
   andeutung: lines.optional(),
+  /**
+   * Meeting someone again in a later case of the run. Brack: a lead (`bekannt`, `bezug` with {Opfer} of the
+   * earlier case, `zu` when they shut him out, `vorgehalten` when he pressed them, `opfer` when they were the
+   * victim) and a sentence in his tone instead of introducing himself again. `antwort`: the person's reaction
+   * by how the tone lands, `zu` after a talk that ended with a shut door or with a grudge.
+   */
+  wiedersehen: z
+    .strictObject({
+      bekannt: lines,
+      bezug: lines,
+      zu: lines,
+      vorgehalten: lines,
+      opfer: lines,
+      /** Met before, and now the victim of this case. */
+      jetztOpfer: lines.optional(),
+      einstiege: byTone,
+      antwort: z.strictObject({ gut: lines, egal: lines, schlecht: lines, zu: lines }),
+    })
+    .optional(),
   gegenfrageZu: z.partialRecord(z.enum(["whereabouts", "about_victim", "about_person", "own_secret"]), z.strictObject({ ehrlich: lines, selbst: lines.optional() })).optional(),
   druck: lines,
   /**

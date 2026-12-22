@@ -492,7 +492,10 @@ describe("Wer einen Namen gesagt hat, kennt die Person (Gesprächsnotiz, Widersp
         const e = act(s, { kind: "ask", who, occasion: "whereabouts" });
         const a = e.answer;
         if (a === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts?.Ort === undefined) continue;
-        expect(e.text.toLowerCase()).toContain(a.facts.Ort.toLowerCase());
+        // „bei Lionel Harbottle“ darf beim zweiten Nennen „bei Lionel“ heißen (Name schon gesagt).
+        const ort = a.facts.Ort.toLowerCase();
+        const short = ort.startsWith("bei ") ? `bei ${ort.split(" ")[1]}` : ort;
+        expect(e.text.toLowerCase(), `${a.blockId}: ${e.text}`).toContain(short);
         checked++;
       }
     }

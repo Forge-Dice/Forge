@@ -431,7 +431,11 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     const shown = isCulprit && a.stance !== null && rng() < 0.15 ? realFeeling : feeling;
     // Lügen bleiben stabil: die Standardlüge wird wörtlich wiederholt.
     if (a.occasion === "own_secret" && a.stance === "lie") {
-      answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text: lieAnswer(v, rng), truthful: false });
+      // Wem die Person die Lüge schon in einem früheren Fall erzählt hat, dem erzählt sie sie mit dem anderen Anfang.
+      const first = lieAnswer(v, rng);
+      const other = lieOpeners(v.standingLie.answers ?? []).find((x) => x !== first && !ctx.used.has(`luege|${v.id}|${x}`));
+      const text = ctx.used.has(`luege|${v.id}|${first}`) && other !== undefined ? other : first;
+      answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text, truthful: false });
       continue;
     }
     // Eine Begrüßung, die das Opfer bloß mit „sie“ oder „ihn“ meint („Hast du sie jetzt oder nicht?“, „Er schwebt wohl
