@@ -991,7 +991,10 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   // Hat der Erste schon zur Verletzung etwas gesagt, hat der Nächste vom Gerede gehört.
   if (s.gossip !== undefined && talk !== undefined && lead !== seenHurt && !s.saidLines.has("gerede|gehoert") && m === undefined && tie === undefined && grief === undefined && r.feeling !== "madness" && s.gossip !== who) {
     s.saidLines.add("gerede|gehoert");
-    lead = inVoice(pickLine(talk, rng, s.saidLines, namesTrade(v)).replaceAll("{Name}", callIn(s, v, person(s, s.gossip))), v, s.ctx.investigatorSurname ?? "Brack", false);
+    // Der Rächer ist meist nicht im Fall; „Jopling erzählt’s jedem“ ließ offen, welche der vier Joplings (Seed 3401).
+    const g = person(s, s.gossip);
+    const kin = s.village.villagers.some((x) => x.id !== g.id && x.name.split(/\s+/).at(-1) === g.name.split(/\s+/).at(-1));
+    lead = inVoice(pickLine(talk, rng, s.saidLines, namesTrade(v)).replaceAll("{Name}", kin ? g.name : callIn(s, v, g)), v, s.ctx.investigatorSurname ?? "Brack", false);
   }
   const left = s.patience.get(who) ?? 0;
   if (outcome === "gut") {
@@ -1496,6 +1499,10 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
     const earlier = s.leverage.find((l) => l.kind === "accusation" && l.against === a.about!.suspect && l.from !== who);
     // Ab dem Dritten mit demselben Namen nicht „Das ist schon das zweite Mal heute.“: beide vorher nennen.
     const named = [...new Set(s.leverage.filter((l) => l.kind === "accusation" && l.against === a.about!.suspect && l.from !== who).map((l) => l.from))];
+    // War der Name schon vorgehalten und falsch, sagt Brack nicht „Da seid ihr euch ja einig“ (Seed 3401, Fall 3).
+    const refuted = s.leverage.find((l) => l.kind === "accusation" && l.against === a.about!.suspect && l.from !== who && s.log.some((e) => e.action.kind === "press" && e.action.leverage === l.id && e.effects.some((f) => f.includes("Druckmittel war falsch"))));
+    if (refuted !== undefined && b.verdachtWiderlegt !== undefined)
+      return tidy(pickLine(b.verdachtWiderlegt, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Zeuge}", person(s, refuted.from).name));
     if (named.length >= 2 && b.verdachtMehrmals !== undefined && rng() < 0.75)
       return tidy(pickLine(b.verdachtMehrmals, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Namen}", named.slice(-2).map((x) => person(s, x).name).join(" und ")));
     if (earlier !== undefined && rng() < 0.75)
