@@ -164,10 +164,18 @@ export function mournedTie(s: InterrogationState, who: string): string | undefin
 }
 
 /** Brack's greeting and remark lines said in this case, to carry into the next (only whole pool lines). */
+/** The goodbyes people say back („Gut. Ich mach dann mal weiter.“, „Merk dir den Namen.“): not the same twice in a run. */
+function farewellPools(all: ReturnType<typeof investigatorLines>): string[] {
+  const a = all.abschied;
+  if (a === undefined) return [];
+  return [...Object.values(a.antwort ?? {}).flat(), ...(a.knapp ?? []), ...(a.nachVerdacht ?? []), ...(a.nachAusweichen ?? []), ...(a.nachFalschemVorhalt ?? [])];
+}
+
 export function brackLines(s: InterrogationState): string[] {
   const all = investigatorLines();
-  // Auch die Ortsfarben („Hab noch Strümpfe gestopft, bis die Kerze aus war.“): sonst sagten sie im selben Lauf drei Leute.
-  const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze), ...Object.values(all.farbe?.ort ?? {}).flat()]);
+  // Auch die Ortsfarben („Hab noch Strümpfe gestopft, bis die Kerze aus war.“) und die Farben zu Verdacht und Meinung
+  // („Frag mich nicht warum. Mein Bauch sagt’s.“): sonst sagten sie im selben Lauf drei Leute.
+  const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze), ...Object.values(all.farbe?.ort ?? {}).flat(), ...Object.values(all.farbe?.verdacht ?? {}).flat(), ...Object.values(all.farbe?.meinung ?? {}).flat(), ...farewellPools(all)]);
   // Die Hinweissätze („Red mal mit … Da erfährst du vielleicht mehr als bei mir.“) auch: als eigene Schlüssel für den Lauf.
   return [...s.saidLines].flatMap((x) => (pools.has(x) ? [x] : /^(erwaehnung|abschied)\|\d+$/.test(x) ? [`lauf:${x}`] : []));
 }
