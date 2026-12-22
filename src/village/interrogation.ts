@@ -114,6 +114,10 @@ export type InterrogationState = {
   gossip: string | undefined;
   /** Victims killed in earlier cases of the run. */
   readonly mourned: readonly string[];
+  /** Found dead during this case (the culprit struck again; set by the investigation). Nobody is asked about them as if alive. */
+  readonly slain: Set<string>;
+  /** Who found the victim or reported them missing, as the report says (set by the investigation). */
+  finder: string | undefined;
   /** Not the first case of the run: Brack is no longer new in Hagsend. */
   readonly laterCase: boolean;
   /** Who first sent the investigator to this person in this case (a mention: „Red mal mit X“). */
@@ -149,7 +153,7 @@ function callIn(s: InterrogationState, v: Villager, other: Villager): string {
 /** Someone this person was close to (family, love, loyalty) who was killed in an earlier case of the run. */
 export function mournedTie(s: InterrogationState, who: string): string | undefined {
   const v = person(s, who);
-  for (const id of [...s.mourned].reverse()) {
+  for (const id of [...s.mourned, ...s.slain].reverse()) {
     if (id === who || !v.bonds.some((b) => b.to === id && (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3)) continue;
     const other = s.village.villagers.find((x) => x.id === id);
     if (other !== undefined) return id;
@@ -215,6 +219,8 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     // Auch wer gerade im Fall einen Angehörigen verloren hat, bekommt Bracks Beileid: Seth Sherratt wurde nach dem Tod
     // seines Vaters mit einem Witz über den Pfarrer begrüßt (Seed 3304, Fall 4).
     mourned: [...(opts.mourned ?? []), ...(victimAlive(cast) || cast.target !== null ? [] : cast.participants.filter((p) => p.role === "victim").map((p) => p.id))],
+    slain: new Set(),
+    finder: undefined,
     laterCase: opts.laterCase ?? false,
     referred: new Map(),
     ctx,
@@ -257,7 +263,8 @@ function momentRng(s: InterrogationState, ...parts: string[]): () => number {
 
 /** The people one can ask this person about: everyone else in the case who is not a victim. */
 export function aboutTargets(s: InterrogationState, who: string): string[] {
-  return s.cast.participants.filter((p) => p.id !== who && p.role !== "victim").map((p) => p.id);
+  // Wer im Fall tot aufgefunden wurde, ist kein „Wie denkst du über Kenelm Gorell?“ mehr (Blindtest Seed 131042).
+  return s.cast.participants.filter((p) => p.id !== who && p.role !== "victim" && !s.slain.has(p.id)).map((p) => p.id);
 }
 
 function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: string, tone?: OpenTone): LogEntry {
@@ -353,6 +360,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     if (occasion === "own_secret" && a.stance === "evade") said = { ...said, text: dodgeSecret(s, v, said, key) };
   }
   if (!repeat) said = withColour(s, who, said);
+  if (occasion === "about_victim") said = griefDodge(s, who, v, said);
   if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against)}` };
   said = { ...said, text: onceInFull(s, said.text) };
   if (!repeat && occasion === "about_victim") said = { ...said, text: echoOnce(s, said) };
@@ -585,7 +593,11 @@ function afterAccusation(s: InterrogationState, who: string, a: Answer): Answer 
   const told = s.leverage.some((l) => l.kind === "accusation" && l.from === target && l.against === who && s.usedLeverage.has(l.id));
   if (!accused && !told) return a;
   const hot = s.cast.participants.find((p) => p.id === who)?.role === "victim" || s.reactions.get(who)?.feeling === "anger" || told;
-  const want = hot ? "cold" : a.toward === "warm" ? "neutral" : a.toward;
+  // Wer fest beschuldigt hat, sagt danach nicht „An Gideon fällt mir wenig auf“ (Blindtest Seed 131042, Katherine).
+  // Nur wer selbst sagt, es sei bloß ein Gefühl, bleibt neutral.
+  const claim = [...s.log].reverse().find((e) => e.who === who && e.answer?.occasion === "suspicion" && e.answer.about?.suspect === target)?.text ?? "";
+  const hedged = /Gefühl|kaum|weiß nicht|vielleicht|glaub ich|nur so\b|frag mich/i.test(claim);
+  const want = hot ? "cold" : a.toward === "warm" ? "neutral" : accused && !hedged ? "cold" : a.toward;
   if (want === a.toward) return a;
   return rephrase(s.ctx, person(s, who), a, momentRng(s, "vorwurf", who, target), undefined, want);
 }
@@ -914,6 +926,27 @@ function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng
   if (a.occasion === "about_victim") return { ...a, text: said, colour: relationOf(v, person(s, other)) };
   const fact = toFact(a.text, [a.facts.Ort, a.facts.Verdaechtiger, a.facts.Person, a.facts.Zeuge]);
   return { ...a, text: pronounsIn(`${fact} ${said}`, person(s, other)), colour: relationOf(v, person(s, other)) };
+}
+
+/**
+ * Weicht jemand der Frage nach einem getöteten Angehörigen aus, dann nicht mit „Gut, dass ich damit nichts zu tun hab.“
+ * (Blindtest Seed 131042, der Vater des Opfers): erst mit seinem Satz über den Toten (bonds.mourn), danach mit trauer.ausweichen.
+ */
+function griefDodge(s: InterrogationState, who: string, v: Villager, a: Answer): Answer {
+  if (a.stance === null || !DODGES.includes(a.stance) || s.cast.target !== null || !DEAD_CRIMES.includes(s.cast.crime)) return a;
+  for (const p of s.cast.participants.filter((x) => x.role === "victim")) {
+    const bond = v.bonds.find((b) => b.to === p.id && ["family", "love", "loyalty"].includes(b.kind) && b.strength >= 3);
+    if (bond === undefined) continue;
+    const name = person(s, p.id).name.split(/\s+/)[0]!;
+    const key = `tie|${who}|${p.id}`;
+    const pool = investigatorLines().trauer?.ausweichen;
+    const rng = momentRng(s, "trauerAusweichen", who, p.id);
+    const line = bond.mourn !== undefined && !s.saidLines.has(key) ? bond.mourn : pool !== undefined ? pickLine(pool, rng, s.saidLines) : undefined;
+    if (line === undefined) return a;
+    s.saidLines.add(key);
+    return { ...a, text: inVoice(line.replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(name, gen)), v, s.ctx.investigatorSurname ?? "Brack", false) };
+  }
+  return a;
 }
 
 /** One of several bonds to the same person (a sister who is also a creditor), so none stays hidden. */
@@ -1355,10 +1388,17 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   }
   const isVictim = s.cast.participants.some((p) => p.id === action.who && p.role === "victim");
   // Wer gerade erst den Vater verloren hat, wird nicht gefragt „Was hast du über William Sherratt gehört?“ (Seed 3304).
-  const lost = action.occasion === "about_victim" && !again && s.saidLines.has(`trauer|${action.who}`) ? mournedTie(s, action.who) : undefined;
+  const lost = action.occasion === "about_victim" && s.saidLines.has(`trauer|${action.who}`) ? mournedTie(s, action.who) : undefined;
   const tf = all.trauer?.frage;
   if (lost !== undefined && tf !== undefined && s.cast.participants.some((p) => p.id === lost && p.role === "victim")) {
     const q = pickLine(tf, rng, s.saidLines, avoid).replaceAll("{Name}", callIn(s, person(s, action.who), person(s, lost)));
+    return bridge === "" ? q : `${bridge} ${q}`;
+  }
+  // Wer laut Meldung die Leiche gefunden hat, wird danach gefragt (Blindtest Seed 131042, Titus).
+  const fd = all.finder;
+  if (action.occasion === "about_victim" && !again && action.who === s.finder && fd !== undefined && s.cast.target === null && DEAD_CRIMES.includes(s.cast.crime) && !s.saidLines.has("finder|gefragt")) {
+    s.saidLines.add("finder|gefragt");
+    const q = pickLine((s.cast.crime === "murder" ? fd.tot : fd.weg).filter((x) => !(/\bfehlt\b/.test(x) && s.cast.participants.filter((p) => p.role === "victim").length > 1)), rng, s.saidLines, avoid).replaceAll("{Opfer}", victimName(s));
     return bridge === "" ? q : `${bridge} ${q}`;
   }
   const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name, opfer: isVictim }, again, rng, s.saidLines);

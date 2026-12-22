@@ -207,6 +207,8 @@ const leadOf = (cast: Cast) => cast.participants.find((p) => p.role === "culprit
 export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry; path?: PathId | null; open?: readonly PathId[]; rank?: number; rival?: string | null; plot?: Plot | null } = {}): InvestigationState {
   const evidence = generateEvidence(village, cast);
   const verhoer = startInterrogation(village, cast, bank, { ...(opts.carry?.met !== undefined ? { met: opts.carry.met } : {}), ...(opts.carry?.verdicts !== undefined ? { verdicts: opts.carry.verdicts } : {}), ...(opts.carry?.mourned !== undefined ? { mourned: opts.carry.mourned } : {}), ...(opts.carry?.brackSaid !== undefined ? { brackSaid: opts.carry.brackSaid } : {}), laterCase: opts.carry !== undefined && opts.carry !== FRESH_CARRY });
+  // Wer laut Meldung die Leiche gefunden oder das Verschwinden gemeldet hat, wird danach gefragt.
+  verhoer.finder = evidence.report.known.find((id) => cast.participants.some((p) => p.id === id && p.role !== "victim") && evidence.report.text.includes(village.villagers.find((v) => v.id === id)?.name ?? "\u0000"));
   const lead = village.villagers.find((v) => v.id === leadOf(cast))!;
   const runDay = opts.runDay ?? 0;
   const moonAge = opts.moonAge ?? 10;
@@ -456,7 +458,7 @@ export function carryOut(s: InvestigationState): Carry {
     met: [...(s.carry.met ?? []).filter((m) => !s.verhoer.log.some((e) => e.who === m.id)), ...metRecords(s.verhoer)],
     verdicts: [...(s.carry.verdicts ?? []), ...[v, ov].filter((x) => x !== undefined).map((x) => ({ id: x.accused, convicted: x.convicted, hanged: x.convicted && /Galgen/.test(x.sentence) }))],
     brackSaid: [...new Set([...(s.carry.brackSaid ?? []), ...brackLines(s.verhoer)])].slice(-120),
-    mourned: [...(s.carry.mourned ?? []), ...(victimAlive(s.cast) || s.cast.target !== null ? [] : s.cast.participants.filter((p) => p.role === "victim").map((p) => p.id))],
+    mourned: [...(s.carry.mourned ?? []), ...(victimAlive(s.cast) || s.cast.target !== null ? [] : s.cast.participants.filter((p) => p.role === "victim").map((p) => p.id)), ...s.verhoer.slain],
     dead: [...dead],
     gone: [...gone.values()].filter((g) => !dead.has(g.id)),
     refunds: [...s.pending.refunds, ...(v !== undefined && v.convicted && !v.right ? [{ name: name(v.accused), amount: Math.round(FEE * 1.5), wait: delay(s, v.accused) }] : [])],
@@ -721,6 +723,7 @@ function culpritDeadline(s: InvestigationState, effects: string[]): void {
     if (victim !== undefined) {
       s.dead.add(victim.id);
       s.verhoer.closed.add(victim.id);
+      s.verhoer.slain.add(victim.id);
       effects.push(`${person(s, victim.id).name} wird tot aufgefunden. Wer etwas wusste, kann es jetzt nicht mehr sagen.`);
       s.moves.push({ t: s.t, text: `${v.name} tötet ${person(s, victim.id).name}, einen Mitwisser.` });
       s.deadline = s.t + 24 * 60;
