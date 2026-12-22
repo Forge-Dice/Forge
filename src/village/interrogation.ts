@@ -903,7 +903,7 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const va = all.verweisAntwort;
   if (from !== undefined && va !== undefined && s.saidLines.has(`verweis|${who}|${from}`) && rng() < 0.6) {
     const rel = relationOf(v, person(s, from));
-    const other = person(s, from).name.split(/\s+/)[0]!;
+    const other = callIn(s, v, person(s, from));
     const replyTo = (WARM.includes(rel) ? va.warm : COLD.includes(rel) ? va.kalt : va.neutral).map((x) => x.replaceAll("{Name}", other));
     lead = inVoice(pickLine(replyTo, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   }
@@ -1041,7 +1041,8 @@ function farewellBack(s: InterrogationState, who: string, lines: NonNullable<Ret
   const say = (pool: readonly string[] | undefined, name = "") => (pool === undefined || pool.length === 0 ? undefined : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)).replaceAll("{Name}", name), v, s.ctx.investigatorSurname ?? "Brack", false));
   if (mine.some((e) => e.effects.some((f) => f.includes("Druckmittel war falsch")))) return say(lines.nachFalschemVorhalt);
   const accused = [...mine].reverse().find((e) => e.answer?.occasion === "suspicion" && (e.answer.stance === "truth" || e.answer.stance === "lie") && e.answer.about?.suspect !== undefined)?.answer?.about?.suspect;
-  if (accused !== undefined) return say(lines.nachVerdacht, person(s, accused).name.split(/\s+/)[0]!);
+  // Wie die Person sonst redet: wer „Upton“ sagt, sagt nicht beim Abschied „Theophilus“.
+  if (accused !== undefined) return say(lines.nachVerdacht, callIn(s, v, person(s, accused)));
   const dodges = mine.filter((e) => e.answer !== undefined && ["evade", "refuse", "feign", "deflect"].includes(e.answer.stance ?? "")).length;
   if (dodges >= 2) return say(lines.nachAusweichen);
   return undefined;
