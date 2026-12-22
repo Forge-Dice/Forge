@@ -131,6 +131,17 @@ export const REFERRAL_GREETING = 0.5;
 /** Opening lines that only fit the first days in the village. */
 const NEW_HERE = /neu in Hagsend|neu hier|noch schlecht aus|gerade angekommen|erst angekommen/;
 
+/**
+ * How the speaker names someone in a line of the engine: by first name when they share a surname or
+ * someone else in the case does („Über manches bei Eldred red ich lieber nicht.“ from Frank about Eliza Eldred),
+ * else as the speaker usually names people. The same rule as for the bank facts (reaction.ts).
+ */
+function callIn(s: InterrogationState, v: Villager, other: Villager): string {
+  const last = (n: string) => n.split(/\s+/).at(-1);
+  const shared = last(other.name) === last(v.name) || s.cast.participants.some((p) => p.id !== other.id && last(person(s, p.id).name) === last(other.name));
+  return shared ? other.name.split(/\s+/)[0]! : nameAs(v, other.name);
+}
+
 /** An accusation of an earlier case of the run and how it ended. */
 export type PastVerdict = { readonly id: string; readonly convicted: boolean; readonly hanged: boolean };
 
@@ -397,7 +408,7 @@ export const DODGE_MAX = 110;
 function hintLine(s: InterrogationState, who: string, about: string): string {
   const v = person(s, who);
   const lines = investigatorLines().andeutung ?? ["Aber bei {Name} ist nicht alles, wie es aussieht."];
-  return inVoice(pickLine(lines, momentRng(s, "andeutung", who, about), s.saidLines, namesTrade(v)).replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(nameAs(v, person(s, about).name), gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
+  return inVoice(pickLine(lines, momentRng(s, "andeutung", who, about), s.saidLines, namesTrade(v)).replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(callIn(s, v, person(s, about)), gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
 }
 
 /**
@@ -600,7 +611,7 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   if (s.usedLeverage.has(lev.id)) return { action, who, text: "(das hast du schon vorgehalten)", effects };
   s.usedLeverage.add(lev.id);
   const victim = victimOf(s.village, s.cast);
-  const facts = { Zeuge: nameAs(v, person(s, lev.from).name) };
+  const facts = { Zeuge: callIn(s, v, person(s, lev.from)) };
 
   // Erst ein Satz, der auf den Vorhalt antwortet und den Namen nennt; sonst klingt die Druckzeile wie
   // aus einem anderen Gespräch („Die Nachtwache hat sich selber Striche gemacht.“, Seb 2026-12-19).
