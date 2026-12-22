@@ -1574,6 +1574,14 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
   const last = [...s.log].reverse().find((e) => e.who === who);
   const afterPress = pressBridge(s, who, rng);
   if (afterPress !== "") return afterPress;
+  // Nach einem Einwurf nimmt Brack nichts mehr auf, außer dass ein genannter Zeuge passt oder nicht: das ist
+  // eine Auskunft und ging sonst verloren (Seed 4306, Fall 2: Marl nennt Seth, Seth sagt „Taverne“, dann ein Einwurf).
+  if (b !== undefined && last?.action.kind === "remark") {
+    const q = [...s.log].reverse().find((e) => e.who === who && e.action.kind !== "remark")?.answer;
+    const claim = q?.occasion === "whereabouts" && q.facts?.Ort !== undefined ? zeugeFuer(s, who, q) : undefined;
+    const pool = claim === undefined ? undefined : claim.fits ? b.zeugePasst : b.zeugeWiderspricht;
+    if (claim !== undefined && pool !== undefined && pool.length > 0) return tidy(pickLine(pool, rng, s.saidLines).replaceAll("{Ort}", q!.facts!.Ort!).replaceAll("{Name}", person(s, claim.by).name));
+  }
   const a = last?.answer;
   if (b === undefined || last === undefined || a === undefined || last.action.kind === "remark") return "";
   const fill = (t: string, k: string, v: string) => tidy(t.replaceAll(k, v));
