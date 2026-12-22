@@ -112,6 +112,8 @@ export type InterrogationState = {
   wounded: boolean;
   /** Someone avenging a verdict tells the village what Brack did (set by the investigation); the first person he greets has heard it. */
   gossip: string | undefined;
+  /** Who ambushed the investigator before this case and is part of it (set by the investigation). */
+  attacker: string | undefined;
   /** Victims killed in earlier cases of the run. */
   readonly mourned: readonly string[];
   /** Found dead during this case (the culprit struck again; set by the investigation). Nobody is asked about them as if alive. */
@@ -216,6 +218,7 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     verdicts: opts.verdicts ?? [],
     wounded: false,
     gossip: undefined,
+    attacker: undefined,
     // Auch wer gerade im Fall einen Angehörigen verloren hat, bekommt Bracks Beileid: Seth Sherratt wurde nach dem Tod
     // seines Vaters mit einem Witz über den Pfarrer begrüßt (Seed 3304, Fall 4).
     mourned: [...(opts.mourned ?? []), ...(victimAlive(cast) || cast.target !== null ? [] : cast.participants.filter((p) => p.role === "victim").map((p) => p.id))],
@@ -1006,7 +1009,7 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const m = s.met.get(who);
   const w = all.wiedersehen;
   const tie = verdictTie(s, who);
-  const pool = tie !== undefined && all.urteil !== undefined ? all.urteil.antwort[tie.kind].map((x) => x.replaceAll("{Name}", tie.name)) : m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : m.ended !== "gut" && outcome === "gut" && w.antwort.versoehnt !== undefined ? w.antwort.versoehnt : m.ended === "gut" && m.misled === true && !m.wasVictim && w.antwort.irregefuehrt !== undefined && !s.cast.participants.some((p) => p.id === who && p.role === "victim") ? w.antwort.irregefuehrt : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
+  const pool = s.saidLines.has(`ueberfall|${who}`) && all.ueberfall !== undefined ? all.ueberfall.antwort : tie !== undefined && all.urteil !== undefined ? all.urteil.antwort[tie.kind].map((x) => x.replaceAll("{Name}", tie.name)) : m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : m.ended !== "gut" && outcome === "gut" && w.antwort.versoehnt !== undefined ? w.antwort.versoehnt : m.ended === "gut" && m.misled === true && !m.wasVictim && w.antwort.irregefuehrt !== undefined && !s.cast.participants.some((p) => p.id === who && p.role === "victim") ? w.antwort.irregefuehrt : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
   // Auf Bracks Beileid antwortet die Person darauf, nicht auf seinen Ton.
   const lost = s.saidLines.has(`trauer|${who}`) ? mournedTie(s, who) : undefined;
   // Wer gerade erst jemanden verloren hat, sagt nicht „Das Leben geht weiter, sagen sie.“
@@ -1028,7 +1031,7 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   let seenHurt: string | undefined;
   const hurt = all.verletzt?.[outcome];
   // Nach einem Urteil oder beim Wiedersehen antwortet die Person darauf; die Verletzung sieht dann der Nächste.
-  if (s.wounded && hurt !== undefined && grief === undefined && tie === undefined && m === undefined && !s.saidLines.has("verletzt|gesehen") && r.feeling !== "madness") {
+  if (s.wounded && hurt !== undefined && grief === undefined && tie === undefined && m === undefined && who !== s.attacker && !s.saidLines.has("verletzt|gesehen") && r.feeling !== "madness") {
     s.saidLines.add("verletzt|gesehen");
     const seen = inVoice(pickLine(hurt, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
     seenHurt = seen;
@@ -1351,6 +1354,12 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   if (action.occasion === "greeting") {
     if (s.asked.has(`${action.who}|greeting`)) return "Ich hätte noch eine Frage.";
     // Nach einem Urteil steht das zwischen beiden, vor jedem Wiedersehen: „Ich weiß, was das Urteil über Kate für dich bedeutet.“
+    // Wer ihm letzte Nacht aufgelauert hat, dem sagt Brack das zuerst (Seed 3743, Clement Ackroyd).
+    const uf = all.ueberfall;
+    if (action.who === s.attacker && uf !== undefined) {
+      s.saidLines.add(`ueberfall|${action.who}`);
+      return pickLine(uf.brack, rng, s.saidLines, avoid);
+    }
     const tie = verdictTie(s, action.who);
     const u = all.urteil;
     if (tie !== undefined && u !== undefined) return pickLine(u.brack[tie.kind], rng, s.saidLines, avoid).replaceAll("{Name}", tie.name);

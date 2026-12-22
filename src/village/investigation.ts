@@ -407,6 +407,7 @@ function applyCarry(s: InvestigationState, c: Carry): void {
     const avenger = striking.has(id);
     s.carried.push(`${v.name} hat dir ${avenger ? "das Urteil" : "den letzten Fall"} nicht vergessen und redet kaum mit dir.`);
     if (avenger && (v.temperament === "hard" || v.temperament === "mad") && !s.wounded) {
+      s.verhoer.attacker = id;
       s.carried.push(wound(s) ? `${v.name} hat dir in der ersten Nacht aufgelauert. Du bist verletzt.` : `${v.name} hat dir in der ersten Nacht aufgelauert. Eisen hält.`);
     }
   }
