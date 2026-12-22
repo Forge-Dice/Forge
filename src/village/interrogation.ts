@@ -1398,6 +1398,12 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
     // las sich wie ein Fragebogen, und die beiden Sätze zu „zu Hause“ kamen dabei doppelt (Seeds 1–60).
     const ort = a.facts.Ort;
     const before = s.log.find((e) => e.who !== who && e.answer?.occasion === "whereabouts" && e.answer.facts?.Ort === ort && e.answer.stance !== null && !DODGES.includes(e.answer.stance));
+    // Schon zwei vorher am selben Ort: nicht wieder nur den Ersten nennen („Auch zu Hause. Wie Susannah Tredwell.“ beim Dritten).
+    const all = [...new Set(s.log.filter((e) => e.who !== who && e.answer?.occasion === "whereabouts" && e.answer.facts?.Ort === ort && e.answer.stance !== null && !DODGES.includes(e.answer.stance)).map((e) => e.who))];
+    if (all.length >= 2 && b.ortMehrmals !== undefined && rng() < 0.8) {
+      const names = all.slice(-2).map((x) => person(s, x).name);
+      return tidy(pickLine(b.ortMehrmals.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|Versammlung/.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Namen}", `${names[0]} und ${names[1]}`));
+    }
     if (before !== undefined && b.ortWieder !== undefined && rng() < 0.8)
       // Jeder bei sich zu Hause: dann nicht „ob ihr euch gesehen habt“.
       return tidy(pickLine(b.ortWieder.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|halb Hagsend/.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Name}", person(s, before.who).name));
