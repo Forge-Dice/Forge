@@ -5,6 +5,7 @@ import { defaultBank } from "../src/village/voice/bank-files.ts";
 import { talkMarkdown, transcribe } from "../src/village/voice/gespraech.ts";
 import { heartpieceAccusative } from "../src/village/interrogation.ts";
 import { investigatorLines } from "../src/village/ermittler.ts";
+import type { Carry } from "../src/village/investigation.ts";
 
 const bank = defaultBank();
 const village = hagsend();
@@ -279,5 +280,34 @@ describe("Aufgeflogenes Geheimnis", () => {
       const b = pickBlock(bank, { occasion: "secret_exposed", feeling: "fear", stance: "*", victimKind: "human", victimForm: null, secret: "beichtverkauf" }, hosea, {}, new Set(), () => r);
       expect(b?.secret).toBe("beichtverkauf");
     }
+  });
+});
+
+describe("Wiedersehen in einem späteren Fall des Laufs", () => {
+  it("Brack stellt sich Bekannten nicht neu vor, und sie wiederholen ihre Sätze aus dem letzten Fall nicht", () => {
+    const intros = new Set(Object.values(investigatorLines().einstiege).flatMap((t) => t.saetze));
+    let reunions = 0;
+    for (const seed of [3001, 3002, 3003, 3005, 3007]) {
+      const run = generateRun(village, seed, { bank });
+      let carry: Carry | undefined;
+      const said = new Map<string, Set<string>>();
+      for (const c of run.cases) {
+        const t = transcribe(c.before, c.cast, bank, seed * 10 + c.index, carry !== undefined ? { carry } : {});
+        for (const talk of t.talks) {
+          const before = said.get(talk.who);
+          const lines = talk.lines.filter((l) => l.kind === "person").map((l) => l.text);
+          if (before !== undefined) {
+            reunions++;
+            const first = talk.lines.find((l) => l.kind === "ermittler")!.text;
+            expect(intros.has(first), `${seed}/${c.index} ${talk.name}: ${first}`).toBe(false);
+            // Ganze Antworten von mehr als ein paar Wörtern kommen nicht wörtlich wieder (die Standardlüge darf bleiben).
+            for (const l of lines) if (l.split(" ").length > 6 && !/Ich war (zu Hause|im Bett)/.test(l)) expect(before.has(l), `${seed}/${c.index} ${talk.name}: ${l}`).toBe(false);
+          }
+          said.set(talk.who, new Set([...(before ?? []), ...lines]));
+        }
+        carry = t.carry;
+      }
+    }
+    expect(reunions).toBeGreaterThan(3);
   });
 });

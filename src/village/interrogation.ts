@@ -104,9 +104,18 @@ export type InterrogationState = {
    * anywhere in a line). Whoever said a name cannot pretend not to know who that is.
    */
   readonly spoken: Set<string>;
+  /** People the investigator already talked to in an earlier case of the run (latest meeting). */
+  readonly met: ReadonlyMap<string, Met>;
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
+
+/**
+ * A talk from an earlier case of the run: whom it was about (`opfer`, human victims only), whether the
+ * person was the victim, how it ended, and the person's lines then (`used`, keys of the repeat lock), so
+ * they do not say the same sentences again and Brack does not introduce himself twice.
+ */
+export type Met = { readonly id: string; readonly opfer?: string; readonly wasVictim: boolean; readonly ended: "gut" | "zu" | "vorgehalten"; readonly used: readonly string[] };
 
 /** Questions the investigator can ask. */
 export const QUESTIONS: readonly Occasion[] = ["whereabouts", "about_victim", "suspicion", "about_person", "own_secret"];
@@ -114,8 +123,12 @@ export const QUESTIONS: readonly Occasion[] = ["whereabouts", "about_victim", "s
 /** Patience cost of an action. */
 export const COST = { ask: 1, press: 1, wrongPress: 3, repeat: 1 } as const;
 
-export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string } = {}): InterrogationState {
-  const ctx: ReactionContext = { village, cast, bank, used: new Set(), allAnswers: true, investigatorSurname: opts.investigatorSurname };
+export function startInterrogation(village: VillageState, cast: Cast, bank: Bank, opts: { investigatorSurname?: string; met?: readonly Met[] } = {}): InterrogationState {
+  // Wen Brack schon kennt, der sagt nicht dieselben Sätze wie im letzten Fall („In Wachs krieg ich aus dem Kopf
+  // grad noch die Ohren hin.“ zweimal, Lauf-Mitschriften 12-22).
+  const met = new Map((opts.met ?? []).filter((m) => cast.participants.some((p) => p.id === m.id)).map((m) => [m.id, m] as const));
+  const told = (k: string) => /^(rumour|feud|tie|farbe)\|/.test(k);
+  const ctx: ReactionContext = { village, cast, bank, used: new Set([...met.values()].flatMap((m) => m.used.filter((k) => !told(k)))), allAnswers: true, investigatorSurname: opts.investigatorSurname };
   const reactions = new Map<string, Reaction>();
   const patience = new Map<string, number>();
   for (const p of cast.participants) {
@@ -142,8 +155,9 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     pending: new Map(),
     remarkable: new Map(),
     remarkBonus: new Map(),
-    saidLines: new Set(),
+    saidLines: new Set([...met.values()].flatMap((m) => m.used.filter(told))),
     spoken: new Set(),
+    met,
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -843,7 +857,10 @@ function open(s: InterrogationState, who: string, tone: OpenTone, greeting: Answ
   const all = investigatorLines();
   const lines = all.einstiegAntwort;
   const rng = momentRng(s, "einstieg", who);
-  const pool = reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
+  // Wiedersehen: die Person erkennt Brack („Du schon wieder.“), nach einer zugeschlagenen Tür kühl.
+  const m = s.met.get(who);
+  const w = all.wiedersehen;
+  const pool = m !== undefined && w !== undefined ? (m.ended === "zu" && outcome !== "gut" ? w.antwort.zu : w.antwort[outcome]) : reactionPool(lines[outcome]?.[tone], lines.temperament?.[v.temperament]?.[outcome]?.[tone], rng);
   const lead = pool === undefined ? "" : inVoice(pickLine(pool, rng, s.saidLines, namesTrade(v)), v, s.ctx.investigatorSurname ?? "Brack", false);
   const left = s.patience.get(who) ?? 0;
   if (outcome === "gut") {
@@ -995,6 +1012,52 @@ function victimName(s: InterrogationState): string {
 }
 
 /** What the investigator says for this action; worked out before the action changes the state. */
+/**
+ * Brack meets someone again: he does not introduce himself („Brack, der Fremde mit den vielen Fragen“) but
+ * says how they know each other (the earlier case, a shut door, a press) and then a line in his tone.
+ */
+function reunionLine(s: InterrogationState, who: string, tone: OpenTone, rng: () => number): string | undefined {
+  const m = s.met.get(who);
+  const w = investigatorLines().wiedersehen;
+  if (m === undefined || w === undefined) return undefined;
+  const avoid = namesTrade(person(s, who));
+  const lead = m.wasVictim
+    ? pickLine(w.opfer, rng, s.saidLines, avoid)
+    : m.ended === "zu"
+      ? pickLine(w.zu, rng, s.saidLines, avoid)
+      : m.ended === "vorgehalten"
+        ? pickLine(w.vorgehalten, rng, s.saidLines, avoid)
+        : m.opfer !== undefined && rng() < 0.6
+          ? pickLine(w.bezug, rng, s.saidLines, avoid).replaceAll("{Opfer}", m.opfer)
+          : pickLine(w.bekannt, rng, s.saidLines, avoid);
+  // Nach einer zugeschlagenen Tür, einem Vorhalt oder beim Opfer steht der erste Satz für sich: „Wir sind nicht gut
+  // auseinandergegangen. Ich freu mich, dass du da bist.“ las sich wie zwei Leute.
+  const toneLines = w.einstiege[tone];
+  if (toneLines === undefined || m.wasVictim || m.ended !== "gut") return lead;
+  return `${lead} ${pickLine(toneLines, rng, s.saidLines, avoid)}`;
+}
+
+/** What this case leaves for the next one: everyone Brack talked to, with how it ended and what they said. */
+export function metRecords(s: InterrogationState): Met[] {
+  const talked = new Set(s.log.map((e) => e.who));
+  const victims = s.cast.participants.filter((p) => p.role === "victim");
+  // Mit vollem Namen: im neuen Fall weiß sonst keiner, wer „Laverick“ war.
+  const opfer = s.cast.target === null && victims.length > 0 ? victims.map((p) => person(s, p.id).name).join(" und ") : undefined;
+  return [...talked].map((id) => ({
+    id,
+    ...(opfer !== undefined ? { opfer } : {}),
+    wasVictim: victims.some((p) => p.id === id),
+    ended: s.closed.has(id) ? "zu" : s.log.some((e) => e.who === id && e.action.kind === "press") ? "vorgehalten" : "gut",
+    // Was die Person erzählt hat (Fehde, Bindung, Beziehung) und das Gerücht, das Brack ihr schon vorgehalten hat,
+    // ist im nächsten Fall keine Neuigkeit; die Standardlüge kommt dann mit dem anderen Anfang.
+    used: [
+      ...[...s.ctx.used].filter((k) => k.startsWith(`${id}|`)),
+      ...[...s.saidLines].filter((k) => k === `rumour|${id}` || k.startsWith(`feud|${id}|`) || k.startsWith(`tie|${id}|`) || k.startsWith(`farbe|${id}|`)),
+      ...s.log.filter((e) => e.who === id && e.answer?.blockId === "standardluege").map((e) => `luege|${id}|${e.text}`),
+    ],
+  }));
+}
+
 function investigatorSays(s: InterrogationState, action: Action): string {
   const all = investigatorLines();
   const rng = momentRng(s, "ermittler", action.who, action.kind);
@@ -1018,7 +1081,11 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const rest = bye.replace(/^(Gut|Schön|Na schön|Na gut|Also gut|Danke)[.,!]\s+/, "");
     return after === "" ? bye : `${after} ${rest.charAt(0).toUpperCase()}${rest.slice(1)}`;
   }
-  if (action.occasion === "greeting") return s.asked.has(`${action.who}|greeting`) ? "Ich hätte noch eine Frage." : pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines, avoid);
+  if (action.occasion === "greeting") {
+    if (s.asked.has(`${action.who}|greeting`)) return "Ich hätte noch eine Frage.";
+    const again = reunionLine(s, action.who, action.tone ?? "amtlich", rng);
+    return again ?? pickLine(all.einstiege[action.tone ?? "amtlich"].saetze, rng, s.saidLines, avoid);
+  }
   const r = s.reactions.get(action.who);
   const about = action.about;
   const key = action.occasion === "about_person" ? `${action.who}|about_person|${action.about ?? answerOf(s, action.who, "about_person")?.about?.person ?? ""}` : `${action.who}|${action.occasion}`;
