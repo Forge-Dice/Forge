@@ -1,5 +1,5 @@
 import type { Cast } from "./casting.ts";
-import { at, START } from "./clock.ts";
+import { at, crimeHour, hourText, START } from "./clock.ts";
 import { meldungOf } from "./meldung.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import { BODY_READERS, gossip, MORE_KINDS, victimKinds, type Feature, type Variant } from "./spurarten.ts";
@@ -666,11 +666,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
   return { report, places, traces, suspects, chains, problems, openCurve };
 }
 
-/** Night hours a crime can fall into, and how the clock is said. */
-const CRIME_HOURS = [22, 23, 0, 1, 2, 3] as const;
 const NIGHT = [20, 21, 22, 23, 0, 1, 2, 3, 4, 5] as const;
-const HOUR_DE: Readonly<Record<number, string>> = { 20: "acht Uhr abends", 21: "neun Uhr abends", 22: "zehn Uhr abends", 23: "elf Uhr", 0: "Mitternacht", 1: "ein Uhr", 2: "zwei Uhr", 3: "drei Uhr", 4: "vier Uhr früh", 5: "fünf Uhr früh" };
-export const hourText = (h: number) => HOUR_DE[h] ?? `${h} Uhr`;
 /** Whether an hour lies in the two-hour window starting at `from`. */
 export const inWindow = (from: number, h: number) => (h - from + 24) % 24 < 2;
 
@@ -691,7 +687,8 @@ function timePhrase(t: Trace, h: number): string {
  */
 export function timeTraces(traces: readonly Trace[], seed: number): { hour: number; traces: Trace[] } {
   const rng = prng(seed ^ 0x70d);
-  const from = CRIME_HOURS[Math.floor(rng() * CRIME_HOURS.length)]!;
+  rng();
+  const from = crimeHour(seed);
   const inside = [from, (from + 1) % 24];
   const outside = NIGHT.filter((h) => !inWindow((from + 23) % 24, h) && !inWindow(from, h) && !inWindow((from + 2) % 24, h));
   const pick = <T,>(xs: readonly T[]) => xs[Math.floor(rng() * xs.length)]!;

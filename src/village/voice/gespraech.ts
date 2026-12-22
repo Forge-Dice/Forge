@@ -1,7 +1,7 @@
 import type { VillageState } from "../register.ts";
 import type { Cast } from "../casting.ts";
 import type { Bank } from "./blocks.ts";
-import { aboutTargets, canReply, remarkOptions, secretOut, type Action as VerhoerAction } from "../interrogation.ts";
+import { aboutTargets, witnessTargets, canReply, remarkOptions, secretOut, type Action as VerhoerAction } from "../interrogation.ts";
 import { OPEN_TONES } from "../ermittler.ts";
 import { carryOut, startInvestigation, step, type Action, type Carry, type Entry, type InvestigationState } from "../investigation.ts";
 
@@ -87,12 +87,19 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
     // Das Opfer fragt man, was passiert ist, nicht, wo es war.
     const plan: VerhoerAction[] = [{ kind: "ask", who, occasion: role === "victim" && s.cast.target !== null ? "heartpiece_lost" : "whereabouts" }];
     if (role !== "victim") plan.push({ kind: "ask", who, occasion: "about_victim" });
+    if (role !== "victim") plan.push({ kind: "witness", who });
     plan.push({ kind: "ask", who, occasion: "suspicion" });
     for (const a of plan) {
       if (!open()) break;
       const e = doo(a);
       // Wer ausweicht, bekommt die Frage ein zweites Mal.
       if (open() && e.text && s.verhoer.log.at(-1)?.answer?.stance === "evade" && rng() < 0.6) doo(a);
+      after();
+    }
+    // Nachprüfen, was ein anderer über die Nacht gesagt hat.
+    const claims = witnessTargets(s.verhoer, who).filter((t) => s.known.has(t));
+    if (open() && claims.length > 0) {
+      doo({ kind: "witness", who, about: pick(claims) });
       after();
     }
     // Dem Faden folgen: nach dem fragen, den die Person gerade verdächtigt hat, sonst nach jemandem, den man kennt.
@@ -127,7 +134,7 @@ export function transcribe(village: VillageState, cast: Cast, bank: Bank, seed: 
   }
   const moves: Record<string, number> = {};
   for (const e of s.verhoer.log) {
-    const k = e.action.kind === "ask" ? (e.action.occasion === "greeting" ? "begruessung" : "frage") : e.action.kind === "reply" ? "gegenfrage" : e.action.kind === "remark" ? "einwurf" : e.action.kind === "farewell" ? "abschied" : "druck";
+    const k = e.action.kind === "ask" ? (e.action.occasion === "greeting" ? "begruessung" : "frage") : e.action.kind === "reply" ? "gegenfrage" : e.action.kind === "remark" ? "einwurf" : e.action.kind === "farewell" ? "abschied" : e.action.kind === "witness" ? "nacht" : "druck";
     moves[k] = (moves[k] ?? 0) + 1;
   }
   const keys = s.verhoer.log.filter((e) => e.action.kind === "ask").map((e) => JSON.stringify(e.action));

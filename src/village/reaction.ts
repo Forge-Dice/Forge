@@ -1,4 +1,5 @@
 import type { Cast, Participant } from "./casting.ts";
+import { HOME, nightOf, sawOf } from "./nacht.ts";
 import { genusOf, prng, type BondKind, type Genus, type VillageState, type Villager } from "./register.ts";
 import { type Bank, type Feeling, type Occasion, type Stance, type Toward, type VictimKind } from "./voice/blocks.ts";
 import { nameAs, pickBlock, renderBlock, STRANGER_WORD, timeAs, unstrange, type Facts } from "./voice/voice.ts";
@@ -237,7 +238,7 @@ export const ELSEWHERE = ["in der Taverne", "am Bahnhof", "in der Kirche", "auf 
 
 type Ask = { readonly occasion: Occasion; readonly stance: Stance | null; readonly facts: Facts; readonly truthful: boolean | null; readonly about?: AnswerAbout; readonly toward?: Toward | undefined };
 
-function chooseStance(v: Villager, p: Participant, occasion: Occasion, feeling: Feeling, rng: () => number, target?: Villager, culprits: readonly Villager[] = []): Stance {
+function chooseStance(v: Villager, p: Participant, occasion: Occasion, feeling: Feeling, rng: () => number, target?: Villager, culprits: readonly Villager[] = [], lies = false): Stance {
   const motive = p.lie?.motive ?? null;
   if (p.role === "culprit") {
     if (occasion === "whereabouts" || occasion === "own_secret") return "lie";
@@ -246,13 +247,12 @@ function chooseStance(v: Villager, p: Participant, occasion: Occasion, feeling: 
     // Über einen Mittäter redet ein Täter schön.
     if (occasion === "about_person" && target !== undefined && culprits.some((c) => c.id === target.id)) return "lie";
   }
-  if (motive === "cover" && occasion === "whereabouts") return "lie";
+  if (occasion === "whereabouts" && lies) return "lie";
   if (motive === "cover" && occasion === "suspicion") return "deflect";
   // Wer jemanden deckt, lobt ihn, wenn man nach ihm fragt.
   if (motive === "cover" && occasion === "about_person" && target !== undefined && culprits.some((c) => c.id === target.id) && closeness(v, target) > 0) return "lie";
   if (motive === "frame" && occasion === "suspicion") return "lie";
   if (motive === "own_secret" && occasion === "own_secret") return "lie";
-  if (motive === "own_secret" && occasion === "whereabouts" && rng() < 0.5) return "lie";
   // Ein paar Gegenfragen bleiben (Seb mag sie): der Ermittler kann darauf antworten (interrogation.ts, reply).
   if (occasion !== "suspicion" && rng() < (DEFLECT_CHANCE[feeling] ?? 0.04)) return "deflect";
   if (occasion === "own_secret") return rng() < 0.6 ? "refuse" : "evade";
@@ -338,7 +338,9 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
   const callName = (x: Villager) =>
     lastName(x.name) === lastName(v.name) || inCase.some((y) => y.id !== x.id && lastName(y.name) === lastName(x.name)) ? x.name.split(/\s+/)[0]! : nameAs(v, x.name);
   // Fakten, die diese Person kennt oder behauptet.
-  const minutes = (21 * 60 + (hash(cast.caseId, "zeit") % 360)) % (24 * 60);
+  // Die Tatzeit aus der Meldung: vorher sagte jemand „gegen elf“, obwohl es zwischen zwei und vier passiert war.
+  const night = nightOf(village, cast);
+  const minutes = (night.hour * 60 + (hash(cast.caseId, "zeit") % 120)) % (24 * 60);
   const base: Facts = {
     Opfer: cast.target !== null ? cast.target.heartpiece.name : victimNames(victims, callName),
     Tat: cast.target !== null ? HARM_DE[cast.target.harm] : CRIME_DE[cast.crime],
@@ -347,12 +349,13 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     ...(owner !== null && owner.id !== v.id ? { Besitzer: callName(owner) } : {}),
     ...(v.heartpieces[0] !== undefined ? { Herzstueck: v.heartpieces[0].name } : {}),
   };
-  // Nicht das Opfer dieses Falls: „Frag Martha.“ über die ermordete Martha (8 von 1 312 Ortsangaben).
-  const ally = village.villagers.find((x) => x.status === "alive" && x.id !== v.id && closeness(v, x) >= 3 && !victims.some((w) => w.id === x.id));
   // A feud the person can tell in their own words comes first: they name whom they really fight with.
   const feudFoe = others.find((o) => !culprits.includes(o) && v.feuds.some((f) => f.with === o.id && f.said !== undefined));
   const enemy = feudFoe ?? others.find((o) => closeness(v, o) <= -3 && !culprits.includes(o)) ?? others.find((o) => closeness(v, o) < 0);
   const knowsCulpritSecret = culprits.find((c) => c.id !== v.id && c.secrets.some((s) => s.knownBy.includes(v.id)));
+  // Wer nachts jemanden draußen getroffen hat, verdächtigt oft den, und nicht irgendwen.
+  const outside = sawOf(night, v.id).find((x) => x.t.kind === "outside" && x.who !== v.id && others.some((o) => o.id === x.who));
+  const metOutside = outside !== undefined && hash(cast.caseId, cast.seed, v.id, "draussen") % 100 < 60 ? byId.get(outside.who) : undefined;
   // Index on the filtered list: with several culprits the old index on all others could miss (Auftrag 06).
   const pickOther = () => {
     const pool = others.filter((o) => !culprits.includes(o) || !isCulprit);
@@ -363,27 +366,21 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     const f: Facts = { ...base };
     const about: { suspect?: string; person?: string; witness?: string; place?: string } = {};
     if (occasion === "whereabouts") {
-      if (stance === "lie") {
-        const covered = culprits.find((c) => c.id !== v.id && closeness(v, c) > 0);
-        const witness = covered ?? ally;
-        f.Ort = covered !== undefined ? `bei ${callName(covered)}` : ELSEWHERE[Math.floor(rng() * ELSEWHERE.length)]!;
-        about.place = covered !== undefined ? `with:${covered.id}` : f.Ort;
-        if (witness !== undefined) {
-          f.Zeuge = callName(witness);
-          about.witness = witness.id;
-        }
-      } else {
-        f.Ort = "zu Hause";
-        about.place = "home";
-        if (ally !== undefined && rng() < 0.6) {
-          f.Zeuge = callName(ally);
-          about.witness = ally.id;
-        }
+      // Wo die Person war oder gewesen sein will, steht in der Tatnacht (nacht.ts): dort kann ihr jemand widersprechen.
+      const stay = night.stays.get(v.id);
+      const claim = stay?.claim ?? HOME;
+      const at = claim.startsWith("with:") ? byId.get(claim.slice(5)) : undefined;
+      f.Ort = at !== undefined ? `bei ${callName(at)}` : claim === HOME && hash(cast.caseId, v.id, "bett") % 4 === 0 ? "im Bett" : claim;
+      about.place = claim;
+      const witness = stay?.witness !== undefined ? byId.get(stay.witness) : undefined;
+      if (witness !== undefined) {
+        f.Zeuge = callName(witness);
+        about.witness = witness.id;
       }
     }
     if (occasion === "suspicion") {
       const target =
-        stance === "truth" ? (knowsCulpritSecret ?? enemy ?? pickOther()) : stance === "lie" || stance === "deflect" ? (enemy ?? pickOther()) : undefined;
+        stance === "truth" ? (knowsCulpritSecret ?? metOutside ?? enemy ?? pickOther()) : stance === "lie" || stance === "deflect" ? (enemy ?? pickOther()) : undefined;
       if (target !== undefined && target.id !== v.id) {
         f.Verdaechtiger = callName(target);
         about.suspect = target.id;
@@ -415,7 +412,7 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
       // Das Opfer fragt man nicht nach dem Opfer; wer sein Herzstück verloren hat, erzählt, was passiert ist (heartpiece_lost).
       if (occasion === "about_victim" && p.role === "victim") continue;
       const target = occasion === "about_person" ? [...others].sort((a, b) => Math.abs(closeness(v, b)) - Math.abs(closeness(v, a)))[0] : undefined;
-      const stance = chooseStance(v, p, occasion, feeling, rng, target, culprits);
+      const stance = chooseStance(v, p, occasion, feeling, rng, target, culprits, night.stays.get(v.id)?.lies ?? false);
       const { f, about } = facts(occasion, stance);
       const toward = target !== undefined ? towardOf(v, target, stance) : undefined;
       asks.push({ occasion, stance, facts: f, about, toward, truthful: stance === "truth" ? true : stance === "lie" ? false : null });
@@ -537,7 +534,8 @@ export function canGiveIn(ctx: ReactionContext, who: string, a: Answer): boolean
   const p = ctx.cast.participants.find((x) => x.id === who);
   if (p === undefined || p.role === "culprit") return false;
   const motive = p.lie?.motive ?? null;
-  if (motive === "cover" || (motive === "own_secret" && a.occasion === "whereabouts")) return false;
+  // Übers Alibi gibt nach, wer die Wahrheit zu sagen hat; ein Geheimnis allein hält niemanden mehr davon ab.
+  if (motive === "cover" || (a.occasion === "whereabouts" && nightOf(ctx.village, ctx.cast).stays.get(who)?.lies === true)) return false;
   return true;
 }
 

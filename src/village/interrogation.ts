@@ -1,6 +1,8 @@
 import type { Cast } from "./casting.ts";
 import { genusOf, prng, type Genus, type VillageState, type Villager } from "./register.ts";
-import { canGiveIn, DODGES, opinionOf, react, rephrase, say, victimAlive, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
+import { canGiveIn, closeness, DODGES, opinionOf, react, rephrase, say, victimAlive, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
+import { hourText } from "./clock.ts";
+import { confirmOf, contradicts, HOME, nightOf, sawOf, SPOTS, type Night, type Testimony } from "./nacht.ts";
 import { inVoice, investigatorLines, namesTrade, OPEN_TONES, openOutcome, pickLine, pickLine as pickShared, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
 import { nameAs, tidy, unstrange } from "./voice/voice.ts";
@@ -26,6 +28,8 @@ export type Leverage = {
   readonly secretId?: string;
   /** An accusation the person really believed (stance truth): a wrong one is a mistake, not a lie. */
   readonly honest?: boolean;
+  /** kind alibi: what the witness said about the night, and what the person had claimed. */
+  readonly night?: { readonly claim: string; readonly t: Testimony };
 };
 
 /** `about`: for about_person, whom the question is about (missing = whoever the person names on their own). */
@@ -36,6 +40,8 @@ export type Action =
   | { readonly kind: "press"; readonly who: string; readonly leverage: number }
   /** Answer the person's counter-question: honestly, firmly ("Ich stelle hier die Fragen") or wave it off. */
   | { readonly kind: "reply"; readonly who: string; readonly how: ReplyHow }
+  /** About the night: „Wen hast du gesehen?“, or with `about` „X sagt, er war dort. Stimmt das?“ (once X has said where he was). */
+  | { readonly kind: "witness"; readonly who: string; readonly about?: string }
   /** End the talk for now: the investigator takes his leave, the person answers. Costs nothing; one can come back. */
   | { readonly kind: "farewell"; readonly who: string };
 
@@ -64,6 +70,8 @@ export type LogEntry = {
   readonly said?: string;
   /** How an opening tone or a remark landed. */
   readonly outcome?: Outcome;
+  /** People the person named as seen in the night. */
+  readonly named?: readonly string[];
 };
 
 /** How often a well-placed remark wins patience back from one person in one case. */
@@ -124,6 +132,12 @@ export type InterrogationState = {
   readonly laterCase: boolean;
   /** Who first sent the investigator to this person in this case (a mention: „Red mal mit X“). */
   readonly referred: Map<string, string>;
+  /** Where everyone was that night and who saw whom (nacht.ts). */
+  readonly night: Night;
+  /** People who told Brack where they were. */
+  readonly placed: Set<string>;
+  /** What witnesses told Brack about other people's night. */
+  readonly testimonies: { readonly from: string; readonly about: string; readonly t: Testimony }[];
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -236,6 +250,9 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     finder: undefined,
     laterCase: opts.laterCase ?? false,
     referred: new Map(),
+    night: nightOf(village, cast),
+    placed: new Set(),
+    testimonies: [],
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -376,7 +393,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     effects.push(`${v.name} ${note}${canGiveIn(s.ctx, who, a) ? " Nachhaken lohnt sich vielleicht." : ""}`);
     if (occasion === "own_secret" && a.stance === "evade") said = { ...said, text: dodgeSecret(s, v, said, key) };
   }
-  if (!repeat) said = withColour(s, who, said);
+  if (!repeat) said = nightReason(s, who, said, effects) ?? withColour(s, who, said);
   if (occasion === "about_victim") {
     const before = said.text;
     said = finderDodge(s, who, v, griefDodge(s, who, v, said));
@@ -658,7 +675,11 @@ function leverageFrom(s: InterrogationState, who: string, occasion: Occasion, a:
       addLeverage(s, { against: target.id, from: who, kind: "secret", text: `${v.name} deutet an, dass ${target.name} etwas verbirgt.`, true: true, secretId: secret.id }, effects);
     }
   }
-  if (occasion === "whereabouts") checkAlibis(s, effects);
+  if (occasion === "whereabouts") {
+    if (a.stance === "truth" || a.stance === "lie") s.placed.add(who);
+    checkAlibis(s, effects);
+    checkNight(s, effects);
+  }
 }
 
 /** An alibi breaks when the named witness says something else about the same evening. */
@@ -673,9 +694,172 @@ function checkAlibis(s: InterrogationState, effects: string[]): void {
     if (!s.asked.has(`${witness}|whereabouts`)) continue;
     const w = answerOf(s, witness, "whereabouts");
     // Wer das Alibi gegenseitig mitlügt („bei dir“ – „bei mir“), widerspricht nicht.
-    if (w === undefined || w.about?.place === `with:${who}` || w.about?.witness === who) continue;
+    if (w === undefined || w.about?.place === `with:${who}` || w.about?.witness === who || !s.placed.has(witness)) continue;
+    // „Ich war bei Ada.“ und Ada war zu Hause: das passt. Ebenso, wenn beide denselben Ort nennen.
+    if ((a.about?.place === `with:${witness}` && w.about?.place === HOME) || a.about?.place === w.about?.place) continue;
     addLeverage(s, { against: who, from: witness, kind: "alibi", text: `${person(s, who).name} nennt ${person(s, witness).name} als Zeugen, aber ${person(s, witness).name} war woanders.`, true: true }, effects);
   }
+}
+
+/** Every statement about someone whose own story Brack has heard: one that does not fit it is leverage. */
+function checkNight(s: InterrogationState, effects: string[]): void {
+  for (const x of s.testimonies) {
+    if (!s.placed.has(x.about)) continue;
+    const stay = s.night.stays.get(x.about);
+    if (stay === undefined || contradicts(stay.claim, x.t) !== true) continue;
+    const v = person(s, x.about);
+    const w = person(s, x.from).name;
+    const him = v.sex === "f" ? "sie" : "ihn";
+    const claim = placeText(s, stay.claim);
+    const text =
+      x.t.kind === "outside" ? `${v.name} will ${claim} gewesen sein, aber ${w} hat ${him} gegen ${hourText(x.t.hour)} draußen gesehen.`
+      : x.t.kind === "there" ? `${v.name} will ${claim} gewesen sein, aber ${w} hat ${him} ${placeText(s, x.t.place)} gesehen.`
+      : stay.claim === `with:${x.from}` ? `${v.name} will bei ${w} gewesen sein, aber ${w} streitet das ab.`
+      : `${v.name} will ${claim} gewesen sein, aber ${w} war dort und hat ${him} nicht gesehen.`;
+    addLeverage(s, { against: x.about, from: x.from, kind: "alibi", text, true: stay.lies, night: { claim: stay.claim, t: x.t } }, effects);
+  }
+}
+
+/** A place of the night as one says it: „in der Taverne“, „bei Ada Yeo“. */
+function placeText(s: InterrogationState, place: string): string {
+  return place.startsWith("with:") ? `bei ${person(s, place.slice(5)).name}` : place;
+}
+
+/** Whose story one can ask this person about: everyone who told Brack where they were, unless it is answered already. */
+export function witnessTargets(s: InterrogationState, who: string): string[] {
+  return [...s.placed].filter((id) => id !== who && !s.slain.has(id) && !s.asked.has(`${who}|stimmt|${id}|fertig`));
+}
+
+/** One line of the board „Wer war wo?“: what someone claims, and who backs or breaks it. */
+export type NightNote = { readonly who: string; readonly claim: string; readonly fits: readonly string[]; /** Saw light in the house: fits „zu Hause“, proves nothing. */ readonly lit: readonly string[]; readonly against: readonly { readonly from: string; readonly text: string }[] };
+
+/** What Brack has heard about the night so far, person by person (also people only others have spoken of). */
+export function nightBoard(s: InterrogationState): NightNote[] {
+  const ids = [...new Set([...s.placed, ...s.testimonies.map((x) => x.about)])];
+  return ids.map((id) => {
+    const claim = s.placed.has(id) ? s.night.stays.get(id)!.claim : undefined;
+    const mine = s.testimonies.filter((x) => x.about === id);
+    const say = (t: Testimony) => (t.kind === "outside" ? `gegen ${hourText(t.hour)} draußen gesehen` : t.kind === "there" ? `${placeText(s, t.place)} gesehen` : "dort nicht gesehen");
+    return {
+      who: id,
+      claim: claim === undefined ? "" : placeText(s, claim),
+      fits: claim === undefined ? [] : mine.filter((x) => contradicts(claim, x.t) === false && x.t.kind !== "light").map((x) => x.from),
+      lit: mine.filter((x) => x.t.kind === "light").map((x) => x.from),
+      against: mine.filter((x) => x.t.kind !== "light" && (claim === undefined || contradicts(claim, x.t) !== false)).map((x) => ({ from: x.from, text: say(x.t) })),
+    };
+  });
+}
+
+/** How likely someone with something to tell about the night holds back at first, by feeling. */
+const NIGHT_SHY: Partial<Record<Answer["feeling"], number>> = { fear: 0.4, anger: 0.25, greed: 0.25, grief: 0.2 };
+const NIGHT_SHY_ELSE = 0.15;
+
+/** The question about the night: whom did you see, or is it true what X says. */
+function witness(s: InterrogationState, who: string, about: string | undefined): LogEntry {
+  const action: Action = about === undefined ? { kind: "witness", who } : { kind: "witness", who, about };
+  const v = person(s, who);
+  const effects: string[] = [];
+  if (s.closed.has(who)) return { action, who, text: "(schweigt)", effects: [`${v.name} redet nicht mehr mit dir.`] };
+  const stay = s.night.stays.get(who);
+  if (stay === undefined || !s.reactions.has(who)) return { action, who, text: "(dazu kommt nichts)", effects };
+  if (about !== undefined && (about === who || !s.placed.has(about))) return { action, who, text: "(von dieser Person weißt du noch nicht, wo sie gewesen sein will)", effects };
+  const l = investigatorLines().nacht;
+  const key = about === undefined ? `${who}|gesehen` : `${who}|stimmt|${about}`;
+  const again = s.asked.has(key);
+  const rng = momentRng(s, "nacht", key);
+  s.asked.add(key);
+  const own = placeText(s, stay.claim);
+  const named: string[] = [];
+  const line = (pool: readonly string[], o?: { id?: string; ids?: readonly string[]; hour?: number; ort?: string; dort?: string }) => {
+    const x = o?.id === undefined ? undefined : person(s, o.id);
+    const f = x?.sex === "f";
+    const names = (o?.ids ?? []).map((id) => person(s, id).name).join(" und ");
+    for (const id of [...(o?.ids ?? []), ...(o?.id !== undefined ? [o.id] : [])]) if (!named.includes(id)) named.push(id);
+    const t = pickLine(pool, rng, s.saidLines, namesTrade(v))
+      .replaceAll("{Namen}", names).replaceAll("{Name}", x?.name ?? "").replaceAll("{war}", (o?.ids ?? []).length > 1 ? "waren" : "war")
+      .replaceAll("{er}", f ? "sie" : "er").replaceAll("{Er}", f ? "Sie" : "Er").replaceAll("{ihn}", f ? "sie" : "ihn").replaceAll("{Ihn}", f ? "Sie" : "Ihn").replaceAll("{ihm}", f ? "ihr" : "ihm")
+      .replaceAll("{Ort}", o?.ort ?? own).replaceAll("{Dort}", o?.dort ?? "").replaceAll("{Zeit}", o?.hour === undefined ? "" : hourText(o.hour).replace(/ (abends|früh)$/, ""));
+    return upperStarts(inVoice(t, v, s.ctx.investigatorSurname ?? "Brack", false));
+  };
+  const tell = (id: string, t: Testimony) => {
+    if (!s.testimonies.some((x) => x.from === who && x.about === id && x.t.kind === t.kind)) s.testimonies.push({ from: who, about: id, t });
+  };
+  const done = (text: string, ownPlace: boolean): LogEntry => {
+    // Wer dabei sagt, wo er selbst war, hat auch das ausgesagt.
+    if (ownPlace) s.placed.add(who);
+    const said = onceInFull(s, text);
+    noteSpoken(s, who, { text: said } as Answer);
+    checkNight(s, effects);
+    const closing = spend(s, who, COST.ask, effects);
+    return { action, who, text: said, effects, ...(named.length > 0 ? { named } : {}), ...(closing !== null ? { closing } : {}) };
+  };
+  const finished = s.asked.has(`${key}|fertig`);
+  if (finished) return done(line(l.schonGesagt), false);
+  const lead = again ? `${line(l.nachgeben)} ` : "";
+  const feeling = s.reactions.get(who)!.feeling;
+
+  if (about === undefined) {
+    const seen = sawOf(s.night, who).filter((x) => !s.slain.has(x.who));
+    // Wer lügt, bleibt vage; wer sich nur nicht traut, klingt beim ersten Mal manchmal genauso. Erst das Nachhaken trennt die beiden.
+    const spot = (SPOTS as readonly string[]).includes(stay.claim);
+    const vague = seen.length === 0 && stay.lies && spot;
+    if (!again && (vague || (seen.length > 0 && !stay.lies && rng() < (NIGHT_SHY[feeling] ?? NIGHT_SHY_ELSE)))) {
+      effects.push(`${v.name} weicht der Frage aus. Nachhaken lohnt sich vielleicht.`);
+      return done(line(spot && (vague || rng() < 0.6) ? l.vage : l.ausweichen), false);
+    }
+    s.asked.add(`${key}|fertig`);
+    const there = seen.filter((x) => x.t.kind === "there").slice(0, 2);
+    const outside = seen.find((x) => x.t.kind === "outside");
+    const parts: string[] = [];
+    let place = false;
+    if (there.length > 0) {
+      for (const x of there) tell(x.who, x.t);
+      place = true;
+      parts.push(stay.claim.startsWith("with:") ? line(l.beiIhm, { id: there[0]!.who }) : line(l.dort, { ids: there.map((x) => x.who) }));
+    }
+    if (outside !== undefined && outside.t.kind === "outside") {
+      tell(outside.who, outside.t);
+      parts.push(line(l.draussen, { id: outside.who, hour: outside.t.hour }));
+    }
+    if (parts.length === 0) {
+      place = !vague;
+      parts.push(line(stay.claim === HOME ? l.niemandHeim : place ? l.niemandOrt : l.vage));
+    }
+    return done(`${vague ? "" : lead}${parts.join(" ")}`, place);
+  }
+
+  const claim = s.night.stays.get(about)!.claim;
+  const t = confirmOf(s.night, who, about);
+  const against = t === null ? null : contradicts(claim, t);
+  // Gegen jemanden, der einem nahesteht, sagt man nicht gleich aus.
+  if (against === true && !again && !stay.lies && closeness(v, person(s, about)) >= 3) {
+    effects.push(`${v.name} weicht der Frage aus. Nachhaken lohnt sich vielleicht.`);
+    return done(line(l.freund, { id: about }), false);
+  }
+  s.asked.add(`${key}|fertig`);
+  const ort = placeText(s, claim);
+  if (t === null) {
+    if (stay.claim === claim && claim !== HOME) return done(`${lead}${line(l.vage)}`, false);
+    const home = claim === HOME && rng() < 0.5;
+    return done(`${lead}${home ? line(l.weissNichtHeim, { id: about }) : line(l.weissNicht, { id: about })}`, !home);
+  }
+  tell(about, t);
+  if (t.kind === "light") effects.push(`Bei ${person(s, about).name} brannte Licht. Das passt zur Aussage, beweist sie aber nicht.`);
+  else if (against === false) effects.push(`${v.name} bestätigt, was ${person(s, about).name} über die Nacht sagt.`);
+  const text =
+    t.kind === "light" ? line(l.licht, { id: about })
+    : t.kind === "outside" ? line(against === true ? l.neinDraussen : l.vielleichtDraussen, { id: about, hour: t.hour, ort })
+    : t.kind === "absent" ? (claim === `with:${who}` ? line(l.neinBeiMir, { id: about }) : line(l.neinDa, { id: about, ort }))
+    : against === true ? line(l.neinWoanders, { id: about, ort, dort: placeText(s, t.place) })
+    : claim === `with:${who}` ? line(l.jaBeiMir, { id: about })
+    : stay.claim === `with:${about}` ? line(l.jaBei, { id: about })
+    : line(l.ja, { id: about, ort });
+  return done(`${lead}${text}`, t.kind === "absent" ? claim !== `with:${who}` : t.kind === "there" && claim !== `with:${who}`);
+}
+
+/** A capital at the start of each sentence, after a placeholder was filled with „in der Taverne“. */
+function upperStarts(t: string): string {
+  return t.replace(/(^|[.!?…]\s+)(\p{Ll})/gu, (_, a: string, b: string) => `${a}${b.toUpperCase()}`);
 }
 
 function press(s: InterrogationState, who: string, leverageId: number): LogEntry {
@@ -697,7 +881,9 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
   // sondern lenkt ab: sonst las sich das Geheimnis wie das Geständnis der Tat (Seed 3043, Dorcas Blackett).
   const deflects = lev.true && lev.kind === "accusation" && lev.secretId === undefined && (v.pressureResponse === "break_down" || (v.pressureResponse === "confess" && !isCulprit(s, who))) && v.secrets.some((x) => !s.exposed.has(`${who}#${x.id}`));
   const reaktion = !lev.true ? "falsch" : deflects && investigatorLines().vorhaltAntwort?.accusation?.ablenken !== undefined ? "ablenken" : PRESS_REACTION[v.pressureResponse];
-  const leadPool = investigatorLines().vorhaltAntwort?.[lev.kind]?.[reaktion] ?? investigatorLines().vorhaltAntwort?.accusation?.[reaktion];
+  const allLeads = investigatorLines().vorhaltAntwort?.[lev.kind]?.[reaktion] ?? investigatorLines().vorhaltAntwort?.accusation?.[reaktion];
+  // „Gut, das mit Ada war nicht wahr.“ passt nur, wenn sich die Person auf Ada berufen hat.
+  const leadPool = lev.night === undefined || lev.night.claim === `with:${lev.from}` ? allLeads : allLeads?.filter((x) => !/(bei|mit) \{Zeuge\}/.test(x));
   const withLead = (a: Answer) => {
     const line = a.text;
     if (leadPool === undefined || line.includes(facts.Zeuge)) return line;
@@ -744,8 +930,9 @@ function press(s: InterrogationState, who: string, leverageId: number): LogEntry
       if (smaller !== undefined) exposeSecret(smaller.id);
     }
   } else if (response === "lie_again") {
-    effects.push(`${v.name} bleibt bei der Lüge. Mit einem zweiten Druckmittel bricht es vielleicht.`);
-    if (s.usedLeverage.size > 0 && s.leverage.filter((l) => l.against === who && s.usedLeverage.has(l.id)).length >= 2 && lev.secretId !== undefined) exposeSecret(lev.secretId);
+    const second = s.leverage.filter((l) => l.against === who && s.usedLeverage.has(l.id)).length >= 2;
+    effects.push(`${v.name} bleibt bei der Lüge.${second ? "" : " Mit einem zweiten Druckmittel bricht es vielleicht."}`);
+    if (second && lev.secretId !== undefined) exposeSecret(lev.secretId);
   } else if (response === "rage" || response === "attack") {
     effects.push(response === "attack" ? `${v.name} geht auf dich los. ${v.pressureText}` : `${v.name} tobt. ${v.pressureText}`);
     if (lev.secretId !== undefined && response === "rage") exposeSecret(lev.secretId);
@@ -796,9 +983,27 @@ export const RELATED_COLOUR = 0.55;
 /** Colour lines that say nobody else was there. */
 const ALONE = /\ballein\b|\bnur ich\b|\bkeiner (mehr|da|gesehen)\b|redet einem keiner/i;
 
+/** … or that the place was empty. */
+const EMPTY = /da nachts? keiner|nachts keiner|war leer|keiner dazwischen|keiner zusieht|wer den Wirt/i;
+
 /** Whether a line names someone of the village other than the speaker. */
 function namesSomeone(s: InterrogationState, who: string, text: string): boolean {
   return s.village.villagers.some((x) => x.id !== who && x.name.split(/\s+/).some((n) => n.length > 2 && new RegExp(`\\b${n}\\b`).test(text)));
+}
+
+/** Whoever accuses someone they met outside that night says so: the accusation comes with an observation one can check. */
+function nightReason(s: InterrogationState, who: string, a: Answer, effects: string[]): Answer | undefined {
+  const target = a.about?.suspect;
+  if (a.occasion !== "suspicion" || a.stance !== "truth" || target === undefined || a.facts === undefined) return undefined;
+  const seen = sawOf(s.night, who).find((x) => x.who === target && x.t.kind === "outside")?.t;
+  if (seen === undefined || seen.kind !== "outside") return undefined;
+  const f = person(s, target).sex === "f";
+  const v = person(s, who);
+  const line = pickLine(investigatorLines().nacht.grund, momentRng(s, "grund", who), s.saidLines)
+    .replaceAll("{er}", f ? "sie" : "er").replaceAll("{Er}", f ? "Sie" : "Er").replaceAll("{ihn}", f ? "sie" : "ihn").replaceAll("{Zeit}", hourText(seen.hour).replace(/ (abends|früh)$/, ""));
+  s.testimonies.push({ from: who, about: target, t: seen });
+  checkNight(s, effects);
+  return { ...a, text: `${toFact(a.text, [a.facts.Verdaechtiger])} ${inVoice(line, v, s.ctx.investigatorSurname ?? "Brack", false)}` };
 }
 
 function withColour(s: InterrogationState, who: string, a: Answer): Answer {
@@ -843,7 +1048,9 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   if (told !== undefined && s.saidLines.has(told)) return a;
   // Wer eben einen Zeugen genannt hat („Nathaniel natürlich!“), sagt danach nicht „Allein. Schreib das ruhig auf.“
   const withSomeone = a.occasion === "whereabouts" && namesSomeone(s, who, a.text);
-  const fresh = pool?.filter((x) => !s.saidLines.has(x) && !(withSomeone && ALONE.test(x)));
+  // An den Orten der Nacht waren auch andere: kein „Der Bahnsteig war leer.“, wenn gleich jemand sagt, wen er dort sah.
+  const crowded = a.occasion === "whereabouts" && a.about?.place !== HOME;
+  const fresh = pool?.filter((x) => !s.saidLines.has(x) && !((withSomeone || crowded) && ALONE.test(x)) && !(crowded && EMPTY.test(x)));
   if (fresh === undefined || fresh.length === 0) return a;
   if (told !== undefined) s.saidLines.add(told);
   pool = fresh;
@@ -1386,6 +1593,21 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     return `${pickLine(all.druck, rng, s.saidLines, avoid)} ${lev === undefined ? "" : toFace(s, lev)}`.trim();
   }
   if (action.kind === "reply") return replyLine(s, action.who, action.how, rng);
+  if (action.kind === "witness") {
+    const again = s.asked.has(action.about === undefined ? `${action.who}|gesehen` : `${action.who}|stimmt|${action.about}`);
+    if (action.about === undefined) {
+      const bridge = again ? "" : bridgeFor(s, action.who, undefined, momentRng(s, "bruecke", action.who));
+      const q = pickLine(again ? all.nacht.frageWieder : all.nacht.frage, rng, s.saidLines, avoid);
+      return bridge === "" ? q : `${bridge} ${q}`;
+    }
+    const x = person(s, action.about);
+    const claim = s.night.stays.get(action.about)?.claim ?? HOME;
+    const f = x.sex === "f";
+    // „Hast du ihn da gesehen?“ fragt man nicht, wenn er im eigenen Bett gelegen haben will.
+    const pruefen = claim === HOME ? all.nacht.pruefen.filter((l) => !l.includes("da gesehen")) : all.nacht.pruefen;
+    return upperStarts(pickLine(again ? all.nacht.pruefenWieder : pruefen, rng, s.saidLines, avoid)
+      .replaceAll("{Name}", x.name).replaceAll("{er}", f ? "sie" : "er").replaceAll("{ihn}", f ? "sie" : "ihn").replaceAll("{Ort}", claim === `with:${action.who}` ? "bei dir" : placeText(s, claim)));
+  }
   if (action.kind === "remark") {
     const said = all.einwuerfe[action.tone].saetze;
     const fresh = s.laterCase ? said.filter((x) => !NEW_HERE.test(x)) : said;
@@ -1708,6 +1930,13 @@ export function toFace(s: InterrogationState, l: Leverage): string {
     }
     return `${from} hat mir erzählt, was du verbirgst.`;
   }
+  if (l.kind === "alibi" && l.night !== undefined) {
+    const { claim, t } = l.night;
+    const p = investigatorLines().nacht.vorhalt;
+    const pool = claim === `with:${l.from}` ? p.beiMir : t.kind === "outside" ? p.draussen : t.kind === "there" ? p.woanders : p.da;
+    const line = pickLine(pool, momentRng(s, "alibi", l.from), s.saidLines);
+    return upperStarts(line.replaceAll("{Zeuge}", from).replaceAll("{Ort}", placeText(s, claim)).replaceAll("{Dort}", t.kind === "there" ? placeText(s, t.place) : "").replaceAll("{Zeit}", t.kind === "outside" ? hourText(t.hour).replace(/ (abends|früh)$/, "") : ""));
+  }
   if (l.kind === "alibi") {
     // Haben sich zwei auf denselben Zeugen berufen, sagt Brack dem Zweiten nicht wortgleich dasselbe (Seed 3144).
     const again = s.saidLines.has(`alibi|${l.from}`);
@@ -1721,7 +1950,7 @@ export function act(s: InterrogationState, action: Action): LogEntry {
   if (action.kind !== "reply") s.pending.delete(action.who);
   // Auch Bracks Satz nennt einen Namen nur einmal voll: „Dann steht dein Wort gegen das von Sam Vickers. Sam meint, …“
   const said = onceInFull(s, investigatorSays(s, action));
-  const e = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about, action.tone) : action.kind === "press" ? press(s, action.who, action.leverage) : action.kind === "remark" ? remark(s, action.who, action.tone, said) : action.kind === "farewell" ? farewell(s, action.who) : reply(s, action.who, action.how);
+  const e = action.kind === "ask" ? ask(s, action.who, action.occasion, action.about, action.tone) : action.kind === "press" ? press(s, action.who, action.leverage) : action.kind === "remark" ? remark(s, action.who, action.tone, said) : action.kind === "witness" ? witness(s, action.who, action.about) : action.kind === "farewell" ? farewell(s, action.who) : reply(s, action.who, action.how);
   // Auf den Ton der letzten Zeile kann der Ermittler einmal eingehen; ein Einwurf selbst öffnet keinen neuen.
   if (action.kind !== "remark" && e.answer !== undefined && !s.closed.has(action.who)) s.remarkable.set(action.who, { blockId: e.answer.blockId, feeling: e.answer.feeling, stance: e.answer.stance, text: e.text });
   else s.remarkable.delete(action.who);
@@ -1739,7 +1968,7 @@ export function replay(village: VillageState, cast: Cast, bank: Bank, actions: r
 }
 
 /**
- * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>`, `a:<slug>:greeting:<tone>`, `p:<slug>:<leverage>`, `q:<slug>:<reply>`, `l:<slug>:abschied` and `t:<slug>:<remark>` (the villager
+ * Actions as a compact string for a link: `a:<slug>:<occasion>`, `a:<slug>:about_person:<slug>`, `a:<slug>:greeting:<tone>`, `p:<slug>:<leverage>`, `q:<slug>:<reply>`, `l:<slug>:abschied`, `j:<slug>:gesehen`, `j:<slug>:stimmt:<slug>` and `t:<slug>:<remark>` (the villager
  * id without `villager:`), joined by commas. Unknown or malformed parts are dropped.
  */
 export function encodeActions(actions: readonly Action[]): string {
@@ -1752,6 +1981,8 @@ export function encodeActions(actions: readonly Action[]): string {
           ? `p:${slug(a.who)}:${a.leverage}`
           : a.kind === "remark"
             ? `t:${slug(a.who)}:${a.tone}`
+            : a.kind === "witness"
+              ? `j:${slug(a.who)}:${a.about === undefined ? "gesehen" : `stimmt:${slug(a.about)}`}`
             : a.kind === "farewell"
               ? `l:${slug(a.who)}:abschied`
               : `q:${slug(a.who)}:${a.how}`,
@@ -1762,7 +1993,7 @@ export function encodeActions(actions: readonly Action[]): string {
 export function decodeActions(raw: string, max = 200): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    const m = /^([alpqt]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
+    const m = /^([ajlpqt]):([a-z0-9-]{1,64}):([a-z_]{1,20}|[0-9]{1,4})(?::([a-z0-9-]{1,64}))?$/.exec(part);
     if (m === null) continue;
     const [, kind, slug, rest, about] = m as unknown as [string, string, string, string, string | undefined];
     const who = `villager:${slug}`;
@@ -1771,6 +2002,8 @@ export function decodeActions(raw: string, max = 200): Action[] {
     else if (kind === "t" && about === undefined && (REMARK_TONES as readonly string[]).includes(rest)) out.push({ kind: "remark", who, tone: rest as RemarkTone });
     else if (kind === "a" && about === undefined && (rest === "greeting" || rest === "heartpiece_lost" || (QUESTIONS as readonly string[]).includes(rest))) out.push({ kind: "ask", who, occasion: rest as Occasion });
     else if (kind === "p" && /^[0-9]+$/.test(rest)) out.push({ kind: "press", who, leverage: Number(rest) });
+    else if (kind === "j" && rest === "gesehen" && about === undefined) out.push({ kind: "witness", who });
+    else if (kind === "j" && rest === "stimmt" && about !== undefined) out.push({ kind: "witness", who, about: `villager:${about}` });
     else if (kind === "l" && about === undefined && rest === "abschied") out.push({ kind: "farewell", who });
     else if (kind === "q" && about === undefined && (REPLIES as readonly string[]).includes(rest)) out.push({ kind: "reply", who, how: rest as ReplyHow });
   }

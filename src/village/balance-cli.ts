@@ -5,11 +5,12 @@ import { generateEvidence } from "./evidence.ts";
 import { oracleHours, playBot } from "./balance.ts";
 import { startInvestigation } from "./investigation.ts";
 
-// npm run probe:schwere -- [Seeds=20] [rival] [ab=erster Seed] [q=Fragen je Person]: plays every case of N runs with the bot and prints how hard they are.
+// npm run probe:schwere -- [Seeds=20] [rival] [ab=erster Seed] [q=Fragen je Person] [nacht=auch nach der Nacht fragen]: plays every case of N runs with the bot and prints how hard they are.
 const n = Number(process.argv[2] ?? 20);
 const from = Number(process.argv.find((a) => a.startsWith("ab="))?.slice(3) ?? 1);
 const withRival = process.argv.includes("rival");
 const questions = Number(process.argv.find((a) => a.startsWith("q="))?.slice(2) ?? 0);
+const night = process.argv.includes("nacht");
 const bank = defaultBank();
 const village = hagsend();
 const rows: { seed: number; i: number; sus: number; chains: number; oracle: number; end: string; right: boolean; hours: number; deadline: number; rivalH: number; temp: string }[] = [];
@@ -19,7 +20,7 @@ for (let seed = from; seed < from + n; seed++) {
     const e = generateEvidence(c.before, c.cast);
     const culprits = c.cast.participants.filter((p) => p.role === "culprit").map((p) => p.id as string);
     const s0 = startInvestigation(c.before, c.cast, bank, { rival: withRival ? "Rivale" : null });
-    const r = playBot(c.before, c.cast, bank, { rival: withRival ? "Rivale" : null, questions });
+    const r = playBot(c.before, c.cast, bank, { rival: withRival ? "Rivale" : null, questions, night });
     const lead = c.before.villagers.find((v) => v.id === (c.cast.participants.find((p) => p.role === "culprit" && p.culpritRole === "direct_actor")?.id ?? culprits[0]))!;
     rows.push({ seed, i: c.index, sus: e.suspects.length, chains: e.chains.length, oracle: oracleHours(e, culprits), end: r.end, right: r.right, hours: r.hours, deadline: Math.round((s0.deadline - 420) / 6) / 10, rivalH: Math.round(((s0 as any).rivalAt ?? 2640) - 420) / 60, temp: lead.temperament });
   }
