@@ -127,7 +127,7 @@ export type InterrogationState = {
  * person was the victim, how it ended, and the person's lines then (`used`, keys of the repeat lock), so
  * they do not say the same sentences again and Brack does not introduce himself twice.
  */
-export type Met = { readonly id: string; readonly opfer?: string; readonly wasVictim: boolean; readonly ended: "gut" | "zu" | "vorgehalten"; readonly used: readonly string[]; /** Their accusation, held against someone, proved wrong. */ readonly misled?: boolean };
+export type Met = { readonly id: string; readonly opfer?: string; readonly wasVictim: boolean; readonly ended: "gut" | "zu" | "vorgehalten"; readonly used: readonly string[]; /** Their accusation, held against someone, proved wrong. */ readonly misled?: boolean; /** Their accusation, held against someone, brought a confession. */ readonly helped?: boolean };
 
 /** How often Brack opens with who sent him, when someone did. */
 export const REFERRAL_GREETING = 0.5;
@@ -1197,6 +1197,8 @@ function reunionLine(s: InterrogationState, who: string, tone: OpenTone, rng: ()
         ? pickLine(w.vorgehalten, rng, s.saidLines, avoid)
         : m.misled === true && w.irregefuehrt !== undefined
           ? pickLine(w.irregefuehrt, rng, s.saidLines, avoid)
+        : m.helped === true && w.geholfen !== undefined
+          ? pickLine(w.geholfen, rng, s.saidLines, avoid)
         : m.opfer !== undefined && rng() < 0.6
           ? pickLine(w.bezug, rng, s.saidLines, avoid).replaceAll("{Opfer}", m.opfer)
           : pickLine(w.bekannt, rng, s.saidLines, avoid);
@@ -1241,6 +1243,7 @@ export function metRecords(s: InterrogationState): Met[] {
     ...(opfer !== undefined ? { opfer } : {}),
     wasVictim: victims.some((p) => p.id === id),
     // Hat Brack jemandem die Beschuldigung dieser Person vorgehalten, und sie war falsch, weiß er das beim nächsten Mal.
+    ...(s.leverage.some((l) => l.kind === "accusation" && l.from === id && s.confessed.has(l.against) && s.usedLeverage.has(l.id)) ? { helped: true } : {}),
     ...(s.log.some((e) => e.action.kind === "press" && e.effects.some((f) => f.includes("Druckmittel war falsch")) && s.leverage.some((l) => l.id === (e.action as { leverage: number }).leverage && l.kind === "accusation" && l.from === id)) ? { misled: true } : {}),
     ended: s.closed.has(id) ? "zu" : s.log.some((e) => e.who === id && e.action.kind === "press") ? "vorgehalten" : "gut",
     // Was die Person erzählt hat (Fehde, Bindung, Beziehung) und das Gerücht, das Brack ihr schon vorgehalten hat,
