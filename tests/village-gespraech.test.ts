@@ -346,7 +346,7 @@ describe("Spätere Fälle des Laufs", () => {
           if (!s.reactions.has(p.id)) continue;
           for (const tone of ["freundlich", "amtlich", "locker"] as const) {
             const e = act(s, { kind: "ask", who: p.id, occasion: "greeting", tone });
-            expect(e.said ?? "").not.toMatch(/neu in Hagsend|noch schlecht aus/);
+            expect(e.said ?? "").not.toMatch(/neu in Hagsend|noch schlecht aus|\bFremde[nr]?\b/);
           }
         }
       }
