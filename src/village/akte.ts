@@ -35,6 +35,8 @@ function share(from: InvestigationState, to: InvestigationState): void {
   to.seq = from.seq;
   to.digest = from.digest;
   to.standing = from.standing;
+  to.plotFound = [...from.plotFound];
+  to.named = from.named;
   to.awakeSince = local(to, abs(from, from.awakeSince));
   to.bag.clear();
   for (const [k, n] of from.bag) to.bag.set(k, n);
@@ -50,6 +52,13 @@ export function replayDesk(current: InvestigationState, prev: InvestigationState
   };
   for (const a of actions) {
     if (current.ended?.kind === "murdered") break;
+    // Das Finale gehört zum laufenden Fall, gleich welche Akte offen liegt. Danach ist der Run vorbei.
+    if (a.kind === "night") {
+      desk.focus = "current";
+      step(current, a);
+      continue;
+    }
+    if (current.finale !== null) break;
     if (a.kind === "file") {
       if (!a.open) {
         desk.focus = "current";

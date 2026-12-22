@@ -1,4 +1,5 @@
 import { COURT_DE } from "./trial.ts";
+import { finaleOpen, finalePoints, type Ending } from "./finale.ts";
 import { PLAN } from "./plot.ts";
 import type { InvestigationState } from "./investigation.ts";
 import { PATHS, RANKS, RIVALS, SEQUENCE_NOTE, START_PATHS } from "./paths.ts";
@@ -45,7 +46,11 @@ export type CaseRecord = {
   readonly next: string | null;
   /** Hauptakte: fragments found so far in the run, the finale (last case only) and, once over, the mastermind and plan. */
   readonly fragments?: number;
-  readonly finale?: "prevented" | "happened" | null;
+  readonly finale?: Ending | null;
+  /** The last case is over, but the night of the finale is not played yet; `next` leads there. */
+  readonly finaleOpen?: boolean;
+  /** Points for the ending (finale.ts); older records only have `finale`. */
+  readonly finalePoints?: number;
   readonly plotSect?: string | null;
   readonly plan?: string | null;
   readonly seq?: number;
@@ -102,12 +107,14 @@ export function caseRecord(s: InvestigationState, info: { seed: number; caseInde
     sold: s.sold.size,
     deal: s.ended?.kind === "deal",
     survivedAttack: s.survivedAttack,
-    runOver: s.ended?.kind === "murdered",
+    runOver: s.ended?.kind === "murdered" || s.night?.dead === true,
     text: s.ended?.text ?? "",
     next: s.ended?.kind === "murdered" ? null : info.next,
     fragments: s.plotFound.length,
     seq: s.seq,
     finale: s.finale,
+    finaleOpen: finaleOpen(s),
+    finalePoints: finalePoints(s),
     plotSect: s.finale !== null && s.plot !== null ? (s.village.sects.find((x) => x.id === s.plot!.sect)?.name ?? null) : null,
     plan: s.finale !== null && s.plot !== null ? (PLAN[s.plot.sect] ?? null) : null,
   };
@@ -149,9 +156,9 @@ function derive(store,data){
       if(r.right)p+=2;
       if(r.innocentDied)p-=3;
       if(r.kind==="fled"||r.kind==="mob"||r.kind==="deal")p-=1;
-      if(r.kind==="murdered")p-=2;
+      if(r.kind==="murdered"||r.runOver)p-=2;
       if(r.kind==="rival")p-=1;
-      if(r.finale==="prevented")p+=3;if(r.finale==="happened")p-=1;
+      if(typeof r.finalePoints==="number")p+=r.finalePoints;else if(r.finale==="prevented")p+=3;else if(r.finale==="happened")p-=1;
       tot.gifts+=r.gifts;tot.reads+=r.reads;tot.searches+=r.searches;tot.sold+=r.sold;
       if(r.deal)tot.deal=true;if(r.survivedAttack)tot.attack=true;
       if(r.court==="moor")tot.moor=true;if(r.right&&r.day===1)tot.fast=true;
@@ -159,7 +166,7 @@ function derive(store,data){
       if(r.kind==="rival"&&!r.innocentDied)tot.rivalWins++;
     });
     var last=run.cases[run.cases.length-1];
-    run.done=run.cases.some(function(r){return r.runOver;})||run.cases.some(function(r){return r.case===r.cases;});
+    run.done=run.cases.some(function(r){return r.runOver;})||run.cases.some(function(r){return r.case===r.cases&&!r.finaleOpen;});
     if(run.done&&!run.cases.some(function(r){return r.runOver;}))p+=2;
     run.points=p;points+=p;run.last=last;
     return run;
@@ -190,7 +197,7 @@ function caseLine(r){
 function panel(m,data){
   var rk=data.ranks[m.rank],next=data.ranks[m.rank+1];
   var h="<section class='card meta-rank'><h2>Dein Stand beim Kreisgericht</h2><p><b>"+esc(rk.name)+"</b> · "+m.points+" Punkte"+(next?" · nächster Rang ab "+next.min+" ("+esc(next.name)+")":"")+"</p><p class='muted'>Zum Start bekommst du: "+esc(rk.gives)+". Geld bleibt nie zwischen Runs.</p>";
-  h+="<p class='muted'>Punkte: richtig gelöst +2, Finale der Hauptakte verhindert +3 (geschehen −1), ganzer Run überstanden +2, Unschuldiger gehenkt −3 (auch wenn du das Urteil des Rivalen später richtigstellst, dann aber ohne die −1 für den Rivalen), Täter entwischt, Mob oder Bestechung −1, vom Rivalen abgenommen −1, tot −2.</p></section>";
+  h+="<p class='muted'>Punkte: richtig gelöst +2, Finale der Hauptakte verhindert +3 (mit dem Rivalen +2), verändert +2, mitgemacht 0, geschehen −1, ganzer Run überstanden +2, Unschuldiger gehenkt −3 (auch wenn du das Urteil des Rivalen später richtigstellst, dann aber ohne die −1 für den Rivalen), Täter entwischt, Mob oder Bestechung −1, vom Rivalen abgenommen −1, tot −2.</p></section>";
   h+="<section class='card meta-paths'><h2>Pfade</h2><p>Du kommst ohne Pfad nach Hagsend. Erst nach ein paar Fällen findet dich der Nebel aus deiner alten Welt: ein Paket mit Formeln. Dann wählst du, welchen Trank du trinkst. Offen sind diese Formeln:</p><div class='paths'>";
   data.paths.forEach(function(p,i){
     var open=m.unlocked.indexOf(p.id)>=0;
@@ -206,9 +213,9 @@ function panel(m,data){
     var path=data.paths.filter(function(p){return p.id===lastPath;})[0];
     h+="<article class='run'><h3>Run "+run.seed+(path?" · "+esc(path.title):" · ohne Pfad")+(run.done?"":" · läuft")+(run.last.seq&&run.last.seq<9?" · Sequenz "+run.last.seq:"")+" · "+(run.points>=0?"+":"")+run.points+"</h3><ul>"+run.cases.map(function(r){return "<li>"+caseLine(r)+"</li>";}).join("")+"</ul>";
     var fin=run.cases.filter(function(r){return r.finale;})[0];
-    if(fin)h+="<p><b>Hauptakte: "+(fin.finale==="prevented"?"Finale verhindert":"Finale geschehen")+"</b> ("+esc(fin.plotSect)+")</p>";
+    if(fin)h+="<p><b>Hauptakte: "+({prevented:"Finale verhindert",altered:"Finale verändert",joined:"Du hast mitgemacht",happened:"Finale geschehen"}[fin.finale]||"Finale")+"</b> ("+esc(fin.plotSect)+")</p>";
     else if(!run.done){var fr=run.last.fragments||0;h+="<p class='muted'>Hauptakte: "+fr+" Bruchstück"+(fr===1?"":"e")+" gefunden.</p>";}
-    if(!run.done&&run.last.next)h+="<p><a class='button' href='"+esc(run.last.next)+"'>Weiter mit Fall "+(run.last.case+1)+"</a></p>";
+    if(!run.done&&run.last.next)h+="<p><a class='button' href='"+esc(run.last.next)+"'>"+(run.last.finaleOpen?"Zur Neumondnacht":"Weiter mit Fall "+(run.last.case+1))+"</a></p>";
     h+="</article>";
   });
   h+="</section>";
