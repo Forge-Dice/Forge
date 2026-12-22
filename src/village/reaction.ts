@@ -434,8 +434,12 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     if (a.occasion === "own_secret" && a.stance === "lie") {
       // Wem die Person die Lüge schon in einem früheren Fall erzählt hat, dem erzählt sie sie mit dem anderen Anfang.
       const first = lieAnswer(v, rng);
-      const other = lieOpeners(v.standingLie.answers ?? []).find((x) => x !== first && !ctx.used.has(`luege|${v.id}|${x}`));
-      const text = ctx.used.has(`luege|${v.id}|${first}`) && other !== undefined ? other : first;
+      // Der gemerkte Text trägt oft einen Vorsatz („Ach, das alte Lied. …“): darum enthält, nicht gleich (Seed 3606, Gilbert Haxby).
+      // Auch der Anfang wird ausgetauscht („Da gibt’s nicht viel zu erzählen.“ → „Ach, das alte Lied.“): verglichen wird der Rest.
+      const body = (x: string) => x.split(/(?<=[.!?])\s+/).slice(1).join(" ") || x;
+      const told = (x: string) => [...ctx.used].some((k) => k.startsWith(`luege|${v.id}|`) && k.includes(body(x)));
+      const other = [...lieOpeners(v.standingLie.answers ?? []), ...(v.standingLie.answers ?? [])].find((x) => x !== first && !told(x));
+      const text = told(first) && other !== undefined ? other : first;
       answers.push({ occasion: a.occasion, stance: "lie", feeling: shown, blockId: "standardluege", text, truthful: false });
       continue;
     }
