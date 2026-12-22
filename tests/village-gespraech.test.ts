@@ -370,3 +370,24 @@ describe("Gerede nach einem Urteil", () => {
     expect(said.some((x) => second.text.includes(x.split("{Name}")[1]!.trim() || x))).toBe(false);
   });
 });
+
+describe("Trauer um ein früheres Opfer", () => {
+  it("wer einem Opfer eines früheren Falls nahestand, dem sagt Brack sein Beileid, und die Person antwortet darauf", async () => {
+    const { startInterrogation, act } = await import("../src/village/interrogation.ts");
+    const t = investigatorLines().trauer!;
+    for (const { run } of runs) {
+      const c = run.cases[1]!;
+      const people = c.cast.participants.filter((p) => p.role !== "victim").map((p) => p.id);
+      const close = c.before.villagers.find((v) => people.includes(v.id) && v.bonds.some((b) => (b.kind === "family" || b.kind === "love") && b.strength >= 3 && !people.includes(b.to)));
+      if (close === undefined) continue;
+      const lost = close.bonds.find((b) => (b.kind === "family" || b.kind === "love") && b.strength >= 3 && !people.includes(b.to))!.to;
+      const s = startInterrogation(c.before, c.cast, bank, { mourned: [lost], laterCase: true });
+      const e = act(s, { kind: "ask", who: close.id, occasion: "greeting", tone: "mitfuehlend" });
+      expect(t.brack.some((x) => (e.said ?? "").startsWith(x.split("{Name}")[0]!))).toBe(true);
+      const answers = [...t.antwort.gut, ...t.antwort.egal, ...t.antwort.schlecht].map((x) => x.split("{Name}")[0]!);
+      expect(answers.some((x) => e.text.startsWith(x))).toBe(true);
+      return;
+    }
+    throw new Error("kein Fall mit enger Bindung gefunden");
+  });
+});
