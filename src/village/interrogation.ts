@@ -1014,6 +1014,14 @@ const WARM_GREETING: readonly string[] = ["relief", "glee", "indifference", "*"]
  */
 function greetingText(s: InterrogationState, v: Villager, lead: string, outcome: Outcome, greeting: Answer, rng: () => number): string {
   if (lead === "") return greeting.text;
+  const text = greetingBody(s, v, lead, outcome, greeting, rng);
+  // „Komm rein. Komm rein und mach die Tür zu.“: ein Satz des Anfangs, mit dem der nächste wieder beginnt, fällt weg.
+  const parts = text.split(/(?<=[.!?…])\s+/);
+  const bare = (x: string) => x.toLowerCase().replace(/[.!?…,“”"»]/g, "").trim();
+  return parts.filter((x, i) => i + 1 >= parts.length || bare(x).length < 4 || !bare(parts[i + 1]!).startsWith(bare(x))).join(" ");
+}
+
+function greetingBody(s: InterrogationState, v: Villager, lead: string, outcome: Outcome, greeting: Answer, rng: () => number): string {
   // Wer schon mit einer Frage reagiert („Was willst du?“), sagt danach nichts mehr: die Frage muss am Ende stehen.
   if (/\?[“”"»]*$/.test(lead)) return lead;
   // Nach einem guten Anfang darf die eigene Begrüßung folgen, wenn sie ein kurzer Satz ist; nach einem
