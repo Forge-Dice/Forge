@@ -1115,7 +1115,7 @@ export function step(s: InvestigationState, action: Action): Entry {
 function stepCore(s: InvestigationState, action: Action): Entry {
   const t0 = s.t;
   // Ein Gespräch dauert, solange man mit derselben Person redet; jede andere Handlung beendet es.
-  const partner = action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "read" ? action.reader : action.kind === "sell" ? s.talkingTo : null;
+  const partner = action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark" || action.kind === "witness" || action.kind === "check" || action.kind === "pay" ? action.who : action.kind === "read" ? action.reader : action.kind === "sell" ? s.talkingTo : null;
   if (action.kind !== "sell") s.talkingTo = partner !== null && s.known.has(partner) && s.verhoer.reactions.has(partner) && !s.dead.has(partner) ? partner : null;
   const effects: string[] = [];
   const done = (text: string, who?: string): Entry => {
@@ -1125,7 +1125,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
   };
   if (action.kind === "file") return done("(eine alte Akte gibt es nur im nächsten Fall)");
   if (s.ended !== null) return done("(der Fall ist vorbei)");
-  if (action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark" || action.kind === "farewell") {
+  if (action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark" || action.kind === "witness" || action.kind === "farewell") {
     if (!s.known.has(action.who)) return done("(diese Person kennst du noch nicht)");
     if (s.dead.has(action.who)) return done("(tot)", action.who);
     const first = ![...s.verhoer.asked].some((k) => k.startsWith(`${action.who}|`));
@@ -1182,7 +1182,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     // Nur wer im Satz wirklich vorkommt: eine Gegenfrage oder ein Ausweichen nennt das Ziel oft nicht (Seb 2026-12-18).
     const said = r.text.toLowerCase();
     const spoken = (id: string) => person(s, id).name.split(/\s+/).some((w) => w.length > 2 && said.includes(w.toLowerCase()));
-    const named = [ans?.about?.suspect, ans?.about?.person, ans?.about?.witness].filter((x): x is string => x !== undefined && spoken(x));
+    const named = [ans?.about?.suspect, ans?.about?.person, ans?.about?.witness, ...(r.named ?? [])].filter((x): x is string => x !== undefined && spoken(x));
     const lev = s.verhoer.leverage.filter((l) => r.effects.some((f) => f.includes(l.text))).flatMap((l) => [l.against, l.from]);
     learn(s, [...named, ...lev], effects);
     const lead = leadOf(s.cast);
@@ -1190,7 +1190,7 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     const greeting = action.kind === "ask" && action.occasion === "greeting";
     if (greeting && first && s.path === "moor" && met.faction === "faction:moorleute") digest(s, effects);
     if (!greeting && action.kind !== "remark" && action.kind !== "farewell" && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
-    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" || action.kind === "farewell" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : MINUTES.press), effects);
+    advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" || action.kind === "farewell" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : action.kind === "witness" ? (action.about === undefined ? MINUTES.ask : MINUTES.confirm) : MINUTES.press), effects);
     // Die Erwähnung sagt die Person selbst, im Anschluss an ihre erste Antwort.
     const e0 = done(mentionText === "" ? r.text : `${r.text} ${mentionText}`, action.who);
     const e: Entry = r.closing !== undefined || r.said !== undefined ? { ...e0, ...(r.closing !== undefined ? { closing: r.closing } : {}), ...(r.said !== undefined ? { said: r.said } : {}) } : e0;
@@ -1350,7 +1350,7 @@ export function encodeInvestigation(actions: readonly Action[]): string {
   const slug = (id: string) => id.replace(/^villager:/, "");
   return actions
     .map((a) => {
-      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark" || a.kind === "farewell") return encodeVerhoer([a]);
+      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark" || a.kind === "witness" || a.kind === "farewell") return encodeVerhoer([a]);
       if (a.kind === "search") return `s:${a.place}`;
       if (a.kind === "read") return `r:${a.trace}:${slug(a.reader)}`;
       if (a.kind === "accuse") return `k:${slug(a.who)}${a.church ? ":kirche" : ""}`;
@@ -1376,7 +1376,7 @@ const PLACES: readonly PlaceId[] = ["tatort", "leiche", "nachlass", "taverne", "
 export function decodeInvestigation(raw: string, max = 300): Action[] {
   const out: Action[] = [];
   for (const part of raw.split(",").slice(0, max)) {
-    if (/^[alpqt]:/.test(part)) {
+    if (/^[alnpqt]:/.test(part)) {
       out.push(...decodeVerhoer(part, 1));
       continue;
     }

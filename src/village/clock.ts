@@ -36,7 +36,7 @@ export function nextHour(t: number, hour: number): number {
 }
 
 /** What an action costs, in minutes. */
-export const MINUTES = { greet: 10, remark: 5, ask: 30, press: 45, read: 60, deadNight: 120 } as const;
+export const MINUTES = { greet: 10, remark: 5, ask: 30, confirm: 15, press: 45, read: 60, deadNight: 120 } as const;
 
 /** Awake longer than this without sleep: exhausted, every third material trace is overlooked. */
 export const AWAKE_LIMIT = 18 * 60;
@@ -70,3 +70,10 @@ export function moonOn(moonAge: number, runDay: number): MoonDay {
 export function newMoonNight(moonAge: number, runStartDay: number, day: number): boolean {
   return moonOn(moonAge, runStartDay + day - 1).phase === "new";
 }
+
+/** Night hours a crime can fall into, and how the clock is said. */
+const CRIME_HOURS = [22, 23, 0, 1, 2, 3] as const;
+const HOUR_DE: Readonly<Record<number, string>> = { 20: "acht Uhr abends", 21: "neun Uhr abends", 22: "zehn Uhr abends", 23: "elf Uhr", 0: "Mitternacht", 1: "ein Uhr", 2: "zwei Uhr", 3: "drei Uhr", 4: "vier Uhr früh", 5: "fünf Uhr früh" };
+export const hourText = (h: number) => HOUR_DE[h] ?? `${h} Uhr`;
+/** The hour a case's crime window (two hours) starts at; the report, the traces and the talks all use it. */
+export const crimeHour = (seed: number): number => CRIME_HOURS[Math.floor(prng(seed ^ 0x70d)() * CRIME_HOURS.length)]!;
