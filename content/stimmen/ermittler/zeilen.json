@@ -4252,15 +4252,25 @@
   },
   "finder": {
     "tot": [
-      "Du hast {Opfer} gefunden. Wie war das?",
-      "Du warst als Erster bei {Opfer}. Was hast du gesehen?",
-      "Man sagt, du hast {Opfer} gefunden. Erzähl mir, wie das war.",
-      "Du hast den Fund gemeldet. Was hast du gesehen, als du zu {Opfer} kamst?"
+      "Du hast den Fund gemeldet. Was weißt du über {Opfer}?",
+      "Du warst als Erster da. Wie gut kanntest du {Opfer}?",
+      "Man sagt, du hast den Fund gemacht. Was kannst du mir über {Opfer} sagen?"
+    ],
+    "ausweichenTot": [
+      "Ich hab {Name} gefunden, mehr weiß ich nicht.",
+      "Ich will das Bild nicht noch mal vor Augen haben.",
+      "Ich bin nur vorbeigekommen. Mehr gibt’s dazu nicht zu sagen.",
+      "Frag mich nicht, wie das aussah. Ich hab Leute geholt, das war alles."
+    ],
+    "ausweichenWeg": [
+      "Ich hab nur gemerkt, dass {Name} fehlt. Mehr weiß ich nicht.",
+      "Ich hab’s gemeldet, weil’s sonst keiner getan hätte. Das ist alles.",
+      "Mir ist nur aufgefallen, dass keiner mehr da war. Frag andere."
     ],
     "weg": [
-      "Du hast gemeldet, dass {Opfer} fehlt. Wann ist dir das aufgefallen?",
-      "Du hast {Opfer} als Erster vermisst. Erzähl mir davon.",
-      "Du hast es gemeldet. Wann hast du {Opfer} zuletzt gesehen?"
+      "Du hast das Verschwinden gemeldet. Was weißt du über {Opfer}?",
+      "Du hast es gemeldet. Wie gut kennst du {Opfer}?",
+      "Du hast als Erster gemerkt, dass keiner mehr da war. Was kannst du mir über {Opfer} sagen?"
     ]
   },
   "trauer": {
