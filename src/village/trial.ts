@@ -113,7 +113,7 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
   const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi");
   const decisive = exhibits.some((e) => e.counted && e.decisive === true);
   const level = decisive || (weight >= HIGH && opportunity) ? "high" : weight >= HIGH || (opportunity && weight >= MEDIUM - 2) || weight >= MEDIUM + 2 ? "medium" : "low";
-  if (!opportunity && !decisive && weight >= HIGH) story.push("Viele Spuren, aber niemand kann sagen, wann der Angeklagte die Gelegenheit hatte.");
+  if (!opportunity && !decisive && weight >= HIGH) story.push(`Viele Spuren, aber niemand kann sagen, wann ${accused.sex === "f" ? "die Angeklagte" : "der Angeklagte"} die Gelegenheit hatte.`);
   const m = mood(s, accused);
   let convicted: boolean;
 
@@ -134,7 +134,7 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
       convicted = errs ? !right : right;
       if (errs) consequences.push("Das Moor hat sich geirrt. Es schuldet jetzt jemandem etwas.");
     }
-    story.push(convicted ? `Auf halbem Weg gibt das Holz nach. Das Moor hat geantwortet, und die Moorleute ziehen ${accused.sex === "f" ? "sie" : "ihn"} nur für die Strafe wieder heraus.` : "Am Morgen steht der Angeklagte am anderen Ufer, nass bis zur Brust. Das Moor hat ihn nicht gewollt.");
+    story.push(convicted ? `Auf halbem Weg gibt das Holz nach. Das Moor hat geantwortet, und die Moorleute ziehen ${accused.sex === "f" ? "sie" : "ihn"} nur für die Strafe wieder heraus.` : `Am Morgen steht ${accused.sex === "f" ? "die Angeklagte" : "der Angeklagte"} am anderen Ufer, nass bis zur Brust. Das Moor hat ${accused.sex === "f" ? "sie" : "ihn"} nicht gewollt.`);
   } else {
     if (court === "kreisrichter") story.push("Der Kreisrichter liest nur, was man anfassen kann. Gerede und Gespenster legt er beiseite.");
     if (level === "high") convicted = true;
@@ -167,7 +167,7 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
     }
   }
   if (convicted) consequences.push("Der Kreisrichter schickt das Honorar für ein Urteil, auch für ein falsches.");
-  if (!convicted && right) consequences.push("Der Täter ist frei und weiß jetzt, dass du ihn kennst.");
+  if (!convicted && right) consequences.push(accused.sex === "f" ? "Die Täterin ist frei und weiß jetzt, dass du sie kennst." : "Der Täter ist frei und weiß jetzt, dass du ihn kennst.");
   if (!convicted && !right) consequences.push(`${accused.name} vergisst diese Anklage nicht.`);
   return { accused: accusedId, court, movedToChurch, exhibits, weight, level, convicted, right, sentence, story, consequences, avengers: avengerIds };
 }
