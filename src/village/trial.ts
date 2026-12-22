@@ -1,6 +1,8 @@
 import { closeness } from "./reaction.ts";
 import type { Villager } from "./register.ts";
 import type { InvestigationState } from "./investigation.ts";
+import type { Leverage } from "./interrogation.ts";
+import { HOME } from "./nacht.ts";
 
 // Anklage und Urteil (concept „Anklage und Urteil“). Where and before whom an accusation is heard
 // depends on the accused: every faction has its own court. The verdict follows evidence weight and
@@ -85,6 +87,9 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
     if (w === 0) continue;
     exhibits.push({ what: l.text, weight: w, counted: !materialOnly });
   }
+  // Wer zur Tatzeit woanders unter Leuten war, hat zwar gelogen, aber die Tat nicht begangen: der Zeuge spricht für ihn.
+  const seenElsewhere = (l: Leverage) => l.night?.t.kind === "there" && l.night.t.place !== HOME && !l.night.t.place.startsWith("with:");
+  for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId && seenElsewhere(x))) exhibits.push({ what: `Dagegen: ${byId.get(l.from)!.name} hat ${accused.name} zur Tatzeit woanders gesehen.`, weight: -3, counted: true });
   if (s.seenPayments > 0) exhibits.push({ what: `Dagegen: Im Dorf erzählt man, der Ermittler kauft Aussagen (${s.seenPayments}× gesehen).`, weight: -s.seenPayments, counted: true });
   if (s.verhoer.confessed.has(accusedId)) exhibits.push({ what: `${accused.name} hat gestanden.`, weight: 6, counted: true, decisive: true });
 
@@ -110,7 +115,7 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
 
   const weight = exhibits.filter((e) => e.counted).reduce((a, e) => a + e.weight, 0);
   // Drei Stützen: wer (Spuren), wie (Gelegenheit: ein geplatztes Alibi), und was alles schlägt (Geständnis, Kirchenblut).
-  const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi");
+  const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi" && !seenElsewhere(l));
   const decisive = exhibits.some((e) => e.counted && e.decisive === true);
   const level = decisive || (weight >= HIGH && opportunity) ? "high" : weight >= HIGH || (opportunity && weight >= MEDIUM - 2) || weight >= MEDIUM + 2 ? "medium" : "low";
   if (!opportunity && !decisive && weight >= HIGH) story.push(`Viele Spuren, aber niemand kann sagen, wann ${accused.sex === "f" ? "die Angeklagte" : "der Angeklagte"} die Gelegenheit hatte.`);

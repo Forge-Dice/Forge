@@ -2,6 +2,8 @@ import type { Cast } from "./casting.ts";
 import { at, phaseOf, START } from "./clock.ts";
 import { inWindow, placeCost, type CaseEvidence, type PlaceId, type Trace } from "./evidence.ts";
 import { allTraces, explainedBy, placeOpen, startInvestigation, step, type Action, type InvestigationState } from "./investigation.ts";
+import { witnessTargets } from "./interrogation.ts";
+import { HOME } from "./nacht.ts";
 import type { VillageState } from "./register.ts";
 import type { Bank, Occasion } from "./voice/blocks.ts";
 
@@ -40,8 +42,24 @@ export function fitsTatzeit(s: InvestigationState, t: Trace): boolean {
 
 export type Tally = { readonly id: string; readonly score: number; readonly hits: number };
 
-/** How strongly the traces read so far point at each suspect (known people only). */
-export function tally(s: InvestigationState): Tally[] {
+/**
+ * What the talks about the night are worth next to the traces. Seen among people at the hour of the crime is the
+ * strongest word, met outside comes next. A place where he was only missed says little: many lie about the night.
+ */
+const NIGHT_WORTH = { seen: -1.5, outside: 1, missed: 0.25 };
+
+/** What the talks about the night say for (negative) or against (positive) someone. */
+export function nightScore(s: InvestigationState, id: string): number {
+  const about = s.verhoer.testimonies.filter((x) => x.about === id);
+  // „Er war daheim bei mir“ sagt auch, wer ihn deckt; an einem Ort unter Leuten gesehen zu werden, wiegt mehr.
+  if (about.some((x) => x.t.kind === "there" && x.t.place !== HOME && !x.t.place.startsWith("with:"))) return NIGHT_WORTH.seen;
+  const broken = s.verhoer.leverage.some((l) => l.kind === "alibi" && l.against === id);
+  if (about.some((x) => x.t.kind === "outside")) return broken ? NIGHT_WORTH.outside : NIGHT_WORTH.outside / 2;
+  return broken ? NIGHT_WORTH.missed : 0;
+}
+
+/** How strongly the traces read so far point at each suspect (known people only); with `night` also what the talks about the night say. */
+export function tally(s: InvestigationState, night = false): Tally[] {
   const score = new Map<string, { score: number; hits: number }>();
   for (const id of s.evidence.suspects) if (!s.dead.has(id)) score.set(id, { score: 0, hits: 0 });
   for (const t of allTraces(s)) {
@@ -57,6 +75,7 @@ export function tally(s: InvestigationState): Tally[] {
       if (x !== undefined) (x.score += w), x.hits++;
     }
   }
+  if (night) for (const [id, x] of score) x.score += nightScore(s, id);
   return [...score].map(([id, x]) => ({ id, ...x })).sort((a, b) => b.score - a.score || b.hits - a.hits);
 }
 
@@ -79,9 +98,14 @@ export type BotOptions = {
   readonly latest?: number;
   /** Questions per person after the greeting, like a human who talks (default 0: only greets). */
   readonly questions?: number;
+  /** Uses the talks about the night: asks everyone whom they saw and checks the claims of the leading suspects. */
+  readonly night?: boolean;
   /** How the case starts within a run (carry, calendar, plot …); without it the case stands alone. */
   readonly start?: Parameters<typeof startInvestigation>[3];
 };
+
+/** How many people at most the bot asks whether one claim is true. */
+const CHECKS_PER_CLAIM = 3;
 
 export function playBot(village: VillageState, cast: Cast, bank: Bank, opts: BotOptions = {}): BotResult {
   const s = startInvestigation(village, cast, bank, { ...opts.start, rival: opts.rival ?? null });
@@ -94,8 +118,11 @@ export function playBot(village: VillageState, cast: Cast, bank: Bank, opts: Bot
   const greeted = new Set<string>();
   const talked = new Map<string, number>();
   const searched = new Set<PlaceId>();
+  const sawAsked = new Map<string, number>();
+  const checks = new Map<string, number>();
+  const talks = (id: string) => !s.dead.has(id) && !s.verhoer.closed.has(id);
   const leader = () => {
-    const tl = tally(s).filter((x) => s.known.has(x.id));
+    const tl = tally(s, opts.night).filter((x) => s.known.has(x.id));
     const [a, b] = tl;
     return a !== undefined && a.hits >= 2 && a.score - (b?.score ?? 0) >= margin ? a.id : null;
   };
@@ -122,6 +149,13 @@ export function playBot(village: VillageState, cast: Cast, bank: Bank, opts: Bot
       doo({ kind: "ask", who: q, occasion: asks[n]! });
       continue;
     }
+    // 1c. Und wen sie in der Nacht gesehen haben; wer ausweicht, wird noch einmal gefragt.
+    const w = opts.night === true ? [...greeted].find((id) => talks(id) && (sawAsked.get(id) ?? 0) < 2 && !s.verhoer.asked.has(`${id}|gesehen|fertig`)) : undefined;
+    if (w !== undefined) {
+      sawAsked.set(w, (sawAsked.get(w) ?? 0) + 1);
+      doo({ kind: "witness", who: w });
+      continue;
+    }
     // 2. Gefundene, ungedeutete Spuren deuten lassen; ist der Deuter selbst verdächtig, eine zweite Meinung.
     const unread = allTraces(s).find((t) => s.found.has(t.id) && !s.readings.has(t.id) && t.readBy.some((r) => !s.dead.has(r)));
     if (unread !== undefined) {
@@ -146,6 +180,15 @@ export function playBot(village: VillageState, cast: Cast, bank: Bank, opts: Bot
       doo({ kind: "search", place: place.id });
       continue;
     }
+    // 3b. Die Spuren reichen nicht: bei den drei Vordersten nachprüfen, ob sie waren, wo sie sagen.
+    if (opts.night === true) {
+      const check = tally(s, true).slice(0, 3).flatMap((x) => [...greeted].filter((id) => talks(id) && (checks.get(x.id) ?? 0) < CHECKS_PER_CLAIM && !s.verhoer.asked.has(`${id}|stimmt|${x.id}`) && witnessTargets(s.verhoer, id).includes(x.id)).map((id) => ({ id, about: x.id })))[0];
+      if (check !== undefined) {
+        checks.set(check.about, (checks.get(check.about) ?? 0) + 1);
+        doo({ kind: "witness", who: check.id, about: check.about });
+        continue;
+      }
+    }
     // 4. Herumfragen, solange es Leute bringt, sonst warten.
     const unknown = s.cast.participants.some((p) => p.role !== "victim" && !s.known.has(p.id) && s.verhoer.reactions.has(p.id) && !s.dead.has(p.id));
     if (unknown) {
@@ -165,7 +208,7 @@ export function playBot(village: VillageState, cast: Cast, bank: Bank, opts: Bot
     doo({ kind: "wait", until: "evening" });
   }
   if (s.ended === null) {
-    const top = tally(s).find((x) => s.known.has(x.id));
+    const top = tally(s, opts.night).find((x) => s.known.has(x.id));
     if (top !== undefined) doo({ kind: "accuse", who: top.id, church: false });
     else doo({ kind: "drop" });
   }
