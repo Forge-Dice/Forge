@@ -1449,9 +1449,15 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const q = pickLine((s.cast.crime === "murder" ? fd.tot : fd.weg).filter((x) => !(/\bfehlt\b/.test(x) && s.cast.participants.filter((p) => p.role === "victim").length > 1)), rng, s.saidLines, avoid).replaceAll("{Opfer}", victimName(s));
     return bridge === "" ? q : `${bridge} ${q}`;
   }
-  const q = questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name, opfer: isVictim }, again, rng, s.saidLines);
+  const ask = () => questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name, opfer: isVictim }, again, rng, s.saidLines);
+  let q = ask();
+  // Nach „Bleiben wir bei Kilvert.“ nicht noch „Jetzt zu Leonard Kilvert.“ (Seed 4108, Fall 5): die Brücke hat den Namen schon.
+  for (let i = 0; i < 6 && bridge !== "" && about !== undefined && OVER_TO.test(q) && person(s, about).name.split(/\s+/).some((w) => bridge.includes(w)); i++) q = ask();
   return bridge === "" ? q : `${bridge} ${q}`;
 }
+
+/** Question openers that turn to a person, needless after a bridge that already named them. */
+const OVER_TO = /^(Jetzt zu|Und|Noch mal zu|Zurück zu) [^.?!]*[.?!]/;
 
 /** The same question turned on the investigator: „Wo warst du denn?“, „Was verschweigst du?“. */
 const TURNED: Partial<Record<Occasion, RegExp>> = {
