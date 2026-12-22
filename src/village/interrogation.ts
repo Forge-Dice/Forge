@@ -1475,8 +1475,9 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   }
   const ask = () => questionLine(action.occasion, r?.feeling ?? "indifference", { Opfer: victimName(s), Person: about === undefined ? undefined : person(s, about).name, opfer: isVictim }, again, rng, s.saidLines);
   let q = ask();
-  // Nach „Bleiben wir bei Kilvert.“ nicht noch „Jetzt zu Leonard Kilvert.“ (Seed 4108, Fall 5): die Brücke hat den Namen schon.
-  for (let i = 0; i < 6 && bridge !== "" && about !== undefined && OVER_TO.test(q) && person(s, about).name.split(/\s+/).some((w) => bridge.includes(w)); i++) q = ask();
+  // Nach „Bleiben wir bei Kilvert.“ nicht noch „Jetzt zu Leonard Kilvert.“ (Seed 4108, Fall 5), nach „Oswin, sagst du.“
+  // nicht „Oswin Gedge. Was ist das für ein Mensch?“: die Brücke hat den Namen schon.
+  for (let i = 0; i < 6 && bridge !== "" && about !== undefined && (OVER_TO.test(q) || q.startsWith(`${person(s, about).name}.`)) && person(s, about).name.split(/\s+/).some((w) => bridge.includes(w)); i++) q = ask();
   return bridge === "" ? q : `${bridge} ${q}`;
 }
 
