@@ -25,7 +25,7 @@ export type BlockQuery = {
 };
 
 /** Words that make a line about the victim speak of a dead person. */
-export const DEATH_WORDS = /\b(tot|tote[nmrs]?|gestorben|starb|sterben|Grab|Gräber|begraben|Beerdigung|beerdig\w*|Leiche\w*|Sarg|selig\w*|ermordet|umgebracht|Mord\w*|verstorben\w*|Totenwache|Trauer\w*|unter der Erde|ruht|ruhe in Frieden|vermiss\w*|hat gelebt|lebte|war ein|war eine|war mal|nie wieder|Tod)\b/i;
+export const DEATH_WORDS = /\b(tot|tote[nmrs]?|gestorben|starb|sterben|Grab|Gräber|begraben|Beerdigung|beerdig\w*|Leiche\w*|Sarg|selig\w*|ermordet|umgebracht|Mord\w*|verstorben\w*|Totenwache|Trauer\w*|unter der Erde|ruht|ruhe in Frieden|vermiss\w*|hat gelebt|lebte|war ein|war eine|war mal|nie wieder|Tod|ist jetzt beim|Platz im Himmel|im Himmel (?:besser|säße|wehtun)|würd’s im Himmel|nicht mehr da sind)\b/i;
 
 /** If no block fits a feeling, the engine tries these neighbours before giving up. */
 const NEIGHBOURS: Readonly<Record<Feeling, readonly Feeling[]>> = {
