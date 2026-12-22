@@ -1269,9 +1269,9 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     if (again === undefined && from !== undefined && ref !== undefined && rng() < REFERRAL_GREETING) {
       const lead = pickLine(ref, rng, s.saidLines, avoid).replaceAll("{Name}", person(s, from).name);
       s.saidLines.add(`verweis|${action.who}|${from}`);
-      // Kein „X hat mich zu dir geschickt. Der Kreisrichter hat mich hergeschickt …“.
-      const sent = /geschickt/.test(lead);
-      const intro = all.einstiege[action.tone ?? "amtlich"].saetze.filter((x) => (!s.laterCase || !NEW_HERE.test(x)) && !(sent && /geschickt/.test(x)));
+      // Kein „X hat mich zu dir geschickt. Der Kreisrichter hat mich hergeschickt …“, kein „Da ist dein Name gefallen. Brack ist mein Name.“
+      const echo = (x: string) => (/geschickt/.test(lead) && /geschickt/.test(x)) || (/\bName/.test(lead) && /\bName/.test(x));
+      const intro = all.einstiege[action.tone ?? "amtlich"].saetze.filter((x) => (!s.laterCase || !NEW_HERE.test(x)) && !echo(x));
       return `${lead} ${pickLine(intro, rng, s.saidLines, avoid)}`;
     }
     // Ab dem zweiten Fall ist Brack nicht mehr „neu in Hagsend“.
