@@ -1390,6 +1390,10 @@ function zeugeFuer(s: InterrogationState, who: string, a: Answer): { readonly by
   for (const e of s.log) {
     const c = e.who;
     if (c === who || e.answer?.occasion !== "whereabouts" || e.answer.about?.witness !== who || !s.spoken.has(`${c}|${who}`)) continue;
+    // Der Zeuge muss in der Ortsangabe selbst stehen, nicht nur im angehängten „Frag auch Joseph Lunt.“ (Seed 3203).
+    const parts = person(s, who).name.split(/\s+/).filter((x) => x.length > 2);
+    const claim = e.answer.text.replace(/(Frag auch|Wenn du schon fragst|Red mal mit|Hast du schon mit|Geh danach zu|Schau auch bei|Ich an deiner Stelle|Wenn du was hören willst|Wenn einer was weiß|Mehr als ich wissen)[^.!?]*[.!?]?.*$/s, "");
+    if (!parts.some((x) => new RegExp(`\\b${x}\\b`).test(claim))) continue;
     if (s.leverage.some((l) => l.kind === "alibi" && l.against === c && l.from === who)) return { by: c, fits: false };
     if (a.about?.place === `with:${c}` || a.about?.witness === c) return { by: c, fits: true };
   }
