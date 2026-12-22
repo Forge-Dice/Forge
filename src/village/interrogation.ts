@@ -133,7 +133,7 @@ export type Met = { readonly id: string; readonly opfer?: string; readonly wasVi
 export const REFERRAL_GREETING = 0.5;
 
 /** Opening lines that only fit the first days in the village. */
-const NEW_HERE = /neu in Hagsend|neu hier|noch schlecht aus|gerade angekommen|erst angekommen|\bFremde[nr]?\b/;
+const NEW_HERE = /neu in Hagsend|neu hier|noch schlecht aus|gerade angekommen|erst angekommen|\bFremde[nr]?\b|in der Kutsche/;
 
 /**
  * How the speaker names someone in a line of the engine: by first name when they share a surname or
