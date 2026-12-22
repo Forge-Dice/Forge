@@ -1417,6 +1417,10 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
   // Nennt schon der Zweite denselben Namen, hört Brack das: „Noch einmal Hosea. Erst Temperance Sherratt, jetzt du.“
   if (a.occasion === "suspicion" && a.about?.suspect !== undefined && a.facts?.Verdaechtiger !== undefined && b.verdachtWieder !== undefined) {
     const earlier = s.leverage.find((l) => l.kind === "accusation" && l.against === a.about!.suspect && l.from !== who);
+    // Ab dem Dritten mit demselben Namen nicht „Das ist schon das zweite Mal heute.“: beide vorher nennen.
+    const named = [...new Set(s.leverage.filter((l) => l.kind === "accusation" && l.against === a.about!.suspect && l.from !== who).map((l) => l.from))];
+    if (named.length >= 2 && b.verdachtMehrmals !== undefined && rng() < 0.75)
+      return tidy(pickLine(b.verdachtMehrmals, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Namen}", named.slice(-2).map((x) => person(s, x).name).join(" und ")));
     if (earlier !== undefined && rng() < 0.75)
       return tidy(pickLine(b.verdachtWieder, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Zeuge}", person(s, earlier.from).name));
   }
