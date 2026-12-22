@@ -1554,9 +1554,11 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
     const before = s.log.find((e) => e.who !== who && e.answer?.occasion === "whereabouts" && e.answer.facts?.Ort === ort && e.answer.stance !== null && !DODGES.includes(e.answer.stance));
     // Schon zwei vorher am selben Ort: nicht wieder nur den Ersten nennen („Auch zu Hause. Wie Susannah Tredwell.“ beim Dritten).
     const all = [...new Set(s.log.filter((e) => e.who !== who && e.answer?.occasion === "whereabouts" && e.answer.facts?.Ort === ort && e.answer.stance !== null && !DODGES.includes(e.answer.stance)).map((e) => e.who))];
-    if (all.length >= 2 && b.ortMehrmals !== undefined && rng() < 0.8) {
+    // Nur Zeilen, die im Fall noch nicht fielen: sonst kam „Schon wieder zu Hause. Das haben mir …“ zweimal (Seed 3905).
+    const mehrmals = b.ortMehrmals?.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|Versammlung/.test(x)) && !(all.length > 2 && /dritten/.test(x)) && !(soft && SPITZ.test(x)) && !s.saidLines.has(x)) ?? [];
+    if (all.length >= 2 && mehrmals.length > 0 && rng() < 0.8) {
       const names = all.slice(-2).map((x) => person(s, x).name);
-      return tidy(pickLine(b.ortMehrmals.filter((x) => !(HOME_PLACES.includes(ort) && /gesehen habt|Versammlung/.test(x)) && !(all.length > 2 && /dritten/.test(x)) && !(soft && SPITZ.test(x))), rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Namen}", `${names[0]} und ${names[1]}`));
+      return tidy(pickLine(mehrmals, rng, s.saidLines).replaceAll("{Ort}", ort).replaceAll("{Namen}", `${names[0]} und ${names[1]}`));
     }
     // Waren schon mehrere dort, nicht nur den Ersten nennen („Dasselbe hat mir Theodore erzählt“ beim Fünften).
     if (before !== undefined && all.length < 2 && b.ortWieder !== undefined && rng() < 0.8)
@@ -1580,10 +1582,12 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
     const refuted = s.leverage.find((l) => l.kind === "accusation" && l.against === a.about!.suspect && l.from !== who && s.log.some((e) => e.action.kind === "press" && e.action.leverage === l.id && e.effects.some((f) => f.includes("Druckmittel war falsch"))));
     if (refuted !== undefined && b.verdachtWiderlegt !== undefined)
       return tidy(pickLine(b.verdachtWiderlegt, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Zeuge}", person(s, refuted.from).name));
-    if (named.length >= 2 && b.verdachtMehrmals !== undefined && rng() < 0.75)
-      return tidy(pickLine(b.verdachtMehrmals, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Namen}", named.slice(-2).map((x) => person(s, x).name).join(" und ")));
-    if (earlier !== undefined && rng() < 0.75)
-      return tidy(pickLine(b.verdachtWieder, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Zeuge}", person(s, earlier.from).name));
+    const vm = b.verdachtMehrmals?.filter((x) => !s.saidLines.has(x)) ?? [];
+    if (named.length >= 2 && vm.length > 0 && rng() < 0.75)
+      return tidy(pickLine(vm, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Namen}", named.slice(-2).map((x) => person(s, x).name).join(" und ")));
+    const vw = b.verdachtWieder.filter((x) => !s.saidLines.has(x));
+    if (earlier !== undefined && vw.length > 0 && rng() < 0.75)
+      return tidy(pickLine(vw, rng, s.saidLines).replaceAll("{Name}", a.facts.Verdaechtiger).replaceAll("{Zeuge}", person(s, earlier.from).name));
   }
   if (a.occasion === "suspicion" && a.colour !== undefined && b.grund?.[a.colour] !== undefined && rng() < 0.6) return fill(pickLine(b.grund[a.colour]!, rng, s.saidLines), "{Name}", a.facts?.Verdaechtiger ?? a.facts?.Person ?? "");
   if (a.occasion === "suspicion" && a.facts?.Verdaechtiger !== undefined) {
