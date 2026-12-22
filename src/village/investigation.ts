@@ -511,6 +511,14 @@ const MENTION_LINES: readonly ((names: string, many: boolean) => string)[] = [
   (n) => `Frag mal ${n}. Ich sag nicht, warum.`,
   (n, many) => `Wenn einer was weiß, dann ${many ? "eher" : ""} ${n}.`,
   (n) => `Schau auch bei ${n} vorbei.`,
+  // Mehr Sätze, damit im Lauf (rund 18 Hinweise in fünf Fällen) nicht dieselben wiederkommen.
+  (n, many) => `Mit ${n} solltest du auch reden. ${many ? "Die kriegen" : "Da kriegt man"} mehr mit als ich.`,
+  (n) => `Klopf mal bei ${n} an.`,
+  (n, many) => `Und ${n}? ${many ? "Die haben" : "Hat"} bestimmt auch was gesehen.`,
+  (n) => `Ich würd noch zu ${n} gehen, an deiner Stelle.`,
+  (n) => `Vergiss ${n} nicht, wenn du schon rumfragst.`,
+  (n, many) => `Bei ${n} ${many ? "sind" : "ist"} die Fenster nachts länger hell als bei mir.`,
+  (n) => `Frag ${n}. Mehr sag ich dazu nicht.`,
 ];
 
 /** Said at goodbye: the people the person still wanted to name. */
@@ -526,7 +534,9 @@ function mentionLine(s: InvestigationState, names: string, many: boolean, farewe
   const list = farewell ? FAREWELL_MENTIONS : MENTION_LINES;
   const prefix = farewell ? "abschied" : "erwaehnung";
   const free = list.map((_, i) => i).filter((i) => !s.verhoer.saidLines.has(`${prefix}|${i}`));
-  const pool = free.length > 0 ? free : list.map((_, i) => i);
+  // Erst die, die im ganzen Lauf noch keiner gesagt hat (sonst „Da erfährst du vielleicht mehr als bei mir.“ in jedem Fall).
+  const fresh = free.filter((i) => !s.verhoer.saidLines.has(`lauf:${prefix}|${i}`));
+  const pool = fresh.length > 0 ? fresh : free.length > 0 ? free : list.map((_, i) => i);
   const i = pool[Math.floor(s.rng() * pool.length)]!;
   s.verhoer.saidLines.add(`${prefix}|${i}`);
   return list[i]!(names, many).replace(/\s+/g, " ");

@@ -168,7 +168,8 @@ export function brackLines(s: InterrogationState): string[] {
   const all = investigatorLines();
   // Auch die Ortsfarben („Hab noch Strümpfe gestopft, bis die Kerze aus war.“): sonst sagten sie im selben Lauf drei Leute.
   const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze), ...Object.values(all.farbe?.ort ?? {}).flat()]);
-  return [...s.saidLines].filter((x) => pools.has(x));
+  // Die Hinweissätze („Red mal mit … Da erfährst du vielleicht mehr als bei mir.“) auch: als eigene Schlüssel für den Lauf.
+  return [...s.saidLines].flatMap((x) => (pools.has(x) ? [x] : /^(erwaehnung|abschied)\|\d+$/.test(x) ? [`lauf:${x}`] : []));
 }
 
 /** An accusation of an earlier case of the run and how it ended. */
