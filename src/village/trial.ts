@@ -15,7 +15,7 @@ export const COURT_DE: Readonly<Record<Court, { name: string; /** „vor …“,
   kirche: { name: "Dorfversammlung in der Kirche, der Pfarrer leitet", before: "der Dorfversammlung in der Kirche", counts: "Beweise und Kirchenblut: wer dort laut lügt, blutet." },
   waage: { name: "Die Waage in der Mühle: Hamish Crowle wiegt Schuld gegen Beweise", before: "der Waage in der Mühle", counts: "Schriftstücke, Schulden, Geld. Wer Crowle etwas schuldet, wird geschont." },
   moor: { name: "Das Moorurteil: nachts über den Bohlenweg", before: "dem Moorurteil", counts: "Vorher bewiesene Schuld, sonst entscheidet das Moor, und es irrt in einem von drei Fällen." },
-  kreisrichter: { name: "Der Kreisrichter, per Postkutsche, in der alten Wartehalle", before: "dem Kreisrichter", counts: "Nur Sachspuren und Schriftstücke, kein Gerede. Dauert zwei Tage." },
+  kreisrichter: { name: "Der Kreisrichter, per Postkutsche, in der alten Wartehalle", before: "dem Kreisrichter", counts: "Nur Sachspuren und Schriftstücke, kein Gerede. Dauert zwei Tage. So lange sitzt der Angeklagte fest, außer er hatte schon gepackt." },
 };
 
 const COURT_OF: Readonly<Record<string, Court>> = { "faction:kirchspiel": "kirche", "faction:muehle": "waage", "faction:moorleute": "moor", "faction:bahnleute": "kreisrichter" };
@@ -43,6 +43,9 @@ export type Verdict = {
 };
 
 export const courtOf = (v: Villager): Court => COURT_OF[v.faction] ?? "kirche";
+
+/** How many people take revenge for one verdict: those closest to the convicted, and after a right verdict only one of them. */
+const AVENGERS = { right: 1, wrong: 3 };
 
 const HIGH = 9;
 const MEDIUM = 4;
@@ -163,7 +166,10 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
   if (convicted) {
     // Das Opfer des Falls lebt nicht mehr (oder hat selbst Klage geführt) und rächt seinen Täter nicht.
     const victims = new Set<string>(s.cast.participants.filter((p) => p.role === "victim").map((p) => p.id));
-    const avengers = s.village.villagers.filter((x) => x.status === "alive" && x.id !== accusedId && !s.dead.has(x.id) && !victims.has(x.id) && (x.bonds.some((b) => b.to === accusedId && (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3) || x.protects.some((p) => p.who === accusedId)));
+    // Es rächen sich die Nächsten, nicht die halbe Verwandtschaft: Sonst kostete ein richtiges Urteil mehr Ruf als ein verlorener Fall.
+    const tied = s.village.villagers.filter((x) => x.age >= 14 && x.status === "alive" && x.id !== accusedId && !s.dead.has(x.id) && !victims.has(x.id) && (x.bonds.some((b) => b.to === accusedId && (b.kind === "family" || b.kind === "love" || b.kind === "loyalty") && b.strength >= 3) || x.protects.some((p) => p.who === accusedId)));
+    const near = (x: Villager) => (x.protects.some((p) => p.who === accusedId) ? 1 : 0) + Math.max(0, ...x.bonds.filter((b) => b.to === accusedId).map((b) => b.strength));
+    const avengers = [...tied].sort((a, b) => near(b) - near(a) || a.id.localeCompare(b.id)).slice(0, right ? AVENGERS.right : AVENGERS.wrong);
     avengerIds = avengers.map((x) => x.id);
     if (avengers.length > 0) consequences.push(`Rache: ${avengers.map((x) => x.name).join(", ")} ${avengers.length === 1 ? "wird" : "werden"} dir das heimzahlen, ${right ? "auch wenn das Urteil stimmt" : "und diesmal zu Recht"}. Daraus kann ein späterer Fall werden.`);
     if (s.cast.target !== null) {
@@ -171,7 +177,8 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
       if (owner.temperament === "hard" || owner.temperament === "mad") consequences.push(`${owner.name} wartet nicht auf die Wachstube und rächt sich selbst. Das wird ein eigener Folgefall.`);
     }
   }
-  if (convicted) consequences.push("Der Kreisrichter schickt das Honorar für ein Urteil, auch für ein falsches.");
+  // Bei zwei Tätern steht nur einer vor Gericht. Das soll nicht erst im Abschlussbericht auffallen.
+  if (convicted && right && s.cast.participants.some((p) => p.role === "culprit" && p.id !== accusedId && !s.dead.has(p.id))) consequences.push(`Allein war ${accused.sex === "f" ? "sie" : "er"} das nicht. Wer mitgemacht hat, ist noch im Dorf und grüßt dich morgen wie immer.`);
   if (!convicted && right) consequences.push(accused.sex === "f" ? "Die Täterin ist frei und weiß jetzt, dass du sie kennst." : "Der Täter ist frei und weiß jetzt, dass du ihn kennst.");
   if (!convicted && !right) consequences.push(`${accused.name} vergisst diese Anklage nicht.`);
   return { accused: accusedId, court, movedToChurch, exhibits, weight, level, convicted, right, sentence, story, consequences, avengers: avengerIds };

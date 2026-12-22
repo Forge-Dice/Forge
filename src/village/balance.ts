@@ -1,7 +1,7 @@
 import type { Cast } from "./casting.ts";
 import { at, phaseOf, START } from "./clock.ts";
 import { inWindow, placeCost, type CaseEvidence, type PlaceId, type Trace } from "./evidence.ts";
-import { allTraces, explainedBy, placeOpen, startInvestigation, step, type Action, type InvestigationState } from "./investigation.ts";
+import { allTraces, explainedBy, ofAge, placeOpen, startInvestigation, step, type Action, type InvestigationState } from "./investigation.ts";
 import { witnessTargets } from "./interrogation.ts";
 import { HOME } from "./nacht.ts";
 import type { VillageState } from "./register.ts";
@@ -61,7 +61,7 @@ export function nightScore(s: InvestigationState, id: string): number {
 /** How strongly the traces read so far point at each suspect (known people only); with `night` also what the talks about the night say. */
 export function tally(s: InvestigationState, night = false): Tally[] {
   const score = new Map<string, { score: number; hits: number }>();
-  for (const id of s.evidence.suspects) if (!s.dead.has(id)) score.set(id, { score: 0, hits: 0 });
+  for (const id of s.evidence.suspects) if (!s.dead.has(id) && ofAge(s, id)) score.set(id, { score: 0, hits: 0 });
   for (const t of allTraces(s)) {
     if (!s.found.has(t.id)) continue;
     const names = namesOf(s, t);

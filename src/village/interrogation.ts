@@ -278,6 +278,8 @@ function spend(s: InterrogationState, who: string, cost: number, effects: string
   s.patience.set(who, Math.max(0, left));
   if (left > 0) return null;
   s.closed.add(who);
+  // Nachhaken geht jetzt nicht mehr, also wird es auch nicht mehr empfohlen.
+  effects.forEach((x, i) => (effects[i] = x.replace(/ Nachhaken lohnt sich vielleicht\.$/, "")));
   effects.push(`${person(s, who).name} redet in diesem Fall nicht mehr mit dir.`);
   const r = s.reactions.get(who)!;
   return say(s.ctx, r.villager, "out_of_patience", null, r.feeling, r.base, victimOf(s.village, s.cast), s.rng).text;
@@ -700,7 +702,7 @@ function checkAlibis(s: InterrogationState, effects: string[]): void {
     if (w === undefined || w.about?.place === `with:${who}` || w.about?.witness === who || !s.placed.has(witness)) continue;
     // „Ich war bei Ada.“ und Ada war zu Hause: das passt. Ebenso, wenn beide denselben Ort nennen.
     if ((a.about?.place === `with:${witness}` && w.about?.place === HOME) || a.about?.place === w.about?.place) continue;
-    addLeverage(s, { against: who, from: witness, kind: "alibi", text: `${person(s, who).name} nennt ${person(s, witness).name} als Zeugen, aber ${person(s, witness).name} war woanders.`, true: true }, effects);
+    addLeverage(s, { against: who, from: witness, kind: "alibi", text: `${person(s, who).name} nennt ${person(s, witness).name} als Zeugen, aber ${person(s, witness).name} will woanders gewesen sein.`, true: true }, effects);
   }
 }
 
@@ -843,7 +845,8 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
   const ort = placeText(s, claim);
   if (t === null) {
     if (stay.claim === claim && claim !== HOME) return done(`${lead}${line(l.vage)}`, false);
-    const home = claim === HOME && rng() < 0.5;
+    // „Ich seh sie nicht durch die Wand“ sagt keiner, der mit ihr unter einem Dach wohnt.
+    const home = claim === HOME && !(s.night.housemates.get(who) ?? []).includes(about) && rng() < 0.5;
     return done(`${lead}${home ? line(l.weissNichtHeim, { id: about }) : line(l.weissNicht, { id: about })}`, !home);
   }
   tell(about, t);

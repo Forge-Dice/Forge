@@ -95,7 +95,9 @@ function sceneOf(s: InvestigationState, out: Carry): Scene {
 /** People who would come along: whoever the investigator parted from on good terms, at most four. */
 export function companions(s: InvestigationState, out: Carry): Villager[] {
   const good = new Map((out.met ?? []).filter((m) => m.ended === "gut").map((m) => [m.id, m] as const));
-  const all = sceneOf(s, out).met.filter((v) => good.has(v.id));
+  // Wer sich an ihm gerächt hat oder es noch vorhat, zieht nicht mit ihm in die Nacht, wie freundlich er vorher auch war.
+  const against = new Set([...(out.foes ?? []), ...out.avengers.map((a) => a.id)]);
+  const all = sceneOf(s, out).met.filter((v) => good.has(v.id) && !against.has(v.id));
   const rank = (v: Villager) => (good.get(v.id)!.helped === true ? -1 : 0) + prng(s.cast.seed ^ hash(`mit${v.id}`))();
   const sorted = [...all].sort((a, b) => rank(a) - rank(b));
   const pick = sorted.slice(0, COMPANIONS);

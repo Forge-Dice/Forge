@@ -1,7 +1,7 @@
 // Die Tafel der Weltkarte: Gespräche, Suchorte, Markt, Notizbuch und Urteil als HTML über der Karte. Was gerade
 // möglich ist, sagt src/village/angebot.ts (dasselbe Angebot wie im Fall-Tester); jeder Knopf trägt die Handlung als
 // Kürzel des Spielstands (encodeInvestigation) und gibt sie an `welt.tu` weiter. Keine Fall-Logik hier.
-import { accuseView, foundTraces, LEVERAGE_DE, nightRows, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, traceView } from '../../village/angebot.ts';
+import { accuseView, kindOf, foundTraces, LEVERAGE_DE, nightRows, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, TOO_YOUNG, tooYoung, traceView } from '../../village/angebot.ts';
 import { clockText, moonOn, phaseOf } from '../../village/clock.ts';
 import { KIND_DE } from '../../village/evidence.ts';
 import { signsOfRun } from '../../village/finale.ts';
@@ -177,6 +177,7 @@ export class Tafel {
 
   anklage(s, id) {
     const a = accuseView(s, id);
+    if (tooYoung(s, id)) return absatz('klein', TOO_YOUNG);
     return a ? klapp('Anklagen', `<p class="klein">Gericht: ${esc(COURT_DE[a.court].name)}. ${esc(COURT_DE[a.court].counts)}</p>${reihe(a.offers, { sicher: true })}`) : '';
   }
 
@@ -281,7 +282,7 @@ export class Tafel {
       const p = personView(s, id);
       const da = !p.dead;
       return `<section class="mensch ${p.state}"><div class="marken">${knopf(id, 'ja', '✓', 'passt')}${knopf(id, 'nein', '✗', 'passt nicht')}${knopf(id, 'frage', '?', 'unklar')}</div><b>${esc(p.person.name)}</b> <span class="chip ${p.state}">${esc(p.dead ? p.status : TALK_STATE_DE[p.state])}</span>
-        <p class="klein">${esc(p.person.trade)} · ${p.person.sex === 'f' ? 'Frau' : 'Mann'}, ${p.person.age} · ${esc(LAGER(s, p.person.faction))} · wohnt: ${esc(p.person.home)}${p.dead ? '' : ` · ${esc(p.status)}`}</p>
+        <p class="klein">${esc(p.person.trade)} · ${kindOf(p.person)}, ${p.person.age} · ${esc(LAGER(s, p.person.faction))} · wohnt: ${esc(p.person.home)}${p.dead ? '' : ` · ${esc(p.status)}`}</p>
         ${da ? `<div class="kundig"><span class="klein">Gerade: ${esc(this.welt.wo(id))}</span>${wegweiser(`person:${id}`)}</div>` : ''}
         ${klapp(`Gespräch mit ${esc(p.person.name)}`, this.verlauf(s, id))}${da ? this.sekte(s, id) + this.anklage(s, id) : ''}</section>`;
     }).join('')}`;
