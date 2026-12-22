@@ -387,7 +387,7 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
       if (i >= 0) effects[i] = effects[i]!.replace(DODGE_NOTE.feign!, DODGE_NOTE.evade!);
     }
   }
-  if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against)}` };
+  if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against, said.text)}` };
   said = { ...said, text: onceInFull(s, said.text) };
   if (!repeat && occasion === "about_victim") said = { ...said, text: echoOnce(s, said) };
   noteSpoken(s, who, said);
@@ -466,8 +466,18 @@ function dodgeSecret(s: InterrogationState, v: Villager, said: Answer, key: stri
 export const DODGE_MAX = 110;
 
 /** The sentence that lets a secret show through an opinion („Nur: Bei Frank ist nicht alles so, wie es aussieht.“). */
-function hintLine(s: InterrogationState, who: string, about: string): string {
+function hintLine(s: InterrogationState, who: string, about: string, before = ""): string {
   const v = person(s, who);
+  // Steht der Name schon zweimal in der Antwort, ohne ihn ein drittes Mal: „Mir ist Henry zu langatmig. Wenn Henry auf
+  // der Straße ist, … An Henry hängt mehr, als man sieht.“ (Lauf-Mitschriften 12-22).
+  const o = person(s, about);
+  const forms = [...new Set([o.name, ...o.name.split(/\s+/)])].filter((x) => x.length > 2);
+  const times = (before.match(new RegExp(`\\b(${forms.join("|")})\\b`, "g")) ?? []).length;
+  const plain = investigatorLines().andeutungOhneName;
+  if (times >= 2 && plain !== undefined && plain.length > 0) {
+    const he = o.sex === "f" ? "sie" : "er";
+    return inVoice(pickLine(plain, momentRng(s, "andeutung", who, about), s.saidLines, namesTrade(v)).replaceAll("{Er}", he[0]!.toUpperCase() + he.slice(1)).replaceAll("{er}", he), v, s.ctx.investigatorSurname ?? "Brack", false);
+  }
   const lines = investigatorLines().andeutung ?? ["Aber bei {Name} ist nicht alles, wie es aussieht."];
   return inVoice(pickLine(lines, momentRng(s, "andeutung", who, about), s.saidLines, namesTrade(v)).replace(NAME_SLOT, (_, gen: string | undefined) => withGenitive(callIn(s, v, person(s, about)), gen)), v, s.ctx.investigatorSurname ?? "Brack", false);
 }
