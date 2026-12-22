@@ -35,6 +35,8 @@ function share(from: InvestigationState, to: InvestigationState): void {
   to.seq = from.seq;
   to.digest = from.digest;
   to.standing = from.standing;
+  to.plotFound = [...from.plotFound];
+  to.named = from.named;
   to.awakeSince = local(to, abs(from, from.awakeSince));
   to.bag.clear();
   for (const [k, n] of from.bag) to.bag.set(k, n);
@@ -56,6 +58,12 @@ export function deskStep(desk: Desk, a: Action): Entry | null {
     for (const text of passTime(s, local(s, to))) desk.news.push({ where, text });
   };
   if (current.ended?.kind === "murdered") return null;
+  // Das Finale gehört zum laufenden Fall, gleich welche Akte offen liegt. Danach ist der Run vorbei.
+  if (a.kind === "night") {
+    desk.focus = "current";
+    return step(current, a);
+  }
+  if (current.finale !== null) return null;
   if (a.kind === "file") {
     if (!a.open) {
       desk.focus = "current";
