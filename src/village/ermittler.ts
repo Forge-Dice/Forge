@@ -293,11 +293,17 @@ export function questionLine(occasion: Occasion, feeling: Feeling, facts: Questi
   const cell = (all.fragen as Readonly<Record<string, Readonly<Record<Register | "kurz", readonly string[]>>>>)[key];
   if (cell === undefined) return "";
   const fill = (t: string) => t.replaceAll("{Opfer}", facts.Opfer ?? "das Opfer").replaceAll("{Person}", facts.Person ?? "");
-  if (again) return tidy(`${pick(all.nachfragen, rng, said)} ${fill(pick(cell.kurz, rng))}`);
+  const tail = (t: string) => t.match(/[^.!?…]+\?\s*$/)?.[0]?.trim() ?? t;
+  if (again) {
+    // Auch die kurze Nachfrage nicht wortgleich wie eine Frage vorher im Fall („Wem traust du es zu?“ zweimal).
+    const short = said === undefined ? cell.kurz : cell.kurz.filter((l) => !said.has(`frage|${tail(l)}`));
+    const q = pick(short.length > 0 ? short : cell.kurz, rng);
+    said?.add(`frage|${tail(q)}`);
+    return tidy(`${pick(all.nachfragen, rng, said)} ${fill(q)}`);
+  }
   // Dieselbe Kernfrage nicht zweimal im Fall: zwölf der vierzig Ortsfragen enden auf „Wo warst du in der Nacht?“,
   // und in jedem dritten Fall fragte Brack zwei Leute wortgleich (nur der Vorspann war anders).
   const lines = cell[registerFor(feeling, rng)];
-  const tail = (t: string) => t.match(/[^.!?…]+\?\s*$/)?.[0]?.trim() ?? t;
   const fresh = said === undefined ? lines : lines.filter((l) => !said.has(`frage|${tail(l)}`));
   const line = pick(fresh.length > 0 ? fresh : lines, rng, said);
   said?.add(`frage|${tail(line)}`);
