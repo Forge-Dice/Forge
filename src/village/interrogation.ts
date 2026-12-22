@@ -1331,7 +1331,11 @@ function bridgeFor(s: InterrogationState, who: string, about: string | undefined
   const fill = (t: string, k: string, v: string) => tidy(t.replaceAll(k, v));
   // Wer weiterschickt („Frag Yarrow.“) und nach wem Brack dann fragt, dem antwortet er nicht mit „Gut, dann was anderes.“
   if (a.occasion === "suspicion" && a.stance === "deflect" && about !== undefined && a.about?.suspect === about && a.facts?.Verdaechtiger !== undefined && b.verweis !== undefined)
-    return fill(pickLine(b.verweis, rng, s.saidLines), "{Name}", a.facts.Verdaechtiger);
+  {
+    // Bei wem Brack schon war, zu dem „geht er noch“ nicht (Seed 3064: „Zu Ada geh ich noch.“ nach Ada).
+    const met = s.log.some((e) => e.who === about);
+    return fill(pickLine(met && b.verweisBekannt !== undefined ? b.verweisBekannt : b.verweis, rng, s.saidLines), "{Name}", a.facts.Verdaechtiger);
+  }
   if (a.stance !== null && DODGES.includes(a.stance)) return pickLine(b.ausweichen, rng, s.saidLines);
   if (a.occasion === "whereabouts" && a.facts?.Ort !== undefined) {
     // Mal ein Satz mit Charakter zum Ort („Auf dem Friedhof. Ruhige Zeugen hast du dir ausgesucht.“), mal ein schlichtes Aufnehmen.
