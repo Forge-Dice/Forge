@@ -1,42 +1,25 @@
 import { clockText, moonOn, phaseOf, PHASE_DE } from "../village/clock.ts";
 import { KIND_DE, type Trace } from "../village/evidence.ts";
-import { aboutTargets, canFarewell, canReply, QUESTIONS, remarkOptions, REPLIES, REPLY_DE } from "../village/interrogation.ts";
-import { investigatorLines, OPEN_TONES } from "../village/ermittler.ts";
-import { allTraces, carryOut, DIGEST_AT, explainedBy, encodeInvestigation, exhausted, formulasHere, placeOpen, power, priceFor, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
-import type { Occasion } from "../village/voice/blocks.ts";
+import { accuseView, ASK_LABEL, foundTraces, LEVERAGE_DE, openOffers, payLabel, personView, sectNameOf, sectView, sellOffers, TALK_STATE_DE, talkLines, talkOffers, traceView, type Offer } from "../village/angebot.ts";
+import { REPLY_DE } from "../village/interrogation.ts";
+import { investigatorLines } from "../village/ermittler.ts";
+import { allTraces, carryOut, DIGEST_AT, exhausted, formulasHere, placeOpen, power, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import { escape, layout } from "./web-page.ts";
-import { COURT_DE, courtOf } from "../village/trial.ts";
+import { COURT_DE } from "../village/trial.ts";
 import { GIFTS } from "../village/purse.ts";
 import { NO_META, PATHS, runMetaQuery, type RunMeta } from "../village/paths.ts";
 import { caseRecord, recordScript } from "../village/meta.ts";
 import { finaleOpen, finaleView, signsOfRun } from "../village/finale.ts";
 import { FRAGMENTS, plotPlace } from "../village/plot.ts";
+import { runQuery } from "../village/lauf.ts";
 import { SCHWERE_DE } from "../village/schwere.ts";
 import { BAND_DE, bandOf } from "../village/sects.ts";
-import { CHECK_DE, CHECK_WHAT, CHECKS } from "../village/checks.ts";
+import { CHECK_DE } from "../village/checks.ts";
 
 // Ermittlung page of the case tester: a whole case with clock, places, traces and the notebook.
 // Like /dorf/verhoer it keeps no state: every link carries the action list, the server replays it.
 
-const QUESTION_DE: Readonly<Partial<Record<Occasion, string>>> = {
-  whereabouts: "Wo warst du?",
-  about_victim: "Über das Opfer",
-  suspicion: "Wer war es?",
-  about_person: "Über jemanden",
-  own_secret: "Was verbirgst du?",
-};
-const SAY_DE: Readonly<Partial<Record<Occasion, string>>> = {
-  greeting: "Guten Tag. Ich komme im Auftrag des Kreisrichters.",
-  whereabouts: "Wo warst du, als es passiert ist?",
-  about_victim: "Was weißt du über das Opfer?",
-  suspicion: "Wer war es deiner Meinung nach?",
-  about_person: "Und die anderen? Wer hat hier was zu verbergen?",
-  own_secret: "Was verschweigst du mir?",
-  heartpiece_lost: "Was ist passiert?",
-};
-const ST_DE = { "st-new": "noch nicht gesprochen", "st-open": "redet noch", "st-done": "redet nicht mehr" } as const;
 const KIND_ICON = { physical: "◆", statement: "❝", document: "✉", body: "✝", supernatural: "☾" } as const;
-const LEV_DE = { accusation: "Beschuldigung", secret: "Geheimnis", alibi: "Alibi hält nicht", lie: "Lüge" } as const;
 
 const STYLE = `
 .ermittlung .acts{display:flex;flex-wrap:wrap;gap:.35em;margin:.5em 0}
@@ -173,17 +156,11 @@ export type InvestigationPageOptions = {
 type OldFile = { readonly index: number; readonly title: string; readonly state: InvestigationState; readonly focus: "current" | "old"; readonly news: readonly { readonly where: "current" | "old"; readonly text: string }[] };
 
 function href(o: InvestigationPageOptions, actions: readonly Action[], caseIndex = o.caseIndex): string {
-  const q = new URLSearchParams({ seed: String(o.seed), fall: String(caseIndex) });
-  if (o.padded) q.set("fuellen", "1");
   // Frühere Fälle reisen mit, damit ihre Folgen im nächsten ankommen.
   const lists: (readonly Action[] | undefined)[] = [...o.earlier];
   lists[o.caseIndex - 1] = caseIndex === o.caseIndex ? actions : o.actions;
-  for (let i = 0; i < caseIndex; i++) {
-    const a = lists[i];
-    if (i === caseIndex - 1 && caseIndex !== o.caseIndex) break;
-    if (a !== undefined && a.length > 0) q.set(`l${i + 1}`, encodeInvestigation(a));
-  }
-  return `/dorf/ermittlung?${q.toString()}${runMetaQuery(o.meta ?? NO_META)}`;
+  if (caseIndex !== o.caseIndex) lists[caseIndex - 1] = undefined;
+  return `/dorf/ermittlung?${runQuery(o.seed, caseIndex, lists, o.meta ?? NO_META, o.padded)}`;
 }
 
 const time = (t: number) => {
@@ -256,44 +233,32 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
     })
     .join("");
 
+  const offer = (x: Offer, ghost = false) => btn(x.action, x.label, ghost);
+  const offers = (list: readonly Offer[], ghost = false) => list.map((x) => offer(x, ghost)).join("");
   // Verkaufen nur im laufenden Gespräch: eine gefundene Spur leise anbieten.
   const sellActs = (id: string) => {
-    if (s.talkingTo !== id || s.ended !== null) return "";
-    const offer = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));
-    if (offer.length === 0) return `<p class="meta">Im Gespräch. Hättest du eine Spur, könntest du sie ${escape(byId.get(id)!.name)} jetzt leise anbieten.</p>`;
-    return `<details class="sell"><summary>Im Gespräch: eine Spur leise anbieten …</summary><p class="muted">Wert hat sie nur für den, dem sie schadet: dem Täter, wer ein Geheimnis darin sieht oder einen Täter deckt. Alle anderen lachen dich aus. Ein Kauf verrät dir, wer damit zu tun hat, aber danach zählt die Spur vor Gericht nicht mehr.</p><div class="acts">${offer.map((t) => btn({ kind: "sell", trace: t.id, to: id }, t.text.length > 60 ? `${t.text.slice(0, 57)}…` : t.text)).join("")}</div></details>`;
+    const list = sellOffers(s, id);
+    if (list === null) return "";
+    if (list.length === 0) return `<p class="meta">Im Gespräch. Hättest du eine Spur, könntest du sie ${escape(byId.get(id)!.name)} jetzt leise anbieten.</p>`;
+    return `<details class="sell"><summary>Im Gespräch: eine Spur leise anbieten …</summary><p class="muted">Wert hat sie nur für den, dem sie schadet: dem Täter, wer ein Geheimnis darin sieht oder einen Täter deckt. Alle anderen lachen dich aus. Ein Kauf verrät dir, wer damit zu tun hat, aber danach zählt die Spur vor Gericht nicht mehr.</p><div class="acts">${offers(list)}</div></details>`;
   };
-  const checkActs = (id: string) => `<div class="acts">${CHECKS.map((k) => `<a class="button" title="${escape(CHECK_WHAT[k])}" href="${more({ kind: "check", who: id, check: k })}">${escape(CHECK_DE[k])}</a>`).join("")}</div>`;
-  const sectName = (id: string) => s.village.sects.find((x) => x.id === id)?.name ?? id;
+  const checkActs = (list: readonly Offer[]) => `<div class="acts">${list.map((x) => `<a class="button" title="${escape(x.hint ?? "")}" href="${more(x.action)}">${escape(x.label)}</a>`).join("")}</div>`;
+  const sectName = (id: string) => sectNameOf(s, id);
   const sectActs = (id: string) => {
-    if (s.exposedMembers.has(id)) return `<p class="meta">entlarvt: ${escape(sectName(byId.get(id)!.sect ?? ""))}</p>`;
-    const sign = s.signs.get(id);
-    const signLine = sign !== undefined ? `<p class="meta">Zeichen: ${escape(s.village.sects.find((x) => x.id === sign)?.sign ?? "")}</p>` : "";
-    if (s.ended !== null || s.dead.has(id) || !s.evidence.suspects.includes(id)) return signLine;
-    return `${signLine}<details><summary class="muted">Öffentlich entlarven als …</summary><div class="acts">${s.village.sects.map((x) => btn({ kind: "expose", who: id, sect: x.id }, x.name)).join("")}</div></details>`;
-  };
-  const payLabel = (w: string) => (w === "coin" ? "Schilling" : w === "favour" ? "Gefallen" : w.startsWith("gossip:") ? `Gerede #${w.slice(7)}` : (GIFTS.find((g) => g.id === w)?.name ?? w));
-  const payActs = (id: string) => {
-    const v = byId.get(id)!;
-    const gifts = GIFTS.filter((g) => (s.bag.get(g.id) ?? 0) > 0).map((g) => btn({ kind: "pay", who: id, with: g.id }, `Geben: ${g.name}`));
-    const gossip = s.verhoer.leverage.filter((l) => l.against !== id && !s.verhoer.usedLeverage.has(l.id)).map((l) => btn({ kind: "pay", who: id, with: `gossip:${l.id}` }, `Gerede #${l.id} erzählen`));
-    return `<div class="acts">${btn({ kind: "pay", who: id, with: "coin" }, `Bezahlen (${priceFor(s, v)} Schilling)`)}${btn({ kind: "pay", who: id, with: "favour" }, "Gefallen tun (2 Std.)")}${gifts.join("")}${gossip.join("")}</div>`;
+    const v = sectView(s, id);
+    if (v.exposed !== null) return `<p class="meta">entlarvt: ${escape(v.exposed)}</p>`;
+    const signLine = v.sign !== null ? `<p class="meta">Zeichen: ${escape(v.sign)}</p>` : "";
+    return v.offers.length === 0 ? signLine : `${signLine}<details><summary class="muted">Öffentlich entlarven als …</summary><div class="acts">${offers(v.offers)}</div></details>`;
   };
 
   // Anklage: vor dem Gericht des Lagers des Angeklagten, oder auf Verlangen in der Kirche.
   const accuseActs = (id: string) => {
-    if (s.ended !== null || s.dead.has(id) || !s.evidence.suspects.includes(id)) return "";
-    const court = courtOf(byId.get(id)!);
-    return `<p class="meta">Gericht: ${escape(COURT_DE[court].name)}</p><div class="acts">${btn({ kind: "accuse", who: id, church: false }, "Anklagen", false)}${court !== "kirche" ? btn({ kind: "accuse", who: id, church: true }, "In der Kirche anklagen (kostet Ruf)", false) : ""}</div>`;
+    const a = accuseView(s, id);
+    return a === null ? "" : `<p class="meta">Gericht: ${escape(COURT_DE[a.court].name)}</p><div class="acts">${offers(a.offers)}</div>`;
   };
 
   // Notizbuch: Personen. Wer gerade im Gespräch ist, bekommt die ganze Breite, das Gespräch als
   // Dialog und alle Handlungen; die anderen Karten bleiben knapp: ansprechen, entlarven, anklagen.
-  const victimName = (() => {
-    const v = s.cast.participants.find((p) => p.role === "victim");
-    return v === undefined ? "das Opfer" : name(v.id);
-  })();
-  const greeted = (id: string) => s.verhoer.asked.has(`${id}|greeting`) || [...s.verhoer.asked].some((k) => k.startsWith(`${id}|`));
   const why = (e: (typeof s.log)[number]) =>
     e.check === undefined
       ? ""
@@ -301,72 +266,32 @@ ${phaseOf(s.t) === "morning" && s.ended === null ? `<p>Markt (nur morgens):</p><
   const notes = (e: (typeof s.log)[number]) => e.effects.map((f) => `<span class="note">${escape(f)}</span>`).join("");
   const bubbles = (id: string) => {
     const who = escape(name(id));
-    const lines = s.log
-      .filter((e) => e.who === id || (e.action.kind === "read" && e.action.reader === id))
-      .map((e) => {
-        const a = e.action;
-        if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark" || a.kind === "farewell") {
-          const mine = e.said !== undefined && e.said !== "" ? e.said : a.kind === "farewell" ? "Das war’s fürs Erste." : a.kind === "remark" ? investigatorLines().einwuerfe[a.tone].label : a.kind === "reply" ? REPLY_DE[a.how].say : a.kind === "ask" ? (a.occasion === "about_victim" ? `Was weißt du über ${victimName}?` : a.occasion === "about_person" && a.about !== undefined ? `Was hältst du von ${name(a.about)}?` : (SAY_DE[a.occasion] ?? a.occasion)) : `Man erzählt sich etwas über dich: ${s.verhoer.leverage.find((l) => l.id === a.leverage)?.text ?? `#${a.leverage}`}`;
-          return `<li class="me"><span class="speaker">Du · ${time(e.t)}</span>${escape(mine)}</li><li class="them${e.ownVoice === true ? " own" : ""}"><span class="speaker">${who}</span>${escape(e.text)}${e.closing === undefined ? notes(e) : ""}</li>${e.closing === undefined ? "" : `<li class="them closing"><span class="speaker">${who}</span>${escape(e.closing)}${notes(e)}</li>`}`;
-        }
-        const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du fragst, was eine Spur bedeutet." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
-        return `<li class="story">${escape(story)} ${escape(e.text)}${notes(e)}${why(e)}</li>`;
-      });
+    const lines = talkLines(s, id).map(({ entry: e, said, story }) =>
+      said !== null
+        ? `<li class="me"><span class="speaker">Du · ${time(e.t)}</span>${escape(said)}</li><li class="them${e.ownVoice === true ? " own" : ""}"><span class="speaker">${who}</span>${escape(e.text)}${e.closing === undefined ? notes(e) : ""}</li>${e.closing === undefined ? "" : `<li class="them closing"><span class="speaker">${who}</span>${escape(e.closing)}${notes(e)}</li>`}`
+        : `<li class="story">${escape(story)} ${escape(e.text)}${notes(e)}${why(e)}</li>`,
+    );
     return lines.length === 0 ? "" : `<ol class="talk">${lines.join("")}</ol>`;
-  };
-  // Im Gespräch eine gefundene Spur zeigen: wer sich damit auskennt, erklärt sie gleich.
-  const showActs = (id: string) => {
-    const can = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id) && !s.readings.has(t.id) && t.readBy.includes(id));
-    if (can.length === 0) return "";
-    return `<h4>Spur zeigen (${s.path === "faden" ? 30 - 5 * power(s) : 60} Min.)</h4><div class="acts">${can.map((t) => btn({ kind: "read", trace: t.id, reader: id }, t.text.length > 70 ? `${t.text.slice(0, 67)}…` : t.text)).join("")}</div>`;
   };
   const people = [...s.known]
     .sort((x, y) => (x === s.talkingTo ? -1 : y === s.talkingTo ? 1 : 0))
     .map((id) => {
-      const v = byId.get(id)!;
-      const r = s.verhoer.reactions.get(id);
-      const dead = s.dead.has(id) || r === undefined;
-      const closed = dead || s.verhoer.closed.has(id);
-      const left = s.verhoer.patience.get(id) ?? 0;
-      const max = s.verhoer.maxPatience.get(id) ?? 1;
-      const talking = s.talkingTo === id && s.ended === null;
-      const status = s.dead.has(id) ? "tot" : r === undefined ? (s.cast.participants.some((p) => p.id === id && p.role === "victim") ? "Opfer" : "nicht befragbar") : s.verhoer.confessed.has(id) ? "hat gestanden" : closed ? "redet nicht mehr" : `Geduld ${left}/${max}`;
-      // Gesprächsstand auf einen Blick: noch nie gesprochen, gesprochen und redet noch, redet nicht mehr.
-      const st = closed ? "st-done" : greeted(id) ? "st-open" : "st-new";
-      const chip = talking ? ' <span class="badge">im Gespräch</span>' : ` <span class="chip ${st}">${escape(dead ? status : ST_DE[st])}</span>`;
+      const { person: v, dead, closed, talking, state: st, status } = personView(s, id);
+      const chip = talking ? ' <span class="badge">im Gespräch</span>' : ` <span class="chip ${st}">${escape(dead ? status : TALK_STATE_DE[st])}</span>`;
       const headLine = `${MARK_BUTTONS}<h3>${escape(v.name)}${chip}</h3>
 <p class="meta">${escape(v.trade)} · ${v.sex === "f" ? "Frau" : "Mann"}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)} · ${escape(status)}</p>`;
       const cls = `card person ${st}${closed ? " closed" : ""}${talking ? " talking" : ""}`;
       const anchor = `p-${id.replace("villager:", "")}`;
       if (!talking) {
-        // Erstes Ansprechen: der Ton ist deine Wahl. Amtlich geht immer; die anderen kommen je nach Person gut oder schlecht an.
-        const tones = OPEN_TONES.map((tone) => btn({ kind: "ask", who: id, occasion: "greeting", tone }, investigatorLines().einstiege[tone].label, false)).join("");
-        const start = closed || s.ended !== null ? "" : greeted(id) ? `<div class="acts">${btn({ kind: "ask", who: id, occasion: "greeting" }, "Weiterreden", false)}</div>` : `<h4 class="open-h">Ansprechen, im Ton:</h4><div class="acts">${tones}</div>`;
+        const open = openOffers(s, id);
+        const start = open.offers.length === 0 ? "" : `${open.first ? `<h4 class="open-h">Ansprechen, im Ton:</h4>` : ""}<div class="acts">${offers(open.offers)}</div>`;
         const past = bubbles(id);
         return `<section class="${cls}" id="${anchor}" data-who="${escape(id)}">${headLine}${start}${past === "" ? "" : `<details><summary class="muted">Bisheriges Gespräch</summary>${past}</details>`}${sectActs(id)}${accuseActs(id)}</section>`;
       }
-      const again = (key: string) => (s.verhoer.asked.has(key) ? " (nachhaken)" : "");
-      // Das Opfer fragt man nicht nach dem Opfer, sondern was passiert ist (falls es dazu etwas sagt).
-      const isVictim = s.cast.participants.some((p) => p.id === id && p.role === "victim");
-      const lost = isVictim && r?.answers.some((x) => x.occasion === "heartpiece_lost") === true;
-      const qs: Occasion[] = QUESTIONS.filter((q) => q !== "about_person").flatMap((q) => (q === "about_victim" && isVictim ? (lost ? ["heartpiece_lost" as const] : []) : [q]));
-      const asks = qs.map((q) => btn({ kind: "ask", who: id, occasion: q }, `${q === "heartpiece_lost" ? "Was ist passiert?" : (QUESTION_DE[q] ?? q)}${again(`${id}|${q}`)}`)).join("");
-      // „Was hältst du von …?“ über jede bekannte Person des Falls, nicht nur über die, die sie selbst nennen würde.
-      const targets = aboutTargets(s.verhoer, id).filter((t) => s.known.has(t));
-      const abouts = targets.map((t) => btn({ kind: "ask", who: id, occasion: "about_person", about: t }, `${name(t)}${again(`${id}|about_person|${t}`)}`)).join("");
-      const aboutRow = targets.length === 0 ? btn({ kind: "ask", who: id, occasion: "about_person" }, `${QUESTION_DE.about_person}${again(`${id}|about_person`)}`) : "";
-      const presses = s.verhoer.leverage
-        .filter((l) => l.against === id && !s.verhoer.usedLeverage.has(l.id))
-        .map((l) => btn({ kind: "press", who: id, leverage: l.id }, `${LEV_DE[l.kind]} #${l.id} vorhalten`, false))
-        .join("");
-      // Auf eine Gegenfrage kann man antworten: ehrlich, bestimmt oder gar nicht.
-      // Auf den Ton der letzten Zeile eingehen: trösten, kontern, zurückflirten … (kostet keine Geduld, 5 Minuten).
-      const remarks = remarkOptions(s.verhoer, id).map((tone) => btn({ kind: "remark", who: id, tone }, investigatorLines().einwuerfe[tone].label, false)).join("");
-      // Gehen: Brack verabschiedet sich, die Person antwortet. Kostet nichts, man kann wiederkommen.
-      const bye = canFarewell(s.verhoer, id) ? btn({ kind: "farewell", who: id }, "Verabschieden", true) : "";
-      const replies = canReply(s.verhoer, id) ? REPLIES.map((how) => btn({ kind: "reply", who: id, how }, REPLY_DE[how].label, false)).join("") : "";
+      const t = talkOffers(s, id);
+      const group = (title: string, list: readonly Offer[]) => (list.length === 0 ? "" : `<h4>${title}</h4><div class="acts">${offers(list)}</div>`);
       return `<section class="${cls}" id="${anchor}" data-who="${escape(id)}">${headLine}${bubbles(id)}
-${closed ? "" : `<div class="talk-acts">${replies === "" ? "" : `<h4>Auf die Gegenfrage antworten</h4><div class="acts">${replies}</div>`}${remarks === "" ? "" : `<h4>Auf den Ton eingehen</h4><div class="acts">${remarks}</div>`}<h4>Fragen</h4><div class="acts">${asks}${aboutRow}</div>${abouts === "" ? "" : `<h4>Was hältst du von …?</h4><div class="acts">${abouts}</div>`}${presses === "" ? "" : `<h4>Druck machen</h4><div class="acts">${presses}</div>`}${bye === "" ? "" : `<div class="acts">${bye}</div>`}${showActs(id)}<h4>Proben</h4>${checkActs(id)}<h4>Bezahlen</h4>${payActs(id)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
+${closed ? "" : `<div class="talk-acts">${group("Auf die Gegenfrage antworten", t.replies)}${group("Auf den Ton eingehen", t.remarks)}${group("Fragen", t.questions)}${group("Was hältst du von …?", t.about)}${group("Druck machen", t.press)}${t.farewell === null ? "" : `<div class="acts">${offer(t.farewell, true)}</div>`}${group(`Spur zeigen (${t.showMinutes} Min.)`, t.show)}<h4>Proben</h4>${checkActs(t.checks)}${group("Bezahlen", t.pay)}${sellActs(id)}</div>`}${sectActs(id)}${accuseActs(id)}</section>`;
     })
     .join("");
 
@@ -376,39 +301,29 @@ ${closed ? "" : `<div class="talk-acts">${replies === "" ? "" : `<h4>Auf die Geg
     last === undefined ? [] : last.action.kind === "search" ? [...s.found].filter(([, t]) => t >= last.t).map(([id]) => id) : last.action.kind === "read" ? [last.action.trace] : [],
   );
   const traceItem = (t: Trace) => {
-    const reading = s.readings.get(t.id);
+    const { reading, seconds, torn, ask, explainedBy: why, placeName } = traceView(s, t);
     let body: string;
-    if (reading !== undefined) {
+    if (reading !== null) {
       const by = reading.reader === "" ? "" : ` <span class="muted">(erklärt von ${escape(name(reading.reader))}; wer den Täter deckt, kann lügen)</span>`;
-      const torn = s.path === "faden" && reading.lied ? ' <b class="torn">Der Faden reißt: diese Erklärung passt nicht zu dem, was die Spur zeigt.</b>' : "";
-      body = `<p class="reading">${escape(reading.text)}${reading.names.length > 0 ? ` Genannt: ${escape(reading.names.map(name).join(", "))}.` : ""}${by}${torn}</p>`;
+      body = `<p class="reading">${escape(reading.text)}${reading.names.length > 0 ? ` Genannt: ${escape(reading.names.map(name).join(", "))}.` : ""}${by}${torn ? ' <b class="torn">Der Faden reißt: diese Erklärung passt nicht zu dem, was die Spur zeigt.</b>' : ""}</p>`;
       // Zweite Meinung: dieselbe Spur noch jemand anderem vom Fach zeigen. Wer den Täter deckt, fällt so auf.
-      const seconds = s.secondOpinions.get(t.id) ?? [];
       body += seconds.map((r) => `<p class="reading">Zweite Meinung von ${escape(name(r.reader))}: ${r.names.length > 0 ? `genannt: ${escape(r.names.map(name).join(", "))}.` : "niemand genannt."}</p>`).join("");
-      const asked = new Set([reading.reader, ...seconds.map((r) => r.reader)]);
-      const more = reading.reader === "" || s.ended !== null ? [] : t.readBy.filter((id) => !asked.has(id) && !s.dead.has(id));
-      if (more.length > 0) body += `<p class="meta">Zweite Meinung einholen (1 Std.):</p><div class="acts">${more.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `${name(id)} fragen (${byId.get(id)?.trade ?? "kennt sich aus"})`, true)).join("")}</div>`;
-    } else {
-      const known = t.readBy.filter((id) => s.known.has(id));
-      const others = t.readBy.filter((id) => !s.known.has(id));
-      const readers = [...known, ...others];
-      body = `<p class="meta">Was heißt das? Frag jemanden vom Fach (1 Std.):</p><div class="acts">${readers.map((id) => btn({ kind: "read", trace: t.id, reader: id }, `${name(id)} fragen (${byId.get(id)?.trade ?? "kennt sich aus"})`)).join("")}</div>`;
-    }
+      if (ask.length > 0) body += `<p class="meta">Zweite Meinung einholen (1 Std.):</p><div class="acts">${offers(ask, true)}</div>`;
+    } else body = `<p class="meta">Was heißt das? Frag jemanden vom Fach (1 Std.):</p><div class="acts">${offers(ask)}</div>`;
     // Ein aufgeflogenes Geheimnis erklärt seine Nebenspur: sie hat mit der Tat nichts zu tun.
-    const why = explainedBy(s, t);
     if (why !== null) body += `<p class="meta"><b>Erklärt:</b> Das gehört zu dem, was ${escape(name(why))} zugegeben hat. Mit der Tat hat es wohl nichts zu tun.</p>`;
-    return `<div class="trace k-${t.kind}${fresh.has(t.id) ? " new" : ""}${why !== null ? " explained" : ""}"><span class="k"><span class="ico" aria-hidden="true">${KIND_ICON[t.kind]}</span>${escape(KIND_DE[t.kind])} · ${escape(s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place)} · ${time(s.found.get(t.id)!)}${fresh.has(t.id) ? '<span class="fresh">neu</span>' : ""}</span><p class="txt">${escape(t.text)}</p>${body}</div>`;
+    return `<div class="trace k-${t.kind}${fresh.has(t.id) ? " new" : ""}${why !== null ? " explained" : ""}"><span class="k"><span class="ico" aria-hidden="true">${KIND_ICON[t.kind]}</span>${escape(KIND_DE[t.kind])} · ${escape(placeName)} · ${time(s.found.get(t.id)!)}${fresh.has(t.id) ? '<span class="fresh">neu</span>' : ""}</span><p class="txt">${escape(t.text)}</p>${body}</div>`;
   };
-  const found = allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));
+  const found = foundTraces(s);
   const traces = found.length === 0 ? `<p class="muted">Noch nichts gefunden. Der Tatort ist nur heute frisch.</p>` : `<div class="traces">${found.map(traceItem).join("")}</div>`;
 
   const lev =
     s.verhoer.leverage.length === 0
       ? `<p class="muted">Noch keine. Druck geht nur mit etwas, das dir andere gegeben haben.</p>`
-      : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEV_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
+      : `<ul>${s.verhoer.leverage.map((l) => `<li>#${l.id} gegen <b>${escape(name(l.against))}</b> (${LEVERAGE_DE[l.kind]}, von ${escape(name(l.from))})${s.verhoer.usedLeverage.has(l.id) ? " · benutzt" : ""}: ${escape(l.text)}</li>`).join("")}</ul>`;
 
   const what = (a: Action) =>
-    a.kind === "ask" ? `${name(a.who)} · ${QUESTION_DE[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "reply" ? `${name(a.who)} · Gegenfrage: ${REPLY_DE[a.how].label}` : a.kind === "remark" ? `${name(a.who)} · Einwurf: ${investigatorLines().einwuerfe[a.tone].label}` : a.kind === "farewell" ? `${name(a.who)} · Verabschiedet` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "scout" ? "Im Dorf herumgefragt" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.kind === "path" ? `Trank getrunken: ${PATHS.find((x) => x.id === a.path)?.title ?? a.path}` : a.kind === "file" ? (a.open ? "Alte Akte aufgeschlagen" : "Alte Akte weggelegt") : a.kind === "night" ? "Neumondnacht" : a.until === "evening" ? "Warten" : "Schlafen";
+    a.kind === "ask" ? `${name(a.who)} · ${ASK_LABEL[a.occasion] ?? a.occasion}` : a.kind === "press" ? `${name(a.who)} · Druck mit #${a.leverage}` : a.kind === "reply" ? `${name(a.who)} · Gegenfrage: ${REPLY_DE[a.how].label}` : a.kind === "remark" ? `${name(a.who)} · Einwurf: ${investigatorLines().einwuerfe[a.tone].label}` : a.kind === "farewell" ? `${name(a.who)} · Verabschiedet` : a.kind === "search" ? `Durchsuchen: ${s.evidence.places.find((p) => p.id === a.place)?.name ?? a.place}` : a.kind === "read" ? `${name(a.reader)} erklärt Spur ${a.trace}` : a.kind === "accuse" ? `Anklage gegen ${name(a.who)}${a.church ? " (in der Kirche)" : ""}` : a.kind === "drop" ? "Fall aufgeben" : a.kind === "scout" ? "Im Dorf herumgefragt" : a.kind === "buy" ? `Markt: ${GIFTS.find((g) => g.id === a.gift)?.name ?? a.gift}` : a.kind === "pay" ? `${name(a.who)} bezahlen (${payLabel(a.with)})` : a.kind === "sell" ? `Spur ${a.trace} an ${name(a.to)} verkaufen` : a.kind === "check" ? `${name(a.who)} · ${CHECK_DE[a.check]}` : a.kind === "expose" ? `${name(a.who)} als Mitglied von ${sectName(a.sect)} entlarven` : a.kind === "appease" ? `Gefallen für ${sectName(a.sect)}` : a.kind === "bribe" ? (a.accept ? "Bestechung angenommen" : "Bestechung abgelehnt") : a.kind === "plot" ? `Hauptakte gemeldet: ${sectName(a.sect)}` : a.kind === "path" ? `Trank getrunken: ${PATHS.find((x) => x.id === a.path)?.title ?? a.path}` : a.kind === "file" ? (a.open ? "Alte Akte aufgeschlagen" : "Alte Akte weggelegt") : a.kind === "night" ? "Neumondnacht" : a.until === "evening" ? "Warten" : "Schlafen";
   const log =
     s.log.length === 0
       ? `<p class="muted">Noch nichts getan.</p>`
@@ -503,7 +418,7 @@ ${plotCard}
 </div>
 <div class="col col-talk">
 <h2>Notizbuch</h2>
-<p class="legend">${Object.entries(ST_DE).map(([k, t]) => `<span class="chip ${k}">${t}</span>`).join("")}</p>
+<p class="legend">${Object.entries(TALK_STATE_DE).map(([k, t]) => `<span class="chip ${k}">${t}</span>`).join("")}</p>
 <p class="legend hint">✓ ✗ ? oben rechts an jeder Karte: deine eigenen Markierungen, nur zum Merken.</p>
 <div class="people">${people}</div>
 </div>

@@ -35,7 +35,7 @@ export type Night = {
 export type CaseResult = { readonly index: number; readonly right: boolean; readonly innocentHanged: boolean; readonly text: string; /** Culprits of this case (ids). */ readonly culprits: readonly string[] };
 
 /** Strength needed to stop the ritual, and how much less still does it at a price. */
-export const NEED = 7;
+export const NEED = 9;
 export const PRICE_BAND = 2;
 /** Arriving late, after waiting at the wrong place. */
 const LATE = -3;
