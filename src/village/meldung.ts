@@ -49,7 +49,7 @@ const MURDER: readonly ((w: Words, wo: string) => string)[] = [
 ];
 
 const DISAPPEARANCE: readonly ((w: Words, two: boolean) => string)[] = [
-  (w) => `${w.victims} ${w.ist} seit gestern Abend verschwunden. ${w.finder} hat es gemeldet.`,
+  (w) => `${w.victims} ${w.ist} seit heute Nacht verschwunden. ${w.finder} hat es gemeldet.`,
   (w, two) => `${w.finder} sagt, bei ${w.victims} ${two ? "sind die Betten" : "ist das Bett"} unberührt. Seit gestern Abend hat niemand mehr etwas gehört.`,
   (w) => `Der Tisch ist gedeckt, die Suppe kalt, und ${w.victims} ${w.ist} weg. ${w.finder} hat das heute früh gemeldet.`,
   (w) => `${w.victims} ${w.hat} gestern noch gute Nacht gesagt. Heute früh war niemand mehr da, dem ${w.finder} guten Morgen hätte sagen können.`,
