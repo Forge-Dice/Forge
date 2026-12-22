@@ -4200,6 +4200,31 @@
       ]
     }
   },
+  "trauer": {
+    "brack": [
+      "Das mit {Name} tut mir leid.",
+      "Ich weiß, du hast {Name} verloren.",
+      "Mein Beileid wegen {Name}.",
+      "Ich hab gehört, wie nah dir {Name} stand. Es tut mir leid."
+    ],
+    "antwort": {
+      "gut": [
+        "Danke. Das sagt hier kaum einer.",
+        "Danke. Das tut gut zu hören.",
+        "Du bist der Erste, der nach {Name} fragt. Komm rein."
+      ],
+      "egal": [
+        "Ja. Es ist noch nicht leicht.",
+        "Mhm. Das Leben geht weiter, sagen sie.",
+        "Hm. Danke. Was willst du wissen?"
+      ],
+      "schlecht": [
+        "Dein Beileid bringt {Name} nicht zurück.",
+        "Von dir will ich darüber nichts hören.",
+        "Lass {Name} aus dem Spiel."
+      ]
+    }
+  },
   "gerede": {
     "gut": [
       "{Name} erzählt allerhand über dich. Ich mach mir lieber selbst ein Bild.",

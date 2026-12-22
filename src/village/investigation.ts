@@ -3,7 +3,7 @@ import type { Cast } from "./casting.ts";
 import { at, AWAKE_LIMIT, clockText, DAY as DAY_MIN, MINUTES, newMoonNight, nextHour, phaseOf, START } from "./clock.ts";
 import { generateEvidence, type CaseEvidence, type Place, type PlaceId, type Trace } from "./evidence.ts";
 import { act, decodeActions as decodeVerhoer, encodeActions as encodeVerhoer, metRecords, startInterrogation, type Action as VerhoerAction, type InterrogationState, type Met, type PastVerdict } from "./interrogation.ts";
-import { closeness } from "./reaction.ts";
+import { closeness, victimAlive } from "./reaction.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import type { Bank } from "./voice/blocks.ts";
 import { COURT_DE, hold, type Verdict } from "./trial.ts";
@@ -76,6 +76,8 @@ export type Carry = {
   readonly met?: readonly Met[];
   /** Accusations of earlier cases and their verdicts, so the accused and their people remember. */
   readonly verdicts?: readonly PastVerdict[];
+  /** People killed in earlier cases of the run (the victims), so those close to them still grieve. */
+  readonly mourned?: readonly string[];
   readonly dead: readonly string[];
   /** People who left the village alive: banished, locked up or fled. Like the dead they are in no later case. */
   readonly gone?: Toll["gone"];
@@ -202,7 +204,7 @@ const leadOf = (cast: Cast) => cast.participants.find((p) => p.role === "culprit
 
 export function startInvestigation(village: VillageState, cast: Cast, bank: Bank, opts: { runDay?: number; moonAge?: number; carry?: Carry; path?: PathId | null; open?: readonly PathId[]; rank?: number; rival?: string | null; plot?: Plot | null } = {}): InvestigationState {
   const evidence = generateEvidence(village, cast);
-  const verhoer = startInterrogation(village, cast, bank, { ...(opts.carry?.met !== undefined ? { met: opts.carry.met } : {}), ...(opts.carry?.verdicts !== undefined ? { verdicts: opts.carry.verdicts } : {}), laterCase: opts.carry !== undefined && opts.carry !== FRESH_CARRY });
+  const verhoer = startInterrogation(village, cast, bank, { ...(opts.carry?.met !== undefined ? { met: opts.carry.met } : {}), ...(opts.carry?.verdicts !== undefined ? { verdicts: opts.carry.verdicts } : {}), ...(opts.carry?.mourned !== undefined ? { mourned: opts.carry.mourned } : {}), laterCase: opts.carry !== undefined && opts.carry !== FRESH_CARRY });
   const lead = village.villagers.find((v) => v.id === leadOf(cast))!;
   const runDay = opts.runDay ?? 0;
   const moonAge = opts.moonAge ?? 10;
@@ -451,6 +453,7 @@ export function carryOut(s: InvestigationState): Carry {
     buyers: [...s.buyers],
     met: [...(s.carry.met ?? []).filter((m) => !s.verhoer.log.some((e) => e.who === m.id)), ...metRecords(s.verhoer)],
     verdicts: [...(s.carry.verdicts ?? []), ...[v, ov].filter((x) => x !== undefined).map((x) => ({ id: x.accused, convicted: x.convicted, hanged: x.convicted && /Galgen/.test(x.sentence) }))],
+    mourned: [...(s.carry.mourned ?? []), ...(victimAlive(s.cast) || s.cast.target !== null ? [] : s.cast.participants.filter((p) => p.role === "victim").map((p) => p.id))],
     dead: [...dead],
     gone: [...gone.values()].filter((g) => !dead.has(g.id)),
     refunds: [...s.pending.refunds, ...(v !== undefined && v.convicted && !v.right ? [{ name: name(v.accused), amount: Math.round(FEE * 1.5), wait: delay(s, v.accused) }] : [])],
