@@ -1423,7 +1423,10 @@ function investigatorSays(s: InterrogationState, action: Action): string {
     const tr = all.trauer;
     if (lost !== undefined && tr !== undefined) {
       s.saidLines.add(`trauer|${action.who}`);
-      const condolence = pickLine(tr.brack, rng, s.saidLines, avoid).replaceAll("{Name}", callIn(s, person(s, action.who), person(s, lost)));
+      // Wer nur verschwunden ist, ist nicht tot: kein „Mein Beileid wegen Fanny.“ (Seed 4405, Fall 4).
+      const missing = s.cast.crime === "disappearance" && s.cast.participants.some((p) => p.id === lost && p.role === "victim");
+      const said = missing ? tr.brack.filter((x) => !/Beileid|verloren/.test(x)) : tr.brack;
+      const condolence = pickLine(said.length > 0 ? said : tr.brack, rng, s.saidLines, avoid).replaceAll("{Name}", callIn(s, person(s, action.who), person(s, lost)));
       // Kein Witz und keine Drohung hinter dem Beileid („Wenn Fragen hier Zoll kosten, bin ich vor Abend blank.“).
       if (action.tone === "locker" || action.tone === "schroff") return condolence;
       const intro = all.einstiege[action.tone ?? "amtlich"].saetze.filter((x) => !NEW_HERE.test(x));
