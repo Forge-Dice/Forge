@@ -1452,6 +1452,14 @@ function investigatorSays(s: InterrogationState, action: Action): string {
   // („An der Glocke war ich nicht.“) kein Thema, das der Spieler kennt (Seb 2026-12-19: Chatverläufe prüfen).
   const rumour = person(s, action.who).standingLie.rumour;
   const g = all.geruecht;
+  // Hat Brack das Gerede schon in einem früheren Fall vorgetragen, sagt er es noch einmal, mit „Letztes Mal …“: sonst
+  // kam auf „Was erzählt man sich über dich?“ ein „Er ist mit dem Geld in den Zug gestiegen.“ ohne Bezug (Seed 4401, Fall 5).
+  const told = s.met.get(action.who)?.used.some((k) => k.endsWith(`rumour|${action.who}`)) === true && !s.saidLines.has(`rumour-wieder|${action.who}`);
+  if (action.occasion === "own_secret" && !again && rumour !== undefined && g?.wieder !== undefined && told && !secretOut(s, action.who)) {
+    s.saidLines.add(`rumour-wieder|${action.who}`);
+    const ask = g.nachfrage.filter((x) => !(/\bLeute\b/.test(rumour) && /\bLeute\b/.test(x)) && !(/\bwahr\b/i.test(rumour) && /\bwahr\b/i.test(x)));
+    return `${bridge === "" ? "" : `${bridge} `}${pickLine(g.wieder, rng, s.saidLines, avoid)} ${rumour} ${pickLine(ask.length > 0 ? ask : g.nachfrage, rng, s.saidLines, avoid)}`;
+  }
   if (action.occasion === "own_secret" && !again && rumour !== undefined && g !== undefined && !s.saidLines.has(`rumour|${action.who}`) && !secretOut(s, action.who)) {
     s.saidLines.add(`rumour|${action.who}`);
     const heard = /heißt es|man sagt|sagen die|erzählt sich|reden|sagt man|fragen sich|sagen manche/i.test(rumour);
