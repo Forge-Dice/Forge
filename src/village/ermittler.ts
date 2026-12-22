@@ -188,11 +188,21 @@ export function reactionPool(general: readonly string[] | undefined, own: readon
 function pick(list: readonly string[], rng: () => number, said?: Set<string>, avoid?: (line: string) => boolean): string {
   const usable = avoid === undefined ? list : list.filter((x) => !avoid(x));
   const base = usable.length > 0 ? usable : list;
-  const fresh = said === undefined ? base : base.filter((x) => !said.has(x));
+  // Auch kein Satz, der schon in einer anderen Zeile gesagt wurde: „Danke für die Auskunft. Hier muss ich oft lange
+  // fragen.“ und später „Mehr brauch ich im Moment nicht. Danke für die Auskunft.“ (Lauf-Mitschriften 12-22).
+  const fresh = said === undefined ? base : base.filter((x) => !said.has(x) && !sentencesOf(x).some((t) => said.has(`satz|${t}`)));
   const pool = fresh.length > 0 ? fresh : base;
   const line = pool[Math.floor(rng() * pool.length)]!;
-  said?.add(line);
+  if (said !== undefined) {
+    said.add(line);
+    for (const t of sentencesOf(line)) said.add(`satz|${t}`);
+  }
   return line;
+}
+
+/** The sentences of a line long enough to be noticed when they come again. */
+function sentencesOf(line: string): string[] {
+  return line.split(/(?<=[.!?…][“”"»]?)\s+/).filter((x) => x.length >= 15);
 }
 
 /** How an opening tone lands with this person. Amtlich is the safe one: it never helps and never hurts. */
