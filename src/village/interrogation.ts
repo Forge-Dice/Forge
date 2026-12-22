@@ -1258,6 +1258,8 @@ export function toFace(s: InterrogationState, l: Leverage): string {
     const v = person(s, l.against);
     const rumour = l.secretId === v.standingLie.protects ? v.standingLie.rumour : undefined;
     if (rumour !== undefined) {
+      // Hat Brack das Gerücht schon vorgebracht (in diesem oder einem früheren Fall), sagt er es nicht noch einmal auf.
+      if (s.saidLines.has(`rumour|${v.id}`)) return `${from} bestätigt, was man sich über dich erzählt.`;
       s.saidLines.add(`rumour|${v.id}`);
       return `${from} hat mir was über dich erzählt. ${plainRumour(rumour)}`;
     }

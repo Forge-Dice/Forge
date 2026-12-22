@@ -26,7 +26,8 @@ for (let seed = from; seed <= (to ?? from); seed++) {
     for (const c of run.cases) {
       const victim = c.cast.participants.find((p) => p.role === "victim")?.id;
       const t = transcribe(c.before, c.cast, bank, seed * 10 + c.index, { carry });
-      carry = t.carry;
+      // Die Mitschrift klagt niemanden an: ohne Urteil sänke der Ruf jeden Fall, und spätere Fälle wären nach zwei Fragen vorbei.
+      carry = { ...t.carry, standing: 0 };
       parts.push(`## Fall ${c.index}: ${village.villagers.find((v) => v.id === victim)?.name ?? "?"}`, "", ...t.carried.map((x) => `> _${x}_`), ...(t.carried.length > 0 ? [""] : []), ...t.talks.map((x) => talkMarkdown(x, notes === "alles")));
     }
     writeFileSync(`${dir}/seed-${seed}-lauf.md`, parts.join("\n"));
