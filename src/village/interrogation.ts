@@ -821,7 +821,7 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
     if (there.length > 0) {
       for (const x of there) tell(x.who, x.t);
       place = true;
-      parts.push(stay.claim.startsWith("with:") ? line(l.beiIhm, { id: there[0]!.who }) : line(l.dort, { ids: there.map((x) => x.who) }));
+      parts.push(stay.claim.startsWith("with:") ? line(l.beiIhm, { id: there[0]!.who }) : there[0]!.t.kind === "there" && there[0]!.t.place === `with:${who}` ? line(l.beiMir, { ids: there.map((x) => x.who) }) : line(l.dort, { ids: there.map((x) => x.who) }));
     }
     if (outside !== undefined && outside.t.kind === "outside") {
       tell(outside.who, outside.t);
@@ -1030,6 +1030,8 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
     colour = ort.startsWith("bei ") ? "bei" : ort;
     name = ort.startsWith("bei ") ? ort.slice(4) : "";
     pool = farbe.ort[colour];
+    // „Allein, falls du das als Nächstes fragst.“ sagt keiner, der Besuch hatte oder dem jemand einen Besuch nachsagt.
+    if ([...s.night.stays.values()].some((x) => x.claim === `with:${who}`)) pool = pool?.filter((x) => !/^Allein\b/.test(x));
   } else if (a.occasion === "suspicion" && a.about?.suspect !== undefined) {
     const rel = relationOf(v, person(s, a.about.suspect));
     // Ohne Beziehung bleibt nur „ein Gefühl“: seltener, sonst sagt das jeder Zweite.
