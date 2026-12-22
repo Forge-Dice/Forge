@@ -1,5 +1,5 @@
 import { DAY } from "./clock.ts";
-import { passTime, reopenCase, step, type Action, type InvestigationState } from "./investigation.ts";
+import { passTime, reopenCase, step, type Action, type Entry, type InvestigationState } from "./investigation.ts";
 
 // Alte Akte (Seb 2026-12-18): Hat der Rivale im vorigen Fall einen Unschuldigen hängen lassen,
 // bleibt der Gehenkte tot, aber die Akte lässt sich im nächsten Fall wieder aufschlagen. Beide
@@ -41,38 +41,50 @@ function share(from: InvestigationState, to: InvestigationState): void {
   for (const [k, n] of from.favour) to.favour.set(k, n);
 }
 
-/** Replays a case's action list; `prev` is the previous case of the run (its final state). */
-export function replayDesk(current: InvestigationState, prev: InvestigationState | null, actions: readonly Action[]): Desk {
-  const old = reopenable(prev) ? prev : null;
-  const desk: Desk = { current, old, focus: "current", news: [] };
+/** The desk at the start of a case; `prev` is the previous case of the run (its final state). */
+export function openDesk(current: InvestigationState, prev: InvestigationState | null): Desk {
+  return { current, old: reopenable(prev) ? prev : null, focus: "current", news: [] };
+}
+
+/** The case the investigator is working on right now. */
+export const activeCase = (desk: Desk): InvestigationState => (desk.focus === "old" && desk.old !== null ? desk.old : desk.current);
+
+/** One action on the desk; both files share the clock and the investigator. Null when nothing was done. */
+export function deskStep(desk: Desk, a: Action): Entry | null {
+  const { current, old } = desk;
   const catchUp = (s: InvestigationState, where: "current" | "old", to: number) => {
     for (const text of passTime(s, local(s, to))) desk.news.push({ where, text });
   };
-  for (const a of actions) {
-    if (current.ended?.kind === "murdered") break;
-    if (a.kind === "file") {
-      if (!a.open) {
-        desk.focus = "current";
-        continue;
-      }
-      if (old === null || (old.reopened !== null && old.ended !== null)) continue;
-      if (old.reopened === null) {
-        reopenCase(old, local(old, abs(current)));
-        current.oldCase = old;
-      }
-      share(current, old);
-      desk.focus = "old";
-      continue;
+  if (current.ended?.kind === "murdered") return null;
+  if (a.kind === "file") {
+    if (!a.open) {
+      desk.focus = "current";
+      return null;
     }
-    const open = old !== null && old.reopened !== null;
-    const active = desk.focus === "old" && open ? old : current;
-    const other = active === current ? (open ? old : null) : current;
-    step(active, a);
-    if (other === null) continue;
-    share(active, other);
-    catchUp(other, other === current ? "current" : "old", abs(active));
-    // Ist die alte Akte geschlossen (Urteil, Flucht), liegt wieder der laufende Fall vor dir.
-    if (old!.ended !== null) desk.focus = "current";
+    if (old === null || (old.reopened !== null && old.ended !== null)) return null;
+    if (old.reopened === null) {
+      reopenCase(old, local(old, abs(current)));
+      current.oldCase = old;
+    }
+    share(current, old);
+    desk.focus = "old";
+    return null;
   }
+  const open = old !== null && old.reopened !== null;
+  const active = desk.focus === "old" && open ? old : current;
+  const other = active === current ? (open ? old : null) : current;
+  const entry = step(active, a);
+  if (other === null) return entry;
+  share(active, other);
+  catchUp(other, other === current ? "current" : "old", abs(active));
+  // Ist die alte Akte geschlossen (Urteil, Flucht), liegt wieder der laufende Fall vor dir.
+  if (old!.ended !== null) desk.focus = "current";
+  return entry;
+}
+
+/** Replays a case's action list; `prev` is the previous case of the run (its final state). */
+export function replayDesk(current: InvestigationState, prev: InvestigationState | null, actions: readonly Action[]): Desk {
+  const desk = openDesk(current, prev);
+  for (const a of actions) deskStep(desk, a);
   return desk;
 }

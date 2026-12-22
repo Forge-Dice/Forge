@@ -1,0 +1,251 @@
+import { CHECK_DE, CHECK_WHAT, CHECKS } from "./checks.ts";
+import { investigatorLines, OPEN_TONES } from "./ermittler.ts";
+import type { Trace } from "./evidence.ts";
+import { aboutTargets, canFarewell, canReply, QUESTIONS, remarkOptions, REPLIES, REPLY_DE } from "./interrogation.ts";
+import { allTraces, explainedBy, power, priceFor, type Action, type Entry, type InvestigationState, type Reading } from "./investigation.ts";
+import { GIFTS } from "./purse.ts";
+import type { Villager } from "./register.ts";
+import { courtOf, type Court } from "./trial.ts";
+import type { Occasion } from "./voice/blocks.ts";
+
+// Angebot: was der Spieler gerade tun und sehen kann, als Daten ohne Darstellung. Fall-Tester
+// (investigation-page.ts) und Weltkarte (src/welt) zeigen dasselbe Angebot, jeder auf seine Art.
+// Neue Handlungen an Personen oder Spuren hier eintragen, dann erscheinen sie in beiden.
+
+export type Offer = { readonly action: Action; readonly label: string; /** One sentence on what it does. */ readonly hint?: string };
+
+/** The investigator's questions as button labels, and as he says them. */
+export const ASK_LABEL: Readonly<Partial<Record<Occasion, string>>> = {
+  whereabouts: "Wo warst du?",
+  about_victim: "Über das Opfer",
+  suspicion: "Wer war es?",
+  about_person: "Über jemanden",
+  own_secret: "Was verbirgst du?",
+};
+export const ASK_SAY: Readonly<Partial<Record<Occasion, string>>> = {
+  greeting: "Guten Tag. Ich komme im Auftrag des Kreisrichters.",
+  whereabouts: "Wo warst du, als es passiert ist?",
+  about_victim: "Was weißt du über das Opfer?",
+  suspicion: "Wer war es deiner Meinung nach?",
+  about_person: "Und die anderen? Wer hat hier was zu verbergen?",
+  own_secret: "Was verschweigst du mir?",
+  heartpiece_lost: "Was ist passiert?",
+};
+export const LEVERAGE_DE = { accusation: "Beschuldigung", secret: "Geheimnis", alibi: "Alibi hält nicht", lie: "Lüge" } as const;
+/** How far a talk is, at a glance. */
+export const TALK_STATE_DE = { "st-new": "noch nicht gesprochen", "st-open": "redet noch", "st-done": "redet nicht mehr" } as const;
+export type TalkState = keyof typeof TALK_STATE_DE;
+
+export const personOf = (s: InvestigationState, id: string): Villager | undefined => s.village.villagers.find((v) => v.id === id);
+export const nameOf = (s: InvestigationState, id: string): string => personOf(s, id)?.name ?? id;
+export const sectNameOf = (s: InvestigationState, id: string): string => s.village.sects.find((x) => x.id === id)?.name ?? id;
+const short = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 3)}…` : text);
+
+/** What a payment is called ("Schilling", "Gefallen", a gift, or gossip by number). */
+export const payLabel = (means: string): string => (means === "coin" ? "Schilling" : means === "favour" ? "Gefallen" : means.startsWith("gossip:") ? `Gerede #${means.slice(7)}` : (GIFTS.find((g) => g.id === means)?.name ?? means));
+
+export const greeted = (s: InvestigationState, id: string): boolean => [...s.verhoer.asked].some((k) => k.startsWith(`${id}|`));
+
+export type PersonView = {
+  readonly person: Villager;
+  /** Dead in this case, or never to be questioned (the victim of a murder). */
+  readonly dead: boolean;
+  /** Does not talk any more in this case. */
+  readonly closed: boolean;
+  /** Whom the investigator is talking to right now. */
+  readonly talking: boolean;
+  readonly state: TalkState;
+  /** "Geduld 3/5", "hat gestanden", "tot" … */
+  readonly status: string;
+};
+
+export function personView(s: InvestigationState, id: string): PersonView {
+  const person = personOf(s, id)!;
+  const r = s.verhoer.reactions.get(id);
+  const dead = s.dead.has(id) || r === undefined;
+  const closed = dead || s.verhoer.closed.has(id);
+  const status = s.dead.has(id)
+    ? "tot"
+    : r === undefined
+      ? (s.cast.participants.some((p) => p.id === id && p.role === "victim") ? "Opfer" : "nicht befragbar")
+      : s.verhoer.confessed.has(id)
+        ? "hat gestanden"
+        : closed
+          ? "redet nicht mehr"
+          : `Geduld ${s.verhoer.patience.get(id) ?? 0}/${s.verhoer.maxPatience.get(id) ?? 1}`;
+  return { person, dead, closed, talking: s.talkingTo === id && s.ended === null, state: closed ? "st-done" : greeted(s, id) ? "st-open" : "st-new", status };
+}
+
+/** Starting or resuming a talk. The first time the tone is the player's choice; empty when the person is done. */
+export function openOffers(s: InvestigationState, id: string): { readonly first: boolean; readonly offers: readonly Offer[] } {
+  const first = !greeted(s, id);
+  if (personView(s, id).closed || s.ended !== null) return { first, offers: [] };
+  if (!first) return { first, offers: [{ action: { kind: "ask", who: id, occasion: "greeting" }, label: "Weiterreden" }] };
+  // Erstes Ansprechen: der Ton ist deine Wahl. Amtlich geht immer; die anderen kommen je nach Person gut oder schlecht an.
+  return { first, offers: OPEN_TONES.map((tone) => ({ action: { kind: "ask", who: id, occasion: "greeting", tone }, label: investigatorLines().einstiege[tone].label })) };
+}
+
+export type TalkOffers = {
+  /** Answers to the person's counter-question. */
+  readonly replies: readonly Offer[];
+  /** Remarks on the tone of the last line. */
+  readonly remarks: readonly Offer[];
+  readonly questions: readonly Offer[];
+  /** „Was hältst du von …?“ about the known people of the case. */
+  readonly about: readonly Offer[];
+  /** Leverage against this person. */
+  readonly press: readonly Offer[];
+  readonly farewell: Offer | null;
+  /** Found traces this person can explain; `showMinutes` is what it costs. */
+  readonly show: readonly Offer[];
+  readonly showMinutes: number;
+  readonly checks: readonly Offer[];
+  readonly pay: readonly Offer[];
+};
+
+/** Everything the investigator can do in a talk with someone who still talks. */
+export function talkOffers(s: InvestigationState, id: string): TalkOffers {
+  const v = personOf(s, id)!;
+  const again = (key: string) => (s.verhoer.asked.has(key) ? " (nachhaken)" : "");
+  // Das Opfer fragt man nicht nach dem Opfer, sondern was passiert ist (falls es dazu etwas sagt).
+  const isVictim = s.cast.participants.some((p) => p.id === id && p.role === "victim");
+  const lost = isVictim && s.verhoer.reactions.get(id)?.answers.some((x) => x.occasion === "heartpiece_lost") === true;
+  const occasions: Occasion[] = QUESTIONS.filter((q) => q !== "about_person").flatMap((q) => (q === "about_victim" && isVictim ? (lost ? ["heartpiece_lost" as const] : []) : [q]));
+  const questions: Offer[] = occasions.map((q) => ({ action: { kind: "ask", who: id, occasion: q }, label: `${q === "heartpiece_lost" ? "Was ist passiert?" : (ASK_LABEL[q] ?? q)}${again(`${id}|${q}`)}` }));
+  // „Was hältst du von …?“ über jede bekannte Person des Falls, nicht nur über die, die sie selbst nennen würde.
+  const targets = aboutTargets(s.verhoer, id).filter((t) => s.known.has(t));
+  if (targets.length === 0) questions.push({ action: { kind: "ask", who: id, occasion: "about_person" }, label: `${ASK_LABEL.about_person}${again(`${id}|about_person`)}` });
+  return {
+    // Auf eine Gegenfrage kann man antworten: ehrlich, bestimmt oder gar nicht.
+    replies: canReply(s.verhoer, id) ? REPLIES.map((how) => ({ action: { kind: "reply", who: id, how }, label: REPLY_DE[how].label })) : [],
+    // Auf den Ton der letzten Zeile eingehen: trösten, kontern, zurückflirten … (kostet keine Geduld, 5 Minuten).
+    remarks: remarkOptions(s.verhoer, id).map((tone) => ({ action: { kind: "remark", who: id, tone }, label: investigatorLines().einwuerfe[tone].label })),
+    questions,
+    about: targets.map((t) => ({ action: { kind: "ask", who: id, occasion: "about_person", about: t }, label: `${nameOf(s, t)}${again(`${id}|about_person|${t}`)}` })),
+    press: s.verhoer.leverage
+      .filter((l) => l.against === id && !s.verhoer.usedLeverage.has(l.id))
+      .map((l) => ({ action: { kind: "press", who: id, leverage: l.id }, label: `${LEVERAGE_DE[l.kind]} #${l.id} vorhalten`, hint: l.text })),
+    // Gehen: Brack verabschiedet sich, die Person antwortet. Kostet nichts, man kann wiederkommen.
+    farewell: canFarewell(s.verhoer, id) ? { action: { kind: "farewell", who: id }, label: "Verabschieden" } : null,
+    show: showOffers(s, id),
+    showMinutes: readMinutes(s),
+    checks: CHECKS.map((k) => ({ action: { kind: "check", who: id, check: k }, label: CHECK_DE[k], hint: CHECK_WHAT[k] })),
+    pay: [
+      { action: { kind: "pay", who: id, with: "coin" }, label: `Bezahlen (${priceFor(s, v)} Schilling)` },
+      { action: { kind: "pay", who: id, with: "favour" }, label: "Gefallen tun (2 Std.)" },
+      ...GIFTS.filter((g) => (s.bag.get(g.id) ?? 0) > 0).map((g): Offer => ({ action: { kind: "pay", who: id, with: g.id }, label: `Geben: ${g.name}` })),
+      ...s.verhoer.leverage.filter((l) => l.against !== id && !s.verhoer.usedLeverage.has(l.id)).map((l): Offer => ({ action: { kind: "pay", who: id, with: `gossip:${l.id}` }, label: `Gerede #${l.id} erzählen` })),
+    ],
+  };
+}
+
+/** Minutes a reading costs this investigator. */
+export const readMinutes = (s: InvestigationState): number => (s.path === "faden" ? 30 - 5 * power(s) : 60);
+
+/** Found, unexplained traces this person can explain at once (also someone who has no part in the case). */
+export function showOffers(s: InvestigationState, id: string): readonly Offer[] {
+  if (s.ended !== null || s.dead.has(id)) return [];
+  return foundTraces(s)
+    .filter((t) => !s.readings.has(t.id) && t.readBy.includes(id))
+    .map((t) => ({ action: { kind: "read", trace: t.id, reader: id }, label: short(t.text, 70) }));
+}
+
+/** Traces to offer quietly to the person one is talking to; null when it is not the time for it. */
+export function sellOffers(s: InvestigationState, id: string): readonly Offer[] | null {
+  if (s.talkingTo !== id || s.ended !== null) return null;
+  return foundTraces(s).map((t) => ({ action: { kind: "sell", trace: t.id, to: id }, label: short(t.text, 60) }));
+}
+
+export type SectView = { /** Name of the sect, once exposed. */ readonly exposed: string | null; /** The sign the investigator noticed. */ readonly sign: string | null; readonly offers: readonly Offer[] };
+
+/** What is known of someone's sect, and naming them in public. */
+export function sectView(s: InvestigationState, id: string): SectView {
+  if (s.exposedMembers.has(id)) return { exposed: sectNameOf(s, personOf(s, id)!.sect ?? ""), sign: null, offers: [] };
+  const seen = s.signs.get(id);
+  const sign = seen === undefined ? null : (s.village.sects.find((x) => x.id === seen)?.sign ?? "");
+  const can = s.ended === null && !s.dead.has(id) && s.evidence.suspects.includes(id);
+  return { exposed: null, sign, offers: can ? s.village.sects.map((x) => ({ action: { kind: "expose", who: id, sect: x.id }, label: x.name })) : [] };
+}
+
+/** Accusing someone: before the court of their own faction, or in the church on demand. Null: not possible. */
+export function accuseView(s: InvestigationState, id: string): { readonly court: Court; readonly offers: readonly Offer[] } | null {
+  if (s.ended !== null || s.dead.has(id) || !s.evidence.suspects.includes(id)) return null;
+  const court = courtOf(personOf(s, id)!);
+  return {
+    court,
+    offers: [
+      { action: { kind: "accuse", who: id, church: false }, label: "Anklagen" },
+      ...(court !== "kirche" ? [{ action: { kind: "accuse", who: id, church: true }, label: "In der Kirche anklagen (kostet Ruf)" } as const] : []),
+    ],
+  };
+}
+
+/** One step of a talk as it can be read later. */
+export type TalkLine = {
+  readonly entry: Entry;
+  /** What the investigator says; null for something done (a check, a payment …), told in `story`. */
+  readonly said: string | null;
+  readonly story: string;
+};
+
+/** Everything that happened between the investigator and this person, in order. */
+export function talkLines(s: InvestigationState, id: string): readonly TalkLine[] {
+  return s.log
+    .filter((e) => e.who === id || (e.action.kind === "read" && e.action.reader === id))
+    .map((entry) => {
+      const a = entry.action;
+      if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark" || a.kind === "farewell") return { entry, said: entry.said !== undefined && entry.said !== "" ? entry.said : saidFor(s, a), story: "" };
+      const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du fragst, was eine Spur bedeutet." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
+      return { entry, said: null, story };
+    });
+}
+
+function saidFor(s: InvestigationState, a: Extract<Action, { kind: "ask" | "press" | "reply" | "remark" | "farewell" }>): string {
+  if (a.kind === "farewell") return "Das war’s fürs Erste.";
+  if (a.kind === "remark") return investigatorLines().einwuerfe[a.tone].label;
+  if (a.kind === "reply") return REPLY_DE[a.how].say;
+  if (a.kind === "press") return `Man erzählt sich etwas über dich: ${s.verhoer.leverage.find((l) => l.id === a.leverage)?.text ?? `#${a.leverage}`}`;
+  if (a.occasion === "about_victim") {
+    const victim = s.cast.participants.find((p) => p.role === "victim");
+    return `Was weißt du über ${victim === undefined ? "das Opfer" : nameOf(s, victim.id)}?`;
+  }
+  if (a.occasion === "about_person" && a.about !== undefined) return `Was hältst du von ${nameOf(s, a.about)}?`;
+  return ASK_SAY[a.occasion] ?? a.occasion;
+}
+
+/** Traces in the investigator's hands (found and not sold). */
+export const foundTraces = (s: InvestigationState): readonly Trace[] => allTraces(s).filter((t) => s.found.has(t.id) && !s.sold.has(t.id));
+
+export type TraceView = {
+  readonly trace: Trace;
+  readonly placeName: string;
+  readonly reading: Reading | null;
+  /** Second opinions by other experts. */
+  readonly seconds: readonly Reading[];
+  /** The path of the thread notices a false explanation. */
+  readonly torn: boolean;
+  /** Who can still be asked what it means: known people first. With a reading, for a second opinion. */
+  readonly ask: readonly (Offer & { readonly reader: string })[];
+  /** The person whose exposed secret explains this trace. */
+  readonly explainedBy: string | null;
+};
+
+export function traceView(s: InvestigationState, t: Trace): TraceView {
+  const reading = s.readings.get(t.id) ?? null;
+  const seconds = s.secondOpinions.get(t.id) ?? [];
+  const readers =
+    reading === null
+      ? [...t.readBy.filter((id) => s.known.has(id)), ...t.readBy.filter((id) => !s.known.has(id))]
+      : reading.reader === "" || s.ended !== null
+        ? []
+        : t.readBy.filter((id) => id !== reading.reader && !seconds.some((r) => r.reader === id) && !s.dead.has(id));
+  return {
+    trace: t,
+    placeName: s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place,
+    reading,
+    seconds,
+    torn: reading !== null && s.path === "faden" && reading.lied,
+    ask: readers.map((reader) => ({ reader, action: { kind: "read", trace: t.id, reader }, label: `${nameOf(s, reader)} fragen (${personOf(s, reader)?.trade ?? "kennt sich aus"})` })),
+    explainedBy: explainedBy(s, t),
+  };
+}
