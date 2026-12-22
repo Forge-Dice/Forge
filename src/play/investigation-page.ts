@@ -202,7 +202,10 @@ export function renderInvestigation(s: InvestigationState, o: InvestigationPageO
     const v = s.ended?.verdict;
     if (v === undefined) return "";
     const lvl = { high: "hoch", medium: "mittel", low: "niedrig" }[v.level];
-    return `<p>${escape(COURT_DE[v.court].counts)}</p><p>Vorgelegt (Beweiskraft ${v.weight}, ${lvl}):</p><ul>${v.exhibits.map((e) => `<li>${escape(e.what)} (${e.weight}${e.counted ? "" : ", zählt hier nicht"})</li>`).join("")}</ul>${v.consequences.length > 0 ? `<p>Folgen:</p><ul>${v.consequences.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}`;
+    // Warum er es war, erfährt nur, wer den Täter selbst vor Gericht gebracht hat (nicht nur einen Helfer).
+    const lead = s.cast.participants.some((p) => p.id === v.accused && p.culpritRole === "direct_actor");
+    const why = v.right && lead ? `<p><b>Der Grund:</b> ${escape(s.cast.motive.reason)}</p>` : "";
+    return `${why}<p>${escape(COURT_DE[v.court].counts)}</p><p>Vorgelegt (Beweiskraft ${v.weight}, ${lvl}):</p><ul>${v.exhibits.map((e) => `<li>${escape(e.what)} (${e.weight}${e.counted ? "" : ", zählt hier nicht"})</li>`).join("")}</ul>${v.consequences.length > 0 ? `<p>Folgen:</p><ul>${v.consequences.map((c) => `<li>${escape(c)}</li>`).join("")}</ul>` : ""}`;
   };
 
   // Die Formeln kommen: ab dem dritten Fall einen ersten Trank brauen und einen Pfad betreten.

@@ -1,5 +1,6 @@
 import type { Cast } from "./casting.ts";
 import { at, START } from "./clock.ts";
+import { meldungOf } from "./meldung.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import { BODY_READERS, gossip, MORE_KINDS, victimKinds, type Feature, type Variant } from "./spurarten.ts";
 
@@ -118,7 +119,7 @@ function factionFeature(id: string, name: string): Feature {
       gossip("jemanden in der alten Bahnerjacke"),
     ],
   };
-  return { id, label: `Lager ${name}`, whisper: name, test: (x) => x.faction === id, variants: v[id] ?? [gossip(`jemanden von den ${name}`)] };
+  return { id, label: `Lager ${name}`, common: 0.3, whisper: name, test: (x) => x.faction === id, variants: v[id] ?? [gossip(`jemanden von den ${name}`)] };
 }
 
 const FEATURES_BASE: readonly Feature[] = [
@@ -172,6 +173,7 @@ const FEATURES_BASE: readonly Feature[] = [
   },
   {
     id: "touch:supernatural",
+    common: 0.3,
     whisper: "von drüben",
     label: "jemand mit Kontakt zur anderen Seite",
     test: (v) => v.supernatural === "contact" || v.supernatural === "afflicted",
@@ -331,9 +333,6 @@ export function featuresOf(village: VillageState, victims: readonly Villager[]):
 
 // ---------------------------------------------------------------------------------------------
 
-/** Fundorte für Morde; die Weltkarte (src/welt/dorf/faelle.js) braucht für jeden einen Ort. */
-export const MURDER_PLACES = ["am Bohlenweg hinter der Mühle", "auf dem Friedhof, zwischen den schiefen Steinen", "im alten Lokschuppen", "am Torfstich", "im Hof hinter der Taverne", "an der Schleuse des Mühlgrabens"];
-
 const DECAY: Readonly<Record<NonNullable<Variant["decays"]>, { at: number; text: string }>> = {
   rain: { at: at(1, 10), text: "Der Regen am Vormittag hat die Abdrücke weggespült." },
   cleaned: { at: at(1, 22), text: "Bis zum Abend ist dort aufgeräumt und geschrubbt worden." },
@@ -478,7 +477,9 @@ export function checkTraceTexts(village: VillageState): string[] {
 
 /** Abzug je Allerweltsmerkmal in einer Kettenpaarung; kleiner als der Bonus für eine Kreuzung nur im Täter (100). */
 const GENERIC_PENALTY = 30;
-const PAIR_JITTER = 12;
+const PAIR_JITTER = 16;
+/** Abzug für ein Merkmal, das in einem früheren Fall des Runs schon vorkam. */
+const PAST_PENALTY = 10;
 
 function weighted<T>(xs: readonly T[], w: (x: T) => number, rng: () => number): T | undefined {
   const total = xs.reduce((n, x) => n + w(x), 0);
@@ -516,8 +517,10 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
   // Beste Paarung: Kreuzung nur Täter, Kette A möglichst breit (für „drei Verdächtige nach drei Spuren“).
   // Allerweltsmerkmale (Geschlecht, Alter, Armut, Schloss, Erpressung) passen fast immer; ohne Abzug
   // war jeder zweite Fall ein Fußabdruck (Seb 2026-12-18). Etwas Zufall, damit gleiche Lagen anders aussehen.
-  const generic = (f: Feature) => (f.generic === true ? 1 : 0);
-  const score = (p: Pair) => (p.cross.every((x) => culprits.includes(x)) ? 100 : 0) - p.cross.length * 10 + (fits(p.a).length >= 3 ? 20 : 0) - (fits(p.a).every((x) => culprits.includes(x)) || fits(p.b).every((x) => culprits.includes(x)) ? 60 : 0) + Math.min(fits(p.a).length, 5) * 2 + Math.min(fits(p.b).length, 4) - (generic(p.a) + generic(p.b)) * GENERIC_PENALTY + rng() * PAIR_JITTER;
+  const common = (f: Feature) => (f.generic === true ? 1 : (f.common ?? 0));
+  const pastFeatures = new Set(cast.past?.features ?? []);
+  const past = (f: Feature) => (pastFeatures.has(f.id) ? 1 : 0);
+  const score = (p: Pair) => (p.cross.every((x) => culprits.includes(x)) ? 100 : 0) - p.cross.length * 10 + (fits(p.a).length >= 3 ? 20 : 0) - (fits(p.a).every((x) => culprits.includes(x)) || fits(p.b).every((x) => culprits.includes(x)) ? 60 : 0) + Math.min(fits(p.a).length, 5) * 2 + Math.min(fits(p.b).length, 4) - (common(p.a) + common(p.b)) * GENERIC_PENALTY - (past(p.a) + past(p.b)) * PAST_PENALTY + rng() * PAIR_JITTER;
   const scored = new Map(pairs.map((p) => [p, score(p)]));
   pairs.sort((x, y) => scored.get(y)! - scored.get(x)!);
   let chosen: Feature[] = [];
@@ -610,7 +613,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       const near = options.filter((x) => x.variant.place === "tatort");
       const from = near.length > 0 && rng() < 0.7 ? near : options;
       // Gerede und Allerweltsmerkmale seltener, sonst ist jede zweite Nebenspur „Am Tresen erzählt einer …“.
-      const o = weighted(from, (x) => (x.f.generic === true ? 0.35 : 1) * (x.variant.kind === "statement" ? 0.4 : 1), rng);
+      const o = weighted(from, (x) => (1 - 0.65 * common(x.f)) * (past(x.f) ? 0.5 : 1) * (x.variant.kind === "statement" ? 0.4 : 1), rng);
       if (o === undefined) continue;
       const { f, variant } = o;
       add(f, variant, { kind: "secret", person: v.id, secretId: secret.id }, null, fits(f));
@@ -640,27 +643,12 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
   }
 
   // Meldung: was passiert ist, wo, wer es gefunden hat. Höchstens zwei Personen.
-  const victimNames = victims.map((id) => get(id).name).join(" und ");
   const innocent = suspects.filter((id) => !culprits.includes(id));
   // Wer es meldet, ist ein beliebiger Unschuldiger, keine bevorzugte Ankerfigur: sonst war fast jeder
   // Fall mit dem Pfarrer zuerst (Seb 2026-12-18). Eigener Zufall, damit der Rest des Falls gleich bleibt.
   const finderRng = prng(cast.seed ^ 0xf1d3);
   const finder = innocent.length === 0 ? undefined : get(innocent[Math.floor(finderRng() * innocent.length)]!);
-  let report: Report;
-  if (cast.target !== null) {
-    const owner = get(cast.target.owner);
-    const what = cast.target.harm === "killed" ? "tot aufgefunden" : cast.target.harm === "stolen" ? "gestohlen" : "geschändet";
-    report = { text: `${owner.name} meldet: ${cast.target.heartpiece.name} wurde heute Nacht ${what}.`, place: owner.home, known: [owner.id] };
-  } else if (cast.crime === "murder") {
-    const place = MURDER_PLACES[Math.floor(rng() * MURDER_PLACES.length)]!;
-    report = { text: `${finder?.name ?? "Jemand"} hat heute früh ${victimNames} gefunden, tot, ${place}.`, place, known: [...(finder ? [finder.id] : []), ...victims].slice(0, 2) };
-  } else if (cast.crime === "disappearance") {
-    report = { text: `${victimNames} ist seit gestern Abend verschwunden. ${finder?.name ?? "Jemand"} hat es gemeldet.`, place: get(victims[0]!).home, known: finder ? [finder.id] : [] };
-  } else {
-    const v = get(victims[0]!);
-    const what = cast.crime === "theft" ? "bestohlen" : "verflucht";
-    report = { text: `${v.name} wurde heute Nacht ${what} und will, dass jemand dafür bezahlt.`, place: v.home, known: [v.id] };
-  }
+  let report: Report = meldungOf(cast, get, victims, finder);
 
   const places: Place[] = [...new Set(traces.map((t) => t.place))]
     .concat(["tatort", "taverne"].filter((p) => !traces.some((t) => t.place === p)) as PlaceId[])
