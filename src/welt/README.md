@@ -40,6 +40,9 @@ ein ganzer Run spielen, vom ersten Fall bis zur Neumondnacht.
 - Bildschärfe: `VIEW` (`engine/WeltSzene.js`) ist der Ausschnitt in Welteinheiten, `VIEW.r` die Bildpunkte je Einheit; die
   Kamera zoomt um `r`. Dinge mit `scrollFactor(0)` beginnen deshalb bei `bildEcke()`, nicht bei 0,0. Ruckelt es, wird das
   Bild einmal gröber (`main.js`).
+- `echo.js`: was der Run im Dorf hinterlässt, abgeleitet aus dem Spielstand und ohne ihn zu ändern: Gräber, Galgen,
+  Tücher und Bretter an Türen, Trauernde am Grab, Fackeln auf dem Markt, wer abends daheim bleibt, Gemurmel im
+  Vorbeigehen, der Rivale als Figur. Ob ein Urteil gestimmt hat, darf hier nie sichtbar werden.
 - Wer noch von niemandem genannt wurde, grüßt nur. Tote, Verbannte und Geflohene laufen nicht mehr herum.
 
 ## Was aus Nebelakten stammt

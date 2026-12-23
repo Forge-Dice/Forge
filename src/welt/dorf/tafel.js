@@ -12,6 +12,7 @@ import { bagName, GIFTS } from '../../village/purse.ts';
 import { SCHWERE_DE } from '../../village/schwere.ts';
 import { BAND_DE, bandOf } from '../../village/sects.ts';
 import { courtInfo } from '../../village/trial.ts';
+import { STIMMUNG } from './echo.js';
 import { marken, setzeMarke } from './speicher.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
@@ -73,6 +74,9 @@ export class Tafel {
     if (p.art === 'person') this.rahmen(this.person(p.id), 'karte');
     else if (p.art === 'ort') this.rahmen(this.suchort(p.id), 'karte');
     else if (p.art === 'markt') this.rahmen(this.markt(), 'karte');
+    else if (p.art === 'grab') this.rahmen(this.grab(p.ding), 'karte');
+    else if (p.art === 'galgen') this.rahmen(`<h2>Galgen</h2><p>Hier hing ${esc(p.ding.name)}. Das Seil ist abgeschnitten, und zwar mehrmals. So etwas hebt man in Hagsend auf.</p>`, 'karte');
+    else if (p.art === 'rivale') this.rahmen(this.rivale(p.ding), 'karte');
     else if (p.art === 'leiche') this.rahmen(`<h2>${esc(p.name)}</h2><p>Tot. Jemand hat die Augen nicht zugedrückt.</p><p class="klein">Wer die Leiche genauer ansehen will, sucht daneben.</p>`, 'karte');
     else if (p.art === 'nacht') this.rahmen(this.nacht(), 'buch');
     else if (p.art === 'ende') this.rahmen(this.ende(), 'karte');
@@ -239,6 +243,19 @@ export class Tafel {
     return `<h2>Marktstand</h2><p class="klein">Börse: ${s.purse} Schilling${tasche(s)}</p>${letzte?.action.kind === 'buy' ? absatz('fund', esc(letzte.text)) : ''}${auf ? reihe(GIFTS.map((g) => ({ action: { kind: 'buy', gift: g.id }, label: `${g.name} (${g.price})` }))) : '<p>Die Planen sind zugezogen. Markt ist nur morgens.</p>'}<p class="klein">Mit der richtigen Gabe hat jemand wieder Geduld mit dir.</p>`;
   }
 
+  // --- Spuren des Runs (echo.js) -----------------------------------------------------
+
+  grab(g) {
+    const w = this.welt.sitzung();
+    const besuch = [...(this.welt.echo()?.trauer ?? [])].filter(([, t]) => t.grab === g.id).map(([id]) => w.s.village.villagers.find((v) => v.id === id)?.name);
+    return `<h2>${esc(g.name)}</h2><p class="klein">${esc(g.beruf)} · ${g.alter} Jahre</p><p>${g.gehenkt ? 'Gehenkt. Statt eines Steins steckt ein Brett in der Erde, am Rand, wo keiner gießt.' : 'Die Erde ist noch dunkel. Jemand hat das Kreuz gerade gerückt.'}</p>${besuch.length ? `<p class="klein">Abends hier: ${esc(besuch.join(', '))}</p>` : ''}`;
+  }
+
+  rivale(name) {
+    const { s } = this.welt.sitzung();
+    return `<h2>${esc(name)}</h2><p class="klein">Pfadgänger des Kreisgerichts, wie du</p><p>„Lass dir Zeit. Ich brauch nur bis zum Abend von Tag ${s.rivalEvening + 1}. Dann hat der Kreisrichter einen Namen von mir.“</p>`;
+  }
+
   // --- Notizbuch ------------------------------------------------------------------
 
   notizbuch() {
@@ -261,6 +278,7 @@ export class Tafel {
     const totennacht = s.evidence.places.some((p) => p.id === 'totennacht' && placeOpen(s, p) !== 'vorbei');
     return `${s.ended ? `<p><b>${esc(s.ended.text)}</b></p><div class="knoepfe"><button type="button" data-seite='{"art":"ende"}'>Urteil und Folgen</button>${this.nachtKnopf(w)}</div>` : ''}
       <p><b>${esc(clockText(s.t))}</b>${exhausted(s) ? ' · <b class="warn">übermüdet</b>' : ''}${s.wounded ? ' · <b class="warn">verletzt</b>' : ''} · Mond: ${mond}</p>
+      <p class="klein">${esc(STIMMUNG[this.welt.echo()?.stimmung ?? 0])}</p>
       ${ereignis}
       ${s.leaving && !s.ended ? '<p class="warn"><b>Heute Nacht reist jemand ab.</b> Danach ist der Fall verloren.</p>' : ''}
       <p class="fall">${esc(s.evidence.report.text)}</p>
