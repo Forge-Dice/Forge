@@ -1125,6 +1125,7 @@ function call(s: InvestigationState, effects: string[]): string {
   s.forged.push(t);
   s.found.set(t.id, s.t);
   s.readings.set(t.id, { reader: "", text: t.reading, names: [], lied: false });
+  effects.push(t.reading);
   return `${head} Dann kommt über das Wasser eine Antwort, in einer Stimme, die du nicht kennst: „…${c.word}…“`;
 }
 

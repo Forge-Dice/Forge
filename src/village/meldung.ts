@@ -24,6 +24,9 @@ export const MURDER_PLACES = [
   "vor der Leichenhalle",
   "keine zwanzig Schritt von der Wachstube",
 ];
+/** Murder places under the open sky: no door, no window, no wall. */
+export const OPEN_AIR: ReadonlySet<string> = new Set(["am Bohlenweg hinter der Mühle", "auf dem Friedhof, zwischen den schiefen Steinen", "am Torfstich", "an der Schleuse des Mühlgrabens"]);
+
 /** How often a single victim is found at home instead. */
 const AT_HOME = 0.25;
 
@@ -127,6 +130,11 @@ const HEART: Readonly<Record<HeartpieceHarm, readonly ((w: HeartWords) => string
     (w) => `${w.owner} hat dich heute früh wortlos am Ärmel mitgenommen. ${w.Thing} ${w.wurde} in der Nacht geschändet.`,
   ],
 };
+
+/** The crime scene as the report will name it (the finder makes no difference to it). */
+export function sceneOf(cast: Cast, get: (id: string) => Villager): string {
+  return meldungOf(cast, get, cast.participants.filter((p) => p.role === "victim").map((p) => p.id), undefined).place;
+}
 
 /** The opening of a case: its text, the crime scene and whom the investigator knows at once. Own random stream. */
 export function meldungOf(cast: Cast, get: (id: string) => Villager, victims: readonly string[], finder: Villager | undefined): { text: string; place: string; known: string[] } {

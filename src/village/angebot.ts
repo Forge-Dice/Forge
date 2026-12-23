@@ -211,7 +211,7 @@ export const TOO_YOUNG = "Unter vierzehn stellt in Hagsend niemand vor ein Geric
 export const tooYoung = (s: InvestigationState, id: string): boolean => s.ended === null && !s.dead.has(id) && s.evidence.suspects.includes(id) && !ofAge(s, id);
 
 /** Accusing someone: before the court of their own faction, or in the church on demand. Null: not possible. */
-export function accuseView(s: InvestigationState, id: string): { readonly name: string; readonly counts: string; /** How strong the evidence is right now. */ readonly proof: string; readonly offers: readonly Offer[] } | null {
+export function accuseView(s: InvestigationState, id: string): { readonly name: string; readonly counts: string; /** How strong the evidence is right now. */ readonly proof: string; /** The same before the church, where more counts than before the Kreisrichter. */ readonly church: string | null; readonly offers: readonly Offer[] } | null {
   if (s.ended !== null || s.dead.has(id) || !s.evidence.suspects.includes(id) || !ofAge(s, id)) return null;
   const court = courtOf(personOf(s, id)!);
   const { name, counts } = courtInfo(s, court, id);
@@ -219,6 +219,7 @@ export function accuseView(s: InvestigationState, id: string): { readonly name: 
     name,
     counts,
     proof: caseAgainst(s, id, false).text,
+    church: court !== "kreisrichter" ? null : `In der Kirche zählt auch, was Leute gesagt haben und was nicht von dieser Welt ist. ${caseAgainst(s, id, true).text}`,
     offers: [
       { action: { kind: "accuse", who: id, church: false }, label: "Anklagen" },
       ...(court !== "kirche" ? [{ action: { kind: "accuse", who: id, church: true }, label: "In der Kirche anklagen (kostet Ruf)" } as const] : []),
@@ -269,14 +270,19 @@ export type NightRow = {
   readonly backed: readonly string[];
   /** What others say against it, or of someone who has not said anything yet. */
   readonly against: readonly { readonly name: string; readonly text: string }[];
+  /** What it means when someone saw them among people elsewhere; empty otherwise. */
+  readonly cleared: string;
 };
 
 /** „Wer war wo?“: everything the investigator has heard about the night, person by person, only as it was told. */
 export const nightRows = (s: InvestigationState): readonly NightRow[] => {
   const board = nightBoard(s.verhoer);
   // Eine Bestätigung ist nichts wert, wenn dem Zeugen selbst jemand widerspricht.
-  const refuted = new Set(board.filter((n) => n.claim !== "" && n.against.length > 0).map((n) => n.who));
-  return board.filter((n) => s.known.has(n.who)).map((n) => ({ id: n.who, name: nameOf(s, n.who), claim: n.claim, backed: [...n.fits.map((x) => `${nameOf(s, x)}${refuted.has(x) ? " (selbst widerlegt)" : ""}`), ...n.lit.map((x) => `${nameOf(s, x)} (hat nur Licht gesehen)`)], against: n.against.map((x) => ({ name: nameOf(s, x.from), text: x.text })) }));
+  // Wem nur einer widerspricht, der selbst beim Lügen erwischt ist, der ist damit nicht widerlegt.
+  const doubted = new Set(board.filter((n) => n.claim !== "" && n.against.length > 0).map((n) => n.who));
+  const refuted = new Set(board.filter((n) => n.claim !== "" && n.against.some((x) => !doubted.has(x.from))).map((n) => n.who));
+  const mark = (id: string) => (refuted.has(id) ? " (selbst widerlegt)" : "");
+  return board.filter((n) => s.known.has(n.who)).map((n) => ({ id: n.who, name: nameOf(s, n.who), claim: n.claim, backed: [...n.fits.map((x) => `${nameOf(s, x)}${mark(x)}`), ...n.lit.map((x) => `${nameOf(s, x)} (hat nur Licht gesehen)`)], against: n.against.map((x) => ({ name: `${nameOf(s, x.from)}${mark(x.from)}`, text: x.text })), cleared: n.claim !== "" && n.against.some((x) => x.elsewhere) ? `Gelogen, aber wenn das stimmt, war ${nameOf(s, n.who)} zur Tatzeit nicht am Tatort.` : "" }));
 };
 
 /** Traces in the investigator's hands (found and not sold). */

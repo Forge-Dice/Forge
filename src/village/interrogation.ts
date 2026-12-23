@@ -759,7 +759,10 @@ export function witnessTargets(s: InterrogationState, who: string): string[] {
 }
 
 /** One line of the board „Wer war wo?“: what someone claims, and who backs or breaks it. */
-export type NightNote = { readonly who: string; readonly claim: string; readonly fits: readonly string[]; /** Saw light in the house: fits „zu Hause“, proves nothing. */ readonly lit: readonly string[]; readonly against: readonly { readonly from: string; readonly text: string }[] };
+export type NightNote = { readonly who: string; readonly claim: string; readonly fits: readonly string[]; /** Saw light in the house: fits „zu Hause“, proves nothing. */ readonly lit: readonly string[]; readonly against: readonly { readonly from: string; readonly text: string; /** Seen at a place among people: a lie, but not at the scene. */ readonly elsewhere: boolean }[] };
+
+/** Seen in company at another place in the hour of the crime: whoever that is lied, but did not do it. */
+export const seenElsewhere = (t: Testimony): boolean => t.kind === "there" && t.place !== HOME && !t.place.startsWith("with:");
 
 /** What Brack has heard about the night so far, person by person (also people only others have spoken of). */
 export function nightBoard(s: InterrogationState): NightNote[] {
@@ -773,7 +776,7 @@ export function nightBoard(s: InterrogationState): NightNote[] {
       claim: claim === undefined ? "" : placeText(s, claim),
       fits: claim === undefined ? [] : mine.filter((x) => contradicts(claim, x.t) === false && x.t.kind !== "light").map((x) => x.from),
       lit: mine.filter((x) => x.t.kind === "light").map((x) => x.from),
-      against: mine.filter((x) => x.t.kind !== "light" && (claim === undefined || contradicts(claim, x.t) !== false)).map((x) => ({ from: x.from, text: say(x.t) })),
+      against: mine.filter((x) => x.t.kind !== "light" && (claim === undefined || contradicts(claim, x.t) !== false)).map((x) => ({ from: x.from, text: say(x.t), elsewhere: seenElsewhere(x.t) })),
     };
   });
 }

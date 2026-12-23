@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { accuseView, tooYoung } from "../src/village/angebot.ts";
+import { accuseView, nightRows, tooYoung } from "../src/village/angebot.ts";
 import { companions } from "../src/village/finale.ts";
 import { hagsend } from "../src/village/hagsend.ts";
 import { carryOut, COURT_AGE, FRESH_CARRY, ofAge, startInvestigation, step, type InvestigationState } from "../src/village/investigation.ts";
-import { canVouch } from "../src/village/interrogation.ts";
+import { canVouch, hearNight } from "../src/village/interrogation.ts";
 import { confirmOf, HOME, nightOf, sawOf } from "../src/village/nacht.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
 import { caseAgainst, courtInfo, courtOf, hold, weigher } from "../src/village/trial.ts";
@@ -311,5 +311,40 @@ describe("Wer als Zeuge genannt wird", () => {
     s.verhoer.slain.add(miller.id);
     expect(canVouch(s.verhoer, who, line)).toBe(false);
     expect(canVouch(s.verhoer, who, "Da war es still.")).toBe(true);
+  });
+});
+
+describe("Moorfall (Lauf 20, Fall 1)", () => {
+  const murders = Array.from({ length: 60 }, (_, i) => i + 1).map((seed) => generateRun(village, seed, { bank }).cases[0]!).filter((c) => c.cast.crime === "murder").map((c) => ({ c, s: startInvestigation(c.before, c.cast, bank) }));
+
+  it("lässt niemanden in der Tatstunde gemütlich am Tatort sitzen, und auf dem Friedhof gibt es kein Fensterbrett", () => {
+    const graves = murders.filter((x) => /Friedhof/.test(x.s.evidence.report.place));
+    const church = murders.filter((x) => /Kirch/.test(x.s.evidence.report.place));
+    expect(graves.length).toBeGreaterThan(0);
+    for (const x of graves) {
+      expect([...x.s.verhoer.night.stays.values()].flatMap((y) => [y.real, y.claim])).not.toContain("auf dem Friedhof");
+      for (const t of x.s.evidence.traces.filter((y) => y.place === "tatort")) expect(t.text).not.toMatch(/Fenster|Türanschlag|Türpfosten|Schwelle/);
+    }
+    for (const x of church) expect([...x.s.verhoer.night.stays.values()].map((y) => y.real)).not.toContain("in der Kirche");
+  });
+
+  it("sagt im Notizbuch, wer zwar gelogen hat, aber nicht am Tatort war, und glaubt keinem ertappten Lügner", () => {
+    const { s, c } = murders.find((x) => [...x.s.verhoer.night.stays.values()].filter((y) => y.claim === HOME).length >= 2)!;
+    const [a, b] = [...s.verhoer.night.stays].filter(([, y]) => y.claim === HOME).map(([id]) => id) as [string, string];
+    const other = c.before.villagers.find((v) => !c.cast.participants.some((p) => p.id === v.id))!.id;
+    for (const id of [a, b]) { s.known.add(id); s.verhoer.placed.add(id); }
+    const effects: string[] = [];
+    hearNight(s.verhoer, [{ from: other, about: a, t: { kind: "there", place: "in der Taverne" } }, { from: a, about: b, t: { kind: "there", place: "in der Taverne" } }], effects);
+    const row = (id: string) => nightRows(s).find((r) => r.id === id)!;
+    expect(row(a).cleared).toMatch(/nicht am Tatort/);
+    expect(row(a).against[0]!.name).not.toMatch(/widerlegt/);
+    expect(row(b).against[0]!.name).toMatch(/selbst widerlegt/);
+  });
+
+  it("zeigt vor der Anklage von Bahnleuten auch, wie die Beweise in der Kirche stünden", () => {
+    for (const { s } of murders.slice(0, 15)) for (const id of s.evidence.suspects) {
+      const a = accuseView(s, id);
+      if (a !== null) expect(a.church !== null).toBe(courtOf(person(s, id)) === "kreisrichter");
+    }
   });
 });
