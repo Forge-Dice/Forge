@@ -45,6 +45,8 @@ export function stundeAus(playTime) {
   return Math.floor((6 + ((playTime % DAY_SECONDS) / DAY_SECONDS) * 24) % 24);
 }
 
+const istAbends = (playTime) => ['abend', 'nacht'].includes(abschnitt(stundeAus(playTime)));
+
 export class WeltSzene extends Phaser.Scene {
   constructor() { super('welt'); }
 
@@ -83,6 +85,7 @@ export class WeltSzene extends Phaser.Scene {
     this.buildAtmosphere();
     this.buildTueren();
     this.buildFall();
+    this.buildEcho();
     this.wegweiser = this.add.graphics().setPosition(...this.bildEcke()).setScrollFactor(0).setDepth(2600);
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,B,M,ESC,SPACE');
     this.input.keyboard.on('keydown-B', () => this.welt.ui?.buch?.());
@@ -159,10 +162,12 @@ export class WeltSzene extends Phaser.Scene {
       this.lighting.add({ x, y: y - 36, radius: 78, intensity: 1, color: 0xffb860, glowAlpha: 0.32, flicker: 0.12 });
     });
     // Fenster leuchten nachts
+    const dunkel = this.leereHaeuser();
     this.forEachTile(['W'], (tx, ty) => {
+      if (dunkel.some((h) => ty === h.tuer[1] && tx >= h.x && tx < h.x + h.w)) return;
       this.lighting.add({ x: tx * TILE + 8, y: ty * TILE + 10, radius: 30, intensity: 0.6, color: 0xffc070, glowAlpha: 0.18, flicker: 0.04, nacht: 1 });
     });
-    if (this.innen) {
+    if (this.innen && this.welt.echo?.haeuser.get(this.ort) !== 'leer') {
       const w = this.mapDef.rows[0].length;
       const h = this.mapDef.rows.length;
       for (const [fx, fy] of [[0.3, 0.4], [0.7, 0.4], [0.5, 0.75]]) {
@@ -271,6 +276,67 @@ export class WeltSzene extends Phaser.Scene {
     if (!this.innen && this.welt.markt) this.buildMarkt(mitte(this.welt.markt.kachel));
   }
 
+  leereHaeuser() {
+    return this.innen ? [] : this.dorf.gebaeude.filter((h) => this.welt.echo?.haeuser.get(h.id) === 'leer');
+  }
+
+  /** Was der Run hinterlassen hat (dorf/echo.js): Gräber, Galgen, Tücher und Bretter an Türen, der Rivale. */
+  buildEcho() {
+    const e = this.welt.echo;
+    this.echoStand = e?.schluessel;
+    if (!e) return;
+    if (e.rivale) this.buildRivale(e.rivale);
+    if (this.innen) return;
+    for (const g of e.graeber) {
+      const [x, y] = [g.kachel[0] * TILE + 8, g.kachel[1] * TILE + 8];
+      const b = this.add.graphics({ x, y }).setDepth(62);
+      b.fillStyle(0x3a2a1c).fillEllipse(0, 3, 14, 9).fillStyle(0x4c3826).fillEllipse(0, 2, 11, 6);
+      // Gehenkte bekommen ein Brett, die anderen ein Kreuz und etwas Grünes.
+      if (g.gehenkt) b.fillStyle(0x6a5a44).fillRect(-3, -7, 6, 8);
+      else b.fillStyle(0xb8a888).fillRect(-1, -9, 2, 11).fillRect(-4, -6, 8, 2).fillStyle(0x5a7a48).fillCircle(-4, 4, 1.6).fillCircle(4, 4, 1.6).fillStyle(0xd8d0c0).fillCircle(0, 5, 1.4);
+      this.interactables.push({ kind: 'grab', x, y: y + 6, reach: 20, active: true, name: `Grab: ${g.name}`, grab: g });
+    }
+    for (const [id, art] of e.haeuser) {
+      const h = this.dorf.gebaeude.find((g) => g.id === id);
+      const b = this.add.graphics({ x: h.tuer[0] * TILE + 8, y: h.tuer[1] * TILE + 8 }).setDepth(61);
+      if (art === 'trauer') b.fillStyle(0x08080c).fillRect(-7, -8, 14, 3).fillTriangle(-7, -5, -2, -5, -6, 5).fillTriangle(7, -5, 2, -5, 6, 5);
+      else {
+        b.lineStyle(2.4, 0x7a6448).lineBetween(-7, -5, 7, 3).lineBetween(-7, 3, 7, -5);
+        for (let x = h.x; x < h.x + h.w; x++) if (this.mapDef.rows[h.tuer[1]][x] === 'W') b.fillStyle(0x14141c).fillRect((x - h.tuer[0]) * TILE - 5.5, -5.5, 11, 11);
+      }
+    }
+    if (e.galgen) this.buildGalgen(e.galgen);
+  }
+
+  /** Galgen auf dem Markt (Platzhalter: Podest, Pfosten, abgeschnittenes Seil). */
+  buildGalgen(g) {
+    const [tx, ty] = this.welt.galgenplatz.kachel;
+    const [x, y] = [tx * TILE + 8, ty * TILE + 12];
+    const b = this.add.graphics({ x, y }).setDepth(100 + y);
+    b.fillStyle(0x4a3826).fillRect(-18, -6, 36, 8).fillStyle(0x33261a).fillRect(-18, 0, 36, 2);
+    b.fillStyle(0x5c4630).fillRect(-14, -50, 3, 46).fillRect(-14, -50, 24, 3).lineStyle(1.6, 0x5c4630).lineBetween(-12, -40, -4, -48);
+    b.lineStyle(1.2, 0xc8b890).lineBetween(6, -47, 6, -34);
+    this.addBlocker(x, y - 2, 36, 8);
+    this.interactables.push({ kind: 'galgen', x, y, reach: 30, active: true, name: 'Galgen', galgen: g });
+  }
+
+  /** Der Rivale: tagsüber auf dem Markt, abends und nachts in der Taverne. */
+  buildRivale(name) {
+    const abends = istAbends(this.playTime);
+    this.rivaleAbends = abends;
+    if (abends ? this.ort !== 'taverne' : !!this.innen) return;
+    const [tx, ty] = abends ? this.platzDrinnen('rivale') : this.welt.galgenplatz.ringsum.at(-1);
+    const [x, y] = [tx * TILE + 8, ty * TILE + 15];
+    createCharacterSheet(this, 'rivale', { coat: '#1e4a44', skin: '#dcc0a4' });
+    this.add.sprite(x, y, 'rivale', 0).setOrigin(0.5, 1).setScale(TEX_SCALE).setDepth(100 + y);
+    this.interactables.push({ kind: 'rivale', x, y: y - 3, reach: 22, active: true, name, rivale: name });
+  }
+
+  /** Sprechblase für Gemurmel im Vorbeigehen. */
+  blase(text) {
+    return this.add.text(0, 0, text, { fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: schrift(), color: '#1c1610', backgroundColor: '#e6dcc4', padding: { x: 4, y: 3 }, align: 'center', wordWrap: { width: 130 }, resolution: VIEW.r }).setOrigin(0.5, 1).setDepth(2470);
+  }
+
   schild(x, y, text, color) {
     return this.add.text(x, y, text, { fontFamily: 'Georgia, serif', fontSize: schrift(), color, backgroundColor: '#000a', padding: { x: 3, y: 1 }, resolution: VIEW.r }).setOrigin(0.5).setDepth(2450);
   }
@@ -347,7 +413,7 @@ export class WeltSzene extends Phaser.Scene {
   /** Nach einer Handlung: Uhr nachziehen, Suchorte auffrischen, wer fort ist, verschwindet. */
   nachHandlung() {
     const vor = this.welt.zielZeit - this.welt.playTime;
-    if (vor < 0 || vor > DAY_SECONDS / 6) { this.neuAufbauen(); return; }
+    if (vor < 0 || vor > DAY_SECONDS / 6 || this.echoStand !== this.welt.echo?.schluessel || (this.welt.echo?.rivale && this.rivaleAbends !== istAbends(this.welt.zielZeit))) { this.neuAufbauen(); return; }
     for (const i of this.interactables) i.auffrischen?.();
     this.einwohner.aussortieren();
   }
@@ -415,8 +481,9 @@ export class WeltSzene extends Phaser.Scene {
 
   /** Schild über dem, was E oder ein Tippen jetzt tun würde: Name der Person, des Hauses oder „Hier suchen“. */
   zeichneNah(frei) {
-    const it = frei ? this.inReichweite() : null;
-    const text = !it ? '' : it.kind === 'tuer' ? it.tuer.name : it.kind === 'suchort' ? 'Hier suchen' : it.kind === 'markt' ? 'Marktstand' : it.kind === 'leiche' ? it.leiche.name : this.welt.bekannt?.(it.person.id) ? '' : it.person.name;
+    const nah = frei ? this.inReichweite() : null;
+    const it = nah?.person && nah.person === this.einwohner.spricht?.e.b ? null : nah; // die Sprechblase geht vor
+    const text = !it ? '' : it.kind === 'tuer' ? it.tuer.name : it.kind === 'suchort' ? 'Hier suchen' : it.kind === 'markt' ? 'Marktstand' : it.kind === 'leiche' ? it.leiche.name : it.name ? it.name : this.welt.bekannt?.(it.person.id) ? '' : it.person.name;
     this.schildNah.setVisible(text !== '');
     if (text === '') return;
     if (this.schildNah.text !== text) this.schildNah.setText(text);
@@ -431,6 +498,7 @@ export class WeltSzene extends Phaser.Scene {
     if (it.kind === 'tuer') this.wechseln(it.tuer);
     else if (it.kind === 'suchort') this.welt.ui?.suchort?.(it.suchort);
     else if (it.kind === 'markt') this.welt.ui?.markt?.();
+    else if (it.name) this.welt.ui?.echo?.(it);
     else if (it.kind === 'leiche') this.welt.ui?.leiche?.(it.leiche);
     else this.welt.ui?.person?.(it.person, this.welt);
   }
