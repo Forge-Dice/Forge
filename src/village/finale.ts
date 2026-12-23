@@ -113,7 +113,7 @@ export function strength(s: InvestigationState, out: Carry): { readonly total: n
   const sc = sceneOf(s, out);
   const f: Factor[] = [];
   const add = (label: string, value: number) => void (value !== 0 && f.push({ label, value }));
-  add(s.plotFound.length === 1 ? "Ein Bruchstück der Hauptakte" : `${s.plotFound.length} Bruchstücke der Hauptakte`, s.plotFound.length);
+  add(s.plotFound.length === 1 ? "Ein Bruchstück der Hauptakte" : `Bruchstücke der Hauptakte: ${s.plotFound.length}`, s.plotFound.length);
   if (s.named === sc.sect) add(out.standing <= -3 ? "Richtig gemeldet, aber bei deinem Ruf schickt der Kreisrichter nur zwei Konstabler" : "Richtig gemeldet: Die Konstabler des Kreisrichters sind da", out.standing <= -3 ? 2 : 3);
   else if (s.named !== null) add(`Falsch gemeldet: Die Konstabler suchen ${sectName(s, s.named)}`, -1);
   const results = out.results ?? [];

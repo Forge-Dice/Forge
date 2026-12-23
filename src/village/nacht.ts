@@ -246,6 +246,9 @@ export type Testimony =
   /** „Bei X hat Licht gebrannt.“ */
   | { readonly kind: "light" };
 
+/** Seen outside, but not in the two hours of the crime: that breaks no alibi. */
+export const offHour = (n: Night, t: Testimony): boolean => t.kind === "outside" && (t.hour - n.hour + 24) % 24 >= 2;
+
 /** Whether a statement speaks against what the person claims (true), for it (false), or neither (null). */
 export function contradicts(claim: string, t: Testimony): boolean | null {
   if (t.kind === "there") return t.place !== claim;

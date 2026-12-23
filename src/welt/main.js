@@ -180,7 +180,7 @@ function ankunft() {
     <p class="fall">${esc(s.evidence.report.text)}</p>
     ${s.carried.length ? `<ul>${s.carried.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
     <div class="knoepfe"><button type="button" class="stark" data-zu>Losgehen</button><button type="button" data-seite='{"art":"buch"}'>Notizbuch</button></div>
-    ${fallNr === 1 ? '<p class="klein">Tippen oder WASD zum Laufen, E oder Antippen zum Ansprechen und Suchen, B Notizbuch, M ganze Karte. Im Notizbuch steht, wen du kennst und wo du suchen kannst; „Hingehen“ bringt dich gleich dorthin.</p>' : ''}`);
+    ${fallNr === 1 ? `<p class="klein">${matchMedia('(pointer: coarse)').matches ? 'Tippe dorthin, wo du hinwillst, und tippe Leute und Fundstellen an.' : 'Tippen oder WASD zum Laufen, E oder Antippen zum Ansprechen und Suchen, B Notizbuch, M ganze Karte.'} Im Notizbuch steht, wen du kennst und wo du suchen kannst; „Hingehen“ bringt dich gleich dorthin.</p>` : ''}`);
 }
 
 async function starte(q) {

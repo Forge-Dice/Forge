@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { accuseView, nightRows, tooYoung } from "../src/village/angebot.ts";
 import { companions } from "../src/village/finale.ts";
 import { hagsend } from "../src/village/hagsend.ts";
-import { carryOut, COURT_AGE, FRESH_CARRY, ofAge, startInvestigation, step, type InvestigationState } from "../src/village/investigation.ts";
+import { carryOut, COURT_AGE, FRESH_CARRY, ofAge, searchedOut, startInvestigation, step, type InvestigationState } from "../src/village/investigation.ts";
 import { canVouch, hearNight } from "../src/village/interrogation.ts";
 import { confirmOf, HOME, nightOf, sawOf } from "../src/village/nacht.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
@@ -346,5 +346,76 @@ describe("Moorfall (Lauf 20, Fall 1)", () => {
       const a = accuseView(s, id);
       if (a !== null) expect(a.church !== null).toBe(courtOf(person(s, id)) === "kreisrichter");
     }
+  });
+});
+
+describe("Handylauf (Lauf 731904)", () => {
+  const list = Array.from({ length: 40 }, (_, i) => generateRun(village, i + 1, { bank }).cases[0]!).map((c) => ({ c, s: startInvestigation(c.before, c.cast, bank) }));
+
+  it("macht aus einer Begegnung vor der Tatzeit kein geplatztes Alibi vor Gericht", () => {
+    const { c, s } = list.find((x) => [...x.s.verhoer.night.stays].some(([id, y]) => y.claim === HOME && x.s.evidence.suspects.includes(id) && ofAge(x.s, id)))!;
+    const [id] = [...s.verhoer.night.stays].find(([x, y]) => y.claim === HOME && s.evidence.suspects.includes(x) && ofAge(s, x))!;
+    const other = c.before.villagers.find((v) => !c.cast.participants.some((p) => p.id === v.id))!.id;
+    s.known.add(id);
+    s.verhoer.placed.add(id);
+    hearNight(s.verhoer, [{ from: other, about: id, t: { kind: "outside", hour: (s.verhoer.night.hour + 22) % 24 } }], []);
+    expect(s.verhoer.leverage.some((l) => l.against === id && l.text.includes("nicht zur Tatzeit"))).toBe(true);
+    expect(nightRows(s).find((r) => r.id === id)!.against[0]).toMatchObject({ text: expect.stringMatching(/nicht zur Tatzeit/), breaks: false });
+    expect(caseAgainst(s, id, true).text).toMatch(/geplatztes Alibi/);
+    const second = c.before.villagers.find((v) => v.id !== other && !c.cast.participants.some((p) => p.id === v.id))!.id;
+    hearNight(s.verhoer, [{ from: second, about: id, t: { kind: "outside", hour: s.verhoer.night.hour } }], []);
+    expect(caseAgainst(s, id, true).text).not.toMatch(/geplatztes Alibi/);
+  });
+
+  it("lässt niemanden den verdächtigen, dem er selbst ein Alibi gibt", () => {
+    let odd = 0;
+    let all = 0;
+    for (const { s } of list) for (const [id, r] of s.verhoer.reactions) {
+      const about = r.answers.find((a) => a.occasion === "suspicion")?.about?.suspect;
+      if (about === undefined) continue;
+      all++;
+      const stays = s.verhoer.night.stays;
+      if (stays.get(id)?.claim === `with:${about}` || stays.get(about)?.claim === `with:${id}`) odd++;
+    }
+    expect(all).toBeGreaterThan(100);
+    expect(odd / all).toBeLessThan(0.01);
+  });
+
+  it("baut im selben Fall nicht zwei Tatortspuren mit demselben Satzanfang", () => {
+    for (const { s } of list) {
+      const starts = s.evidence.traces.filter((t) => t.place === "tatort" && t.kind === "physical").map((t) => t.text.split(" ").slice(0, 5).join(" "));
+      expect(new Set(starts).size).toBe(starts.length);
+    }
+  });
+
+  it("sagt, wenn der Täter etwas weggeräumt hat, auch wenn noch anderes dort liegt, und schickt niemanden umsonst zurück", () => {
+    const { s } = list.find((x) => x.s.evidence.traces.filter((t) => t.place === "tatort").length >= 2)!;
+    const [gone] = s.evidence.traces.filter((t) => t.place === "tatort");
+    expect(searchedOut(s, "tatort")).toBe(false);
+    s.destroyed.add(gone!.id);
+    step(s, { kind: "search", place: "tatort" });
+    expect(s.log.at(-1)!.effects.join(" ")).toMatch(/jemand war vor dir hier/);
+    expect(searchedOut(s, "tatort")).toBe(true);
+  });
+
+  it("lässt auch bei ganz schlechtem Ruf jedem noch drei Fragen, die er vorher hatte", () => {
+    const c = cases[0]!;
+    const good = startInvestigation(c.before, c.cast, bank);
+    const bad = startInvestigation(c.before, c.cast, bank, { carry: { ...FRESH_CARRY, standing: -9 } });
+    expect(bad.standing).toBe(-9);
+    for (const [id, p] of bad.verhoer.patience) expect(p).toBe(Math.max(Math.min(good.verhoer.patience.get(id)!, 3), good.verhoer.patience.get(id)! - 9));
+  });
+
+  it("droht im letzten Fall nicht mit späteren Fällen", () => {
+    let seen = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank, { plot: { sect: "sect:haarbund", caseIndex: 5, cases: 5 } });
+      s.known.add(leadOf(c));
+      step(s, { kind: "accuse", who: leadOf(c), church: false });
+      const told = s.log.at(-1)!.effects.join(" ");
+      if (/Rache:|rächt sich selbst/.test(told)) seen++;
+      expect(told).not.toMatch(/später|Folgefall/);
+    }
+    expect(seen).toBeGreaterThan(5);
   });
 });

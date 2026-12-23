@@ -269,7 +269,7 @@ export type NightRow = {
   /** Names of those who back it. */
   readonly backed: readonly string[];
   /** What others say against it, or of someone who has not said anything yet. */
-  readonly against: readonly { readonly name: string; readonly text: string }[];
+  readonly against: readonly { readonly name: string; readonly text: string; /** Breaks the claim, instead of only adding to it. */ readonly breaks: boolean }[];
   /** What it means when someone saw them among people elsewhere; empty otherwise. */
   readonly cleared: string;
 };
@@ -279,10 +279,10 @@ export const nightRows = (s: InvestigationState): readonly NightRow[] => {
   const board = nightBoard(s.verhoer);
   // Eine Bestätigung ist nichts wert, wenn dem Zeugen selbst jemand widerspricht.
   // Wem nur einer widerspricht, der selbst beim Lügen erwischt ist, der ist damit nicht widerlegt.
-  const doubted = new Set(board.filter((n) => n.claim !== "" && n.against.length > 0).map((n) => n.who));
-  const refuted = new Set(board.filter((n) => n.claim !== "" && n.against.some((x) => !doubted.has(x.from))).map((n) => n.who));
+  const doubted = new Set(board.filter((n) => n.against.some((x) => x.breaks)).map((n) => n.who));
+  const refuted = new Set(board.filter((n) => n.against.some((x) => x.breaks && !doubted.has(x.from))).map((n) => n.who));
   const mark = (id: string) => (refuted.has(id) ? " (selbst widerlegt)" : "");
-  return board.filter((n) => s.known.has(n.who)).map((n) => ({ id: n.who, name: nameOf(s, n.who), claim: n.claim, backed: [...n.fits.map((x) => `${nameOf(s, x)}${mark(x)}`), ...n.lit.map((x) => `${nameOf(s, x)} (hat nur Licht gesehen)`)], against: n.against.map((x) => ({ name: `${nameOf(s, x.from)}${mark(x.from)}`, text: x.text })), cleared: n.claim !== "" && n.against.some((x) => x.elsewhere) ? `Gelogen, aber wenn das stimmt, war ${nameOf(s, n.who)} zur Tatzeit nicht am Tatort.` : "" }));
+  return board.filter((n) => s.known.has(n.who)).map((n) => ({ id: n.who, name: nameOf(s, n.who), claim: n.claim, backed: [...n.fits.map((x) => `${nameOf(s, x)}${mark(x)}`), ...n.lit.map((x) => `${nameOf(s, x)} (hat nur Licht gesehen)`)], against: n.against.map((x) => ({ name: `${nameOf(s, x.from)}${mark(x.from)}`, text: x.text, breaks: x.breaks })), cleared: n.claim !== "" && n.against.some((x) => x.elsewhere) ? `Gelogen, aber wenn das stimmt, war ${nameOf(s, n.who)} zur Tatzeit nicht am Tatort.` : "" }));
 };
 
 /** Traces in the investigator's hands (found and not sold). */

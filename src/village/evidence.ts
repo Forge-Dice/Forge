@@ -391,7 +391,7 @@ const OUTDOORS = ["im nassen Gras", "unter nassem Laub", "in einer flachen Kuhle
  * from a thing, a spot, a state and a frame, and the reading from the trace's readings: practically
  * never the same twice. Without parts, the built-in text. Own random stream per trace and seed.
  */
-function wordingOf(village: VillageState, feature: string, v: Variant, seed: number, openAir = false): { text: string; reading: string } {
+function wordingOf(village: VillageState, feature: string, v: Variant, seed: number, openAir = false, used: Set<string> = new Set()): { text: string; reading: string } {
   const parts = village.traceParts;
   const slot = parts.spuren.find((t) => t.feature === feature && t.place === v.place);
   if (slot === undefined || slot.dinge.length === 0) return v;
@@ -406,8 +406,15 @@ function wordingOf(village: VillageState, feature: string, v: Variant, seed: num
   const frames = (parts.rahmen[v.kind] ?? []).filter((f) => holesOf(f).every((x) => x === "Ding" || (x === "Stelle" && stellen.length > 0) || (x === "Zustand" && zustaende.length > 0)));
   const reading = slot.deutungen.length > 0 ? pick(slot.deutungen) : v.reading;
   if (frames.length === 0) return { text: pick(slot.dinge), reading };
-  const fill: Record<string, string> = { Ding: pick(slot.dinge), Stelle: stellen.length > 0 ? pick(stellen) : "", Zustand: zustaende.length > 0 ? pick(zustaende) : "" };
-  const text = pick(frames).replace(/\{([^{}]+)\}/g, (_, k: string) => fill[k] ?? "");
+  // Im selben Fall nicht zweimal derselbe Satzbau und nicht zweimal dieselbe Stelle, solange es andere gibt.
+  const unused = (xs: readonly string[]): string => {
+    const free = xs.filter((x) => !used.has(x));
+    const x = pick(free.length > 0 ? free : xs);
+    used.add(x);
+    return x;
+  };
+  const fill: Record<string, string> = { Ding: pick(slot.dinge), Stelle: stellen.length > 0 ? unused(stellen) : "", Zustand: zustaende.length > 0 ? pick(zustaende) : "" };
+  const text = unused(frames).replace(/\{([^{}]+)\}/g, (_, k: string) => fill[k] ?? "");
   return { text: tidyTrace(text), reading };
 }
 
@@ -548,6 +555,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
   } else problems.push("Der Täter hat kein Merkmal, das er mit einem anderen Beteiligten teilt.");
 
   const openAir = cast.crime === "murder" && OPEN_AIR.has(sceneOf(cast, get));
+  const worded = new Set<string>();
   const traces: Trace[] = [];
   // Which built-in variants are laid already: the text may be composed from parts, so compare variants, not texts.
   const laid = new Set<Variant>();
@@ -560,7 +568,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       // Niemand im Dorf kann es deuten: dann spricht die Spur für sich.
     }
     // Dieselbe Spur in anderen Worten (spuren.json): eigener Zufall, damit der Rest des Falls gleich bleibt.
-    const wording = wordingOf(village, f.id, v, cast.seed, openAir);
+    const wording = wordingOf(village, f.id, v, cast.seed, openAir, worded);
     traces.push({
       id: `s${traces.length + 1}`,
       kind: v.kind,

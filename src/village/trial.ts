@@ -2,6 +2,7 @@ import { closeness } from "./reaction.ts";
 import type { Villager } from "./register.ts";
 import { explainedBy, type InvestigationState } from "./investigation.ts";
 import { seenElsewhere, type Leverage } from "./interrogation.ts";
+import { offHour } from "./nacht.ts";
 import { inWindow } from "./evidence.ts";
 
 // Anklage und Urteil (concept „Anklage und Urteil“). Where and before whom an accusation is heard
@@ -104,7 +105,9 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
     exhibits.push({ what: t.text, weight: Math.max(1, Math.round((t.weight * 3) / Math.max(1, naming.length))), counted });
   }
   for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId)) {
-    const w = l.kind === "alibi" ? 2 : l.kind === "accusation" ? 1 : l.kind === "lie" ? 1 : 0;
+    // Zwei Stunden vor der Tat draußen gesehen: gelogen, aber keine Gelegenheit.
+    const off = l.night !== undefined && offHour(s.verhoer.night, l.night.t);
+    const w = l.kind === "alibi" ? (off ? 1 : 2) : l.kind === "accusation" ? 1 : l.kind === "lie" ? 1 : 0;
     if (w === 0) continue;
     // Wer die Stunde vergessen hat, in der er es sagte, wiederholt es vor keinem Gericht (Moorwasser).
     const gone = s.verhoer.forgotten.has(l.id);
@@ -119,7 +122,7 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
 /** Drei Stützen: wer (Spuren), wie (Gelegenheit: ein geplatztes Alibi), und was alles schlägt (Geständnis, Kirchenblut). */
 function weigh(s: InvestigationState, accusedId: string, exhibits: readonly Exhibit[]): { readonly weight: number; readonly opportunity: boolean; readonly decisive: boolean; readonly level: Verdict["level"] } {
   const weight = exhibits.filter((e) => e.counted).reduce((a, e) => a + e.weight, 0);
-  const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi" && !clears(l) && !s.verhoer.forgotten.has(l.id));
+  const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi" && !clears(l) && !(l.night !== undefined && offHour(s.verhoer.night, l.night.t)) && !s.verhoer.forgotten.has(l.id));
   const decisive = exhibits.some((e) => e.counted && e.decisive === true);
   const level = decisive || (weight >= HIGH && opportunity) ? "high" : weight >= HIGH || (opportunity && weight >= MEDIUM - 2) || weight >= MEDIUM + 2 ? "medium" : "low";
   return { weight, opportunity, decisive, level };
@@ -143,6 +146,8 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
   const court: Court = church ? "kirche" : own;
   const movedToChurch = church && own !== "kirche";
   const story: string[] = [];
+  // Nach dem letzten Fall des Runs kommt keiner mehr, in dem sich etwas rächen könnte.
+  const last = s.plot !== null && s.plot.caseIndex >= s.plot.cases;
   const consequences: string[] = [];
   const exhibits = exhibitsFor(s, accused, court);
 
@@ -208,7 +213,7 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
   const crime = s.cast.crime;
   const sentence = !convicted ? "Freispruch." : crime === "murder" || crime === "curse" || crime === "disappearance" ? "Galgen am nächsten Morgen." : crime === "heartpiece" ? "Wachstube; der Besitzer rächt sich oft selbst." : "Verbannung aus Hagsend.";
   if (convicted && !right) {
-    consequences.push("Ein Unschuldiger ist verurteilt. Fliegt es in einem späteren Fall auf, fordert der Kreisrichter das Honorar zurück, plus die Hälfte als Strafe, und die Familie wird zur Gefahr.");
+    consequences.push(last ? "Ein Unschuldiger ist verurteilt. In deinem Abschlussbericht wird das stehen." : "Ein Unschuldiger ist verurteilt. Fliegt es in einem späteren Fall auf, fordert der Kreisrichter das Honorar zurück, plus die Hälfte als Strafe, und die Familie wird zur Gefahr.");
     if (crime === "murder" || crime === "curse" || crime === "disappearance") consequences.push("Eine Nacht bleibt, in der neue Beweise das Urteil noch kippen könnten.");
   }
   let avengerIds: string[] = [];
@@ -221,10 +226,10 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
     const near = (x: Villager) => (x.protects.some((p) => p.who === accusedId) ? 1 : 0) + Math.max(0, ...x.bonds.filter((b) => b.to === accusedId).map((b) => b.strength));
     const avengers = [...tied].sort((a, b) => near(b) - near(a) || a.id.localeCompare(b.id)).slice(0, right ? AVENGERS.right : AVENGERS.wrong);
     avengerIds = avengers.map((x) => x.id);
-    if (avengers.length > 0) consequences.push(`Rache: ${avengers.map((x) => x.name).join(", ")} ${avengers.length === 1 ? "wird" : "werden"} dir das heimzahlen, ${right ? "auch wenn das Urteil stimmt" : "und diesmal zu Recht"}. Daraus kann ein späterer Fall werden.`);
+    if (avengers.length > 0) consequences.push(`Rache: ${avengers.map((x) => x.name).join(", ")} ${avengers.length === 1 ? "wird" : "werden"} dir das heimzahlen, ${right ? "auch wenn das Urteil stimmt" : "und diesmal zu Recht"}.${last ? "" : " Daraus kann ein späterer Fall werden."}`);
     if (s.cast.target !== null) {
       const owner = byId.get(s.cast.target.owner)!;
-      if (owner.temperament === "hard" || owner.temperament === "mad") consequences.push(`${owner.name} wartet nicht auf die Wachstube und rächt sich selbst. Das wird ein eigener Folgefall.`);
+      if (owner.temperament === "hard" || owner.temperament === "mad") consequences.push(`${owner.name} wartet nicht auf die Wachstube und rächt sich selbst.${last ? "" : " Das wird ein eigener Folgefall."}`);
     }
   }
   // Bei zwei Tätern steht nur einer vor Gericht. Das soll nicht erst im Abschlussbericht auffallen.

@@ -216,3 +216,21 @@ describe("Was aus einer widerlegten Bestätigung folgt", () => {
     expect(hit).toBeGreaterThan(0);
   });
 });
+
+describe("Wer bei jemandem war", () => {
+  it("nennt ihn auf die Frage nach der Nacht und war nicht „allein“ (Lauf 731904, Agatha)", () => {
+    let asked = 0;
+    for (const { c, n } of nights) for (const [id, stay] of n.stays) {
+      if (!stay.claim.startsWith("with:")) continue;
+      const s = startInvestigation(c.before, c.cast, bank);
+      s.known.add(id);
+      step(s, { kind: "ask", who: id, occasion: "greeting" } as never);
+      const e = step(s, { kind: "witness", who: id });
+      const text = s.log.at(-1)!.text;
+      void e;
+      expect(text).not.toMatch(/Allein|außer mir keiner|sonst hab ich da niemanden/);
+      asked++;
+    }
+    expect(asked).toBeGreaterThan(10);
+  });
+});

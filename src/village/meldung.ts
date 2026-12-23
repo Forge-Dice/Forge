@@ -112,21 +112,21 @@ const CURSE: readonly ((v: string, sign: string) => string)[] = [
 type HeartWords = { readonly owner: string; readonly thing: string; readonly Thing: string; readonly wurde: string; readonly ist: string };
 const HEART: Readonly<Record<HeartpieceHarm, readonly ((w: HeartWords) => string)[]>> = {
   killed: [
-    (w) => `${w.owner} meldet: ${w.thing} ${w.wurde} heute Nacht tot aufgefunden.`,
+    (w) => `${w.owner} meldet: ${w.Thing} ${w.wurde} heute Nacht tot aufgefunden.`,
     (w) => `${w.Thing} ${w.ist} tot. ${w.owner} hat heute früh kein Wort gesagt, nur gezeigt, wo.`,
-    (w) => `Es geht um ein Tier, und im Dorf lachen ein paar darüber. ${w.owner} lacht nicht: ${w.thing} ${w.wurde} heute Nacht umgebracht.`,
+    (w) => `Es geht um ein Tier, und im Dorf lachen ein paar darüber. ${w.owner} lacht nicht: ${w.Thing} ${w.wurde} heute Nacht umgebracht.`,
     (w) => `Umgebracht ${w.wurde} heute Nacht: ${w.thing}. ${w.owner} verlangt dieselbe Mühe wie bei einem Menschen.`,
   ],
   stolen: [
-    (w) => `${w.owner} meldet: ${w.thing} ${w.wurde} heute Nacht gestohlen.`,
+    (w) => `${w.owner} meldet: ${w.Thing} ${w.wurde} heute Nacht gestohlen.`,
     (w) => `${w.Thing} ${w.ist} seit heute Nacht weg. ${w.owner} sagt, alles andere hätte der Dieb gern haben können.`,
-    (w) => `${w.owner} hat heute früh das ganze Haus auf den Kopf gestellt. Es bleibt dabei: ${w.thing} ${w.wurde} gestohlen.`,
+    (w) => `${w.owner} hat heute früh das ganze Haus auf den Kopf gestellt. Es bleibt dabei: ${w.Thing} ${w.wurde} gestohlen.`,
     (w) => `Geld lag offen auf dem Tisch und liegt da noch. Gestohlen ${w.wurde} nur eins: ${w.thing}. ${w.owner} will es zurück.`,
   ],
   desecrated: [
-    (w) => `${w.owner} meldet: ${w.thing} ${w.wurde} heute Nacht geschändet.`,
+    (w) => `${w.owner} meldet: ${w.Thing} ${w.wurde} heute Nacht geschändet.`,
     (w) => `${w.Thing} ${w.ist} kaum wiederzuerkennen. Jemand hat dort heute Nacht gewütet, und ${w.owner} will wissen, wer.`,
-    (w) => `Für andere ist es nur ein Fleck in Hagsend. Für ${w.owner} nicht: ${w.thing} ${w.wurde} heute Nacht geschändet.`,
+    (w) => `Für andere ist es nur ein Fleck in Hagsend. Für ${w.owner} nicht: ${w.Thing} ${w.wurde} heute Nacht geschändet.`,
     (w) => `${w.owner} hat dich heute früh wortlos am Ärmel mitgenommen. ${w.Thing} ${w.wurde} in der Nacht geschändet.`,
   ],
 };
