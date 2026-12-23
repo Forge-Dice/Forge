@@ -730,6 +730,16 @@ function checkNight(s: InterrogationState, effects: string[]): void {
       : `${v.name} will ${claim} gewesen sein, aber ${w} war dort und hat ${him} nicht gesehen.`;
     addLeverage(s, { against: x.about, from: x.from, kind: "alibi", text, true: stay.lies, night: { claim: stay.claim, t: x.t } }, effects);
   }
+  // „Reynard war bei mir.“ – und eine Dritte hat Reynard in der Taverne gesehen: Damit ist auch die Geschichte des Gastgebers geplatzt.
+  for (const x of s.testimonies) {
+    const roof = x.t.kind === "there" && x.t.place === HOME && (s.night.housemates.get(x.from) ?? []).includes(x.about);
+    if (x.t.kind !== "there" || (x.t.place !== `with:${x.from}` && !roof) || !s.placed.has(x.from)) continue;
+    const seen = s.testimonies.find((y) => y.about === x.about && y.from !== x.from && y.t.kind === "there" && (SPOTS as readonly string[]).includes(y.t.place));
+    if (seen === undefined || seen.t.kind !== "there") continue;
+    const host = person(s, x.from);
+    const guest = person(s, x.about);
+    addLeverage(s, { against: x.from, from: seen.from, kind: "alibi", text: `${host.name} sagt, ${guest.name} war ${roof ? "zu Hause" : `bei ${host.sex === "f" ? "ihr" : "ihm"}`}, aber ${person(s, seen.from).name} hat ${guest.sex === "f" ? "sie" : "ihn"} ${seen.t.place} gesehen.`, true: s.night.stays.get(x.from)?.lies === true }, effects);
+  }
 }
 
 /** What a witness outside the talks has said about the night (the innkeeper about a lost hour). */
@@ -1042,6 +1052,18 @@ function nightReason(s: InterrogationState, who: string, a: Answer, effects: str
   return { ...a, text: `${toFact(a.text, [a.facts.Verdaechtiger])} ${inVoice(line, v, s.ctx.investigatorSurname ?? "Brack", false)}` };
 }
 
+/** Trades a colour line names as the one who saw the speaker („Der Müller hat mich gesehen, glaub ich.“). */
+const VOUCHERS: readonly (readonly [RegExp, RegExp])[] = [[/\bMüller\b/, /^Müller$/], [/\bPfarrer\b/, /^Pfarrer$/], [/\bWirtin\b/, /^Wirtin\b/]];
+
+/** Whoever is named as a witness must be there to be asked: not dead or gone, not the victim, and not the speaker. */
+export function canVouch(s: InterrogationState, who: string, line: string): boolean {
+  return VOUCHERS.every(([word, trade]) => {
+    if (!word.test(line)) return true;
+    const v = s.village.villagers.find((x) => trade.test(x.trade));
+    return v !== undefined && v.id !== who && (v.status === "alive" || v.status === "cursed") && !s.slain.has(v.id) && !s.cast.participants.some((p) => p.id === v.id && p.role === "victim");
+  });
+}
+
 function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   const farbe = investigatorLines().farbe;
   if (farbe === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts === undefined) return a;
@@ -1057,7 +1079,7 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
     const ort = a.facts.Ort ?? "";
     colour = ort.startsWith("bei ") ? "bei" : ort;
     name = ort.startsWith("bei ") ? ort.slice(4) : "";
-    pool = farbe.ort[colour];
+    pool = farbe.ort[colour]?.filter((x) => canVouch(s, who, x));
     // „Allein, falls du das als Nächstes fragst.“ sagt keiner, der Besuch hatte oder dem jemand einen Besuch nachsagt.
     if ([...s.night.stays.values()].some((x) => x.claim === `with:${who}`)) pool = pool?.filter((x) => !/^Allein\b/.test(x));
   } else if (a.occasion === "suspicion" && a.about?.suspect !== undefined) {

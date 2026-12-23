@@ -3,6 +3,7 @@ import { accuseView, tooYoung } from "../src/village/angebot.ts";
 import { companions } from "../src/village/finale.ts";
 import { hagsend } from "../src/village/hagsend.ts";
 import { carryOut, COURT_AGE, FRESH_CARRY, ofAge, startInvestigation, step, type InvestigationState } from "../src/village/investigation.ts";
+import { canVouch } from "../src/village/interrogation.ts";
 import { confirmOf, HOME, nightOf, sawOf } from "../src/village/nacht.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
 import { caseAgainst, courtInfo, courtOf, hold, weigher } from "../src/village/trial.ts";
@@ -206,10 +207,10 @@ describe("Zeugen und Spuren", () => {
   });
 
   it("eine beseitigte Spur hinterlässt eine Lücke, und eine erklärte zählt vor Gericht nicht", () => {
-    const s = cases.map((c) => startInvestigation(c.before, c.cast, bank)).find((x) => x.evidence.traces.some((t) => t.source.kind === "secret" && t.kind === "physical"))!;
+    const s = cases.map((c) => startInvestigation(c.before, c.cast, bank)).find((x) => x.evidence.traces.some((t) => t.source.kind === "secret" && t.kind === "physical" && t.hour == null))!;
     for (const t of s.evidence.traces) if (t.place === "tatort") s.destroyed.add(t.id);
     if (s.evidence.traces.some((t) => t.place === "tatort")) expect(step(s, { kind: "search", place: "tatort" }).text).toContain("jemand vor dir");
-    const t = s.evidence.traces.find((x) => x.source.kind === "secret" && x.kind === "physical")!;
+    const t = s.evidence.traces.find((x) => x.source.kind === "secret" && x.kind === "physical" && x.hour == null)!;
     if (t.source.kind !== "secret") throw new Error("unreachable");
     s.found.set(t.id, s.t);
     s.readings.set(t.id, { reader: "x", text: "", names: [...t.pointsTo], lied: false });
@@ -277,5 +278,38 @@ describe("Was der nächste Fall erzählt", () => {
       const keys = s.verhoer.testimonies.map((x) => `${x.from}|${x.about}|${x.t.kind}`);
       expect(new Set(keys).size).toBe(keys.length);
     }
+  });
+});
+
+describe("Spuren aus einer anderen Stunde", () => {
+  it("zählen vor Gericht weder für noch gegen jemanden", () => {
+    let checked = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      for (const t of s.evidence.traces) (s.found.set(t.id, s.t), s.readings.set(t.id, { reader: "x", text: t.reading, names: [...t.pointsTo], lied: false }));
+      const who = s.evidence.suspects.find((id) => ofAge(s, id))!;
+      const what = hold(s, who, true).exhibits.map((e) => e.what).join("\n");
+      for (const t of s.evidence.traces) {
+        if (t.hour == null || t.kind === "statement") continue;
+        const inside = (t.hour - s.evidence.report.hour! + 24) % 24 < 2;
+        if (!inside) (expect(what).not.toContain(t.text), checked++);
+      }
+    }
+    expect(checked).toBeGreaterThan(20);
+  });
+});
+
+describe("Wer als Zeuge genannt wird", () => {
+  it("lebt noch und ist nicht der, der es sagt (Lauf 316456: der ermordete Müller sah in Fall 4 noch jemanden)", () => {
+    const c = cases.find((x) => !x.cast.participants.some((p) => ["Müller", "Pfarrer"].includes(x.before.villagers.find((v) => v.id === p.id)?.trade ?? "")))!;
+    const s = startInvestigation(c.before, c.cast, bank);
+    const miller = s.village.villagers.find((v) => v.trade === "Müller")!;
+    const line = "Der Müller hat mich gesehen, glaub ich.";
+    const who = c.cast.participants[0]!.id;
+    expect(canVouch(s.verhoer, who, line)).toBe(true);
+    expect(canVouch(s.verhoer, miller.id, line)).toBe(false);
+    s.verhoer.slain.add(miller.id);
+    expect(canVouch(s.verhoer, who, line)).toBe(false);
+    expect(canVouch(s.verhoer, who, "Da war es still.")).toBe(true);
   });
 });

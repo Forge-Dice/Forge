@@ -271,7 +271,10 @@ export class Tafel {
     const phase = phaseOf(s.t);
     const mond = Array.from({ length: 7 }, (_, i) => `<span title="Tag ${i + 1}">${moonOn(s.moonAge, s.runDay + i).symbol}</span>`).join(' ');
     const letzte = s.log.at(-1);
-    const ereignis = letzte && ['wait', 'bribe', 'appease', 'plot', 'path', 'scout', 'draw', 'call'].includes(letzte.action.kind) ? `<div class="fund">${esc(letzte.text)}${letzte.effects.map((f) => `<span class="notiz">${esc(f)}</span>`).join('')}</div>` : '';
+    // Was die Akte damals geschlossen hat, ist beim Wiederaufschlagen keine Neuigkeit mehr.
+    const alteNachricht = s.reopened && letzte?.effects.includes(s.reopened.text);
+    const gehenkt = s.reopened && s.village.villagers.find((x) => x.id === s.reopened.rivalHanged);
+    const ereignis = letzte && !alteNachricht && ['wait', 'bribe', 'appease', 'plot', 'path', 'scout', 'draw', 'call'].includes(letzte.action.kind) ? `<div class="fund">${esc(letzte.text)}${letzte.effects.map((f) => `<span class="notiz">${esc(f)}</span>`).join('')}</div>` : '';
     const pfad = PATHS.find((x) => x.id === s.path);
     const formeln = s.path === null && !s.ended && formulasHere(s)
       ? `<div class="spur supernatural"><p><b>Ein Paket ohne Absender.</b> In der Postkutsche lag ein Bündel Formeln und Zutaten. Für einen Trank reicht es. Wer ihn trinkt, betritt einen Pfad und kommt nicht mehr zurück.</p>${PATHS.filter((x) => s.open.includes(x.id)).map((x) => `<p class="klein">${tat({ kind: 'path', path: x.id }, `${x.title} (1 Std.)`, { sicher: true })} ${esc(x.does)}</p>`).join('')}</div>` : '';
@@ -283,7 +286,8 @@ export class Tafel {
       ${s.leaving && !s.ended ? '<p class="warn"><b>Heute Nacht reist jemand ab.</b> Danach ist der Fall verloren.</p>' : ''}
       <p class="fall">${esc(s.evidence.report.text)}</p>
       <p class="klein">Der Fall gilt als <b>${esc(SCHWERE_DE[s.schwere])}</b>.${s.rival && !s.ended && !s.reopened ? ` Rivale im Dorf: ${esc(s.rival)}. Am Abend von Tag ${s.rivalEvening + 1} (20 Uhr) meldet er selbst einen Namen.` : ''}</p>
-      ${s.carried.length ? `<h4>Aus früheren Fällen</h4><ul>${s.carried.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+      ${gehenkt ? `<p><b>${esc(gehenkt.name)} ist unschuldig gehenkt worden.</b> Der Täter ist noch im Dorf und fühlt sich sicher. Klagst du den Richtigen an, wird das Urteil von ${esc(s.rival ?? 'damals')} aufgehoben, und dein Ruf steigt.</p><p class="klein">Jede Stunde an dieser Akte fehlt dir im laufenden Fall.</p>` : ''}
+      ${!s.reopened && s.carried.length ? `<h4>Aus früheren Fällen</h4><ul>${s.carried.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
       ${s.bribe !== null && !s.ended ? `<p><b>Ein Umschlag mit ${s.bribe} Schilling: „Lass es.“</b></p><div class="knoepfe">${tat({ kind: 'bribe', accept: true }, 'Annehmen (der Fall ist dann vorbei)', { sicher: true })}${tat({ kind: 'bribe', accept: false }, 'Verbrennen')}</div>` : ''}
       ${formeln}
       ${pfad ? `<p class="klein"><b>${esc(pfad.title)}, Sequenz ${s.seq}</b>${s.seq > 7 ? ` (verdaut ${s.digest}/${DIGEST_AT[s.seq - 1]})` : ''}: ${esc(pfad.does)}</p>` : ''}
@@ -385,18 +389,24 @@ export class Tafel {
   ende() {
     const w = this.welt.sitzung();
     const { s } = w;
-    const v = s.ended.verdict;
     // War der Rivale schneller, ist der Fall zu: Drohungen vom selben Abend gehen ins Leere.
     const effekte = s.ended.kind === 'rival' ? [] : (s.log.at(-1)?.effects ?? []);
-    const taeter = v && v.right && s.cast.participants.some((p) => p.id === v.accused && p.culpritRole === 'direct_actor');
-    const urteil = v ? `${taeter ? `<p><b>Der Grund:</b> ${esc(s.cast.motive.reason)}</p>` : ''}
-      ${klapp(`Vorgelegt (Beweiskraft ${v.weight}, ${{ high: 'hoch', medium: 'mittel', low: 'niedrig' }[v.level]})`, `<p class="klein">${esc(courtInfo(s, v.court, v.accused).counts)}</p><ul>${v.exhibits.map((e) => `<li>${esc(e.what)} (${e.weight}${e.counted ? '' : ', zählt hier nicht'})</li>`).join('')}</ul>`)}` : '';
+    const urteil = begruendung(s);
     const danach = w.alt ? '' : s.night ? `<div class="knoepfe">${this.nachtKnopf(w)}</div>` : w.vorbei
       ? `<p><b>${s.ended.kind === 'murdered' ? 'Der Run ist vorbei.' : 'Das war der letzte Fall dieses Runs.'}</b></p><div class="knoepfe"><button type="button" data-neu>Neuer Run</button><a class="knopf" href="../">Chronik ansehen</a></div>`
       : `<div class="knoepfe"><button type="button" class="stark" data-weiter>Weiter zu Fall ${w.fallNr + 1}, mit allen Folgen</button></div>`;
     return `<h2>${esc(w.alt ? w.altTitel : w.titel)}</h2><p>${esc(s.ended.text)}</p>${urteil}${effekte.filter((x) => x !== s.ended.text).length ? `<ul>${effekte.filter((x) => x !== s.ended.text).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${danach}`;
   }
 }
+
+/** Der Grund der Tat (nur wenn der Täter selbst verurteilt ist) und was vor Gericht gezählt hat. */
+export const begruendung = (s) => {
+  const v = s.ended.verdict;
+  if (!v) return '';
+  const taeter = v.right && s.cast.participants.some((p) => p.id === v.accused && p.culpritRole === 'direct_actor');
+  return `${taeter ? `<p><b>Der Grund:</b> ${esc(s.cast.motive.reason)}</p>` : ''}
+      ${klapp(`Vorgelegt (Beweiskraft ${v.weight}, ${{ high: 'hoch', medium: 'mittel', low: 'niedrig' }[v.level]})`, `<p class="klein">${esc(courtInfo(s, v.court, v.accused).counts)}</p><ul>${v.exhibits.map((e) => `<li>${esc(e.what)} (${e.weight}${e.counted ? '' : ', zählt hier nicht'})</li>`).join('')}</ul>`)}`;
+};
 
 const tasche = (s) => {
   const g = [...s.bag].filter(([, n]) => n > 0).map(([id, n]) => `${n}× ${bagName(id)}`);

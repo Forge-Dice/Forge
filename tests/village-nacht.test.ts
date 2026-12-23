@@ -186,3 +186,33 @@ describe("Fragen nach der Nacht", () => {
     expect(decodeInvestigation(encodeInvestigation(actions))).toEqual(actions);
   });
 });
+
+describe("Was aus einer widerlegten Bestätigung folgt", () => {
+  const all = Array.from({ length: 30 }, (_, i) => generateRun(hagsend(), 7100 + i, { bank }).cases).flat();
+
+  it("unter einem Dach heißt es „zu Hause“, nicht „bei ihr“", () => {
+    for (const c of all) {
+      const n = nightOf(c.before, c.cast);
+      for (const [id, x] of n.stays) if (x.claim.startsWith("with:")) expect(n.housemates.get(id) ?? []).not.toContain(x.claim.slice(5));
+    }
+  });
+
+  it("wer einen Besuch bestätigt, den jemand woanders gesehen hat, dessen Geschichte ist geplatzt, und nur Lügner trifft es", () => {
+    let hit = 0;
+    for (const c of all) {
+      const s = startInvestigation(c.before, c.cast, bank, {});
+      for (const id of s.verhoer.reactions.keys()) {
+        s.known.add(id);
+        s.verhoer.patience.set(id, 99);
+        for (const a of [{ kind: "ask", who: id, occasion: "whereabouts" }, { kind: "witness", who: id }, { kind: "witness", who: id }] as const) step(s, a);
+      }
+      for (const l of s.verhoer.leverage.filter((x) => x.kind === "alibi" && / sagt, .* war (bei|zu Hause)/.test(x.text))) {
+        expect(l.true).toBe(true);
+        const guest = nightRows(s).find((r) => r.id === l.against)!;
+        expect(guest.claim).not.toBe("");
+        hit++;
+      }
+    }
+    expect(hit).toBeGreaterThan(0);
+  });
+});

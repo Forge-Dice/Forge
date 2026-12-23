@@ -3,8 +3,10 @@ import { hagsend } from "../src/village/hagsend.ts";
 import { generateRun } from "../src/village/run.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
 import { runCalendar } from "../src/village/clock.ts";
-import { carryOut, decodeInvestigation, encodeInvestigation, replayInvestigation, startInvestigation, type Action } from "../src/village/investigation.ts";
-import { reopenable, replayDesk } from "../src/village/akte.ts";
+import { carryOut, decodeInvestigation, encodeInvestigation, ofAge, placeOpen, replayInvestigation, startInvestigation, type Action } from "../src/village/investigation.ts";
+import { deskStep, openDesk, reopenable, replayDesk } from "../src/village/akte.ts";
+import type { Place } from "../src/village/evidence.ts";
+import { courtOf } from "../src/village/trial.ts";
 import { caseRecord } from "../src/village/meta.ts";
 import { createWebHandler } from "../src/play/web.ts";
 
@@ -72,6 +74,36 @@ describe("alte Akte nach Fehlurteil des Rivalen", () => {
     // Die alte Akte lässt sich danach nicht noch einmal öffnen.
     const again = replayDesk(caseTwo(caseOne()), caseOne(), [{ kind: "file", open: true }, ...scouts, { kind: "accuse", who: lead, church: false }, { kind: "file", open: true }]);
     expect(again.focus).toBe("current");
+  });
+
+  it("der Kreisrichter lässt den laufenden Fall nicht zwei Tage warten", () => {
+    let held = 0;
+    for (let sd = 1; sd <= 40 && held < 3; sd++) {
+      const r = generateRun(hagsend(), sd, { bank, cases: 2 });
+      const [a, b] = r.cases;
+      const days = runCalendar(sd, r.cases.length).startDays;
+      const one = replayInvestigation(a!.before, a!.cast, bank, sleep3, { rival: "Silas Fenwick", runDay: days[0]! });
+      const cul = a!.cast.participants.find((p) => p.culpritRole === "direct_actor")!.id;
+      if (!reopenable(one) || !ofAge(one, cul) || courtOf(a!.before.villagers.find((v) => v.id === cul)!) !== "kreisrichter") continue;
+      const desk = openDesk(startInvestigation(b!.before, b!.cast, bank, { rival: "Silas Fenwick", runDay: days[1]!, carry: carryOut(one) }), one);
+      deskStep(desk, { kind: "file", open: true });
+      one.known.add(cul);
+      const t = desk.current.t;
+      deskStep(desk, { kind: "accuse", who: cul, church: false });
+      expect(one.ended?.kind).toBe("verdict");
+      expect(desk.current.t - t).toBe(60);
+      expect(desk.current.ended).toBeNull();
+      held++;
+    }
+    expect(held).toBeGreaterThan(0);
+  });
+
+  it("die Nacht bei der Leiche ist am dritten Tag vorbei und wird nicht mehr angeboten", () => {
+    const s = startInvestigation(run.cases[0]!.before, run.cases[0]!.cast, bank);
+    const night = { id: "totennacht", name: "", minutes: 120, note: "", phases: ["night"], until: 1440 + 360 } as unknown as Place;
+    expect(placeOpen(s, night)).toContain("nachts");
+    s.t = 3 * 1440 + 12 * 60;
+    expect(placeOpen(s, night)).toBe("vorbei");
   });
 
   it("a file the rival got right cannot be reopened", () => {
