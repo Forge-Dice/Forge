@@ -1,14 +1,14 @@
 // Die Tafel der Weltkarte: Gespräche, Suchorte, Markt, Notizbuch und Urteil als HTML über der Karte. Was gerade
 // möglich ist, sagt src/village/angebot.ts (dasselbe Angebot wie im Fall-Tester); jeder Knopf trägt die Handlung als
 // Kürzel des Spielstands (encodeInvestigation) und gibt sie an `welt.tu` weiter. Keine Fall-Logik hier.
-import { accuseView, kindOf, foundTraces, LEVERAGE_DE, nightRows, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, TOO_YOUNG, tooYoung, traceView } from '../../village/angebot.ts';
+import { MOOR_NOTE, moorOffers, waterOffers, accuseView, kindOf, foundTraces, LEVERAGE_DE, nightRows, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, TOO_YOUNG, tooYoung, traceView } from '../../village/angebot.ts';
 import { clockText, moonOn, phaseOf } from '../../village/clock.ts';
 import { KIND_DE } from '../../village/evidence.ts';
 import { signsOfRun } from '../../village/finale.ts';
 import { carryOut, decodeInvestigation, DIGEST_AT, encodeInvestigation, exhausted, formulasHere, placeOpen, searchMinutes } from '../../village/investigation.ts';
 import { PATHS } from '../../village/paths.ts';
 import { FRAGMENTS } from '../../village/plot.ts';
-import { GIFTS } from '../../village/purse.ts';
+import { bagName, GIFTS } from '../../village/purse.ts';
 import { SCHWERE_DE } from '../../village/schwere.ts';
 import { BAND_DE, bandOf } from '../../village/sects.ts';
 import { courtInfo } from '../../village/trial.ts';
@@ -139,7 +139,7 @@ export class Tafel {
     const status = `<p class="klein"><span class="chip ${p.state}">${esc(p.closed ? p.status : TALK_STATE_DE[p.state])}</span>${p.closed ? '' : ` ${esc(p.status)}`}</p>`;
     // Eine Spur erklären auch Leute, die gerade nicht reden oder nicht mehr reden wollen (wie im Fall-Tester).
     const fach = gruppe('Spur zeigen (1 Std.)', showOffers(s, id)) + gruppe('Zweite Meinung zu einer Spur (1 Std.)', kundig);
-    const rest = `${p.talking ? '' : fach}${this.sekte(s, id)}${this.anklage(s, id)}`;
+    const rest = `${p.talking ? '' : fach}${this.wasser(s, id)}${this.sekte(s, id)}${this.anklage(s, id)}`;
     if (p.closed) return `${kopf}${status}${bote}${verlauf}${rest}`;
     if (!p.talking) {
       const o = openOffers(s, id);
@@ -156,6 +156,17 @@ export class Tafel {
       ${klapp('Bezahlen', `<p class="klein">Börse: ${s.purse} Schilling</p>${reihe(t.pay)}`)}
       ${klapp('Eine Spur leise verkaufen', verkauf.length ? `<p class="klein">Wert hat sie nur für den, dem sie schadet. Danach zählt sie vor Gericht nicht mehr.</p>${reihe(verkauf, { sicher: true })}` : '')}
       ${rest}`;
+  }
+
+  wasser(s, id) {
+    return waterOffers(s, id).map((o) => `<p class="klein">${tat(o.action, o.label)} ${esc(o.hint)}</p>`).join('');
+  }
+
+  moorrand(s) {
+    if (s.ended) return '';
+    const { draw, call, note } = moorOffers(s);
+    const zuletzt = s.log.filter((e) => ['draw', 'call'].includes(e.action.kind)).map((e) => `<p class="fund"><span class="klein">${zeit(e.t)}</span> ${esc(e.text)}${e.effects.map((f) => `<span class="notiz">${esc(f)}</span>`).join('')}</p>`).join('');
+    return `<section class="mensch"><b>Am Moorrand</b><p class="klein">${esc(MOOR_NOTE)}${note ? ` ${esc(note)}` : ''}</p>${zuletzt}<div class="knoepfe">${draw ? tat(draw.action, draw.label) : ''}${call ? tat(call.action, call.label, { sicher: true }) : ''}</div></section>`;
   }
 
   druck(press) {
@@ -209,7 +220,7 @@ export class Tafel {
   suchort(id) {
     const { s } = this.welt.sitzung();
     const p = s.evidence.places.find((x) => x.id === id);
-    const spuren = foundTraces(s).filter((t) => t.place === id);
+    const spuren = foundTraces(s).filter((t) => t.place === id && t.at === undefined);
     return `<h2>${esc(p.name)}</h2><p class="klein">${esc(p.note)}</p>${this.gesucht(s, id, spuren)}${this.sucheKnopf(s, p)}${spuren.length ? `<h4>Hier gefunden</h4>${spuren.map((t) => this.spur(s, t)).join('')}` : ''}`;
   }
 
@@ -260,7 +271,7 @@ export class Tafel {
     const phase = phaseOf(s.t);
     const mond = Array.from({ length: 7 }, (_, i) => `<span title="Tag ${i + 1}">${moonOn(s.moonAge, s.runDay + i).symbol}</span>`).join(' ');
     const letzte = s.log.at(-1);
-    const ereignis = letzte && ['wait', 'bribe', 'appease', 'plot', 'path', 'scout'].includes(letzte.action.kind) ? `<div class="fund">${esc(letzte.text)}${letzte.effects.map((f) => `<span class="notiz">${esc(f)}</span>`).join('')}</div>` : '';
+    const ereignis = letzte && ['wait', 'bribe', 'appease', 'plot', 'path', 'scout', 'draw', 'call'].includes(letzte.action.kind) ? `<div class="fund">${esc(letzte.text)}${letzte.effects.map((f) => `<span class="notiz">${esc(f)}</span>`).join('')}</div>` : '';
     const pfad = PATHS.find((x) => x.id === s.path);
     const formeln = s.path === null && !s.ended && formulasHere(s)
       ? `<div class="spur supernatural"><p><b>Ein Paket ohne Absender.</b> In der Postkutsche lag ein Bündel Formeln und Zutaten. Für einen Trank reicht es. Wer ihn trinkt, betritt einen Pfad und kommt nicht mehr zurück.</p>${PATHS.filter((x) => s.open.includes(x.id)).map((x) => `<p class="klein">${tat({ kind: 'path', path: x.id }, `${x.title} (1 Std.)`, { sicher: true })} ${esc(x.does)}</p>`).join('')}</div>` : '';
@@ -314,7 +325,7 @@ export class Tafel {
 
   blattOrte(s) {
     return `${s.evidence.places.map((p) => `<section class="mensch"><b>${esc(p.name)}</b><p class="klein">${searchMinutes(s, p)} Min. · ${esc(p.note)}${placeOpen(s, p) !== null ? ` · gerade nicht: ${esc(placeOpen(s, p))}` : ''}</p>${this.gesucht(s, p.id, foundTraces(s).filter((t) => t.place === p.id))}<div class="kundig"><span></span>${wegweiser(`ort:${p.id}`)}</div></section>`).join('')}
-      <section class="mensch"><b>Marktstand</b><p class="klein">Nur morgens. Gaben für Leute, die keine Geduld mehr haben.</p><div class="kundig"><span></span>${wegweiser('markt')}</div></section>`;
+      <section class="mensch"><b>Marktstand</b><p class="klein">Nur morgens. Gaben für Leute, die keine Geduld mehr haben.</p><div class="kundig"><span></span>${wegweiser('markt')}</div></section>${this.moorrand(s)}`;
   }
 
   /** Was über die Tatnacht gesagt wurde, Person für Person. Bewertet wird nichts. */
@@ -327,7 +338,7 @@ export class Tafel {
   blattDruck(s) {
     const name = (id) => s.village.villagers.find((x) => x.id === id)?.name ?? id;
     const l = s.verhoer.leverage;
-    return l.length ? `<ul>${l.map((x) => `<li>#${x.id} gegen <b>${esc(name(x.against))}</b> (${LEVERAGE_DE[x.kind]}, von ${esc(name(x.from))})${s.verhoer.usedLeverage.has(x.id) ? ' · benutzt' : ''}: ${esc(x.text)}</li>`).join('')}</ul>` : '<p>Noch keine Druckmittel. Druck geht nur mit etwas, das dir andere gegeben haben.</p>';
+    return l.length ? `<ul>${l.map((x) => `<li>#${x.id} gegen <b>${esc(name(x.against))}</b> (${LEVERAGE_DE[x.kind]}, von ${esc(name(x.from))})${s.verhoer.usedLeverage.has(x.id) ? ' · benutzt' : ''}${s.verhoer.forgotten.has(x.id) ? ' · vergessen, zählt vor Gericht nicht' : ''}: ${esc(x.text)}</li>`).join('')}</ul>` : '<p>Noch keine Druckmittel. Druck geht nur mit etwas, das dir andere gegeben haben.</p>';
   }
 
   blattAkte(s) {
@@ -388,6 +399,6 @@ export class Tafel {
 }
 
 const tasche = (s) => {
-  const g = [...s.bag].filter(([, n]) => n > 0).map(([id, n]) => `${n}× ${GIFTS.find((x) => x.id === id)?.name ?? id}`);
+  const g = [...s.bag].filter(([, n]) => n > 0).map(([id, n]) => `${n}× ${bagName(id)}`);
   return g.length ? ` · In der Tasche: ${esc(g.join(', '))}` : '';
 };

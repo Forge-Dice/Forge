@@ -17,6 +17,9 @@ export const GIFTS: readonly Gift[] = [
   { id: "band", name: "ein rotes Band", price: 1, keywords: /band|schleife|kater|katze|hund/i },
 ];
 
+/** What a thing in the bag is called; moor water is drawn, not bought (moor.ts). */
+export const bagName = (id: string): string => (id === "moorwasser" ? "eine Flasche Moorwasser" : (GIFTS.find((g) => g.id === id)?.name ?? id));
+
 export const START_PURSE = 20;
 /** What the district judge sends for an accusation that ends in a verdict. */
 export const FEE = 15;

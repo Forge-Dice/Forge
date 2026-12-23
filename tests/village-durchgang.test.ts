@@ -190,7 +190,8 @@ describe("Zeugen und Spuren", () => {
       const n = nightOf(c.before, c.cast);
       for (const [who, stay] of n.stays) {
         const there = sawOf(n, who).filter((x) => x.t.kind === "there");
-        if (stay.lies || there.length < 3) continue;
+        // Wem der gewässerte Gin die Stunde genommen hat, der nennt keinen (village-moor.test.ts).
+        if (stay.lies || there.length < 3 || n.lost.has(who)) continue;
         const s = startInvestigation(c.before, c.cast, bank);
         s.known.add(who);
         step(s, { kind: "ask", who, occasion: "greeting" });

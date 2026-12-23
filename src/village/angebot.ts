@@ -2,8 +2,9 @@ import { CHECK_DE, CHECK_WHAT, CHECKS } from "./checks.ts";
 import { investigatorLines, OPEN_TONES } from "./ermittler.ts";
 import type { Trace } from "./evidence.ts";
 import { aboutTargets, canFarewell, canReply, QUESTIONS, nightBoard, remarkOptions, REPLIES, REPLY_DE, witnessTargets } from "./interrogation.ts";
-import { allTraces, explainedBy, ofAge, power, priceFor, type Action, type Entry, type InvestigationState, type Reading } from "./investigation.ts";
-import { GIFTS } from "./purse.ts";
+import { allTraces, callClosed, explainedBy, hourClosed, ofAge, power, priceFor, type Action, type Entry, type InvestigationState, type Reading } from "./investigation.ts";
+import { callable, HOUR_PRICE, MOOR_WATER } from "./moor.ts";
+import { bagName, GIFTS } from "./purse.ts";
 import type { Villager } from "./register.ts";
 import { caseAgainst, courtInfo, courtOf } from "./trial.ts";
 import type { Occasion } from "./voice/blocks.ts";
@@ -43,7 +44,7 @@ export const sectNameOf = (s: InvestigationState, id: string): string => s.villa
 const short = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 3)}…` : text);
 
 /** What a payment is called ("Schilling", "Gefallen", a gift, or gossip by number). */
-export const payLabel = (means: string): string => (means === "coin" ? "Schilling" : means === "favour" ? "Gefallen" : means.startsWith("gossip:") ? `Gerede #${means.slice(7)}` : (GIFTS.find((g) => g.id === means)?.name ?? means));
+export const payLabel = (means: string): string => (means === "coin" ? "Schilling" : means === "favour" ? "Gefallen" : means.startsWith("gossip:") ? `Gerede #${means.slice(7)}` : bagName(means));
 
 export const greeted = (s: InvestigationState, id: string): boolean => [...s.verhoer.asked].some((k) => k.startsWith(`${id}|`));
 
@@ -167,6 +168,30 @@ export function sellOffers(s: InvestigationState, id: string): readonly Offer[] 
   return foundTraces(s).map((t) => ({ action: { kind: "sell", trace: t.id, to: id }, label: short(t.text, 60) }));
 }
 
+/** What the moor water makes possible with this person: buying back their lost hour, and pouring them a glass (also for someone who does not talk any more). */
+export function waterOffers(s: InvestigationState, id: string): readonly Offer[] {
+  if (s.ended !== null || s.dead.has(id) || !s.verhoer.reactions.has(id)) return [];
+  const out: Offer[] = [];
+  if (hourClosed(s, id) === null) out.push({ action: { kind: "hour", who: id }, label: `Winifred Gall nach der verlorenen Stunde fragen (${HOUR_PRICE} Schilling)`, hint: "Sie weiß noch, was ihr die Gäste erzählt haben, und wer am Tresen stand." });
+  const glasses = s.glasses.get(id) ?? 0;
+  if ((s.bag.get(MOOR_WATER) ?? 0) > 0 && glasses < 2 && greeted(s, id)) out.push({ action: { kind: "pay", who: id, with: MOOR_WATER }, label: glasses === 0 ? "Moorwasser ins Glas" : "Noch ein Glas Moorwasser", hint: glasses === 0 ? "Vergisst die letzte Stunde: verlorene Geduld und Verdacht, aber auch, was dir in dieser Stunde gesagt wurde. Moorleute riechen es." : "Vergisst auch dein Gesicht und alles, was dir in diesem Fall gesagt wurde." });
+  return out;
+}
+
+/** What one can do at the edge of the moor; `note` says why the name cannot be called right now. */
+export function moorOffers(s: InvestigationState): { readonly draw: Offer | null; readonly call: Offer | null; readonly note: string } {
+  if (s.ended !== null) return { draw: null, call: null, note: "" };
+  const v = callable(s.village, s.cast);
+  const closed = callClosed(s);
+  return {
+    draw: (s.bag.get(MOOR_WATER) ?? 0) > 0 ? null : { action: { kind: "draw" }, label: "Moorwasser schöpfen (45 Min.)" },
+    call: v === undefined || closed !== null ? null : { action: { kind: "call" }, label: `${v.name} ins Moor rufen (1 Std.)` },
+    note: v === undefined ? "" : (closed ?? ""),
+  };
+}
+
+export const MOOR_NOTE = "Moorwasser lässt vergessen: Ein Glas kostet die letzte Stunde, das zweite Gesichter. Und wer hier einen Namen ruft, bekommt eine Antwort und schuldet dem Moor dafür einen Menschen. Wen es nimmt, sucht es sich selbst aus.";
+
 export type SectView = { /** Name of the sect, once exposed. */ readonly exposed: string | null; /** The sign the investigator noticed. */ readonly sign: string | null; readonly offers: readonly Offer[] };
 
 /** What is known of someone's sect, and naming them in public. */
@@ -216,7 +241,7 @@ export function talkLines(s: InvestigationState, id: string): readonly TalkLine[
     .map((entry) => {
       const a = entry.action;
       if (a.kind === "ask" || a.kind === "press" || a.kind === "reply" || a.kind === "remark" || a.kind === "witness" || a.kind === "farewell") return { entry, said: entry.said !== undefined && entry.said !== "" ? entry.said : saidFor(s, a), story: "" };
-      const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du fragst, was eine Spur bedeutet." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
+      const story = a.kind === "check" ? `Du versuchst es mit ${CHECK_DE[a.check]}.` : a.kind === "hour" ? "Du gehst zu Winifred Gall." : a.kind === "pay" ? `Du gibst: ${payLabel(a.with)}.` : a.kind === "sell" ? "Du bietest leise eine Spur an." : a.kind === "read" ? "Du fragst, was eine Spur bedeutet." : a.kind === "expose" ? "Du entlarvst vor allen." : a.kind === "accuse" ? "Du klagst an." : "";
       return { entry, said: null, story };
     });
 }
@@ -278,7 +303,7 @@ export function traceView(s: InvestigationState, t: Trace): TraceView {
         : t.readBy.filter((id) => id !== reading.reader && !seconds.some((r) => r.reader === id) && !s.dead.has(id));
   return {
     trace: t,
-    placeName: s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place,
+    placeName: t.at ?? s.evidence.places.find((p) => p.id === t.place)?.name ?? t.place,
     reading,
     seconds,
     torn: reading !== null && s.path === "faden" && reading.lied,
