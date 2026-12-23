@@ -397,12 +397,12 @@ Alle sechs stehen wörtlich in `dorf.json` (`laws`) und im Tester unter `/dorf` 
 
 | Gesetz | Markierung | Was das Spiel damit macht | Fundstelle der Wirkung |
 | --- | --- | --- | --- |
-| **Moorwasser lässt vergessen.** Ein Schluck kostet die letzte Stunde, viel davon Gesichter. | **[angedeutet]** | Nur in Figurentexten: Galls Gin, Ediths Suppe. Keine Spielregel. | `personen/winifred-gall.json`, `personen/edith-scrope.json` |
+| **Moorwasser lässt vergessen.** Ein Schluck kostet die letzte Stunde, viel davon Gesichter. | **[fest]** | Gästen der Taverne fehlt manchmal die Stunde der Tat; Winifred Gall verkauft, was sie ihr erzählt haben. Der Ermittler kann selbst ein Glas einschenken: Das erste kostet die letzte Stunde, das zweite die Gesichter. Moorleute und alle mit Kontakt riechen es. Ediths Suppe bleibt Erzählstoff. | `src/village/moor.ts`, `src/village/nacht.ts` (`lost`), `personen/winifred-gall.json`, `personen/edith-scrope.json` |
 | **In der Kirche blutet die Lüge.** Wer dort laut lügt, bekommt Nasenbluten. | **[fest]** | Entscheidet Prozesse in der Kirche. Schweigen beweist nichts. | `src/village/trial.ts` (`hold`) |
 | **Tote sprechen eine Nacht lang**, nur mit dem, der sie zuletzt berührt hat. | **[fest]** | Bei Mord gibt die Nacht in der Leichenhalle einen Hinweis. Wer zuletzt berührt hat, prüft der Code nicht. | `src/village/evidence.ts` (`totennacht`) |
 | **Der Nachtzug kommt bei Neumond um 0:14.** Wer einsteigt, kommt nicht zurück. Wer ihn ruft, muss jemanden mitschicken. | **[fest]** | Täter fliehen damit, und die Fahrgäste ermorden so den Ermittler. Das Mitschicken ist keine Spielregel. | `src/village/investigation.ts` (`wayOut`), `src/village/sects.ts` |
 | **Ein Fluch braucht etwas vom Körper:** Haar, Zahn, Blut oder Nagel. | **[fest]** | Fluch ist eine Tatart, Haarknoten und Zahn sind Spuren. | `src/village/casting.ts`, `src/village/evidence.ts` |
-| **Wer im Moor einen Namen ruft, schuldet dem Moor einen Menschen.** Es trifft nicht unbedingt den Rufer. | **[angedeutet]** | Nur in Figurengeschichten: Thomasin hat gezahlt, Levi Kibble schuldet noch. Keine Spielregel. | `personen/thomasin-bettany.json`, `personen/levi-kibble.json` |
+| **Wer im Moor einen Namen ruft, schuldet dem Moor einen Menschen.** Es trifft nicht unbedingt den Rufer. | **[fest]** | Der Ermittler kann abends und nachts das tote oder verschwundene Opfer rufen. Er bekommt ein Wort als Spur, und das Moor holt dafür einen Unschuldigen des Falls. In manchen Runs holt es zwischen zwei Fällen auch Levis Schuld: ihn oder Godfrey Ingleby. | `src/village/moor.ts`, `src/village/investigation.ts` (`call`, `collect`), `personen/thomasin-bettany.json`, `personen/levi-kibble.json` |
 
 ### Magie und Übernatürliches
 
@@ -470,9 +470,9 @@ Markiert ist hier, worauf die Frage beruht: auf festem Bestand oder auf einer An
 
 ### Lücken
 
-- **[fest]** Sollen Moorwasser und Namensruf Spielregeln werden oder Erzählstoff bleiben? Fundstelle: `dorf.json` (`laws`)
 - **[angedeutet]** Was ist der Nebel, und warum erreicht er den Ermittler aus dessen alter Welt? Fundstelle: `src/play/investigation-page.ts`
 - **[angedeutet]** Woher kommt Brack genau? Über seine alte Welt sagt das Spiel nichts. Fundstelle: `src/play/web-page.ts`
+- **[angedeutet]** Wer antwortet, wenn man im Moor einen Namen ruft: der Gerufene oder etwas anderes? Das Spiel sagt ausdrücklich, dass man es nicht weiß. Fundstelle: `src/village/investigation.ts` (`call`)
 - **[angedeutet]** Hat das Moor einen eigenen Willen? Und mit wem schließt man den „Pakt“? Fundstelle: `dorf.json`, `src/village/trial.ts`
 - **[fest]** Seit wann fährt der Nachtzug? Das Gesetz sagt nicht, ob er älter ist als das Unglück. Fundstelle: `dorf.json`
 - **[fest]** Wann wurde der Mühlendamm gebaut? Ein Jahr fehlt. Fundstelle: `orte.json`, `personen/lettice-gawber.json`

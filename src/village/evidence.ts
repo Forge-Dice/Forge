@@ -59,6 +59,8 @@ export type Trace = {
   /** Who can read it; empty: it speaks for itself. */
   readonly readBy: readonly string[];
   readonly forgeable: boolean;
+  /** Where it was found when that is none of the case's places (the answer from the moor). */
+  readonly at?: string;
   /** Hour of the night the trace was left (0-23), as its reading tells it; null: it does not say. */
   readonly hour?: number | null;
 };
@@ -78,7 +80,7 @@ export type CaseEvidence = {
   readonly traces: readonly Trace[];
   /** Possible culprits from the player's view: every non-victim participant. */
   readonly suspects: readonly string[];
-  readonly chains: readonly { readonly id: string; readonly feature: string; readonly label: string; readonly fits: readonly string[] }[];
+  readonly chains: readonly { readonly id: string; readonly feature: string; readonly label: string; /** The word the dead mutter for it. */ readonly word: string; readonly fits: readonly string[] }[];
   /** Generator checks that failed; empty when the case holds. */
   readonly problems: readonly string[];
   /** Open suspects after each trace, cheapest first (crime traces narrow, others do not). */
@@ -660,7 +662,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
   traces.splice(0, traces.length, ...timed.traces);
   report = { ...report, text: `${report.text} ${tatzeitText(timed.hour)}`, hour: timed.hour };
 
-  const chains = chosen.map((f, i) => ({ id: chainIds[i]!, feature: f.id, label: f.label, fits: fits(f) }));
+  const chains = chosen.map((f, i) => ({ id: chainIds[i]!, feature: f.id, label: f.label, word: f.whisper ?? f.label, fits: fits(f) }));
   const openCurve = curve(traces, suspects);
   problems.push(...checkEvidence({ report, traces, suspects, chains, culprits, openCurve }));
   return { report, places, traces, suspects, chains, problems, openCurve };
