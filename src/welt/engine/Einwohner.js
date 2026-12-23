@@ -4,7 +4,6 @@
 // Nach dem Muster der Nebelakten-Roamers (src/world/Roamers.js), neu geschrieben, ohne Kampf, Furcht und Beute.
 import Phaser from 'phaser';
 import { TILE, TEX_SCALE, createCharacterSheet } from './platzhalter.js';
-import { aufenthalt } from '../dorf/tagesplan.js';
 
 const SPEED = 34;
 const DIRS = ['down', 'left', 'right', 'up'];
@@ -62,7 +61,7 @@ function blattFuer(scene, b) {
 
 export class Einwohner {
   /**
-   * welt: { dorf, plaene: Map(id -> Tagesplan), wo: Map(id -> Ort), aktive, imGespraech, bekannt(id) } (bleibt über Szenenwechsel erhalten)
+   * welt: { dorf, aufenthalt(b, Abschnitt) -> { ort, kachel? }, wo: Map(id -> Ort), aktive, imGespraech, bekannt(id) } (bleibt über Szenenwechsel erhalten)
    * ort: 'aussen' oder Gebäude-Id dieser Szene; tueren: Ort -> Kachel, an der man diesen Ort betritt/verlässt;
    * plaetze: freie Kacheln drinnen.
    */
@@ -100,6 +99,7 @@ export class Einwohner {
     spr.body.setSize(10 * R, 6 * R).setOffset(3 * R, 26 * R);
     s.physics.add.collider(spr, s.groundLayer);
     const e = { b, spr, key, path: [], pause: 0, ziel: null, geht: false };
+    if (this.scene.abschnitt === 'abend' && this.welt.echo?.fackeln.has(b.id)) this.fackel(e);
     this.list.set(b.id, e);
     s.interactables.push({ kind: 'npc', get x() { return spr.x; }, get y() { return spr.y - 3; }, reach: 22, get active() { return spr.active; }, person: b });
     return e;
@@ -107,9 +107,9 @@ export class Einwohner {
 
   /** Abschnittswechsel (und Start): Ziele neu setzen, Personen auftauchen oder gehen lassen. */
   planen(ab, sofort) {
-    const { dorf, plaene, wo } = this.welt;
+    const { dorf, wo } = this.welt;
     for (const b of this.welt.aktive ?? dorf.bewohner) {
-      const a = aufenthalt(plaene.get(b.id), ab);
+      const a = this.welt.aufenthalt(b, ab);
       const e = this.list.get(b.id);
       const war = wo.get(b.id);
       if (sofort) {
@@ -127,10 +127,53 @@ export class Einwohner {
       } else if (e) {
         e.ziel = this.zielKachel(b.id, a);
         e.geht = a.ort !== this.ort;
+        const traegt = ab === 'abend' && this.welt.echo?.fackeln.has(b.id);
+        if (traegt && !e.fackel) this.fackel(e);
+        else if (!traegt && e.fackel) this.loesche(e);
         this.wegeQueue.push(e);
       }
       wo.set(b.id, a.ort);
     }
+  }
+
+  /** Eine Fackel in der Hand: ein Licht, das mitläuft. */
+  fackel(e) {
+    e.fackel = this.scene.add.image(0, 0, 'lampe').setScale(TEX_SCALE * 0.32).setTint(0xffa050);
+    e.licht = this.scene.lighting.add({ follow: e.spr, offsetX: 6, offsetY: -20, radius: 40, intensity: 0.85, color: 0xff9040, glowAlpha: 0.3, flicker: 0.35 });
+  }
+
+  loesche(e) {
+    e.fackel?.destroy();
+    if (e.licht) this.scene.lighting.remove(e.licht);
+    e.fackel = e.licht = null;
+  }
+
+  /** Sätze im Vorbeigehen: Wer nah ist, murmelt etwas, aber nie zwei auf einmal und jeder nur ab und zu. */
+  murmeln(delta, player) {
+    this.stille = (this.stille ?? 1500) - delta;
+    if (this.spricht) {
+      const { e, text } = this.spricht;
+      this.spricht.rest -= delta;
+      if (this.spricht.rest <= 0 || !e.spr.active || this.welt.imGespraech) { text.destroy(); this.spricht = null; return; }
+      this.scene.insBild(text.setPosition(e.spr.x, e.spr.y - (e.schild ? 42 : 34)));
+      return;
+    }
+    if (this.stille > 0 || this.welt.imGespraech || !this.welt.echo || this.welt.ui?.offen?.()) return;
+    let wer = null;
+    let best = 52;
+    for (const e of this.list.values()) {
+      const d = Math.hypot(e.spr.x - player.x, e.spr.y - player.y);
+      if (d < best && !e.gemurmelt) { best = d; wer = e; }
+    }
+    if (!wer) return;
+    wer.gemurmelt = true;
+    const n = this.welt.gemurmelt = (this.welt.gemurmelt ?? 0) + 1;
+    const satz = this.welt.echo.murmeln(wer.b.id, this.scene.abschnitt, n);
+    if (!satz || this.welt.zuletztGemurmelt === satz) return;
+    this.welt.zuletztGemurmelt = satz;
+    const text = this.scene.blase(satz);
+    this.spricht = { e: wer, text, rest: 2200 + satz.length * 45 };
+    this.stille = this.spricht.rest + 5000;
   }
 
   /** Wer im Notizbuch steht, trägt seinen Namen über dem Kopf. Die anderen erkennt man erst aus der Nähe. */
@@ -144,9 +187,11 @@ export class Einwohner {
       const e = this.wegeQueue.shift();
       if (e.spr.active && e.ziel) e.path = this.route(e, e.ziel, grid, w, h);
     }
+    this.murmeln(delta, player);
     for (const e of this.list.values()) {
       if (!e.spr.active) continue;
       this.beschriften(e);
+      e.fackel?.setPosition(e.spr.x + 6, e.spr.y - 14).setDepth(101 + e.spr.y);
       // Mit wem man redet, der bleibt stehen.
       if (e.b.id === this.welt.imGespraech) { e.spr.setVelocity(0, 0); e.spr.anims.stop(); continue; }
       if (!e.path.length) {
@@ -173,6 +218,7 @@ export class Einwohner {
   weg(e) {
     e.spr.destroy();
     e.schild?.destroy();
+    this.loesche(e);
     this.list.delete(e.b.id);
     const i = this.scene.interactables.findIndex((it) => it.person === e.b);
     if (i >= 0) this.scene.interactables.splice(i, 1);

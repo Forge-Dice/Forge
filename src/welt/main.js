@@ -8,6 +8,7 @@ import { FEINHEIT, VIEW, WeltSzene, leinwand, passeAusschnittAn, spielzeitAus, s
 import orte from '../../content/dorf/hagsend/orte.json';
 import { baueDorf } from './dorf/karte.js';
 import { abschnitt, aufenthalt, tagesplan } from './dorf/tagesplan.js';
+import { aufenthaltMit, echo, galgenplatz } from './dorf/echo.js';
 import { fallAufKarte, marktOrt } from './dorf/faelle.js';
 import { gruesse, ladeBank } from './dorf/gespraech.js';
 import { sitzung, standAusLink } from './dorf/sitzung.js';
@@ -33,12 +34,15 @@ let liegt = null; // welcher geplante Fall gerade auf der Karte liegt
 const welt = {
   dorf, plaene, wo: new Map(), aktive: dorf.bewohner, playTime: 25, zielZeit: 25, fall: null, markt: marktOrt(dorf), ziel: null, imGespraech: null, szene: null,
   bekannt: (id) => run?.s.known.has(id) ?? false,
+  echo: null, galgenplatz: null,
+  /** Wo jemand in einem Tagesabschnitt ist: sein Tagesplan, und was der Run daraus macht. */
+  aufenthalt: (b, ab) => aufenthaltMit(welt.echo, b, ab, aufenthalt(plaene.get(b.id), ab), welt.galgenplatz.ringsum),
   gesucht: (id) => run?.s.log.some((e) => e.action.kind === 'search' && e.action.place === id && !e.text.startsWith('(')) ?? false,
 };
 
 /** Wo jemand gerade ist: Ort der Karte und lesbarer Name. */
 function aufenthaltVon(id) {
-  const a = aufenthalt(plaene.get(id), abschnitt(stundeAus(welt.zielZeit)));
+  const a = welt.aufenthalt(dorf.bewohner.find((b) => b.id === id), abschnitt(stundeAus(welt.zielZeit)));
   if (a.ort !== 'aussen') return { haus: a.ort, name: dorf.gebaeude.find((g) => g.id === a.ort)?.name ?? a.ort };
   const f = dorf.flaechen.find(({ rect: [x, y, w, h] }) => a.kachel[0] >= x && a.kachel[0] < x + w && a.kachel[1] >= y && a.kachel[1] < y + h);
   const g = dorf.gebiete[plaene.get(id)[abschnitt(stundeAus(welt.zielZeit))].gebiet];
@@ -59,6 +63,8 @@ function uebernimm() {
   welt.zielZeit = spielzeitAus(run.s.night ? 23 * 60 : run.s.t);
   const fort = run.fort();
   welt.aktive = dorf.bewohner.filter((b) => !fort.has(b.id));
+  welt.galgenplatz ??= galgenplatz(dorf, welt.markt.kachel);
+  welt.echo = echo(run, dorf);
   if (liegt !== run.geplant) {
     liegt = run.geplant;
     welt.fall = fallAufKarte(dorf, run.geplant);
@@ -80,6 +86,7 @@ const altesUrteil = (alt) => `<h2>${esc(run.altTitel)}</h2><p>${esc(alt.ended.te
 const tafel = new Tafel($('tafel'), {
   sitzung: () => run,
   gruss: (id) => gruss(id),
+  echo: () => welt.echo,
   wo: (id) => aufenthaltVon(id).name,
   tu(action) {
     const vorher = run.s;
@@ -149,6 +156,7 @@ const ui = {
     tafel.zeige({ art: 'ort', id: o.id });
   },
   markt() { welt.ziel = null; tafel.zeige({ art: 'markt' }); },
+  echo: (it) => tafel.zeige({ art: it.kind, ding: it.grab ?? it.galgen ?? it.rivale }),
   leiche: (l) => tafel.zeige({ art: 'leiche', name: l.name }),
 };
 welt.ui = ui;

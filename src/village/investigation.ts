@@ -1,8 +1,10 @@
 import type { Toll } from "./plan.ts";
 import type { Cast } from "./casting.ts";
-import { at, AWAKE_LIMIT, clockText, DAY as DAY_MIN, MINUTES, newMoonNight, nextHour, phaseOf, START } from "./clock.ts";
+import { at, AWAKE_LIMIT, clockText, DAY as DAY_MIN, hourText, MINUTES, newMoonNight, nextHour, phaseOf, START } from "./clock.ts";
 import { generateEvidence, type CaseEvidence, type Place, type PlaceId, type Trace } from "./evidence.ts";
-import { act, decodeActions as decodeVerhoer, encodeActions as encodeVerhoer, brackLines, metRecords, startInterrogation, type Action as VerhoerAction, type InterrogationState, type Met, type PastVerdict } from "./interrogation.ts";
+import { act, decodeActions as decodeVerhoer, encodeActions as encodeVerhoer, brackLines, hearNight, metRecords, startInterrogation, type Action as VerhoerAction, type InterrogationState, type Met, type PastVerdict } from "./interrogation.ts";
+import { sawOf } from "./nacht.ts";
+import { blameLine, callable, heardLine, HOUR_PRICE, innkeeper, INNKEEPER, leviPays, MOOR_MINUTES, MOOR_WAIT, MOOR_WATER, moorTakes, smellsMoor, takenNow, takenText, TAVERN, type Taken } from "./moor.ts";
 import { closeness, victimAlive } from "./reaction.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import type { Bank } from "./voice/blocks.ts";
@@ -49,6 +51,12 @@ export type Action =
   | { readonly kind: "appease"; readonly sect: string }
   /** A check like in DnD, without dice: difficulty against what the situation gives. */
   | { readonly kind: "check"; readonly who: string; readonly check: CheckKind }
+  /** Fill a flask with moor water at the edge of the moor (moor.ts). */
+  | { readonly kind: "draw" }
+  /** Call the dead or missing victim's name into the moor: it answers, and someone is owed for it. */
+  | { readonly kind: "call" }
+  /** Buy from the innkeeper what someone told her in the hour they have lost. */
+  | { readonly kind: "hour"; readonly who: string }
   /** Answer the culprit's bribe. */
   | { readonly kind: "bribe"; readonly accept: boolean }
   /** Report the run's mastermind to the district judge (Hauptakte). */
@@ -85,6 +93,9 @@ export type Carry = {
   /** Brack's greeting and remark lines of earlier cases, so his jokes do not come back every case. */
   readonly brackSaid?: readonly string[];
   readonly dead: readonly string[];
+  /** People the moor took after the last case (also among the dead), and whether Levi's debt is paid. */
+  readonly taken?: readonly Taken[];
+  readonly leviPaid?: boolean;
   /** People who left the village alive: banished, locked up or fled. Like the dead they are in no later case. */
   readonly gone?: Toll["gone"];
   /** Wrong verdicts not yet surfaced; `wait` is how many cases until the judge's letter (1: the next one). */
@@ -133,7 +144,7 @@ export type InvestigationState = {
   readonly known: Set<string>;
   /** People someone will mention with their first real answer (met at the greeting, said after it). */
   readonly mentionLater: Map<string, readonly string[]>;
-  /** Traces the culprit planted during the case. */
+  /** Traces that came up during the case: planted by the culprit, or the answer from the moor. */
   readonly forged: Trace[];
   readonly found: Map<string, number>;
   readonly readings: Map<string, Reading>;
@@ -166,6 +177,20 @@ export type InvestigationState = {
   readonly grudges: Set<string>;
   /** People who took revenge on the investigator during this run. */
   readonly foes: Set<string>;
+  /** What each talk did, for the hour someone may forget (moor water): how things stood before it, and what it left. */
+  readonly hours: Map<string, { readonly end: number; readonly evening: number; readonly patience: number; readonly closed: boolean; readonly grudge: boolean; readonly heat: number; readonly leverage: readonly number[] }[]>;
+  /** Glasses of moor water per person; after the second they do not know the investigator any more. */
+  readonly glasses: Map<string, number>;
+  /** Lost hours bought back from the innkeeper. */
+  readonly boughtHours: Set<string>;
+  /** The name called into the moor in this case. */
+  called: string | null;
+  /** Since when the investigator owes the moor a person; null: nothing owed. */
+  moorDebt: number | null;
+  /** Whom the moor took during this case. */
+  moorTook: string | null;
+  /** Who has already said something about the call or its price (`id|ruf`, `id|preis`), and the lines used for it. */
+  readonly moorSaid: Set<string>;
   readonly buyers: Set<string>;
   debt: number;
   standing: number;
@@ -273,6 +298,13 @@ export function startInvestigation(village: VillageState, cast: Cast, bank: Bank
     talkingTo: null,
     grudges: new Set(opts.carry?.grudges ?? []),
     foes: new Set(opts.carry?.foes ?? []),
+    hours: new Map(),
+    glasses: new Map(),
+    boughtHours: new Set(),
+    called: null,
+    moorDebt: null,
+    moorTook: null,
+    moorSaid: new Set(),
     buyers: new Set(opts.carry?.buyers ?? []),
     debt: opts.carry?.debt ?? 0,
     standing: opts.carry?.standing ?? 0,
@@ -397,6 +429,7 @@ function applyCarry(s: InvestigationState, c: Carry): void {
   }
   if (c.refunds.every((r) => r.wait > 1) && s.debt > 0) s.carried.push(`Du schuldest dem Kreisrichter noch ${s.debt} Schilling.`);
   if (c.seenPayments > 0) s.carried.push(`Man erzählt sich noch, dass du für Aussagen zahlst (${s.seenPayments}× zählt das noch gegen dich).`);
+  for (const t of c.taken ?? []) s.carried.push(takenText(t, person(s, t.id)));
   // Wer tot ist, bleibt tot, auch wenn ihn dieser Fall braucht.
   for (const id of c.dead) {
     if (!s.cast.participants.some((p) => p.id === id)) continue;
@@ -498,6 +531,23 @@ export function carryOut(s: InvestigationState): Carry {
     if (x.ended?.kind === "fled") gone.set(leadOf(x.cast), { id: leadOf(x.cast), status: "missing" });
     if (x.ended?.rivalCaught !== undefined) gone.set(x.ended.rivalCaught, { id: x.ended.rivalCaught, status: "jailed" });
   }
+  // Das Moor holt, was noch offen ist: für einen Ruf des Ermittlers, dessen Fall vorher endete, oder für Levi Kibble.
+  const taken: Taken[] = [];
+  for (const x of old === null ? [s] : [s, old]) {
+    const t = x.moorDebt === null || x.ended === null ? undefined : owedPerson(x, new Set([...dead, ...gone.keys()]));
+    if (t !== undefined) {
+      taken.push({ id: t.id, by: "brack" });
+      dead.add(t.id);
+    }
+  }
+  const away = new Set([...dead, ...gone.keys(), ...s.cast.participants.map((p) => p.id as string)]);
+  const levi = s.ended === null || s.plot === null || s.plot.caseIndex >= s.plot.cases || s.carry.leviPaid === true ? null : leviPays(s.village, s.cast, away);
+  if (levi !== null) {
+    taken.push(levi);
+    dead.add(levi.id);
+  }
+  // Wer zwei Gläser Moorwasser getrunken hat, kennt den Ermittler nicht mehr, auch nicht im nächsten Fall.
+  const stranger = (id: string) => (s.glasses.get(id) ?? 0) >= 2;
   const name = (id: string) => person(s, id).name;
   return {
     purse: s.purse,
@@ -509,11 +559,13 @@ export function carryOut(s: InvestigationState): Carry {
     // Rache und Rückforderung kommen im nächsten oder erst im übernächsten Fall.
     avengers: [...s.pending.avengers, ...[...(v?.avengers ?? []), ...(ov?.avengers ?? [])].map((id) => ({ id, wait: delay(s, id) }))],
     buyers: [...s.buyers],
-    met: [...(s.carry.met ?? []).filter((m) => !s.verhoer.log.some((e) => e.who === m.id)), ...metRecords(s.verhoer)],
+    met: [...(s.carry.met ?? []).filter((m) => !s.verhoer.log.some((e) => e.who === m.id)), ...metRecords(s.verhoer)].filter((m) => !stranger(m.id)),
     verdicts: [...(s.carry.verdicts ?? []), ...[v, ov].filter((x) => x !== undefined).map((x) => ({ id: x.accused, convicted: x.convicted, hanged: x.convicted && /Galgen/.test(x.sentence) }))],
     brackSaid: [...new Set([...(s.carry.brackSaid ?? []), ...brackLines(s.verhoer)])].slice(-300),
-    mourned: [...(s.carry.mourned ?? []), ...(victimAlive(s.cast) || s.cast.target !== null ? [] : s.cast.participants.filter((p) => p.role === "victim").map((p) => p.id)), ...s.verhoer.slain],
+    mourned: [...(s.carry.mourned ?? []), ...(victimAlive(s.cast) || s.cast.target !== null ? [] : s.cast.participants.filter((p) => p.role === "victim").map((p) => p.id)), ...s.verhoer.slain, ...taken.map((t) => t.id)],
     dead: [...dead],
+    taken,
+    leviPaid: s.carry.leviPaid === true || levi !== null,
     gone: [...gone.values()].filter((g) => !dead.has(g.id)),
     refunds: [...s.pending.refunds, ...(v !== undefined && v.convicted && !v.right ? [{ name: name(v.accused), amount: Math.round(FEE * 1.5), wait: delay(s, v.accused) }] : [])],
     standing,
@@ -535,6 +587,33 @@ export function carryOut(s: InvestigationState): Carry {
 }
 
 const person = (s: InvestigationState, id: string) => s.village.villagers.find((v) => v.id === id)!;
+/** Whom the moor takes for the investigator's call, besides whom it leaves alone (the accused, the hanged, whoever he is talking to). */
+function owedPerson(s: InvestigationState, away: ReadonlySet<string>): Villager | undefined {
+  const spared = new Set([...away, ...s.dead, ...[s.ended?.verdict?.accused, s.ended?.rivalHanged, s.ended?.rivalCaught, s.ended === null ? s.talkingTo : undefined].filter((x): x is string => typeof x === "string")]);
+  return moorTakes(s.village, s.cast, (id) => s.verhoer.log.some((e) => e.who === id), spared);
+}
+
+/** The moor collects: the person dies during the case. False when there is nobody it could take. */
+function collect(s: InvestigationState): Villager | undefined {
+  const v = owedPerson(s, new Set());
+  if (v === undefined) return undefined;
+  s.moorDebt = null;
+  s.moorTook = v.id;
+  s.dead.add(v.id);
+  s.verhoer.closed.add(v.id);
+  s.verhoer.slain.add(v.id);
+  s.moves.push({ t: s.t, text: `Das Moor holt ${v.name}, für deinen Ruf.` });
+  return v;
+}
+
+function moorEvening(s: InvestigationState, effects: string[]): void {
+  if (s.moorDebt === null || s.charged || s.t - s.moorDebt < MOOR_WAIT) return;
+  const v = collect(s);
+  if (v === undefined) return;
+  s.fear++;
+  effects.push(takenNow(v, s.called ?? "einen Namen"));
+}
+
 /** The person whose exposed secret explains this side trace, if any (it has nothing to do with the crime). */
 export function explainedBy(s: InvestigationState, t: Trace): string | null {
   return t.source.kind === "secret" && s.verhoer.exposed.has(`${t.source.person}#${t.source.secretId}`) ? t.source.person : null;
@@ -623,6 +702,7 @@ function advance(s: InvestigationState, to: number, effects: string[], awake = f
     if (next === s.deadline) culpritDeadline(s, effects);
     else {
       s.lastEvening = next;
+      moorEvening(s, effects);
       culpritEvening(s, effects);
       if (s.ended === null && s.reopened === null) rivalEvening(s, effects);
       if (s.ended === null && !s.leaving && leavesTonight(s)) packing(s, effects);
@@ -990,7 +1070,157 @@ function buy(s: InvestigationState, giftId: string, effects: string[]): string {
   return `Du kaufst ${g.name} für ${g.price} Schilling.`;
 }
 
+function draw(s: InvestigationState, effects: string[]): string {
+  if ((s.bag.get(MOOR_WATER) ?? 0) > 0) return "(du hast schon eine Flasche Moorwasser, und mehr trägt keiner freiwillig mit sich herum)";
+  advance(s, s.t + MOOR_MINUTES.draw, effects);
+  if (s.ended !== null) return "Dazu kommt es nicht mehr.";
+  s.bag.set(MOOR_WATER, 1);
+  return "Du kniest am Moorrand und füllst eine Flasche. Das Wasser ist braun wie Tee und riecht für dich nach nichts. Als du aufstehst, musst du kurz überlegen, warum du hier bist.";
+}
+
+/** Whether the name can be called now; if not, why. Null: yes. */
+export function callClosed(s: InvestigationState): string | null {
+  if (s.called !== null) return `Du hast ${s.called} schon gerufen. Zweimal ruft hier keiner.`;
+  if (callable(s.village, s.cast) === undefined) return "In diesem Fall fehlt keiner, den man rufen könnte.";
+  const ph = phaseOf(s.t);
+  return ph === "evening" || ph === "night" ? null : "Antwort gibt es nur abends und nachts (18 bis 6 Uhr).";
+}
+
+function call(s: InvestigationState, effects: string[]): string {
+  const closed = callClosed(s);
+  if (closed !== null) return `(${closed})`;
+  const v = callable(s.village, s.cast)!;
+  advance(s, s.t + MOOR_MINUTES.call, effects);
+  if (s.ended !== null) return "Dazu kommt es nicht mehr.";
+  s.called = v.name;
+  s.moorDebt = s.t;
+  // Die Antwort gehört zu einer Spurkette, von der er noch nichts Gedeutetes in der Hand hat.
+  const clear = (id: string) => allTraces(s).some((t) => t.chain === id && s.readings.has(t.id));
+  const chains = [...s.evidence.chains].reverse();
+  const c = chains.find((x) => !clear(x.id)) ?? chains[0];
+  if (s.path === "moor") digest(s, effects);
+  else for (const [id, p] of s.verhoer.patience) if (person(s, id).faction === "faction:moorleute" && p > 1) s.verhoer.patience.set(id, p - 1);
+  s.favour.set("sect:schlammgemeinde", Math.min(5, (s.favour.get("sect:schlammgemeinde") ?? 0) + 1));
+  effects.push(`Du schuldest dem Moor jetzt einen Menschen.${s.path === "moor" ? "" : " Die Moorleute haben dich gehört und haben weniger Geduld mit dir."}`);
+  const head = `Du stehst am Moorrand und rufst ${v.name}, einmal, laut. Lange kommt nichts.`;
+  if (c === undefined) return `${head} Dann sagt etwas deinen Namen.`;
+  const t: Trace = {
+    id: `f${s.forged.length + 1}`,
+    kind: "supernatural",
+    place: "weg",
+    at: "Am Moorrand",
+    text: `Du hast ${v.name} ins Moor gerufen. Zurück kam ein Wort: „…${c.word}…“`,
+    reading: `Gemeint ist wohl: ${c.label}. Ob ${v.name} das war oder etwas anderes, weißt du nicht.`,
+    feature: c.feature,
+    pointsTo: c.fits,
+    source: { kind: "crime" },
+    chain: c.id,
+    weight: 3,
+    decaysAt: null,
+    decayText: null,
+    readBy: [],
+    forgeable: false,
+    hour: null,
+  };
+  s.forged.push(t);
+  s.found.set(t.id, s.t);
+  s.readings.set(t.id, { reader: "", text: t.reading, names: [], lied: false });
+  return `${head} Dann kommt über das Wasser eine Antwort, in einer Stimme, die du nicht kennst: „…${c.word}…“`;
+}
+
+/** Whether the innkeeper can sell this person's lost hour; if not, why. */
+export function hourClosed(s: InvestigationState, who: string): string | null {
+  if (!s.verhoer.gaps.has(who)) return "Dieser Person fehlt keine Stunde, von der du wüsstest.";
+  if (s.boughtHours.has(who)) return "Diese Stunde hast du schon gekauft.";
+  const g = innkeeper(s.village, s.cast);
+  if (g === undefined || s.dead.has(g.id)) return "Winifred Gall steht nicht mehr am Zapfhahn. Was sie wusste, weiß keiner mehr.";
+  return s.purse < HOUR_PRICE ? `Winifred Gall will ${HOUR_PRICE} Schilling, du hast ${s.purse}.` : null;
+}
+
+/** The innkeeper sells what a guest told her in the lost hour: whom they saw, and who of the others was never there. */
+function lostHour(s: InvestigationState, who: string, effects: string[]): string {
+  const closed = hourClosed(s, who);
+  if (closed !== null) return `(${closed})`;
+  advance(s, s.t + MOOR_MINUTES.hour, effects);
+  if (s.ended !== null) return "Dazu kommt es nicht mehr.";
+  s.purse -= HOUR_PRICE;
+  s.boughtHours.add(who);
+  const v = person(s, who);
+  const stays = s.verhoer.night.stays;
+  const here = (id: string) => stays.get(id)?.real === TAVERN;
+  const head = `Winifred Gall streicht ${HOUR_PRICE} Schilling ein, im Stehen.`;
+  const absent = [...s.verhoer.placed].filter((id) => id !== who && stays.get(id)?.claim === TAVERN && !here(id));
+  const told: Parameters<typeof hearNight>[1][number][] = absent.map((about) => ({ from: INNKEEPER, about, t: { kind: "absent", place: TAVERN } }));
+  const names = (ids: readonly string[]) => ids.map((id) => person(s, id).name).join(", ").replace(/, ([^,]*)$/, " und $1");
+  const parts: string[] = [];
+  if (!here(who)) {
+    told.push({ from: INNKEEPER, about: who, t: { kind: "absent", place: TAVERN } });
+    parts.push(`${v.name}? ${v.sex === "f" ? "Der" : "Dem"} hab ich in der Nacht kein Glas hingestellt, Kundschaft. ${v.sex === "f" ? "Die" : "Der"} war nicht da. Das Loch im Kopf hat ${v.sex === "f" ? "sie" : "er"} nicht von mir.`);
+  } else {
+    told.push({ from: INNKEEPER, about: who, t: { kind: "there", place: TAVERN } });
+    const seen = sawOf(s.verhoer.night, who).filter((x) => !s.verhoer.slain.has(x.who));
+    const there = seen.filter((x) => x.t.kind === "there").map((x) => x.who);
+    const outside = seen.filter((x) => x.t.kind === "outside");
+    for (const id of there) told.push({ from: INNKEEPER, about: id, t: { kind: "there", place: TAVERN } });
+    for (const x of outside) told.push({ from: who, about: x.who, t: x.t });
+    parts.push(`${v.name} war da, zwei Gläser lang.`);
+    parts.push(there.length > 0 ? `Am Tresen ${there.length > 1 ? "standen" : "stand"} auch ${names(there)}.` : "Sonst war keiner da, den du suchst.");
+    for (const x of outside) if (x.t.kind === "outside") parts.push(`Und erzählt hat ${v.sex === "f" ? "sie" : "er"} mir, dass ${v.sex === "f" ? "ihr" : "ihm"} ${person(s, x.who).name} begegnet ist, draußen, gegen ${hourText(x.t.hour)}.`);
+  }
+  if (absent.length > 0) parts.push(`${names(absent)}? ${absent.length > 1 ? "Die waren" : person(s, absent[0]!).sex === "f" ? "Die war" : "Der war"} nicht da, egal, was man dir erzählt.`);
+  hearNight(s.verhoer, told, effects);
+  learn(s, told.map((x) => x.about), effects);
+  return `${head} „${parts.join(" ")}“`;
+}
+
+/** A glass of moor water: the first costs the person the last hour, the second every face, also the investigator's. */
+function pour(s: InvestigationState, who: string, effects: string[]): string {
+  if (!s.known.has(who) || !s.verhoer.reactions.has(who) || s.dead.has(who)) return "(dieser Person kannst du nichts einschenken)";
+  if ((s.bag.get(MOOR_WATER) ?? 0) === 0) return "(du hast kein Moorwasser dabei)";
+  const v = person(s, who);
+  const she = v.sex === "f" ? "sie" : "er";
+  if (v.age < 16) return "(einem Kind schenkst du das nicht ein)";
+  if (s.verhoer.confessed.has(who)) return "(ein Geständnis lässt man niemanden vergessen)";
+  const glasses = s.glasses.get(who) ?? 0;
+  if (glasses >= 2) return "(noch ein Glas, und da sitzt niemand mehr)";
+  const recent = (s.hours.get(who) ?? []).filter((h) => h.end > s.t - 60);
+  if (glasses === 0 && recent.length === 0) return `(in der letzten Stunde hast du mit ${v.name} nicht geredet, da gäbe es nichts zu vergessen)`;
+  s.bag.set(MOOR_WATER, 0);
+  advance(s, s.t + MOOR_MINUTES.pour, effects);
+  if (s.ended !== null) return "Dazu kommt es nicht mehr.";
+  if (smellsMoor(v)) {
+    const left = Math.max(0, (s.verhoer.patience.get(who) ?? 0) - 3);
+    s.verhoer.patience.set(who, left);
+    if (left === 0) s.verhoer.closed.add(who);
+    effects.push("Geduld -3. Wer das Moor kennt, erkennt es auch im Glas.");
+    return `${v.name} hebt das Glas, riecht daran und gießt es dir langsam vor die Füße. „Das trinkst du selber.“`;
+  }
+  s.glasses.set(who, glasses + 1);
+  const said = glasses === 0 ? recent.flatMap((h) => h.leverage) : s.verhoer.leverage.filter((l) => l.from === who).map((l) => l.id);
+  for (const id of said) s.verhoer.forgotten.add(id);
+  if (said.length > 0) effects.push(`Auch vergessen: was ${she} dir ${glasses === 0 ? "in dieser Stunde" : "in diesem Fall"} gegen andere gesagt hat. Vor Gericht zählt das nicht mehr.`);
+  const warned = recent.filter((h) => h.evening === s.lastEvening).reduce((n, h) => n + h.heat, 0);
+  s.heat = Math.max(0, s.heat - warned);
+  s.hours.delete(who);
+  const now = s.verhoer.patience.get(who) ?? 0;
+  if (glasses === 0) {
+    const first = recent[0]!;
+    s.verhoer.patience.set(who, Math.max(now, first.patience));
+    if (!first.closed && first.patience > 0) s.verhoer.closed.delete(who);
+    if (!first.grudge) s.grudges.delete(who);
+    effects.push(`${v.name} hat die letzte Stunde vergessen: Geduld wieder ${s.verhoer.patience.get(who)}.`);
+    return `${v.name} trinkt aus und sieht dich an, als wärst du gerade zur Tür hereingekommen. „Ach. Du. Was wolltest du gleich?“`;
+  }
+  s.verhoer.patience.set(who, Math.max(now, s.verhoer.maxPatience.get(who) ?? 1));
+  s.verhoer.closed.delete(who);
+  s.grudges.delete(who);
+  s.foes.delete(who);
+  effects.push(`${v.name} kennt dich nicht mehr, auch im nächsten Fall nicht. Die Geduld ist wie am ersten Tag.`);
+  return `${v.name} trinkt auch das zweite Glas und sieht dir lange ins Gesicht. „Kennen wir uns?“ Dann sieht ${she} auf die Hände im Schoß, und auch bei denen dauert es.`;
+}
+
 function pay(s: InvestigationState, who: string, means: string, effects: string[]): string {
+  if (means === MOOR_WATER) return pour(s, who, effects);
   if (!s.known.has(who) || !s.verhoer.reactions.has(who) || s.dead.has(who)) return "(diese Person kannst du nicht bezahlen)";
   if (s.verhoer.closed.has(who)) return "(für dich ist sie fertig, da hilft auch nichts mehr)";
   const v = person(s, who);
@@ -1185,10 +1415,25 @@ function buyerReason(s: InvestigationState, t: Trace, to: string): "culprit" | "
 }
 
 export function step(s: InvestigationState, action: Action): Entry {
+  const who = action.kind === "ask" || action.kind === "press" || action.kind === "reply" || action.kind === "remark" || action.kind === "witness" || action.kind === "check" || (action.kind === "pay" && action.with !== MOOR_WATER) ? action.who : null;
+  const before = who === null ? null : { evening: s.lastEvening, patience: s.verhoer.patience.get(who) ?? 0, closed: s.verhoer.closed.has(who), grudge: s.grudges.has(who), heat: s.heat, leverage: s.verhoer.leverage.length };
   const e = stepCore(s, action);
+  // Was dieses Gespräch bewirkt hat, falls die Person es später vergisst (Moorwasser).
+  if (who !== null && before !== null && s.ended === null && s.verhoer.reactions.has(who)) {
+    const leverage = s.verhoer.leverage.slice(before.leverage).filter((l) => l.from === who).map((l) => l.id);
+    s.hours.set(who, [...(s.hours.get(who) ?? []), { ...before, end: s.t, heat: Math.max(0, s.heat - before.heat), leverage }]);
+  }
   // Ist der letzte Fall vorbei, kommt die Nacht des Finales.
-  openNight(s);
+  settleNight(s);
   return e;
+}
+
+/** Opens the night of the finale once the last case is over; a debt to the moor is collected before it. */
+function settleNight(s: InvestigationState): void {
+  openNight(s);
+  if (s.night === null || s.moorDebt === null || s.ended?.kind === "murdered") return;
+  const v = collect(s);
+  if (v !== undefined) s.night.lines.push(takenText({ id: v.id, by: "brack" }, v));
 }
 
 function stepCore(s: InvestigationState, action: Action): Entry {
@@ -1272,7 +1517,8 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     if (!greeting && action.kind !== "remark" && action.kind !== "farewell" && (action.who === lead || named.includes(lead) || closeness(v, person(s, action.who)) >= 3)) s.heat++;
     advance(s, s.t + (greeting ? MINUTES.greet : action.kind === "remark" || action.kind === "farewell" ? MINUTES.remark : action.kind === "reply" ? (action.how === "abwinken" ? 0 : MINUTES.greet) : action.kind === "ask" ? MINUTES.ask : action.kind === "witness" ? MINUTES.night : MINUTES.press), effects);
     // Die Erwähnung sagt die Person selbst, im Anschluss an ihre erste Antwort.
-    const e0 = done(mentionText === "" ? r.text : `${r.text} ${mentionText}`, action.who);
+    const moorText = answered || action.kind === "witness" ? moorRemark(s, met) : "";
+    const e0 = done([r.text, mentionText, moorText].filter((x) => x !== "").join(" "), action.who);
     const e: Entry = r.closing !== undefined || r.said !== undefined ? { ...e0, ...(r.closing !== undefined ? { closing: r.closing } : {}), ...(r.said !== undefined ? { said: r.said } : {}) } : e0;
     if (e !== e0) s.log[s.log.length - 1] = e;
     if (ans?.blockId?.startsWith("figur.") === true && !s.verhoer.closed.has(action.who)) {
@@ -1334,6 +1580,9 @@ function stepCore(s: InvestigationState, action: Action): Entry {
     return done(s.ended.text);
   }
   if (action.kind === "scout") return done(scout(s, effects));
+  if (action.kind === "draw") return done(draw(s, effects));
+  if (action.kind === "call") return done(call(s, effects));
+  if (action.kind === "hour") return done(lostHour(s, action.who, effects), action.who);
   if (action.kind === "drop") {
     if (s.reopened !== null) return done("(die Akte legst du einfach wieder weg)");
     s.ended = { t: s.t, kind: "dropped", text: "Du klagst niemanden an. Kein Honorar, der Täter bleibt im Dorf, und dein Ruf sinkt bei allen Lagern." };
@@ -1392,11 +1641,23 @@ function stepCore(s: InvestigationState, action: Action): Entry {
   return done("Du schläfst. Hagsend nicht.");
 }
 
+/** What someone says about the investigator's call, once: the moor folk heard it, and whoever lost someone knows why. */
+function moorRemark(s: InvestigationState, v: Villager): string {
+  if (s.called === null || s.verhoer.closed.has(v.id)) return "";
+  const once = (key: string) => !s.moorSaid.has(`${v.id}|${key}`) && s.moorSaid.add(`${v.id}|${key}`) !== undefined;
+  const took = s.moorTook === null ? undefined : person(s, s.moorTook);
+  if (took !== undefined && closeness(v, took) >= 2 && once("preis")) {
+    s.moorSaid.add(`${v.id}|ruf`);
+    return blameLine(s.cast, v.id, took.name, s.moorSaid);
+  }
+  return v.faction === "faction:moorleute" && s.path !== "moor" && once("ruf") ? heardLine(s.cast, v.id, s.called, s.moorSaid) : "";
+}
+
 /** Lets the clock of a case run to `t` (minutes of that case), with its evenings and deadline. */
 export function passTime(s: InvestigationState, t: number): string[] {
   const effects: string[] = [];
   if (s.ended === null && t > s.t) advance(s, t, effects);
-  openNight(s);
+  settleNight(s);
   return effects;
 }
 
@@ -1411,6 +1672,8 @@ const CALM: Readonly<Record<Villager["temperament"], number>> = { hard: 36 * 60,
 export function reopenCase(s: InvestigationState, t: number): void {
   const end = s.ended;
   if (end === null || end.kind !== "rival" || end.rivalHanged === undefined || s.reopened !== null) return;
+  // Was das Moor inzwischen für einen Ruf in diesem Fall geholt hat, fehlt auch hier (carryOut hat es schon erzählt).
+  if (s.moorDebt !== null) collect(s);
   s.reopened = end;
   s.ended = null;
   s.dead.add(end.rivalHanged);
@@ -1440,6 +1703,9 @@ export function encodeInvestigation(actions: readonly Action[]): string {
       if (a.kind === "accuse") return `k:${slug(a.who)}${a.church ? ":kirche" : ""}`;
       if (a.kind === "drop") return "x:aufgeben";
       if (a.kind === "scout") return "u:herum";
+      if (a.kind === "draw") return "y:wasser";
+      if (a.kind === "call") return "y:ruf";
+      if (a.kind === "hour") return `y:stunde:${slug(a.who)}`;
       if (a.kind === "buy") return `m:${a.gift}`;
       if (a.kind === "pay") return `z:${slug(a.who)}:${a.with.replace(":", "-")}`;
       if (a.kind === "sell") return `v:${a.trace}:${slug(a.to)}`;
@@ -1482,6 +1748,10 @@ export function decodeInvestigation(raw: string, max = 300): Action[] {
     }
     if (part === "x:aufgeben") out.push({ kind: "drop" });
     if (part === "u:herum") out.push({ kind: "scout" });
+    if (part === "y:wasser") out.push({ kind: "draw" });
+    if (part === "y:ruf") out.push({ kind: "call" });
+    const y = /^y:stunde:([a-z0-9-]{1,64})$/.exec(part);
+    if (y !== null) out.push({ kind: "hour", who: `villager:${y[1]}` });
     const m = /^m:([a-z]{1,20})$/.exec(part);
     if (m !== null) out.push({ kind: "buy", gift: m[1]! });
     const z = /^z:([a-z0-9-]{1,64}):(coin|favour|gossip-[0-9]{1,4}|[a-z]{1,20})$/.exec(part);

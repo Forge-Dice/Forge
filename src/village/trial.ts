@@ -107,9 +107,11 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
   for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId)) {
     const w = l.kind === "alibi" ? 2 : l.kind === "accusation" ? 1 : l.kind === "lie" ? 1 : 0;
     if (w === 0) continue;
-    exhibits.push({ what: l.text, weight: w, counted: !materialOnly });
+    // Wer die Stunde vergessen hat, in der er es sagte, wiederholt es vor keinem Gericht (Moorwasser).
+    const gone = s.verhoer.forgotten.has(l.id);
+    exhibits.push({ what: gone ? `${l.text} (${byId.get(l.from)!.name} weiß davon nichts mehr.)` : l.text, weight: w, counted: !materialOnly && !gone });
   }
-  for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId && seenElsewhere(x))) exhibits.push({ what: `Dagegen: ${byId.get(l.from)!.name} hat ${accused.name} zur Tatzeit woanders gesehen.`, weight: -3, counted: true });
+  for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId && seenElsewhere(x) && !s.verhoer.forgotten.has(x.id))) exhibits.push({ what: `Dagegen: ${byId.get(l.from)!.name} hat ${accused.name} zur Tatzeit woanders gesehen.`, weight: -3, counted: true });
   if (s.seenPayments > 0) exhibits.push({ what: `Dagegen: Im Dorf erzählt man, der Ermittler kauft Aussagen (${s.seenPayments}× gesehen).`, weight: -s.seenPayments, counted: true });
   if (s.verhoer.confessed.has(accusedId)) exhibits.push({ what: `${accused.name} hat gestanden.`, weight: 6, counted: true, decisive: true });
   return exhibits;
@@ -118,7 +120,7 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
 /** Drei Stützen: wer (Spuren), wie (Gelegenheit: ein geplatztes Alibi), und was alles schlägt (Geständnis, Kirchenblut). */
 function weigh(s: InvestigationState, accusedId: string, exhibits: readonly Exhibit[]): { readonly weight: number; readonly opportunity: boolean; readonly decisive: boolean; readonly level: Verdict["level"] } {
   const weight = exhibits.filter((e) => e.counted).reduce((a, e) => a + e.weight, 0);
-  const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi" && !seenElsewhere(l));
+  const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi" && !seenElsewhere(l) && !s.verhoer.forgotten.has(l.id));
   const decisive = exhibits.some((e) => e.counted && e.decisive === true);
   const level = decisive || (weight >= HIGH && opportunity) ? "high" : weight >= HIGH || (opportunity && weight >= MEDIUM - 2) || weight >= MEDIUM + 2 ? "medium" : "low";
   return { weight, opportunity, decisive, level };
@@ -156,7 +158,7 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
       }
     } else if (!right) story.push(`${accused.name} sagt laut: „Ich war es nicht.“ Die Nase bleibt trocken.`);
     // Wer falsch beschuldigt hat und dort als Zeuge aussagt, blutet.
-    for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId && x.kind === "accusation" && !x.true)) {
+    for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId && x.kind === "accusation" && !x.true && !s.verhoer.forgotten.has(x.id))) {
       const w = byId.get(l.from)!;
       story.push(`${w.name} wiederholt die Beschuldigung und blutet. Die Aussage fällt.`);
       const ex = exhibits.findIndex((e) => e.what === l.text);

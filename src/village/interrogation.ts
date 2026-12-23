@@ -2,6 +2,7 @@ import type { Cast } from "./casting.ts";
 import { genusOf, prng, type Genus, type VillageState, type Villager } from "./register.ts";
 import { canGiveIn, closeness, DODGES, opinionOf, react, rephrase, say, victimAlive, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
 import { hourText } from "./clock.ts";
+import { MOOR_EDGE, TAVERN } from "./moor.ts";
 import { confirmOf, contradicts, HOME, nightOf, sawOf, SPOTS, type Night, type Testimony } from "./nacht.ts";
 import { inVoice, investigatorLines, namesTrade, OPEN_TONES, openOutcome, pickLine, pickLine as pickShared, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
@@ -138,6 +139,10 @@ export type InterrogationState = {
   readonly placed: Set<string>;
   /** What witnesses told Brack about other people's night. */
   readonly testimonies: { readonly from: string; readonly about: string; readonly t: Testimony }[];
+  /** People who told Brack that an hour of the night is missing (moor.ts). */
+  readonly gaps: Set<string>;
+  /** Leverage whose source has forgotten saying it: nobody repeats it before a court. */
+  readonly forgotten: Set<number>;
   readonly ctx: ReactionContext;
   readonly rng: () => number;
 };
@@ -256,6 +261,8 @@ export function startInterrogation(village: VillageState, cast: Cast, bank: Bank
     night: nightOf(village, cast),
     placed: new Set(),
     testimonies: [],
+    gaps: new Set(),
+    forgotten: new Set(),
     ctx,
     rng: prng(cast.seed ^ 0x7e57),
   };
@@ -735,6 +742,12 @@ function checkNight(s: InterrogationState, effects: string[]): void {
   }
 }
 
+/** What a witness outside the talks has said about the night (the innkeeper about a lost hour). */
+export function hearNight(s: InterrogationState, told: readonly { readonly from: string; readonly about: string; readonly t: Testimony }[], effects: string[]): void {
+  for (const x of told) if (!s.testimonies.some((y) => y.from === x.from && y.about === x.about && y.t.kind === x.t.kind)) s.testimonies.push(x);
+  checkNight(s, effects);
+}
+
 /** A place of the night as one says it: „in der Taverne“, „bei Ada Yeo“. */
 function placeText(s: InterrogationState, place: string): string {
   return place.startsWith("with:") ? `bei ${person(s, place.slice(5)).name}` : place;
@@ -808,11 +821,20 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
     const closing = spend(s, who, COST.ask, effects);
     return { action, who, text: said, effects, ...(named.length > 0 ? { named } : {}), ...(closing !== null ? { closing } : {}) };
   };
+  const gap = () => {
+    s.asked.add(`${key}|fertig`);
+    s.gaps.add(who);
+    effects.push(`${v.name} fehlt eine Stunde der Nacht. Im Dorf heißt es: Wer bei Winifred Gall Gin trinkt, vergisst, was er ihr erzählt hat. Sie vergisst es nicht.`);
+  };
   const finished = s.asked.has(`${key}|fertig`);
   if (finished) return done(line(l.schonGesagt), false);
   const lead = again ? `${line(l.nachgeben)} ` : "";
   const feeling = s.reactions.get(who)!.feeling;
 
+  if (about === undefined && s.night.lost.has(who)) {
+    gap();
+    return done(line(l.luecke), true);
+  }
   if (about === undefined) {
     const seen = sawOf(s.night, who).filter((x) => !s.slain.has(x.who));
     // Wer lügt, bleibt vage; wer sich nur nicht traut, klingt beim ersten Mal manchmal genauso. Erst das Nachhaken trennt die beiden.
@@ -831,7 +853,7 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
     if (there.length > 0) {
       for (const x of there) tell(x.who, x.t);
       place = true;
-      parts.push(stay.claim.startsWith("with:") ? line(l.beiIhm, { id: there[0]!.who }) : there[0]!.t.kind === "there" && there[0]!.t.place === `with:${who}` ? line(l.beiMir, { ids: there.map((x) => x.who) }) : line(l.dort, { ids: there.map((x) => x.who) }));
+      parts.push(stay.claim.startsWith("with:") ? line(l.beiIhm, { id: there[0]!.who }) : there[0]!.t.kind === "there" && there[0]!.t.place === `with:${who}` ? line(l.beiMir, { ids: there.map((x) => x.who) }) : line(stay.claim === MOOR_EDGE && rng() < 0.6 ? l.dortMoor : l.dort, { ids: there.map((x) => x.who) }));
     }
     if (outside !== undefined && outside.t.kind === "outside") {
       tell(outside.who, outside.t);
@@ -846,6 +868,11 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
 
   const claim = s.night.stays.get(about)!.claim;
   const t = confirmOf(s.night, who, about);
+  // Wem die Stunde fehlt, der kann keinen bestätigen, der auch dort gewesen sein will.
+  if (s.night.lost.has(who) && (t !== null || claim === TAVERN)) {
+    gap();
+    return done(line(l.lueckePruefen, { id: about }), true);
+  }
   const against = t === null ? null : contradicts(claim, t);
   // Gegen jemanden, der einem nahesteht, sagt man nicht gleich aus.
   if (against === true && !again && !stay.lies && closeness(v, person(s, about)) >= 3) {
@@ -1012,7 +1039,7 @@ function namesSomeone(s: InterrogationState, who: string, text: string): boolean
 /** Whoever accuses someone they met outside that night says so: the accusation comes with an observation one can check. */
 function nightReason(s: InterrogationState, who: string, a: Answer, effects: string[]): Answer | undefined {
   const target = a.about?.suspect;
-  if (a.occasion !== "suspicion" || a.stance !== "truth" || target === undefined || a.facts === undefined) return undefined;
+  if (a.occasion !== "suspicion" || a.stance !== "truth" || target === undefined || a.facts === undefined || s.night.lost.has(who)) return undefined;
   const seen = sawOf(s.night, who).find((x) => x.who === target && x.t.kind === "outside")?.t;
   if (seen === undefined || seen.kind !== "outside") return undefined;
   const f = person(s, target).sex === "f";
@@ -1023,6 +1050,18 @@ function nightReason(s: InterrogationState, who: string, a: Answer, effects: str
   if (!s.testimonies.some((x) => x.from === who && x.about === target && x.t.kind === "outside")) s.testimonies.push({ from: who, about: target, t: seen });
   checkNight(s, effects);
   return { ...a, text: `${toFact(a.text, [a.facts.Verdaechtiger])} ${inVoice(line, v, s.ctx.investigatorSurname ?? "Brack", false)}` };
+}
+
+/** Trades a colour line names as the one who saw the speaker („Der Müller hat mich gesehen, glaub ich.“). */
+const VOUCHERS: readonly (readonly [RegExp, RegExp])[] = [[/\bMüller\b/, /^Müller$/], [/\bPfarrer\b/, /^Pfarrer$/], [/\bWirtin\b/, /^Wirtin\b/]];
+
+/** Whoever is named as a witness must be there to be asked: not dead or gone, not the victim, and not the speaker. */
+export function canVouch(s: InterrogationState, who: string, line: string): boolean {
+  return VOUCHERS.every(([word, trade]) => {
+    if (!word.test(line)) return true;
+    const v = s.village.villagers.find((x) => trade.test(x.trade));
+    return v !== undefined && v.id !== who && (v.status === "alive" || v.status === "cursed") && !s.slain.has(v.id) && !s.cast.participants.some((p) => p.id === v.id && p.role === "victim");
+  });
 }
 
 function withColour(s: InterrogationState, who: string, a: Answer): Answer {
@@ -1040,7 +1079,7 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
     const ort = a.facts.Ort ?? "";
     colour = ort.startsWith("bei ") ? "bei" : ort;
     name = ort.startsWith("bei ") ? ort.slice(4) : "";
-    pool = farbe.ort[colour];
+    pool = farbe.ort[colour]?.filter((x) => canVouch(s, who, x));
     // „Allein, falls du das als Nächstes fragst.“ sagt keiner, der Besuch hatte oder dem jemand einen Besuch nachsagt.
     if ([...s.night.stays.values()].some((x) => x.claim === `with:${who}`)) pool = pool?.filter((x) => !/^Allein\b/.test(x));
   } else if (a.occasion === "suspicion" && a.about?.suspect !== undefined) {

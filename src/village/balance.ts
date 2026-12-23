@@ -1,7 +1,7 @@
 import type { Cast } from "./casting.ts";
 import { at, phaseOf, START } from "./clock.ts";
 import { inWindow, placeCost, type CaseEvidence, type PlaceId, type Trace } from "./evidence.ts";
-import { allTraces, explainedBy, ofAge, placeOpen, startInvestigation, step, type Action, type InvestigationState } from "./investigation.ts";
+import { allTraces, explainedBy, hourClosed, ofAge, placeOpen, startInvestigation, step, type Action, type InvestigationState } from "./investigation.ts";
 import { witnessTargets } from "./interrogation.ts";
 import { HOME } from "./nacht.ts";
 import type { VillageState } from "./register.ts";
@@ -154,6 +154,12 @@ export function playBot(village: VillageState, cast: Cast, bank: Bank, opts: Bot
     if (w !== undefined) {
       sawAsked.set(w, (sawAsked.get(w) ?? 0) + 1);
       doo({ kind: "witness", who: w });
+      continue;
+    }
+    // 1d. Fehlt einem Gast der Taverne die Stunde, kauft er sie bei der Wirtin.
+    const gap = opts.night === true ? [...s.verhoer.gaps].find((id) => hourClosed(s, id) === null) : undefined;
+    if (gap !== undefined) {
+      doo({ kind: "hour", who: gap });
       continue;
     }
     // 2. Gefundene, ungedeutete Spuren deuten lassen; ist der Deuter selbst verdächtig, eine zweite Meinung.

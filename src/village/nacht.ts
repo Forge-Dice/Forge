@@ -1,5 +1,6 @@
 import type { Cast } from "./casting.ts";
 import { crimeHour } from "./clock.ts";
+import { lostHours, TAVERN } from "./moor.ts";
 import { closeness } from "./reaction.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 
@@ -49,6 +50,8 @@ export type Night = {
   readonly lights: ReadonlyMap<string, readonly string[]>;
   /** People of the case living under the same roof: at home, they know who else was. */
   readonly housemates: ReadonlyMap<string, readonly string[]>;
+  /** Who drank the watered gin in the tavern and lacks the hour of the crime, or says so (moor.ts). What they saw, they told the innkeeper. */
+  readonly lost: ReadonlySet<string>;
 };
 
 /** How often someone who only guards an own secret lies about the night. */
@@ -219,7 +222,13 @@ function buildNight(village: VillageState, cast: Cast): Night {
     const mates = people.filter((x) => x.id !== p.id && houseOf(get(x.id)) === houseOf(get(p.id))).map((x) => x.id as string);
     if (mates.length > 0) housemates.set(p.id, mates);
   }
-  return { hour, stays, met, shields, lights, housemates };
+  const night: Night = { hour, stays, met, shields, lights, housemates, lost: new Set() };
+  // Die verlorene Stunde: Gäste, die sich an die Nacht nicht mehr erinnern, und Lügner, denen das gelegen kommt.
+  // Wer einen Zeugen nennt oder selbst etwas zu erzählen hat (auch Erfundenes), schützt keine Lücke vor.
+  const claimants = [...stays].filter(([, x]) => x.claim === TAVERN);
+  const guests = claimants.filter(([, x]) => !x.lies && x.witness === undefined).map(([id]) => id);
+  const pretenders = claimants.filter(([id, x]) => x.lies && sawOf(night, id).length === 0).map(([id]) => id);
+  return { ...night, lost: lostHours(village, cast, guests, pretenders) };
 }
 
 /** What a witness says about another person's night. */
