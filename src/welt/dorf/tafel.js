@@ -109,6 +109,11 @@ export class Tafel {
     if (d.start) return this.welt.starte(d.start);
     if (d.tat) {
       if ('sicher' in d && !k.classList.contains('scharf')) {
+        // Nur ein Knopf ist scharf: sonst trifft das zweite Tippen den falschen.
+        for (const x of k.getRootNode().querySelectorAll('.scharf')) {
+          x.classList.remove('scharf');
+          x.textContent = x.textContent.replace('Sicher? ', '');
+        }
         k.classList.add('scharf');
         k.textContent = `Sicher? ${k.textContent}`;
         return undefined;
@@ -193,7 +198,7 @@ export class Tafel {
   anklage(s, id) {
     const a = accuseView(s, id);
     if (tooYoung(s, id)) return absatz('klein', TOO_YOUNG);
-    return a ? klapp('Anklagen', `<p class="klein">Gericht: ${esc(a.name)}. ${esc(a.counts)}</p><p class="klein"><b>${esc(a.proof)}</b></p>${reihe(a.offers, { sicher: true })}`) : '';
+    return a ? klapp('Anklagen', `<p class="klein">Gericht: ${esc(a.name)}. ${esc(a.counts)}</p><p class="klein"><b>${esc(a.proof)}</b></p>${a.church ? absatz('klein', esc(a.church)) : ''}${reihe(a.offers, { sicher: true })}`) : '';
   }
 
   // --- Suchorte, Spuren, Markt ------------------------------------------------------
@@ -336,7 +341,7 @@ export class Tafel {
   blattNacht(s) {
     const zeilen = nightRows(s);
     if (!zeilen.length) return '<p>Noch nichts. Frag die Leute, wo sie waren und wen sie gesehen haben. Dann kannst du bei anderen nachprüfen, ob es stimmt.</p>';
-    return `${zeilen.map((r) => `<section class="mensch"><b>${esc(r.name)}</b><p>${r.claim ? esc(r.claim) : '<span class="klein">hat selbst noch nichts gesagt</span>'}</p>${r.backed.length ? absatz('klein', `✓ Bestätigt von ${esc(r.backed.join(', '))}`) : ''}${r.against.map((x) => absatz('klein warn', `${esc(x.name)}: ${esc(x.text)}`)).join('')}${s.dead.has(r.id) ? '' : `<div class="kundig"><span class="klein">Gerade: ${esc(this.welt.wo(r.id))}</span>${wegweiser(`person:${r.id}`)}</div>`}</section>`).join('')}<p class="klein">Wer lügt, hat nicht unbedingt die Tat zu verbergen. Und auch eine Bestätigung kann gelogen sein.</p>`;
+    return `${zeilen.map((r) => `<section class="mensch"><b>${esc(r.name)}</b><p>${r.claim ? esc(r.claim) : '<span class="klein">hat selbst noch nichts gesagt</span>'}</p>${r.backed.length ? absatz('klein', `✓ Bestätigt von ${esc(r.backed.join(', '))}`) : ''}${r.against.map((x) => absatz('klein warn', `${esc(x.name)}: ${esc(x.text)}`)).join('')}${r.cleared ? absatz('klein', esc(r.cleared)) : ''}${s.dead.has(r.id) ? '' : `<div class="kundig"><span class="klein">Gerade: ${esc(this.welt.wo(r.id))}</span>${wegweiser(`person:${r.id}`)}</div>`}</section>`).join('')}<p class="klein">Wer lügt, hat nicht unbedingt die Tat zu verbergen. Und auch eine Bestätigung kann gelogen sein.</p>`;
   }
 
   blattDruck(s) {

@@ -1,8 +1,7 @@
 import { closeness } from "./reaction.ts";
 import type { Villager } from "./register.ts";
 import { explainedBy, type InvestigationState } from "./investigation.ts";
-import type { Leverage } from "./interrogation.ts";
-import { HOME } from "./nacht.ts";
+import { seenElsewhere, type Leverage } from "./interrogation.ts";
 import { inWindow } from "./evidence.ts";
 
 // Anklage und Urteil (concept „Anklage und Urteil“). Where and before whom an accusation is heard
@@ -77,7 +76,7 @@ function mood(s: InvestigationState, accused: Villager): number {
 }
 
 /** Wer zur Tatzeit woanders unter Leuten war, hat zwar gelogen, aber die Tat nicht begangen: der Zeuge spricht für ihn. */
-const seenElsewhere = (l: Leverage) => l.night?.t.kind === "there" && l.night.t.place !== HOME && !l.night.t.place.startsWith("with:");
+const clears = (l: Leverage) => l.night !== undefined && seenElsewhere(l.night.t);
 
 /** Everything the investigator can lay before this court about one person, for and against. */
 function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Exhibit[] {
@@ -111,7 +110,7 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
     const gone = s.verhoer.forgotten.has(l.id);
     exhibits.push({ what: gone ? `${l.text} (${byId.get(l.from)!.name} weiß davon nichts mehr.)` : l.text, weight: w, counted: !materialOnly && !gone });
   }
-  for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId && seenElsewhere(x) && !s.verhoer.forgotten.has(x.id))) exhibits.push({ what: `Dagegen: ${byId.get(l.from)!.name} hat ${accused.name} zur Tatzeit woanders gesehen.`, weight: -3, counted: true });
+  for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId && clears(x) && !s.verhoer.forgotten.has(x.id))) exhibits.push({ what: `Dagegen: ${byId.get(l.from)!.name} hat ${accused.name} zur Tatzeit woanders gesehen.`, weight: -3, counted: true });
   if (s.seenPayments > 0) exhibits.push({ what: `Dagegen: Im Dorf erzählt man, der Ermittler kauft Aussagen (${s.seenPayments}× gesehen).`, weight: -s.seenPayments, counted: true });
   if (s.verhoer.confessed.has(accusedId)) exhibits.push({ what: `${accused.name} hat gestanden.`, weight: 6, counted: true, decisive: true });
   return exhibits;
@@ -120,7 +119,7 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
 /** Drei Stützen: wer (Spuren), wie (Gelegenheit: ein geplatztes Alibi), und was alles schlägt (Geständnis, Kirchenblut). */
 function weigh(s: InvestigationState, accusedId: string, exhibits: readonly Exhibit[]): { readonly weight: number; readonly opportunity: boolean; readonly decisive: boolean; readonly level: Verdict["level"] } {
   const weight = exhibits.filter((e) => e.counted).reduce((a, e) => a + e.weight, 0);
-  const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi" && !seenElsewhere(l) && !s.verhoer.forgotten.has(l.id));
+  const opportunity = s.verhoer.leverage.some((l) => l.against === accusedId && l.kind === "alibi" && !clears(l) && !s.verhoer.forgotten.has(l.id));
   const decisive = exhibits.some((e) => e.counted && e.decisive === true);
   const level = decisive || (weight >= HIGH && opportunity) ? "high" : weight >= HIGH || (opportunity && weight >= MEDIUM - 2) || weight >= MEDIUM + 2 ? "medium" : "low";
   return { weight, opportunity, decisive, level };
@@ -132,7 +131,7 @@ export function caseAgainst(s: InvestigationState, accusedId: string, church: bo
   const w = weigh(s, accusedId, exhibitsFor(s, accused, church ? "kirche" : courtOf(accused)));
   if (w.level === "high") return { level: w.level, text: "Deine Beweise: stark." };
   if (w.level === "medium" && !church && courtOf(accused) === "kreisrichter") return { level: w.level, text: "Deine Beweise: genug für den Kreisrichter." };
-  const fehlt = [w.weight >= HIGH ? "" : "Spuren, die auf wenige Leute passen", w.opportunity ? "" : "ein geplatztes Alibi"].filter((x) => x !== "").join(" und ");
+  const fehlt = [w.weight >= HIGH ? "" : "Spuren, die auf wenige Leute passen", w.opportunity ? "" : "ein geplatztes Alibi oder ein Geständnis"].filter((x) => x !== "").join(" und ");
   return { level: w.level, text: `Deine Beweise: ${w.level === "medium" ? "brauchbar, aber nicht sicher" : "dünn"}. Es ${w.weight < HIGH ? "fehlen" : "fehlt"} noch ${fehlt}.` };
 }
 

@@ -1,6 +1,6 @@
 import type { Cast } from "./casting.ts";
 import { at, crimeHour, hourText, START } from "./clock.ts";
-import { meldungOf } from "./meldung.ts";
+import { meldungOf, OPEN_AIR, sceneOf } from "./meldung.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
 import { BODY_READERS, gossip, MORE_KINDS, victimKinds, type Feature, type Variant } from "./spurarten.ts";
 
@@ -382,12 +382,16 @@ function readersOf(village: VillageState, r: Variant["readers"], exclude: Readon
 const PART_HOLES = ["Ding", "Stelle", "Zustand"] as const;
 const holesOf = (frame: string) => [...frame.matchAll(/\{([^{}]+)\}/g)].map((m) => m[1]!);
 
+/** Spots at a crime scene that need a house around them, and what the open air has instead. */
+const INDOORS = /Schwelle|Wand|Mauer|Fenster|Tür|Kehricht|Gasse/;
+const OUTDOORS = ["im nassen Gras", "unter nassem Laub", "in einer flachen Kuhle", "neben einem morschen Pfosten", "zwischen zwei Grasbüscheln"];
+
 /**
  * One wording of a trace. With parts in spuren.json for this feature and place, the text is built
  * from a thing, a spot, a state and a frame, and the reading from the trace's readings: practically
  * never the same twice. Without parts, the built-in text. Own random stream per trace and seed.
  */
-function wordingOf(village: VillageState, feature: string, v: Variant, seed: number): { text: string; reading: string } {
+function wordingOf(village: VillageState, feature: string, v: Variant, seed: number, openAir = false): { text: string; reading: string } {
   const parts = village.traceParts;
   const slot = parts.spuren.find((t) => t.feature === feature && t.place === v.place);
   if (slot === undefined || slot.dinge.length === 0) return v;
@@ -395,7 +399,9 @@ function wordingOf(village: VillageState, feature: string, v: Variant, seed: num
   for (const c of `${feature}|${v.place}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   const rng = prng(h >>> 0);
   const pick = <T,>(xs: readonly T[]): T => xs[Math.floor(rng() * xs.length)]!;
-  const stellen = parts.stellen[v.place] ?? [];
+  // Zwischen Grabsteinen gibt es kein Fensterbrett.
+  const all = parts.stellen[v.place] ?? [];
+  const stellen = openAir && v.place === "tatort" && all.length > 0 ? [...all.filter((x) => !INDOORS.test(x)), ...OUTDOORS] : all;
   const zustaende = parts.zustaende[v.kind] ?? [];
   const frames = (parts.rahmen[v.kind] ?? []).filter((f) => holesOf(f).every((x) => x === "Ding" || (x === "Stelle" && stellen.length > 0) || (x === "Zustand" && zustaende.length > 0)));
   const reading = slot.deutungen.length > 0 ? pick(slot.deutungen) : v.reading;
@@ -541,6 +547,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
     if (!cross.every((x) => culprits.includes(x))) problems.push(`Die Spuren grenzen den Täter nicht ein: übrig bleiben ${cross.map((x) => get(x).name).join(", ")}.`);
   } else problems.push("Der Täter hat kein Merkmal, das er mit einem anderen Beteiligten teilt.");
 
+  const openAir = cast.crime === "murder" && OPEN_AIR.has(sceneOf(cast, get));
   const traces: Trace[] = [];
   // Which built-in variants are laid already: the text may be composed from parts, so compare variants, not texts.
   const laid = new Set<Variant>();
@@ -553,7 +560,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       // Niemand im Dorf kann es deuten: dann spricht die Spur für sich.
     }
     // Dieselbe Spur in anderen Worten (spuren.json): eigener Zufall, damit der Rest des Falls gleich bleibt.
-    const wording = wordingOf(village, f.id, v, cast.seed);
+    const wording = wordingOf(village, f.id, v, cast.seed, openAir);
     traces.push({
       id: `s${traces.length + 1}`,
       kind: v.kind,

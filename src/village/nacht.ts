@@ -1,5 +1,6 @@
 import type { Cast } from "./casting.ts";
 import { crimeHour } from "./clock.ts";
+import { sceneOf } from "./meldung.ts";
 import { lostHours, TAVERN } from "./moor.ts";
 import { closeness } from "./reaction.ts";
 import { prng, type VillageState, type Villager } from "./register.ts";
@@ -103,8 +104,11 @@ function buildNight(village: VillageState, cast: Cast): Night {
   // Zwei oder drei Orte, an denen in dieser Nacht jemand war.
   const spots: string[] = [];
   const wanted = people.length >= 9 ? 3 : 2;
+  // Wo gemordet wurde, saß in derselben Stunde keiner und hat nichts gemerkt.
+  const scene = cast.crime === "murder" ? sceneOf(cast, get) : "";
+  const taken = /Friedhof/.test(scene) ? "auf dem Friedhof" : /Kirch/.test(scene) ? "in der Kirche" : undefined;
   while (spots.length < wanted) {
-    const free = SPOTS.filter((x) => !spots.includes(x));
+    const free = SPOTS.filter((x) => x !== taken && !spots.includes(x));
     let r = rng() * free.reduce((a, x) => a + SPOT_WEIGHT[x], 0);
     spots.push(free.find((x) => (r -= SPOT_WEIGHT[x]) < 0) ?? free[0]!);
   }
