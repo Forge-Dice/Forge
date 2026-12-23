@@ -12,7 +12,7 @@ import { fallAufKarte, marktOrt } from './dorf/faelle.js';
 import { gruesse, ladeBank } from './dorf/gespraech.js';
 import { sitzung, standAusLink } from './dorf/sitzung.js';
 import { letzterRun, merkeBerichte, merkeRun, neuerRun } from './dorf/speicher.js';
-import { Tafel, esc } from './dorf/tafel.js';
+import { Tafel, begruendung, esc } from './dorf/tafel.js';
 
 const params = new URLSearchParams(location.search);
 const village = parseVillage(hagsendInput);
@@ -75,7 +75,7 @@ function sichern() {
 }
 
 /** Ist die alte Akte zu Ende, liegt wieder der laufende Fall auf der Karte: das Urteil bleibt trotzdem lesbar. */
-const altesUrteil = (alt) => `<h2>${esc(run.altTitel)}</h2><p>${esc(alt.ended.text)}</p><ul>${alt.log.at(-1).effects.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="klein">Vor dir liegt wieder der laufende Fall: ${esc(run.titel)}.</p>`;
+const altesUrteil = (alt) => `<h2>${esc(run.altTitel)}</h2><p>${esc(alt.ended.text)}</p>${begruendung(alt)}<ul>${alt.log.at(-1).effects.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="klein">Vor dir liegt wieder der laufende Fall: ${esc(run.titel)}.</p>`;
 
 const tafel = new Tafel($('tafel'), {
   sitzung: () => run,

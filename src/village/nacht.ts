@@ -139,8 +139,9 @@ function buildNight(village: VillageState, cast: Cast): Night {
   for (const id of [...culprits.filter((x) => x !== lead), ...liars]) {
     const p = people.find((x) => x.id === id)!;
     const covered = culprits.find((c) => c !== id && closeness(get(id), get(c)) > 0);
+    // Unter einem Dach heißt das „zu Hause“, nicht „bei ihr“.
     // Wer den Täter deckt, will bei ihm gewesen sein. Mal passt das zu dessen Aussage, mal haben sie sich nicht abgesprochen.
-    if (covered !== undefined && (p.role === "culprit" || p.lie?.motive === "cover")) claims.set(id, { claim: `with:${covered}`, witness: covered });
+    if (covered !== undefined && (p.role === "culprit" || p.lie?.motive === "cover")) claims.set(id, houseOf(get(id)) === houseOf(get(covered)) ? { claim: HOME } : { claim: `with:${covered}`, witness: covered });
     else claims.set(id, falseClaim(id));
   }
 

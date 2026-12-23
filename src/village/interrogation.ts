@@ -723,6 +723,16 @@ function checkNight(s: InterrogationState, effects: string[]): void {
       : `${v.name} will ${claim} gewesen sein, aber ${w} war dort und hat ${him} nicht gesehen.`;
     addLeverage(s, { against: x.about, from: x.from, kind: "alibi", text, true: stay.lies, night: { claim: stay.claim, t: x.t } }, effects);
   }
+  // „Reynard war bei mir.“ – und eine Dritte hat Reynard in der Taverne gesehen: Damit ist auch die Geschichte des Gastgebers geplatzt.
+  for (const x of s.testimonies) {
+    const roof = x.t.kind === "there" && x.t.place === HOME && (s.night.housemates.get(x.from) ?? []).includes(x.about);
+    if (x.t.kind !== "there" || (x.t.place !== `with:${x.from}` && !roof) || !s.placed.has(x.from)) continue;
+    const seen = s.testimonies.find((y) => y.about === x.about && y.from !== x.from && y.t.kind === "there" && (SPOTS as readonly string[]).includes(y.t.place));
+    if (seen === undefined || seen.t.kind !== "there") continue;
+    const host = person(s, x.from);
+    const guest = person(s, x.about);
+    addLeverage(s, { against: x.from, from: seen.from, kind: "alibi", text: `${host.name} sagt, ${guest.name} war ${roof ? "zu Hause" : `bei ${host.sex === "f" ? "ihr" : "ihm"}`}, aber ${person(s, seen.from).name} hat ${guest.sex === "f" ? "sie" : "ihn"} ${seen.t.place} gesehen.`, true: s.night.stays.get(x.from)?.lies === true }, effects);
+  }
 }
 
 /** A place of the night as one says it: „in der Taverne“, „bei Ada Yeo“. */

@@ -3,6 +3,7 @@ import type { Villager } from "./register.ts";
 import { explainedBy, type InvestigationState } from "./investigation.ts";
 import type { Leverage } from "./interrogation.ts";
 import { HOME } from "./nacht.ts";
+import { inWindow } from "./evidence.ts";
 
 // Anklage und Urteil (concept „Anklage und Urteil“). Where and before whom an accusation is heard
 // depends on the accused: every faction has its own court. The verdict follows evidence weight and
@@ -56,6 +57,7 @@ export const weigher = (s: InvestigationState, accusedId: string) => presiding(s
 /** Name and rules of a court as they stand in this case. */
 export function courtInfo(s: InvestigationState, court: Court, accusedId: string): { readonly name: string; readonly counts: string } {
   if (court === "kirche" && presiding(s, "Pfarrer", accusedId) === undefined) return { ...COURT_DE.kirche, name: "Dorfversammlung in der Kirche, diesmal ohne den Pfarrer am Pult" };
+  if (court === "kreisrichter" && s.reopened !== null) return { ...COURT_DE.kreisrichter, counts: "Nur Sachspuren und Schriftstücke, kein Gerede. Die Akte geht mit der Postkutsche: Du musst nicht darauf warten (1 Std.)." };
   if (court !== "waage" || weigher(s, accusedId) !== undefined) return COURT_DE[court];
   return { name: "Die Waage in der Mühle: Ohne Hamish Crowle wiegen die Müllerknechte", counts: "Schriftstücke, Schulden, Geld. Geschont wird diesmal keiner." };
 }
@@ -88,6 +90,8 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
     const t = [...s.evidence.traces, ...s.forged].find((x) => x.id === id)!;
     // Was ein aufgeflogenes Geheimnis erklärt, gehört nicht zur Tat: Es belastet keinen und entlastet keinen.
     if (explainedBy(s, t) !== null) continue;
+    // Eine Spur aus einer anderen Stunde der Nacht ebenso wenig (die Deutung sagt, von wann sie ist; eine gelogene sagt es falsch).
+    if (!r.lied && t.hour != null && s.evidence.report.hour !== undefined && !inWindow(s.evidence.report.hour, t.hour)) continue;
     // Eine zweite Meinung zählt mit: Verschweigt der erste Fachmann den Angeklagten, reicht einer, der ihn nennt.
     const naming = r.reader === "" ? (t.pointsTo.includes(accusedId) ? t.pointsTo : undefined) : [r, ...(s.secondOpinions.get(id) ?? [])].find((x) => x.names.includes(accusedId))?.names;
     if (naming === undefined) {
