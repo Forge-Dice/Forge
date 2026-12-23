@@ -15,11 +15,11 @@ import type { Bank } from "./voice/blocks.ts";
 const CRIME = { murder: "Mord", theft: "Diebstahl", curse: "Fluch", disappearance: "Verschwinden", heartpiece: "Herzstück" } as const;
 const HARM = { killed: "getötet", stolen: "gestohlen", desecrated: "geschändet" } as const;
 
-/** One line on what happened in a case: "Mord an …" or "… von … gestohlen". */
+/** One line on what happened in a case: „Mord an …“ or „Schemel gestohlen (Nora Nettleby)“: with „von“ the owner would read as the thief. */
 export function caseTitle(village: VillageState, cast: Cast): string {
   const name = (id: string) => village.villagers.find((v) => v.id === id)?.name ?? id;
   const victims = cast.participants.filter((p) => p.role === "victim").map((p) => name(p.id));
-  return cast.target === null ? `${CRIME[cast.crime]} ${{ murder: "an", theft: "bei", curse: "über", disappearance: "von", heartpiece: "von" }[cast.crime]} ${victims.join(" und ")}` : `${cast.target.heartpiece.name} von ${name(cast.target.owner)} ${HARM[cast.target.harm]}`;
+  return cast.target === null ? `${CRIME[cast.crime]} ${{ murder: "an", theft: "bei", curse: "über", disappearance: "von", heartpiece: "von" }[cast.crime]} ${victims.join(" und ")}` : `${cast.target.heartpiece.name.charAt(0).toUpperCase()}${cast.target.heartpiece.name.slice(1)} ${HARM[cast.target.harm]} (bei ${name(cast.target.owner)})`;
 }
 
 export type PlayedCase = {

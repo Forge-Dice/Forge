@@ -462,7 +462,7 @@ function applyCarry(s: InvestigationState, c: Carry): void {
   // Ruf bei den Lagern: jeder Verlust kostet jeden Beteiligten Geduld. Erst jetzt, mit allem, was die Rächer erzählt haben.
   if (c.mended === true) s.carried.push(s.standing < 0 ? "Dein letztes Urteil hat gestimmt, und das spricht sich herum. Dein Ruf erholt sich ein Stück." : "Dein letztes Urteil hat gestimmt, und das spricht sich herum. Dein Ruf ist wieder sauber.");
   if (s.standing < 0) {
-    for (const [id, p] of s.verhoer.patience) s.verhoer.patience.set(id, Math.max(1, p + s.standing));
+    for (const [id, p] of s.verhoer.patience) s.verhoer.patience.set(id, Math.max(Math.min(p, LEAST_PATIENCE), p + s.standing));
     s.carried.push(`Dein Ruf ist angeschlagen (${s.standing}): alle haben weniger Geduld mit dir.`);
   }
   for (const id of new Set([...c.grudges, ...striking])) {
@@ -486,6 +486,9 @@ function applyCarry(s: InvestigationState, c: Carry): void {
 
 /** One or two cases, fixed per case and person. */
 const delay = (s: InvestigationState, id: string) => (prng(s.cast.seed ^ [...id].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619), 2166136261))() < 0.6 ? 1 : 2);
+
+/** However bad the reputation: this many questions everyone still puts up with, or a run with three acquittals is lost before its last case. */
+const LEAST_PATIENCE = 3;
 
 /** Why this case costs standing with everyone; undefined when it does not. */
 function slipOf(s: InvestigationState): string | undefined {
@@ -943,6 +946,12 @@ export function searchMinutes(s: InvestigationState, p: Place): number {
   return s.wounded ? Math.round(m * 1.5) : m;
 }
 
+/** Searched, and nothing is left that could still be found there: searching again would only cost time. */
+export function searchedOut(s: InvestigationState, placeId: PlaceId): boolean {
+  const been = s.log.some((e) => e.action.kind === "search" && e.action.place === placeId && !e.text.startsWith("("));
+  return been && fragmentHere(s, placeId) === null && !allTraces(s).some((t) => t.place === placeId && !s.found.has(t.id) && !s.destroyed.has(t.id) && (t.decaysAt === null || s.t < t.decaysAt));
+}
+
 function search(s: InvestigationState, placeId: PlaceId, effects: string[]): string {
   const p = s.evidence.places.find((x) => x.id === placeId);
   if (p === undefined) return "(diesen Ort gibt es in diesem Fall nicht)";
@@ -973,6 +982,7 @@ function search(s: InvestigationState, placeId: PlaceId, effects: string[]): str
   if ((s.path === "schluessel" && lines.length > 0) || (s.path === "echo" && (placeId === "totennacht" || placeId === "leiche"))) digest(s, effects);
   // Hat der Täter hier eine Spur beseitigt, merkt man das: Sonst hält man den Ort für unwichtig.
   const cleared = here.some((t) => s.destroyed.has(t.id));
+  if (cleared && lines.length > 0) effects.push("An einer Stelle ist der Staub frisch verwischt. Da lag noch etwas, und jemand war vor dir hier.");
   const frag = fragmentHere(s, placeId);
   if (frag !== null) {
     s.plotFound.push(s.plot!.caseIndex);

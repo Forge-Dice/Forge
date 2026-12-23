@@ -3,7 +3,7 @@ import { genusOf, prng, type Genus, type VillageState, type Villager } from "./r
 import { canGiveIn, closeness, DODGES, opinionOf, react, rephrase, say, victimAlive, victimOf, type Answer, type Reaction, type ReactionContext } from "./reaction.ts";
 import { hourText } from "./clock.ts";
 import { MOOR_EDGE, TAVERN } from "./moor.ts";
-import { confirmOf, contradicts, HOME, nightOf, sawOf, SPOTS, type Night, type Testimony } from "./nacht.ts";
+import { confirmOf, contradicts, HOME, nightOf, offHour, sawOf, SPOTS, type Night, type Testimony } from "./nacht.ts";
 import { inVoice, investigatorLines, namesTrade, OPEN_TONES, openOutcome, pickLine, pickLine as pickShared, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
 import { nameAs, tidy, unstrange } from "./voice/voice.ts";
@@ -724,7 +724,7 @@ function checkNight(s: InterrogationState, effects: string[]): void {
     const him = v.sex === "f" ? "sie" : "ihn";
     const claim = placeText(s, stay.claim);
     const text =
-      x.t.kind === "outside" ? `${v.name} will ${claim} gewesen sein, aber ${w} hat ${him} gegen ${hourText(x.t.hour)} draußen gesehen.`
+      x.t.kind === "outside" ? `${v.name} will ${claim} gewesen sein, aber ${w} hat ${him} gegen ${hourText(x.t.hour)} draußen gesehen${offHour(s.night, x.t) ? ", wenn auch nicht zur Tatzeit" : ""}.`
       : x.t.kind === "there" ? `${v.name} will ${claim} gewesen sein, aber ${w} hat ${him} ${placeText(s, x.t.place)} gesehen.`
       : stay.claim === `with:${x.from}` ? `${v.name} will bei ${w} gewesen sein, aber ${w} streitet das ab.`
       : `${v.name} will ${claim} gewesen sein, aber ${w} war dort und hat ${him} nicht gesehen.`;
@@ -759,7 +759,7 @@ export function witnessTargets(s: InterrogationState, who: string): string[] {
 }
 
 /** One line of the board „Wer war wo?“: what someone claims, and who backs or breaks it. */
-export type NightNote = { readonly who: string; readonly claim: string; readonly fits: readonly string[]; /** Saw light in the house: fits „zu Hause“, proves nothing. */ readonly lit: readonly string[]; readonly against: readonly { readonly from: string; readonly text: string; /** Seen at a place among people: a lie, but not at the scene. */ readonly elsewhere: boolean }[] };
+export type NightNote = { readonly who: string; readonly claim: string; readonly fits: readonly string[]; /** Saw light in the house: fits „zu Hause“, proves nothing. */ readonly lit: readonly string[]; readonly against: readonly { readonly from: string; readonly text: string; /** Seen at a place among people: a lie, but not at the scene. */ readonly elsewhere: boolean; /** Really breaks the claim: met on the way to the cemetery, or hours before, does not. */ readonly breaks: boolean }[] };
 
 /** Seen in company at another place in the hour of the crime: whoever that is lied, but did not do it. */
 export const seenElsewhere = (t: Testimony): boolean => t.kind === "there" && t.place !== HOME && !t.place.startsWith("with:");
@@ -770,13 +770,13 @@ export function nightBoard(s: InterrogationState): NightNote[] {
   return ids.map((id) => {
     const claim = s.placed.has(id) ? s.night.stays.get(id)!.claim : undefined;
     const mine = s.testimonies.filter((x) => x.about === id);
-    const say = (t: Testimony) => (t.kind === "outside" ? `gegen ${hourText(t.hour)} draußen gesehen` : t.kind === "there" ? `${placeText(s, t.place)} gesehen` : "dort nicht gesehen");
+    const say = (t: Testimony) => (t.kind === "outside" ? `gegen ${hourText(t.hour)} draußen gesehen${offHour(s.night, t) ? " (nicht zur Tatzeit)" : ""}` : t.kind === "there" ? `${placeText(s, t.place)} gesehen` : "dort nicht gesehen");
     return {
       who: id,
       claim: claim === undefined ? "" : placeText(s, claim),
       fits: claim === undefined ? [] : mine.filter((x) => contradicts(claim, x.t) === false && x.t.kind !== "light").map((x) => x.from),
       lit: mine.filter((x) => x.t.kind === "light").map((x) => x.from),
-      against: mine.filter((x) => x.t.kind !== "light" && (claim === undefined || contradicts(claim, x.t) !== false)).map((x) => ({ from: x.from, text: say(x.t), elsewhere: seenElsewhere(x.t) })),
+      against: mine.filter((x) => x.t.kind !== "light" && (claim === undefined || contradicts(claim, x.t) !== false)).map((x) => ({ from: x.from, text: say(x.t), elsewhere: seenElsewhere(x.t), breaks: claim !== undefined && contradicts(claim, x.t) === true && !offHour(s.night, x.t) })),
     };
   });
 }
@@ -829,6 +829,10 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
     s.gaps.add(who);
     effects.push(`${v.name} fehlt eine Stunde der Nacht. Im Dorf heißt es: Wer bei Winifred Gall Gin trinkt, vergisst, was er ihr erzählt hat. Sie vergisst es nicht.`);
   };
+  // Wer eben um drei noch Wolle gekämmt hat, hat um drei nicht geschlafen (Lauf 731904, Nora).
+  const told = s.asked.has(`${who}|whereabouts`) ? (answerOf(s, who, "whereabouts")?.text ?? "") : "";
+  const awake = told !== "" && !/bett|schlaf|schlief|kissen|decke/i.test(told);
+  const athome = (pool: readonly string[]) => (awake ? pool.filter((x) => !/geschlafen/.test(x)) : pool);
   const finished = s.asked.has(`${key}|fertig`);
   if (finished) return done(line(l.schonGesagt), false);
   const lead = again ? `${line(l.nachgeben)} ` : "";
@@ -864,7 +868,9 @@ function witness(s: InterrogationState, who: string, about: string | undefined):
     }
     if (parts.length === 0) {
       place = !vague;
-      parts.push(line(stay.claim === HOME ? l.niemandHeim : place ? l.niemandOrt : l.vage));
+      // „Wir haben noch lange zusammengesessen“ und gleich darauf „Allein, soweit ich gesehen hab“ passt nicht (Lauf 731904, Agatha).
+      if (stay.claim.startsWith("with:")) parts.push(line(l.beiIhm, { id: stay.claim.slice(5) }));
+      else parts.push(line(stay.claim === HOME ? athome(l.niemandHeim) : place ? l.niemandOrt : l.vage));
     }
     return done(`${vague ? "" : lead}${parts.join(" ")}`, place);
   }

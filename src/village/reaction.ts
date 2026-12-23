@@ -349,16 +349,23 @@ export function react(ctx: ReactionContext, participantId: string): Reaction {
     ...(owner !== null && owner.id !== v.id ? { Besitzer: callName(owner) } : {}),
     ...(v.heartpieces[0] !== undefined ? { Herzstueck: v.heartpieces[0].name } : {}),
   };
+  // Wen er selbst in dieser Nacht bei sich hatte oder unter Leuten sah, den verdächtigt er nicht: Miles Prowse sagte
+  // „Polly war bei mir, die ganze Nacht“ und gleich darauf „Ich würd Polly verdächtigen“ (Lauf 731904).
+  const vouched = new Set([...sawOf(night, v.id).filter((x) => x.t.kind === "there").map((x) => x.who), ...[...night.stays].filter(([, x]) => x.claim === `with:${v.id}`).map(([id]) => id)]);
+  const mine = night.stays.get(v.id)?.claim ?? HOME;
+  if (mine.startsWith("with:")) vouched.add(mine.slice(5));
+  const open = others.filter((o) => !vouched.has(o.id));
   // A feud the person can tell in their own words comes first: they name whom they really fight with.
-  const feudFoe = others.find((o) => !culprits.includes(o) && v.feuds.some((f) => f.with === o.id && f.said !== undefined));
-  const enemy = feudFoe ?? others.find((o) => closeness(v, o) <= -3 && !culprits.includes(o)) ?? others.find((o) => closeness(v, o) < 0);
-  const knowsCulpritSecret = culprits.find((c) => c.id !== v.id && c.secrets.some((s) => s.knownBy.includes(v.id)));
+  const feudFoe = open.find((o) => !culprits.includes(o) && v.feuds.some((f) => f.with === o.id && f.said !== undefined));
+  const enemy = feudFoe ?? open.find((o) => closeness(v, o) <= -3 && !culprits.includes(o)) ?? open.find((o) => closeness(v, o) < 0);
+  const knowsCulpritSecret = culprits.find((c) => c.id !== v.id && !vouched.has(c.id) && c.secrets.some((s) => s.knownBy.includes(v.id)));
   // Wer nachts jemanden draußen getroffen hat, verdächtigt oft den, und nicht irgendwen.
   const outside = sawOf(night, v.id).find((x) => x.t.kind === "outside" && x.who !== v.id && others.some((o) => o.id === x.who));
   const metOutside = outside !== undefined && hash(cast.caseId, cast.seed, v.id, "draussen") % 100 < 60 ? byId.get(outside.who) : undefined;
   // Index on the filtered list: with several culprits the old index on all others could miss (Auftrag 06).
   const pickOther = () => {
-    const pool = others.filter((o) => !culprits.includes(o) || !isCulprit);
+    const free = open.filter((o) => !culprits.includes(o) || !isCulprit);
+    const pool = free.length > 0 ? free : others.filter((o) => !culprits.includes(o) || !isCulprit);
     return pool[Math.floor(rng() * pool.length)];
   };
 

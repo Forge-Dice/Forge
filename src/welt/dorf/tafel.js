@@ -5,7 +5,7 @@ import { MOOR_NOTE, moorOffers, waterOffers, accuseView, kindOf, foundTraces, LE
 import { clockText, moonOn, phaseOf } from '../../village/clock.ts';
 import { KIND_DE } from '../../village/evidence.ts';
 import { signsOfRun } from '../../village/finale.ts';
-import { carryOut, decodeInvestigation, DIGEST_AT, encodeInvestigation, exhausted, formulasHere, placeOpen, searchMinutes } from '../../village/investigation.ts';
+import { carryOut, decodeInvestigation, DIGEST_AT, encodeInvestigation, exhausted, formulasHere, placeOpen, searchedOut, searchMinutes } from '../../village/investigation.ts';
 import { PATHS } from '../../village/paths.ts';
 import { FRAGMENTS } from '../../village/plot.ts';
 import { bagName, GIFTS } from '../../village/purse.ts';
@@ -207,6 +207,7 @@ export class Tafel {
     if (s.ended) return '';
     const zu = placeOpen(s, p);
     if (zu !== null) return absatz('klein', `Gerade nicht: ${esc(zu)}`);
+    if (searchedOut(s, p.id)) return absatz('klein', 'Hier hast du alles gesehen.');
     const schon = s.log.some((e) => e.action.kind === 'search' && e.action.place === p.id);
     return `<div class="knoepfe">${tat({ kind: 'search', place: p.id }, `${schon ? 'Nochmal durchsuchen' : 'Durchsuchen'} (${searchMinutes(s, p)} Min.)`)}</div>`;
   }
@@ -341,7 +342,7 @@ export class Tafel {
   blattNacht(s) {
     const zeilen = nightRows(s);
     if (!zeilen.length) return '<p>Noch nichts. Frag die Leute, wo sie waren und wen sie gesehen haben. Dann kannst du bei anderen nachprüfen, ob es stimmt.</p>';
-    return `${zeilen.map((r) => `<section class="mensch"><b>${esc(r.name)}</b><p>${r.claim ? esc(r.claim) : '<span class="klein">hat selbst noch nichts gesagt</span>'}</p>${r.backed.length ? absatz('klein', `✓ Bestätigt von ${esc(r.backed.join(', '))}`) : ''}${r.against.map((x) => absatz('klein warn', `${esc(x.name)}: ${esc(x.text)}`)).join('')}${r.cleared ? absatz('klein', esc(r.cleared)) : ''}${s.dead.has(r.id) ? '' : `<div class="kundig"><span class="klein">Gerade: ${esc(this.welt.wo(r.id))}</span>${wegweiser(`person:${r.id}`)}</div>`}</section>`).join('')}<p class="klein">Wer lügt, hat nicht unbedingt die Tat zu verbergen. Und auch eine Bestätigung kann gelogen sein.</p>`;
+    return `${zeilen.map((r) => `<section class="mensch"><b>${esc(r.name)}</b><p>${r.claim ? esc(r.claim) : '<span class="klein">hat selbst noch nichts gesagt</span>'}</p>${r.backed.length ? absatz('klein', `✓ Bestätigt von ${esc(r.backed.join(', '))}`) : ''}${r.against.map((x) => absatz(x.breaks ? 'klein warn' : 'klein', `${esc(x.name)}: ${esc(x.text)}`)).join('')}${r.cleared ? absatz('klein', esc(r.cleared)) : ''}${s.dead.has(r.id) ? '' : `<div class="kundig"><span class="klein">Gerade: ${esc(this.welt.wo(r.id))}</span>${wegweiser(`person:${r.id}`)}</div>`}</section>`).join('')}<p class="klein">Wer lügt, hat nicht unbedingt die Tat zu verbergen. Und auch eine Bestätigung kann gelogen sein.</p>`;
   }
 
   blattDruck(s) {

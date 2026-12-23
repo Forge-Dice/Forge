@@ -3,7 +3,7 @@ import { KIND_DE, type Trace } from "../village/evidence.ts";
 import { MOOR_NOTE, moorOffers, waterOffers, accuseView, kindOf, ASK_LABEL, foundTraces, LEVERAGE_DE, nightRows, openOffers, payLabel, personView, sectNameOf, sectView, sellOffers, TALK_STATE_DE, talkLines, talkOffers, TOO_YOUNG, tooYoung, traceView, type Offer } from "../village/angebot.ts";
 import { REPLY_DE } from "../village/interrogation.ts";
 import { investigatorLines } from "../village/ermittler.ts";
-import { allTraces, carryOut, DIGEST_AT, exhausted, formulasHere, placeOpen, power, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
+import { allTraces, carryOut, DIGEST_AT, exhausted, formulasHere, placeOpen, power, searchedOut, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
 import { escape, layout } from "./web-page.ts";
 import { courtInfo } from "../village/trial.ts";
 import { bagName, GIFTS } from "../village/purse.ts";
@@ -233,7 +233,7 @@ ${s.ended !== null ? "" : `<div class="acts">${btn({ kind: "scout" }, "Im Dorf h
     .map((p) => {
       const closed = placeOpen(s, p);
       const searched = s.log.filter((e) => e.action.kind === "search" && e.action.place === p.id).map((e) => `<p class="found-here">${time(e.t)}: ${escape(e.text)}${e.effects.map((f) => `<br><span class="${f.startsWith("Etwas, das nicht") ? "plotnote" : "muted"}">${escape(f)}</span>`).join("")}</p>`).join("");
-      return `<li><b>${escape(p.name)}</b> <span class="muted">(${searchMinutes(s, p)} Min., ${escape(p.note)})</span> ${s.ended !== null ? "" : closed === null ? btn({ kind: "search", place: p.id }, searched === "" ? "Durchsuchen" : "Nochmal durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}${searched}</li>`;
+      return `<li><b>${escape(p.name)}</b> <span class="muted">(${searchMinutes(s, p)} Min., ${escape(p.note)})</span> ${s.ended !== null ? "" : closed === null ? searchedOut(s, p.id) ? `<span class="muted">· Hier hast du alles gesehen.</span>` : btn({ kind: "search", place: p.id }, searched === "" ? "Durchsuchen" : "Nochmal durchsuchen", false) : `<span class="muted">· ${escape(closed)}</span>`}${searched}</li>`;
     })
     .join("");
 
