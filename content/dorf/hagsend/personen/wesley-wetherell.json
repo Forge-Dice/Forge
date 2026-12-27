@@ -93,7 +93,8 @@
     {
       "with": "villager:tilly-yarrow",
       "cause": "Sie hat die Scheuche für ihren Geburtstag eingeladen und auf die Karte „mit eigenen Haaren“ geschrieben. Wesley hat sie seither kein einziges Mal vorgelassen.",
-      "said": "{Name} hat die Vogelscheuche zum Geburtstag eingeladen. „Mit eigenen Haaren.“ Ich hab sie seitdem nicht mehr reingelassen."
+      "said": "{Name} hat die Vogelscheuche zum Geburtstag eingeladen. „Mit eigenen Haaren.“ Ich hab sie seitdem nicht mehr reingelassen.",
+      "told": "{Gegner} hat die Vogelscheuche zum Geburtstag eingeladen und gemeint, die soll mit eigenen Haaren kommen. {Name} hat sie seither nicht mehr mitspielen lassen."
     }
   ],
   "protects": [
@@ -167,7 +168,11 @@
       "name": "Küken Dienstag",
       "text": "Kam am Mittwoch. Er hatte sich auf den Namen schon am Tag davor gefreut. Es schläft im untersten Fach der leeren Eierkiste.",
       "strength": 5,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Das Küken ist am Mittwoch geschlüpft und heißt Dienstag. {Name} hat sich halt einen Tag vorher gefreut.",
+        "Das Küken schläft in der Eierkiste, ganz unten. {Name} deckt es mit einem Taschentuch zu."
+      ]
     },
     {
       "id": "tuete",
@@ -175,9 +180,26 @@
       "name": "die gestreifte Bonbontüte",
       "text": "Von Oma aus einem Stück Ladenpapier gedreht. Sie hat ihm oben einen Henkel drangemacht, damit er ihr unterwegs beide Hände geben konnte.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Tüte hat ihm die Oma gemacht, mit Henkel, damit er beim Gehen beide Hände frei hat.",
+        "Es sind längst keine Bonbons mehr drin. {Name} hebt sie trotzdem auf, die ist von der Oma."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist sieben und kauft bei einer Vogelscheuche ein, weil die Oma weg ist. Ich bring’s nicht übers Herz, dass ich da lach.",
+      "{Name} hält beim Frühstück Plätze frei für Leute aus Seife. Vom Uropa.",
+      "{Name} hat ein Küken, das ist am Mittwoch gekommen und heißt Dienstag.",
+      "{Name} ist der Kleine vom Krämer. Er zahlt bei mir mit Bonbons, und ich nehm sie."
+    ],
+    "gone": [
+      "Sieben Jahre alt. Bitte frag mich nicht.",
+      "Die Bonbontüte steht noch auf dem Ladentisch. Keiner macht sie auf.",
+      "Das Küken schläft in der Eierkiste und piepst. {Name} hat ihm immer was gesagt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

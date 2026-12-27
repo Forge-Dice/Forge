@@ -92,7 +92,8 @@
     {
       "with": "villager:alice-blackett",
       "cause": "Alice hat die Brücke zum Schulhaus in ihren Prinzenturm eingebaut. Ihr Vater musste bis zum Knie durchs Wasser.",
-      "said": "{Name} hat die Brücke zur Schule in ihren Prinzenturm eingebaut. Mein Vater musste bis zum Knie durchs Wasser."
+      "said": "{Name} hat die Brücke zur Schule in ihren Prinzenturm eingebaut. Mein Vater musste bis zum Knie durchs Wasser.",
+      "told": "{Gegner} hat eine von ihren Brücken für einen Prinzenturm verbaut. Der Vater von {Name} stand dann bis zum Knie im Wasser."
     }
   ],
   "protects": [
@@ -166,7 +167,11 @@
       "kind": "place",
       "name": "die Pfütze unter der Weide",
       "text": "Zwei Rinnen führen hinein. In der Mitte steht eine Scherbe als Insel, auf die der Vater immer ganz vorsichtig tritt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Unter der Weide ist eine Pfütze, da hat {Name} zwei Kanäle hingegraben. In der Mitte liegt eine Scherbe als Insel.",
+        "Für dich ist das eine Pfütze. Ihr Vater ist immer ganz vorsichtig draufgestiegen, damit nichts kaputtgeht."
+      ]
     },
     {
       "id": "molch",
@@ -174,9 +179,26 @@
       "name": "Molch Pinsel",
       "text": "Die Schwanzspitze krümmt sich wie ein Fragezeichen. Sie hält ihm täglich das Rechenheft hin.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Molch hat einen Schwanz wie ein Fragezeichen. {Name} zeigt ihm jeden Tag ihr Rechenheft.",
+        "Pinsel heißt der Molch. {Name} hat mir erzählt, er kann schon bis drei zählen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} baut Brücken aus Löffeln, über jede Pfütze. Für ihren Vater, damit er trocken heimkommt.",
+      "{Name} ist neun und rechnet schneller als der Krämer. Der mag das nicht.",
+      "{Name} fragt jeden Splitter, wie alt der Baum war. Und schreibt’s ins Heft.",
+      "Ein kluges Kind. Zu klug für die Schule hier, wenn du mich fragst."
+    ],
+    "gone": [
+      "Neun Jahre. {Name} hat für jede Pfütze eine Brücke gehabt.",
+      "Die Löffelbrücken liegen noch da. Ihr Vater geht außen rum, damit nichts kaputtgeht.",
+      "{Name} hat immer gerechnet. Auch laut, auch in der Kirche."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

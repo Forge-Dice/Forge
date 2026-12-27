@@ -91,7 +91,8 @@
     {
       "with": "villager:dorcas-blackett",
       "cause": "Auf dem Dach kann die Tochter ins Amt schauen. Sie hat den Herrn Direktor vorm Küster mit dem Ellbogen gegrüßt.",
-      "said": "Meine eigene Tochter schaut vom Dach ins Amt. Den Herrn Direktor hat sie vorm Küster mit dem Ellbogen gegrüßt."
+      "said": "Meine eigene Tochter schaut vom Dach ins Amt. Den Herrn Direktor hat sie vorm Küster mit dem Ellbogen gegrüßt.",
+      "told": "{Gegner} hat vom Dach aus ins Amt geschaut und den Direktor vor anderen mit dem Ellbogen gegrüßt. {Name} hätte fast die Stelle verloren."
     }
   ],
   "protects": [
@@ -149,16 +150,37 @@
       "kind": "object",
       "name": "die Taste mit der Hornplatte",
       "text": "Unter der Platte klemmt die erste Nachricht ihrer Tochter. Der einzige Buchstabe kommt vierundzwanzigmal hintereinander.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Unter der Taste klemmt das Erste, was ihre Tochter je telegrafiert hat. Ein Buchstabe, vierundzwanzig Mal.",
+        "Mit der Taste hat {Name} jedes Telegramm ins Dorf gebracht. Eine andere wollte sie nicht."
+      ]
     },
     {
       "id": "draht",
       "kind": "place",
       "name": "das tote Ende der Londoner Leitung",
       "text": "Ein letzter Drahtbogen dicht am Fenster. Hier hängt sie den Käfig auf, wenn der Kanarienvogel mit dem Direktor schimpft.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Da endet die Leitung aus London, gleich bei ihrem Fenster. {Name} hängt den Vogelkäfig dran.",
+        "Tot ist die Leitung, sagen die einen. {Name} horcht trotzdem jeden Abend dran."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sitzt an der Telegrafenleitung. Was aus London kommt, weiß sie vor allen anderen.",
+      "{Name} dreht sich die Haare mit alten Telegrammstreifen auf. Lies mal ihren Hinterkopf, da steht das Schlimmste.",
+      "Wenn {Name} den Direktor nachmacht, nimmt sie den Ellbogen. Die ganze Taverne liegt dann unterm Tisch.",
+      "{Name} redet nie über das, was sie mitschreibt. Sie seufzt nur, und dann weiß man’s auch."
+    ],
+    "gone": [
+      "Alles, was aus London kam, ging durch die Hände von {Name}. Jetzt kommt gar nichts mehr.",
+      "{Name} hatte Kinder und eine Leitung. Um die Leitung hat sie sich mehr gekümmert.",
+      "Sie konnte Telegramme so vorlesen, dass man bei Todesfällen noch gelacht hat."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

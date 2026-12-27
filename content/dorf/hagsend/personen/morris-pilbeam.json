@@ -106,12 +106,14 @@
     {
       "with": "villager:marian-mowbray",
       "cause": "Marian hat den Schnittern beim Handschlag seine Schreibstube als Zahlstelle genannt. Zwei davon warten jetzt schon am Fuß der Treppe, und der Erntewagen ist noch leer.",
-      "said": "{Name} hat den Schnittern meine Schreibstube als Zahlstelle genannt. Jetzt warten sie schon an meiner Treppe, und der Erntewagen ist leer."
+      "said": "{Name} hat den Schnittern meine Schreibstube als Zahlstelle genannt. Jetzt warten sie schon an meiner Treppe, und der Erntewagen ist leer.",
+      "told": "{Gegner} hat den Schnittern gesagt, dass {Name} ihr Geld auszahlt. Der wusste davon nichts, und jetzt stehen sie bei ihm auf der Treppe."
     },
     {
       "with": "villager:milly-needham",
       "cause": "Wegen der ausgestrichenen Teller zog Crowle ihm fast einen Monatslohn ab. Für die Miete musste er zum ersten Mal den Bürgen in Anspruch nehmen.",
-      "said": "Wegen {Name} und den ausgestrichenen Tellern hat Crowle mir fast einen Monatslohn abgezogen."
+      "said": "Wegen {Name} und den ausgestrichenen Tellern hat Crowle mir fast einen Monatslohn abgezogen.",
+      "told": "Wegen {Gegner} hat der Müller ihm fast einen ganzen Monatslohn abgezogen. Es ging um ein paar Teller."
     }
   ],
   "protects": [
@@ -159,16 +161,37 @@
       "kind": "place",
       "name": "die Brautkammer mit dem runden Fenster",
       "text": "Ein Bett, zwei Stühle, ein Waschtisch. Er hat ein Stück von der Aussicht mit einem Taschentuch zugehängt. Da ist morgens Nicholas zu sehen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Zimmer hat {Name} für die Hochzeit gemietet. Ein Bett, zwei Stühle.",
+        "Vor dem Fenster hängt ein Taschentuch, damit {Name} seinen Freund nicht sieht. Dem ist er noch was schuldig."
+      ]
     },
     {
       "id": "messer",
       "kind": "object",
       "name": "das Falzbein aus Horn",
       "text": "Nicholas schnitt es ihm aus dem Horn eines Ochsen, als sie noch die Schulbank teilten. Es hat auf jeder Seite eine Daumenmulde. Damals lasen sie aus demselben Buch.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Messer aus Horn hat ihm ein Freund geschnitzt, da waren sie noch in der Schule.",
+        "{Name} faltet mit dem Hornmesser alle Rechnungen. Ein billiges Ding, aber er hütet’s wie Gold."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} schreibt die Pacht für den Müller auf. Eine Fliege macht bei ihm die Unterschrift als Zeuge.",
+      "{Name} hat keinen Penny und eine Verlobte. Und er liest morgens die Zeitung durch ein Stück Kalbsherz.",
+      "{Name} schreibt dir dein Leben in drei Zeilen auf und rechnet dir dann ab, was du zu viel gelebt hast.",
+      "{Name} ist höflich und schuldet jedem was. Das passt hier eigentlich zusammen."
+    ],
+    "gone": [
+      "{Name} hat alle Pachten im Kopf gehabt. Manche waren froh, dass das nur im Kopf war.",
+      "Er wollte heiraten. Das Zimmer war schon gemietet.",
+      "Die Fliege unterm Weinglas lebt noch. {Name} nicht mehr, so wie’s ausschaut."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

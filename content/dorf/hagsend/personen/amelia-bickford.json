@@ -92,12 +92,14 @@
     {
       "with": "villager:edwin-blackett",
       "cause": "Edwin hat die Sohlen der Nachtwache mit Filz beklebt. Zwei Tage lang suchte Mutter vergeblich nach der Spur.",
-      "said": "{Name} hat der Nachtwache Filz unter die Sohlen geklebt. Mama hat zwei Tage umsonst nach der Spur gesucht."
+      "said": "{Name} hat der Nachtwache Filz unter die Sohlen geklebt. Mama hat zwei Tage umsonst nach der Spur gesucht.",
+      "told": "{Gegner} hat der Nachtwache Filz unter die Sohlen geklebt, und {Name} stand vor ihrer Mutter dumm da, weil sie keine Spur fand."
     },
     {
       "with": "villager:felix-dymond",
       "cause": "Er hat mit dem Kissen die frischen Rußspuren im Wartesaal weggewischt. Am Morgen musste sie der Mutter die ganze Runde vorspielen.",
-      "said": "{Name} hat mit dem Kissen die frischen Rußspuren im Wartesaal weggewischt. Ich musste Mama die ganze Runde noch mal vorspielen."
+      "said": "{Name} hat mit dem Kissen die frischen Rußspuren im Wartesaal weggewischt. Ich musste Mama die ganze Runde noch mal vorspielen.",
+      "told": "{Gegner} hat im Wartesaal die Rußspuren weggewischt, die {Name} gerade brauchte."
     }
   ],
   "protects": [
@@ -138,9 +140,26 @@
       "kind": "object",
       "name": "die Putzkiste mit der roten Stufe",
       "text": "Vater hat ihr eine Stufe angebaut. So kann sie den Fahrgästen endlich beim Feilschen in die Augen gucken.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Kiste hat eine rote Stufe. Die hat ihr der Vater drangebaut, damit sie den Leuten in die Augen schauen kann.",
+        "Ohne die Kiste verdient {Name} nichts. Da sind die Bürsten drin und alles."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} putzt im alten Wartesaal Schuhe. Erst einen, dann nennt sie den Preis für den zweiten.",
+      "Die Kleine gibt jedem Schuh einen Namen. Meine heißen, glaub ich, Schluri und Schlapp.",
+      "{Name} sieht den ganzen Tag Schuhe. Wenn du wissen willst, wer im Moor war, frag die.",
+      "Handeln kann {Name} mit ihren zwölf Jahren besser als mancher Krämer."
+    ],
+    "gone": [
+      "{Name} hat im Wartesaal Schuhe geputzt. Mit zwölf. Den Preis hat sie erst genannt, wenn ein Schuh fertig war.",
+      "Man hat an den Schuhen gesehen, wer bei {Name} war. Einer blank, einer dreckig, wenn er nicht zahlen wollte.",
+      "Das Mädchen war fleißig. Der Vater hat ihr extra eine Stufe gebaut."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -93,7 +93,8 @@
     {
       "with": "villager:polly-prowse",
       "cause": "Polly hat den Fahrgästen den Herrn zum Abendbrot angeboten. Sie konnte sogar schon aufs Pfund sagen, was nach Abzug des Sonntagsrocks übrig bleibt.",
-      "said": "{Name} hat den Fahrgästen den Herrn zum Abendbrot angeboten. Aufs Pfund genau, ohne Sonntagsrock."
+      "said": "{Name} hat den Fahrgästen den Herrn zum Abendbrot angeboten. Aufs Pfund genau, ohne Sonntagsrock.",
+      "told": "{Gegner} hat das Ferkel von {Name} den Fahrgästen zum Essen angeboten. Mit Preis pro Pfund."
     }
   ],
   "protects": [
@@ -158,16 +159,37 @@
       "kind": "animal",
       "name": "das Ferkel Herr Crowle",
       "text": "Die Sau ließ es nicht trinken. Newton saß drei Nächte mit dem Löffel daneben. Seither rührt der Herr ohne Besteck keinen Tropfen Milch an.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Ferkel trinkt nur mit Löffel. {Name} hat es großgezogen, als die Sau es nicht wollte.",
+        "Das Schwein heißt nach dem Müller. Der lacht drüber, aber nur, wenn andere zuschauen."
+      ]
     },
     {
       "id": "serviette",
       "kind": "object",
       "name": "die Serviette mit der Krone",
       "text": "Nancy bestickte sie nach der Zeichnung auf einer Münze. An den sieben kleinen Spitzen erkennt Newton die ersten Zähne seines Schülers.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Serviette hat eine Krone, die hat die Nancy draufgestickt. Für ein Schwein.",
+        "In der Serviette sind lauter kleine Löcher von Zähnen. {Name} hat gesagt, das sind die ersten."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} erzieht ein Ferkel, das aufsteht, wenn es eine Fahrkarte sieht. Es heißt Herr Crowle. Der Müller weiß es.",
+      "{Name} hat den Schweinestall in Klassen eingeteilt. Mein Schwager schläft in der dritten.",
+      "{Name} isst erst, wenn das Ferkel sitzt. Manchmal wird’s Nachmittag.",
+      "{Name} ist ein bisschen komisch, aber Schweine lügen nicht, sagt er. Da hat er recht."
+    ],
+    "gone": [
+      "{Name} hat dem Ferkel das Sitzen beigebracht. Jetzt sitzt es da und wartet.",
+      "Im Stall ruft keiner mehr die Klassen aus. Die Schweine sind durcheinander.",
+      "Er hat drei Nächte neben dem Ferkel gewacht, als es klein war. Mit einem Löffel."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

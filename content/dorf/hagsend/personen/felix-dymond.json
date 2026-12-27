@@ -93,12 +93,14 @@
     {
       "with": "villager:amelia-bickford",
       "cause": "Amelia stellte seine Stiefel zur falschen Tür. Beim letzten Trauerbrief fiel der Geiger über das Kissen und die Rechnung ging an Felix.",
-      "said": "{Name} hat meine Stiefel vor die falsche Tür gestellt. Beim Trauerbrief ist der Geiger drübergefallen, und die Rechnung ging an mich."
+      "said": "{Name} hat meine Stiefel vor die falsche Tür gestellt. Beim Trauerbrief ist der Geiger drübergefallen, und die Rechnung ging an mich.",
+      "told": "{Gegner} hat ihm die Stiefel an die falsche Tür gestellt. Der Geiger ist übers Kissen gefallen, und {Name} hat die Rechnung gekriegt."
     },
     {
       "with": "villager:henrietta-grimshaw",
       "cause": "Henrietta legte ein Ei unter sein gutes Kissen. Als die Witwe sich setzte, war der ganze Entschuldigungsgang noch einmal fällig.",
-      "said": "{Name} hat mir ein Ei unter mein gutes Kissen gelegt. Die Witwe hat sich draufgesetzt, und ich durfte mich noch mal entschuldigen gehen."
+      "said": "{Name} hat mir ein Ei unter mein gutes Kissen gelegt. Die Witwe hat sich draufgesetzt, und ich durfte mich noch mal entschuldigen gehen.",
+      "told": "{Gegner} hat ein Ei unter sein gutes Kissen gelegt. Die Witwe hat sich draufgesetzt, und {Name} musste sich zweimal entschuldigen."
     }
   ],
   "protects": [
@@ -156,7 +158,11 @@
       "kind": "object",
       "name": "das blaue Sofakissen",
       "text": "Mitten im Muster sind zwei Plätze blank, einer für jeden seiner Ellbogen. Hierauf hat er der Mutter beim Vorlesen zugesehen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf dem Kissen sind zwei blanke Stellen, von seinen Ellbogen. Da hat er gelegen, wenn die Mutter vorgelesen hat.",
+        "Das Kissen legt {Name} hin, wenn er einen Trauerbrief bringt. Ich hab schon mal drauf gesessen."
+      ]
     },
     {
       "id": "taube",
@@ -164,9 +170,26 @@
       "name": "Taube Beileid",
       "text": "Nickt auch ohne Korn. Er trägt ihr die Briefe vor, die er selber nicht bis zum Schluss lesen kann.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Taube nickt, auch wenn man ihr nichts gibt. {Name} liest ihr die traurigen Briefe vor.",
+        "Beileid heißt die Taube. {Name} hat gesagt, sie ist die Einzige, die richtig zuhört."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} trägt die Trauerbriefe aus. Er legt ein Kissen hin, falls einer umfällt.",
+      "{Name} übt mit den Tauben, wie man richtig nickt. Für das Beileid.",
+      "{Name} ist vierzehn und sieht jede Woche Leute weinen. Er macht das gut, besser als der Pfarrer.",
+      "Wenn {Name} mit dem Kissen kommt, setz dich hin. Dann ist es was Schlimmes."
+    ],
+    "gone": [
+      "{Name} hat uns die schlimmen Briefe gebracht. Und jetzt müsste er selber einen bringen.",
+      "Vierzehn. Der hat gewusst, wann man still sein muss.",
+      "Das blaue Kissen liegt noch bei uns auf der Schwelle. {Name} hat’s nicht mehr abgeholt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

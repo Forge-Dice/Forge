@@ -104,7 +104,8 @@
     {
       "with": "villager:matilda-parslow",
       "cause": "Sie hat vor dem Meisterrat mit zwei Knöcheln an seine Stirn geklopft und ihm den Wurm bescheinigt. Der Obmann nahm das zu Protokoll, weil Michael gerade vom Gebälk sprach.",
-      "said": "{Name} hat mir vor dem Meisterrat an die Stirn geklopft und mir den Wurm bescheinigt. Und der Obmann hat’s mitgeschrieben."
+      "said": "{Name} hat mir vor dem Meisterrat an die Stirn geklopft und mir den Wurm bescheinigt. Und der Obmann hat’s mitgeschrieben.",
+      "told": "{Gegner} hat ihm vor allen Meistern an die Stirn geklopft und gesagt, da ist der Wurm drin. Das steht jetzt im Protokoll."
     }
   ],
   "protects": [
@@ -153,9 +154,26 @@
       "kind": "object",
       "name": "der gerahmte Meisterbrief",
       "text": "Hängt so tief, dass er beim Zähneputzen sein Gesicht im Glas sieht. Matildas Name stand auf dem Packpapier. Das hat er unter dem Rahmen gelassen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist sein Meisterbrief. Der hängt so tief, dass {Name} sich beim Zähneputzen drin spiegeln kann.",
+        "Auf dem Packpapier vom Meisterbrief steht der Name von seiner Schwester. Das hat {Name} mitgerahmt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} schärft die Mühlsteine. Den Meisterbrief hängt er so auf, dass er sich drin sieht.",
+      "{Name} übt seine Reden vor Mehlsäcken. Die hören ihm wenigstens zu.",
+      "{Name} schaut dir beim Kauf in den Mund. Der probiert dir Zähne an, pass auf.",
+      "{Name} sagt, er ist der Meister. Seine Schwester sagt das nicht."
+    ],
+    "gone": [
+      "{Name} hat gern groß geredet. Aber die Steine waren immer scharf.",
+      "Der Meisterbrief hängt noch da. In dem Glas sieht man jetzt nur die Wand.",
+      "{Name} und seine Schwester haben gestritten, wem die Mühle mehr verdankt. Jetzt hat sie gewonnen, sagt sie, und heult."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

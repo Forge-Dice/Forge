@@ -92,12 +92,14 @@
     {
       "with": "villager:kenelm-gorell",
       "cause": "Kenelm hat den alten Rain vor dem Damm noch mit den Kerben für jeden guten Stein im Plan. Er will ihn beim Müller ausrollen.",
-      "said": "{Name} hat den alten Plan noch, mit jeder Kerbe für meine guten Steine. Er will ihn beim Müller ausrollen."
+      "said": "{Name} hat den alten Plan noch, mit jeder Kerbe für meine guten Steine. Er will ihn beim Müller ausrollen.",
+      "told": "{Gegner} hat noch einen alten Plan, da stehen die guten Steine drauf, die nie beim Damm angekommen sind. {Name} wüsst gern, wo der liegt."
     },
     {
       "with": "villager:josephine-kershaw",
       "cause": "Josephine schob ihm die zusammengesetzte Faust bei der letzten Sitzung über den Schoß. Der Gemeinderat sah das fehlende Stück vom Handschuh ihres Vaters und bestellte Harold zur Nachzahlung.",
-      "said": "{Name} hat mir bei der Sitzung die Faust mit dem Handschuh ihres Vaters über den Schoß geschoben. Jetzt soll ich nachzahlen."
+      "said": "{Name} hat mir bei der Sitzung die Faust mit dem Handschuh ihres Vaters über den Schoß geschoben. Jetzt soll ich nachzahlen.",
+      "told": "{Gegner} hat vor dem ganzen Gemeinderat gezeigt, dass Stein fehlt. {Name} musste nachzahlen."
     }
   ],
   "protects": [
@@ -176,16 +178,37 @@
       "kind": "place",
       "name": "der hölzerne Kran über dem Bruch",
       "text": "Sein erster Arbeitstag fing an der Kurbel an. Judith hat ihm einmal den ganzen Sonntag lang die Seile gehalten, damit er die Namen der Kinder ins Holz schneiden konnte.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "An dem Kran hat {Name} als Bub angefangen, an der Kurbel. Die Namen von seinen Kindern sind reingeschnitzt.",
+        "Der Kran steht da, seit ich denken kann. Wenn der knarrt, schauen alle nach oben."
+      ]
     },
     {
       "id": "tasse",
       "kind": "object",
       "name": "der Taufbecher aus Zinn",
       "text": "Drin stehen die Namen seiner Patenkinder, von einem Haarriss bis zum Spalt für zwei Fäuste. Zu Hause darf keiner daraus trinken.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Aus dem Zinnbecher tauft {Name} die Risse im Stein. Die Namen stehen alle drauf.",
+        "Trinken darf aus dem Becher keiner. Nicht mal {Name}, und das will was heißen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} führt den Steinbruch. Jeder Riss im Stein kriegt bei ihm einen Namen und einen Schluck Gin.",
+      "{Name} legt jeden Montag dem Stein ein Stück Brot hin. Damit er keinen frisst.",
+      "{Name} hat sich mit dem Gemeinderat überworfen, wegen Geld. Und wegen schlechter Steine.",
+      "Auf {Name} hören die Männer im Bruch. Er hat selber an der Kurbel angefangen."
+    ],
+    "gone": [
+      "{Name} hat dem Stein Brot hingelegt, damit nichts passiert. Hat wohl nicht für alles gegolten.",
+      "Den Bruch ohne {Name}, das kann ich mir nicht denken. Der hat da jeden Riss gekannt.",
+      "{Name} war hart zu seinen Leuten. Aber er hat jeden Morgen gezählt, ob alle wieder rauskommen."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

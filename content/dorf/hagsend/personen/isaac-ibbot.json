@@ -92,7 +92,8 @@
     {
       "with": "villager:john-ibbot",
       "cause": "John hängte beim ersten Frost den ganzen Zuber mit den sieben Fächern in die Tür und rief Jasper zum Aussuchen.",
-      "said": "{Name} hat beim ersten Frost den ganzen Zuber in die Tür gehängt und Jasper zum Aussuchen gerufen. Meine Reusen."
+      "said": "{Name} hat beim ersten Frost den ganzen Zuber in die Tür gehängt und Jasper zum Aussuchen gerufen. Meine Reusen.",
+      "told": "{Gegner} hat die ganze Kiste mit seinen Aalen in die Tür gestellt und einen Freund aussuchen lassen, welcher drankommt. {Name} war außer sich."
     }
   ],
   "protects": [
@@ -158,16 +159,37 @@
       "name": "Aal Donnerstag",
       "text": "Der einzige ohne aufgemalten Fleck. Isaac weiß, dass Jasper ihn am Zubeißen gleich erkennen würde. Er darf im Winter bleiben.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Aal Donnerstag beißt, das weiß jeder, der mal reingefasst hat.",
+        "Alle anderen Aale von {Name} haben einen Fleck, der Donnerstag nicht. Im Winter darf er bleiben."
+      ]
     },
     {
       "id": "zuber",
       "kind": "object",
       "name": "der Zuber mit den sieben Fächern",
       "text": "Auf der Innenseite des Deckels steht das Datum, an dem Jaspers Braut die Hochzeit feiern wollte. Es war ein Mittwoch.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der Zuber hat sieben Fächer, für jeden Tag einen Aal.",
+        "Im Deckel steht ein Hochzeitstag, aber nicht der von {Name}. Der von einem Freund. Die Braut ist ertrunken."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} flicht Reusen. In jede kommt ein kleines Loch rein, für den schönsten Fisch.",
+      "{Name} hat sieben Aale, für jeden Wochentag einen. Beim Donnerstag geht er einen Schritt zurück.",
+      "Vor dem Samstag zieht {Name} den Hut. Da ist ein Aal drin, sonst nichts.",
+      "{Name} ist gutmütig. Aber was mit den Aalen los ist, sagt er keinem."
+    ],
+    "gone": [
+      "{Name} hat die besten Reusen gemacht. Und immer ein Loch gelassen, damit einer davonkommt.",
+      "Die Aale im Zuber sind unruhig. Er hat ihnen sonst die Wochentage vorgesagt.",
+      "{Name} war ein guter Freund, wenn du still sein konntest."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

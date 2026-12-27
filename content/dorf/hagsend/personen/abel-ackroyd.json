@@ -100,7 +100,8 @@
     {
       "with": "villager:basil-ainger",
       "cause": "Basil hat sein verfrühtes Freizeichen für den Unglücksbericht abgeschrieben und ihm die Abschrift in Rechnung gestellt.",
-      "said": "{Name} hat mein Freizeichen für seinen Unglücksbericht abgeschrieben. Und mir dann die Abschrift in Rechnung gestellt."
+      "said": "{Name} hat mein Freizeichen für seinen Unglücksbericht abgeschrieben. Und mir dann die Abschrift in Rechnung gestellt.",
+      "told": "Basil hat {Name} seinen eigenen Fehler in den Unglücksbericht geschrieben und ihm die Abschrift auch noch berechnet."
     }
   ],
   "protects": [
@@ -180,16 +181,37 @@
       "kind": "object",
       "name": "die Porzellankurbel",
       "text": "Beatrice hat den Sprung mit ihrem ersten Ehering gefasst. Bei jeder Umdrehung läuft ihm das Gold durch die Hand.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Kurbel hatte einen Sprung, und den hat seine Frau mit ihrem ersten Ehering flicken lassen. Mit echtem Gold.",
+        "{Name} hat keinen anderen an die Kurbel gelassen. Nicht mal, als er mit Fieber lag."
+      ]
     },
     {
       "id": "uebergang",
       "kind": "place",
       "name": "der weiße Strich vorm Schlagbaum",
       "text": "Hier stand er, als Beatrice ihm den Antrag machte. Sie durfte noch am selben Abend ohne Halt durch.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Vor dem Schlagbaum ist so ein weißer Strich. Da hat seine Frau ihm den Antrag gemacht, sie ihm, nicht umgekehrt.",
+        "Den Strich hat {Name} jedes Frühjahr nachgemalt. Wer draufgetreten ist, hat was zu hören gekriegt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sitzt am Schlagbaum und lässt morgens als Ersten nur den Doktor durch. Da kannst du warten, bis du schwarz wirst.",
+      "Den {Name} weckt keiner. Der weckt höchstens den Doktor und zeigt ihm seine Zunge.",
+      "{Name} ist über siebzig und immer noch pünktlicher als jeder Zug.",
+      "Wenn {Name} die Schranke runterlässt, fragt man besser nicht, wie lang. Dann dauert’s länger."
+    ],
+    "gone": [
+      "Ohne {Name} ist der Übergang offen. Vorher kam da morgens keiner rüber, bis der Doktor durch war.",
+      "{Name} hat die Schranke so lang bedient, dass wir die Uhr nach ihm gestellt haben.",
+      "Der Alte hat beim Kegeln nie verloren. Oder er hat’s nie zugegeben."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

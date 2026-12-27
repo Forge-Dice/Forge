@@ -93,7 +93,8 @@
     {
       "with": "villager:reuben-dunnage",
       "cause": "Er hat einen Mann auf ihren Zuruf hin für ein Jahr fortgeschickt und ihr den Fahrpreis für den Gefangenentransport in Rechnung gestellt.",
-      "said": "{Name} hat einen Mann auf mein Wort hin ein Jahr fortgeschickt. Und mir dann die Fahrt für den Gefangenen berechnet."
+      "said": "{Name} hat einen Mann auf mein Wort hin ein Jahr fortgeschickt. Und mir dann die Fahrt für den Gefangenen berechnet.",
+      "told": "{Gegner} hat einen Mann für ein Jahr eingesperrt, bloß weil {Name} was gerufen hat. Und die Fahrt ins Gefängnis hat er ihr verrechnet."
     }
   ],
   "protects": [
@@ -157,16 +158,37 @@
       "kind": "object",
       "name": "die Schale mit dem Spruchband",
       "text": "Am Rand steht „Zum gerechten Gewicht“. Die Buchstaben sind alle vom Daumen abgerieben, bis auf das W.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Am Rand steht was von gerechtem Gewicht. Man kann’s kaum noch lesen, so alt ist die Schale.",
+        "Mit der Schale hat {Name} nie betrogen. Darauf hat sie jeden schwören lassen."
+      ]
     },
     {
       "id": "platz",
       "kind": "place",
       "name": "die Ecke vor dem Marktbrunnen",
       "text": "Dreimal mit der Ferse gestampft und jedes Wort schlägt als Echo von der Wache zurück. Hier hat sie gelernt, laut für zwei zu streiten.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Am Brunnen gibt es ein Echo. {Name} hat sich da hingestellt und lauter gestritten als alle anderen.",
+        "Die Ecke am Brunnen gehört ihr nicht, aber versuch mal, dich da hinzustellen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} verkauft Fisch und klagt gern. Letztes Jahr hat sie einen Hecht vor Gericht gebracht.",
+      "{Name} spielt am Marktstand Gemeinderat, mit Fischköpfen. Der Pfarrer ist ein Bückling.",
+      "{Name} gibt keinem recht, nicht mal, wenn er ihr recht gibt.",
+      "Die Waage von {Name} stimmt. Das ist hier eine Seltenheit."
+    ],
+    "gone": [
+      "{Name} hat mit dem Wachtmeister gestritten, jeden Markttag. Der steht jetzt da und weiß nicht, wohin.",
+      "Man hat {Name} bis zur Kirche gehört. Jetzt hört man den Brunnen.",
+      "Sie hat für andere mitgestritten, wenn die sich nicht getraut haben. Für mich auch."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

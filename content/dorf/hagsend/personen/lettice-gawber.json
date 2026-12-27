@@ -93,12 +93,14 @@
     {
       "with": "villager:gideon-gawber",
       "cause": "Der Vater ließ bei der letzten Versammlung alle Führer barfuß auf den nassen Boden treten und fragte der Reihe nach, wer den Müller kennt.",
-      "said": "Mein eigener Vater hat uns Führer barfuß auf den nassen Boden gestellt und gefragt, wer den Müller kennt."
+      "said": "Mein eigener Vater hat uns Führer barfuß auf den nassen Boden gestellt und gefragt, wer den Müller kennt.",
+      "told": "{Gegner} hat bei der Versammlung alle Führer barfuß hingestellt und gefragt, wer’s mit dem Müller hält. Dabei hat er nur {Name} angeschaut."
     },
     {
       "with": "villager:kenelm-gorell",
       "cause": "Kenelm hat die Spur in sein Feldbuch übertragen. Jetzt könnte der Müller beweisen, dass sie den Weg kannte.",
-      "said": "{Name} hat meine Spur ins Feldbuch übertragen. Jetzt kann der Müller beweisen, dass ich den Weg kannte."
+      "said": "{Name} hat meine Spur ins Feldbuch übertragen. Jetzt kann der Müller beweisen, dass ich den Weg kannte.",
+      "told": "{Gegner} hat ihren geheimen Weg in sein Buch gezeichnet. Wenn der Müller das sieht, ist {Name} dran."
     }
   ],
   "protects": [
@@ -178,16 +180,37 @@
       "kind": "object",
       "name": "der Muff aus Hasenfell",
       "text": "Mutter hat ihn mit den Resten vom Weihnachtskleid gefüttert. An der Stelle, wo der Ziegel reibt, sitzt innen ein gesticktes Haus.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Muff ist aus Hasenfell. Innen hat die Mutter ein kleines Haus reingestickt.",
+        "In dem Muff trägt {Name} einen Ziegel. Fühl mal nach, wenn du dich traust."
+      ]
     },
     {
       "id": "insel",
       "kind": "place",
       "name": "die Kuppe mit dem roten Heidekraut",
       "text": "Ihr erster trockener Schlafplatz nach dem Bau. Von unten sieht man die Mühle, oben gerade noch den Schornstein vom Elternhaus.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf der Kuppe wächst rotes Heidekraut, da ist’s trocken. {Name} hat da früher geschlafen.",
+        "Von da oben sieht man die Mühle und den Schornstein vom Elternhaus. Deswegen sitzt {Name} da, glaub ich."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} führt die Leute durchs Moor. Und manche führt sie im Kreis.",
+      "{Name} hat einen Torfziegel im Muff. Wenn sie sich draufstellt, lügt sie. Schau ihr auf die Füße.",
+      "{Name} zieht ihren Wegzeichen Mützen an. Da hab ich schon mal guten Tag gesagt.",
+      "{Name} und ihr Vater reden nicht mehr. Und das ist lauter als vorher."
+    ],
+    "gone": [
+      "{Name} hat jeden Weg im Moor gekannt. Wenn die verschwindet, dann nicht, weil sie sich verlaufen hat.",
+      "Die Leute haben ihr vertraut im Moor. Der Vater zuletzt nicht mehr.",
+      "Ohne {Name} geht hier keiner mehr übers Moor. Ich jedenfalls nicht."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

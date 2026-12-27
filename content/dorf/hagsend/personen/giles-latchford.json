@@ -95,7 +95,8 @@
     {
       "with": "villager:margaret-nettleby",
       "cause": "Margaret hat auf dem Markt seine sieben Wolfsbilder neben ihr Lamm gehängt. Wer den einen Hund auf allen Bildern findet, darf bei ihr umsonst die vier Augen aufgehen lassen. Am Zahltag will sie dem Gemeinderat die Bilder bringen.",
-      "said": "{Name} hat meine sieben Wolfsbilder auf dem Markt neben ihr Lamm gehängt und macht sich drüber lustig. Am Zahltag will sie damit zum Gemeinderat."
+      "said": "{Name} hat meine sieben Wolfsbilder auf dem Markt neben ihr Lamm gehängt und macht sich drüber lustig. Am Zahltag will sie damit zum Gemeinderat.",
+      "told": "{Gegner} hängt auf dem Markt seine Wolfsbilder aus und lässt raten, wo überall derselbe Hund drauf ist. Damit ist {Name} blamiert."
     }
   ],
   "protects": [
@@ -146,16 +147,37 @@
       "name": "Hündin Pfeffer",
       "text": "Der Bruder hieß Salz. Sie frisst erst, wenn der zweite Napf auch voll ist. Giles schiebt ihr beide hin und tut, als sähe er es nicht.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Hündin frisst erst, wenn der Napf von ihrem toten Bruder auch voll ist.",
+        "Pfeffer war immer bei {Name}. Der Bruder hieß Salz, und der steht ausgestopft daneben."
+      ]
     },
     {
       "id": "schlupf",
       "kind": "place",
       "name": "der Platz hinter den drei Hundelöchern",
       "text": "Im Herbst wärmt die tief stehende Sonne drei Kreise auf den Dielen. Im mittleren liegt sein Kopf, wenn er den Mittag verschläft.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Hinter den Hundelöchern scheint im Herbst die Sonne rein. Da macht {Name} seinen Mittagsschlaf.",
+        "In der Hütte sind drei Hundelöcher. {Name} liegt dahinter mit dem Kopf im mittleren."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} stellt Fallen und kassiert für Wölfe. Einen Wolf hab ich hier noch nie gesehen.",
+      "{Name} knurrt dich durchs Hundeloch an. Der Hund knurrt mit. Knurr zurück, das mag er.",
+      "{Name} hat zwei Hunde gehabt. Einer ist ausgestopft, und trotzdem kriegt der seinen Napf.",
+      "{Name} riecht nach nassem Fell. Man hört ihn nicht, aber man riecht ihn."
+    ],
+    "gone": [
+      "{Name} war rau. Aber für seinen Hund hat er auf dem Boden geschlafen.",
+      "Die Hündin liegt vor den Löchern und knurrt nicht mal mehr.",
+      "Er hat die Gemeinde ganz schön geschröpft mit seinen Wölfen. Gegönnt hab ich’s ihm trotzdem."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

@@ -102,12 +102,14 @@
     {
       "with": "villager:percival-musgrove",
       "cause": "Percival hat ihm für jeden Sonntag der letzten zwölf Jahre den Lohn fürs Absuchen des Teichs vorgerechnet. Sobald er die Daube mit dem Zeichen der Schleuse vorzeigt, ist Owen das Haus los.",
-      "said": "{Name} rechnet mir zwölf Jahre Lohn fürs Teichabsuchen vor. Wenn er die Daube mit dem Schleusenzeichen zeigt, bin ich mein Haus los."
+      "said": "{Name} rechnet mir zwölf Jahre Lohn fürs Teichabsuchen vor. Wenn er die Daube mit dem Schleusenzeichen zeigt, bin ich mein Haus los.",
+      "told": "{Gegner} hat ihm vorgerechnet, was er jeden Sonntag am Teich verdient hat. Wenn er das rausrückt, verliert {Name} sein Haus."
     },
     {
       "with": "villager:matilda-parslow",
       "cause": "Als ihre Mühle nachts lief, bezahlte er dem Müller das Wasser aus eigenem Lohn. Matilda hat zum Dank den Abzug für ihn nachgerechnet.",
-      "said": "Ich hab {Name}s Wasser aus eigenem Lohn bezahlt, als ihre Mühle nachts lief. Zum Dank hat sie mir den Abzug nachgerechnet."
+      "said": "Ich hab {Name}s Wasser aus eigenem Lohn bezahlt, als ihre Mühle nachts lief. Zum Dank hat sie mir den Abzug nachgerechnet.",
+      "told": "{Name} hat der {Gegner} einmal aus der Not geholfen und ihr das Wasser selber bezahlt. Und die hat ihm dafür den Lohn gekürzt."
     }
   ],
   "protects": [
@@ -179,16 +181,37 @@
       "kind": "object",
       "name": "die hölzerne Hand am Pegel",
       "text": "Miles hat die Finger im Alter von acht Jahren nach der eigenen Hand ausgesägt. Am kleinen Finger lässt sich die höchste Flut ablesen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Hand am Pegel hat sein Sohn ausgesägt, mit acht Jahren. Am kleinen Finger sieht man die höchste Flut.",
+        "Wenn das Wasser zum Daumen steigt, macht {Name} die Schleuse auf. Die Holzhand sagt’s ihm."
+      ]
     },
     {
       "id": "eisloch",
       "kind": "place",
       "name": "die Bucht unter dem Schleusenhaus",
       "text": "Er hat hier alle drei Kinder schwimmen gelehrt. Wenn er die Hand weit genug ausstreckt, erreicht er die Stelle, an der er zuerst losgelassen hat.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In der Bucht hat {Name} seinen Kindern das Schwimmen beigebracht. Er hat zuerst losgelassen, hat er gesagt.",
+        "Im Winter hält {Name} da ein Loch im Eis offen. Für wen, das will keiner so genau wissen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht die Schleuse. Vorher hält er die Hand ins Wasser und wartet, ob einer sie nimmt.",
+      "{Name} hebt für „alles frei“ beide Arme. Für „Hilfe“ auch. Frag lieber zweimal.",
+      "{Name} ist zweiundsechzig und horcht im Winter am Eis. Er sagt, da redet einer.",
+      "{Name} hat drei Kinder da unten schwimmen gelehrt. Keins davon ist ersoffen, sagt er. Und lacht nicht."
+    ],
+    "gone": [
+      "{Name} hat immer die Hand ins Wasser gehalten. Diesmal hat wohl jemand zugegriffen.",
+      "Die Schleuse ist offen. Wer sie jetzt zumacht, weiß keiner.",
+      "{Name} hat jeden Sonntag den Teich abgesucht. Zwölf Jahre lang. Er hat nie gesagt, wonach."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

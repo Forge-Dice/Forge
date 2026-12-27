@@ -91,7 +91,8 @@
     {
       "with": "villager:theodora-yeo",
       "cause": "Die Korbmacherin hat ihren Kunden gezeigt, wie sich unter der vierten Strebe die Briefe herausziehen lassen. Drei Bestellungen gingen sofort zurück.",
-      "said": "{Name} hat meinen Kunden gezeigt, wie man unter der vierten Strebe die Briefe rauszieht. Drei Bestellungen kamen sofort zurück."
+      "said": "{Name} hat meinen Kunden gezeigt, wie man unter der vierten Strebe die Briefe rauszieht. Drei Bestellungen kamen sofort zurück.",
+      "told": "{Gegner} hat den Kunden gezeigt, wo in den Körben von {Name} das geheime Fach ist. Drei haben sofort abbestellt."
     }
   ],
   "protects": [
@@ -124,7 +125,11 @@
       "kind": "place",
       "name": "die gemeinsame Tür im schwarzen Doppelhaus",
       "text": "Rechts und links kommt jetzt kein Wasser mehr herein. Über dem Türstock steckt als Haussegen ein geflochtener Stuhl mit winzigen Knien.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist die Tür zwischen den beiden Hälften vom schwarzen Haus. Darüber hängt ein geflochtener Stuhl als Segen.",
+        "Lang kam da das Wasser rein, links und rechts. {Name} war stolz, dass es endlich dicht ist."
+      ]
     },
     {
       "id": "maus",
@@ -132,9 +137,26 @@
       "name": "Maus Pfund",
       "text": "Aus dem Sessel gezogen und in der Schürze mit heimgenommen. Sie darf nur die ganz dünnen Binsen abknabbern.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Maus hat {Name} aus einem Sessel gezogen und in der Schürze heimgetragen.",
+        "Pfund heißt die Maus. Sie kriegt nur die dünnen Binsen zum Nagen, die dicken braucht {Name} selber."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} flicht Körbe. In den Boden legt sie eine unreife Birne, und wenn die braun ist, darfst du nachschauen.",
+      "{Name} macht samstags einen Knicks vor dem Moormann. Er ernährt die Familie, sagt sie.",
+      "{Name} und ihre Nachbarin hinter der Wand haben Krieg. Wegen Körben. Seit Jahren.",
+      "In den Körben von {Name} ist öfter ein Fach, das man nicht gleich sieht. Mehr weiß ich nicht."
+    ],
+    "gone": [
+      "{Name} hat Körbe gemacht, in denen mehr drin war, als man dachte. Ich hab noch einen.",
+      "Sie hat jeden gegrüßt, auch das Moor. Vor allem das Moor.",
+      "Im schwarzen Haus ist es jetzt still. Man hört nur noch die eine Hälfte."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

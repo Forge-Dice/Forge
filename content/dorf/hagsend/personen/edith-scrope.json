@@ -71,7 +71,8 @@
     {
       "with": "villager:hosea-vantry",
       "cause": "Der Pfarrer hat ihre Beichte verkauft.",
-      "said": "{Name} hat meine Beichte verkauft. Ein Pfarrer."
+      "said": "{Name} hat meine Beichte verkauft. Ein Pfarrer.",
+      "told": "{Gegner} hat weitererzählt, was {Name} ihm gebeichtet hat, und Geld dafür genommen. Ein Pfarrer!"
     }
   ],
   "protects": [
@@ -113,16 +114,37 @@
       "name": "Kater Pfennig",
       "text": "Dreibeinig, frisst nur Suppe und schläft jede Nacht unter dem Apfelbaum.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Kater hat drei Beine und frisst nur Suppe. Er liegt immer unter ihrem Apfelbaum.",
+        "Pfennig hat {Name} ihn genannt, weil er nichts wert ist. Hergegeben hätte sie ihn für kein Geld."
+      ]
     },
     {
       "id": "apfelbaum",
       "kind": "place",
       "name": "der Apfelbaum",
       "text": "Trägt die größten Äpfel im Dorf. Niemand außer ihr darf sie pflücken.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Baum trägt die größten Äpfel im Dorf. {Name} lässt keinen ran, nicht mal Kinder.",
+        "Der Apfelbaum steht gleich neben dem Friedhof. Manche sagen, drum werden die Äpfel so groß."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} wäscht die Toten. Und sie kocht ihnen ihre Lieblingssuppe und isst sie dann selber.",
+      "Bei {Name} im Garten steht ein Apfelbaum. Pflück da nichts, das merkt sie.",
+      "{Name} hat jeden hier schon nackt gesehen. Oder wird’s noch.",
+      "Du kriegst bei {Name} immer Suppe. Frag besser nicht, für wen die war."
+    ],
+    "gone": [
+      "{Name} hat alle gewaschen, die hier gestorben sind. Wer’s jetzt macht, weiß keiner.",
+      "Sie hat zu den Toten geredet wie zu Nachbarn. Das hat manchen getröstet.",
+      "Der dreibeinige Kater sitzt vor ihrer Tür und schreit. Er kriegt ja jetzt keine Suppe."
+    ]
+  },
   "voiceRules": {
     "address": "{Nachname}",
     "nameStyle": "surname",

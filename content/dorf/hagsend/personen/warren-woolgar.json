@@ -103,7 +103,8 @@
     {
       "with": "villager:solomon-wetherell",
       "cause": "Der Krämer verkaufte den Familien nach dem Viehsterben Wasser in versiegelten Flaschen. Warren hat ihn die Flaschen am eigenen Abfluss füllen sehen. Auf dem Etikett stand „Oberhalb der Mühle“.",
-      "said": "{Name} hat den Familien nach dem Viehsterben Flaschenwasser verkauft. Ich hab gesehen, wie er sie an meinem Abfluss füllt."
+      "said": "{Name} hat den Familien nach dem Viehsterben Flaschenwasser verkauft. Ich hab gesehen, wie er sie an meinem Abfluss füllt.",
+      "told": "{Gegner} hat Wasser in Flaschen verkauft, „oberhalb der Mühle“. {Name} hat gesehen, dass er sie unten am Abfluss füllt."
     }
   ],
   "protects": [
@@ -153,16 +154,37 @@
       "kind": "object",
       "name": "das ausgestopfte Kalb",
       "text": "Er nannte es Butter, weil es ihm beim Buttern den Schaum von den Fingern leckte. Das Fell ist echt, das rosige Maul hat Suzanna aus einem alten Handschuh geflickt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Kalb heißt Butter und ist ausgestopft. {Name} gibt ihm immer zuerst zu trinken, damit er weiß, ob’s geht.",
+        "Das Maul ist aus einem alten Handschuh. Die Suzanna hat’s geflickt. Fast schön."
+      ]
     },
     {
       "id": "traenke",
       "kind": "place",
       "name": "die Viehtränke am Unterlauf",
       "text": "In der Mitte ist der obere Balken gerade so tief ausgesägt, dass auch das kleinste Kalb ans Wasser kam. Er schrubbt den Trog jeden Abend. Niemand treibt mehr Vieh dorthin.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "An der Tränke am Bach ist in der Mitte ein tiefer Schnitt, für kleine Kälber. Aber da trinkt keins mehr.",
+        "{Name} putzt den Trog jeden Abend, und keiner führt Vieh dorthin. Wegen dem Wasser."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} gerbt Häute und lässt sein Wasser zuerst vom Kalb probieren. Das Kalb ist ausgestopft.",
+      "{Name} trinkt nicht, was aus dem Bach kommt. Da hab ich dann auch aufgehört.",
+      "Bei {Name} musst du mit geschlossenen Augen deine Kuh finden. Ich hab meine gefunden. War traurig.",
+      "{Name} riecht nach Gerberei, da kann er nichts dafür. Aber was er vom Wasser sagt, das stimmt."
+    ],
+    "gone": [
+      "{Name} hat gewusst, was im Bach schwimmt. Das hat der Mühle nicht gefallen.",
+      "Das Kalb hat noch ein Glas Wasser vor sich. Keiner räumt’s weg.",
+      "Den Trog am Bach hat er jeden Abend geschrubbt. Heut war er grün."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

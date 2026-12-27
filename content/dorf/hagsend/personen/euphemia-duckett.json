@@ -90,17 +90,20 @@
     {
       "with": "villager:charlotte-dacre",
       "cause": "Charlotte hat den Weg in den Hof der Post mit einem einzigen Licht markiert. Dort darf jeder umsonst austreten.",
-      "said": "{Name} hat den Weg in den Posthof mit einem Licht markiert. Jetzt pinkelt dort jeder umsonst, und keiner kauft mehr bei mir."
+      "said": "{Name} hat den Weg in den Posthof mit einem Licht markiert. Jetzt pinkelt dort jeder umsonst, und keiner kauft mehr bei mir.",
+      "told": "{Gegner} hat den Leuten mit einem Licht gezeigt, wo sie umsonst austreten können. Und {Name} bleibt auf ihren Töpfen sitzen."
     },
     {
       "with": "villager:edgar-dymond",
       "cause": "Edgar schickte ihrem letzten Bräutigam eine so schöne Absage, dass er sie rahmen ließ und es dabei beließ.",
-      "said": "{Name} hat meinem letzten Bräutigam eine so schöne Absage geschrieben, dass er sie gerahmt hat. Und dabei blieb’s."
+      "said": "{Name} hat meinem letzten Bräutigam eine so schöne Absage geschrieben, dass er sie gerahmt hat. Und dabei blieb’s.",
+      "told": "{Gegner} hat ihrem letzten Bräutigam eine so schöne Absage geschrieben, dass der sie gerahmt hat. Und {Name} saß da."
     },
     {
       "with": "villager:alfie-chislett",
       "cause": "Der Junge lässt seine Frösche zur Erholung in ihre Teeschalen. Kundschaft vom Land nimmt jetzt bloß noch heißes Wasser.",
-      "said": "{Name} setzt seine Frösche zur Erholung in meine Teeschalen. Die Kundschaft vom Land will jetzt nur noch heißes Wasser."
+      "said": "{Name} setzt seine Frösche zur Erholung in meine Teeschalen. Die Kundschaft vom Land will jetzt nur noch heißes Wasser.",
+      "told": "{Gegner} setzt seine Frösche in ihre Teeschalen. Seitdem trinken die Leute bei {Name} nur noch heißes Wasser."
     }
   ],
   "protects": [
@@ -133,16 +136,37 @@
       "kind": "object",
       "name": "der Nachttopf mit den Heckenrosen",
       "text": "Den schenkte ihr ein Mann, der ihr den ersten Antrag machte. Sie benutzt ihn bis heute ausschließlich für die Rosen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf dem Nachttopf sind Rosen. Den hat ihr ein Mann zum Antrag geschenkt.",
+        "{Name} hat den Topf nie benutzt. Da stehen immer frische Rosen drin."
+      ]
     },
     {
       "id": "kiosk",
       "kind": "place",
       "name": "die Durchreiche im Kiosk",
       "text": "So niedrig, dass sich selbst der Wachtmeister vor ihr verbeugt. Darauf hat sie ihn beim ersten Mal dreimal hingewiesen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Klappe am Kiosk ist so niedrig, da muss sich jeder verbeugen. Auch der Wachtmeister.",
+        "An der Klappe hat {Name} den ganzen Tag gesessen. Wer durch den Bahnhof ging, musste an ihr vorbei."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat den Kiosk am Bahnhof. Drei Tassen Tee kriegst du geschenkt, und dann brauchst du ihren Nachttopf.",
+      "{Name} hat Streit mit jedem zweiten hier. Meistens geht’s um den Abort.",
+      "{Name} verkauft dir alles für die Reise. Auch wenn du gar nicht wegwillst.",
+      "Bei {Name} muss man sich bücken, wenn man was kauft. Das hat sie sich so ausgedacht."
+    ],
+    "gone": [
+      "{Name} hat am Kiosk jeden kommen und gehen sehen. Frag mal, wer das jetzt noch weiß.",
+      "Geschäftstüchtig war sie. Erst der Tee, dann der Topf.",
+      "Verlobt war {Name} öfter, geheiratet hat sie nie. Gelacht hat sie trotzdem."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

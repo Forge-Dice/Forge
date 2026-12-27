@@ -92,12 +92,14 @@
     {
       "with": "villager:seth-sherratt",
       "cause": "Der Junge sagte vor allen Trägern, jetzt sei endlich die Werkstatt bezahlt. William kann den zweiten Satz inzwischen mitsprechen. „Hättest du mir ja mal danken können.“",
-      "said": "Der Junge hat vor allen Trägern gesagt, jetzt sei die Werkstatt endlich bezahlt. „Hättest du mir ja mal danken können.“ Den Satz kann ich mittlerweile mitsprechen."
+      "said": "Der Junge hat vor allen Trägern gesagt, jetzt sei die Werkstatt endlich bezahlt. „Hättest du mir ja mal danken können.“ Den Satz kann ich mittlerweile mitsprechen.",
+      "told": "{Gegner} hat vor allen Trägern gesagt, jetzt ist die Werkstatt endlich bezahlt. {Name} hört das seitdem jeden Tag."
     },
     {
       "with": "villager:cuthbert-marl",
       "cause": "Marl bietet dem Gesellen für den schmalen Span vom Verwaltersarg schon mehr als William für einen Monat Arbeit. Er hat damit gedroht, die Erben noch einmal anrücken zu lassen.",
-      "said": "{Name} bietet meinem Gesellen für einen Span vom Verwaltersarg mehr als ich für einen Monat zahle. Und droht mir mit den Erben."
+      "said": "{Name} bietet meinem Gesellen für einen Span vom Verwaltersarg mehr als ich für einen Monat zahle. Und droht mir mit den Erben.",
+      "told": "{Gegner} zahlt {Name} seinem Gesellen für einen Span vom Sarg des Verwalters mehr, als der im Monat verdient. {Name} fragt sich, was da wohl drin war."
     }
   ],
   "protects": [
@@ -169,16 +171,37 @@
       "kind": "object",
       "name": "der Stuhl mit dem schiefen Geflecht",
       "text": "Zur Meisterprüfung hatte er ein Bein zu kurz gemacht. Unter der Ferse steckt ein Holzstück, auf dem der alte Gläubiger „Bestanden“ eingeritzt hat.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Stuhl war sein Meisterstück, und ein Bein ist zu kurz. Da ist ein Holzstück drunter, auf dem steht „Bestanden“.",
+        "Auf dem schiefen Stuhl sitzt {Name} selber. Die anderen gehören alle Leuten, die ihm was schulden."
+      ]
     },
     {
       "id": "leimofen",
       "kind": "place",
       "name": "die Nische am Leimofen",
       "text": "Dort hat er beiden Jungen das Hobeln beigebracht. Den ersten langen Span jedes Sohns hat er in einer Schleife an die Wand gehängt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Am Leimofen hat {Name} den zwei Buben das Hobeln beigebracht. Die ersten Späne hängen noch da.",
+        "In der Ecke am Ofen ist es warm, und es stinkt nach Leim. {Name} hört das Zweite nicht gern."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht die Särge. Du musst dich auf ein Brett stellen, damit er weiß, wie schwer du bist.",
+      "Zahlst du bei {Name} auf Raten, stellst du ihm einen Stuhl hin. Er sitzt dann auf deinem und isst.",
+      "{Name} rechnet genau. Drei Tote, vier Särge, frag ihn mal.",
+      "Die Särge von {Name} sind schön. Ich will trotzdem noch keinen."
+    ],
+    "gone": [
+      "{Name} hat für alle die Särge gemacht. Für sich hat er keinen gehabt. Das ist doch zum Heulen.",
+      "In der Werkstatt stehen Stühle von jedem, der noch zahlen muss. Heut sitzt keiner drauf.",
+      "Er hat gewusst, was in einem Sarg war und was nicht. Bei einem hat das nicht gestimmt."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

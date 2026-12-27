@@ -94,7 +94,8 @@
     {
       "with": "villager:jack-latchford",
       "cause": "Jack hat ihn gebeten, die Katze zur Siegerehrung auf die Ziellinie zu setzen. Sam war zu früh dran. Als sich kein Frettchen aus dem Kasten traute, brüllte Jack den Dienstnamen der Katze durch die Schankstube. Einer von der Wache kam schon mit einem Korb.",
-      "said": "{Name} wollte, dass ich die Katze auf die Ziellinie setze. Dann hat er ihren Dienstnamen durch die Schankstube gebrüllt, und die Wache kam mit dem Korb."
+      "said": "{Name} wollte, dass ich die Katze auf die Ziellinie setze. Dann hat er ihren Dienstnamen durch die Schankstube gebrüllt, und die Wache kam mit dem Korb.",
+      "told": "{Gegner} hat für sein Rennen den Namen der Katze durch die ganze Schänke gebrüllt. Da kam gleich einer von der Wache mit einem Korb für {Name}."
     }
   ],
   "protects": [
@@ -153,16 +154,37 @@
       "name": "Katze Wachtmeister",
       "text": "Den Namen hat sie von der Wache. Im Hof kamen früher immer beide angelaufen, wenn einer nach dem Wachtmeister rief. Nur sie hat gelernt, auf eine zweite Aufforderung zu warten.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Katze heißt Wachtmeister. Wenn einer im Hof ruft, kommt zuerst sie und dann der Dunnage.",
+        "Die Katze wartet, bis {Name} zweimal ruft. Einmal reicht ihr nicht, sie hat ja einen Rang."
+      ]
     },
     {
       "id": "glocke",
       "kind": "object",
       "name": "die Schelle vom roten Halsband",
       "text": "Den Klöppel hat er mit einem Wollfaden stillgelegt. Als die Katze zum ersten Mal in seine Tasche kletterte, schlief Sam die ganze Nacht mit der Faust um die Schelle. Sonst hätte Vater sie gehört.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "An der Schelle hat {Name} den Klöppel festgebunden. Der Vater hätt sonst gehört, dass die Katze im Bett schläft.",
+        "Die Schelle ist vom Halsband. {Name} hält sie in der Faust, wenn er schläft."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fängt Ratten und hat eine Katze. Die Katze heißt Wachtmeister. Der echte hat’s auch schon gehört.",
+      "{Name} schiebt der Katze zwei Lohntüten hin. Sie schläft auf ihrer ein, und davon kauft er Käse.",
+      "{Name} ist siebzehn und nimmt die Ratten ernster als manche ihre Kinder.",
+      "{Name} macht mit der Katze abends Wache. Ich glaub, die Katze führt das Protokoll."
+    ],
+    "gone": [
+      "Die Katze läuft durch den Hof und hört auf keinen. {Name} hat sie gerufen, und dann ist sie gekommen.",
+      "Siebzehn. Und die Ratten sind auch schon wieder da.",
+      "Die Katze sitzt abends vor dem Loch in der Bretterwand. Allein."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

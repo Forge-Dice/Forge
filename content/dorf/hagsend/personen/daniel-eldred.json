@@ -92,7 +92,8 @@
     {
       "with": "villager:cyril-enderby",
       "cause": "Der Barbier hat Kunden aus der Mühle für ein paar Haare die Herkunft des Saatguts verraten. Zwei Hütten wurden durchsucht.",
-      "said": "{Name} hat Kunden aus der Mühle verraten, woher unser Saatgut kommt. Für ein paar Haare. Zwei Hütten wurden durchsucht."
+      "said": "{Name} hat Kunden aus der Mühle verraten, woher unser Saatgut kommt. Für ein paar Haare. Zwei Hütten wurden durchsucht.",
+      "told": "{Gegner} hat für ein paar Haare ausgeplaudert, woher das Korn von {Name} kommt. Danach wurden zwei Hütten durchsucht."
     }
   ],
   "protects": [
@@ -150,7 +151,11 @@
       "kind": "object",
       "name": "der tannene Zuber",
       "text": "Darin lernten alle Geschwister untertauchen. Auf seiner Seite ist das Holz noch einmal erhöht, weil er sich im Schlaf an die Wand lehnt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In dem Zuber schläft {Name}, mit Wasser drin. Früher haben alle Geschwister darin gebadet.",
+        "Der Zuber ist auf einer Seite höher, damit {Name} im Schlaf nicht untergeht."
+      ]
     },
     {
       "id": "hafer",
@@ -158,9 +163,26 @@
       "name": "Maus Hafer",
       "text": "Wohnt im Löschsand und bringt ihm die trockenen Körner bis ans Bett. Jede Nacht bekommt sie dafür einen Deckel als Boot.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Maus wohnt bei ihm im Löschsand. Sie bringt {Name} Körner ans Bett, sagt er.",
+        "{Name} hat der Maus aus einem Deckel ein Boot gebaut. Ein Mann von fünfunddreißig."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} heizt am Kornspeicher. Seit dem Brand schläft er in einem Zuber voll Wasser.",
+      "Wenn’s irgendwo funkt, springt {Name} auf und macht alles nass. Lad ihn nicht zum Grillen ein.",
+      "{Name} teilt sein Abendbrot mit jedem, der niest. So einer ist das.",
+      "{Name} erschrickt vor einer Kerze. Und arbeitet als Heizer. Das versteh, wer will."
+    ],
+    "gone": [
+      "{Name} hat in einem Wasserzuber geschlafen, aus Angst vor Feuer. Und dann so was.",
+      "Er hat jedem nach der Schicht die Asche aus dem Gesicht gepustet. Das macht jetzt keiner mehr.",
+      "Nach dem Brand war {Name} nicht mehr derselbe. Nett war er trotzdem."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

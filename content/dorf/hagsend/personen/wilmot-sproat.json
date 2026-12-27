@@ -108,7 +108,8 @@
     {
       "with": "villager:vincent-wetherell",
       "cause": "Der alte Hausierer strich ihm Seife statt Kolophonium auf den Bogen. Vor drei Herren im besten Anzug blieb die Geige stumm. Alle drei verlangten ihr Geld für den Brautwalzer zurück.",
-      "said": "{Name} hat mir Seife auf den Bogen geschmiert. Vor drei feinen Herren blieb die Geige stumm, und alle wollten ihr Geld zurück."
+      "said": "{Name} hat mir Seife auf den Bogen geschmiert. Vor drei feinen Herren blieb die Geige stumm, und alle wollten ihr Geld zurück.",
+      "told": "{Gegner} hat ihm den Bogen mit Seife eingerieben, und beim Brautwalzer kam kein Ton. {Name} musste drei Herren das Geld zurückgeben."
     }
   ],
   "protects": [
@@ -166,16 +167,37 @@
       "kind": "object",
       "name": "die Geige mit der hellen Stelle",
       "text": "Der Lack ist dort fort, wo Vater seine Hand auflegte, wenn der kleine Wilmot beim Üben nicht mehr weiterwusste. Für die Tränen hält er die andere Seite hin.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "An einer Stelle ist der Lack weg, da hat der Vater die Hand draufgelegt, wenn {Name} beim Üben verzweifelt ist.",
+        "Auf der Rückseite sind Flecken. {Name} fängt da die Tränen auf. Für die Rechnung."
+      ]
     },
     {
       "id": "fiedelplatz",
       "kind": "place",
       "name": "der Absatz über der Schankstiege",
       "text": "Als der Saal noch zu viel für ihn war, spielte er hier für ein einziges Paar. Die Eltern wischten den Boden noch tanzend.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Oben auf der Treppe hat {Name} angefangen zu spielen, für die Eltern, wenn sie geputzt haben.",
+        "Auf dem Absatz spielt {Name}, bevor er in den Saal geht. Einmal, ganz leise."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} spielt Geige und zeigt dir die Träne hinten auf dem Holz. Dann zahlst du.",
+      "{Name} übt mit leeren Mänteln, damit er weiß, wie sich ein Tanz anfühlt.",
+      "Hat die Braut nicht geweint, kriegt {Name} kein Geld. Drum spielt er immer traurig. Auch bei der Polka.",
+      "{Name} ist ein guter Kerl, aber hör auf die Lieder. Da steht manchmal was drin, was er nicht wissen dürft."
+    ],
+    "gone": [
+      "Die Geige hängt an der Wand, mit der hellen Stelle nach vorn. Keiner hat sie heut angefasst.",
+      "Bei seiner eigenen Hochzeit hätt {Name} gern mal selber geweint. Dazu ist es nicht gekommen.",
+      "Er hat im Lied Sachen gesungen, die hätt er nicht laut sagen dürfen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

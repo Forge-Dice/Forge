@@ -72,12 +72,14 @@
     {
       "with": "villager:thomasin-bettany",
       "cause": "Die Moorleute wollen seinen Damm einreißen, und sie führt sie an.",
-      "said": "{Name} will mit den Moorleuten meinen Damm einreißen. Und führt sie auch noch an."
+      "said": "{Name} will mit den Moorleuten meinen Damm einreißen. Und führt sie auch noch an.",
+      "told": "{Gegner} führt die Moorleute an, und die wollen seinen Damm einreißen. So was vergisst {Name} nicht."
     },
     {
       "with": "villager:harriet-gawber",
       "cause": "Harriet führt mit einem Loch im Pachtbrief mehr Leute vor seine Tür als ein Gerichtsvollzieher mit zehn Siegeln.",
-      "said": "{Name} bringt mit einem Loch im Pachtbrief mehr Leute vor meine Tür als ein Gerichtsvollzieher."
+      "said": "{Name} bringt mit einem Loch im Pachtbrief mehr Leute vor meine Tür als ein Gerichtsvollzieher.",
+      "told": "{Gegner} hat ein Loch im Pachtbrief gefunden, und jetzt stehen die Leute bei {Name} vor der Tür und wollen Land."
     }
   ],
   "protects": [
@@ -234,16 +236,37 @@
       "kind": "object",
       "name": "die Feinwaage",
       "text": "Messing, geeicht in London, wiegt auf den Gran genau.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Waage ist aus Messing und kommt aus London. {Name} hat sie immer in der Tasche.",
+        "Auf der Waage hat {Name} schon alles gewogen. Einmal auch einen Finger. Frag nicht, wem der gehört hat."
+      ]
     },
     {
       "id": "muehlendamm",
       "kind": "place",
       "name": "der Mühlendamm",
       "text": "Hat das halbe Moor ertränkt und die Mühle reich gemacht.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der Damm hat die Mühle reich gemacht und das halbe Moor unter Wasser gesetzt. Den hassen viele.",
+        "Wegen dem Damm haben Familien ihr Land verloren. Dass da mal was passiert, war klar."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat die Mühle, und damit hat er das Dorf. Jeder schuldet ihm was, ich auch.",
+      "{Name} wiegt alles. Brot, Briefe, Münzen. Wenn er dich anschaut, hast du Angst um deine Finger.",
+      "Wer bei {Name} Schulden hat, muss auf die Schwelle, und er malt den Schatten nach. Meiner ist auch dabei.",
+      "Mit {Name} legt man sich nicht an. Man redet höchstens leise drüber."
+    ],
+    "gone": [
+      "{Name} haben viele gefürchtet und die meisten was geschuldet. Such dir einen aus.",
+      "Seit {Name} weg ist, reden die Leute an der Mühle auf einmal wieder laut.",
+      "{Name} hat nie einem was geschenkt. Aber Mehl war immer da."
+    ]
+  },
   "voiceRules": {
     "address": "Fremder",
     "nameStyle": "surname",

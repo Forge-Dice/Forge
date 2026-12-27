@@ -94,7 +94,8 @@
     {
       "with": "villager:miriam-nettleby",
       "cause": "Miriam hat im Grenzstreit dem Feldmesser Olives Gänse als Zeugen angeboten. Jetzt muss Olive jeden Morgen vor zwei Männern vom Amt zeigen, wo die Tiere früher getrunken haben. Sie fehlt beim Frühstück.",
-      "said": "{Name} hat dem Feldmesser meine Gänse als Zeugen angeboten. Jetzt muss ich jeden Morgen zwei Männern vom Amt zeigen, wo sie früher getrunken haben."
+      "said": "{Name} hat dem Feldmesser meine Gänse als Zeugen angeboten. Jetzt muss ich jeden Morgen zwei Männern vom Amt zeigen, wo sie früher getrunken haben.",
+      "told": "{Gegner} hat dem Feldmesser ihre Gänse als Zeugen angeboten. Jetzt muss {Name} jeden Morgen für die Herren vom Amt herumlaufen."
     }
   ],
   "protects": [
@@ -176,16 +177,37 @@
       "name": "Gans Kanzel",
       "text": "Geht selbst im Sturm als Erste voran. Beim ersten Alleingang durchs Dorf hielt Olive sich mit zwei Fingern am Bürzel fest.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Gans geht immer voraus, auch bei Sturm. {Name} hat sich als Kind hinten festgehalten.",
+        "Kanzel heißt die Gans. Die hat einen Gang wie ein Bischof."
+      ]
     },
     {
       "id": "taubenloch",
       "kind": "place",
       "name": "die Luke überm Taubenschlag",
       "text": "Zum Hinaussehen muss sie das Kinn auf die Kante legen. Peter hat von innen eine zweite, niedrigere Öffnung für sich geschnitzt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Durch die Luke sieht {Name} den ganzen Hof. Ein Bub hat ihr eine zweite, niedrigere geschnitzt.",
+        "Am Taubenschlag ist ein Loch zum Rausschauen. {Name} hat sich da schon als Kind auf die Zehen gestellt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hütet die Gänse. Sie singt den Morgensegen, und die Gänse laufen in die Kirche.",
+      "{Name} sagt, Gänse erkennen Diebe am Zeh. Ich war noch nicht dabei, aber ich trag dicke Schuhe.",
+      "{Name} ist sechzehn und hat die Gänse besser im Griff als mancher seine Kinder.",
+      "{Name} streitet jetzt vor dem Amt, weil ihre Gänse irgendwo mal Wasser getrunken haben."
+    ],
+    "gone": [
+      "Die Gänse sind von allein heim. {Name} nicht.",
+      "Sechzehn. Beim Singen hat sie die ganze Kirche durcheinandergebracht. Ich fand’s schön.",
+      "Von der Luke aus hat {Name} alles gesehen, was am Dornhof los war."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

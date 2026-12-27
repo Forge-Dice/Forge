@@ -93,7 +93,8 @@
     {
       "with": "villager:leonard-kilvert",
       "cause": "Leonard hat das Ehebett auf sieben Nächte an zwei Männer vom Steckbrief vermietet und ihr dafür den Stuhl an der Pforte gelassen.",
-      "said": "{Name} hat unser Ehebett sieben Nächte an zwei Gesuchte vermietet. Mir blieb der Stuhl an der Pforte."
+      "said": "{Name} hat unser Ehebett sieben Nächte an zwei Gesuchte vermietet. Mir blieb der Stuhl an der Pforte.",
+      "told": "{Gegner} hat ihr Ehebett an zwei Gesuchte vermietet, für sieben Nächte. {Name} durfte auf einem Stuhl schlafen."
     }
   ],
   "protects": [
@@ -159,16 +160,37 @@
       "name": "die sechs Messingbuchstaben",
       "text": "Aus hohlen Lettern, die beim Vorbeigehen leise scheppern. Im offenen O hat sie den Ehering angehängt. Es läutet als Einziges.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Sechs Buchstaben aus Messing sind das. Im O hängt ihr Ehering, und der bimmelt.",
+        "Dem Schild hat immer das T gefehlt. {Name} hat gesagt, das T bin ich."
+      ]
     },
     {
       "id": "halt",
       "kind": "place",
       "name": "der Bahnsteig aus Grabplatten",
       "text": "Die drei besten Steine weisen zum Pförtnerstuhl. Von dort aus kann Leonard seinen eigenen Einstieg sehen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der Bahnsteig ist aus Grabplatten. Da hält nie ein Zug.",
+        "{Name} hat den Halt extra so gebaut, dass ihn ihr Mann vom Stuhl aus sieht. Eine Einladung, sag ich mal."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sammelt alte Metalle. An der Tür steht Kloster, aber das T fehlt. Das stellt sie selber dar.",
+      "Wenn du zu {Name} kommst, musst du deinen Namen singen. Falsche Namen hört sie, behauptet sie.",
+      "{Name} hat aus Grabplatten einen Bahnsteig gebaut. Für ihren Mann, damit er endlich fährt.",
+      "{Name} kauft Metall, und sie fragt nicht, woher. Das macht sie beliebt."
+    ],
+    "gone": [
+      "{Name} hat bei Neumond mit ausgebreiteten Armen draußen gestanden. Wir haben gewinkt.",
+      "Louisa und ihr Leonard, die haben sich jeden Tag gestritten. Jetzt streitet er mit der Wand.",
+      "Sie hatte ein gutes Gehör für falsche Namen. Vielleicht ein zu gutes."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

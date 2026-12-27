@@ -93,7 +93,8 @@
     {
       "with": "villager:archibald-duggleby",
       "cause": "Duggleby hat den Weg zur Hütte für den Esel gesperrt, seit sie in der Dämmerung auf seinem Land ein Bett abwarf.",
-      "said": "{Name} hat meinem Esel den Weg zur Hütte gesperrt. Nur weil ich in der Dämmerung auf seinem Land ein Bett verloren hab."
+      "said": "{Name} hat meinem Esel den Weg zur Hütte gesperrt. Nur weil ich in der Dämmerung auf seinem Land ein Bett verloren hab.",
+      "told": "{Gegner} hat ihr den Weg zur Hütte gesperrt, bloß weil {Name} mal ein Bett auf seinem Land abgeladen hat."
     }
   ],
   "protects": [
@@ -152,16 +153,37 @@
       "name": "Esel Dekan",
       "text": "Hat einen weißen Kragen und bleibt bei jedem Amen stehen. Beim Pfarrer hat er einmal den ganzen Gottesdienst lang ausgeharrt.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Esel heißt Dekan und bleibt bei jedem Amen stehen. In der Kirche war er auch schon, die ganze Messe lang.",
+        "Der hat einen weißen Kragen wie ein Pfarrer. {Name} hört auf ihn mehr als auf den Hosea."
+      ]
     },
     {
       "id": "kammer",
       "kind": "place",
       "name": "die niedrige Lehmkate",
       "text": "Unter der Dachschräge bleibt genau genug Platz für zwei Personen und vier Körbe. Wenn sie voll ist, schläft Dinah draußen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In der Kate ist Platz für zwei Leute und vier Körbe. Sind mehr da, schläft {Name} draußen.",
+        "Eine Lehmhütte am Weg zum Torfstich, nichts Besonderes. Aber da konnte jeder unterkommen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} zieht mit dem Esel über Land und verkauft Betten. Sie sagt, sie rettet Ehen damit.",
+      "Wenn’s bei dir ans Fenster schnaubt, ist das der Esel von {Name}. Du darfst dann was auf die Scheibe schreiben.",
+      "{Name} kennt jeden Schleichweg zum Torfstich. Mit dem Esel findet sie auch bei Nebel heim.",
+      "{Name} ist nett zu allen, bis einer den Esel haut."
+    ],
+    "gone": [
+      "{Name} hat mit dem Esel an jedem Fenster gehalten. Heut war keiner da.",
+      "Sie hat fremde Leute in ihrer Hütte schlafen lassen und selber draußen gelegen.",
+      "Der Esel ist allein zurückgekommen. Da hab ich gewusst, dass was nicht stimmt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

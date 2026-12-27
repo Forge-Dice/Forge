@@ -95,7 +95,8 @@
     {
       "with": "villager:oliver-nettleby",
       "cause": "An dem Morgen ohne Haare lag am Bett noch die gelbe Kreide, mit der Oliver den Schafen nach der Schur einen Strich über den Rücken zieht. Quentin hatte den Strich im Nacken.",
-      "said": "Am Morgen ohne Haare lag neben meinem Bett die gelbe Kreide, mit der {Name} seine Schafe zeichnet. Und ich hatte den Strich im Nacken."
+      "said": "Am Morgen ohne Haare lag neben meinem Bett die gelbe Kreide, mit der {Name} seine Schafe zeichnet. Und ich hatte den Strich im Nacken.",
+      "told": "{Gegner} hat ihn im Schlaf geschoren wie ein Schaf. {Name} hatte sogar noch den gelben Kreidestrich im Nacken."
     }
   ],
   "protects": [
@@ -135,16 +136,37 @@
       "kind": "place",
       "name": "der schmale Rasen unter dem Torbogen",
       "text": "Vom Tor bis an die Mauer ging Vater zwölf Schritte, Quentin als Junge vierundzwanzig. In den letzten Pflasterziegel haben beide vor dem Brennen ihren Absatz gedrückt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Über den Rasen ist {Name} mit seinem Vater gegangen und hat die Schritte gezählt. Der Vater zwölf, er vierundzwanzig.",
+        "Im letzten Stein am Tor sind zwei Absätze drin, ein großer und ein kleiner. Vater und Sohn."
+      ]
     },
     {
       "id": "kette",
       "kind": "object",
       "name": "die Messkette mit dem fremden Ring",
       "text": "Jedes zehnte Glied hat sein Vater aus Messing einsetzen lassen. Den neuen Ring kann Quentin mit geschlossenen Augen fühlen und tut es bei jeder Gelegenheit.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Mit der Kette hat schon der Vater von {Name} gemessen. Ein Ring passt nicht, den spürt er mit den Fingern.",
+        "Ein Glied an der Kette ist neu. {Name} greift da ständig hin, als wär’s ein kranker Zahn."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} vermisst das Land und hat keine Haare mehr. Jemand hat ihn im Schlaf geschoren. Lach nicht, es war schlimm.",
+      "{Name} sagt, da läuft einer herum, der aussieht wie er. Morgens misst er ihm die Schritte nach.",
+      "{Name} hat gemessen, wem die Tränke gehört. Jetzt ist die Hälfte vom Dorf böse mit ihm.",
+      "{Name} misst alles. Auch, wie lang du redest."
+    ],
+    "gone": [
+      "{Name} hat die Grenze gezogen, und keinem hat sie gepasst. Dabei hat er nur gemessen.",
+      "Am Morgen ist im Gras noch seine Spur gewesen. Oder die von dem anderen.",
+      "Seine Kette hängt am Tor. Zwölf Schritte bis zur Mauer. Das hat er mir mal gezeigt."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

@@ -94,12 +94,14 @@
     {
       "with": "villager:harold-haxby",
       "cause": "Haxby lässt ihn in jedem Gutachten als Kalkdieb dastehen. Beim ersten Lohnabzug hat der Meister ihm vor allen die weiße Schürze als Beweis ausgeschüttelt.",
-      "said": "{Name} lässt mich in jedem Gutachten als Kalkdieb dastehen. Der Meister hat vor allen meine Schürze ausgeschüttelt."
+      "said": "{Name} lässt mich in jedem Gutachten als Kalkdieb dastehen. Der Meister hat vor allen meine Schürze ausgeschüttelt.",
+      "told": "{Gegner} schreibt überall rein, dass {Name} Kalk klaut. Vor allen Leuten hat er ihm die Schürze ausgeschüttelt."
     },
     {
       "with": "villager:miles-prowse",
       "cause": "Miles schickte die Hündin in seine Kammer. Der ganze Mahlboden sah zu, wie sie mit einer Socke im Maul um die Wette zogen. Martin musste erklären, warum er hinterher fünf Zehennägel einzusammeln hatte.",
-      "said": "{Name} hat die Hündin in meine Kammer geschickt. Der ganze Mahlboden hat zugesehen, wie wir um meine Socke gezerrt haben."
+      "said": "{Name} hat die Hündin in meine Kammer geschickt. Der ganze Mahlboden hat zugesehen, wie wir um meine Socke gezerrt haben.",
+      "told": "{Gegner} hat ihm den Hund ins Zimmer geschickt, und dann hat das ganze Dorf gesehen, wo die geklauten Socken sind. {Name} hat sich so geschämt."
     }
   ],
   "protects": [
@@ -163,16 +165,37 @@
       "kind": "object",
       "name": "das rechte Bein des Abtes",
       "text": "Der kleine Zeh liegt über dem vierten. Martin hat zeitlebens geglaubt, das sei in seiner Familie erblich. Seit dem Fund würde er gern den Stammbaum sehen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist das Bein von dem alten Abt aus der Dammwand. Der kleine Zeh liegt über dem anderen.",
+        "{Name} hat denselben krummen Zeh wie der Abt. Seitdem denkt er, sie sind verwandt."
+      ]
     },
     {
       "id": "nische",
       "kind": "place",
       "name": "die Nische unter dem Wehr",
       "text": "Er hat sie genau auf die Breite seiner Schultern gemauert. Hier sitzt er nach der Schicht und lässt sich vom Wasser den Kalk aus den Ohren spülen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Unterm Wehr ist eine Nische, genau so breit wie {Name}. Da sitzt er nach der Schicht.",
+        "In der Nische ist es so laut, dass du dein eigenes Wort nicht hörst. {Name} mag das."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} mauert am Damm. In der Wand hat er einen Abt gefunden, und dem zieht er jetzt Socken an.",
+      "{Name} klopft abends an die Steine und füttert die hohlen mit Kalk. Löffelweise.",
+      "Wenn {Name} sagt, der Damm hält, dann hält er. Wenn er nichts sagt, pack deine Sachen.",
+      "{Name} hat überall Kalk, auch in den Ohren. Red laut mit ihm."
+    ],
+    "gone": [
+      "{Name} hat jeden Riss am Damm gekannt. Jetzt hör ich nachts das Wasser.",
+      "Wer zieht jetzt dem Abt die Socken an? Lach nicht, das war ihm wichtig.",
+      "{Name} hat gemauert, bis es dunkel war. Der Damm war sein Leben, nicht das vom Müller."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

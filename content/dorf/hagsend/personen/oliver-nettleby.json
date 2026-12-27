@@ -105,12 +105,14 @@
     {
       "with": "villager:quentin-poynder",
       "cause": "Seit Quentin sich vertreten lässt, sind ihm schon drei Versuche misslungen, dem Bund einen frischen Schopf zu liefern. Beim letzten bekam er einen abnehmbaren Scheitel und die Rechnung des Barbiers.",
-      "said": "Seit {Name} sich vertreten lässt, krieg ich keinen frischen Schopf mehr. Beim letzten Mal war’s ein falscher Scheitel. Mit Barbierrechnung."
+      "said": "Seit {Name} sich vertreten lässt, krieg ich keinen frischen Schopf mehr. Beim letzten Mal war’s ein falscher Scheitel. Mit Barbierrechnung.",
+      "told": "{Gegner} hat dem {Name} statt echter Haare eine Perücke untergeschoben. Und die Rechnung vom Barbier gleich dazu."
     },
     {
       "with": "villager:ruth-mowbray",
       "cause": "Sie hat ihm den Kaufbrief unter der Tür zurückgeschoben. Wo er die Unterschrift haben wollte, steckte ein Hühnerfuß.",
-      "said": "{Name} hat mir den Kaufbrief unter der Tür zurückgeschoben. Wo die Unterschrift hingehört, steckte ein Hühnerfuß."
+      "said": "{Name} hat mir den Kaufbrief unter der Tür zurückgeschoben. Wo die Unterschrift hingehört, steckte ein Hühnerfuß.",
+      "told": "{Gegner} hat ihm einen Kaufbrief unter der Tür zurückgeschoben. Da, wo sie unterschreiben sollte, steckte ein Hühnerfuß."
     }
   ],
   "protects": [
@@ -183,7 +185,11 @@
       "kind": "object",
       "name": "die Lupe im Schildpattring",
       "text": "Mutters erstes Geschenk für seine eigene Schur. Am Rand vergrößert ein Sprung jedes Haar auf zwei. Da sieht er lieber hin, wenn ihm eins fehlt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Lupe hat ihm seine Mutter geschenkt. Sie hat einen Sprung, der macht aus einem Haar zwei.",
+        "Durch die Lupe schaut {Name} jedem ins Haar. Wer die hat, sieht, was er weiß."
+      ]
     },
     {
       "id": "bock",
@@ -191,9 +197,26 @@
       "name": "Widder Kaplan",
       "text": "Der Bock hält für ihn von allein still. Vor jeder Schur lässt Oliver ihm am Hals einen weißen Kragen stehen.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Widder hält still, wenn {Name} schert, bei keinem anderen. Einen weißen Kragen lässt er ihm stehen.",
+        "Kaplan heißt der Widder, und er redet. Na ja. {Name} redet, aber mit seinem Maul."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} schert Schafe und schaut dir mit einer Lupe in die Haare. Dann gibt’s eine Rechnung.",
+      "{Name} kann Bauchreden. Sein Widder fragt immer nach dem Pfarrer.",
+      "{Name} zupft dir einen Faden aus dem Ärmel und weiß, wem der Mantel vorher gehört hat.",
+      "{Name} hat was mit Haaren. Ich lass mir meine woanders schneiden."
+    ],
+    "gone": [
+      "Der Widder sagt nichts mehr. Da ist mir erst aufgegangen, dass {Name} das immer war.",
+      "{Name} hat viele Haare gesammelt. Und für manche hat ihm jemand Geld gegeben.",
+      "Er hat dir ins Gesicht geschaut und dann auf deinen Ärmel. Mehr hat er nicht gebraucht."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

@@ -71,7 +71,8 @@
     {
       "with": "villager:edith-scrope",
       "cause": "Sie weiß, dass er ihre Beichte verkauft hat.",
-      "said": "{Name} weiß Dinge über mich, die sie nicht wissen sollte. Mehr sag ich dazu nicht."
+      "said": "{Name} weiß Dinge über mich, die sie nicht wissen sollte. Mehr sag ich dazu nicht.",
+      "told": "{Name} hat ihre Beichte verkauft, und {Gegner} weiß das. Die zwei grüßen sich nur noch bei Leichen."
     }
   ],
   "protects": [
@@ -161,9 +162,26 @@
       "kind": "object",
       "name": "die Strichliste",
       "text": "Jede Lüge des Dorfes, gezählt seit dreißig Jahren, in einem Gesangbuch ohne Lieder.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In dem Buch steht für jede Lüge im Dorf ein Strich. Seit dreißig Jahren. Ohne Namen, sagt er.",
+        "Wenn {Name} in seiner Liste blättert, schauen alle auf den Boden. Ich auch."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Pfarrer. Er zählt mit, wie oft hier gelogen wird, und liest sonntags die Zahl vor.",
+      "Bei {Name} beicht ich nicht mehr. Da steht’s am nächsten Tag an der Mühle.",
+      "{Name} predigt über Lügen. Da kennt er sich aus.",
+      "{Name} beichtet ins Salzfass. Drum schmeckt’s bei ihm nie nach was."
+    ],
+    "gone": [
+      "{Name} hat uns alle getauft und beerdigt. Und unsere Lügen gezählt, dreißig Jahre lang.",
+      "Viele haben {Name} was gebeichtet und es dann bereut. Fang da mal an.",
+      "Sonntag ohne Predigt. Die einen beten drum, die anderen haben Angst."
+    ]
+  },
   "voiceRules": {
     "address": "mein Kind",
     "nameStyle": "firstname",

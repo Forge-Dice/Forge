@@ -71,7 +71,8 @@
     {
       "with": "villager:reuben-dunnage",
       "cause": "Der Wachtmeister hat ihn einmal eine Woche in Ketten gelegt.",
-      "said": "{Name} hat mich eine Woche in Ketten gelegt. So was vergisst man nicht."
+      "said": "{Name} hat mich eine Woche in Ketten gelegt. So was vergisst man nicht.",
+      "told": "{Gegner} hat {Name} eine Woche lang in Ketten gelegt. Rausgekommen ist dabei nichts."
     }
   ],
   "protects": [
@@ -169,9 +170,26 @@
       "kind": "object",
       "name": "die Schaufel seines Vaters",
       "text": "Der Stiel ist dreimal ersetzt, das Blatt nie. Er spricht mit ihr.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Schaufel ist noch von seinem Vater. Drei neue Stiele, aber immer dasselbe Blatt.",
+        "{Name} hat der Schaufel gute Nacht gesagt. Wer so was wegnimmt, der weiß, wem er wehtut."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} gräbt die Gräber. Er singt dabei Schlaflieder, aber nur, solang keiner drinliegt.",
+      "{Name} drückt jedem Toten einen Klumpen Lehm in die Hand. Was er mit den Abdrücken macht, will ich nicht wissen.",
+      "Vor {Name} haben viele Angst. Dabei entschuldigt er sich, wenn er dir im Weg steht.",
+      "{Name} redet mit seiner Schaufel. Sie antwortet nicht, falls du das fragen willst."
+    ],
+    "gone": [
+      "{Name} hat hier alle unter die Erde gebracht. Und jetzt steht keiner da, der’s für ihn macht.",
+      "Still war er. Wenn einer geweint hat, ist {Name} weggegangen und später wiedergekommen.",
+      "Den {Name} hat keiner eingeladen, und trotzdem war er auf jeder Beerdigung der Wichtigste."
+    ]
+  },
   "voiceRules": {
     "address": "",
     "prefixes": [

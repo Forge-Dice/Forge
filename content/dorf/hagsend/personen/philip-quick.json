@@ -95,7 +95,8 @@
     {
       "with": "villager:oliver-nettleby",
       "cause": "Oliver hat für den Bart und die Wurzeln einzeln kassiert. Jetzt führt er Philip im Wirtshaus vor und streicht für jeden Befehl eine neue Runde ein.",
-      "said": "{Name} hat für Bart und Wurzeln einzeln kassiert. Jetzt führt er mich im Wirtshaus vor wie einen Tanzbären."
+      "said": "{Name} hat für Bart und Wurzeln einzeln kassiert. Jetzt führt er mich im Wirtshaus vor wie einen Tanzbären.",
+      "told": "{Gegner} hat ihm den Bart abgeschoren und führt {Name} jetzt im Wirtshaus vor. Für jeden Befehl gibt’s eine Runde."
     }
   ],
   "protects": [
@@ -151,16 +152,37 @@
       "kind": "object",
       "name": "der blaue Bartbecher",
       "text": "Der Steg über der Milch hält ihm noch immer die Oberlippe trocken. Einer der Henkel ist für die Hand, der andere war für den Kamm.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Becher hat oben einen Steg, damit der Bart trocken bleibt. {Name} trinkt noch immer draus, ohne Bart.",
+        "Aus dem blauen Becher hat früher der Bart getrunken, sagt {Name}. Er meint das ernst."
+      ]
     },
     {
       "id": "ecke",
       "kind": "place",
       "name": "die windstille Ecke hinter der Mehltruhe",
       "text": "Dort kommt kein Hauch an sein Kinn. Er verbringt die halbe Mittagspause damit, sich lauter Kleinigkeiten vorzunehmen und dann etwas anderes zu tun.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Hinter der Truhe zieht’s nicht. Da spürt {Name} nichts am Kinn, und dann kann er selber denken.",
+        "In der Ecke macht {Name} Pause. Da befiehlt ihm keiner was."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} heizt den Ofen. Sein Bart sagt ihm, was er machen soll. Jetzt ist der Bart ab, und er wartet trotzdem.",
+      "{Name} stellt seinem Bart abends Milch hin. Dem abgeschnittenen. Falls er heimkommt.",
+      "{Name} legt sich auf den Backtisch, wenn’s ihn am Kinn kitzelt, und wartet auf Befehle. Mach ja keinen Spaß damit.",
+      "Wer dem {Name} was befehlen will, muss nur leise reden und am Kinn anfangen. Das wissen leider ein paar."
+    ],
+    "gone": [
+      "{Name} hat immer gemacht, was der Bart gesagt hat. Wer weiß, was der ihm zuletzt gesagt hat.",
+      "Auf dem Fensterbrett steht noch die Milch. Die trinkt jetzt die Katze.",
+      "Der Ofen ist kalt. {Name} war der Einzige, der’s darin ausgehalten hat."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

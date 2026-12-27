@@ -93,7 +93,8 @@
     {
       "with": "villager:louisa-kilvert",
       "cause": "Sie verlangte vor den versammelten Gästen den Fahrpreis zum Bahnhof und wog ihm schon einmal den Mantel ab.",
-      "said": "{Name} hat vor allen Gästen den Fahrpreis zum Bahnhof verlangt. Und schon mal meinen Mantel gewogen."
+      "said": "{Name} hat vor allen Gästen den Fahrpreis zum Bahnhof verlangt. Und schon mal meinen Mantel gewogen.",
+      "told": "{Gegner} hat vor allen Gästen gefragt, was der Zug für ihn kostet, und schon mal seinen Mantel gewogen. {Name} hat gemeint, sie schickt ihn fort."
     }
   ],
   "protects": [
@@ -156,7 +157,11 @@
       "kind": "object",
       "name": "das Stundenglas mit dem grünen Sand",
       "text": "Stand auf dem Tisch des letzten Abtes. Zum Hochzeitstag hat Louisa zwei goldene Späne dazugetan. Bei jedem Wenden sucht er sie.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Im Stundenglas sind zwei goldene Späne. Die hat seine Frau reingetan, zum Hochzeitstag.",
+        "Bei {Name} zahlst du eine Stunde Schweigen, und das Glas läuft dabei. Ich hab nach fünf Minuten geredet."
+      ]
     },
     {
       "id": "hund",
@@ -164,9 +169,26 @@
       "name": "Hofhund Brüderchen",
       "text": "Sitzt vor der Pforte und winselt jeden an, der länger als eine Woche weg war. Für diese Kundschaft gibt Leonard Rabatt.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Hund heult jeden an, der eine Woche weg war. {Name} gibt denen dann Rabatt.",
+        "Brüderchen heißt der Hund. Der kennt alle Leute, die nicht gesucht werden wollen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} passt auf die Klosterruine auf und vermietet Zellen. Für ein Bett dort zahlst du auch die Stille.",
+      "Wenn der Wachtmeister klopft, müssen die Gäste von {Name} singen. Als wär’s ein Chor.",
+      "Bei {Name} schläft, wer nicht gefunden werden will. Er fragt nicht, und das kostet extra.",
+      "{Name} streitet nur mit seiner Louisa. Mit allen anderen schweigt er, gegen Geld."
+    ],
+    "gone": [
+      "{Name} hat viele versteckt. Wer weiß, wer davon was dagegen hat, dass er redet.",
+      "Im Kloster ist es jetzt wirklich still. Umsonst.",
+      "Sein Hund sitzt an der Pforte und heult jeden an, der vorbeikommt."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

@@ -99,7 +99,8 @@
     {
       "with": "villager:phoebe-radlett",
       "cause": "Phoebe rief am Zahltag in die Runde, dass die Männer zum Abschaffen der Frauenarbeit eine Frau beschäftigen. Drei verlangten ihr Geld zurück, einer auch den Lohn für zwei Stunden am Blasebalg.",
-      "said": "{Name} hat am Zahltag rumgerufen, dass ausgerechnet eine Frau gegen Frauenarbeit kämpft. Drei wollten ihr Geld zurück."
+      "said": "{Name} hat am Zahltag rumgerufen, dass ausgerechnet eine Frau gegen Frauenarbeit kämpft. Drei wollten ihr Geld zurück.",
+      "told": "{Gegner} hat am Zahltag gerufen, dass die Männer eine Frau brauchen, um die Frauenarbeit abzuschaffen. Drei wollten von {Name} ihr Geld zurück."
     }
   ],
   "protects": [
@@ -156,16 +157,37 @@
       "kind": "object",
       "name": "der hundertste Nagel",
       "text": "Der erste gerade unter neunundneunzig krummen. Ihr Vater bog ihn zu einem Ring, als er sie zur Gesellin machte. Sie hat ihm das bis zum Schluss vorgehalten.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das war ihr erster gerader Nagel. Der hundertste. Der Vater hat ihr einen Ring draus gebogen.",
+        "Neunundneunzig sind krumm geworden, und der hat gehalten. {Name} trägt ihn, wenn sie in die Kirche geht."
+      ]
     },
     {
       "id": "tritt",
       "kind": "place",
       "name": "die gemauerte Stufe an der Esse",
       "text": "Sie hat sie gemauert, damit Minnie ihr beim Arbeiten über die Schulter gucken konnte. Im feuchten Mörtel hat die Tochter damals mit dem ersten geraden Nagel ihren Namen geschrieben.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Stufe hat {Name} gemauert, damit ihre Tochter beim Schmieden zuschauen kann.",
+        "In der Stufe steht der Name von ihrer Minnie. Mit einem Nagel in den nassen Mörtel geschrieben."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht Nägel. Und schreibt Flugblätter gegen die Frauenarbeit. Während sie selber arbeitet, ja.",
+      "{Name} schlägt für jede offene Rechnung einen Nagel durch den Tisch. Pass auf deine Knie auf.",
+      "{Name} lässt die Herren den Blasebalg treten und redet dabei. Danach sind sie ihrer Meinung. Oder tot vor Müdigkeit.",
+      "Ihre Nägel sind grade. Alles andere sag ich ihr lieber nicht ins Gesicht."
+    ],
+    "gone": [
+      "Unter dem Esstisch stehen noch die Nägel. Da hat {Name} nicht mehr jede Rechnung gekriegt.",
+      "{Name} hat den ganzen Tag gehämmert und dabei gepredigt. Mir wird das Gepredige fehlen. Glaubst du das?",
+      "Sie hat gewusst, wer ihr was schuldet. Da waren viele dabei."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

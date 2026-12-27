@@ -94,12 +94,14 @@
     {
       "with": "villager:sybil-twigg",
       "cause": "Sie ließ ihn mit dem Finger die Stelle zeigen, an der er „Treueschwur“ gelesen haben wollte. Über „Kaufpreis“ hat er eine geschlagene Viertelstunde gesessen, während sie den anderen schon Tee einschenkte.",
-      "said": "{Name} hat mich mit dem Finger die Stelle suchen lassen, wo ich „Treueschwur“ gelesen haben wollte. Ich saß eine Viertelstunde da, und sie hat den anderen Tee eingeschenkt."
+      "said": "{Name} hat mich mit dem Finger die Stelle suchen lassen, wo ich „Treueschwur“ gelesen haben wollte. Ich saß eine Viertelstunde da, und sie hat den anderen Tee eingeschenkt.",
+      "told": "{Gegner} hat ihn vor allen Wörter lesen lassen, die er nicht kann. {Name} hat eine Viertelstunde für „Kaufpreis“ gebraucht."
     },
     {
       "with": "villager:ursula-vickers",
       "cause": "Sie hat den Kelch im Pfarrkamin zugemauert. Ausgerechnet ihm zieht die Kirche jetzt jeden Monat für das fehlende Silber etwas vom Lohn ab.",
-      "said": "{Name} hat den Kelch im Pfarrkamin eingemauert. Und mir zieht die Kirche jetzt jeden Monat was vom Lohn ab."
+      "said": "{Name} hat den Kelch im Pfarrkamin eingemauert. Und mir zieht die Kirche jetzt jeden Monat was vom Lohn ab.",
+      "told": "{Gegner} hat den Kelch in den Kamin vom Pfarrhaus eingemauert. Und {Name} zieht die Kirche jetzt das Silber vom Lohn ab."
     }
   ],
   "protects": [
@@ -164,7 +166,11 @@
       "name": "der ausgetretene Stein vor der Kirchentür",
       "text": "Hier hat er mit seiner Frau beim ersten Aufgebot so lange gewartet, bis sie sich beide hineingetraut haben. Er fegt den Sand mit der Hand aus der Kuhle.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Vor der Kirchentür haben {Name} und seine Frau so lang gestanden, bis sie sich getraut haben. Da ist eine Kuhle.",
+        "Den Stein vor der Tür fegt {Name} mit der Hand. Mit dem Besen geht’s ihm zu grob."
+      ]
     },
     {
       "id": "feierabend",
@@ -172,9 +178,26 @@
       "name": "der kleine Messingschlüssel",
       "text": "Er schließt damit die Kiste mit dem Brautschleier seiner Frau ab. Wenn die Kirche zu ist, macht er die Kiste einmal auf und sagt ihr, wie der Tag war.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Mit dem Schlüssel sperrt {Name} die Kiste vom Brautschleier auf. Dann erzählt er seiner Frau vom Tag.",
+        "Der Schlüssel ist klein und aus Messing. Der von der Kirche ist viel größer, aber den hier hütet er mehr."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Küster. Er fragt am Kirchentor, welches Nasenloch dir zuerst blutet. Gib was in die Büchse.",
+      "{Name} lässt die Kniekissen antreten und liest die Namen vor. Meins hat schon mal am kalten Stein gestanden.",
+      "{Name} weiß, wer in der Kirche spendet und wer nur so tut.",
+      "{Name} ist ein harter Hund, aber abends redet er mit dem Schleier von seiner Frau."
+    ],
+    "gone": [
+      "{Name} hat die Kirche aufgesperrt, seit ich klein war. Heut hat sie keiner aufgesperrt.",
+      "Er hat mit der toten Frau geredet, jeden Abend. Jetzt ist es bei ihnen beiden still.",
+      "Er hat jedem in die Büchse geschaut. Beliebt macht einen das nicht."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

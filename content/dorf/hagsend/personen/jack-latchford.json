@@ -94,7 +94,8 @@
     {
       "with": "villager:sam-vickers",
       "cause": "Sam hat die Gemeindekatze auf die Ziellinie gelegt. An dem Abend blieb sogar das langsamste Frettchen im Startkasten. Jack musste Gall den Ofenschirm zurückgeben.",
-      "said": "{Name} hat die Gemeindekatze auf die Ziellinie gelegt. Kein Frettchen ist losgelaufen, und ich musste Gall den Ofenschirm zurückgeben."
+      "said": "{Name} hat die Gemeindekatze auf die Ziellinie gelegt. Kein Frettchen ist losgelaufen, und ich musste Gall den Ofenschirm zurückgeben.",
+      "told": "{Gegner} hat beim Rennen eine Katze auf die Ziellinie gelegt. Kein Frettchen ist gestartet, und {Name} musste alle Einsätze zurückzahlen."
     }
   ],
   "protects": [
@@ -136,16 +137,37 @@
       "name": "Frettchen Amen",
       "text": "Ganz weiß bis auf einen braunen Fleck am Hinterteil. Seine erste Grabrede hat Jack wirklich weinend gehalten. Beim letzten Wort kam der Kopf unter seiner Hand hervor.",
       "strength": 5,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Das Frettchen ist weiß, bis auf einen braunen Fleck am Hintern. Es stellt sich tot, wenn {Name} das will.",
+        "Bei der ersten Grabrede hat {Name} wirklich geweint. Und dann ist das Vieh wieder aufgestanden."
+      ]
     },
     {
       "id": "kurve",
       "kind": "place",
       "name": "die Kurve am Schankofen",
       "text": "Wo Gall ihren Absatz ins Holz gesetzt hat, schneidet Amen die Kurve. Jack kniet an jedem Renntag mit einem Lappen dort, bis die Bahn wieder glänzt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Am Ofen in der Schenke ist die Kurve von der Rennbahn. {Name} poliert die vor jedem Rennen.",
+        "Wer die Kurve am Ofen kriegt, gewinnt. Darauf haben schon viele ihr Geld verloren."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} lässt Frettchen um die Wette rennen. Wenn eins umfällt, hält er eine Grabrede. Meistens lebt’s noch.",
+      "{Name} ist siebzehn und nimmt Wetten an. Gewonnen hab ich da noch nie.",
+      "Die Frettchen von {Name} ziehen gern Schlüssel in ihren Bau. Pass auf deine Taschen auf.",
+      "{Name} redet am Grab besser als der Pfarrer. Halt für Frettchen."
+    ],
+    "gone": [
+      "{Name} hat für seine Tiere Grabreden gehalten, da hat die ganze Schenke geweint. Wer hält jetzt seine?",
+      "Siebzehn, und immer irgendwas am Laufen. Wettgeld ist auch noch offen.",
+      "Die Frettchen kommen nicht mehr raus. Die warten auf den Schlüsselbund."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

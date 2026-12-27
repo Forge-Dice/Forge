@@ -93,7 +93,8 @@
     {
       "with": "villager:michael-parslow",
       "cause": "Michael hat ihr von der versprochenen Werkstatt nur das Schild gebracht. Darauf steht „Michael Parslow, Meister. Mit Hilfe der Familie.“ Sie hat es ihm zum Frühstück unter das Ei gelegt.",
-      "said": "{Name} hat mir von der versprochenen Werkstatt nur das Schild gebracht. Da steht sein Name drauf. „Mit Hilfe der Familie.“"
+      "said": "{Name} hat mir von der versprochenen Werkstatt nur das Schild gebracht. Da steht sein Name drauf. „Mit Hilfe der Familie.“",
+      "told": "{Gegner} hat ihr eine Werkstatt versprochen und ein Schild gebracht, auf dem nur sein Name steht. {Name} hat’s ihm unters Frühstücksei gelegt."
     }
   ],
   "protects": [
@@ -142,7 +143,11 @@
       "kind": "place",
       "name": "der schmale Steg im Radhaus",
       "text": "Auf der mittleren Bohle kann sie bei laufendem Rad mit der linken Hand den Bach fühlen und rechts den trockenen Staub vom Mahlboden. Hier durfte sie beim Vater zum ersten Mal allein bleiben.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Steg geht mitten durchs Radhaus. Da stand {Name} schon als Kind neben ihrem Vater.",
+        "Auf dem Steg spürst du links das Wasser und rechts das Mehl. {Name} sagt, da merkt sie, ob alles stimmt."
+      ]
     },
     {
       "id": "krumm",
@@ -150,16 +155,37 @@
       "name": "Katze Späne",
       "text": "Sieht aus wie das Holz auf der Werkbank und hat die gleiche Angewohnheit, sich um Matildas Knöchel zu ringeln. Beim ersten fremden Schritt springt sie in den Frühstückskorb.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Katze sieht aus wie ein Haufen Späne. Ich wär schon mal fast draufgetreten.",
+        "Wenn ein Fremder kommt, springt Späne in den Frühstückskorb. {Name} hat sie noch nie rausgeworfen."
+      ]
     },
     {
       "id": "modell",
       "kind": "object",
       "name": "das kleine Mühlrad aus Löffeln",
       "text": "Hat sie für ihren Bruder gebaut, damit er die Drehrichtung endlich behält. Zum Tee liegen immer noch zwei Löffel zu wenig auf dem Tisch.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Ein Mühlrad aus Löffeln ist das. {Name} hat’s ihrem Bruder gebaut, damit er kapiert, wo’s rumgeht.",
+        "Seit {Name} das Rad gebaut hat, fehlen beim Tee zwei Löffel. Das war’s ihr wert."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hält die Mühle am Laufen. Ihr Bruder hält Vorträge drüber.",
+      "{Name} klopft ihrem Bruder an die Stirn, wenn er prahlt. Klingt hohl, sagt sie. Stimmt auch.",
+      "Einmal im Monat müssen alle an der Mühle still sein, für einen Knecht, der dort taub geworden ist. {Name} will das so.",
+      "Wenn am Rad was knirscht, holst du {Name}. Wenn du reden willst, holst du ihren Bruder."
+    ],
+    "gone": [
+      "Ohne {Name} steht das Rad bald. Ihr Bruder kann’s nicht, das wissen alle außer ihm.",
+      "{Name} hat die Arbeit gemacht, und der Bruder hat den Titel gekriegt. Geärgert hat sie das jeden Tag.",
+      "Sie konnte am Geräusch hören, welcher Zahn am Rad locker ist."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

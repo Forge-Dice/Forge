@@ -100,7 +100,8 @@
     {
       "with": "villager:lettice-gawber",
       "cause": "Auf Lettices Ziegel entdeckte er denselben Brandstempel wie auf den Dammsteinen. Zum ersten Mal traut er ihren Füßen nicht mehr.",
-      "said": "Auf {Name}s Ziegel ist derselbe Brandstempel wie auf den Dammsteinen. Zum ersten Mal trau ich meiner eigenen Tochter nicht."
+      "said": "Auf {Name}s Ziegel ist derselbe Brandstempel wie auf den Dammsteinen. Zum ersten Mal trau ich meiner eigenen Tochter nicht.",
+      "told": "{Name} hat auf einem Torfziegel von {Gegner} das Zeichen vom Müller gefunden. Seitdem traut er der eigenen Tochter nicht mehr."
     }
   ],
   "protects": [
@@ -194,16 +195,37 @@
       "kind": "object",
       "name": "der Rock mit dem ewigen Riss",
       "text": "Innen am Ellenbogen hat Harriet eine Hand aufgezeichnet. Beim Anziehen schiebt er die eigene genau hinein und prüft, ob sie schon kleiner ist.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Rock reißt jedes Jahr an derselben Stelle, und jedes Jahr wird er geflickt. Das muss so sein.",
+        "Innen am Ellbogen hat ihm seine Frau eine Hand reingemalt. {Name} legt seine immer genau drauf."
+      ]
     },
     {
       "id": "erster",
       "kind": "place",
       "name": "der erste Stich der Stecher",
       "text": "Eine einzige trockene Kante ist geblieben. Jeden Mai stehen die jüngsten Arbeiter dort zum ersten Mal mit einem ganzen Tag Lohn in der Hand.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das ist die Stelle, wo zum allerersten Mal Torf gestochen wurde. Eine trockene Kante, mehr ist nicht übrig.",
+        "Im Mai kriegen da die Jüngsten ihren ersten vollen Lohn. {Name} zahlt ihn selber aus."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} führt die Torfstecher an. Was der sagt, wird gemacht, auch wenn er flucht.",
+      "{Name} zieht jedes Frühjahr denselben alten Rock an, bis die Naht platzt. Dann erst wird gestochen.",
+      "Im Winter versteigert {Name} den Platz unter seinem Tisch. Wer verliert, muss die Füße hochhalten.",
+      "{Name} ist stur wie ein Pfahl im Moor. Aber seine Leute hungern nicht."
+    ],
+    "gone": [
+      "{Name} war der Vorsteher, vierzig Jahre. Jetzt streiten sich drei darum.",
+      "Laut war er. Aber im Winter hat er dafür gesorgt, dass jeder Torf hatte.",
+      "Ohne {Name} fängt im Frühjahr keiner an zu stechen. Das macht man hier nicht."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

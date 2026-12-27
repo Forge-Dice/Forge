@@ -91,7 +91,8 @@
     {
       "with": "villager:edwin-blackett",
       "cause": "Edwin hat die Loknummer im Antrag für das Waschrecht nachgeschlagen und vor dem Müller gelacht.",
-      "said": "{Name} hat in meinem Antrag die Loknummer nachgeschlagen und vor dem Müller über mich gelacht."
+      "said": "{Name} hat in meinem Antrag die Loknummer nachgeschlagen und vor dem Müller über mich gelacht.",
+      "told": "{Gegner} hat eine Nummer in ihrem Antrag nachgeschlagen und {Name} dann vor dem Müller ausgelacht."
     }
   ],
   "protects": [
@@ -140,16 +141,37 @@
       "kind": "object",
       "name": "das Hemd mit der Messingnummer",
       "text": "Ihr Mann gab es ihr beim ersten Kennenlernen zum Waschen. Er kam wegen des Hemds zwölf Mal wieder, beim dreizehnten Mal blieb er.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Hemd hat ihr Mann beim ersten Mal zum Waschen gebracht. Dann kam er zwölf Mal wieder, immer mit demselben Hemd.",
+        "{Name} hat das Hemd aufgehoben, obwohl er längst tot ist. Mit der Messingnummer dran."
+      ]
     },
     {
       "id": "bucht",
       "kind": "place",
       "name": "die Wäschebucht am Mühlgraben",
       "text": "Im Lehm sind noch die zwei Stufen von der Bahn. Oben wurden die Hemden gezählt, unten die Wunden darunter.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In der Bucht am Mühlgraben sind zwei Stufen im Lehm. Da steht {Name} seit fünfzig Jahren und wäscht.",
+        "Nach dem Unglück haben sie an der Bucht die Hemden der Verletzten gezählt. Darüber redet {Name} nicht gern."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat ihr Leben lang für die Bahn gewaschen. Eigentlich ist sie im Ruhestand, aber das hat ihr keiner gesagt.",
+      "Wer zu {Name} an den Mühlgraben kommt, muss mit anpacken. Auch der Müller hält da eine Ecke vom Laken.",
+      "{Name} ist achtundsiebzig und hat Hände wie ein Kutscher.",
+      "Bei {Name} erfährt man am Waschtag alles. Wer Blut im Hemd hat, wer fremdgeht, alles."
+    ],
+    "gone": [
+      "{Name} hat fünfzig Jahre die Hemden der Bahnleute gewaschen. Sie wusste, wem welches gehört.",
+      "Achtundsiebzig war sie. Und hat mich letzte Woche noch einen Schwächling genannt.",
+      "Am Waschtag war es bei {Name} immer lustig. Zum Weglaufen, aber lustig."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

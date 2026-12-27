@@ -105,12 +105,14 @@
     {
       "with": "villager:wilfred-woolgar",
       "cause": "Der Barbier hat ihm mit einem feuchten Handtuch vor den Fischweibern den Mund ausgewischt. Wer den grünen Fleck im Schaufenster noch mit geschlossenen Augen findet, kriegt bei Wilfred eine Rasur umsonst.",
-      "said": "{Name} hat mir vor den Fischweibern mit einem nassen Handtuch den Mund abgewischt. Das grüne Handtuch hängt seitdem in seinem Fenster."
+      "said": "{Name} hat mir vor den Fischweibern mit einem nassen Handtuch den Mund abgewischt. Das grüne Handtuch hängt seitdem in seinem Fenster.",
+      "told": "{Gegner} hat ihm mitten am Markt den Mund ausgewischt wie einem Kind. Und verlost jetzt den grünen Fleck gegen eine Rasur. {Name} hat gebrüllt."
     },
     {
       "with": "villager:owen-prowse",
       "cause": "Der Schleusenwärter will den Brunnen auf eigene Kosten ausschöpfen lassen und Rebecca beim Müller anzeigen, sobald er den Schlüssel hat. Tobias hat für die Nacht schon bei der Schlammgemeinde gefragt, wer Owens Stiefel erben will.",
-      "said": "{Name} will den Brunnen ausschöpfen lassen und Rebecca beim Müller anzeigen, sobald er den Schlüssel hat."
+      "said": "{Name} will den Brunnen ausschöpfen lassen und Rebecca beim Müller anzeigen, sobald er den Schlüssel hat.",
+      "told": "{Gegner} will den Brunnen leer schöpfen, damit rauskommt, was {Name} und die Rebecca da machen. {Name} hat schon gefragt, wer die Stiefel vom Owen erbt."
     }
   ],
   "protects": [
@@ -183,7 +185,11 @@
       "name": "die Apfelkiste mit der roten Krone",
       "text": "Mutter stellte ihn beim ersten Verkauf darauf, damit er das Geld selber entgegennehmen konnte. Innen auf dem Boden stehen noch die Preise für Fallobst.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Auf der Kiste ist {Name} gestanden, als er das erste Mal Äpfel verkauft hat. Die Preise stehen noch drin.",
+        "{Name} steigt auf die Kiste, wenn’s ernst wird. Mit der roten Krone drauf."
+      ]
     },
     {
       "id": "rast",
@@ -191,9 +197,26 @@
       "name": "der schmale Gang zwischen den Eierständen",
       "text": "Vom Markt aus sieht man den kleinen Tisch dort nicht. Susan und er essen da jeden Tag zusammen das erste Ei, das nicht mehr in den Verkauf darf.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Zwischen den Eierständen essen {Name} und die Susan jeden Tag das alte Ei. Zusammen, da sieht sie keiner.",
+        "In dem Gang steht ein kleiner Tisch. Für zwei. Setz dich da nicht hin."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} trinkt mittags aus dem Brunnen und zeigt allen die grüne Zunge. Das ist sein Beweis.",
+      "{Name} verhaftet Körbe. Holt sie keiner ab, werden sie im Brunnen verhört.",
+      "{Name} ist Marktaufseher und nimmt’s genau. Mit dir auch, wart ab.",
+      "{Name} sagt, mit dem Brunnen stimmt was nicht. Und dem Müller passt das gar nicht."
+    ],
+    "gone": [
+      "{Name} hat gesagt, das Wasser ist grün. Und dann war {Name} weg. Ich trink nur noch Bier.",
+      "Im Brunnen hängt noch ein Korb. Den hat keiner mehr raufgezogen.",
+      "Seine Zunge war grün, und keiner hat’s hören wollen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

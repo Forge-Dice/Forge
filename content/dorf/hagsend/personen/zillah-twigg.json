@@ -102,12 +102,14 @@
     {
       "with": "villager:susannah-tredwell",
       "cause": "Die Hebamme hat den Traum gehört und vor der ganzen Schule gefragt, ob man mit vollem Mund noch um Hilfe rufen könne. Seither legt Zillah beim Frühstück den Löffel weg, sobald es an der Tür klopft.",
-      "said": "{Name} hat meinen Traum gehört und vor der ganzen Schule gefragt, ob man mit vollem Mund noch um Hilfe rufen kann."
+      "said": "{Name} hat meinen Traum gehört und vor der ganzen Schule gefragt, ob man mit vollem Mund noch um Hilfe rufen kann.",
+      "told": "{Gegner} hat vor der ganzen Schule nach dem Tod von der Magd gefragt. {Name} isst seither nichts mehr, wenn’s klopft."
     },
     {
       "with": "villager:hosea-vantry",
       "cause": "Vantry hat ihre Entschuldigung ungelesen zurückgeschickt. Den roten Strich an der Anrede hält sie für die Note, die der Herr ihrer Reue gibt.",
-      "said": "{Name} hat meine Entschuldigung ungelesen zurückgeschickt. Mit einem roten Strich an der Anrede."
+      "said": "{Name} hat meine Entschuldigung ungelesen zurückgeschickt. Mit einem roten Strich an der Anrede.",
+      "told": "{Name} hat ihm eine Entschuldigung geschrieben, und {Gegner} hat sie zurückgeschickt, ungelesen, mit einem roten Strich."
     }
   ],
   "protects": [
@@ -148,16 +150,37 @@
       "kind": "object",
       "name": "der Bogen mit den vielen Anreden",
       "text": "Sybil begann ganz oben links und ließ mit jeder neuen Anrede ein wenig mehr Platz. In die weiße Mitte passt noch genau die Hand, mit der Zillah geschrieben hat.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf dem Blatt steht zwanzigmal die Anrede und dann nichts mehr. An die tote Magd. {Name} schafft’s nie weiter.",
+        "Das hat die Schwester für {Name} geschrieben, und jedes Mal hat {Name} wieder von vorn angefangen."
+      ]
     },
     {
       "id": "schaukel",
       "kind": "place",
       "name": "die letzte Schaukel auf der Schulwiese",
       "text": "Die Wiese ist verkauft. Solange sie jeden Tag um dieselbe Zeit hier sitzt, soll der neue Besitzer glauben, er hätte eine Aufsicht mitgekauft.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Wiese ist verkauft, aber {Name} sitzt jeden Tag bei der Schaukel. Damit keiner merkt, dass sie leer ist.",
+        "Auf der letzten Schaukel wird nicht mehr geschaukelt. {Name} passt trotzdem auf."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} war mal Lehrerin. Eine Magd ist damals gestorben, und {Name} diktiert ihr noch im Schlaf eine Entschuldigung.",
+      "{Name} fragt jeden Morgen die Landkarte, wo sie im Traum war. Und näht den Weg mit Wolle rein.",
+      "{Name} hat den Kindern beigebracht, dass sie summen, wenn einer lügt. Red bei ihr nicht zu viel.",
+      "{Name} ist zweiundsiebzig und sitzt noch jeden Tag an der Schaukel. Als wär da jemand."
+    ],
+    "gone": [
+      "{Name} hat die Entschuldigung an die Magd nie fertig geschrieben. Und jetzt ist es zu spät dafür.",
+      "Die Kinder summen, wenn einer lügt. Heut hat die ganze Klasse gesummt, als der Rat kam.",
+      "Auf der Landkarte ist noch ihr letzter Weg in roter Wolle. Er hört mitten im Wald auf."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

@@ -108,12 +108,14 @@
     {
       "with": "villager:susan-wetherell",
       "cause": "Susan hat einem Freier die Tür zum Hinterhaus aufgemacht, während die andern zwei noch am Tisch saßen. Sie hat ihm angedroht, den Brief seiner Frau dazuzulegen. Dann verliert Solomon den Laden und muss dreimal auszahlen.",
-      "said": "{Name} hat einem Freier die Tür zum Hinterhaus aufgemacht und droht mir mit dem Brief seiner Frau. Dann verlier ich den Laden."
+      "said": "{Name} hat einem Freier die Tür zum Hinterhaus aufgemacht und droht mir mit dem Brief seiner Frau. Dann verlier ich den Laden.",
+      "told": "{Gegner} hat einem Freier die Hintertür aufgemacht, und die anderen zwei saßen noch bei {Name} am Tisch. Wenn das rauskommt, verliert er den Laden."
     },
     {
       "with": "villager:osmond-ridout",
       "cause": "Er hat einen halben Winter für Auskunft über seine Frau bezahlt. Die letzte Spur führte zu einer Perücke auf dem Feld. Der Alte wollte noch Finderlohn.",
-      "said": "Ich hab {Name} einen halben Winter für Auskunft über meine Frau bezahlt. Die letzte Spur war eine Perücke auf dem Feld. Und er wollte noch Finderlohn."
+      "said": "Ich hab {Name} einen halben Winter für Auskunft über meine Frau bezahlt. Die letzte Spur war eine Perücke auf dem Feld. Und er wollte noch Finderlohn.",
+      "told": "{Name} hat {Gegner} bezahlt, damit er seine Frau sucht. Gefunden hat der nur eine Perücke im Feld. Und wollte noch Finderlohn."
     }
   ],
   "protects": [
@@ -187,16 +189,37 @@
       "kind": "object",
       "name": "die Büste der Krämerin",
       "text": "Vera hat am rechten Ohr die Kerbe vergessen. Solomon drückte sie selber mit dem Nagel hinein. Bei seiner Frau blieb dort immer das Band der Haube hängen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist seine Frau aus Wachs. Die echte ist weg. {Name} hat ihr sogar die Kerbe am Ohr gemacht.",
+        "Die Vera hat den Kopf gemacht. {Name} grüßt ihn jeden Morgen und dreht ihn dann um."
+      ]
     },
     {
       "id": "tuer",
       "kind": "place",
       "name": "die Schwelle vom Eckladen",
       "text": "Am Tag, als sie den Laden aufmachten, stand das Wasser vor der Tür. Er trug sie über die Lache. Beim Umbau ließ sie den Stein mit der kleinen Kuhle für seinen Absatz in die neue Tür setzen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Über die Schwelle hat {Name} seine Frau getragen, weil da Wasser stand. Am ersten Tag vom Laden.",
+        "In der Schwelle ist eine kleine Mulde von seinem Absatz. Die Frau hat den Stein extra wieder einbauen lassen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat drei Männern seine Tochter versprochen. Und er hat von allen dreien Geld.",
+      "{Name} dreht im Laden den Kopf von seiner Frau herum. Aus Wachs. Du siehst dran, wer grad gut zahlt.",
+      "{Name} übt im Laden Hochzeiten. Die Sackkarre ist die Braut. Und die Kasse ist der Pfarrer.",
+      "Kauf bei {Name}, aber lies die Rechnung zweimal. Dreimal, wenn er freundlich ist."
+    ],
+    "gone": [
+      "{Name} hat drei Freier, und alle drei wollten Geld zurück. Jetzt steht’s eins zu null, ich weiß bloß nicht, für wen.",
+      "Der Wachskopf schaut noch zur Tür. Keiner dreht ihn.",
+      "Er hat gesagt, seine Frau ist auf Reisen. Und dabei nie jemandem in die Augen geschaut."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

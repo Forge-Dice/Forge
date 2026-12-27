@@ -103,7 +103,8 @@
     {
       "with": "villager:nora-nettleby",
       "cause": "Nora beteuerte bei der Wache, der Mann hätte nie eine Anschrift gesehen. Mabel musste dem Kerl die ganze Nacht am Hoftor erklären, warum er die Straße auf dem Paket nicht finden würde.",
-      "said": "{Name} hat der Wache geschworen, der Mann hätte nie eine Anschrift gesehen. Ich durfte ihm die ganze Nacht am Hoftor erklären, warum er die Straße nicht findet."
+      "said": "{Name} hat der Wache geschworen, der Mann hätte nie eine Anschrift gesehen. Ich durfte ihm die ganze Nacht am Hoftor erklären, warum er die Straße nicht findet.",
+      "told": "{Gegner} hat der Wache geschworen, ein Mann hätte die Adresse nie gesehen. {Name} hatte ihn dann die ganze Nacht vorm Hoftor."
     }
   ],
   "protects": [
@@ -174,7 +175,11 @@
       "kind": "object",
       "name": "die Leiter mit den Eschensprossen",
       "text": "War das erste Stück ihrer Aussteuer, mit dem sie oben ans Heu kam. Das letzte Stück, das sie wegen ihres Mannes noch scheuern musste.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Von der Leiter ist ihr Mann gefallen. Jetzt hängen die Handtücher dran, und seins hängt oben.",
+        "Die Leiter war das Erste, was {Name} mit in die Ehe gebracht hat. Und das Letzte, was sie für ihren Mann geputzt hat."
+      ]
     },
     {
       "id": "distel",
@@ -182,9 +187,26 @@
       "name": "Kuh Distel",
       "text": "Lässt sich nur vor dem offenen Fenster melken. Früher wartete Mabel auf den ersten Laut von draußen, um aus der Küche zu dürfen.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Kuh lässt sich nur vorm offenen Fenster melken. Da hat {Name} früher gehorcht, ob ihr Mann kommt.",
+        "Distel ist zickig, aber die Milch ist gut. {Name} hat sie gemolken, wenn sie Angst hatte."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat Kühe auf dem Kesselhof. Seit ihr Mann von der Leiter gefallen ist, geht’s ihr besser.",
+      "{Name} lässt jede Kuh die eigene Milch probieren. Was die Kuh nicht mag, trinkt sie selber.",
+      "{Name} hat die Leiter noch, von der ihr Mann gefallen ist. Da hängen jetzt Handtücher dran.",
+      "Zu {Name} kommen Frauen, die Hilfe brauchen. Mehr sag ich dir nicht."
+    ],
+    "gone": [
+      "{Name} hat den Hof allein geführt und nie geklagt. Vorher hat sie auch nicht geklagt, das war das Schlimme.",
+      "Die Kühe brüllen, weil sie keiner melkt. Geh mal rüber, das ist nicht zum Aushalten.",
+      "{Name} hat vielen Frauen geholfen. Da waren nicht alle Männer dankbar."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

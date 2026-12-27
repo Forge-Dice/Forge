@@ -93,12 +93,14 @@
     {
       "with": "villager:nell-bunce",
       "cause": "Nell hat am Freitag die verabredete Pause zu früh eingelegt. Jetzt glaubt das halbe Kirchspiel, Kitty schulde fünf ganze Pfund.",
-      "said": "{Name} hat am Freitag die Pause zu früh gemacht. Jetzt glaubt das halbe Kirchspiel, ich schulde fünf Pfund."
+      "said": "{Name} hat am Freitag die Pause zu früh gemacht. Jetzt glaubt das halbe Kirchspiel, ich schulde fünf Pfund.",
+      "told": "{Gegner} hat in der Kirche zu früh aufgehört, und seitdem glauben alle, {Name} schuldet jemandem fünf Pfund."
     },
     {
       "with": "villager:hubert-kilvert",
       "cause": "Hubert gab ihr einen von der Grabplatte abgeschriebenen Namen als den eines zahlungswilligen Gönners. Sie stand mit dem ganzen Chor auf dem Friedhof.",
-      "said": "{Name} hat mir den Namen von einem Grabstein als Gönner angedreht. Ich stand mit dem ganzen Chor auf dem Friedhof."
+      "said": "{Name} hat mir den Namen von einem Grabstein als Gönner angedreht. Ich stand mit dem ganzen Chor auf dem Friedhof.",
+      "told": "{Gegner} hat ihr einen reichen Gönner versprochen, und dann stand {Name} mit dem ganzen Chor vor seinem Grab. Der war längst tot."
     }
   ],
   "protects": [
@@ -162,16 +164,37 @@
       "kind": "object",
       "name": "der letzte Papierfisch",
       "text": "So klein, dass er nicht einmal über einen Penny reicht. Er soll unter die allerletzte Schuld geklebt werden.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der letzte Papierfisch ist so klein, dass man ihn kaum sieht. Den wollte {Name} aufheben.",
+        "{Name} klebt den Fisch erst ein, wenn keiner mehr was schuldet. Also nie."
+      ]
     },
     {
       "id": "bank",
       "kind": "place",
       "name": "der Sitz hinter der Sakristeiwand",
       "text": "Zwei Kissen, obwohl sie da immer allein sitzt. Auf dem zweiten steht die Schale für die halbe Brotzeit.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Hinter der Sakristei hat {Name} einen Platz mit zwei Kissen. Aber sie sitzt immer allein da.",
+        "Auf das zweite Kissen stellt {Name} ihr halbes Brot. Für wen, hat sie nie gesagt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} singt im Chor. Und bezahlt wird sie pro Ton. Sie lässt die unbezahlten weg.",
+      "{Name} ist elf und stellt dem Heiland Fristen. Bis Freitag. Danach geht sie zum Pfarrer.",
+      "{Name} klebt Schulden mit Papierfischen in ein Heft. Das hat irgendwas mit dem Pfarrer zu tun.",
+      "{Name} singt schön. Und sie weiß, was das wert ist."
+    ],
+    "gone": [
+      "{Name} hat gesungen wie ein Engel und gerechnet wie ein Krämer.",
+      "Im Chor fehlt jetzt der tiefe Ton. Den hat nur {Name} geschafft.",
+      "Elf. Hinter der Sakristei liegen noch ihre zwei Kissen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

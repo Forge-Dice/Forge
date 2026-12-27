@@ -109,12 +109,14 @@
     {
       "with": "villager:martha-quick",
       "cause": "Martha gab einer der Ährenleserinnen den Teigkopf ihres Mannes mit nach Hause. Beide waren fort, als die Wache kam. Auf den Ersatzmann hatte der halbe Markt gesetzt. Die Auszahlung fraß den Gewinn vom ganzen Winter.",
-      "said": "{Name} hat einer Ährenleserin den Teigkopf ihres Mannes mitgegeben. Dann waren beide weg. Die Auszahlung hat den Gewinn vom ganzen Winter gefressen."
+      "said": "{Name} hat einer Ährenleserin den Teigkopf ihres Mannes mitgegeben. Dann waren beide weg. Die Auszahlung hat den Gewinn vom ganzen Winter gefressen.",
+      "told": "{Gegner} hat einen Teigkopf hergegeben und einen Mann gewarnt, auf den das halbe Dorf gewettet hatte. {Name} hat den ganzen Winter umsonst gearbeitet."
     },
     {
       "with": "villager:philip-quick",
       "cause": "Der Bruder hat ihre Wettkasse unter die Asche gestellt und Oliver den Schlüssel auf einem Backblech nachgetragen. Jetzt lachen die Spieler, wenn sie einen Einsatz nachzählt.",
-      "said": "Mein Bruder hat meine Wettkasse unter die Asche gestellt und Oliver den Schlüssel gebracht. Jetzt lachen alle, wenn ich nachzähl."
+      "said": "Mein Bruder hat meine Wettkasse unter die Asche gestellt und Oliver den Schlüssel gebracht. Jetzt lachen alle, wenn ich nachzähl.",
+      "told": "{Gegner} hat ihre Wettkasse in der Asche versteckt und den Schlüssel weitergegeben. Seitdem lachen alle, wenn {Name} Geld zählt."
     }
   ],
   "protects": [
@@ -170,16 +172,37 @@
       "kind": "place",
       "name": "das vergitterte Backfenster",
       "text": "Hier verkaufte sie den ersten Teigmann durch die Stäbe, während der Vater vorn noch die Tür aufsperrte. Auf der Scheibe sieht man den runden Fleck von seiner Nase.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Fenster hat Gitter, und {Name} hat da als Kind ihren ersten Teigmann durchgesteckt.",
+        "Auf dem Glas ist noch ein runder Fleck, da hat ihr Vater die Nase drangedrückt."
+      ]
     },
     {
       "id": "prinz",
       "kind": "object",
       "name": "der erste Zuckerkerker",
       "text": "Philip hat ihr die Stäbe über einem Besenstiel gebogen. Seit Jahren bewahrt sie das leere Häuschen unter einer Glasglocke auf. Nur ein Gefangener aus Marzipan wäre je klein genug gewesen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das ist ein Häuschen aus Zucker mit Gittern. Drin war mal ein Gefangener aus Marzipan. Den hat wer gegessen.",
+        "{Name} hat das Zuckerhaus unter Glas. Gegessen hat’s keiner, nicht mal die Mäuse."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} backt Männer aus Teig und wettet drauf, wen die Wache als Nächstes holt. Vielleicht bist du auch dabei.",
+      "{Name} nimmt Wetten an. Beim Auszahlen legt sie deine Hand auf die Waage. Mach dich leicht.",
+      "Wenn im Fenster vom Backhaus dein Gesicht liegt, ist es besser, du gehst nicht heim.",
+      "{Name} ist nicht böse. Sie rechnet nur mit allem."
+    ],
+    "gone": [
+      "{Name} hat auf jeden hier gewettet. Ich wüsst gern, ob einer auf sie gewettet hat.",
+      "Im Fenster liegt noch der letzte Teigmann. Einer hat ihm schon den Kopf abgebrochen.",
+      "Das Backhaus hat früher gut gerochen. Jetzt riecht’s nach Geld, das keiner mehr zählt."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

@@ -90,7 +90,8 @@
     {
       "with": "villager:winifred-gall",
       "cause": "Gall bot die Gräten am Fastentag öffentlich zum Ausschlachten an und bestand auf dem Kopf für die Suppe.",
-      "said": "{Name} hat die Gräten am Fastentag öffentlich angeboten. Und auf dem Kopf für die Suppe bestanden."
+      "said": "{Name} hat die Gräten am Fastentag öffentlich angeboten. Und auf dem Kopf für die Suppe bestanden.",
+      "told": "{Gegner} hat sich in der Taverne über seine heiligen Gräten lustig gemacht und wollte den Kopf für die Suppe. {Name} hat nie wieder bei ihr getrunken."
     }
   ],
   "protects": [
@@ -148,16 +149,37 @@
       "name": "die Gräten vom Silberhecht",
       "text": "Mit blauem Garn aufgefädelt. Seit Jahren gehört eine Lücke hinter dem Kopf zum Fisch, da hat sich Lemuel beim ersten Bissen verschluckt.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Die Gräten sind von einem Silberhecht, die hat {Name} auf eine blaue Schnur gefädelt.",
+        "Eine Gräte fehlt, an der hat sich {Name} mal fast erstickt. Er sagt, die gehört auch dazu."
+      ]
     },
     {
       "id": "apfel",
       "kind": "place",
       "name": "der Obstgarten unter Wasser",
       "text": "Im Herbst treiben die Äpfel einen Augenblick auf, bevor die Strömung sie holt. Das hat ihn das Fischen gelehrt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Da unten im Wasser ist ein ganzer Obstgarten. Im Herbst kommen manchmal Äpfel hoch.",
+        "Seit der Damm steht, ist der Garten ertrunken. {Name} fährt mit dem Boot drüber und schaut runter."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat mal einen silbernen Hecht gegessen. Seitdem zählt er jeden Tag die Gräten nach.",
+      "Bei Hochwasser setzt {Name} die Familie zum Essen ins Boot. In der Stube.",
+      "{Name} ist vierundachtzig und weiß noch, wo überall Land war, bevor das Wasser kam.",
+      "{Name} erzählt dir von seinem Hecht. Du kommst da nicht raus, ich warn dich."
+    ],
+    "gone": [
+      "{Name} war der Letzte, der die alten Obstgärten noch trocken gesehen hat. Vierundachtzig Jahre.",
+      "Er hat mir das Fischen beigebracht. Und dass man beim Essen nicht redet, wegen der Gräten.",
+      "Die Gräten vom Hecht hängen noch an der Schnur. Er hat sie jeden Tag gezählt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

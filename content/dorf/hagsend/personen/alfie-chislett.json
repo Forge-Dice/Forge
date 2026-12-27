@@ -92,7 +92,8 @@
     {
       "with": "villager:euphemia-duckett",
       "cause": "Duckett hat das Nachtgeschirr auf die Trittstufe gestellt, während sein bester Springer noch in der Luft war.",
-      "said": "{Name} hat mir den Nachttopf auf die Trittstufe gestellt, während mein bester Springer in der Luft war. Der hat sich fast das Bein gebrochen."
+      "said": "{Name} hat mir den Nachttopf auf die Trittstufe gestellt, während mein bester Springer in der Luft war. Der hat sich fast das Bein gebrochen.",
+      "told": "{Gegner} hat einen Nachttopf auf das Trittbrett gestellt, als {Name} gerade seinen besten Frosch springen ließ."
     }
   ],
   "protects": [
@@ -159,16 +160,37 @@
       "name": "Frosch Bischof",
       "text": "Er hat zwei gelbe Tupfen wie goldene Knöpfe. Nach jedem Sieg darf er im besten Hut der Familie bis zum Tümpel reisen.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Frosch hat zwei gelbe Flecken vorn, wie Knöpfe. Darum heißt er Bischof.",
+        "Nach jedem Sieg durfte der Frosch im guten Hut zum Tümpel zurück. Der hat besser gelebt als ich."
+      ]
     },
     {
       "id": "brett",
       "kind": "object",
       "name": "das lackierte Trittbrett",
       "text": "Auf der Hinterkante steht der Rekord der ersten Kröte. Die ist nie gesprungen und hält ihn immer noch.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das ist das Trittbrett von einer alten Kutsche. Hinten hat {Name} die Rekorde von seinen Fröschen eingeritzt.",
+        "Ein Brett mit Lack drauf, mehr seh ich da nicht. Für {Name} war’s eine Rennbahn."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Bub vom Fuhrhof. Bevor der dir was verrät, musst du gegen ihn um die Wette hüpfen.",
+      "{Name} veranstaltet Froschrennen. Der langsamste Frosch heißt immer nach dem letzten Besucher.",
+      "Frech ist er, der {Name}. Aber die Pferde mögen ihn, und die irren sich selten.",
+      "{Name} sieht jeden, der auf den Hof kommt. Zwölf Jahre alt, und dem entgeht nichts."
+    ],
+    "gone": [
+      "Der {Name} war immer im Stall. Wenn du ihn gesucht hast, bist du den Fröschen nachgegangen.",
+      "Zwölf ist er. Letzte Woche hat er mir noch einen Frosch gezeigt, der gewonnen hat.",
+      "{Name} hat jeden zum Wetthüpfen gefordert. Auch den Doktor."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

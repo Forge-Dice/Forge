@@ -102,7 +102,8 @@
     {
       "with": "villager:violet-vickers",
       "cause": "Violet hat dem Gefangenen durch die Stäbe erzählt, wer die Naht für die Wache nachgemacht hat. Nun verlangt er jeden Mittwoch, dass Vashti mit beiden Händen vor dem Fenster näht, während Violet den Takt schlägt.",
-      "said": "{Name} hat dem Gefangenen verraten, wer die Naht für die Wache nachgemacht hat. Jetzt muss ich jeden Mittwoch vor seinem Fenster nähen."
+      "said": "{Name} hat dem Gefangenen verraten, wer die Naht für die Wache nachgemacht hat. Jetzt muss ich jeden Mittwoch vor seinem Fenster nähen.",
+      "told": "{Gegner} hat dem Mann in der Zelle gesagt, wer die Naht für die Wache nachgemacht hat. Jetzt muss {Name} jeden Mittwoch vor seinem Fenster nähen."
     }
   ],
   "protects": [
@@ -150,16 +151,37 @@
       "kind": "object",
       "name": "die Klammer aus Apfelholz",
       "text": "Ihre Mutter hat zwei lachende Gesichter in die Arme geschnitzt. Steckt die Klammer über der Leine, geben sich die beiden einen Kuss.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf der Klammer sind zwei Gesichter. Wenn sie zuschnappt, küssen sie sich. Die ist von ihrer Mutter.",
+        "Die Klammer nimmt {Name} nur für eigene Sachen. Fremde Wäsche kriegt die gewöhnlichen."
+      ]
     },
     {
       "id": "waeschesteg",
       "kind": "place",
       "name": "der niedrige Waschsteg am Mühlgraben",
       "text": "Auf dem Rücken unter den Brettern kann man durch einen Spalt sehen, wie die Laken über dem Graben fliegen. Im Sommer isst sie hier mit Mercy zu Mittag.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Unter dem Waschsteg kannst du liegen und den Laken von unten zuschauen. {Name} macht das im Sommer.",
+        "Am Steg essen {Name} und die Mercy zu Mittag. Und reden über uns."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} wäscht für alle. Wenn sie was wissen will, faltet sie mit dir ein Laken und kommt immer näher.",
+      "Hast du einen Fleck, musst du bei {Name} vorspielen, wie er reingekommen ist. Der Küster ist schon auf allen vieren gekrochen.",
+      "{Name} hat die Wäscheleine quer durchs Zimmer vom Pfarrer. Frag dich mal, warum.",
+      "{Name} weiß von jedem Hemd, wo’s war. Von deinem auch bald."
+    ],
+    "gone": [
+      "{Name} hat an der Wäsche gesehen, wer bei wem war. Das ist kein ungefährliches Wissen.",
+      "Die Leine beim Pfarrer hängt durch. Da faltet keiner mehr.",
+      "Am Waschsteg liegt noch ein Hemd. Keiner fragt, wem’s gehört."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

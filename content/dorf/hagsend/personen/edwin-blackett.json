@@ -92,12 +92,14 @@
     {
       "with": "villager:amelia-bickford",
       "cause": "Amelia hat an seinen Absätzen das Mehl erkannt und ihn vor dem Müller gefragt, ob der Pfarrer lang geblieben sei.",
-      "said": "{Name} hat Mehl an meinen Absätzen gesehen und mich vor dem Müller gefragt, ob der Pfarrer lang geblieben ist."
+      "said": "{Name} hat Mehl an meinen Absätzen gesehen und mich vor dem Müller gefragt, ob der Pfarrer lang geblieben ist.",
+      "told": "{Gegner} hat Mehl an seinen Absätzen gesehen und {Name} vor dem Müller gefragt, ob’s beim Pfarrer lang gedauert hat."
     },
     {
       "with": "villager:annie-eldred",
       "cause": "Annie benutzt die alte Telegrafenleitung als Wäscheleine. Beim Auswringen klingelt es unter Cecilys Bett.",
-      "said": "{Name} hängt Wäsche an die alte Telegrafenleitung. Beim Auswringen klingelt es unter Cecilys Bett."
+      "said": "{Name} hängt Wäsche an die alte Telegrafenleitung. Beim Auswringen klingelt es unter Cecilys Bett.",
+      "told": "{Gegner} hängt ihre Wäsche an seine Telegrafenleitung. Bei jedem nassen Hemd klingelt es im Haus."
     }
   ],
   "protects": [
@@ -168,9 +170,26 @@
       "kind": "object",
       "name": "die kleine Bettglocke",
       "text": "Vom Krankenbett der Mutter. Cecily allein kann am Ton hören, ob Edwin am Zwirn hängt oder jemand die Hintertür öffnet.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Glocke ist vom Krankenbett seiner Mutter. Seine Frau hört am Klang, wer an der Tür ist.",
+        "{Name} hat die Glocke mit einem Faden an die Hintertür gebunden. Da kommt keiner leise rein."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} passt auf die Telegrafenleitung auf. Er lauert nachts mit dem Lehnstuhl, wer da drangeht.",
+      "{Name} hält dir einen Draht ans Ohr und fragt, ob du lügst. Sag einfach nein.",
+      "{Name} hat seinem Stuhl Filzschuhe angezogen, damit man ihn nicht hört. Man hört ihn trotzdem.",
+      "{Name} verdächtigt jeden. Mich auch. Letztes Jahr sogar die Ziege."
+    ],
+    "gone": [
+      "{Name} hat nächtelang gewartet, dass er einen erwischt. Wen, hat er nie gesagt.",
+      "Misstrauisch war er. Aber die Leitung hat funktioniert, solang er da war.",
+      "Der Lehnstuhl von {Name} steht noch oben im Gang. Mit den Filzschuhen dran."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

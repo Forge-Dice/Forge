@@ -104,7 +104,8 @@
     {
       "with": "villager:uriah-sherratt",
       "cause": "Uriah nahm einer Toten bei der letzten Pfändung auf dem Markt das Wolltuch vom Kopf. Susan hatte es ihr für die Aufbahrung geschenkt. Als der Wagen zurücksetzte, bot er ihr das Tuch zum Rückkauf an.",
-      "said": "{Name} hat einer Toten bei der Pfändung das Wolltuch vom Kopf genommen. Ich hatte es ihr geschenkt. Dann wollte er es mir zurückverkaufen."
+      "said": "{Name} hat einer Toten bei der Pfändung das Wolltuch vom Kopf genommen. Ich hatte es ihr geschenkt. Dann wollte er es mir zurückverkaufen.",
+      "told": "{Gegner} hat einer Toten das Tuch vom Kopf genommen, das ihr {Name} geschenkt hatte. Und wollte es ihr dann verkaufen."
     }
   ],
   "protects": [
@@ -170,16 +171,37 @@
       "name": "Hahn Herr Tobias",
       "text": "Im Schein steht nur Tobias. Das „Herr“ kam dazu, weil auf ihren Ruf immer der Falsche zur Tür hereinspaziert kam.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Hahn heißt Tobias wie ihr Mann. Das „Herr“ hat der Hahn gekriegt, der Mann nicht.",
+        "Wenn {Name} „Herr Tobias“ ruft, kommt der Hahn. Der Mann schaut dann immer so traurig."
+      ]
     },
     {
       "id": "nest",
       "kind": "object",
       "name": "der Muff mit dem gelben Futter",
       "text": "Den trug Susan an dem Wintertag, als Tobias ihr zum ersten Mal den Stand aufbaute. In den löchrigen Pelz hat ihr Una eine warme zweite Tasche gesetzt. Hier ist Herr Tobias geschlüpft.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In dem Muff ist der Hahn ausgeschlüpft. {Name} hat ihn an einem ganz kalten Tag getragen.",
+        "Der Muff ist innen gelb und hat Löcher. {Name} sagt, das ist kein Loch, das ist ein Nest."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} verkauft Eier und steckt dir eins in den Muff. Beim Abschied musst du nachfühlen, ob’s ihm gut geht.",
+      "{Name} will für jedes Küken eine Urkunde. Ihr Mann ist beim Marktamt, der muss stempeln.",
+      "{Name} hat einen Hahn, der Herr Tobias heißt. Ihr Mann heißt auch Tobias. Beim Rufen kommt immer der andere.",
+      "{Name} ist freundlich, aber beim Eiergeld hört’s auf."
+    ],
+    "gone": [
+      "Der Hahn schreit seit gestern ganz heiser. Der Mann auch.",
+      "{Name} hat jedem Ei gute Nacht gesagt. Heut liegen sie einfach da.",
+      "In meinem Muff war noch ein Ei von ihr. Ich trau mich nicht, es zu essen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

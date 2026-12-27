@@ -105,12 +105,14 @@
     {
       "with": "villager:mary-newbold",
       "cause": "Mary lieferte ihr die getrockneten Birnen für den Leichenschmaus des Holzhändlers und sagte mitten beim Essen, er habe sich vor der Tür über das lange Warten beklagt. Seth konnte eine Woche nichts schlucken.",
-      "said": "{Name} hat beim Leichenschmaus gesagt, der Holzhändler hätte sich übers lange Warten vor der Tür beklagt. Seth hat eine Woche nichts runtergekriegt."
+      "said": "{Name} hat beim Leichenschmaus gesagt, der Holzhändler hätte sich übers lange Warten vor der Tür beklagt. Seth hat eine Woche nichts runtergekriegt.",
+      "told": "{Gegner} hat beim Essen gesagt, der Holzhändler hat sich nach seinem Tod bei ihr beschwert. {Name} hat vor Schreck den Kranz fallen lassen."
     },
     {
       "with": "villager:gilbert-haxby",
       "cause": "Er hat ihr für das übrig gebliebene Q die volle Arbeit berechnet. Jetzt will er es auch noch ein drittes Mal bezahlt haben, um den kleinen Schwanz zu entfernen.",
-      "said": "{Name} hat mir für das übrige Q die volle Arbeit berechnet. Und will’s ein drittes Mal bezahlt, um den kleinen Schwanz wegzumachen."
+      "said": "{Name} hat mir für das übrige Q die volle Arbeit berechnet. Und will’s ein drittes Mal bezahlt, um den kleinen Schwanz wegzumachen.",
+      "told": "{Gegner} hat ein Q in den falschen Grabstein gehauen, und jetzt soll {Name} dreimal dafür zahlen."
     }
   ],
   "protects": [
@@ -167,16 +169,37 @@
       "kind": "place",
       "name": "das Rosenbeet an der Friedhofsmauer",
       "text": "Für den ersten Stock hat sie den harten Boden mit dem Suppenlöffel aufgemacht. Winnie saß dabei und legte jeden Regenwurm in den Schatten.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Für die weißen Rosen hat {Name} mit einem Suppenlöffel gegraben. Der Boden war hart, und die Winnie hat Würmer gerettet.",
+        "An der Friedhofsmauer sind ihre Rosen. {Name} schneidet die nur für Leute, die sie mochte."
+      ]
     },
     {
       "id": "futter",
       "kind": "object",
       "name": "der Schal mit dem grünen Futter",
       "text": "Aus den übrig gebliebenen Schleifen ihrer ersten Aufträge genäht. Wickelt sie ihn eng, hat sie die besten Wünsche aus drei Häusern warm an den Ohren.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der Schal ist innen aus Kranzschleifen. Lauter letzte Grüße von anderen Leuten.",
+        "{Name} hat den Schal immer um. Die Schrift innen siehst du nur, wenn der Wind geht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} bindet Kränze. Vorher legt sie sich die Schleife selber um und lässt sich was Schönes ins Ohr sagen.",
+      "{Name} hat ein Grab zweimal verkauft. Zweien hat sie’s versprochen, und nur einer liegt drin.",
+      "Bei {Name} riecht’s immer nach Begräbnis, auch wenn grad keiner tot ist.",
+      "Die {Name} weint bei „unvergessen“. Beim Bezahlen weint dann der andere."
+    ],
+    "gone": [
+      "{Name} hat allen den Kranz gebunden. Und jetzt weiß keiner, wie man einen macht.",
+      "Auf der letzten Schleife steht noch nichts. Sie wollte’s noch probieren.",
+      "Sie hat ein Grab doppelt verkauft. Einer von den beiden war wohl nicht zufrieden."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

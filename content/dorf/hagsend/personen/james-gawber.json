@@ -92,7 +92,8 @@
     {
       "with": "villager:frank-eldred",
       "cause": "Frank ließ ihn für eine Lehrstelle stimmen, an die ein anderer längst seinen Namen gehängt hatte.",
-      "said": "{Name} hat mich für eine Lehrstelle stimmen lassen, die längst ein anderer hatte."
+      "said": "{Name} hat mich für eine Lehrstelle stimmen lassen, die längst ein anderer hatte.",
+      "told": "{Gegner} hat {Name} für eine Lehrstelle abstimmen lassen, die schon lang verkauft war."
     }
   ],
   "protects": [
@@ -165,16 +166,37 @@
       "kind": "place",
       "name": "der Hügel hinterm Stichhaus",
       "text": "Hier kann er dem Großvater beim Sprechen gerade in die Augen sehen. Er hat zwei Stufen in den weichen Hang getreten.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf dem Hügel hinterm Haus hat {Name} zwei Stufen getreten. Da oben übt er seine Reden.",
+        "Von dem Hügel aus ist {Name} so groß wie sein Großvater. Drum geht er da hin zum Streiten."
+      ]
     },
     {
       "id": "stueck",
       "kind": "object",
       "name": "die kleine Kanne ohne Ausguss",
       "text": "Sein Gesellenstück für Frank. Eliza schenkt ihm daraus den Tee mit einer Schöpfkelle ein.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Kanne hat keinen Ausguss. Das war sein Gesellenstück, und darum haben alle gelacht.",
+        "Gießen kann man mit der Kanne nicht. {Name} hat sie trotzdem jedem gezeigt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} übt Reden vor Torfhaufen. Wer nicht nickt, wird umgestellt.",
+      "{Name} ist sechzehn und will die Welt verbessern. Erst mal steht er auf einer Schüssel.",
+      "{Name} sagt vor allen Leuten, was andere hinter der Hand sagen. Das geht nicht lang gut.",
+      "{Name} ist kein schlechter Kerl. Er redet halt, als stünden immer hundert Leute da."
+    ],
+    "gone": [
+      "{Name} hat laut gesagt, wer hier wen ausnimmt. Vielleicht hat’s einer gehört.",
+      "Sechzehn, und der hat sich mehr getraut als alle Männer am Torffeld.",
+      "Seine Torfhaufen stehen noch da, als würden sie zuhören."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

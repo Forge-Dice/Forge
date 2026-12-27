@@ -109,12 +109,14 @@
     {
       "with": "villager:ralph-quick",
       "cause": "Quick hat ihm ein kleines Dach aus Brotrinde über die Haustür genagelt. Wer nach dem Grund fragt, kriegt beim Bäcker die ganze Geschichte vom nassen Gesuch zu hören.",
-      "said": "{Name} hat mir ein Dach aus Brotrinde über die Tür genagelt. Wer fragt, kriegt beim Bäcker die ganze Geschichte zu hören."
+      "said": "{Name} hat mir ein Dach aus Brotrinde über die Tür genagelt. Wer fragt, kriegt beim Bäcker die ganze Geschichte zu hören.",
+      "told": "{Gegner} hat ihm ein Dach aus Brotrinde über die Tür genagelt, wegen dem nassen Gesuch vom Jonah. {Name} muss jetzt jeden Tag drunter durch."
     },
     {
       "with": "villager:sarah-sturges",
       "cause": "Sarah schickte seine Laken mit dem Vermerk „Für unsere Waisen“ zurück. Seitdem bittet der Armenrat ihn bei jeder Besichtigung, für das Gruppenbild mit ins Bett zu steigen.",
-      "said": "{Name} hat meine Laken mit „Für unsere Waisen“ zurückgeschickt. Seitdem soll ich bei jeder Besichtigung fürs Bild mit ins Bett steigen."
+      "said": "{Name} hat meine Laken mit „Für unsere Waisen“ zurückgeschickt. Seitdem soll ich bei jeder Besichtigung fürs Bild mit ins Bett steigen.",
+      "told": "{Gegner} hat ihm seine Laken zurückgeschickt, „für die Waisen“. Jetzt muss {Name} bei jeder Besichtigung selber mit ins Bild."
     }
   ],
   "protects": [
@@ -170,16 +172,37 @@
       "kind": "place",
       "name": "der Verschlag unter der Außentreppe",
       "text": "Beim Aufwachen ist sein Kopf genau unter der Stufe, auf der die Bittsteller noch einmal Luft holen. Das Geräusch hört er inzwischen lieber als die Vögel.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Unter der Treppe von der Wache liegt {Name}. Er hört jeden, der sich noch mal Luft holt, bevor er raufgeht.",
+        "Im Verschlag ist gerade Platz für {Name} und seine zwei Mützen."
+      ]
     },
     {
       "id": "dach",
       "kind": "object",
       "name": "das erste Wachstuchdach",
       "text": "Aus der Haube seiner Mutter geschnitten. Es deckt gerade die Breite zweier Namen, wenn keiner von beiden einen Titel hat.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das kleine Dach ist aus der Haube von seiner Mutter. Damit hat {Name} angefangen.",
+        "Unter das Dach passen genau zwei Namen, wenn keiner einen Titel hat. Sonst wird’s eng."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hängt die Zettel auf und baut jedem ein kleines Dach. Beim ersten Regen sollst du drunterstehen.",
+      "{Name} trägt zwei Mützen. Mit der oberen ist er im Amt. Mit der unteren ist er bloß der Watkin.",
+      "{Name} macht, was man ihm sagt. Nicht mehr und nicht weniger. Meistens weniger.",
+      "{Name} schläft unter der Treppe von der Wache. Deswegen weiß er, wer da raufgeht."
+    ],
+    "gone": [
+      "{Name} hat gehört, wer die Treppe zur Wache raufgeht. Und wer oben umgedreht ist.",
+      "An allen Zetteln im Dorf ist noch sein kleines Dach. Er selber hat nie eins gehabt.",
+      "Die Leute geben ihm die Schuld am Jonah. Er hat halt sein Brot im Trockenen gegessen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

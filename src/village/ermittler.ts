@@ -130,6 +130,8 @@ const LinesSchema = z.strictObject({
    * „bei“ for „bei X“), `verdacht` and `meinung` per relation to the named person ({Name}).
    */
   farbe: z.strictObject({ ort: z.record(z.string(), lines), verdacht: z.record(z.string(), lines), meinung: z.record(z.string(), lines), fehdeOpfer: lines.optional() }).optional(),
+  /** Leads into what the village knows (dorfwissen.ts): a feud of the victim ({Opfer}, {Gegner}, ends on {Gegner}), the owner of the lost piece, a thought of the dead, the reason for a suspicion, what seems odd about the suspect ({er}, {ihn}, {ihm}), a tone before a fact about {Name}. */
+  wissen: z.strictObject({ fehde: lines, besitzer: lines, fort: lines, grund: lines, seltsam: lines, warm: lines, cold: lines }).optional(),
   /**
    * After a tone reaction (gut/schlecht) the person hands the talk over in one short sentence that shows
    * how they feel („Aber bitte sprich leise.“), by shown feeling. Replaces the old stack of tone

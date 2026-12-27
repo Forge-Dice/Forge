@@ -93,7 +93,8 @@
     {
       "with": "villager:rose-rawdon",
       "cause": "Seit Roses Flugblatt vor dem Hoftor hängt, werden die Frauen schon vom Stoppelfeld gejagt. Am ersten Abend trug Phoebe eine halbe Ähre heim, die ihr am Rock hing.",
-      "said": "Seit {Name}s Flugblatt am Hoftor hängt, jagt man uns Frauen vom Stoppelfeld."
+      "said": "Seit {Name}s Flugblatt am Hoftor hängt, jagt man uns Frauen vom Stoppelfeld.",
+      "told": "Wegen dem Flugblatt von {Gegner} jagen die Bauern jetzt alle Frauen vom Feld. {Name} ist mit einer halben Ähre heimgekommen."
     }
   ],
   "protects": [
@@ -134,7 +135,11 @@
       "kind": "place",
       "name": "der Sitz auf der Deichsel",
       "text": "Ihr Vater setzte sie hierhin, wenn der Wagen für die Heimfahrt voll war. Als sie den Kasten ohne Räder kaufte, hat sie um die Deichsel länger gefeilscht als um das Dach.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf der Deichsel ist {Name} als Kind gesessen, wenn der Wagen voll war. Drum wohnt sie heut in einem.",
+        "{Name} hat für den alten Wagen mehr gehandelt als für jedes Haus. Wegen der Deichsel."
+      ]
     },
     {
       "id": "hinkel",
@@ -142,9 +147,26 @@
       "name": "Henne Hinkel",
       "text": "Hatte als Küken in der hohlen Hand von Phoebes Mutter Platz. Seit Hinkel den Sprung aufs Bord nicht mehr schafft, hebt Phoebe sie abends hinauf.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Das Huhn ist noch von ihrer Mutter. {Name} hebt es abends ins Bett, weil es nicht mehr springen kann.",
+        "Hinkel ist uralt und legt schon lang nichts mehr. In der Suppe landet sie trotzdem nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sammelt Ähren und hat jetzt einen Bund mit den Frauen. Wer isst, gehört bei ihr zur Familie.",
+      "{Name} traut keinem. Wenn sie zwei verschiedene Schuhe anhat, ist eine von uns gemeint.",
+      "{Name} wohnt in einem Wagen ohne Räder. Weg will sie also nicht mehr.",
+      "{Name} hat den Bauern ganz schön eingeheizt wegen dem Lohn. Die mögen sie nicht."
+    ],
+    "gone": [
+      "{Name} hat bei jedem Essen einen Platz für dich gehabt. Ich war die Tante neben der Tür.",
+      "Sie hat gefragt, warum die Frauen weniger kriegen. Das haben ihr viele übel genommen.",
+      "Vor ihrem Wagen steht noch der Topf. Keine traut sich, ihn wegzuräumen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

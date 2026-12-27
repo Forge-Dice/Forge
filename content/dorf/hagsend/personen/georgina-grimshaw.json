@@ -91,7 +91,8 @@
     {
       "with": "villager:gwendolen-hodd",
       "cause": "Sie hatte dem Einnehmer für die erste Wahl unter den Perlen den Pfad versprochen und bekam beim Weiterverkauf bloß eine Kugel aus Glas.",
-      "said": "Ich hab {Name} den Pfad versprochen, für die beste Perle. Gekriegt hab ich eine Glaskugel."
+      "said": "Ich hab {Name} den Pfad versprochen, für die beste Perle. Gekriegt hab ich eine Glaskugel.",
+      "told": "{Gegner} hat ihr eine echte Perle versprochen, und {Name} hat eine Kugel aus Glas gekriegt."
     }
   ],
   "protects": [
@@ -141,16 +142,37 @@
       "name": "Ente Herzass",
       "text": "Hat ein rotes Band am Fuß und einen Platz am besten Tisch der Schenke. Georgina hat ihr den Stuhl bezahlt, damit keiner mehr das Schoßgeld verlangt.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Ente hat ein rotes Band am Fuß. In der Schenke hat sie einen eigenen Stuhl, und {Name} zahlt dafür.",
+        "Herzass hat {Name} beim Kartenspiel geholfen. Bei vier Assen hat die Ente den Hals gereckt."
+      ]
     },
     {
       "id": "pfad",
       "kind": "place",
       "name": "der letzte trockene Pfad zum Ententeich",
       "text": "Breit genug für sie und die Ente nebeneinander. An der schmalen Stelle hat ihr Mann ihr jeden Tag den Arm gereicht.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Pfad ist der letzte trockene Weg zum Ententeich. Zwei Leute passen da gerade nebeneinander.",
+        "An der engen Stelle hat ihr Mann ihr immer den Arm gegeben. Das hat {Name} oft erzählt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} züchtet Enten und spielt Karten. Die Ente sitzt dabei auf ihrem Schoß und verrät ihr Blatt.",
+      "{Name} wirft Münzen ins Wasser und lässt die Enten danach tauchen. So zahlt sie abends ihr Bier.",
+      "Spiel nie mit {Name} um Geld. Die ist siebenundsiebzig und gewinnt immer noch.",
+      "{Name} hat ihren Mann gern gehabt. Den trockenen Weg zum Teich geht sie heut noch so, als wär er dabei."
+    ],
+    "gone": [
+      "{Name} hat jeden Abend Karten gespielt. Ihr Stuhl steht noch da, und der von der Ente auch.",
+      "Siebenundsiebzig, und hat mich im Kartenspiel ausgenommen. Mir fehlt sie jetzt schon.",
+      "Die Enten stehen am Ufer und warten auf {Name}. Die gehen einfach nicht weg."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

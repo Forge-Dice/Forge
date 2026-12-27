@@ -92,12 +92,14 @@
     {
       "with": "villager:cyril-enderby",
       "cause": "Bei den letzten drei Aufträgen des Barbiers stand ihr Name vor dem seiner Kunden. Ein ganzer Bruch verlangt nun das eigene Haar zurück.",
-      "said": "{Name} hat meinen Namen vor die seiner Kunden gesetzt. Jetzt will ein ganzer Bruch sein Haar von mir zurück."
+      "said": "{Name} hat meinen Namen vor die seiner Kunden gesetzt. Jetzt will ein ganzer Bruch sein Haar von mir zurück.",
+      "told": "{Gegner} hat bei Haaraufträgen ihren Namen aufgeschrieben statt den von seinen Kunden. Jetzt will der ganze Bruch von {Name} seine Haare zurück."
     },
     {
       "with": "villager:katherine-keeble",
       "cause": "Katherine hat ihren Gästen eingeredet, selbst die heiße Suppe der Köchin könnte einen Bienenstock zum Verstummen bringen.",
-      "said": "{Name} erzählt ihren Gästen, meine Suppe bringt sogar einen Bienenstock zum Schweigen."
+      "said": "{Name} erzählt ihren Gästen, meine Suppe bringt sogar einen Bienenstock zum Schweigen.",
+      "told": "{Gegner} hat ihren Gästen erzählt, von der Suppe von {Name} sterben die Bienen. {Name} hat drei Tage lang Töpfe geworfen."
     }
   ],
   "protects": [
@@ -169,7 +171,11 @@
       "kind": "object",
       "name": "der Salznapf aus rotem Ton",
       "text": "Mutter hat mit dem Daumen eine Ecke zum Ausstreuen hineingedrückt. Judith streicht mit dem eigenen darüber, wenn Luke ihr gegenübersitzt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Salznapf ist noch von ihrer Mutter. An einer Ecke sieht man den Daumen, mit dem sie ihn geformt hat.",
+        "{Name} hat den Napf nie ausgeliehen, nicht mal in der Not."
+      ]
     },
     {
       "id": "hahn",
@@ -177,9 +183,26 @@
       "name": "Hahn Mittag",
       "text": "Verpasst keine Mahlzeit. Die Männer im Bruch legen ihre Löffel weg, sobald er vor der hinteren Tür den Hals lang macht.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Hahn kräht pünktlich zum Essen. Wenn der den Hals reckt, legen die Männer den Hammer hin.",
+        "Mittag heißt er, und das ist er auch. {Name} hat ihn nie in die Suppe getan, obwohl sie oft gedroht hat."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} kocht im Steinbruch. Die Männer haben mehr Respekt vor ihrer Kelle als vor dem Chef.",
+      "Bei {Name} erkennt jeder seinen Teller. Mit Sirup ist da ein Schnurrbart hingemalt oder eine Zahnlücke.",
+      "{Name} legt den Männern nach dem Essen heiße Tücher auf den Bart. Wozu, weiß keiner so recht.",
+      "{Name} traut ihrer Suppe mehr zu als dem Doktor. Ich auch."
+    ],
+    "gone": [
+      "{Name} hat jeden Mann im Bruch satt gekriegt. Heut haben sie nur dagesessen.",
+      "Die Teller stehen noch auf dem Tisch, jeder mit seinem Gesicht.",
+      "{Name} hat vorm Kloster kleine Flüche ausprobiert. Mehr als Schluckauf ist nie passiert, soviel ich weiß."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

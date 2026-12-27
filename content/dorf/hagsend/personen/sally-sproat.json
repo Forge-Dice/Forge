@@ -103,12 +103,14 @@
     {
       "with": "villager:selina-sproat",
       "cause": "Mutter hat vor den Gästen die Schranktüren ausgehängt und Sallys Decke auf die Treppe gelegt. Drei Wochen lang zahlte keiner für die dünne Wand.",
-      "said": "Meine Mutter hat vor den Gästen die Schranktüren ausgehängt und meine Decke auf die Treppe gelegt. Drei Wochen hat keiner mehr für die dünne Wand bezahlt."
+      "said": "Meine Mutter hat vor den Gästen die Schranktüren ausgehängt und meine Decke auf die Treppe gelegt. Drei Wochen hat keiner mehr für die dünne Wand bezahlt.",
+      "told": "{Gegner} hat ihr den Schrank ausgehängt, in dem {Name} gelauscht hat. Vor allen Gästen. Drei Wochen kein Geld."
     },
     {
       "with": "villager:wilmot-sproat",
       "cause": "Ihr Bruder hat eine von Sally erfundene Antwort beim Tanzabend zwischen zwei Strophen gesungen. Ein Pächter in der ersten Reihe kannte den Satz von seiner Kündigung.",
-      "said": "Mein Bruder hat beim Tanzabend einen Satz gesungen, den ich erfunden hab. Ein Pächter in der ersten Reihe kannte ihn aus seiner Kündigung."
+      "said": "Mein Bruder hat beim Tanzabend einen Satz gesungen, den ich erfunden hab. Ein Pächter in der ersten Reihe kannte ihn aus seiner Kündigung.",
+      "told": "{Gegner} hat auf der Bühne gesungen, was {Name} sich ausgedacht hat. Leider war’s wahr, und einer in der ersten Reihe hat’s gemerkt."
     }
   ],
   "protects": [
@@ -165,16 +167,37 @@
       "kind": "place",
       "name": "der Schrank zwischen den Gastzimmern",
       "text": "Hinter der Fußleiste steht die Körpergröße beider Geschwister. Von innen kann Sally das Kinn genau auf den letzten Strich für Wilmot legen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In dem Schrank schläft {Name}. Zwischen zwei Gastzimmern, und die Wand ist dünn.",
+        "Hinterm Schrank sind Striche, wie groß sie und ihr Bruder waren. Da haben sie sich als Kinder versteckt."
+      ]
     },
     {
       "id": "klopfer",
       "kind": "object",
       "name": "der Kleiderklopfer aus Weide",
       "text": "Vom ersten Monatslohn. Im Griff hat Wallace ihr einen Finger aus heller Weide mit eingeflochten. Der zeigt auf den Ärmel, der noch dran ist.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Den Kleiderklopfer hat {Name} vom ersten Lohn gekauft. Im Griff steckt ein Finger aus Weide.",
+        "Damit klopft {Name} die Kleider aus und redet dabei wie die Leute, die drin waren."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist die Magd in der Schänke. Sie spielt dir den Streit von gestern vor, mit beiden Stimmen.",
+      "{Name} wiegt die Kopfkissen. Ist deins schwerer als gestern, hast du geweint.",
+      "{Name} schläft in einem Schrank zwischen den Zimmern. Da hört man natürlich was.",
+      "{Name} hört alles. Sag in der Schänke nichts, was du nicht noch mal hören willst."
+    ],
+    "gone": [
+      "{Name} konnte jeden nachmachen. Ich hätt’s jetzt gern, dass sie sich selber nachmacht.",
+      "In der Schänke sagt keiner mehr was laut. Obwohl jetzt keiner mehr zuhört.",
+      "Einundzwanzig. Die hat mehr gehört, als gut für sie war."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [
