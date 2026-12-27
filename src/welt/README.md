@@ -67,3 +67,7 @@ JSON mit `rows` (Textraster, ein Zeichen = eine Kachel, Legende in `engine/tiles
 Dorfkarte, alle Innenräume, Erreichbarkeit jeder Tür und jedes Tagesplan-Orts.
 
 Grafik tauschen: nur `engine/platzhalter.js` ersetzen (Texturschlüssel `tiles`, Figurenblätter 4x4, `lampe`, `light`, `glow`, `fog_a`, `fog_b`).
+
+## Stilprobe
+
+`stilprobe/` zeichnet dieselbe gestellte Dorfszene in drei Grafikstilen (Tusche, Gouache, Papiertheater) und mit den heutigen Platzhaltern. Ansehen mit `npm run welt`, dann `/stilprobe/index.html?stil=tusche|gouache|papier|heute&nacht=1`. Die Seite gehört nicht zum Bau der Weltkarte.
