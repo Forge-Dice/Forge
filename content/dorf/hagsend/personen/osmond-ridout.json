@@ -95,7 +95,8 @@
     {
       "with": "villager:minnie-rawdon",
       "cause": "Minnie steckte ihm den Plan vom Markt unter die Tür. Seit die Krähe ihn zu Susan trug, verlangt die Eierfrau von ihm Ersatz für neunundfünfzig Eier. Die Henne legt eins am Tag.",
-      "said": "{Name} hat mir den Marktplan unter die Tür gesteckt. Jetzt will die Eierfrau neunundfünfzig Eier Ersatz von mir."
+      "said": "{Name} hat mir den Marktplan unter die Tür gesteckt. Jetzt will die Eierfrau neunundfünfzig Eier Ersatz von mir.",
+      "told": "{Gegner} hat ihm einen Plan unter die Tür geschoben, und die Krähe hat ihn weggetragen. Jetzt will die Eierfrau von {Name} neunundfünfzig Eier."
     }
   ],
   "protects": [
@@ -136,16 +137,37 @@
       "name": "Krähe Dekanin",
       "text": "Sieht mit dem rechten Auge schlecht, er mit dem linken. Auf der Schulter sitzt sie so, dass ihnen zusammen die ganze Breite des Weizenfelds bleibt.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Krähe sieht rechts schlecht, und {Name} links. Zusammen sehen sie das ganze Feld.",
+        "Dekanin heißt sie, und sie nimmt die Beichte ab. Bei {Name}. Ich hab’s gehört."
+      ]
     },
     {
       "id": "glas",
       "kind": "object",
       "name": "die Brille mit dem einen Glas",
       "text": "Der leere Ring ist noch von Vincent. Früher zeigte er dem kleinen Vogel durch den Ring die Welt und hielt den Daumen vor alles, wovor er sich fürchten sollte.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Brille hat nur ein Glas. Durch den leeren Ring hat {Name} früher einem kleinen Vogel die Welt gezeigt.",
+        "Ohne die Brille sieht {Name} fast nichts. Den Rest erzählt ihm die Krähe."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht Vogelscheuchen und beichtet bei einer Krähe. Die gibt ihm Buße in Körnern.",
+      "{Name} leiht der Scheuche sein Auge. Er meint das Glas aus der Brille. Mit dem anderen sieht er schlecht.",
+      "{Name} ist achtundsiebzig und hat dreimal die Krähe als Zeugin vorgeschlagen.",
+      "{Name} erzählt der Krähe mehr als seinem Beichtvater. Und die Krähe redet auch noch."
+    ],
+    "gone": [
+      "Die Krähe sitzt auf dem Feld und ruft ein Wort. Das hat {Name} ihr beigebracht. Mehr sagt sie nicht.",
+      "{Name} hatte ein gutes Auge und ein schlechtes. Das gute war das von der Scheuche.",
+      "Er hat jeden Morgen gebeichtet. Bei einem Vogel. Und der hat ihm vergeben."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

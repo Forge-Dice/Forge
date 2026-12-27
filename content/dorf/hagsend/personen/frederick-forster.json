@@ -93,7 +93,8 @@
     {
       "with": "villager:frank-eldred",
       "cause": "Frank hat die letzte Platte vom Gesellen am Kessel vor ihm in zwei Stücke gebrochen und ihm anschließend eine Lehrstelle angeboten.",
-      "said": "{Name} hat die letzte Platte vom Gesellen vor meinen Augen zerbrochen. Und mir dann eine Lehrstelle angeboten."
+      "said": "{Name} hat die letzte Platte vom Gesellen vor meinen Augen zerbrochen. Und mir dann eine Lehrstelle angeboten.",
+      "told": "{Gegner} hat ihm die letzte Fotoplatte vom toten Gesellen zerbrochen und ihm dann eine Lehrstelle angeboten. {Name} hat ihn stehen lassen."
     }
   ],
   "protects": [
@@ -143,9 +144,26 @@
       "kind": "object",
       "name": "die rote Scheibe",
       "text": "Im Rahmen sitzt ein eingetrockneter Flügel. Er nennt ihn den ersten Fahrgast, den er ganz allein aufs Bild gebracht hat.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist die rote Scheibe aus der Dunkelkammer. Im Rahmen klebt ein Flügel von einer Motte.",
+        "Ohne die rote Scheibe wird jedes Bild schwarz. Die braucht der ganze Laden, nicht bloß {Name}."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hilft seinem Vater in der Dunkelkammer. Beim Entwickeln hält er die Luft an, bis das Gesicht da ist.",
+      "{Name} ist sechzehn und kann rechnen. Das hat hier schon ein paar Leuten nicht gepasst.",
+      "{Name} hat aus Papierstreifen eine Sonnenuhr gebaut. Bei unserem Nebel geht die nie.",
+      "{Name} hat auf den Platten schon viele gesehen, die heimlich beim Vater waren. Er sagt nichts. Er grinst."
+    ],
+    "gone": [
+      "{Name} hat die Bilder ans Licht geholt. Sechzehn. Der hätte weg sollen von hier.",
+      "Der Junge war gescheit. Er hat Rechnungen gelesen, die er nicht lesen sollte.",
+      "Seine Streifen hängen noch hinterm Fensterladen. Der Mittag ist drauf, sonst nichts."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

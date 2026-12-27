@@ -102,7 +102,8 @@
     {
       "with": "villager:sally-sproat",
       "cause": "Sally hat vor dem Müller in der Stimme der geflohenen Frau gefragt, ob der Schlüssel noch passt. Hamish stand am nächsten Abend mit ihrem Brief vor der Tür und wollte die Adresse für die Antwort.",
-      "said": "{Name} hat vor dem Müller die Stimme der geflohenen Frau nachgemacht. Am nächsten Abend stand Hamish mit ihrem Brief vor der Tür und wollte die Adresse."
+      "said": "{Name} hat vor dem Müller die Stimme der geflohenen Frau nachgemacht. Am nächsten Abend stand Hamish mit ihrem Brief vor der Tür und wollte die Adresse.",
+      "told": "{Gegner} hat vorm Müller mit der Stimme von einer Frau gesprochen, die {Name} versteckt hat. Am nächsten Tag stand er da und wollte die Adresse."
     }
   ],
   "protects": [
@@ -163,16 +164,37 @@
       "kind": "object",
       "name": "das Suppenboot",
       "text": "Ihr Bruder schnitzte es ihr aus einem Holzschuh, als sie noch beide am Graben spielten. In der Ferse liegt der Napf, in der Spitze das Besteck.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Boot ist ein Holzschuh. Den hat ihr Bruder gemacht, da waren sie noch Kinder.",
+        "Jeden Sonntag schwimmt darin die Suppe den Graben runter. {Name} schaut ihr nach, bis man nichts mehr sieht."
+      ]
     },
     {
       "id": "hintertritt",
       "kind": "place",
       "name": "die Stufe hinter der Schankküche",
       "text": "Nach Dienstschluss bekam hier jeder, der seinen Teller selber mitbrachte, eine Kelle Suppe. Selina wärmt den Stein im Winter mit zwei Ziegeln vom Herd.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Hinter der Küche gibt {Name} denen Suppe, die nicht zahlen können. Den Stein wärmt sie vorher an.",
+        "Die Stufe ist im Winter warm. Da hat {Name} Ziegel vom Herd drunter."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} kocht in der Schänke. Wer probiert, muss schwören. Sonst fliegt der Topf.",
+      "{Name} schickt sonntags eine Suppe den Bach runter. Für ihren Bruder. Der Löffel liegt verkehrt herum.",
+      "{Name} kocht so, dass du weinst. Manchmal wegen dem Pfeffer.",
+      "{Name} gibt dir hinten eine Kelle umsonst, wenn du deinen Teller mitbringst. Vorne kostet’s."
+    ],
+    "gone": [
+      "Das Boot mit der Suppe ist diesen Sonntag nicht gekommen. Unten am Graben haben sie gewartet.",
+      "Heut hat in der Schänke keiner geschworen. Und geschmeckt hat’s auch nicht.",
+      "Bei {Name} hat keiner hungrig heim müssen. Hinten raus, still, ohne Rechnung."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

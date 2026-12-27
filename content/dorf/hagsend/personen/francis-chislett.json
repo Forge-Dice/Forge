@@ -104,7 +104,8 @@
     {
       "with": "villager:delia-butters",
       "cause": "Delia hat ihm eine Strophe über seine Betten gedreht. Jetzt freuen sich alle aufs Lied und keiner bezahlt für den Abtransport.",
-      "said": "{Name} hat ein Lied über meine Betten auf der Orgel gedreht. Jetzt singen alle mit, und keiner zahlt mehr fürs Wegfahren."
+      "said": "{Name} hat ein Lied über meine Betten auf der Orgel gedreht. Jetzt singen alle mit, und keiner zahlt mehr fürs Wegfahren.",
+      "told": "{Gegner} hat ein Lied über seine Betten gemacht. Alle singen’s, und seitdem will {Name} keiner mehr den Abtransport zahlen."
     }
   ],
   "protects": [
@@ -182,16 +183,37 @@
       "kind": "object",
       "name": "der Möbelwagen mit den goldenen Ecken",
       "text": "Vom ersten gepachteten Pferd bis zum vierten hat er jedes Zugtier auf die Seitenwand malen lassen. Die goldenen Ecken stammen von der Wiege, die er zuerst abholen musste.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Möbelwagen hat goldene Ecken. Die sind von der ersten Wiege, die {Name} abholen musste.",
+        "An der Seite sind alle seine Pferde aufgemalt, jedes einzelne. Das hat {Name} mehr gekostet als der Wagen."
+      ]
     },
     {
       "id": "mist",
       "kind": "place",
       "name": "der hintere Winkel am Misthaufen",
       "text": "Hier stand das Bett seiner Eltern zwei Tage. Am dritten haben sie es sich gemeinsam zurückgeholt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Hinten am Misthaufen stand mal das Bett von seinen Eltern. Zwei Tage, dann haben sie’s zusammen zurückgeholt.",
+        "Ja, ein Misthaufen. Aber {Name} geht da hin, wenn er an seine Eltern denkt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fährt Möbel. Wenn zwei sich trennen, holt er das Bett. Wenn sie sich vertragen, bringt er’s wieder.",
+      "{Name} küsst jeden Schrank aufs Schlüsselloch, bevor er ihn auflädt. Frag mich nicht.",
+      "An den Betten auf dem Hof von {Name} siehst du, welche Ehe noch zu retten ist. Beim Misthaufen stehen die anderen.",
+      "{Name} redet über jeden Umzug. Wer heimlich ausziehen will, nimmt besser den Esel von Dinah."
+    ],
+    "gone": [
+      "{Name} hat die Betten von allen hier gefahren. Der wusste, wo’s kracht.",
+      "Auf seinem Hof stehen noch acht Betten. Und keiner weiß, wem sie gehören.",
+      "{Name} war kein feiner Mann. Aber wenn’s regnete, hat er zuerst deine Möbel zugedeckt."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

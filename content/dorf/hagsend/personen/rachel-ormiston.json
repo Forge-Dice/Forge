@@ -95,7 +95,8 @@
     {
       "with": "villager:mark-ormiston",
       "cause": "Mark hat vor dem halben Wirtshaus abwechselnd mit der tiefen Stimme des Fleischers und der dünnen des Schreibers nach ihr gemuht. Der Geiger hat schon eine zweite Strophe dazu.",
-      "said": "{Name} hat im Wirtshaus abwechselnd mit verstellten Stimmen nach mir gemuht. Der Geiger hat schon eine zweite Strophe dazu."
+      "said": "{Name} hat im Wirtshaus abwechselnd mit verstellten Stimmen nach mir gemuht. Der Geiger hat schon eine zweite Strophe dazu.",
+      "told": "{Gegner} hat im Wirtshaus nach ihr gemuht, einmal wie der Metzger und einmal wie der Schreiber. {Name} kann seitdem keinen Schritt gehen, ohne dass einer lacht."
     }
   ],
   "protects": [
@@ -169,16 +170,37 @@
       "name": "die beiden Rahmkännchen",
       "text": "Stellt sie die Kännchen Henkel an Henkel, sieht man das rote Herz, das der Töpfer auf beide verteilt hat. Beim Abwasch ist es für einen Augenblick ganz.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Stellst du die beiden Kännchen zusammen, ist ein Herz drauf. {Name} hat zwei Verlobte und zwei Kännchen.",
+        "Eins von den Kännchen kriegt den Rahm. Welcher Verlobte das ist, sieht {Name} morgens und sonst keiner."
+      ]
     },
     {
       "id": "treppe",
       "kind": "place",
       "name": "die Hintertreppe an der Milchkammer",
       "text": "Auf der obersten Stufe hat sie als Mädchen mit ihrem Bruder im Regen gesessen. An der Stelle hat sie ihm zum letzten Mal versprochen, dass sie auf dem Hof bleibt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf der obersten Stufe hat {Name} ihrem Bruder versprochen, dass sie nie vom Hof geht.",
+        "Wer abends über die Treppe hinten reindarf, der hat Glück bei {Name}. So sagt man."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} bringt die Milch. Und wer verlobt ist, sieht am Rahm, woran er ist. Es sind zwei verlobt mit ihr.",
+      "{Name} schüttelt beim Fahren Butter. Bis zum letzten Haus ist sie fertig.",
+      "{Name} hat dem Metzger und dem Schreiber die Hand versprochen. Nur eine kann sie hergeben.",
+      "{Name} weiß, wer daheim ist und wer nicht. Der Milchfrau machen alle auf."
+    ],
+    "gone": [
+      "Heute stand keine Milch vor der Tür. Da hab ich’s gewusst.",
+      "{Name} hat zwei Männer warten lassen. Jetzt warten sie beide.",
+      "Sie hat im Vorbeifahren gelacht, auch wenn’s geregnet hat."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

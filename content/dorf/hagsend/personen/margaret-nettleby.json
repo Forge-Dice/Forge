@@ -94,12 +94,14 @@
     {
       "with": "villager:giles-latchford",
       "cause": "Giles hat den Leuten am Markt den Preis für eine saubere Naht am Hals zugerufen. Dann erklärte er, am Kreidehof kämen selbst die Wölfe mit dem Nähkorb zur Welt.",
-      "said": "{Name} hat auf dem Markt rumgeschrien, was eine saubere Naht am Hals kostet. Und dass bei uns sogar die Wölfe mit dem Nähkorb zur Welt kommen."
+      "said": "{Name} hat auf dem Markt rumgeschrien, was eine saubere Naht am Hals kostet. Und dass bei uns sogar die Wölfe mit dem Nähkorb zur Welt kommen.",
+      "told": "{Gegner} hat am Markt laut gesagt, dass die Naht am Hals von ihrem Lamm sauber gemacht ist. Seitdem zahlt bei {Name} keiner mehr."
     },
     {
       "with": "villager:hamish-crowle",
       "cause": "Als das Wasser stieg, holte er mit seinem Wagen zuerst die Zaunpfähle aus der Weide. Margaret trug die Lämmer einzeln bis vor seine Haustür. Er ließ sie draußen.",
-      "said": "Als das Wasser stieg, hat {Name} zuerst seine Zaunpfähle gerettet. Ich hab die Lämmer einzeln bis vor seine Tür getragen. Er hat mich draußen stehen lassen."
+      "said": "Als das Wasser stieg, hat {Name} zuerst seine Zaunpfähle gerettet. Ich hab die Lämmer einzeln bis vor seine Tür getragen. Er hat mich draußen stehen lassen.",
+      "told": "Beim Hochwasser stand {Name} mit ihren Lämmern vor seiner Tür, und {Gegner} hat sie draußen gelassen. Seine Zaunpfähle hat er reingeholt."
     }
   ],
   "protects": [
@@ -165,16 +167,37 @@
       "kind": "object",
       "name": "das Lamm mit den zwei Köpfen",
       "text": "Der linke Kopf heißt Ja, der rechte Aber. Im Bauch klappert der erste Penny, den Pearl bei der Vorstellung verdient hat. Margaret würde eher die ganze Kasse hergeben.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der eine Kopf heißt Ja, der andere Aber. Gestritten haben sie nie.",
+        "Das Lamm mit den zwei Köpfen klappert, wenn man’s hebt. Da ist ein Penny drin. {Name} würd die ganze Kasse dafür geben."
+      ]
     },
     {
       "id": "steig",
       "kind": "place",
       "name": "der schmale Aufstieg zur Schurtenne",
       "text": "Bei Hochwasser lagen hier die Tiere nebeneinander, mit den Nasen auf der nächsthöheren Stufe. Die unterste ist von ihren Zungen ganz glatt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf dem Aufstieg haben beim Hochwasser die Lämmer gelegen, eins über dem anderen.",
+        "Die unterste Stufe ist ganz glatt, da haben die Tiere dran geleckt. {Name} geht da immer langsam drüber."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat ein Lamm mit zwei Köpfen. Für einen Penny macht es alle Augen auf.",
+      "{Name} hütet Lämmer. Wenn zwei Bauern streiten, blökt sie, und das Lamm entscheidet.",
+      "{Name} tritt unterm Marktstand auf eine Leiste, dann nickt das Lamm. Hab ich gesehen. Hab trotzdem gezahlt.",
+      "{Name} ist zwanzig und hat bei der Flut jedes Lamm einzeln getragen. Vor so einer hab ich Respekt."
+    ],
+    "gone": [
+      "{Name} hat mehr Lämmer gerettet als der Pfarrer Seelen.",
+      "Das Lamm mit den zwei Köpfen steht jetzt bei uns. Es schaut in beide Richtungen.",
+      "Zwanzig, und hat vor dem Müller nicht den Hut gezogen. Das trauen sich hier drei Leute."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

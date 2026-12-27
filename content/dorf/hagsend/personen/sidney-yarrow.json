@@ -104,12 +104,14 @@
     {
       "with": "villager:vera-yarrow",
       "cause": "Als die Nase im Fenster zum ersten Mal über die Preistafel reichte, ließ sie einen ganzen Sonntag lang die Kundschaft raten, was er seiner Frau wohl vorgelogen habe.",
-      "said": "{Name} hat einen ganzen Sonntag die Kundschaft raten lassen, was ich meiner Frau wohl vorgelogen hab."
+      "said": "{Name} hat einen ganzen Sonntag die Kundschaft raten lassen, was ich meiner Frau wohl vorgelogen hab.",
+      "told": "{Gegner} hat die halbe Kundschaft raten lassen, was {Name} ihr alles vorgelogen hat. Einen ganzen Sonntag lang, im Schaufenster."
     },
     {
       "with": "villager:oswin-gedge",
       "cause": "Gedge ließ die Witwen für den Schlüssel zu seiner Werkstatt mitbieten. Jetzt muss Sidney morgens erst nachsehen, wer vor ihm an der Werkbank war.",
-      "said": "{Name} hat die Witwen um den Schlüssel zu meiner Werkstatt mitbieten lassen. Jetzt seh ich morgens erst nach, wer vor mir an der Werkbank war."
+      "said": "{Name} hat die Witwen um den Schlüssel zu meiner Werkstatt mitbieten lassen. Jetzt seh ich morgens erst nach, wer vor mir an der Werkbank war.",
+      "told": "{Gegner} versteigert den Schlüssel zu seiner Werkstatt an die Witwen. {Name} weiß morgens nie, wer schon da war."
     }
   ],
   "protects": [
@@ -159,7 +161,11 @@
       "name": "das Porträt hinter dem fleckigen Glas",
       "text": "Der Bruder hatte rechts einen schiefen Schneidezahn. Auf dem Bild zeigt Sidney seinen eigenen geraden so deutlich er kann, damit man die beiden bei der Heimkehr auseinanderhält.",
       "strength": 5,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Auf dem Bild sind {Name} und sein Bruder. Der Bruder hat den schiefen Zahn. Sonst kennst du sie nicht auseinander.",
+        "Vor dem Bild steht {Name} bei Neumond und wartet, dass es beschlägt. Fass das Glas nicht an."
+      ]
     },
     {
       "id": "werkbank",
@@ -167,9 +173,26 @@
       "name": "die lange Bank unter dem Glasdach",
       "text": "Am linken Ende konnte der Bruder die Leisten ohne Bücken schneiden. Sidney hat für sich ein hohes Brett unter die Füße gelegt, damit die Bank so bleiben kann.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Werkbank ist so hoch, wie der Bruder sie wollte. {Name} stellt sich auf ein Brett.",
+        "An der Bank haben die zwei Brüder nebeneinander gearbeitet. Links ist jetzt immer aufgeräumt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht Rahmen. Er sagt, sein Bruder ist auf der Reise. Der Bruder schaut aus einem Bild raus.",
+      "{Name} haucht bei Neumond das Glas an und wartet, dass es zurückhaucht.",
+      "{Name} bittet dich, kurz in einem leeren Rahmen zu stehen. Dann merkt er sich dich. Es ist ein bisschen unheimlich.",
+      "{Name} redet von seinem Bruder, als käm er morgen heim. Lass ihn."
+    ],
+    "gone": [
+      "{Name} hat gewartet, dass der Bruder heimkommt. Vielleicht ist er ihm jetzt entgegen.",
+      "In der Werkstatt hängen lauter leere Rahmen. In einem bin ich mal gestanden.",
+      "Das Glas mit dem Bild ist beschlagen. Von innen. Ich geh da nicht mehr rein."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

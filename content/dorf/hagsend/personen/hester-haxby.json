@@ -91,7 +91,8 @@
     {
       "with": "villager:reuben-dunnage",
       "cause": "Dunnage setzte Luke bei der Aussage mit dem Rücken zur Schwester und verlangte, er solle die Antwort jetzt noch einmal wiederholen.",
-      "said": "{Name} hat meinen Bruder bei der Aussage mit dem Rücken zu mir gesetzt. Und ihn alles noch mal sagen lassen."
+      "said": "{Name} hat meinen Bruder bei der Aussage mit dem Rücken zu mir gesetzt. Und ihn alles noch mal sagen lassen.",
+      "told": "{Gegner} hat ihren Bruder beim Verhör mit dem Rücken zu ihr gesetzt, damit {Name} ihm nicht helfen kann. Und dann sollte er antworten."
     }
   ],
   "protects": [
@@ -163,16 +164,37 @@
       "kind": "object",
       "name": "die schwarze Schiefertafel",
       "text": "Luke hat ihr als erstes Wort den eigenen Namen eingeritzt. Sie schreibt um die Buchstaben herum und lässt ihm die ganze Mitte frei.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf der Tafel steht ihr Name, eingeritzt. Das war das erste Wort, das ihr Bruder geschrieben hat.",
+        "Mit der Tafel reden die zwei, wenn’s mit den Händen nicht reicht. {Name} schreibt immer um ihren Namen herum."
+      ]
     },
     {
       "id": "huette",
       "kind": "place",
       "name": "der weiße Türpfosten zur Hütte",
       "text": "Ein Streifen Kienruß am Kalk dient Luke als Tafel für die kurzen Besuche. Die letzten zwei Fingerzeichen wischt sie nie ab.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Am Türpfosten schreibt ihr Bruder mit Ruß was drauf, wenn er da war. {Name} wischt es nie weg.",
+        "Ein weißer Pfosten, unten schwarz vom Ruß. Für die zwei ist das wie ein Briefkasten."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} klopft Steine. Und sie redet mit den Händen für ihren Bruder, der hört ja nichts.",
+      "{Name} schimpft mit der einen Hand über den Wachtmeister und mit der anderen übersetzt sie. Zuschauen lohnt sich.",
+      "Wer {Name} zum Freund hat, hat auch ihren Bruder zum Freund. Umgekehrt genauso.",
+      "{Name} hat Kraft in den Armen. Und sie vergisst nichts, was man ihrem Bruder tut."
+    ],
+    "gone": [
+      "{Name} hat für ihren Bruder geredet. Wer macht das jetzt?",
+      "Sie hat gelacht mit den Händen. Weißt du, was ich mein?",
+      "Jeden Morgen hast du {Name} klopfen hören, den ganzen Weg rauf. Heut nicht."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

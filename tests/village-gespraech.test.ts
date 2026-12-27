@@ -203,7 +203,8 @@ describe("Bindungen und Decken in eigenen Worten (Auftrag 13)", () => {
     expect(lines.length).toBeGreaterThan(1500);
     const marks = lines.map((x) => x.split("{Name}").sort((a, b) => b.length - a.length)[0]!.trim().slice(0, 24)).filter((m) => m.length > 12);
     let hits = 0;
-    for (const { seed, run } of runs) {
+    const more = [5, 6, 7, 8].map((seed) => ({ seed, run: generateRun(village, seed, { bank }) }));
+    for (const { seed, run } of [...runs, ...more]) {
       for (const c of run.cases) {
         for (const talk of transcribe(c.before, c.cast, bank, seed).talks) {
           const text = talk.lines.filter((l) => l.kind === "person").map((l) => l.text).join("\n");
@@ -217,7 +218,7 @@ describe("Bindungen und Decken in eigenen Worten (Auftrag 13)", () => {
       }
     }
     expect(hits).toBeGreaterThan(5);
-  });
+  }, 20_000);
 });
 
 describe("Ausweichen beim eigenen Geheimnis", () => {

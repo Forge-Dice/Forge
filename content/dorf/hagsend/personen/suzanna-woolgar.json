@@ -103,7 +103,8 @@
     {
       "with": "villager:wilfred-woolgar",
       "cause": "Vater hat den Einarmigen umsonst rasiert und ihm doch den schwarzen Rand stehen lassen. Um seinen Schlafplatz wiederzukriegen, musste Suzanna einen ganzen Winter lang für zwei nähen.",
-      "said": "Mein Vater hat den Einarmigen umsonst rasiert und ihm den schwarzen Rand gelassen. Ich musste einen Winter lang für zwei nähen."
+      "said": "Mein Vater hat den Einarmigen umsonst rasiert und ihm den schwarzen Rand gelassen. Ich musste einen Winter lang für zwei nähen.",
+      "told": "{Gegner} hat dem Einarmigen einen schwarzen Rand gelassen, und {Name} musste einen Winter lang für zwei nähen, damit der Mann weiter bei ihnen schlafen darf."
     }
   ],
   "protects": [
@@ -161,7 +162,11 @@
       "name": "der Daumen aus Buchsbaum",
       "text": "Den hat der Mann mit der einen Hand für sie geschnitzt. Die Kerbe, in die er den kleinen Finger zum Festhalten legte, passt genau auf ihren Ringfinger.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Daumen ist aus Holz. Ein Mann mit einer Hand hat ihn für {Name} geschnitzt.",
+        "In dem Holzdaumen ist eine Kerbe. Da passt genau ihr Ringfinger rein."
+      ]
     },
     {
       "id": "liese",
@@ -169,9 +174,26 @@
       "name": "Katze Linke",
       "text": "Schläft auf dem unverkauften Stapel links vom Fenster. Seit Suzanna den ersten linken Handschuh losgeworden ist, kriegt sie für jedes verkaufte Paar einen Schluck Milch.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Katze heißt Linke, weil sie auf den linken Handschuhen schläft. Die verkauft {Name} nie.",
+        "Für jedes verkaufte Paar kriegt die Katze Milch. Die ist deswegen auch nicht dick."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} näht Handschuhe. Von ihr kriegst du auch einen einzelnen, wenn dir eine Hand fehlt.",
+      "{Name} schickt die Handschuhe zum Vertragen. Hängt sie an die Klinke. Und dann wartet sie, wer zuerst loslässt.",
+      "{Name} trägt links einen leeren Ärmel, sagt sie, dabei hat sie zwei Hände. Es geht ums Geld vom Armenrat.",
+      "{Name} verkauft manche Handschuhe zweimal. Frag den Metzger."
+    ],
+    "gone": [
+      "{Name} hat so getan, als fehlt ihr eine Hand. Der Armenrat hat gezahlt. Ich hab nie was gesagt.",
+      "An der Klinke hängen noch zwei Handschuhe. Die haben sich nicht losgelassen.",
+      "Fünfundzwanzig. Und nähen konnte sie wie keine."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

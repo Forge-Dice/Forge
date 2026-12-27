@@ -93,7 +93,8 @@
     {
       "with": "villager:charles-cripps",
       "cause": "Charles hat Lady mit Kreide für den Gepäckwagen beschriftet und dabei den Namen der Mutter druntergesetzt.",
-      "said": "{Name} hat meine Lady mit Kreide für den Gepäckwagen beschriftet. Und den Namen meiner Mutter druntergesetzt."
+      "said": "{Name} hat meine Lady mit Kreide für den Gepäckwagen beschriftet. Und den Namen meiner Mutter druntergesetzt.",
+      "told": "{Gegner} hat seine Stute mit Kreide beschmiert, als wär sie ein Gepäckstück, und den Namen von seiner Mutter drunter."
     }
   ],
   "protects": [
@@ -151,16 +152,37 @@
       "name": "Fuchsstute Lady",
       "text": "Der weiße Strich unter ihrer Lippe sieht aus wie Mutters Narbe. Vor dem Schlafen fragt er sie, ob er das Licht löschen darf.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Stute heißt Lady. {Name} sagt, sie hat dieselbe Narbe am Maul wie seine Mutter.",
+        "{Name} hat die Stute abends gefragt, ob er das Licht ausmachen darf. Ich hab’s selber gehört."
+      ]
     },
     {
       "id": "dienst",
       "kind": "object",
       "name": "das Teegeschirr mit den Haferblumen",
       "text": "Die Untertasse ist eine Waschschüssel. Den Henkel hat er ihr mit der Hand vorgeformt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das ist ein Teegeschirr für ein Pferd. Die Untertasse ist eine Waschschüssel.",
+        "Mit dem Geschirr hat {Name} der Stute Tee gegeben, wenn feine Herren da waren. Die haben sich auch noch verbeugt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} schert die Pferde. Seine Stute kriegt Tee in der guten Stube, das ist kein Witz.",
+      "Die Pferde von {Name} haben alle einen Scheitel. Er sagt, das hilft den Reitern beim Sehen.",
+      "{Name} redet mehr mit dem Pferd als mit Menschen. Schlechter fährt er damit nicht.",
+      "Wenn du zu {Name} gehst, verbeug dich vor der Stute. Sonst ist er beleidigt."
+    ],
+    "gone": [
+      "{Name} hat seiner Stute Tee serviert. Ich frag mich, wer ihr das jetzt erklärt.",
+      "Er war sanft zu den Tieren. Zu sich selber weniger.",
+      "{Name} hat über den Boxen geschlafen. Er wollt’s hören, wenn die Pferde unruhig werden."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

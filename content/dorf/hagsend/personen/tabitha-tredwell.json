@@ -94,7 +94,8 @@
     {
       "with": "villager:winnie-sherratt",
       "cause": "Winnie legte von den blauen Rosenblättern eine Spur vor jedes Fenster mit einem einzelnen Schuh. Jetzt sucht die halbe Schule nach einem dritten Haus.",
-      "said": "{Name} hat blaue Rosenblätter vor jedes Fenster mit einem einzelnen Schuh gestreut. Jetzt sucht die halbe Schule nach einem dritten Haus."
+      "said": "{Name} hat blaue Rosenblätter vor jedes Fenster mit einem einzelnen Schuh gestreut. Jetzt sucht die halbe Schule nach einem dritten Haus.",
+      "told": "{Gegner} hat blaue Blätter gestreut, bis vor jedes Fenster mit einem einzelnen Schuh. Jetzt fragt die ganze Schule, wo {Name} eigentlich herkommt."
     }
   ],
   "protects": [
@@ -159,16 +160,37 @@
       "kind": "object",
       "name": "der linke Fausthandschuh",
       "text": "Walter hat ihr aus einer alten Jacke ein Futter mit zwei Taschen eingenäht. In jeder liegt ein winziges Bild von einem anderen Fenster.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Im Handschuh sind zwei Taschen, in jeder ein Bild von einem anderen Fenster. {Name} gehört zu beiden.",
+        "Den Handschuh hat der Walter ihr gefüttert. {Name} trägt darin Briefe, die’s nicht gibt."
+      ]
     },
     {
       "id": "absprung",
       "kind": "place",
       "name": "die flache Stufe am Erker",
       "text": "Auf ihr kann sie kurz stehen bleiben und beide Häuser sehen, wenn im Herbst die Blätter fort sind. Der Kreidestrich ist für die richtige Stelle der Absätze.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Von der Stufe siehst du zwei Häuser auf einmal. {Name} bleibt da immer kurz stehen.",
+        "Auf der Stufe ist ein Kreidestrich. Da muss {Name} die Absätze hinstellen, dann sieht sie beide Fenster."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} läuft abends den ganzen Weg rückwärts. Sie holt ihre Fußspuren wieder ab, sagt sie.",
+      "{Name} trägt Botschaften in der Hand. Geschrieben mit dem Finger, da bleibt nichts übrig.",
+      "{Name} ist die Tochter von der Hebamme. Und vom … ach, ist ja egal, von wem.",
+      "{Name} ist sechzehn und hält dicht. Mit der Faust."
+    ],
+    "gone": [
+      "{Name} ist rückwärts heimgegangen, damit keine Spuren bleiben. Dieses Mal waren welche da.",
+      "Sechzehn. Sie hat zwischen zwei Häusern gelebt und in keins richtig gehört.",
+      "In ihrer Hand war keine Tinte. Was drinstand, weiß jetzt nur die, die’s geschrieben hat."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

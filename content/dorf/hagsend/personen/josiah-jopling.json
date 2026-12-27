@@ -97,7 +97,8 @@
     {
       "with": "villager:lydia-jopling",
       "cause": "Beim Notar musste er den Hut abnehmen, damit die Herren sich die Ohren des unpassenden Vaters ansehen konnten.",
-      "said": "Beim Notar musste ich den Hut abnehmen, damit die Herren meine Ohren mit {Name}s vergleichen konnten. Wegen ihr."
+      "said": "Beim Notar musste ich den Hut abnehmen, damit die Herren meine Ohren mit {Name}s vergleichen konnten. Wegen ihr.",
+      "told": "Wegen {Gegner} musste {Name} beim Notar den Hut abnehmen, damit die Herren seine Ohren anschauen können. Ob er wirklich ihr Vater ist."
     }
   ],
   "protects": [
@@ -177,7 +178,11 @@
       "kind": "place",
       "name": "der Weidenzaun mit der Pfarrersnase",
       "text": "Der Mund treibt seit dem Frühjahr von selbst neue Blätter. Josiah hat nicht das Herz, ihn mitten im Satz abzuschneiden.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Zaun ist aus Weide und sieht aus wie der Pfarrer. Im Mund wachsen ihm jetzt Blätter.",
+        "Alle bleiben an dem Zaun stehen und lachen. Bloß der Pfarrer geht hinten rum."
+      ]
     },
     {
       "id": "kanne",
@@ -185,9 +190,26 @@
       "name": "Kröte Kanne",
       "text": "Er holt sie jeden Morgen aus der Gießkanne und setzt sie in die Hecke. Abends geht sie wieder zu Bett.",
       "strength": 3,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "In seiner Gießkanne wohnt eine Kröte. {Name} setzt sie jeden Morgen raus und abends ist sie wieder drin.",
+        "Die Kröte heißt Kanne. {Name} hat ihretwegen eine zweite Gießkanne gekauft."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} pflegt den Pfarrgarten. Er schneidet das Gesicht vom Pfarrer in die Hecke. Mit Blumen in der Nase.",
+      "{Name} steckt abends seine Handschuhe ins Beet. Damit der Garten weiß, dass Feierabend ist, sagt er.",
+      "{Name} redet mit Pflanzen. Und die Pflanzen hören besser zu als der Pfarrer.",
+      "{Name} ist sanft. Es sei denn, einer tritt ins Beet."
+    ],
+    "gone": [
+      "{Name} hat dem Pfarrer jede Woche die Nase gestutzt. In der Hecke, mein ich.",
+      "Die Rosen lassen schon die Köpfe hängen. Die merken, dass {Name} nicht kommt.",
+      "Er hat jeden Morgen eine Kröte aus der Gießkanne gehoben. So einer war das."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -104,12 +104,14 @@
     {
       "with": "villager:sidney-yarrow",
       "cause": "Er hat seinen Bruder einen Dieb genannt. Vera hat es geglaubt und sich dessen halbe Werkstatt überschreiben lassen. Wenn die Sache auffliegt, steht unter dem Vertrag bloß ihr Name.",
-      "said": "{Name} hat seinen Bruder einen Dieb genannt, und ich hab mir dessen halbe Werkstatt überschreiben lassen. Wenn das auffliegt, steht nur mein Name drunter."
+      "said": "{Name} hat seinen Bruder einen Dieb genannt, und ich hab mir dessen halbe Werkstatt überschreiben lassen. Wenn das auffliegt, steht nur mein Name drunter.",
+      "told": "{Gegner} hat ihr erzählt, dass sein Bruder ein Dieb war, und da hat {Name} die halbe Werkstatt auf sich schreiben lassen. Gestimmt hat’s nicht."
     },
     {
       "with": "villager:harold-haxby",
       "cause": "Haxby hält ihren eigenen Kopf im Armenrat für die nächste Abstimmung bereit. Er hat ihm den Bittstellerbart schon vor der ersten Forderung angeklebt.",
-      "said": "{Name} hält meinen eigenen Wachskopf im Armenrat bereit. Mit angeklebtem Bettlerbart."
+      "said": "{Name} hält meinen eigenen Wachskopf im Armenrat bereit. Mit angeklebtem Bettlerbart.",
+      "told": "{Gegner} hat im Armenrat schon ihren Wachskopf bereitgestellt, mit Bettlerbart. {Name} hatte noch gar nichts verlangt."
     }
   ],
   "protects": [
@@ -167,7 +169,11 @@
       "name": "das Wachsbild mit der langen Nase",
       "text": "Die Haut unterm Kinn ist noch der erste Guss. Dort sitzt ein winziger Abdruck von Sidneys Hand, weil er beim Stillhalten an derselben Stelle jedes Mal ein Jucken kriegt.",
       "strength": 5,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Das ist der {Name} ihr Mann aus Wachs. Unterm Kinn ist ein Fingerabdruck, weil’s ihn da immer juckt.",
+        "Die Nase an dem Kopf wird jede Woche länger. Das Kinn ist noch das erste."
+      ]
     },
     {
       "id": "kuehle",
@@ -175,9 +181,26 @@
       "name": "die kühle Nische hinter der Schaufensterscheibe",
       "text": "Im Sommer bleibt nur dieser Streifen vom Sonnenlicht verschont. Hier standen früher beide Brüder nebeneinander, auf gleich hohen Sockeln.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Hinter dem Schaufenster ist es kühl. Da standen früher beide Brüder als Wachsköpfe.",
+        "In der Nische stellt {Name} ab, was nicht schmelzen darf. Zwei Sockel, und einer ist leer."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht ihren Mann aus Wachs, und die Nase wird jede Woche länger. Rate mal, warum.",
+      "Versprichst du {Name} was, hängt sie dein Ohr an den Nagel. Aus Wachs. Hältst du’s, kriegst du’s wieder.",
+      "{Name} macht Köpfe, da erschrickst du. Meiner steht auch irgendwo.",
+      "{Name} und ihr Mann reden über die Nase im Fenster. Sonst reden sie nicht viel."
+    ],
+    "gone": [
+      "{Name} hat noch lauter Ohren am Nagel hängen. Da haben wohl viele nicht Wort gehalten.",
+      "Die Nase im Schaufenster ist fast an der Scheibe. Weiter kommt sie jetzt nicht.",
+      "Sie hat jeden von uns einmal angeschaut, als wär er Wachs. Und gewusst, wo er lügt."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

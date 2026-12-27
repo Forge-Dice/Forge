@@ -91,7 +91,8 @@
     {
       "with": "villager:frank-eldred",
       "cause": "Frank aß den Nachtisch noch auf, als unter der Blechwand schon keiner mehr antwortete.",
-      "said": "{Name} hat noch seinen Nachtisch aufgegessen, als hinter der Blechwand schon keiner mehr geantwortet hat."
+      "said": "{Name} hat noch seinen Nachtisch aufgegessen, als hinter der Blechwand schon keiner mehr geantwortet hat.",
+      "told": "{Gegner} hat noch seinen Nachtisch gegessen, als der Geselle im Kessel schon still war. {Name} sitzt seitdem nicht mehr mit ihm am Tisch."
     }
   ],
   "protects": [
@@ -154,7 +155,11 @@
       "kind": "object",
       "name": "der Rußballen mit dem Ledergriff",
       "text": "Von der Hand des Gesellen genäht. Er wollte den Griff immer neu machen, weil er ihr eine Blase rieb. Sie lässt die Stelle offen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Mit dem Rußballen druckt {Name}. Den Griff hat der Geselle genäht, der im Kessel umgekommen ist.",
+        "Der Griff reibt ihr Blasen. {Name} hat ihn trotzdem nie auswechseln lassen."
+      ]
     },
     {
       "id": "schwalbe",
@@ -162,9 +167,26 @@
       "name": "Schwalbe Kreide",
       "text": "Hat in der ausrangierten Abzugsröhre ihr Nest. Während der Brut verkauft Eliza nur, was sie von außen erreicht.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Schwalbe nistet in einem alten Abzugsrohr. {Name} lässt das Rohr dann in Ruhe, auch wenn’s Geld kostet.",
+        "Kreide hat {Name} den Vogel genannt. Weil sonst alles bei ihr schwarz ist."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} verkauft Ruß. Wenn sie dir einen Kuss gibt, siehst du’s den ganzen Tag im Gesicht.",
+      "{Name} malt in jeden leeren Kamin einen kleinen Ofen. Und wer die Rechnung gezahlt hat.",
+      "Streikbrecher küsst {Name} besonders gern. Dann gehen sie schwarz in die Kirche, und jeder weiß Bescheid.",
+      "Vor {Name} hat keiner Geheimnisse, der einen Kamin hat."
+    ],
+    "gone": [
+      "{Name} hat bei jedem den Kamin geputzt. Die kannte die Häuser von innen.",
+      "Schwarze Hände, schwarzer Humor. So war {Name}.",
+      "Seit der Geselle im Kessel gestorben ist, war sie anders. Vorher hat sie gesungen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

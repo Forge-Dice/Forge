@@ -102,7 +102,8 @@
     {
       "with": "villager:silas-tredwell",
       "cause": "Der Doktor hat ihm die Einweisung ins Lazarett angekündigt, falls der Brief vom Kissen auftaucht. Auf dem Schein steht ausdrücklich, dass beide Hände mitkommen.",
-      "said": "{Name} droht mir mit dem Lazarett, falls der Brief vom Kissen auftaucht. Auf dem Schein steht, dass beide Hände mitkommen."
+      "said": "{Name} droht mir mit dem Lazarett, falls der Brief vom Kissen auftaucht. Auf dem Schein steht, dass beide Hände mitkommen.",
+      "told": "{Gegner} will ihn ins Lazarett stecken lassen, wenn so ein Brief auftaucht. {Name} soll beide Hände mitbringen, steht auf dem Schein."
     }
   ],
   "protects": [
@@ -152,7 +153,11 @@
       "name": "der Muff aus grauem Kaninchenfell",
       "text": "Seine Frau hatte ihn weit genug für drei Hände bestellt. Wenn er abends die Linke hineinlegt, ist für ihre beiden noch Platz.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "In den Muff passen drei Hände. Zwei von seiner Frau und eine von ihm. Sie ist lang tot.",
+        "Abends steckt {Name} die linke Hand in den Muff. Die rechte darf nicht, die ist ja entlassen."
+      ]
     },
     {
       "id": "nachtloch",
@@ -160,9 +165,26 @@
       "name": "das Nachtfenster der Apotheke",
       "text": "Unten hat er ein Brett zum Draufstützen angebracht. Hier konnte ihm seine Frau im Sitzen die Bestellungen zurufen, als sie die Stiege kaum noch schaffte.",
       "strength": 4,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Durch das Fenster hat seine Frau ihm die Bestellungen gerufen, als sie nicht mehr gehen konnte.",
+        "Am Nachtfenster kannst du auch um drei Uhr klopfen. {Name} schläft eh nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Apotheker und hat seiner rechten Hand gekündigt. Die arbeitet nämlich für den Doktor, sagt er.",
+      "{Name} bedient sich selber durch den Vorhang. Einmal als Hand und einmal als Kunde.",
+      "{Name} verkauft dir das Richtige, mit links. Der rechten schau auf die Finger.",
+      "{Name} und der Doktor haben zusammen was erlebt. Drüber reden tut nur die Hand, und die schreibt’s auf."
+    ],
+    "gone": [
+      "{Name} hat seiner Hand nachts Briefe diktiert. Die liegen jetzt irgendwo. Ich tät sie suchen.",
+      "Er hat gewusst, wer was genommen hat und wer daran gestorben ist.",
+      "In der Apotheke ist Licht aus. Im Nachtfenster liegt noch ein Handschuh. Der rechte."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

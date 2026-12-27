@@ -95,12 +95,14 @@
     {
       "with": "villager:nancy-ormiston",
       "cause": "Nancy hat den Käufern vom Armenkäse erzählt, wo sie sich jeden Abend zum Sattessen treffen können. Seit die Kinder bei Gall unter die Tische kriechen, traut er sich nicht mehr von der Luke weg.",
-      "said": "{Name} hat den Käufern verraten, wo die Kinder sich abends satt essen. Seitdem trau ich mich nicht mehr von der Luke weg."
+      "said": "{Name} hat den Käufern verraten, wo die Kinder sich abends satt essen. Seitdem trau ich mich nicht mehr von der Luke weg.",
+      "told": "{Gegner} hat herumerzählt, wo es heimlich was zu essen gibt. {Name} traut sich seitdem nicht mehr vom Kellerloch weg."
     },
     {
       "with": "villager:francis-chislett",
       "cause": "Chislett stand schon am Vorabend mit seinem Wagen vorm Stall. Er hatte in der Hand ein Halsband mit dem Namen eines fremden Hofs.",
-      "said": "{Name} stand schon am Vorabend mit dem Wagen vorm Stall. Mit einem Halsband vom fremden Hof in der Hand."
+      "said": "{Name} stand schon am Vorabend mit dem Wagen vorm Stall. Mit einem Halsband vom fremden Hof in der Hand.",
+      "told": "{Gegner} stand schon am Vorabend mit dem Wagen vorm Stall und wollte ein Kalb holen. {Name} hat sich davorgestellt."
     }
   ],
   "protects": [
@@ -159,16 +161,37 @@
       "name": "Kalb Klecks",
       "text": "Die Stirn ist schwarz bis auf einen weißen Tropfen. Den hat Mark jeden Morgen geküsst, bevor er ihn unter der Treppe nur noch ertasten konnte.",
       "strength": 5,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Das Kalb ist schwarz mit einem weißen Tropfen auf der Stirn. {Name} hat es jeden Morgen da geküsst.",
+        "Klecks ist bloß ein Kalb, ja. Aber {Name} hat’s versteckt, damit’s keiner schlachtet."
+      ]
     },
     {
       "id": "mulde",
       "kind": "object",
       "name": "der Eimer mit der Beule",
       "text": "Sein erster Eimer. Wo die Mutterkuh als Kalb den Kopf dagegenstieß, kann er jetzt das Kinn ablegen, wenn er ihr abends Gesellschaft leistet.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der Eimer hat eine Beule, die hat die Mutterkuh reingestoßen, als sie klein war.",
+        "{Name} setzt sich abends zur Kuh und legt das Kinn auf den Eimer. Mehr braucht der nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Stallknecht am Kesselhof. Wenn’s im Keller muht, muht er lauter, damit’s keiner merkt.",
+      "{Name} schläft mit einer Schnur am Zeh, und am anderen Ende ist eine Kuh.",
+      "{Name} würd für ein Kalb lügen. Für einen Menschen eher nicht.",
+      "{Name} ist siebzehn und hat ein weiches Herz. Damit kommt man hier nicht weit."
+    ],
+    "gone": [
+      "{Name} hat jeden Abend für die Kuh gemuht. Heut hat nur die Kuh gemuht.",
+      "Siebzehn. Der hat die Tiere geliebt und sonst nicht viel gehabt.",
+      "Der Bindfaden hängt noch an der Kuh. Am anderen Ende ist keiner."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

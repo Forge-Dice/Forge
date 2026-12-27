@@ -104,7 +104,8 @@
     {
       "with": "villager:theophilus-upton",
       "cause": "Der Küster hat vor der versammelten Schule einen Eimer an den Brunnen gestellt und „Eigentum von Frau Twig“ daraufgepinselt. Sie musste ihm vor allen das fehlende g ergänzen.",
-      "said": "{Name} hat vor der ganzen Schule „Eigentum von Frau Twig“ auf einen Eimer gepinselt. Ich musste vor allen das fehlende g dazuschreiben."
+      "said": "{Name} hat vor der ganzen Schule „Eigentum von Frau Twig“ auf einen Eimer gepinselt. Ich musste vor allen das fehlende g dazuschreiben.",
+      "told": "{Gegner} hat ihren Namen falsch auf einen Eimer gemalt, vor der ganzen Schule. {Name} hat das g dazugeschrieben und seitdem kein Wort mehr mit ihm geredet."
     }
   ],
   "protects": [
@@ -153,7 +154,11 @@
       "name": "der Brunnen an der Schulwiese",
       "text": "Am unteren Ring läuft eine zweite kleine Kurbel. Zillah ließ sie ihr als Kind anbauen. Seit dem Verkauf bringt Sybil jeden Morgen das Wasser selbst ins Schulhaus.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Unten am Brunnen ist eine zweite kleine Kurbel. Da hat die Schwester als Kind gedreht.",
+        "Seit der Brunnen verkauft ist, schleppt {Name} das Wasser selber. Jeden Morgen, zwei Eimer."
+      ]
     },
     {
       "id": "fibel",
@@ -161,9 +166,26 @@
       "name": "die Fibel mit den Kirschen",
       "text": "Die Kirschen hat Zillah nachträglich zu jedem richtigen Satz gemalt. Auf der letzten Seite ist nur noch Platz für den Stiel.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "In dem Buch sind Kirschen gemalt, für jeden richtigen Satz eine. Die hat ihre Schwester Zillah gemalt.",
+        "Aus dem Buch hat {Name} das halbe Dorf lesen gelehrt. Die letzte Seite ist noch leer. Fast."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat die Schule. Wer im Rat widerspricht, muss buchstabieren. Drei sind schon draußen gestanden.",
+      "{Name} schreibt dir den Fehler auf eine Oblate und du musst ihn essen. Bei mir war’s „vielleicht“.",
+      "{Name} hat mich lesen gelehrt. Und sie hört noch heut, wenn ich was falsch sag.",
+      "{Name} ist streng, aber sie holt den Kindern jeden Morgen selber das Wasser."
+    ],
+    "gone": [
+      "{Name} hat mir das Schreiben beigebracht. Ich trau mich fast nicht, was aufzuschreiben.",
+      "Auf der Tafel steht noch das Wort von gestern. Keiner wischt es weg.",
+      "Sie hat im Rat mehr Leute vor die Tür geschickt als der Wind."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

@@ -93,7 +93,8 @@
     {
       "with": "villager:noah-rawdon",
       "cause": "Ihr Bruder setzte einen Ratsherrn auf ihren versprochenen Fensterplatz. Als sie unten stand, ließ er sie auch noch die Mützen der Herren halten. Den Satz über seinen Mut schreibt sie seither besonders gern ab.",
-      "said": "Mein Bruder hat einen Ratsherrn auf meinen Fensterplatz gesetzt. Und ich durfte unten die Mützen der Herren halten."
+      "said": "Mein Bruder hat einen Ratsherrn auf meinen Fensterplatz gesetzt. Und ich durfte unten die Mützen der Herren halten.",
+      "told": "{Gegner} hat ihren Fensterplatz einem Ratsherrn gegeben, und {Name} musste auch noch die Mützen halten."
     }
   ],
   "protects": [
@@ -143,16 +144,37 @@
       "kind": "place",
       "name": "die Dachluke der Brückenschmiede",
       "text": "Von hier sieht sie Markt und Hoftor zugleich. In der unteren Ecke sitzt noch die flache Nase, die Vater ihr beim ersten großen Streit ins beschlagene Glas gemalt hat. Er hat sie später mit dem Nagel nachgezogen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Aus der Luke sieht {Name} den ganzen Markt. Am Glas ist eine Nase, die hat der Vater reingemalt.",
+        "Die Zeichnungen am Fenster sind alle von {Name}. Wer sich da gestritten hat, steht da drauf."
+      ]
     },
     {
       "id": "tinte",
       "kind": "object",
       "name": "das Tintenfass mit dem Penny",
       "text": "Mutter hat den Sprung im Hals des Fässchens mit Draht geflickt. Der Penny klimpert nur noch, wenn Minnie kräftig schüttelt. Sie zieht dazu die gute Schürze aus.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Im Tintenfass klimpert ein Penny. Den hat die Mutter reingetan, als sie es geflickt hat.",
+        "{Name} schreibt nur mit der Tinte. Wer das Fass wegnimmt, will was verhindern, sag ich."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} schreibt ab, was andere brauchen. Einmal fehlt ein „nicht“, und schon gibt’s Streit im Dorf.",
+      "{Name} schneidet aus jeder Zeitung das Wort „nicht“ raus. Lies die mal, da kommst du ins Grübeln.",
+      "{Name} ist fünfzehn und malt jeden Krach am Fenster mit. Du bist auch schon drauf, wetten.",
+      "Von {Name} kriegst du alles doppelt. Und nie ganz gleich."
+    ],
+    "gone": [
+      "{Name} hat die Streitereien vom ganzen Markt gemalt. Am letzten Fenster ist einer nicht fertig.",
+      "Fünfzehn, und gescheiter als der Rat. Das haben die auch gemerkt.",
+      "Die Mutter ruft noch immer zum Essen, wenn {Name} dran wär."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

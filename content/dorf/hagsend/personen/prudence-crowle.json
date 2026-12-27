@@ -100,7 +100,8 @@
     {
       "with": "villager:winifred-gall",
       "cause": "Gall ließ sie neun Jahre glauben, Onkel Jonah habe sich nicht von ihr verabschiedet. Dann sah sie beim Flicken der Schürze den Umschlag mit ihrem Namen in seiner Schrift.",
-      "said": "{Name} hat mich neun Jahre glauben lassen, Onkel Jonah hätte sich nicht von mir verabschiedet. Dabei hatte sie seinen Brief an mich."
+      "said": "{Name} hat mich neun Jahre glauben lassen, Onkel Jonah hätte sich nicht von mir verabschiedet. Dabei hatte sie seinen Brief an mich.",
+      "told": "{Gegner} hat ihr neun Jahre lang verschwiegen, dass der Jonah ihr einen Brief geschrieben hat. {Name} hat ihn beim Flicken gefunden, in der Schürze."
     }
   ],
   "protects": [
@@ -177,16 +178,37 @@
       "kind": "object",
       "name": "das Stopfei aus Buchsbaum",
       "text": "Jonah schnitzte ihr ein Gesicht hinein. Der Mund ist vom vielen Stopfen weg, das linke Auge schielt immer noch.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In das Ei hat der Onkel Jonah ein Gesicht geschnitzt. Der Mund ist weg, so viel hat {Name} damit gestopft.",
+        "Das Stopfei schielt. {Name} sagt, der Onkel hat auch geschielt, wenn er gelogen hat."
+      ]
     },
     {
       "id": "rutsche",
       "kind": "place",
       "name": "die Sackrutsche",
       "text": "Als sie klein war, fing Jonah sie unten auf. Oben im Holz stehen die Kerben für jeden Zoll, den sie gewachsen ist.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Rutsche runter ist {Name} als Kind gerutscht, und der Jonah hat sie unten aufgefangen.",
+        "Oben an der Rutsche sind Kerben, da hat der Jonah gemessen, wie groß {Name} schon ist."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} flickt Mehlsäcke. An der Wand hat sie eine Puppe, die heißt Onkel. Die trägt sonntags einen Kragen.",
+      "{Name} knöpft dir beim Reden den Mantel zu. Wenn sie sich selber zuknöpft, stimmt was nicht.",
+      "{Name} ist die Nichte vom Jonah. Von dem, den sie gehängt haben. Das vergisst hier keiner.",
+      "Wenn dir eine Tasche fehlt, schau bei {Name} an die Wand. Aber von mir hast du das nicht."
+    ],
+    "gone": [
+      "{Name} hat den Onkel nie verabschieden können. Neun Jahre hat sie das mit sich herumgetragen.",
+      "Die Puppe an der Wand hat noch den Sonntagskragen um. Wer zieht ihn ihr jetzt aus?",
+      "Mein Mantel steht offen. Das hat immer {Name} gemerkt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

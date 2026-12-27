@@ -93,7 +93,8 @@
     {
       "with": "villager:alice-blackett",
       "cause": "Alice hat die Puppen mit gekreuzten Fingern sämtlich zu Prinzessinnen ernannt und ihnen den besten Platz gegeben.",
-      "said": "{Name} hat alle Puppen zu Prinzessinnen gemacht, mit gekreuzten Fingern, und ihnen die besten Plätze gegeben."
+      "said": "{Name} hat alle Puppen zu Prinzessinnen gemacht, mit gekreuzten Fingern, und ihnen die besten Plätze gegeben.",
+      "told": "{Gegner} hat genau die Puppen zu Prinzessinnen gemacht, die bei {Name} zur Strafe stehen mussten."
     }
   ],
   "protects": [
@@ -143,7 +144,11 @@
       "kind": "object",
       "name": "die Puppe ohne Sonntagsschuhe",
       "text": "Die Schuhe sind daheim geblieben, während sie im Postsack reist. Durch das Papier sieht man die blauen Tintenflecke an den Füßen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Puppe hat keine Schuhe, die sind daheim geblieben. {Name} hat sie im Postsack auf Reisen geschickt.",
+        "An den Füßen hat die Puppe blaue Tinte. {Name} wollte nicht, dass man das abwäscht."
+      ]
     },
     {
       "id": "spinne",
@@ -151,9 +156,26 @@
       "name": "Spinne Knopf",
       "text": "Bewacht das Loch von der anderen Seite. Fanny schiebt ihr für die Nacht einen schwarzen Faden bis zur Wand.",
       "strength": 3,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Spinne sitzt vor ihrem Versteck. {Name} hat ihr jeden Abend einen Faden hingelegt.",
+        "Knopf heißt die Spinne. Andere Kinder laufen weg, {Name} hat ihr gute Nacht gesagt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist acht und stellt mit ihren Puppen die Leute vom Dorf nach. Schau mal, ob du dabei bist.",
+      "Wer bei den Puppen von {Name} lügt, muss beim Essen stehen. Ich steh da oft, hör ich.",
+      "Beim Versteckspielen findet {Name} keiner. Die Eltern haben sie schon mal bis zum Abend gesucht.",
+      "{Name} schaut auf den Fotos immer, wer die Finger gekreuzt hat. Ein schlaues Kind."
+    ],
+    "gone": [
+      "Acht ist {Name}. Wir haben zuerst gedacht, sie spielt Verstecken.",
+      "Die Puppen sitzen noch am Tisch. Eine steht, die hat wohl gelogen.",
+      "{Name} hat jeden angeschaut, als wollte sie ein Bild von ihm machen. Wie der Vater."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

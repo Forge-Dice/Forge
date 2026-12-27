@@ -106,12 +106,14 @@
     {
       "with": "villager:walter-tredwell",
       "cause": "Der Gehilfe kam zum Abschreiben mit einem Zeugen und will jetzt vor Gericht den Satz zu Ende sagen. Damit wäre Theodore den Waschlohn und sein Amt los.",
-      "said": "{Name} kam mit einem Zeugen zum Abschreiben. Jetzt will er vor Gericht den Satz zu Ende sagen. Dann bin ich mein Amt los."
+      "said": "{Name} kam mit einem Zeugen zum Abschreiben. Jetzt will er vor Gericht den Satz zu Ende sagen. Dann bin ich mein Amt los.",
+      "told": "{Gegner} hat einen Zeugen mitgebracht und will vor Gericht einen Satz fertig sagen. Dann verliert {Name} sein Amt."
     },
     {
       "with": "villager:titus-vickers",
       "cause": "Vickers hat ihm auf den einzigen trockenen Pfosten eine Laterne gesetzt. Seither sieht man vom Ufer, dass der Schreiber nachts heimrudert und morgens dem Bottich eine Miete quittiert.",
-      "said": "{Name} hat auf den einzigen trockenen Pfosten eine Laterne gesetzt. Jetzt sieht jeder vom Ufer, wann ich nachts heimrudere."
+      "said": "{Name} hat auf den einzigen trockenen Pfosten eine Laterne gesetzt. Jetzt sieht jeder vom Ufer, wann ich nachts heimrudere.",
+      "told": "{Gegner} hat ihm eine Laterne an den Pfosten gehängt. Jetzt sehen alle, dass {Name} nachts heimrudert, obwohl die Gemeinde für sein Bett zahlt."
     }
   ],
   "protects": [
@@ -160,7 +162,11 @@
       "name": "der Sitz im Waschbottich",
       "text": "Ein Brett aus der alten Ratsbank. Sein Großvater hat an der Unterseite mit dem Daumennagel eine Kerbe für jede verlorene Abstimmung gezogen. Theodore hat erst eine.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Im Bottich ist ein Brett aus der alten Ratsbank. Der Großvater hat drunter jede verlorene Wahl eingeritzt.",
+        "Auf dem Brett sitzt {Name}, wenn er abstimmt. Allein. Und er gewinnt meistens."
+      ]
     },
     {
       "id": "beisitzerin",
@@ -168,9 +174,26 @@
       "name": "Wasserhenne Antrag",
       "text": "Brütet zweimal im Jahr im alten Briefkasten. Wenn sie ihr Nest bezieht, trägt er die Post in der Brusttasche und wartet mit der Leerung bis zum Schlüpfen.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Das ist eine Wasserhenne, die brütet im Briefkasten. {Name} leert ihn erst, wenn die Küken da sind.",
+        "Antrag heißt die Henne. {Name} sagt, sie ist im Rat die Vernünftigste."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Gemeindeschreiber und tagt im Waschbottich, weil das Ratszimmer unter Wasser steht.",
+      "{Name} macht den Ärmel auf und lässt die Feder über den Arm laufen. Stellen sich die Haare auf, ist der Brief gefälscht.",
+      "{Name} sitzt im Bottich und zählt Stimmen. Die Fische stimmen auch mit, glaub ich.",
+      "Wenn {Name} dir ein Papier gibt, zahlst du für jedes Wort. Auch für die, die du nicht wolltest."
+    ],
+    "gone": [
+      "Der Bottich ist leer. Wer schreibt jetzt auf, dass {Name} nicht mehr da ist?",
+      "Er hat gewusst, was in jedem Protokoll steht. Und auch, was nicht drinsteht.",
+      "Die Wasserhenne brütet noch im Briefkasten. Der {Name} hätte gewartet, bis sie fertig ist."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

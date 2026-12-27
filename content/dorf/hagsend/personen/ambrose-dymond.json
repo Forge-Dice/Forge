@@ -92,7 +92,8 @@
     {
       "with": "villager:clara-dymond",
       "cause": "Clara hat einen Mahnbrief an die Frau im Boden der Kutsche mit vollem Namen quer über den Hof verlesen.",
-      "said": "{Name} hat einen Mahnbrief an meine Frau quer über den Hof vorgelesen. Mit vollem Namen."
+      "said": "{Name} hat einen Mahnbrief an meine Frau quer über den Hof vorgelesen. Mit vollem Namen.",
+      "told": "{Gegner} hat einen Mahnbrief an eine Frau in seiner Kutsche quer über den Hof vorgelesen, mit vollem Namen."
     }
   ],
   "protects": [
@@ -164,16 +165,37 @@
       "kind": "object",
       "name": "das Posthorn mit der Beule",
       "text": "Die Beule hat der Wachtmeister mit der Stirn hineingemacht, als er zu nah am Kutschbock stand. An der Stelle kippt der schönste Ton.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Horn hat eine Beule. Da ist mal der Wachtmeister mit der Stirn drangestoßen.",
+        "Ohne das Horn ist {Name} nicht losgefahren. Er sagt, die Pferde hören sonst nicht."
+      ]
     },
     {
       "id": "traenke",
       "kind": "place",
       "name": "die Tränke an der alten Post",
       "text": "Sein Vater stellte ihn hier als kleinen Kerl auf den Rand, damit er den Pferden auf Augenhöhe für die Fahrt danken konnte.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "An der Tränke hat schon sein Vater die Postpferde getränkt. {Name} war da noch so klein, dass er auf den Rand gestellt wurde.",
+        "Jeder Fuhrmann hält an der Tränke. Aber {Name} hat sie sauber gehalten, die anderen nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fährt die Postkutsche. Den hörst du, lang bevor du ihn siehst, er bläst ja dauernd ins Horn.",
+      "{Name} ärgert den Wachtmeister mit seinem Horn, jeden Tag. Der hält sich schon die Ohren zu.",
+      "Fremde bringt {Name} heil ans Ziel. Und für jeden steckt er sich ein Gänseblümchen an den Hut.",
+      "Wer in Hagsend ankommt oder abhaut, fährt mit {Name}. Der weiß, wer wann weg war."
+    ],
+    "gone": [
+      "Heut kam keine Kutsche. Sonst hast du {Name} schon am Damm blasen hören.",
+      "{Name} hat jeden Fahrgast gemocht, sogar die, die nicht gezahlt haben.",
+      "Er hat dreißig Jahre denselben Weg gefahren und ihn trotzdem jedes Mal gelobt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

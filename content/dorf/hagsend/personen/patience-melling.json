@@ -103,12 +103,14 @@
     {
       "with": "villager:victoria-woolgar",
       "cause": "Hat der Witwenwache eine Geschichte über den Schuhhändler aufgetischt und seiner Witwe das Geld für die gestohlenen Stiefel abgenommen. Patience hat der Frau für den nächsten Zahltag den Platz an der Schnalle angeboten.",
-      "said": "{Name} hat einer Witwe das Geld für gestohlene Stiefel abgeschwatzt, mit einer erfundenen Geschichte."
+      "said": "{Name} hat einer Witwe das Geld für gestohlene Stiefel abgeschwatzt, mit einer erfundenen Geschichte.",
+      "told": "{Gegner} hat dem Schuhhändler seiner Witwe eine Lüge verkauft und ihr Geld für gestohlene Stiefel abgenommen. {Name} fand das unanständig."
     },
     {
       "with": "villager:nicholas-melling",
       "cause": "Ihr Enkel hat für die fremde Brautkammer die Räucherkammer als Sicherheit angegeben. Seit der ersten Mahnung verlangt der Hauswirt bei ihr jeden Morgen einen Schinken auf Abschlag.",
-      "said": "Mein Enkel hat meine Räucherkammer als Sicherheit verpfändet. Jetzt will der Hauswirt jeden Morgen einen Schinken von mir."
+      "said": "Mein Enkel hat meine Räucherkammer als Sicherheit verpfändet. Jetzt will der Hauswirt jeden Morgen einen Schinken von mir.",
+      "told": "{Gegner} hat für ein fremdes Zimmer mit der Räucherkammer gebürgt. Jetzt steht jeden Morgen der Hauswirt bei {Name} und will Schinken."
     }
   ],
   "protects": [
@@ -165,7 +167,11 @@
       "name": "die Schnalle vom Fuhrmannsgürtel",
       "text": "Seit dem Bad geht der Dorn leicht. Patience hat ihn am ersten Abend vor dem Herd so lange auf und zu gemacht, bis sie sich an das Geräusch gewöhnt hatte.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Schnalle war am Gürtel von ihrem Mann, der war Fuhrmann. Und kein guter Mensch.",
+        "Am ersten Abend allein hat {Name} die Schnalle immer auf und zu gemacht. Damit sie sich nicht mehr erschreckt."
+      ]
     },
     {
       "id": "kochstelle",
@@ -173,9 +179,26 @@
       "name": "die Bank an Mercys Herd",
       "text": "Passt für drei. Zum ersten Mal haben sie hier mit Edith zu Abend gegessen, ohne bei jedem Schritt vor der Tür die Löffel hinzulegen.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Bank steht in der Badestube, am Herd. Da haben {Name} und die anderen Frauen das erste Mal in Ruhe gegessen.",
+        "Drei passen auf die Bank. Mehr waren’s am Anfang auch nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht die Wurst. Am Zahltag eine, die genau so lang ist wie der Gürtel von ihrem Mann.",
+      "Verlobt bist du erst, wenn ihr bei {Name} beide von einer Wurst abgebissen habt. Vorher zählt das nicht.",
+      "{Name} ist zweiundsiebzig und lacht, wenn sie den Gürtel aufmacht. Früher hat da keiner gelacht.",
+      "Von {Name} kriegst du immer eine Scheibe. Frag nur nicht nach ihrem Mann."
+    ],
+    "gone": [
+      "{Name} hat am Zahltag für alle Frauen die Wurst aufgeschnitten. Das waren gute Abende.",
+      "Zweiundsiebzig. Die letzten Jahre waren ihre besten, hat sie immer gesagt.",
+      "Die halbe Verlobungswurst hängt noch überm Herd. Wer isst jetzt die andere Hälfte?"
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

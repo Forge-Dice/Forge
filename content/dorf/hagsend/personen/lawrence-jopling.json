@@ -94,12 +94,14 @@
     {
       "with": "villager:hannah-jopling",
       "cause": "Hannah hat seinen Kunden den Schuh erst wieder angezogen, als sie ihr den Preis fürs Blut im Glas verrieten.",
-      "said": "{Name} hat meinen Kunden den Schuh erst wieder angezogen, als sie ihr verraten haben, was ich fürs Blut nehme."
+      "said": "{Name} hat meinen Kunden den Schuh erst wieder angezogen, als sie ihr verraten haben, was ich fürs Blut nehme.",
+      "told": "{Gegner} hat seinen Kunden die Schuhe erst zurückgegeben, wenn sie sagen, was {Name} fürs Blut zahlt."
     },
     {
       "with": "villager:jonathan-laverick",
       "cause": "Jonathan hat den Stempel in der Zahlstube festgeleimt. Jetzt zahlt ihm kein anderer Tagelöhner mehr für das Zeichen.",
-      "said": "{Name} hat den Stempel in der Zahlstube festgeleimt. Jetzt zahlt mir keiner mehr fürs Zeichen."
+      "said": "{Name} hat den Stempel in der Zahlstube festgeleimt. Jetzt zahlt mir keiner mehr fürs Zeichen.",
+      "told": "{Gegner} hat den Stempel in der Zahlstube festgeklebt. Seitdem kann {Name} keinem mehr was abknöpfen."
     }
   ],
   "protects": [
@@ -170,16 +172,37 @@
       "kind": "object",
       "name": "die Schachtel mit den Namensschildern",
       "text": "Der Reihe nach sollten alle Schuldner darin ruhen. Ganz oben steht auf dem einzigen unbeschrifteten Stück Glas der Abdruck seines Daumens.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In der Schachtel sind Schilder mit Namen, für jeden, der {Name} was schuldet. Meins ist auch drin, fürcht ich.",
+        "Wenn die Schachtel weg ist, freuen sich hier viele. Ich sag nur, wie’s ist."
+      ]
     },
     {
       "id": "wrack",
       "kind": "place",
       "name": "die Pritsche im Kahnwrack",
       "text": "Bei jedem Wenden der Gläser muss er mit dem Gewicht auf die andere Seite wechseln. Die Kuhle hat sich seiner Hüfte angepasst.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "{Name} schläft auf einem kaputten Kahn. Wenn er seine Gläser dreht, muss er mit auf die andere Seite rollen.",
+        "Das Wrack kippt immer. {Name} hat sich dran gewöhnt, ich krieg da Bauchweh."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sammelt Blutegel. Wer nicht zahlen kann, zahlt mit Blut, und drauf gibt’s Zinsen.",
+      "{Name} setzt dir einen Egel an und sagt, das ist gegen Schulden. Bei mir haben sie nicht abgenommen.",
+      "{Name} ist einundzwanzig und redet wie ein Bankier. Er wohnt auf einem Wrack.",
+      "{Name} zahlt sein Bier mit Egeln. Gall nimmt’s, weil die sie nach ihren schlimmsten Gästen tauft."
+    ],
+    "gone": [
+      "{Name} hat halb Hagsend Blut abgenommen und kassiert. Da wär so mancher froh, wenn der weg ist.",
+      "Er hat seine Schuldner in Gläsern gehalten. Die Gläser stehen jetzt einfach so da.",
+      "Jung, und keiner hat ihn gemocht. Das ist auch traurig."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

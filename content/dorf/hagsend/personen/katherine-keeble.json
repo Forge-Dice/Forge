@@ -91,7 +91,8 @@
     {
       "with": "villager:judith-haxby",
       "cause": "Judith hat dem Pfarrer ein Stück vom Trauerflor mit zwei toten Königinnen gezeigt. Jetzt will er die Steine vom Bruch zurück.",
-      "said": "{Name} hat dem Pfarrer den Trauerflor mit meinen zwei toten Königinnen gezeigt. Jetzt will er die Steine vom Bruch zurück."
+      "said": "{Name} hat dem Pfarrer den Trauerflor mit meinen zwei toten Königinnen gezeigt. Jetzt will er die Steine vom Bruch zurück.",
+      "told": "{Gegner} hat dem Pfarrer Trauerflor und tote Bienen gezeigt, und seitdem will er die Steine wiederhaben, die {Name} fürs Kloster gekriegt hat."
     }
   ],
   "protects": [
@@ -124,16 +125,37 @@
       "name": "die letzten dunklen Bienen",
       "text": "Der letzte Schwarm aus dem Korb ihres Mannes. Er konnte die Königin unter hundert anderen finden. Katherine braucht dafür sein Vergrößerungsglas.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Das ist der letzte Schwarm von ihrem Mann. Die dunklen Bienen, die gibt’s sonst nirgends mehr.",
+        "Ihr Mann hat die Königin gleich gefunden, {Name} braucht dafür seine Lupe. Aber hergeben würd sie die Bienen nie."
+      ]
     },
     {
       "id": "mauer",
       "kind": "place",
       "name": "der Sonnenfleck an der Klostermauer",
       "text": "Hierin steht im Mai die Tasse ihres Mannes. Erst wenn die Sonne weiterwandert, stellt sie sie zurück auf den Tisch.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "An der Klostermauer ist ein Fleck, da scheint im Mai die Sonne hin. {Name} stellt da die Tasse von ihrem Mann hin.",
+        "Wenn die Sonne weg ist, holt {Name} die Tasse wieder rein. Jeden Tag. Den ganzen Mai."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat Bienen. Schlechte Nachrichten sagt sie zuerst ihnen, dann erst uns.",
+      "{Name} hält sonntags Gottesdienst für die Bienenkönigin. Mit der Haube von ihrem Mann auf dem Schoß.",
+      "{Name} verkauft guten Honig. Und dazu ein bisschen Kirche, die’s nicht mehr gibt.",
+      "Bei {Name} summt’s immer. Wenn’s mal still ist, bekreuzigt sie sich."
+    ],
+    "gone": [
+      "{Name} hat den Bienen alles erzählt. Wer sagt ihnen jetzt, dass sie weg ist?",
+      "Seit ihr Mann tot ist, hat {Name} nur noch die Bienen gehabt.",
+      "{Name} hat dem Kloster nachgetrauert, als hätt sie selber drin gewohnt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

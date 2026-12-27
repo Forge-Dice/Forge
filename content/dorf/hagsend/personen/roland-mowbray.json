@@ -102,12 +102,14 @@
     {
       "with": "villager:osmond-ridout",
       "cause": "Osmond ließ seine Krähe mit einem Finger vom grünen Handschuh im Schnabel zur Wache fliegen. Roland stand schon selbst vor Dunnages Tür, da kam sie mit demselben Fetzen wieder heraus.",
-      "said": "{Name}s Krähe ist mit einem Fetzen von meinem Handschuh zur Wache geflogen. Und ich stand schon selber vor Dunnages Tür."
+      "said": "{Name}s Krähe ist mit einem Fetzen von meinem Handschuh zur Wache geflogen. Und ich stand schon selber vor Dunnages Tür.",
+      "told": "Die Krähe von {Gegner} ist mit einem Stück grünen Handschuh zur Wache geflogen. {Name} stand da grad vor der Tür."
     },
     {
       "with": "villager:noah-rawdon",
       "cause": "Der Schmiedegeselle bekam seinen Orden und prahlte beim Fest, er kenne einen, der zum Pflügen erst die Wache ablösen müsse. Das alte Pflugeisen hat er immer noch.",
-      "said": "{Name} hat beim Fest geprahlt, er kennt einen, der zum Pflügen erst die Wache ablösen muss. Er hat mein altes Pflugeisen immer noch."
+      "said": "{Name} hat beim Fest geprahlt, er kennt einen, der zum Pflügen erst die Wache ablösen muss. Er hat mein altes Pflugeisen immer noch.",
+      "told": "{Gegner} hat beim Fest erzählt, dass einer beim Pflügen die Wache ablösen muss. Und dabei hat er {Name} angeschaut."
     }
   ],
   "protects": [
@@ -180,7 +182,11 @@
       "kind": "place",
       "name": "die erste Furche über dem Dornhof",
       "text": "Der einzige Teil, den Matthew ihn mit zwölf allein hat pflügen lassen. Da, wo die Reihe krumm wird, kam Großvater mit dem Frühstück.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die erste Furche hat {Name} mit zwölf allein gezogen. Sie ist krumm, wo der Großvater mit dem Essen kam.",
+        "Auf dem Stück oben lässt {Name} keinen anderen pflügen. Das war sein erstes."
+      ]
     },
     {
       "id": "spatz",
@@ -188,9 +194,26 @@
       "name": "Feldsperling Kutscher",
       "text": "Der alte Kerl fährt seit drei Frühjahren auf der Kruppe des Pflugpferds mit. Bleibt er sitzen, wenn der Zügel fällt, gibt es für alle drei noch eine Pause.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Spatz fährt auf dem Pflugpferd mit. {Name} macht Pause, wenn der sitzen bleibt.",
+        "Kutscher heißt der Spatz. Seit drei Jahren sitzt er auf dem Gaul, und {Name} redet mit ihm."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} pflügt am Dornhof. Einen Streifen lässt er aus. Da kniet er sich jedes Jahr hin und redet mit dem Boden.",
+      "{Name} zieht mit dem Fuß einen Strich, bevor er streitet. Bleib auf deiner Seite.",
+      "{Name} ist vierundzwanzig und redet mit einem Spatzen mehr als mit mir.",
+      "{Name} hat früher gelacht. Bis damals, als der Feldhüter weg war."
+    ],
+    "gone": [
+      "{Name} hat immer einen Streifen Feld ausgelassen. Der ist jetzt der einzige, den noch keiner umgegraben hat.",
+      "Der Spatz sitzt auf dem Gaul und wartet. {Name} hat ihm immer Pause gegeben.",
+      "Mit dem Boden hat er mehr geredet als mit uns. Vielleicht hätt man mal zuhören sollen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

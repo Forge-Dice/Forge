@@ -105,12 +105,14 @@
     {
       "with": "villager:morris-pilbeam",
       "cause": "Pilbeam hat ihn für die Brautkammer seiner eigenen Verlobten bürgen lassen. Bei der zweiten Mahnung hat er ihm vorgerechnet, wie billig es wäre, wenn einer von ihnen draußen schliefe.",
-      "said": "{Name} hat mich für die Brautkammer seiner Verlobten bürgen lassen. Jetzt rechnet er mir vor, wie billig es wär, wenn einer von uns draußen schläft."
+      "said": "{Name} hat mich für die Brautkammer seiner Verlobten bürgen lassen. Jetzt rechnet er mir vor, wie billig es wär, wenn einer von uns draußen schläft.",
+      "told": "{Name} hat für das Zimmer gebürgt, in dem {Gegner} mit seiner Verlobten wohnen will. Und die Verlobte wär lieber {Name} gewesen."
     },
     {
       "with": "villager:suzanna-woolgar",
       "cause": "Sie hat für dieselben Brauthandschuhe zweimal die Anzahlung genommen. Im Deckel seiner Schachtel stand „Für Rachel von Morris“. Der Name der Braut war diesmal gut zu lesen.",
-      "said": "{Name} hat für dieselben Brauthandschuhe zweimal Anzahlung genommen. Im Deckel stand der Name einer anderen Braut."
+      "said": "{Name} hat für dieselben Brauthandschuhe zweimal Anzahlung genommen. Im Deckel stand der Name einer anderen Braut.",
+      "told": "{Gegner} hat für dieselben Handschuhe zweimal Anzahlung genommen, einmal von {Name}. Und auf der Schachtel stand ein anderer Name."
     }
   ],
   "protects": [
@@ -176,7 +178,11 @@
       "name": "der Deckel mit der kleinen Delle",
       "text": "Rachel hat ihm beim ersten Abschied mit dem Kännchen zugewinkt. An der Stelle, wo sie den Torpfosten traf, passt noch immer die Spitze seines Daumens hinein.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Deckel hat eine Delle, da hat die Rachel ihn an den Pfosten gehauen, beim Winken. {Name} streicht jeden Tag drüber.",
+        "Das ist nur ein Milchkannendeckel. Aber wenn du ihn anfasst, wird {Name} rot."
+      ]
     },
     {
       "id": "ecke",
@@ -184,9 +190,26 @@
       "name": "die Ausweiche vor dem Kesselhof",
       "text": "Hier müssen beide Karren halten, weil sich die Naben sonst berühren. Im Gras steht ein umgedrehter Eimer. Einmal hat Rachel dort auf ihn gewartet, ohne Milch.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "An der Stelle müssen zwei Karren aneinander vorbei. Da hat die Rachel mal auf {Name} gewartet.",
+        "Bei der Ausweiche steht ein Eimer im Gras, umgedreht. {Name} setzt sich da manchmal hin."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist Metzger und bringt dem Pilbeam jeden Tag Kalbsherz. Der hat ihm sein Geld nicht zurückgegeben, und die Scheiben werden dünner.",
+      "{Name} hat eine Schwäche für die Rachel vom Kesselhof. Er sagt’s bloß nicht. Er sagt’s immer.",
+      "{Name} schneidet ehrlich. Bei uns ist das ein großes Lob.",
+      "Wenn sich zwei Milchkannen grüßen, das ist dem {Name} seine Idee."
+    ],
+    "gone": [
+      "{Name} hat nie laut gestritten. Er hat nur dünner geschnitten.",
+      "Die Milchkanne von {Name} steht noch an der Ausweiche. Da hat er immer gewartet.",
+      "Er war verliebt und zu anständig, um’s zu sagen. Drum hat er alles für andere bezahlt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

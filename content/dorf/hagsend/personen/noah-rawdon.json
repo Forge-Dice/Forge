@@ -103,7 +103,8 @@
     {
       "with": "villager:roland-mowbray",
       "cause": "Roland hat ihm beim Empfang gratuliert und ins Ohr gesagt, was er am Stall gesehen hat. Jetzt pfeift er vor der Schmiede den Festmarsch, wann immer er was umsonst beschlagen haben will. Letzten Montag pfiff er vor der Wache.",
-      "said": "{Name} hat mir beim Empfang ins Ohr gesagt, was er am Stall gesehen hat. Jetzt pfeift er vor der Schmiede, wenn er was umsonst will."
+      "said": "{Name} hat mir beim Empfang ins Ohr gesagt, was er am Stall gesehen hat. Jetzt pfeift er vor der Schmiede, wenn er was umsonst will.",
+      "told": "{Gegner} hat ihm ins Ohr gesagt, was er beim Brand gesehen hat. Seitdem pfeift er vor der Schmiede, wenn er was umsonst haben will."
     }
   ],
   "protects": [
@@ -153,23 +154,48 @@
       "kind": "object",
       "name": "die Ehrenmedaille",
       "text": "Noah ließ sich den Namen auf der Rückseite zweimal eingravieren. Beim ersten Mal stand da der seines Vaters. Man hat ihn bloß dünn durchgestrichen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf der Medaille stehen zwei Namen übereinander, der vom Vater und der von {Name}. Der alte ist nur durchgestrichen.",
+        "{Name} hat die Medaille nie abgenommen, auch beim Schmieden nicht."
+      ]
     },
     {
       "id": "fenster",
       "kind": "place",
       "name": "das Fenster über der Mühlbrücke",
       "text": "Von hier aus sah er beim Empfang die Leute von beiden Enden der Brücke herkommen. Er blieb oben, bis sie zum dritten Mal nach ihm riefen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Von dem Fenster hat {Name} rausgeschaut, als sie ihn gefeiert haben. Er ist erst beim dritten Ruf runter.",
+        "Man sieht da beide Seiten von der Brücke. {Name} steht da gern, wenn er meint, dass keiner schaut."
+      ]
     },
     {
       "id": "sechster",
       "kind": "animal",
       "name": "der alte Wallach mit dem Stern",
       "text": "Das einzige Pferd aus dem Stall, das ihm nach dem Brand noch aus der Hand fraß. Jedes Jahr nach der Gedenkfeier wartet Noah, bis Nathaniel im Bett liegt. Dann wäscht er dem Alten den Stern wieder weiß.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der alte Wallach hat {Name} nach dem Brand noch aus der Hand gefressen. Die anderen nicht mehr.",
+        "Nach jeder Gedenkfeier wäscht {Name} dem Gaul heimlich den Stern wieder weiß. Hab ich gesehen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} trägt eine Medaille, weil er beim Brand Pferde gerettet hat. So erzählt er’s. Andere erzählen’s anders.",
+      "{Name} stellt in der Schänke Stühle hin, jeder ist ein Pferd. Und dann sollst du klatschen.",
+      "{Name} will bewundert werden. Es hilft, wenn du’s tust.",
+      "{Name} ist neunzehn und hat eine Narbe, die er lieber nicht zeigt. Außer Frauen."
+    ],
+    "gone": [
+      "{Name} hat gern vom Brand erzählt. Jedes Mal waren’s mehr Pferde.",
+      "Neunzehn. Die Medaille hat er mir mal in die Hand gelegt. Sie war ganz kalt.",
+      "{Name} hat’s besser gewusst als alle anderen, was damals war. Vielleicht zu gut."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -90,7 +90,8 @@
     {
       "with": "villager:euphemia-duckett",
       "cause": "Zum vierzigsten Jahrestag der geplatzten Hochzeit stellte sie ihm einen Nachttopf mit Hochzeitsgruß vor den Altar. Er hat die Rosen darauf noch heute vor Augen.",
-      "said": "Zum vierzigsten Jahrestag unserer geplatzten Hochzeit hat {Name} mir einen Nachttopf vor den Altar gestellt. Mit Hochzeitsgruß."
+      "said": "Zum vierzigsten Jahrestag unserer geplatzten Hochzeit hat {Name} mir einen Nachttopf vor den Altar gestellt. Mit Hochzeitsgruß.",
+      "told": "{Gegner} hat {Name} zum Jahrestag von seiner geplatzten Hochzeit einen Nachttopf vor den Altar gestellt, mit Glückwunsch."
     }
   ],
   "protects": [
@@ -148,16 +149,37 @@
       "kind": "object",
       "name": "der Brautstrauß aus Papier",
       "text": "Jede Blüte besteht aus einem unbestellten Brief. Nur beim letzten Veilchen ist die Adresse nach außen gefaltet.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Strauß ist aus Briefen gefaltet, die nie jemand abgeholt hat. Jede Blüte einer.",
+        "{Name} hat den Papierstrauß für seine Braut gemacht. Gekommen ist sie nicht."
+      ]
     },
     {
       "id": "schalter",
       "kind": "place",
       "name": "der erste Schalter der alten Post",
       "text": "Das kleine Fenster war auf ihrer Höhe. Wann immer er sich bückt, um hindurchzusehen, steht er einen Augenblick ganz still.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der erste Schalter ist ganz niedrig. {Name} bückt sich da runter und bleibt dann eine Weile so.",
+        "An dem Schalter hat früher seine Braut die Post geholt. Darum lässt er ihn keinen umbauen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} war Postmeister. Wenn eine Hochzeit platzt, weint er, als wär’s seine. Seine ist ja auch geplatzt.",
+      "{Name} klebt einem Holzkasperl jeden Abend eine Briefmarke auf die Zunge. Er ist einundachtzig, lass ihn.",
+      "Bei {Name} im Amt liegen Briefe, die nie einer abgeholt hat. Er kann sie auswendig, glaub ich.",
+      "{Name} schreibt schöne Absagen. Ein paar Männer sind ihm heut noch dankbar."
+    ],
+    "gone": [
+      "{Name} hat fast fünfzig Jahre die Post gemacht. Und dann hat er nie den Brief gekriegt, auf den er gewartet hat.",
+      "Vor vierzig Jahren ist ihm die Braut weggeblieben. Drüber weg war er nie.",
+      "Der alte {Name} hat zu jedem Brief was gewusst. Leider hat er’s auch gesagt."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

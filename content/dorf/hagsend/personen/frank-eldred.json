@@ -104,22 +104,26 @@
     {
       "with": "villager:eliza-eldred",
       "cause": "Eliza hat seine Antwort aus dem Kessel nachgemacht, bis ein Bahnmann zum Nachsehen kam.",
-      "said": "{Name} hat meine Klopfzeichen aus dem Kessel nachgemacht, bis ein Bahnmann nachsehen kam."
+      "said": "{Name} hat meine Klopfzeichen aus dem Kessel nachgemacht, bis ein Bahnmann nachsehen kam.",
+      "told": "{Gegner} hat aus dem Kessel heraus seine Stimme nachgemacht, bis ein Bahnmann nachschauen kam. {Name} ist vor Scham fast gestorben."
     },
     {
       "with": "villager:frederick-forster",
       "cause": "Der Junge verstand genug vom Rechnungslesen, um im Hof laut nach den vier Kesseln zu fragen.",
-      "said": "{Name} kann Rechnungen lesen. Hat im Hof laut nach meinen vier Kesseln gefragt."
+      "said": "{Name} kann Rechnungen lesen. Hat im Hof laut nach meinen vier Kesseln gefragt.",
+      "told": "{Gegner} hat mitten im Hof laut nach vier Kesseln gefragt, die {Name} abgerechnet, aber nie geflickt hat."
     },
     {
       "with": "villager:james-gawber",
       "cause": "James hat bei der nächsten Rede vor den Knechten den Preis einer Lehrstelle ausgerufen und seinen Namen dazugesagt.",
-      "said": "{Name} hat vor den Knechten ausgerufen, was eine Lehrstelle bei mir kostet. Mit meinem Namen dazu."
+      "said": "{Name} hat vor den Knechten ausgerufen, was eine Lehrstelle bei mir kostet. Mit meinem Namen dazu.",
+      "told": "{Gegner} hat vor allen Knechten gesagt, was eine Lehrstelle bei {Name} unter der Hand kostet."
     },
     {
       "with": "villager:luke-haxby",
       "cause": "Luke legte die Wange an den Kessel und klopfte dem Meister das letzte Zeichen des Gesellen vor. Zwei vom Gericht hörten zu.",
-      "said": "{Name} hat dem Meister das letzte Zeichen meines Gesellen am Kessel vorgeklopft. Und zwei vom Gericht haben zugehört."
+      "said": "{Name} hat dem Meister das letzte Zeichen meines Gesellen am Kessel vorgeklopft. Und zwei vom Gericht haben zugehört.",
+      "told": "{Gegner} hat vor zwei Leuten vom Gericht am Kessel geklopft, genau so, wie der Geselle zuletzt geklopft hat. {Name} stand dabei."
     }
   ],
   "protects": [
@@ -168,16 +172,37 @@
       "kind": "object",
       "name": "das kleine Traubuch der Bleche",
       "text": "Zwischen den ersten Reparaturen hat der Geselle die einzige Zeichnung von Franks Händen hinterlassen. Die Brandnarben hat er ihm weggelassen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In dem Büchlein trägt {Name} ein, welcher Flicken zu welchem Kessel gehört. Wie Hochzeiten.",
+        "Der tote Geselle hat da mal die Hände von {Name} reingezeichnet. Ohne die Brandnarben. Darum hängt er so dran."
+      ]
     },
     {
       "id": "kessel",
       "kind": "place",
       "name": "der große Kessel im Waschhaus",
       "text": "Von der Arbeitsbühne bis in den Boden eine Stimme lang. Morgens hört er nach, ob seine eigene unten noch so klingt wie früher.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In dem Kessel ist der Geselle umgekommen. {Name} horcht jeden Morgen rein.",
+        "Der große Kessel im Waschhaus ist so tief, dass deine Stimme zurückkommt. Kinder dürfen da nicht hin."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} flickt Kessel. Vorher ruft er immer rein, ob noch einer drin ist. Seit damals.",
+      "{Name} verheiratet seine Flicken mit den Kesseln, mit Datum und Zeugen. Er lacht dabei nicht.",
+      "Im Kessel von {Name} ist mal ein Geselle gestorben. Seitdem will bei ihm keiner mehr lernen.",
+      "{Name} arbeitet gut, wenn man ihn in Ruhe lässt. Aber das tut hier keiner."
+    ],
+    "gone": [
+      "{Name} hat das nie abgeschüttelt, die Sache mit dem Gesellen. Vielleicht hat’s ihn eingeholt.",
+      "Vor jedem Kessel hat {Name} gerufen, ob einer drin ist. Du hast gehofft, dass keiner antwortet.",
+      "Seine Kessel halten dicht. Das war sein ganzer Stolz und sein ganzes Unglück."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

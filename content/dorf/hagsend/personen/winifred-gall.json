@@ -70,12 +70,14 @@
     {
       "with": "villager:hosea-vantry",
       "cause": "Der Pfarrer ist ihr Konkurrent im Geheimnishandel.",
-      "said": "{Name} macht mir das Geschäft mit den Geheimnissen kaputt. Ein Pfarrer."
+      "said": "{Name} macht mir das Geschäft mit den Geheimnissen kaputt. Ein Pfarrer.",
+      "told": "{Gegner} und {Name} verkaufen beide Geheimnisse. Sie in der Schänke und er im Beichtstuhl."
     },
     {
       "with": "villager:lemuel-ibbot",
       "cause": "Lemuel hat die silberne Flosse samt Senfklecks zum Heiligenbild gemacht und ihr die gute Platte mit einem Loch für die Aufhängung zurückgebracht.",
-      "said": "{Name} hat die silberne Flosse samt Senfklecks zum Heiligenbild gemacht. Und mir meine gute Platte mit einem Loch drin zurückgebracht."
+      "said": "{Name} hat die silberne Flosse samt Senfklecks zum Heiligenbild gemacht. Und mir meine gute Platte mit einem Loch drin zurückgebracht.",
+      "told": "{Gegner} hat ihre gute Platte zum Heiligenbild gemacht und mit einem Loch zurückgegeben. {Name} hat die Suppe drauf serviert, und es hat getropft."
     }
   ],
   "protects": [
@@ -184,9 +186,26 @@
       "kind": "place",
       "name": "das Grab ihres Sohnes",
       "text": "Hinter der Kirche, das einzige Grab mit frischem Gin statt Blumen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Hinter der Kirche liegt ihr Sohn. {Name} stellt ihm Gin hin statt Blumen.",
+        "Am Grab vom Sohn hat {Name} auch nicht gesessen. Sie hat den ganzen Tag gestanden."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat die Schänke. Seit zwanzig Jahren hat sie keiner sitzen gesehen. Auch nicht beim Begräbnis von ihrem Sohn.",
+      "{Name} stellt deinen Becher um, wenn du lallst. Und schreibt sich auf, was du gesagt hast.",
+      "{Name} hört zu und schenkt nach. Und dann verkauft sie dich.",
+      "Bei {Name} erfährst du alles, nur nie, was sie denkt."
+    ],
+    "gone": [
+      "{Name} hat zwanzig Jahre nicht gesessen. Jetzt liegt sie. Das hätt sie geärgert.",
+      "Die Mehlschublade ist voll mit unseren Geheimnissen. Da schaut heut Nacht noch einer rein, wetten.",
+      "Hinter der Kirche steht noch das Glas Gin für ihren Sohn. Wer füllt das jetzt?"
+    ]
+  },
   "voiceRules": {
     "address": "Kundschaft",
     "nameStyle": "surname",

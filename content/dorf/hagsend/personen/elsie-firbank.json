@@ -92,7 +92,8 @@
     {
       "with": "villager:bess-dymond",
       "cause": "Bess hat einer Taube die Fahrkarte statt des Briefs angebunden. Seitdem fehlt die Täubin im Schlag.",
-      "said": "{Name} hat einer meiner Tauben eine Fahrkarte statt des Briefs angebunden. Seitdem fehlt mir die Täubin."
+      "said": "{Name} hat einer meiner Tauben eine Fahrkarte statt des Briefs angebunden. Seitdem fehlt mir die Täubin.",
+      "told": "{Gegner} hat einer Taube eine Fahrkarte statt dem Brief angebunden. Die Taube ist nie zurückgekommen, und {Name} hat’s ihr nicht verziehen."
     }
   ],
   "protects": [
@@ -126,16 +127,37 @@
       "name": "die Tauben Brot und Krume",
       "text": "Kehren immer zu zweit zurück und warten auf der Fensterbank, bis sie beide mit derselben Hand berührt hat.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Brot und Krume kommen immer zu zweit heim. {Name} muss beide mit derselben Hand streicheln, sonst gehen sie nicht rein.",
+        "Die zwei Tauben sind ihr Ein und Alles. Vielleicht, weil da keiner allein wegfliegt."
+      ]
     },
     {
       "id": "turm",
       "kind": "place",
       "name": "die oberste Sprosse im Wasserturm",
       "text": "Von hier hat sie zum letzten Mal ihren Mann auf dem Bahnsteig ausmachen können. Die Stelle für seine Tasche kennt sie besser als die für sein Gesicht.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Von der obersten Sprosse sieht man den Bahnsteig. Da hat {Name} ihren Mann zum letzten Mal gesehen.",
+        "In den Wasserturm steigt keiner freiwillig, nur {Name}. Und zwar jeden Abend."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} züchtet Brieftauben, oben im Wasserturm. Fehlt eine, trägt die andere Trauerflor. Am Bein.",
+      "Wenn bei {Name} eine Taube fehlt, fliegt keine. Dann kriegst du auch keinen Brief.",
+      "{Name} füttert die Tauben der Wache besser als die von uns. Darüber regt sich hier jeder auf.",
+      "Ihr Mann ist mal in einen Zug gestiegen. {Name} schaut heut noch von oben auf den Bahnsteig."
+    ],
+    "gone": [
+      "{Name} hat da oben auf jede Taube einzeln gewartet. Die sitzen jetzt alle am Fenster.",
+      "Sie war gern allein. Aber wenn du Angst um wen hattest, war sie da.",
+      "Von ihrem Mann hat {Name} nur noch die Tasche beschreiben können. Das Gesicht war weg."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

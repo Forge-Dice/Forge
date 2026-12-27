@@ -91,7 +91,8 @@
     {
       "with": "villager:dorcas-blackett",
       "cause": "Sie hat das Fach im Schirmstock so gewissenhaft verschlossen, dass er die Abrede mit Crowle nicht mehr herauskriegt.",
-      "said": "{Name} hat das Fach im Schirmstock so fest verschlossen, dass ich meine Abrede mit Crowle nicht mehr rauskrieg."
+      "said": "{Name} hat das Fach im Schirmstock so fest verschlossen, dass ich meine Abrede mit Crowle nicht mehr rauskrieg.",
+      "told": "{Gegner} hat das Fach in seinem Schirm so fest zugelötet, dass {Name} nicht mehr an den Zettel drin rankommt."
     }
   ],
   "protects": [
@@ -165,7 +166,11 @@
       "kind": "object",
       "name": "der Schirm mit dem hohlen Stock",
       "text": "Das einzige trockene Stück davon ist die Stelle am Griff, die sein Vater beim ersten Fahren festgehalten hat. Da lässt er kein Wasser dran.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Schirm hat einen hohlen Stock. {Name} sagt, da ist nichts drin. Er sagt’s ein bisschen zu oft.",
+        "Den Griff hat noch sein Vater gehalten. Da lässt {Name} kein Wasser dran."
+      ]
     },
     {
       "id": "pferd",
@@ -173,9 +178,26 @@
       "name": "Stute Wolke",
       "text": "Schüttelt sich erst auf dem Hof. Das bringt ein paar Pfund mehr, für die Wolke abends einen Apfel bekommt.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Stute schüttelt sich erst im Hof, damit die Ladung nass bleibt. {Name} hat ihr das beigebracht.",
+        "Wolke kriegt jeden Abend einen Apfel. Sonst zieht sie am nächsten Tag nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fährt den Torf für die Mühle. Nasser Torf wiegt mehr, das hat er schnell kapiert.",
+      "{Name} tauft die Torfhaufen nach Monaten. Der Februar ist immer der kleinste.",
+      "Wenn {Name} nass liefert, soll der Müller Regen bezeugen. Auch wenn die Sonne scheint.",
+      "{Name} hat immer einen Schirm dabei. Aufspannen tut er ihn nie, wenn’s regnet."
+    ],
+    "gone": [
+      "{Name} hat den Torf gebracht, ob’s gestürmt hat oder nicht. Schwer war er immer.",
+      "Die Stute steht ohne ihn im Hof und schüttelt sich. Er hat ihr sonst einen Apfel gegeben.",
+      "{Name} war ein Schlitzohr. Aber er hat nie so getan, als wär er keins."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

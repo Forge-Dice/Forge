@@ -102,12 +102,14 @@
     {
       "with": "villager:nathaniel-mowbray",
       "cause": "Mowbray holt seit dem Brand jeden Beschlag umsonst. Beim letzten Mal wünschte er noch Silber an den Nägeln und fragte, wie es dem Jungen wohl im Zuchthaus ginge.",
-      "said": "{Name} holt seit dem Brand jeden Beschlag umsonst. Zuletzt wollte er Silber an den Nägeln und hat gefragt, wie’s dem Jungen im Zuchthaus geht."
+      "said": "{Name} holt seit dem Brand jeden Beschlag umsonst. Zuletzt wollte er Silber an den Nägeln und hat gefragt, wie’s dem Jungen im Zuchthaus geht.",
+      "told": "{Gegner} lässt sich seit dem Brand die Pferde umsonst beschlagen. Und fragt {Name} dabei jedes Mal, wie’s dem Sohn wohl im Zuchthaus gefallen tät."
     },
     {
       "with": "villager:simon-upton",
       "cause": "Der Glöckner hat den Ton von unter den Dielen beim Pfarrer auf dem Harmonium angeschlagen. Jetzt will das Kirchspiel die Tafel auf ihre Herkunft prüfen lassen.",
-      "said": "{Name} hat den Ton unter meinen Dielen beim Pfarrer auf dem Harmonium nachgespielt. Jetzt will das Kirchspiel die Tafel prüfen lassen."
+      "said": "{Name} hat den Ton unter meinen Dielen beim Pfarrer auf dem Harmonium nachgespielt. Jetzt will das Kirchspiel die Tafel prüfen lassen.",
+      "told": "{Gegner} hat dem Pfarrer den Ton von der Glocke vorgespielt, die {Name} unterm Boden hat. Jetzt fragt die Kirche, woher das Ding kommt."
     }
   ],
   "protects": [
@@ -164,16 +166,37 @@
       "kind": "object",
       "name": "die Bahnsteigglocke",
       "text": "Sein Vater stellte ihn beim Abschied auf den Kofferkarren, damit er einmal selber läuten konnte. Auf dem Rand steht noch sein Vorname in den krummen Buchstaben des Vaters.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Glocke hing früher am Bahnsteig. {Name} hat als Kind einmal läuten dürfen, da hat ihn der Vater auf den Karren gestellt.",
+        "Auf dem Rand von der Glocke steht der Vorname von {Name}. Ganz krumm, vom Vater eingeritzt."
+      ]
     },
     {
       "id": "brueckenbank",
       "kind": "place",
       "name": "die Bank an der Mühlbrücke",
       "text": "Rose und er haben an ihrem ersten freien Abend hier gesessen. An der Lehne liegen die beiden schwarzen Abdrücke ihrer Hemden Schulter an Schulter.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf der Bank an der Brücke haben {Name} und die Rose sich gern gehabt, da waren sie noch jung.",
+        "An der Lehne sind zwei schwarze Flecken, Schulter an Schulter. Das kommt vom Ruß, der geht nicht mehr raus."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Schmied. Wenn die Glocke unterm Boden brummt, schreit er Züge aus, die’s gar nicht mehr gibt.",
+      "{Name} zählt bei jedem Brand die Hemden von der Familie. Erst wenn alle da sind, wird gelöscht.",
+      "Unter dem {Name} seinem Boden liegt was, das läutet. Frag ihn nicht, er wird laut.",
+      "{Name} beschlägt gut. Bei manchen verlangt er seit dem Brand nichts mehr. Denk dir was."
+    ],
+    "gone": [
+      "{Name} hat so laut gehämmert, dass man ihn bis zum Markt gehört hat. Heute hört man den Bach.",
+      "Die Glocke unterm Boden brummt noch. Nur schreit keiner mehr dagegen an.",
+      "{Name} hat für seine Familie alles gemacht. Vielleicht auch was, das er nicht hätte sollen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

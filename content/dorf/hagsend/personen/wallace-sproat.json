@@ -93,7 +93,8 @@
     {
       "with": "villager:orpah-rudge",
       "cause": "Bat Orpah zur Wahl des neuen Vorsitzenden um ein einziges frisches Fass. Sie schickte ihm ein Glas Honig mit dem Rat, den Herren den Rand vom Krug damit zu bestreichen.",
-      "said": "Ich hab {Name} um ein einziges frisches Fass gebeten. Sie hat mir ein Glas Honig geschickt, für den Krugrand der Herren."
+      "said": "Ich hab {Name} um ein einziges frisches Fass gebeten. Sie hat mir ein Glas Honig geschickt, für den Krugrand der Herren.",
+      "told": "{Name} hat von {Gegner} ein Fass gewollt und ein Glas Honig gekriegt. Zum Einschmieren vom Rand, damit’s den Herren wenigstens süß ist."
     }
   ],
   "protects": [
@@ -164,16 +165,37 @@
       "kind": "object",
       "name": "der kleine Holzhammer",
       "text": "In die Schlagfläche hat Wilmot als Junge ein W geschnitten, für beide zusammen. Wallace klopft damit abends auch oben an der Dachluke an.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf dem Hammer ist ein W. Das steht für den Wilmot und den Wallace, beide zusammen.",
+        "Mit dem kleinen Hammer klopft {Name} die Fässer an. Abends klopft er damit auch bei den Kindern oben."
+      ]
     },
     {
       "id": "kapelle",
       "kind": "place",
       "name": "die Nische mit dem Flaschenbord",
       "text": "Jede Flasche hat den Umriss ihres Bauches an der Wand. Die schmale grüne in der Mitte kam vom Tisch seiner Mutter. Ohne die kriegt er das Lied nicht zu Ende.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Flaschen im Keller haben alle ihren Platz. Die grüne in der Mitte ist von der Mutter.",
+        "Auf dem Flaschenbord spielt {Name} sein Lied. Fehlt eine Flasche, kann er nicht weiter."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Kellermeister. Er klopft dreimal ans Fass, und du musst raten, wie alt es ist.",
+      "{Name} spielt abends auf den leeren Flaschen ein Schlaflied. Trinkst du nicht aus, fehlt ihm ein Ton.",
+      "{Name} macht im Keller Geschäfte. Frag nicht, wie die Herren heißen, die da runtergehen.",
+      "{Name} hebt alle Flaschen auf. Meine auch, die hab ich selber leer gemacht."
+    ],
+    "gone": [
+      "Heut hat im Keller keiner das Schlaflied gespielt. Die Gäste sind lang sitzen geblieben.",
+      "{Name} hat gewusst, wer im Keller mit wem getrunken hat. Und was dabei verkauft wurde.",
+      "Das Fass ist noch nicht angeklopft. Ich trau mich nicht, zu raten."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

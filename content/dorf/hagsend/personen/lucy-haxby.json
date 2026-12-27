@@ -93,7 +93,8 @@
     {
       "with": "villager:agatha-clegg",
       "cause": "Agatha erklärte die Reisenden nach einem Blick aufs Hörrohr für gesund und hat dem Vater den Platz auf der Liste gestrichen.",
-      "said": "{Name} hat die Reisenden nach einem Blick fürs gesund erklärt. Und meinen Vater von der Liste gestrichen."
+      "said": "{Name} hat die Reisenden nach einem Blick fürs gesund erklärt. Und meinen Vater von der Liste gestrichen.",
+      "told": "{Name} hat eine Reise ans Meer für Kranke organisiert, und {Gegner} hat alle für gesund erklärt. Aus war’s."
     }
   ],
   "protects": [
@@ -159,16 +160,37 @@
       "kind": "object",
       "name": "das gegabelte Hörrohr",
       "text": "Die Gabel war einmal der Ast, auf dem sie überm Bruch mit Hester gesessen hat. Jeder hat sein Ende auf die passende Ohrhöhe gekürzt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Hörrohr ist ein gegabelter Ast. Da hat {Name} mal mit der Hester draufgesessen.",
+        "Durch das Rohr hören zwei gleichzeitig dasselbe Herz. {Name} fand das besser als beten."
+      ]
     },
     {
       "id": "lache",
       "kind": "place",
       "name": "das Meer unter dem Kran",
       "text": "Ein Tümpel mit schwarzem Rand und einem winzigen Korkschiff. Harold hat für die Überfahrt echte Karten ausgestellt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Unterm Kran ist ein Tümpel, das ist für {Name} das Meer. Ein Korken ist das Schiff.",
+        "Der Harold hat ihr echte Fahrkarten geschrieben, für die Überfahrt. Über eine Pfütze."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} trägt Wasser im Steinbruch. Und sie hört den Männern die Brust ab, mit einem Hörrohr aus einem Ast.",
+      "{Name} will ans Meer. Drum misst sie jeden Abend die Flut, in einem Wasserglas.",
+      "{Name} ist vierzehn und hat dem Pfarrer das Hörrohr ins Ohr gesteckt. Der hat’s gehört, sagt er.",
+      "{Name} sagt ihrem Vater, wann bei ihm Ebbe ist. Das traut sich sonst keiner."
+    ],
+    "gone": [
+      "{Name} wollte immer ans Meer. Vielleicht ist sie ja losgegangen.",
+      "Vierzehn. Die Männer im Bruch haben alle durch das Hörrohr geatmet, damit sie sich freut.",
+      "Das Schiffchen schwimmt noch im Tümpel. Da ist nie eins angekommen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

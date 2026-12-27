@@ -93,7 +93,8 @@
     {
       "with": "villager:ivor-grimshaw",
       "cause": "Ivor hat ihm vor dem Küster die Liste leerer Storchennester heruntergepfiffen. Die Rückzahlung kostete ihn zwei Winter Bier.",
-      "said": "{Name} hat dem Küster vorgepfiffen, welche Storchennester leer sind. Die Rückzahlung hat mich zwei Winter Bier gekostet."
+      "said": "{Name} hat dem Küster vorgepfiffen, welche Storchennester leer sind. Die Rückzahlung hat mich zwei Winter Bier gekostet.",
+      "told": "{Gegner} hat vor dem Küster gepfiffen, welche Storchennester leer sind. {Name} musste das ganze Geld zurückzahlen."
     }
   ],
   "protects": [
@@ -133,7 +134,11 @@
       "kind": "place",
       "name": "die Dachkehle über der Schenke",
       "text": "Er sitzt im Trockenen, während der Regen ihm das Bier streckt. Vom Schankraum kann man seine Füße an kalten Abenden baumeln sehen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Zwischen zwei Dächern über der Schenke ist ein trockener Fleck. Da sitzt {Name} und trinkt, weil er drin nicht darf.",
+        "Wenn {Name} da oben sitzt, siehst du von der Schenke aus nur seine Stiefel."
+      ]
     },
     {
       "id": "storch",
@@ -141,9 +146,26 @@
       "name": "Storch Schulze",
       "text": "Nistet jedes Jahr auf dem falschen Haus. Joseph trägt ihm den Pachtbrief bis vor den Schnabel.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Storch baut jedes Jahr auf dem falschen Haus. {Name} hält ihm dann den Pachtvertrag hin.",
+        "Schulze heißt der Storch. Miete hat er nie gezahlt, und {Name} hat trotzdem nie aufgegeben."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} deckt die Dächer. In der Schenke hat er Hausverbot, also trinkt er sein Bier aus der Regenrinne.",
+      "{Name} hat alle Storchennester gepachtet und will von dir Miete, wenn ein Storch kommt.",
+      "{Name} sitzt mehr auf den Dächern, als dass er sie deckt. Von da oben hört er auch mehr.",
+      "Dem {Name} schuld ich nichts, und das will ich so lassen."
+    ],
+    "gone": [
+      "{Name} hat immer die Füße vom Dach baumeln lassen. Man schaut jetzt rauf, aus Gewohnheit.",
+      "Er war ein Gauner. Aber dein Dach war dicht.",
+      "{Name} hat fürs Bier mehr Ideen gehabt als für die Arbeit."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

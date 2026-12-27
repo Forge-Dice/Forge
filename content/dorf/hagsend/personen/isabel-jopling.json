@@ -92,7 +92,8 @@
     {
       "with": "villager:septimus-pettifer",
       "cause": "Er hat den Wortlaut ihrer Wünsche an den Kranz auf den nächsten Totenzettel gesetzt. Seither fragt jeder nach dem weichen Fall.",
-      "said": "{Name} hat meine Wünsche für den Kranz auf den nächsten Totenzettel gedruckt. Seitdem fragen alle nach dem weichen Fall."
+      "said": "{Name} hat meine Wünsche für den Kranz auf den nächsten Totenzettel gedruckt. Seitdem fragen alle nach dem weichen Fall.",
+      "told": "{Gegner} hat ihre Wünsche für die Blumen auf einen Totenzettel gedruckt. Seitdem fragen alle {Name}, was sie damit gemeint hat."
     }
   ],
   "protects": [
@@ -149,16 +150,37 @@
       "kind": "object",
       "name": "der letzte Silberknopf",
       "text": "Hat das Loch mit einem Stängel zugesteckt. Sie will ihn der alten Frau zurückgeben, sobald sie eine Blume findet, die den Preis wert ist.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Knopf ist aus Silber und gehört eigentlich einer alten Frau. {Name} wollt ihn ihr zurückgeben.",
+        "{Name} hat den Knopf aufgehoben, bis sie eine Blume findet, die genauso viel wert ist."
+      ]
     },
     {
       "id": "nest",
       "kind": "place",
       "name": "die geschützte Ecke an der Friedhofsmauer",
       "text": "Hinter der Efeuwand sammeln sich die heruntergefallenen Kränze. Sie stellt sie über Nacht in Wasser und bindet am Morgen die besten heraus.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Hinterm Efeu an der Friedhofsmauer liegen die abgefallenen Kränze. {Name} stellt sie ins Wasser und macht neue draus.",
+        "Die Ecke sieht man vom Weg aus nicht. Da sitzt {Name}, wenn sie ihre Ruhe will."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} bindet Kränze. Bevor sie eine Blume abschneidet, kriegt die einen Kuss.",
+      "{Name} steckt dir bei der Beerdigung eine Blume an. Am Tor will sie die wiederhaben.",
+      "{Name} ist siebzehn und sieht auf dem Friedhof alles. Die sitzt da hinterm Efeu.",
+      "Schöne Kränze macht {Name}. Und sie weiß, welche davon geklaut sind."
+    ],
+    "gone": [
+      "{Name} hat allen die Blumen fürs Grab gebunden. Siebzehn. Und jetzt.",
+      "An der Mauer stehen noch Kränze im Wasser. Die hat sie da reingestellt, damit sie länger halten.",
+      "Sie hat den Blumen einen weichen Fall gewünscht. Das geht mir nicht aus dem Kopf."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

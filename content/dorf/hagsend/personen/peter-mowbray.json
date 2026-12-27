@@ -99,7 +99,8 @@
     {
       "with": "villager:pearl-nettleby",
       "cause": "Pearls Hund hat ihn hinter der Scheuche aufgestöbert. Als Wesley Peters Schuhe aus dem Stroh ragen sah, kam er drei Tage lang nicht mehr einkaufen.",
-      "said": "{Name}s Hund hat mich hinter der Vogelscheuche gefunden. Vor allen."
+      "said": "{Name}s Hund hat mich hinter der Vogelscheuche gefunden. Vor allen.",
+      "told": "Der Hund von {Gegner} hat das Versteck von {Name} hinter der Scheuche gefunden. Sein bester Freund war auch drin, und der kam dann drei Tage nicht mehr."
     }
   ],
   "protects": [
@@ -188,16 +189,37 @@
       "kind": "object",
       "name": "die winkende Vogelscheuche",
       "text": "Bei Regen zieht Peter ihr seinen guten Mantel über die Schultern. Nur die Hände bleiben draußen, sonst sieht Roland den Gruß nicht.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Vogelscheuche winkt, wenn {Name} an der Schnur zieht. Sie winkt dem Roland, weil der so allein pflügt.",
+        "Bei Regen kriegt die Scheuche den guten Mantel von {Name}. Seine Mutter schimpft jedes Mal."
+      ]
     },
     {
       "id": "laden",
       "kind": "place",
       "name": "die Mulde im Stroh hinter der Scheuche",
       "text": "Zwei umgedrehte Blumentöpfe sind die Ladentheke. Im Abzugsloch steckt noch das erste Bonbon, das Wesley mitgebracht hat. Es lässt sich auch bei Regen nicht mehr rausdrücken.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Hinter der Scheuche haben {Name} und der Wesley einen Laden. Zwei Blumentöpfe und ein Bonbon.",
+        "In der Mulde im Stroh spielen die zwei Buben Kaufmann. Verkauft haben sie noch nie was."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat eine Vogelscheuche gebaut, die dem Roland winkt. An einer Schnur aus dem Küchenfenster.",
+      "{Name} macht aus seinen Händen einen Laden. Du musst mit zwei Fingern reingehen und was kaufen.",
+      "{Name} ist neun und sieht mehr, als er soll. Und er erzählt’s dann auch.",
+      "Wenn du die Vogelscheuche am Dornhof winken siehst: Das ist der {Name}. Wink zurück."
+    ],
+    "gone": [
+      "Die Scheuche am Dornhof winkt nicht mehr. Ich schau trotzdem jedes Mal hin.",
+      "Neun Jahre alt. Ich kann dazu nichts sagen.",
+      "Der Roland dreht sich beim Pflügen noch immer zum Küchenfenster um."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -93,7 +93,8 @@
     {
       "with": "villager:bert-bickford",
       "cause": "Auf dem Stück Leitung, das Bert ihm als Lohn gab, waren lauter winzige Zahnspuren. Kein Mensch wollte es kaufen.",
-      "said": "{Name} hat mir ein Stück Leitung als Lohn gegeben, voller Rattenzähne. Keiner wollte es kaufen."
+      "said": "{Name} hat mir ein Stück Leitung als Lohn gegeben, voller Rattenzähne. Keiner wollte es kaufen.",
+      "told": "{Gegner} hat ihm als Lohn ein Stück Leitung gegeben, ganz zerbissen von Ratten. {Name} hat’s nirgends losgekriegt."
     }
   ],
   "protects": [
@@ -157,9 +158,26 @@
       "kind": "place",
       "name": "die blanke Strecke im Schilf",
       "text": "Von hier hört er seine Mutter auf der Taste, wenn er den Kopf richtig hinlegt. Er tut so, als sei das für die Wetterkunde.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Draußen im Schilf liegt ein Stück blanker Draht. Wenn {Name} das Ohr dranlegt, hört er seine Mutter telegrafieren.",
+        "{Name} hat immer gesagt, er misst da das Wetter. Geglaubt hat’s ihm keiner."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sammelt alten Draht und verkauft ihn. Der wohnt draußen im Schilf, beim letzten Mast.",
+      "Bei Gewitter läuft {Name} mit einem Löffel im Mund herum. Er sagt, so schmeckt man Geld.",
+      "{Name} ist siebzehn und meistens hungrig. Wenn irgendwo Draht fehlt, fragen alle zuerst ihn.",
+      "Ich hab nichts gegen {Name}. Ich zähl bloß die Nägel, wenn er da war."
+    ],
+    "gone": [
+      "{Name} hat im Schilf gehaust und Draht gesammelt. Siebzehn. Es hat sich keiner groß gekümmert.",
+      "Wenn’s gewittert hat, hast du {Name} draußen gesehen. Alle anderen sind rein.",
+      "Er wollte dem Armenhaus was kaufen, vom Drahtgeld. Das wissen die wenigsten."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

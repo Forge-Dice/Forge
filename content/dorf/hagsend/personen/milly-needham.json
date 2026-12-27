@@ -106,12 +106,14 @@
     {
       "with": "villager:hamish-crowle",
       "cause": "Er stellte sie ein, ohne nach ihrem Namen zu fragen. Als er die erste Lohntüte zuschob, sagte er, eine Needham habe er schon ganz ausbezahlt.",
-      "said": "{Name} hat mich eingestellt, ohne nach meinem Namen zu fragen. Bei der ersten Lohntüte sagt er, eine Needham hätte er schon ganz ausbezahlt."
+      "said": "{Name} hat mich eingestellt, ohne nach meinem Namen zu fragen. Bei der ersten Lohntüte sagt er, eine Needham hätte er schon ganz ausbezahlt.",
+      "told": "{Gegner} hat {Name} eingestellt und gesagt, eine Needham hat er schon ausbezahlt. Er hat ihre Schwester gemeint."
     },
     {
       "with": "villager:morris-pilbeam",
       "cause": "Er hält ihr den Schlüssel zum Pult vor die Nase und will ihr das Fach mit der alten Quittung erst zeigen, wenn sie ihm die Abzüge ersetzt.",
-      "said": "{Name} hält mir den Schlüssel zum Pult vor die Nase. Die alte Quittung zeigt er mir erst, wenn ich ihm die Abzüge ersetze."
+      "said": "{Name} hält mir den Schlüssel zum Pult vor die Nase. Die alte Quittung zeigt er mir erst, wenn ich ihm die Abzüge ersetze.",
+      "told": "{Gegner} hat ihr den Schlüssel zu einer alten Quittung vor die Nase gehalten und will Geld dafür. Ihr eigenes."
     }
   ],
   "protects": [
@@ -151,16 +153,37 @@
       "kind": "object",
       "name": "das letzte Stück gelbe Seife",
       "text": "Die Schwester hat mit dem Daumen eine tiefe Kuhle hineingewaschen. Millys Daumen füllt sie seit diesem Winter aus. Sie bewahrt das Stück im Trockenen auf.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Stück Seife hat noch ihre Schwester benutzt. Da ist eine Kuhle drin, von ihrem Daumen.",
+        "{Name} wäscht sich nie mit der gelben Seife. Sie hält sie nur manchmal in der Hand."
+      ]
     },
     {
       "id": "sprosse",
       "kind": "place",
       "name": "die oberste Stufe zur Mühlenküche",
       "text": "Hier saßen beide am Zahltag, die Beine im Hof. Die Schwester zählte den Lohn und Milly passte auf, dass kein Penny durch die Ritze fiel.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf der obersten Stufe haben die zwei Schwestern ihren Lohn gezählt. Jetzt sitzt {Name} da allein.",
+        "Am Zahltag setzt sich {Name} auf die Stufe und lässt neben sich Platz."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist die Magd in der Mühlenküche. Bei ihr musst du dir die Hände waschen, zweimal.",
+      "{Name} stellt jeden Zahltag einen zweiten Stuhl hin. Für ihre Schwester, glaub ich. Die kommt nicht.",
+      "{Name} hebt sogar das Waschwasser auf. In Eierbechern. Ich trau mich nicht zu fragen.",
+      "{Name} ist leise. Und der Müller merkt sich nicht mal ihren Namen."
+    ],
+    "gone": [
+      "{Name} hat gewartet, dass der Müller mal nach ihrer Schwester fragt. Er hat nie gefragt.",
+      "In ihrem Mehlsieb sind mal Spatzen groß geworden. So war {Name}.",
+      "Einundzwanzig. Und hat schon um die Schwester getrauert, als sie hier ankam."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

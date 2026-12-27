@@ -95,7 +95,8 @@
     {
       "with": "villager:kenelm-gorell",
       "cause": "Der Feldmesser hat bei seiner letzten Begehung die Kante des Bohlenwegs mit weißen Pflöcken verraten.",
-      "said": "{Name} hat die Kante vom Bohlenweg mit weißen Pflöcken markiert. Jetzt weiß jeder, wo er langgeht."
+      "said": "{Name} hat die Kante vom Bohlenweg mit weißen Pflöcken markiert. Jetzt weiß jeder, wo er langgeht.",
+      "told": "{Gegner} hat den Bohlenweg mit weißen Pflöcken abgesteckt, und jetzt findet jeder den Weg, den {Name} geheim gehalten hat."
     }
   ],
   "protects": [
@@ -144,9 +145,26 @@
       "kind": "place",
       "name": "die kühle Bank in der Lehmgrube",
       "text": "Auf Mutters Höhe aus der Böschung geschnitten. Auf die eine Seite setzt sich Kate, auf die andere kommt der Tee.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In der Lehmgrube ist eine Bank aus der Wand geschnitten, da hat schon ihre Mutter gesessen.",
+        "Da unten ist es im Sommer kühl. {Name} trinkt da ihren Tee und will ihre Ruhe."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sticht Lehm. Wenn du an ihr vorbeiwillst, musst du erst die Stiefel ausziehen.",
+      "{Name} lässt am Abend jeden ein Stück Lehm brechen. Wer den Span erwischt, muss morgen graben.",
+      "{Name} sagt wenig, und das meiste davon ist Schimpfen.",
+      "Den Weg über die Lehmgrube kennt {Name} am besten. Sag, dass du zu ihr willst, dann kommst du durch."
+    ],
+    "gone": [
+      "{Name} hat den halben Tag im Lehm gestanden. Und jetzt sucht man sie.",
+      "Sie hat Leute nicht gemocht, die saubere Stiefel hatten. Mich also schon.",
+      "Ihre Mutter hat schon Lehm gestochen. {Name} war die Letzte, die weiß, wo der gute liegt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -92,12 +92,14 @@
     {
       "with": "villager:cecily-blackett",
       "cause": "Mutter hat ihr einen amtlichen Befehl zum Abstieg geschickt und die Kosten dem Pfarrer in Rechnung gestellt.",
-      "said": "Meine Mutter hat mir einen amtlichen Befehl geschickt, ich soll vom Dach runter. Und die Kosten dem Pfarrer berechnet."
+      "said": "Meine Mutter hat mir einen amtlichen Befehl geschickt, ich soll vom Dach runter. Und die Kosten dem Pfarrer berechnet.",
+      "told": "{Gegner} hat der eigenen Tochter mit Amtsstempel befohlen, vom Dach zu steigen, und dem Pfarrer die Rechnung geschickt."
     },
     {
       "with": "villager:henry-gawber",
       "cause": "Henry ist mit einem zugelöteten Schirm im Regen spazieren gegangen. Sie musste zusehen, wie oben aus den Nähten die Luft entwich.",
-      "said": "{Name} ist mit meinem zugelöteten Schirm im Regen spazieren gegangen. Ich musste zusehen, wie oben die Nähte aufgingen."
+      "said": "{Name} ist mit meinem zugelöteten Schirm im Regen spazieren gegangen. Ich musste zusehen, wie oben die Nähte aufgingen.",
+      "told": "{Gegner} ist mit einem von ihren zugelöteten Schirmen im Regen spaziert, bis die Nähte aufgingen. {Name} hat zuschauen müssen."
     }
   ],
   "protects": [
@@ -154,16 +156,37 @@
       "kind": "object",
       "name": "der Käfig mit der Elfenbeinstange",
       "text": "Mit der Stange hält sie die Dachluke offen. Auf ihr knabberte ihr letzter Vogel die Kerben für die Psalmen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Käfig ist leer. {Name} hatte mal einen Vogel, der hat die Stange ganz zernagt.",
+        "{Name} nimmt den Käfig bei Gewitter mit aufs Dach. Warum, das musst du sie fragen."
+      ]
     },
     {
       "id": "first",
       "kind": "place",
       "name": "der First über der Pfarrküche",
       "text": "Direkt über der warmen Stelle vom Herd. Hier hört sie, wie der Pfarrer unter ihr das Tischgebet übt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf dem First sitzt {Name} da, wo’s warm ist. Drunter steht der Herd vom Pfarrer.",
+        "Vom Dachfirst hört man den Pfarrer beten üben. {Name} hat uns das mal vorgemacht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} flickt Schirme. Bei Gewitter steigt sie aufs Pfarrdach, mit einem leeren Vogelkäfig.",
+      "Bei Beerdigungen verlost {Name} trockene Plätze unterm Schirm. Man steht dann sehr eng.",
+      "{Name} wohnt unterm Dach vom Pfarrhaus. Von da oben sieht sie das ganze Dorf.",
+      "Mit der Mutter redet {Name} nur noch über das Amt. Und das sind zwei Häuser."
+    ],
+    "gone": [
+      "{Name} ist bei jedem Blitz aufs Dach. Wir haben immer gesagt, das geht nicht gut.",
+      "Ihre Schirme halten noch. Meiner ist von ihr, der überlebt mich.",
+      "Sie hat sich nichts sagen lassen. Vom Pfarrer nicht und von der Mutter schon gar nicht."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

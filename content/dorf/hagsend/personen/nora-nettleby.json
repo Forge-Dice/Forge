@@ -104,7 +104,8 @@
     {
       "with": "villager:mabel-ormiston",
       "cause": "Mabel wusste, dass der Mann am Tor auf ein Gesicht am Fenster wartete. Trotzdem rief sie laut über den Hof, die zwei sollten gefälligst rauskommen und ihre Milch vor ihr austrinken. Nun will sie auch noch Geld fürs Schweigen.",
-      "said": "{Name} hat laut über den Hof gerufen, wo jeder es hören konnte. Und jetzt will sie Geld fürs Schweigen."
+      "said": "{Name} hat laut über den Hof gerufen, wo jeder es hören konnte. Und jetzt will sie Geld fürs Schweigen.",
+      "told": "{Gegner} hat so laut über den Hof gerufen, dass der Mann am Tor beinah gesehen hätte, wen {Name} da versteckt."
     }
   ],
   "protects": [
@@ -169,16 +170,37 @@
       "kind": "object",
       "name": "der Schemel für drei",
       "text": "So breit, dass früher zwei Frauen an ihren Seiten sitzen konnten. Unter dem Sitz ist der Abzählreim eingeschnitzt, mit dem sie entschieden, wer zuerst vom Hof durfte.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf dem Schemel hatten früher drei Frauen Platz. Jetzt sitzt {Name} da allein.",
+        "Unterm Sitz ist ein Abzählreim eingeritzt. Damit haben sie entschieden, wer zuerst fortgeht."
+      ]
     },
     {
       "id": "garten",
       "kind": "place",
       "name": "der schmale Bleichgarten",
       "text": "An der Mauer haben die beiden Spinnerinnen vor der Abreise ihre Zwiebeln gepflanzt. Nora hebt ihnen die größten auf, bis sie sich nicht mehr zum Kochen eignen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In dem Garten haben zwei von ihren Spinnerinnen Zwiebeln gesetzt, bevor sie fort sind. {Name} hebt sie ihnen auf.",
+        "Der Garten ist schmal und hinter einer Mauer. Den sieht keiner, der ihn nicht kennt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} spinnt Wolle. Wenn die Wache kommt, spinnt sie so laut, dass man kein Wort versteht.",
+      "{Name} wickelt dir Wolle um die Hände, dann kannst du nicht weg und musst zuhören.",
+      "Bei {Name} arbeiten ein paar Frauen, die eigentlich gar nicht da sind. Hast du nicht von mir.",
+      "Wenn einer traurig ist, zieht {Name} ihm das ganze Paar Socken wieder auf. Das hilft, sagt sie."
+    ],
+    "gone": [
+      "{Name} hat Frauen bei sich wohnen lassen, die keiner finden durfte. Wer weiß, wer sie gesucht hat.",
+      "Das Spinnrad steht still. So still war’s da noch nie.",
+      "{Name} hat geschimpft, wenn du geweint hast. Und dir dabei die Hand gehalten."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

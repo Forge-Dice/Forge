@@ -93,12 +93,14 @@
     {
       "with": "villager:bernard-chislett",
       "cause": "Bernard schnitt der Stute die beschriftete Stelle aus dem Fell und schickte den Büschel als Rücktritt von der Fahrt.",
-      "said": "{Name} hat der Stute meine Schrift aus dem Fell geschnitten und mir das Büschel als Absage geschickt."
+      "said": "{Name} hat der Stute meine Schrift aus dem Fell geschnitten und mir das Büschel als Absage geschickt.",
+      "told": "{Gegner} hat der Stute die Stelle mit seiner Schrift aus dem Fell geschnitten und {Name} das Büschel geschickt."
     },
     {
       "with": "villager:kezia-gawber",
       "cause": "Kezia hat ihm mitten vor den Fahrgästen die Tür seiner Mutter ausgehängt. Er hörte sie die ganze Nacht auf dem Boden kratzen.",
-      "said": "{Name} hat vor allen Fahrgästen die Tür meiner Mutter ausgehängt. Ich hab sie die ganze Nacht kratzen hören."
+      "said": "{Name} hat vor allen Fahrgästen die Tür meiner Mutter ausgehängt. Ich hab sie die ganze Nacht kratzen hören.",
+      "told": "{Gegner} hat ihm vor allen Fahrgästen die Tür von seiner Mutter ausgehängt. {Name} war danach tagelang nicht ansprechbar."
     }
   ],
   "protects": [
@@ -139,16 +141,37 @@
       "kind": "object",
       "name": "die gelbe Tür der Mutter",
       "text": "Er misst an den Buchstaben, wie stark ihm die Hände zittern. Den Querstrich vom A lässt er offen, bis sie sich entschieden hat.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die gelbe Tür ist von seiner Mutter. {Name} hat ihren Namen draufgemalt und einen Strich weggelassen.",
+        "{Name} ölt die Tür jeden Abend. Eine Tür, die nirgends hinführt."
+      ]
     },
     {
       "id": "schuppen",
       "kind": "place",
       "name": "der Gang zwischen den Türen",
       "text": "Hier kann er durch zwölf Türen gehen und immer noch daheim sein. In einer Nacht stand der letzte Griff auf der falschen Seite.",
-      "strength": 3
+      "strength": 3,
+      "known": [
+        "In dem Gang stehen zwölf Türen hintereinander. {Name} geht da durch, wenn er nachdenken muss.",
+        "Mir ist der Gang unheimlich. Du machst eine Tür auf, und dahinter ist die nächste."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} malt Schilder und Türen. Er hört am Quietschen, wer zu Hause ist, sagt er.",
+      "{Name} schreibt dir die Rechnung vor dem Haus in den Dreck. Da kann sie dann jeder lesen.",
+      "Bei {Name} stehen lauter Türen im Schuppen herum, ohne Haus dran. Da verläuft man sich.",
+      "Mit {Name} kann man gut reden, solang’s nicht um seine Mutter geht."
+    ],
+    "gone": [
+      "{Name} hat jedes Schild hier gemalt. Schau hoch, da ist überall seine Schrift.",
+      "Er hat Türen gesammelt. Wenn du mich fragst, hat er auf jemanden gewartet.",
+      "{Name} hat manchmal mit den Wänden geredet. Unfreundlich war er dabei nie."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

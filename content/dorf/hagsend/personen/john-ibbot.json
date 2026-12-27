@@ -95,7 +95,8 @@
     {
       "with": "villager:isaac-ibbot",
       "cause": "Isaac fragt bei jedem Frühstück nach der Familie des unbekannten Herrn. Zuletzt stellte er dem Bruder das Gedeck eines Toten auf den Platz.",
-      "said": "{Name} fragt jeden Morgen nach der Familie des fremden Herrn. Zuletzt hat er mir das Gedeck eines Toten hingestellt."
+      "said": "{Name} fragt jeden Morgen nach der Familie des fremden Herrn. Zuletzt hat er mir das Gedeck eines Toten hingestellt.",
+      "told": "{Gegner} fragt jeden Morgen beim Frühstück nach dem Toten im Eis und hat ihm sogar einen Teller hingestellt, auf den Platz von {Name}."
     }
   ],
   "protects": [
@@ -174,16 +175,37 @@
       "kind": "object",
       "name": "der Stuhl aus dem ersten Frost",
       "text": "Innen sitzt ein Schilfhalm in der Luft wie der Zeiger einer Uhr. Er ist schon auf halb sechs heruntergetaut.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der Stuhl ist aus einem einzigen Eisblock, vom ersten Frost. Drinnen steckt ein Schilfhalm.",
+        "Der Eisstuhl taut langsam weg. {Name} liest daran ab, wie spät es ist."
+      ]
     },
     {
       "id": "keller",
       "kind": "place",
       "name": "die dritte Kammer im Eiskeller",
       "text": "Sein Bruder half ihm beim Ausheben. Ein schmaler Lichtspalt wirft mittags ein Kreuz auf die Stelle, an der er zuerst liegen wollte.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die dritte Kammer hat {Name} mit seinem Bruder gegraben. Mittags fällt da ein Kreuz aus Licht rein.",
+        "Da drin ist es so kalt, dass dir die Zähne wehtun. {Name} geht da hin, wenn er nachdenkt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} schneidet Eis und verkauft einen Toten, den keiner kennt. Im Ernst. Er will Vorkasse.",
+      "Bei {Name} sitzt du beim Handeln auf einem Stuhl aus Eis. Da wirst du dir schnell einig.",
+      "{Name} und sein Bruder essen zusammen und reden über einen Mann im Eis. Lad dich da nicht ein.",
+      "{Name} friert nie. Das ist kein Mensch, das ist ein Keller."
+    ],
+    "gone": [
+      "{Name} hat im Eis gearbeitet, seit er zehn war. Jetzt taut’s, und keiner kümmert sich.",
+      "Sein Eisstuhl steht noch da. Er tropft.",
+      "{Name} hat vor nichts Angst gehabt, nicht mal vor dem Toten in seinem Keller."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

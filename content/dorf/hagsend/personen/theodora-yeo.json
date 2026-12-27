@@ -90,7 +90,8 @@
     {
       "with": "villager:gertrude-lunt",
       "cause": "Gertrude hat die Rute mit Reynards falschem Maß als Henkel verarbeitet und die Rechnung dafür ausgerechnet der Mühle geschickt.",
-      "said": "{Name} hat die Rute mit dem falschen Maß als Henkel eingebaut. Und die Rechnung ausgerechnet an die Mühle geschickt."
+      "said": "{Name} hat die Rute mit dem falschen Maß als Henkel eingebaut. Und die Rechnung ausgerechnet an die Mühle geschickt.",
+      "told": "{Gegner} hat eine Rute mit dem falschen Maß vom Reynard in einen Korbhenkel geflochten. Und die Rechnung dafür an die Mühle geschickt, auf {Name} ihren Namen."
     }
   ],
   "protects": [
@@ -124,16 +125,37 @@
       "name": "die drei hölzernen Vogelfüße",
       "text": "Den dritten schnitzte sie ihrem Vater als Leisten für die Gehhilfe. Beim ersten gemeinsamen Gang über den Schlick hielt das halbe Dorf Ausschau nach einem dreifüßigen Vogel.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Mit den drei Holzfüßen macht {Name} Vogelspuren. Der dritte war mal für das kranke Bein vom Vater.",
+        "Das sind Vogelfüße aus Holz. Das halbe Dorf hat wegen denen schon den Vogel gesucht."
+      ]
     },
     {
       "id": "weide",
       "kind": "place",
       "name": "die Kopfweide vor dem Steg",
       "text": "Ihr frühester Korb hängt so hoch, wie sie mit sieben kam. Inzwischen bringt sie die Bestellungen unter dem Henkel an.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In der alten Weide hängt der erste Korb von {Name}. So hoch, wie sie mit sieben gelangt hat.",
+        "Bestellungen hängst du bei {Name} an die Weide vor dem Steg. Unter den Henkel, nicht oben."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} wickelt dir eine Weidenrute um den Knöchel. Dann weiß sie, wem sie deine Schuhe verkaufen kann, wenn du nicht wiederkommst.",
+      "{Name} hat hölzerne Vogelfüße. Mit denen macht sie Spuren im Schlick, und dann verkauft sie die Vorzeichen.",
+      "{Name} flicht Körbe und dreht den Leuten Vorzeichen an. Die Körbe halten länger.",
+      "Wenn im Schlick ein dreifüßiger Vogel war, frag mal bei {Name} nach dem Holz."
+    ],
+    "gone": [
+      "{Name} hat die Vogelfüße gemacht. Im Schlick sind keine neuen Spuren mehr.",
+      "Sie hat gewusst, wer wohin ins Moor geht. Das war bei ihr sogar am Knöchel gemessen.",
+      "In der Weide hängt noch ihr erster Korb. Der ist nicht größer als eine Tasse."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -106,12 +106,14 @@
     {
       "with": "villager:stanley-wragge",
       "cause": "Wragge hat beim Vorlesen des letzten Patientenbriefs mitten im Satz aufgehört. Den Rest soll der Doktor am Sonntag von der Kanzel aus ergänzen. Das weiße Tuch dafür hat Wragge ihm schon geschickt.",
-      "said": "{Name} hat beim Vorlesen meines letzten Patientenbriefs mitten im Satz aufgehört. Den Rest soll ich am Sonntag von der Kanzel sagen."
+      "said": "{Name} hat beim Vorlesen meines letzten Patientenbriefs mitten im Satz aufgehört. Den Rest soll ich am Sonntag von der Kanzel sagen.",
+      "told": "{Gegner} hat vor allen angefangen, einen Brief von einem toten Patienten vorzulesen, und dann aufgehört. {Name} soll den Rest am Sonntag sagen."
     },
     {
       "with": "villager:abel-ackroyd",
       "cause": "Seit dem Unglück zerrt ihn der Schrankenwärter auch an freien Tagen aus dem Bett. Neulich hat er der ganzen Schlange den Arzt im Nachthemd gezeigt und gefragt, ob der Herr heute wieder eine Stunde Zeit habe.",
-      "said": "Seit dem Unglück zerrt mich {Name} auch an freien Tagen aus dem Bett. Neulich hat er mich im Nachthemd der ganzen Schlange vorgeführt."
+      "said": "Seit dem Unglück zerrt mich {Name} auch an freien Tagen aus dem Bett. Neulich hat er mich im Nachthemd der ganzen Schlange vorgeführt.",
+      "told": "{Gegner} holt ihn auch an freien Tagen aus dem Bett. Letztens hat er ihn im Nachthemd vor der ganzen Schlange gefragt, ob er heute wieder eine Stunde Zeit hat."
     }
   ],
   "protects": [
@@ -184,7 +186,11 @@
       "name": "das Hörrohr aus Birnenholz",
       "text": "Verity hatte jahrelang den Lohn fürs Nachtwachen zurückgelegt. Durch das Rohr hörte er zuerst seine Mutter lachen. Sie hatte es verkehrt herum gehalten.",
       "strength": 5,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Mit dem Rohr hat {Name} als Erstes seine Mutter lachen gehört. Seine Schwester hat’s ihm vom Lohn gekauft.",
+        "Das Hörrohr ist aus Birnenholz. Wenn {Name} das nicht dabeihat, untersucht er keinen."
+      ]
     },
     {
       "id": "stute",
@@ -192,9 +198,26 @@
       "name": "Stute Visite",
       "text": "Vor jeder Tür, an der er einmal den Hut zog, bleibt sie stehen. Am Haus der Witwe muss er aussteigen und sie beim Zügel vorbeiführen.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Stute bleibt vor jedem Haus stehen, wo {Name} einmal war. Bei der Witwe ist das besonders peinlich.",
+        "Visite heißt das Pferd. Es kennt alle Kranken besser als der Rat."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Doktor. Er fühlt beiden Eheleuten den Puls, und das schnellere Herz muss raus.",
+      "{Name} legt sich ins Bett von den Toten. Fünf Minuten. Und ihr müsst weiterreden.",
+      "{Name} ist ein guter Arzt, wenn er kommt. Frag mal den Wärter, wann das ist.",
+      "Die Stute vom {Name} bleibt vor jeder Tür stehen, wo er schon mal zu lang war."
+    ],
+    "gone": [
+      "{Name} hat bei uns allen schon Puls gefühlt. Seinen eigenen hat keiner gemessen.",
+      "Die Stute bleibt vor meiner Tür stehen und wartet, dass er aussteigt.",
+      "Er hat so manchen von uns sterben sehen. Und dann das Bett probiert."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

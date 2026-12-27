@@ -91,7 +91,8 @@
     {
       "with": "villager:godfrey-ingleby",
       "cause": "Ingleby spielte seinen Hochzeitsmarsch, als Levi an der Hütte um Aufschub bat. Beim ersten Ton kam Thomasin auf die Treppe und lachte.",
-      "said": "{Name} hat seinen Hochzeitsmarsch gespielt, als ich an der Hütte um Aufschub gebeten hab. Thomasin hat gelacht."
+      "said": "{Name} hat seinen Hochzeitsmarsch gespielt, als ich an der Hütte um Aufschub gebeten hab. Thomasin hat gelacht.",
+      "told": "Als {Name} mal an der Hütte um Hilfe bat, hat {Gegner} den Hochzeitsmarsch gespielt, und alle haben gelacht."
     }
   ],
   "protects": [
@@ -124,16 +125,37 @@
       "kind": "object",
       "name": "der rechte Schnürschuh",
       "text": "Kein Paar auf der Welt hat einen zweiten Nagel in der Sohle mit dem Gesicht der Schwester drauf. Sie hat ihm den Kopf mit der Feile zurechtgemacht.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der rechte Schuh hat einen Nagel in der Sohle, und auf dem ist das Gesicht von seiner Schwester.",
+        "Ohne den Schuh hüpft {Name} auf einem Bein durchs Dorf. Das ist jetzt schon Wochen so."
+      ]
     },
     {
       "id": "korb",
       "kind": "object",
       "name": "der leere Bienenkorb",
       "text": "Der letzte Schwarm zog mit dem Leichenzug vom Hof. Als Kind hatte er seine Schwester darin beim Verstecken immer gleich gefunden.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Im Bienenkorb hat {Name} als Kind mit seiner Schwester Verstecken gespielt.",
+        "Der Korb ist leer, die Bienen sind mit einem Leichenzug davon. {Name} redet da jetzt rein, wenn’s schlimm ist."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} bringt Nachrichten übers Moor. Auf einem Bein, weil ihm ein Schuh fehlt.",
+      "{Name} setzt den nackten Fuß nicht auf den Boden, bis das Moor ihm den Schuh bezahlt. Sagt er.",
+      "{Name} sagt schlechte Nachrichten durch einen Bienenkorb. Dann klingt’s nicht so nach ihm.",
+      "{Name} hat Angst vorm Moor. Und muss jeden Tag drüber."
+    ],
+    "gone": [
+      "{Name} ist hier jeden Tag rübergehüpft. Den hast du nicht übersehen können.",
+      "Er hat immer gesagt, das Moor will noch was von ihm. Ich hab gelacht.",
+      "{Name} hat an jeder Tür um Aufschub gebeten. Wofür, das hat er nicht gesagt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

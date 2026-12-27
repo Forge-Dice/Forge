@@ -104,7 +104,8 @@
     {
       "with": "villager:peregrine-rawdon",
       "cause": "Rawdon hat ihm versprochen, die Bahnsteigglocke ein einziges Mal für die Zugtoten anzuschlagen. Mitten im Gebet der Frauen rief er stattdessen den Anschluss nach London aus. Simon kriegte keine von ihnen mehr auf die Knie.",
-      "said": "{Name} hat mir versprochen, einmal die Bahnsteigglocke für die Zugtoten zu läuten. Stattdessen hat er mitten im Gebet den Anschluss nach London ausgerufen."
+      "said": "{Name} hat mir versprochen, einmal die Bahnsteigglocke für die Zugtoten zu läuten. Stattdessen hat er mitten im Gebet den Anschluss nach London ausgerufen.",
+      "told": "{Gegner} hat ihm versprochen, die alte Glocke für die Toten vom Zug zu läuten. Und dann hat er mitten im Gebet den Zug nach London ausgerufen. {Name} hat sich in Grund und Boden geschämt."
     }
   ],
   "protects": [
@@ -176,16 +177,37 @@
       "kind": "place",
       "name": "die breite Stufe unterm Schallloch",
       "text": "Für die Braut war es ein Stuhl, für ihn die ganze Hochzeitsgesellschaft. Noch immer klebt am Holz ein weißer Krümel vom Kuchen für drei.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Oben auf der Stufe im Turm hat {Name} geheiratet. Zu zweit, mit Kuchen. Da klebt noch ein Krümel.",
+        "Die Stufe ist gleich unterm Loch, wo der Schall rausgeht. {Name} sitzt da, wenn alles still ist."
+      ]
     },
     {
       "id": "schemel",
       "kind": "object",
       "name": "der Glöcknerschemel",
       "text": "Vater hat jedes Jahr ein Stück von den Beinen abgesägt, bis Simon selber an das Seil kam. Aus den Abschnitten hat Simon vier Kegelspiele für den Küster gemacht.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Von dem Schemel hat der Vater jedes Jahr ein Stück abgesägt, bis {Name} groß genug war fürs Seil.",
+        "Auf den Schemel steigt {Name} nur für die kleinen Toten. Mehr will ich da gar nicht sagen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} läutet die Glocken. Er horcht dabei am Boden, ob unten einer gegen die Hochzeit ist.",
+      "{Name} lässt am Glockenseil Platz für den Toten. Für kleine Tote steigt er auf den Schemel.",
+      "{Name} hat mal geheiratet, oben im Turm, da waren nur er und die Braut und ein Stück Kuchen.",
+      "{Name} kennt jede Glocke am Ton. Auch welche, die gar nicht im Turm hängen."
+    ],
+    "gone": [
+      "Heut hat’s nicht geläutet. Und jeder ist einmal kurz stehen geblieben.",
+      "Wer lässt jetzt am Seil einen Platz frei für {Name}?",
+      "Er hat bei jeder Hochzeit gehorcht, ob einer nein sagt. Bei seiner hat keiner was gesagt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

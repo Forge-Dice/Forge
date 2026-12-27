@@ -104,7 +104,8 @@
     {
       "with": "villager:patience-melling",
       "cause": "Die Wurstmacherin hat beim letzten Essen den neuen Suppentopf umgedreht und vor der ganzen Wache den Kaufpreis vorgelesen. Für den nächsten Zahltag hat sie die Witwe des Händlers eingeladen.",
-      "said": "{Name} hat beim Essen meinen neuen Suppentopf umgedreht und vor der Wache den Preis vorgelesen. Zum nächsten Zahltag hat sie die Witwe des Händlers eingeladen."
+      "said": "{Name} hat beim Essen meinen neuen Suppentopf umgedreht und vor der Wache den Preis vorgelesen. Zum nächsten Zahltag hat sie die Witwe des Händlers eingeladen.",
+      "told": "{Gegner} hat beim Essen vor der ganzen Wache vorgelesen, was {Name} an den gestohlenen Stiefeln verdient hat."
     }
   ],
   "protects": [
@@ -162,7 +163,11 @@
       "name": "die ersten Stiefel aus eigener Hand",
       "text": "Beide für den linken Fuß. Ihr Vater zog sie trotzdem an und lief vor den Gesellen einmal um den Hof. Seitdem steht sein rechter Abdruck schief im Lehm.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Das sind ihre ersten Stiefel. Beide links. Der Vater ist trotzdem damit gelaufen.",
+        "{Name} hebt die zwei linken auf, damit sie nicht eingebildet wird. Sagt sie."
+      ]
     },
     {
       "id": "treppe",
@@ -170,9 +175,26 @@
       "name": "die Treppe mit den vier Stufen",
       "text": "Eine vom Elternhaus, eine aus Wilfreds altem Laden und zwei aus dem Haus, das sie nie kaufen konnten. Führt bis an eine blanke Wand.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Treppe hat vier Stufen und geht gegen die Wand. {Name} probiert da die Schuhe aus.",
+        "Jede Stufe ist aus einem anderen Haus. Eine von daheim, und zwei aus einem Haus, das sie nie gekriegt haben."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht Schuhe. Die stehen eine Nacht in der Ecke mit der Spitze zur Wand. Zur Strafe, sagt sie.",
+      "{Name} lässt dich im Laden Treppen steigen. Vier Stufen, und danach weiß sie alles über dich.",
+      "{Name} verkauft dir Stiefel mit einer Geschichte dazu. Die Geschichte ist nicht immer die richtige.",
+      "Bei {Name} stehen Schuhe, die mir bekannt vorkommen. Ich sag nur bekannt."
+    ],
+    "gone": [
+      "In der Ecke stehen noch die letzten Stiefel. Mit der Spitze zur Wand.",
+      "{Name} hat gehört, wer auf der Treppe kommt. Dieses Mal wohl auch.",
+      "Sie hat gute Stiefel gemacht. Und manchmal welche verkauft, die schon mal wem gehört haben."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

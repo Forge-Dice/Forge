@@ -92,7 +92,8 @@
     {
       "with": "villager:elijah-cripps",
       "cause": "Elijah klebt ihre ausgeschabten Faltenbilder an die Fensterscheiben der Glaserwerkstatt, wo die Kunden sie sehen können.",
-      "said": "{Name} klebt meine verpfuschten Bilder an die Scheiben seiner Werkstatt. Da sieht sie jeder Kunde."
+      "said": "{Name} klebt meine verpfuschten Bilder an die Scheiben seiner Werkstatt. Da sieht sie jeder Kunde.",
+      "told": "{Gegner} klebt ihre abgekratzten Falten bei sich ins Schaufenster, wo jeder sieht, was {Name} weggemacht hat."
     }
   ],
   "protects": [
@@ -148,7 +149,11 @@
       "kind": "object",
       "name": "der Fächer mit den Mütteraugen",
       "text": "Ganz innen sitzt ihre eigene Mutter und zwinkert ihr zu. Der Deckel über dem linken Auge ist mit einem Bindfaden beweglich.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf dem Fächer sind lauter Augen von Müttern. Die eigene ist auch dabei, und die zwinkert.",
+        "Wer {Name} geärgert hat, dem hat sie Augen aus dem Fächer ins Bild gesetzt."
+      ]
     },
     {
       "id": "falter",
@@ -156,9 +161,26 @@
       "name": "Nachtfalter Samt",
       "text": "Seit dem letzten Winter hält sie den geschlüpften Falter für den Besucher, der immer zuerst vor die Lampe kommt. Sie schneidet ihm jeden Abend Obst auf.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Den Nachtfalter hat {Name} über den Winter gebracht. Jeden Abend hat sie ihm Obst geschnitten.",
+        "Ein Falter lebt nicht lang, das hab ich ihr gesagt. Sie hat ihn trotzdem Samt genannt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} bessert die Fotos aus. Falten weg, Warzen weg, und wenn sie dich nicht mag, auch mal eine dazu.",
+      "Sag zu {Name} nicht altes Mädchen. Sonst schaust du auf dem Bild aus wie deine Mutter.",
+      "{Name} fragt dich, was dir an dir nicht gefällt. Und dann merkt sie sich’s.",
+      "{Name} sieht auf einem Bild Sachen, die sonst keiner sieht. Das macht mich nervös."
+    ],
+    "gone": [
+      "{Name} hat uns alle schöner gemacht. Auf den Bildern wenigstens.",
+      "Sie war spitz, aber nie dumm. Wer sie beleidigt hat, hat’s auf dem Foto gesehen.",
+      "Bei {Name} liegt noch mein Bild, halb fertig. Eine Falte hat sie schon weggemacht."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

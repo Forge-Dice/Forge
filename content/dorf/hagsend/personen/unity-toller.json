@@ -102,12 +102,14 @@
     {
       "with": "villager:reginald-melling",
       "cause": "Vater kann am Markt keine Kuh mehr am Strick nehmen, ohne dass ein Händler ihm die Hand vom Seil schiebt. Melling verkauft am selben Platz schon wieder Fleisch.",
-      "said": "Mein Vater kann am Markt keine Kuh mehr am Strick führen, ohne dass einer ihm die Hand wegschiebt. Und {Name} verkauft am selben Platz schon wieder Fleisch."
+      "said": "Mein Vater kann am Markt keine Kuh mehr am Strick führen, ohne dass einer ihm die Hand wegschiebt. Und {Name} verkauft am selben Platz schon wieder Fleisch.",
+      "told": "Wegen der Aussage von {Gegner} gibt am Markt keiner mehr ihrem Vater eine Kuh in die Hand. {Name} hört nicht auf, das vorzulesen."
     },
     {
       "with": "villager:victor-stannard",
       "cause": "Stannard hat ihr eine Aussage aus Vaters Akte verkauft, die er selber herausgenommen hatte. Für das Stück mit der Blattnummer verlangt er jetzt noch den Ofenschirm.",
-      "said": "{Name} hat mir eine Aussage aus Vaters Akte verkauft, die er selbst rausgenommen hatte. Für das letzte Stück will er noch den Ofenschirm."
+      "said": "{Name} hat mir eine Aussage aus Vaters Akte verkauft, die er selbst rausgenommen hatte. Für das letzte Stück will er noch den Ofenschirm.",
+      "told": "{Gegner} hat ihr ein Blatt aus der Akte von ihrem Vater verkauft, das er selber rausgenommen hat. Und jetzt will er noch mehr von {Name}."
     }
   ],
   "protects": [
@@ -156,16 +158,37 @@
       "kind": "object",
       "name": "der Löffel ihres Vaters",
       "text": "Wenn Vater ihr die Marktordnung vorlas, sah sie in der Löffelmulde sein Gesicht auf dem Kopf stehen. Er wunderte sich immer, was sie an der Viehsteuer so lustig fand. Heute hat er bei jeder Abstimmung die erste Stimme.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Mit dem Löffel hat früher ihr Vater gegessen. Bei der Abstimmung haut {Name} zuerst mit dem.",
+        "{Name} sagt, der Löffel hat die erste Stimme. Der gehört ihrem Vater, der sitzt ja."
+      ]
     },
     {
       "id": "fenster",
       "kind": "place",
       "name": "der Fenstersitz im Armenhaus",
       "text": "Der einzige Platz, von dem aus man die Stalltür auf der anderen Seite des Marktes sieht. Hier hat ihr Vater die Hand auf die Bibel gelegt und für sie ganz allein noch einmal ausgesagt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Von dem Fenster aus sieht {Name} den Stall, wo die Kuh war. Da hat ihr der Vater alles noch mal erzählt.",
+        "Am Fenster im Armenhaus schwört {Name} heut noch, dass ihr Vater nichts gemacht hat."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} liest im Armenhaus vor, und dann stimmen alle ab, wer hängen soll. Der Wachtmeister hat schon sechsmal verloren.",
+      "{Name} hält dir einen roten Faden hin, während sie liest. Bei „unschuldig“ zieht’s.",
+      "Ihr Vater sitzt, weil er eine Kuh gestohlen haben soll. {Name} glaubt das nicht. Ich auch nicht mehr.",
+      "{Name} liest so vor, dass die Alten nachher nicht schlafen. Vor Wut."
+    ],
+    "gone": [
+      "{Name} hat vorgelesen, wer lügt. Mit Löffelschlägen. Da hat sich mancher gemeint gefühlt.",
+      "Im Armenhaus liegt das Buch noch offen. Der rote Faden ist an der Stelle, wo’s spannend wird.",
+      "Sie wollte ihren Vater freikriegen. Das hat sie noch lauter gesagt als alles andere."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

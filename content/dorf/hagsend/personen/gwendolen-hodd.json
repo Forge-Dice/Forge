@@ -94,7 +94,8 @@
     {
       "with": "villager:georgina-grimshaw",
       "cause": "Georgina hat dem Steuereinnehmer den Fundkorb gezeigt, ehe die Muschel ganz offen war.",
-      "said": "{Name} hat dem Steuereinnehmer meinen Fundkorb gezeigt, bevor die Muschel offen war."
+      "said": "{Name} hat dem Steuereinnehmer meinen Fundkorb gezeigt, bevor die Muschel offen war.",
+      "told": "{Gegner} hat dem Steuereinnehmer verraten, wie viel {Name} gefunden hat, da war die Muschel noch nicht mal offen."
     }
   ],
   "protects": [
@@ -139,16 +140,37 @@
       "kind": "object",
       "name": "der enge Küchenschrank",
       "text": "Hatte Platz für das ganze Hochzeitsgeschirr ihrer Mutter. Heute müssen zwei Menschen darin stehen, bis einer von ihnen an Wunder glaubt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In dem Schrank war früher das Hochzeitsgeschirr von ihrer Mutter. Jetzt passen gerade zwei Leute rein.",
+        "{Name} zeigt im Schrank ihre Perlen, weil’s da dunkel ist. Die Tür fällt immer zu."
+      ]
     },
     {
       "id": "waesche",
       "kind": "place",
       "name": "die Sandrinne über der Mühle",
       "text": "An guten Tagen reicht eine Handbreit Sand für das Wochenessen. Unter dem ersten Stein liegt die halbe Muschel, mit der sie anfing.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Oberhalb der Mühle ist eine Rinne mit Sand. Da siebt {Name} nach Perlen.",
+        "Unter dem ersten Stein liegt da eine halbe Muschel. Damit hat {Name} angefangen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fischt Perlen aus dem Bach. Zum Anschauen musst du mit ihr in den Küchenschrank.",
+      "{Name} gibt jeder Muschel die Hand, bevor sie sie wegwirft. Und du musst mithalten.",
+      "Ob die Perlen von {Name} echt sind, siehst du im Dunkeln. Sagt sie. Kauf bei Tag.",
+      "{Name} kann dir alles verkaufen. Ich hab hier drei Perlen, und eine davon ist aus Zucker."
+    ],
+    "gone": [
+      "{Name} hat vom Bach gelebt. Reich ist sie nicht geworden, aber erzählt hat sie, als wär sie’s.",
+      "Bei ihr im Küchenschrank war halb Hagsend. Im Dunkeln. Da redet man über vieles.",
+      "{Name} hat gelogen, dass sich die Balken biegen. Aber immer mit einem Lächeln."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

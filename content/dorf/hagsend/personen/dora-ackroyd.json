@@ -92,7 +92,8 @@
     {
       "with": "villager:esther-bickford",
       "cause": "Esther hat die Stiefel eines Suchers in der Kutsche mit der Adresse der geflohenen Frau abgeben lassen. Dora holte sie gerade noch ein.",
-      "said": "{Name} hat die Stiefel eines Suchers mit der Adresse der geflohenen Frau in die Kutsche gegeben. Ich hab sie gerade noch eingeholt."
+      "said": "{Name} hat die Stiefel eines Suchers mit der Adresse der geflohenen Frau in die Kutsche gegeben. Ich hab sie gerade noch eingeholt.",
+      "told": "{Gegner} hat die Stiefel von einem Mann ausgerechnet dahin schicken lassen, wo sich seine Frau vor ihm versteckt. {Name} hat das gerade noch abgefangen."
     }
   ],
   "protects": [
@@ -165,16 +166,37 @@
       "kind": "object",
       "name": "die silberne Suppentasse",
       "text": "Vom ersten Zuschlag gekauft. Auf dem Boden ist ein Mund eingraviert, der lacht, sobald der letzte Schluck weg ist.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Suppentasse ist aus Silber. {Name} hat sie von ihrem ersten Zuschlag gekauft.",
+        "Unten in der Tasse ist ein Mund eingeritzt, der lacht, wenn man ausgetrunken hat."
+      ]
     },
     {
       "id": "ecke",
       "kind": "place",
       "name": "der Tanzboden am Lagergiebel",
       "text": "Die Ecke hält gerade zwei Paar Füße. Clement tanzt da mit ihr ohne Musik, wenn er wach ist.",
-      "strength": 3
+      "strength": 3,
+      "known": [
+        "Hinter dem Lager ist eine Ecke, da tanzt {Name} mit ihrem Clement. Ohne Musik.",
+        "Die Ecke ist so klein, da passen vier Füße hin, mehr nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} rollt die Fässer im Mehllager. Sie testet, ob ein Fass Walzer tanzen kann. Ich hab’s gesehen.",
+      "In der Lohnschlange lässt {Name} vor sich eine Lücke. Drängel dich da bloß nicht rein.",
+      "{Name} hat Schultern wie ein Mann und lacht lauter als die meisten.",
+      "Ihr Clement schläft im Gehen, und {Name} hält den Laden zusammen. So ist das bei denen."
+    ],
+    "gone": [
+      "{Name} hat die Fässer gerollt, als wären’s Kinderreifen. Die war stark.",
+      "Sie hat mit ihrem Mann hinterm Lager getanzt, ganz ohne Musik. Das vergess ich nicht.",
+      "Bei der Arbeit hat {Name} jeden zum Lachen gebracht, sogar am Zahltag, wenn’s wenig gab."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

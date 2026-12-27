@@ -90,12 +90,14 @@
     {
       "with": "villager:oswin-gedge",
       "cause": "Hat den Koffer seiner im Zug ertrunkenen Braut ersteigert. Darin lag noch feucht das Taschentuch, das Jasper selbst am Sonntag zum Trocknen aufgehängt hatte.",
-      "said": "{Name} hat den Koffer meiner ertrunkenen Braut ersteigert. Darin lag noch das Taschentuch, das ich am Sonntag zum Trocknen aufgehängt hab."
+      "said": "{Name} hat den Koffer meiner ertrunkenen Braut ersteigert. Darin lag noch das Taschentuch, das ich am Sonntag zum Trocknen aufgehängt hab.",
+      "told": "{Gegner} hat bei einer Versteigerung den Koffer von seiner toten Braut gekauft. {Name} hat das Taschentuch drin erkannt."
     },
     {
       "with": "villager:mercy-heskett",
       "cause": "Sie näht jedem seiner frisch gewaschenen Hemden einen Flicken mit dem Wort „Verräter“ auf den Rücken. Er hat es erst auf dem Markt erfahren.",
-      "said": "{Name} näht mir auf jedes gewaschene Hemd hinten einen Flicken mit „Verräter“. Ich hab’s erst auf dem Markt gemerkt."
+      "said": "{Name} näht mir auf jedes gewaschene Hemd hinten einen Flicken mit „Verräter“. Ich hab’s erst auf dem Markt gemerkt.",
+      "told": "{Gegner} hat ihm „Verräter“ hinten aufs Hemd genäht. {Name} ist damit über den ganzen Markt gelaufen."
     }
   ],
   "protects": [
@@ -152,16 +154,37 @@
       "name": "Aal Samstag",
       "text": "Hat einen weißen Fleck wie einen Hemdknopf. Seit zwölf Jahren lässt Jasper jeden Samstag denselben Aal frei. Jeden Sonntag liegt er wieder in der Reuse.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Den Aal lässt {Name} jeden Samstag frei, und am Sonntag hängt er wieder in der Reuse. Seit zwölf Jahren.",
+        "Der Aal hat einen weißen Fleck, wie ein Hemdknopf. {Name} erkennt ihn unter hundert."
+      ]
     },
     {
       "id": "dolle",
       "kind": "object",
       "name": "die Dolle aus Horn",
       "text": "Seine Braut schnitzte sie ihm zum Verlöbnis. Er ölt sie nie. Sie quietscht genau so, wie sie gelacht hat.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Dolle hat seine Braut geschnitzt, zur Verlobung. Sie quietscht fürchterlich.",
+        "{Name} hat die Dolle nie geölt. Er sagt, so hat sie gelacht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fängt Aale und beichtet ihnen, bevor er sie verkauft. Den dicksten lässt er frei.",
+      "{Name} wohnt auf einem alten Kahn im Torfstich. Besuch mag er, solang der nicht aussteigen will.",
+      "Seine Braut ist vor zwölf Jahren im Zug ertrunken. Seitdem ist {Name} halt so, wie er ist.",
+      "{Name} ritzt von jedem, der mitfährt, den Stiefel ins Boot. Meiner ist schon ganz tief."
+    ],
+    "gone": [
+      "{Name} hat jeden Samstag denselben Aal freigelassen. Ich weiß nicht, ob der’s gemerkt hat.",
+      "Er hat zwölf Jahre um seine Braut getrauert. Jetzt trauert keiner so um ihn.",
+      "Der Kahn liegt da, die Reusen auch. Nur {Name} nicht."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

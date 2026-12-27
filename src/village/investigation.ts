@@ -564,7 +564,7 @@ export function carryOut(s: InvestigationState): Carry {
     buyers: [...s.buyers],
     met: [...(s.carry.met ?? []).filter((m) => !s.verhoer.log.some((e) => e.who === m.id)), ...metRecords(s.verhoer)].filter((m) => !stranger(m.id)),
     verdicts: [...(s.carry.verdicts ?? []), ...[v, ov].filter((x) => x !== undefined).map((x) => ({ id: x.accused, convicted: x.convicted, hanged: x.convicted && /Galgen/.test(x.sentence) }))],
-    brackSaid: [...new Set([...(s.carry.brackSaid ?? []), ...brackLines(s.verhoer)])].slice(-300),
+    brackSaid: [...new Set([...(s.carry.brackSaid ?? []), ...brackLines(s.verhoer)])].slice(-500),
     mourned: [...(s.carry.mourned ?? []), ...(victimAlive(s.cast) || s.cast.target !== null ? [] : s.cast.participants.filter((p) => p.role === "victim").map((p) => p.id)), ...s.verhoer.slain, ...taken.map((t) => t.id)],
     dead: [...dead],
     taken,

@@ -90,12 +90,14 @@
     {
       "with": "villager:bess-dymond",
       "cause": "Bess ließ ihr den Brotkorb am Bahnhof wiegen und die Druckplatte als unerlaubtes Reisegut ausrufen.",
-      "said": "{Name} hat meinen Brotkorb am Bahnhof wiegen lassen und meine Druckplatte als verbotenes Reisegut ausgerufen."
+      "said": "{Name} hat meinen Brotkorb am Bahnhof wiegen lassen und meine Druckplatte als verbotenes Reisegut ausgerufen.",
+      "told": "{Gegner} hat {Name} am Bahnhof den Brotkorb wiegen lassen und laut gerufen, was da drinsteckt."
     },
     {
       "with": "villager:horace-harbottle",
       "cause": "Horace griff das blanke Metall im Brot und fragte vor der ganzen Bank, ob die Bahn jetzt den Laib einzeln abstemple.",
-      "said": "{Name} hat das Metall in meinem Brot gefunden und vor der ganzen Bank gefragt, ob die Bahn jetzt jeden Laib abstempelt."
+      "said": "{Name} hat das Metall in meinem Brot gefunden und vor der ganzen Bank gefragt, ob die Bahn jetzt jeden Laib abstempelt.",
+      "told": "{Gegner} hat in der Kirche in ihr Brot gegriffen und gefragt, ob die Bahn jetzt Laibe stempelt. {Name} wurde rot bis zu den Ohren."
     }
   ],
   "protects": [
@@ -129,7 +131,11 @@
       "kind": "object",
       "name": "die Handpresse aus der Lehrzeit",
       "text": "Drückt am rechten Rand immer einen kleinen Halbmond mit ab. So erkennt sie noch nach Jahren jeden eigenen Fahrschein.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die kleine Presse druckt am Rand immer einen Halbmond mit. So erkennt {Name} ihre eigenen Fahrscheine.",
+        "Auf der Presse hat {Name} gelernt. Eine Marotte hat das Ding, aber sie wollte nie eine neue."
+      ]
     },
     {
       "id": "vogel",
@@ -137,9 +143,26 @@
       "name": "Spatz Cicero",
       "text": "Lässt alle Bleilettern liegen und nimmt nur das Spatium aus Holz. Wenn sie ihn ruft, bringt er eins mit.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Spatz stibitzt ihr das Holz aus dem Setzkasten. Die Buchstaben lässt er liegen.",
+        "Cicero heißt der Spatz. Wenn {Name} pfeift, kommt er und bringt was mit."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat früher Fahrkarten gedruckt. Jetzt backt sie Brot und schaut, als hätte sie was ausgefressen.",
+      "{Name} sitzt in der Kirche immer ganz vorn, mit einem Brot auf dem Schoß. Gegessen wird das nie.",
+      "{Name} lässt Spatzen ihre Wörter sortieren. Was übrig bleibt, druckt sie.",
+      "{Name} erkennt jeden Fahrschein, den sie gemacht hat. Und jeden, den sie nicht gemacht hat."
+    ],
+    "gone": [
+      "{Name} saß jeden Sonntag in der ersten Bank. Mit Brot. Jetzt ist der Platz leer.",
+      "Sie wollte immer noch was beichten, glaub ich. Dazu ist sie nicht mehr gekommen.",
+      "Ihre Fahrscheine hatten rechts einen kleinen Halbmond. Schau mal nach, ob deiner auch einen hat."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

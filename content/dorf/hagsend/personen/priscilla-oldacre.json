@@ -93,12 +93,14 @@
     {
       "with": "villager:zillah-twigg",
       "cause": "Zillah hat mit den Kindern das Summen als Zeichen für eine Lüge eingeübt. Als man nach der Landestelle fragte, brummte es im ganzen Schulhaus. Owen saß mit dem Zaunschlüssel neben ihr.",
-      "said": "{Name} hat den Kindern beigebracht, bei einer Lüge zu summen. Als man nach der Landestelle fragte, hat das ganze Schulhaus gebrummt."
+      "said": "{Name} hat den Kindern beigebracht, bei einer Lüge zu summen. Als man nach der Landestelle fragte, hat das ganze Schulhaus gebrummt.",
+      "told": "{Gegner} hat den Kindern beigebracht, dass sie summen, wenn einer lügt. Bei {Name} hat dann die ganze Schule gebrummt."
     },
     {
       "with": "villager:hosea-vantry",
       "cause": "Vantry hat die Namen von drei Familien vom Moor als abschreckendes Beispiel verlesen. Bei Priscillas Mutter musste er absetzen, um sie selbst nach der Aussprache zu fragen.",
-      "said": "{Name} hat die Namen von drei Familien vom Moor als schlechtes Beispiel von der Kanzel verlesen. Meine Mutter war dabei."
+      "said": "{Name} hat die Namen von drei Familien vom Moor als schlechtes Beispiel von der Kanzel verlesen. Meine Mutter war dabei.",
+      "told": "{Gegner} hat von der Kanzel die Familie von {Name} als schlechtes Beispiel verlesen. Und sie noch gefragt, wie man den Namen ausspricht."
     }
   ],
   "protects": [
@@ -140,16 +142,37 @@
       "name": "die hellen Bienen der Kanzel",
       "text": "Das Volk stammt aus dem letzten Korb ihrer Mutter. So tief in der Kirche saßen beide Frauen noch nie beieinander. Sonntags zieht Priscilla Mutters Haube an.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Die Bienen in der Kanzel stammen noch von der Mutter. {Name} sagt, so darf die Mutter doch noch vorn in der Kirche sitzen.",
+        "Das Volk in der Kanzel sticht nur den Pfarrer. Fast nur."
+      ]
     },
     {
       "id": "garten",
       "kind": "place",
       "name": "der windstille Winkel hinter dem Kreidehof",
       "text": "Die Heide reicht hier bis an die Tür, und die ersten Zweige blühen jedes Jahr unter der Bank. Beim Sitzen zieht sie die Beine ganz an, damit nichts zu kurz kommt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In dem Winkel blüht die Heide zuerst. {Name} zieht beim Sitzen die Beine ein, damit sie nichts zertritt.",
+        "Hinter dem Kreidehof hat {Name} eine Bank, da ist nie Wind. Da sitzt sie mit den Bienen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat Bienen in der Kanzel. Wenn der Pfarrer gegen die Moorleute schimpft, summt sie vor.",
+      "{Name} näht jedem Bienenvolk eine Decke, wenn’s auszieht. Ich hab keine gekriegt, als ich geheiratet hab.",
+      "{Name} verkauft Honig und Karten vom Moor. Der Honig ist ehrlich.",
+      "{Name} hat einmal in der Kirche gesummt, und der Pfarrer ist aus der Kanzel gesprungen. Das war der schönste Sonntag."
+    ],
+    "gone": [
+      "Die Bienen in der Kanzel sind ganz still. Der Pfarrer predigt trotzdem kurz.",
+      "{Name} hat gewusst, wo man im Moor an Land kommt. Das wollten viele wissen.",
+      "Wer sagt’s jetzt den Bienen? Das muss man doch sagen, sonst ziehen sie aus."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

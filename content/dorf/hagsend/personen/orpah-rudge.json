@@ -93,12 +93,14 @@
     {
       "with": "villager:rhoda-rudge",
       "cause": "Für Vaters Rezept hätte Rhoda ein eigenes Haus verlangen können. Sie wollte bloß die Fahrkarte. Orpah lässt sie seit dem Streit nicht mehr ausreden, wenn sie sagt, für wen.",
-      "said": "Für Vaters Rezept hätte {Name} ein Haus kriegen können. Sie wollte nur eine Fahrkarte. Für wen, sagt sie nicht."
+      "said": "Für Vaters Rezept hätte {Name} ein Haus kriegen können. Sie wollte nur eine Fahrkarte. Für wen, sagt sie nicht.",
+      "told": "{Gegner} ist mit einem Geheimnis aus dem Rezept vom Vater fortgegangen. {Name} lässt sie seitdem nicht mal ausreden."
     },
     {
       "with": "villager:winifred-gall",
       "cause": "Die Wirtin hat ihr beim Feilschen den ersten Vers von Vaters Braulied vorgesungen. Den bekam zu Hause nur zu hören, wer einmal das Brauhaus haben sollte.",
-      "said": "{Name} hat mir beim Feilschen Vaters Braulied vorgesungen. Das durfte nur hören, wer einmal das Brauhaus kriegt."
+      "said": "{Name} hat mir beim Feilschen Vaters Braulied vorgesungen. Das durfte nur hören, wer einmal das Brauhaus kriegt.",
+      "told": "{Gegner} hat beim Verhandeln ein Lied gesungen, das {Name} als Kind vom Vater hatte. Von wem hat sie das? Das fragt sich {Name} jeden Tag."
     }
   ],
   "protects": [
@@ -147,16 +149,37 @@
       "kind": "object",
       "name": "die Schöpfkelle mit den zwei Griffen",
       "text": "Vater hatte ihr und Rhoda je einen Griff angesetzt, als beide die volle Kelle noch nicht allein halten konnten. Orpah schöpft noch immer auf ihrer Seite.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Kelle hat zwei Griffe, einen für jede Schwester. {Name} hält sie immer noch nur auf ihrer Seite.",
+        "Den zweiten Griff fasst {Name} nicht an. Der gehört der Rhoda, die nicht mehr kommt."
+      ]
     },
     {
       "id": "kuehlung",
       "kind": "place",
       "name": "der kalte Absatz am Mühlgraben",
       "text": "Auf dem Stein kühlten die Mädchen im Sommer nach der Arbeit die Fußsohlen. An den Hitzetagen stellt sie zwei Paar Schuhe oben hin, damit keiner herunterkommt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf dem Stein am Mühlgraben haben sich die Schwestern im Sommer die Füße gekühlt.",
+        "An heißen Tagen stellt {Name} zwei Paar Schuhe hin. Das zweite steht dann so da."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} braut das Bier. Jedes Fass kriegt einen Kuss, nur das für Gall wird angespuckt.",
+      "{Name} stellt für jeden toten Kunden eine Flasche hin. Der Erbe muss die Hälfte austrinken. Ich hab drei gehabt.",
+      "{Name} redet nicht mit ihrer Schwester. Zu zweit haben sie das Bier erfunden, und jetzt braut nur eine.",
+      "{Name} hat Galls Bier nie probiert. Sie sagt, sie weiß schon, was da drin ist."
+    ],
+    "gone": [
+      "{Name} hat das beste Bier gemacht. Jetzt trinken wir das von anderen und schauen uns an.",
+      "Bei ihr steht für jeden Toten eine Flasche. Jetzt steht eine mehr.",
+      "{Name} hat bis zuletzt nicht mit ihrer Schwester geredet. Das liegt jetzt bei der."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

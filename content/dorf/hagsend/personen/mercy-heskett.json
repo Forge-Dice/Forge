@@ -90,7 +90,8 @@
     {
       "with": "villager:jasper-snaith",
       "cause": "Er hat gegen gutes Geld einen Ehemann genau zu der Hütte übergesetzt, in der sie dessen Frau versteckt hielt. Die Frau musste noch in derselben Nacht weiter.",
-      "said": "{Name} hat für gutes Geld einen Ehemann genau zu der Hütte gerudert, wo ich seine Frau versteckt hatte. Sie musste noch in der Nacht weiter."
+      "said": "{Name} hat für gutes Geld einen Ehemann genau zu der Hütte gerudert, wo ich seine Frau versteckt hatte. Sie musste noch in der Nacht weiter.",
+      "told": "{Gegner} hat einen Mann genau zu der Hütte gefahren, wo {Name} seine Frau versteckt hatte. Die musste noch in der Nacht weiter."
     }
   ],
   "protects": [
@@ -215,16 +216,37 @@
       "kind": "object",
       "name": "die kupferne Sitzwanne",
       "text": "Von ihrem ersten Lohn gekauft. Wo die Emaille der anderen Wannen springt, sieht Mercy in dieser noch immer ihr ganzes Gesicht.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Wanne ist aus Kupfer, von ihrem ersten Lohn. In der sieht {Name} noch ihr ganzes Gesicht.",
+        "Wer zu {Name} kommt, wenn’s schlimm steht, der darf in die Kupferwanne. Die anderen nicht."
+      ]
     },
     {
       "id": "trockenboden",
       "kind": "place",
       "name": "der Trockenboden der Badestube",
       "text": "Zwischen je zwei Reihen Laken steht ein gemachtes Bett. Auf den Kissen sind die Namen der Frauen eingestickt, die es fortgeschafft haben.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Da oben hängen Laken, und dazwischen stehen Betten. Wer da schläft, will nicht gefunden werden.",
+        "Auf den Kissen stehen Namen von Frauen, die weg sind. {Name} hat sie alle selber gestickt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat die Badestube. Wer ihr was erzählt, kriegt einen Knoten ins Laken.",
+      "{Name} hängt die Handtücher von Eheleuten nebeneinander. Hängt eins allein ganz oben, geht’s um Ärger.",
+      "Bei {Name} darf man weinen, da sieht man’s im Dampf nicht.",
+      "Bei {Name} gehen Frauen rein und kommen anders wieder raus. Mehr sag ich nicht."
+    ],
+    "gone": [
+      "{Name} hat vielen Frauen fortgeholfen. Da haben ein paar Männer einen Hass auf sie gehabt.",
+      "Beim Waschen hat {Name} alles gehört. Und nichts weitergesagt. Das ist hier selten.",
+      "Die Badestube ist zu. Man weiß jetzt gar nicht, wohin mit seinen Sorgen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

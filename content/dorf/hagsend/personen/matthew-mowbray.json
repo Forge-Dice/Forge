@@ -91,7 +91,8 @@
     {
       "with": "villager:phineas-nettleby",
       "cause": "Phineas hat ihm vor dem ganzen Rat das Tor zur Weide aufgehalten und jedem gezeigt, an welcher Stelle der Alte noch immer um Erlaubnis fragt.",
-      "said": "{Name} hat mir vor dem ganzen Rat das Weidetor aufgehalten. Damit jeder sieht, wo ich alter Mann noch um Erlaubnis frage."
+      "said": "{Name} hat mir vor dem ganzen Rat das Weidetor aufgehalten. Damit jeder sieht, wo ich alter Mann noch um Erlaubnis frage.",
+      "told": "{Gegner} hat ihm vor dem ganzen Rat ein Tor aufgehalten, das gar keins mehr ist, damit alle {Name} auslachen."
     }
   ],
   "protects": [
@@ -171,16 +172,37 @@
       "kind": "place",
       "name": "der hohle Birnbaum am Feldrain",
       "text": "Seine Frau saß bei der Ernte mit dem Essen im Schatten. Ihren Löffel schiebt er noch jeden Mittag in das Loch auf halber Höhe.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Baum ist hohl. Da ist der Löffel von seiner Frau drin, die ist lang tot.",
+        "{Name} geht jeden Mittag zu dem Birnbaum und schiebt den Löffel rein. Zum Essen, sagt er."
+      ]
     },
     {
       "id": "henkel",
       "kind": "object",
       "name": "der blaue Krughenkel",
       "text": "Das letzte Stück vom Krug seines Vaters, das über der Erde geblieben ist. Die Finger passen jetzt so knapp durch wie beim Alten.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das ist der Henkel vom Krug seines Vaters. Der Rest liegt irgendwo im Acker.",
+        "{Name} hält den Henkel beim Trinken in der Hand, auch wenn kein Krug mehr dran ist."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der alte Bauer vom Dornhof. An der Grenze fragt er noch immer, ob er durchdarf. Da ist gar keine mehr.",
+      "{Name} wartet, bis der Rabe krächzt. Vorher geht er nicht über den Rain.",
+      "{Name} legt sonntags für die Armen Kartoffeln auf die Stühle. Und du musst dich dann danebensetzen.",
+      "{Name} war mal der Herr auf dem Dornhof. Jetzt bestimmt seine Schwiegertochter, und er isst im Nebenzimmer."
+    ],
+    "gone": [
+      "{Name} hat an der alten Grenze immer den Hut gezogen. Ich zieh jetzt da auch meinen.",
+      "Der Birnbaum am Rain steht leer. Der Löffel steckt noch drin.",
+      "{Name} war einer von den Alten, die noch gefragt haben. Das gibt’s nicht mehr oft."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

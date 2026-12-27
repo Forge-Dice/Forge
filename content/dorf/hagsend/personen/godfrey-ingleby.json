@@ -91,7 +91,8 @@
     {
       "with": "villager:levi-kibble",
       "cause": "Der Bote verlangt seit Wochen bei jeder Bestellung, dass er den eigenen Namen laut in Richtung Moor bestätigt.",
-      "said": "{Name} verlangt bei jeder Bestellung, dass ich meinen Namen laut Richtung Moor sage. Seit Wochen."
+      "said": "{Name} verlangt bei jeder Bestellung, dass ich meinen Namen laut Richtung Moor sage. Seit Wochen.",
+      "told": "{Gegner} lässt ihn bei jeder Lieferung den eigenen Namen laut Richtung Moor sagen. {Name} hasst das, und jeder weiß, warum."
     }
   ],
   "protects": [
@@ -124,16 +125,37 @@
       "kind": "object",
       "name": "die Laterne mit den grünen Butzenscheiben",
       "text": "Mutter führte damit den Vater nach Hause, wenn er den Weg vergaß. Das mit der Braut hat Godfrey erst nach der Beerdigung beider erfunden.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Mit der grünen Laterne hat seine Mutter früher den Vater heimgeholt, wenn er sich verlaufen hat.",
+        "Die Geschichte mit der Braut hat {Name} erfunden. Die Laterne ist echt."
+      ]
     },
     {
       "id": "weg",
       "kind": "place",
       "name": "die Schleife zwischen den Birken",
       "text": "Auf der Innenseite jeder Birke steht eine Kerbe für einen Antrag, den er selber nie gemacht hat.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der Weg geht zwischen Birken im Kreis. In jede Birke hat {Name} was reingeritzt.",
+        "Jede Kerbe an den Birken ist ein Antrag, den {Name} nie gemacht hat. Hat er mir mal im Suff erzählt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} zeigt Männern im Moor eine Braut, mit der Laterne. Zu sehen kriegt sie nie einer richtig.",
+      "{Name} spielt auf dem Kamm den Hochzeitsmarsch. Dann laufen die Männer weg, und er sammelt die Hüte ein.",
+      "{Name} hängt die Hüte von den Davongelaufenen am Sonntag an den Zaun. Da ist meiner auch dabei.",
+      "{Name} sticht Torf wie alle. Nur abends hat er noch dieses andere Geschäft."
+    ],
+    "gone": [
+      "{Name} hat mit seiner Braut halb Hagsend zum Narren gehalten. Einer hat vielleicht nicht gelacht.",
+      "Er hat Späße gemacht, seit die Eltern tot sind. Vorher war er still.",
+      "Die Hüte hängen noch am Zaun. Keiner traut sich, seinen zu holen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

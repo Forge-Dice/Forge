@@ -70,7 +70,8 @@
     {
       "with": "villager:reuben-dunnage",
       "cause": "Der Wachtmeister hat seine Aussage zu Jonah Crowle nie aufgeschrieben.",
-      "said": "{Name} hat meine Aussage zu Jonah Crowle nie aufgeschrieben. Nie."
+      "said": "{Name} hat meine Aussage zu Jonah Crowle nie aufgeschrieben. Nie.",
+      "told": "{Name} hat nach dem Unglück eine Aussage gemacht, und {Gegner} hat sie nie aufgeschrieben."
     }
   ],
   "protects": [
@@ -147,9 +148,26 @@
       "kind": "object",
       "name": "die Bahnhofsuhr",
       "text": "Steht seit der Unglücksnacht auf 0:14. Er zieht sie trotzdem jeden Morgen auf.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Uhr steht auf vierzehn Minuten nach Mitternacht. Seit dem Unglück.",
+        "{Name} zieht die Uhr jeden Morgen auf, obwohl sie nicht geht. Das ist seine Art zu beten."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Bahnhofswärter. Er redet nur in Uhrzeiten. Wenn du Glück hast, passt eine.",
+      "{Name} deckt im Wartesaal für Leute, die vor zwölf Jahren hätten ankommen sollen. Jeden Abend.",
+      "{Name} hat das Unglück nie verwunden. Seine Uhr steht noch auf derselben Minute.",
+      "Wenn {Name} was sagt, stimmt’s. Du musst bloß im Fahrplan nachschauen, was er meint."
+    ],
+    "gone": [
+      "{Name} hat zwölf Jahre auf einen Zug gewartet, der nicht kommt. Und jetzt ist er selber nicht da.",
+      "Er hat für die Verunglückten den Tisch gedeckt. Wir haben uns alle nicht getraut, was zu sagen.",
+      "Der Bahnhof ohne {Name}, das geht gar nicht. Wer zieht jetzt die Uhr auf?"
+    ]
+  },
   "voiceRules": {
     "address": "",
     "timeStyle": "timetable",

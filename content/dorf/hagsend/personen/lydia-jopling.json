@@ -92,7 +92,8 @@
     {
       "with": "villager:josiah-jopling",
       "cause": "Ausgerechnet Vater ließ beim Tischgebet den Herrn für die Ähnlichkeit ihrer Nasen danken. Der Schreiber saß noch zu Tisch.",
-      "said": "Mein eigener Vater hat beim Tischgebet für unsere ähnlichen Nasen gedankt. Der Schreiber saß noch mit am Tisch."
+      "said": "Mein eigener Vater hat beim Tischgebet für unsere ähnlichen Nasen gedankt. Der Schreiber saß noch mit am Tisch.",
+      "told": "{Gegner} hat beim Tischgebet Gott dafür gedankt, dass {Name} seine Nase hat. Dabei saß der Schreiber vom Notar noch am Tisch."
     }
   ],
   "protects": [
@@ -157,7 +158,11 @@
       "kind": "object",
       "name": "der Hörtrichter aus Perlmutt",
       "text": "Ein Geschenk ihrer schwerhörigen Großtante. Die geplatzte Stelle am Rand ist genau so groß wie das Erbmal.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Hörtrichter ist aus Perlmutt, von der Großtante. Am Rand ist ein Stück raus.",
+        "{Name} steckt den Trichter beim Baden aufs Ohr. Damit das Muttermal nicht nass wird. Ich sag nichts."
+      ]
     },
     {
       "id": "pfau",
@@ -165,9 +170,26 @@
       "name": "Pfau Kanzler",
       "text": "Geht jeder vornehmen Kundin unter lautem Geschrei voraus. Das hat sie sich für ihren ersten Tag auf dem Landgut abgeschaut.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Pfau läuft vor jeder feinen Kundin her und schreit. Das hat {Name} so gewollt.",
+        "Kanzler heißt das Vieh. Gerupft hätten ihn hier schon einige gern."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht die Leute schön, in der Badestube. Ihr Pfau schreit dazu.",
+      "{Name} hat neuerdings ein Muttermal hinterm Ohr. Und einen Notar.",
+      "{Name} verkauft dir einen besseren Spiegel. Da ist hinten ein anderes Gesicht draufgemalt.",
+      "{Name} tut vornehm. Ihr Vater gräbt Beete um, das vergisst sie gern."
+    ],
+    "gone": [
+      "{Name} wollte ganz nach oben. Vielleicht wollte einer nicht, dass sie da ankommt.",
+      "Sie hat uns alle hübsch gemacht. Und jeden Tratsch dabei mitgenommen.",
+      "Der Pfau schreit den ganzen Tag. Der weiß, dass was nicht stimmt."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

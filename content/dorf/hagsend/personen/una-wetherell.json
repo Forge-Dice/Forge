@@ -103,7 +103,8 @@
     {
       "with": "villager:jemima-latchford",
       "cause": "Die Kürschnerin ist im Mantel der Reisenden vor ihren Laden getreten und hat bei jedem der drei Freier nach dem Preis einer Frau gefragt. Zwei haben ihren Hut gleich wieder mitgenommen.",
-      "said": "{Name} ist im Mantel einer Reisenden vor meinen Laden und hat jeden Freier nach dem Preis einer Frau gefragt. Zwei haben ihren Hut gleich wieder mitgenommen."
+      "said": "{Name} ist im Mantel einer Reisenden vor meinen Laden und hat jeden Freier nach dem Preis einer Frau gefragt. Zwei haben ihren Hut gleich wieder mitgenommen.",
+      "told": "{Gegner} hat ihre Freier vor dem Laden gefragt, was so eine Frau eigentlich kostet. Zwei haben {Name} den Hut wieder weggenommen."
     }
   ],
   "protects": [
@@ -177,7 +178,11 @@
       "name": "die Büste im Eckladen",
       "text": "Auf der Rückseite unter den Löckchen hat Vater einen Fleck übersehen. Hier hat Una als Kind jeden neuen Hut mit einer Stecknadel befestigt. Das erste Loch ist noch das schiefste.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "An dem Wachskopf hat {Name} als Kind ihre ersten Hüte probiert. Hinten sind noch die Nadellöcher.",
+        "Das ist ihre Mutter aus Wachs. {Name} hat ihr hinten den Hut festgesteckt, damit er nicht rutscht."
+      ]
     },
     {
       "id": "fenster",
@@ -185,9 +190,26 @@
       "name": "das Fenster der Hutstube",
       "text": "Von hier sieht man die Postkutsche zweimal, einmal am Markt und einmal an der Biegung nach der Brücke. Sie hat Mutter nur beim zweiten Mal winken sehen.",
       "strength": 4,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Vom Hutfenster siehst du die Kutsche zweimal. {Name} hat da ihre Mutter das letzte Mal gesehen.",
+        "Wenn die Post kommt, steht {Name} oben am Fenster. Beide Male."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat drei Freier und eine halbe Zwiebel unterm Schleier. Jeder kriegt seine Träne.",
+      "{Name} macht Hüte. Liegen zwei Kohlköpfe zugedeckt im Korb, treffen sich da zwei, die das nicht sollten.",
+      "{Name} will gar nicht heiraten. Ihr Vater will verkaufen.",
+      "Bei {Name} merkst du am Hut, wer wen mag."
+    ],
+    "gone": [
+      "{Name} sollte drei Männer heiraten. Dreimal Ja hat ihr Vater versprochen, und sie hat keinmal wollen.",
+      "Die Zwiebel liegt noch auf dem Tisch. Heut hab ich keine gebraucht.",
+      "Sie hat aus dem Fenster immer der Postkutsche nachgeschaut. Wegen der Mutter."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [
