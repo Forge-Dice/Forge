@@ -781,7 +781,9 @@ function culpritEvening(s: InvestigationState, effects: string[]): void {
     s.moves.push({ t: s.t, text: `${v.name} bietet dir ${s.bribe} Schilling.` });
   }
   // Spur vernichten: eine noch nicht gefundene, die auf ihn zeigt. Sonst einem Feind eine unterschieben.
-  const target = allTraces(s).find((t) => t.source.kind === "crime" && t.place !== "totennacht" && !s.found.has(t.id) && !s.destroyed.has(t.id) && (t.decaysAt === null || t.decaysAt > s.t) && t.pointsTo.includes(lead));
+  // Nie die letzte ihrer Kette: Sonst passt der Rest auf mehrere gleich gut, und der Fall ist nicht mehr zu lösen.
+  const lies = (t: Trace) => !s.destroyed.has(t.id) && (t.decaysAt === null || t.decaysAt > s.t);
+  const target = allTraces(s).find((t) => t.source.kind === "crime" && t.place !== "totennacht" && !s.found.has(t.id) && lies(t) && t.pointsTo.includes(lead) && allTraces(s).some((o) => o !== t && o.chain === t.chain && o.place !== "totennacht" && (s.found.has(o.id) || lies(o))));
   const enemy = s.cast.participants.map((p) => person(s, p.id)).find((x) => x.id !== lead && closeness(v, x) <= -3 && !s.dead.has(x.id) && !isCulprit(s, x.id));
   if (target !== undefined && (enemy === undefined || s.rng() < 0.6)) {
     s.destroyed.add(target.id);

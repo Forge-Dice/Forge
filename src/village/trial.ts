@@ -65,6 +65,9 @@ export function courtInfo(s: InvestigationState, court: Court, accusedId: string
 /** How many people take revenge for one verdict: those closest to the convicted, and after a right verdict only one of them. */
 const AVENGERS = { right: 1, wrong: 3 };
 
+/** How many traces that do not fit the accused the defence can hold against the case. */
+const DEFENCE = 2;
+
 const HIGH = 9;
 const MEDIUM = 4;
 
@@ -85,6 +88,7 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
   const byId = new Map(s.village.villagers.map((v) => [v.id as string, v]));
   const exhibits: Exhibit[] = [];
   const materialOnly = court === "kreisrichter";
+  const defence: Exhibit[] = [];
   // Beweise: jede gedeutete Spur, die den Angeklagten nennt; selbsterklärende, die auf ihn passen.
   for (const [id, r] of s.readings) {
     const t = [...s.evidence.traces, ...s.forged].find((x) => x.id === id)!;
@@ -96,7 +100,7 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
     const naming = r.reader === "" ? (t.pointsTo.includes(accusedId) ? t.pointsTo : undefined) : [r, ...(s.secondOpinions.get(id) ?? [])].find((x) => x.names.includes(accusedId))?.names;
     if (naming === undefined) {
       // Die Verteidigung hält jede gefundene Spur dagegen, die nicht auf den Angeklagten passt.
-      if (t.kind === "physical" || t.kind === "body" || t.kind === "document") exhibits.push({ what: `Dagegen: ${t.text}`, weight: -Math.ceil(t.weight / 2), counted: true });
+      if (t.kind === "physical" || t.kind === "body" || t.kind === "document") defence.push({ what: `Dagegen: ${t.text}`, weight: -Math.ceil(t.weight / 2), counted: true });
       continue;
     }
     const gossip = t.kind === "statement";
@@ -104,6 +108,8 @@ function exhibitsFor(s: InvestigationState, accused: Villager, court: Court): Ex
     // Je weniger Leute eine Spur nennt, desto mehr wiegt sie gegen jeden davon.
     exhibits.push({ what: t.text, weight: Math.max(1, Math.round((t.weight * 3) / Math.max(1, naming.length))), counted });
   }
+  // Nur die stärksten davon: Sonst stünde vor Gericht schlechter da, wer gründlicher gesucht hat.
+  exhibits.push(...defence.sort((a, b) => a.weight - b.weight).slice(0, DEFENCE));
   for (const l of s.verhoer.leverage.filter((x) => x.against === accusedId)) {
     // Zwei Stunden vor der Tat draußen gesehen: gelogen, aber keine Gelegenheit.
     const off = l.night !== undefined && offHour(s.verhoer.night, l.night.t);

@@ -1,6 +1,6 @@
 import { clockText, moonOn, phaseOf, PHASE_DE } from "../village/clock.ts";
 import { KIND_DE, type Trace } from "../village/evidence.ts";
-import { MOOR_NOTE, moorOffers, waterOffers, accuseView, kindOf, ASK_LABEL, foundTraces, LEVERAGE_DE, nightRows, openOffers, payLabel, personView, sectNameOf, sectView, sellOffers, TALK_STATE_DE, talkLines, talkOffers, TOO_YOUNG, tooYoung, traceView, type Offer } from "../village/angebot.ts";
+import { MOOR_NOTE, moorOffers, waterOffers, accuseView, kindOf, ASK_LABEL, fitLines, foundTraces, looksOf, LEVERAGE_DE, nightRows, openOffers, payLabel, personView, sectNameOf, sectView, sellOffers, TALK_STATE_DE, talkLines, talkOffers, TOO_YOUNG, tooYoung, traceView, type Offer } from "../village/angebot.ts";
 import { REPLY_DE } from "../village/interrogation.ts";
 import { investigatorLines } from "../village/ermittler.ts";
 import { allTraces, carryOut, DIGEST_AT, exhausted, formulasHere, placeOpen, power, searchedOut, searchMinutes, type Action, type InvestigationState } from "../village/investigation.ts";
@@ -281,13 +281,17 @@ ${s.ended !== null ? "" : `<div class="acts">${btn({ kind: "scout" }, "Im Dorf h
     );
     return lines.length === 0 ? "" : `<ol class="talk">${lines.join("")}</ol>`;
   };
+  const fits = (id: string) => {
+    const lines = fitLines(s, id);
+    return lines.length === 0 ? "" : `<details><summary class="muted">Spuren, die auf ${escape(name(id))} passen (${lines.length})</summary><ul>${lines.map((l) => `<li>${escape(l.text)}${l.note === "" ? "" : ` <span class="muted">(${escape(l.note)})</span>`}</li>`).join("")}</ul></details>`;
+  };
   const people = [...s.known]
     .sort((x, y) => (x === s.talkingTo ? -1 : y === s.talkingTo ? 1 : 0))
     .map((id) => {
       const { person: v, dead, closed, talking, state: st, status } = personView(s, id);
       const chip = talking ? ' <span class="badge">im Gespräch</span>' : ` <span class="chip ${st}">${escape(dead ? status : TALK_STATE_DE[st])}</span>`;
       const headLine = `${MARK_BUTTONS}<h3>${escape(v.name)}${chip}</h3>
-<p class="meta">${escape(v.trade)} · ${kindOf(v)}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)} · ${escape(status)}</p>`;
+<p class="meta">${escape(v.trade)} · ${kindOf(v)}, ${v.age} · ${escape(faction(v.faction))} · wohnt: ${escape(v.home)} · ${escape(looksOf(v))} · ${escape(status)}</p>${fits(id)}`;
       const cls = `card person ${st}${closed ? " closed" : ""}${talking ? " talking" : ""}`;
       const anchor = `p-${id.replace("villager:", "")}`;
       if (!talking) {
