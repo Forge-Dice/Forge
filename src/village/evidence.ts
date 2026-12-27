@@ -362,6 +362,16 @@ function costOf(t: Pick<Trace, "place" | "readBy">): number {
   return p.minutes + wait + (t.readBy.length > 0 ? 60 : 0);
 }
 
+/** What one can tell about a person by looking at them or at their card in the notebook. */
+const OPEN_FEATURE = /^(sex|age|faction|home|wealth|has:pet)/;
+/** People who know the whole village: they can say whom talk about a hidden side (Diebeshand, Erpressung, Streit …) fits. */
+const KNOWERS = /^Wirtin|Schankköchin|Wachtmeister|Hebamme$|^Krämer$|^Barbier$|Briefträgerin|Marktaufseher|Gemeindediener|Milchfrau|Nachtwächter|Postmeister|Vermieterin|Geiger/;
+/**
+ * Who can read a trace. One that speaks for itself must point at something everyone can see: „jemand, der sich mit
+ * Schlössern auskennt“ named nobody, and the player had no way to find out who that is.
+ */
+const askable = (feature: string, readers: Variant["readers"]): Variant["readers"] => readers ?? (OPEN_FEATURE.test(feature) ? null : feature.startsWith("touch:") ? "contact" : KNOWERS);
+
 /** Höchstens so viele Leute bietet eine Spur zum Deuten an. Mehr wirkt beliebig: vom Fach sind im Dorf nur wenige. */
 export const MAX_READERS = 3;
 
@@ -563,7 +573,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
     laid.add(v);
     const decay = v.decays !== undefined ? DECAY[v.decays] : null;
     // Lesen kann jeder Kundige außer den Opfern und, bei Täterspuren, den Tätern selbst nicht ausgeschlossen: Täter lügen beim Lesen.
-    const readBy = readersOf(village, v.readers, victimSet, (cast.seed ^ 0x2ead) + traces.length * 7919);
+    const readBy = readersOf(village, askable(f.id, v.readers), victimSet, (cast.seed ^ 0x2ead) + traces.length * 7919);
     if (v.readers !== null && readBy.length === 0) {
       // Niemand im Dorf kann es deuten: dann spricht die Spur für sich.
     }
@@ -589,6 +599,11 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
 
   // Kette A darf billig sein, ab Kette B nur Varianten abseits des Tatorts oder mit Deuter: sonst ist der Fall nach drei Spuren gelöst.
   const chainIds = ["A", "B", "C"];
+  // Der Kreisrichter liest nur Sachspuren und Schriftstücke. Führten zu einem Bahner nur Gerede und Gespenster, käme er nie vor Gericht durch.
+  const solid = (xs: readonly Variant[]): readonly Variant[] => {
+    const hard = get(lead).faction === "faction:bahnleute" ? xs.filter((v) => v.kind !== "statement" && v.kind !== "supernatural") : [];
+    return hard.length > 0 ? hard : xs;
+  };
   chosen.forEach((f, i) => {
     const vs = f.variants.filter((v) => hasBody || !v.needsBody);
     const fast = vs.filter((v) => v.decays !== undefined);
@@ -596,17 +611,17 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
     const pick = <T,>(xs: readonly T[]) => xs[Math.floor(rng() * xs.length)];
     const picked: Variant[] = [];
     if (i === 0) {
-      const a = pick(fast) ?? pick(vs);
+      const a = pick(solid(fast)) ?? pick(vs);
       if (a !== undefined) picked.push(a);
-      const s = pick(stay.filter((v) => !picked.includes(v)));
+      const s = pick(solid(stay.filter((v) => !picked.includes(v))));
       if (s !== undefined) picked.push(s);
     } else {
       // Späte Ketten liegen abseits: Wege, Bücher, Nachlass, Taverne. Am Tatort wäre der Fall nach drei Spuren gelöst.
       const far = vs.filter((v) => v.place !== "tatort" && v.place !== "leiche");
       const pool = far.length > 0 ? far : vs;
-      const b = pick(pool.filter((v) => v.decays === undefined)) ?? pick(pool);
+      const b = pick(solid(pool.filter((v) => v.decays === undefined))) ?? pick(pool);
       if (b !== undefined) picked.push(b);
-      const c = pick(pool.filter((v) => !picked.includes(v)));
+      const c = pick(solid(pool.filter((v) => !picked.includes(v))));
       if (c !== undefined) picked.push(c);
     }
     for (const v of picked) add(f, v, { kind: "crime" }, chainIds[i]!, fits(f));
@@ -654,7 +669,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
       weight: 3,
       decaysAt: at(2, 6),
       decayText: "Die Totennacht ist vorbei.",
-      readBy: [],
+      readBy: readersOf(village, askable(f.id, null), victimSet, (cast.seed ^ 0x2ead) + traces.length * 7919),
       forgeable: false,
     });
   }
@@ -673,7 +688,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
 
   // Tatzeit: die Meldung sagt, wann es passiert ist; viele Spuren verraten, wann sie entstanden sind.
   // Nebenspuren stammen meist aus einer anderen Stunde der Nacht: so lassen sie sich aussortieren.
-  const timed = timeTraces(traces, cast.seed);
+  const timed = timeTraces(traces, cast.seed, lead);
   traces.splice(0, traces.length, ...timed.traces);
   report = { ...report, text: `${report.text} ${tatzeitText(timed.hour)}`, hour: timed.hour };
 
@@ -691,6 +706,9 @@ export function tatzeitText(from: number): string {
   return `Passiert sein muss es in der Nacht, zwischen ${hourText(from)} und ${hourText((from + 2) % 24)}.`;
 }
 
+/** Up to here a side trace falls into the hour of the crime by chance or does not tell its hour (the first fifth). */
+const BLUR = 0.6;
+
 /** The time phrase a reading ends with. */
 function timePhrase(t: Trace, h: number): string {
   if (t.kind === "statement") return ` Das soll gegen ${hourText(h)} gewesen sein.`;
@@ -701,8 +719,10 @@ function timePhrase(t: Trace, h: number): string {
 /**
  * Gives the traces their hour: crime traces fall into the crime's window (some say nothing), most
  * side traces into another hour of the night, a few by chance into the same. Own random stream.
+ * With `lead` (the culprit) no innocent may end up with traces of the crime's hour that weigh as much as his:
+ * then a side trace moves to another hour, so that somebody who sorts by the clock is not led astray.
  */
-export function timeTraces(traces: readonly Trace[], seed: number): { hour: number; traces: Trace[] } {
+export function timeTraces(traces: readonly Trace[], seed: number, lead?: string): { hour: number; traces: Trace[] } {
   const rng = prng(seed ^ 0x70d);
   rng();
   const from = crimeHour(seed);
@@ -712,9 +732,21 @@ export function timeTraces(traces: readonly Trace[], seed: number): { hour: numb
   const out = traces.map((t) => {
     if (t.place === "totennacht") return { ...t, hour: null };
     const r = rng();
-    const hour = t.source.kind === "crime" ? (r < 0.25 ? null : pick(inside)) : r < 0.2 ? null : r < 0.4 ? pick(inside) : pick(outside);
+    const hour = t.source.kind === "crime" ? (r < 0.25 ? null : pick(inside)) : r < 0.2 ? null : r < BLUR ? pick(inside) : pick(outside);
     return hour === null ? { ...t, hour } : { ...t, hour, reading: `${t.reading}${timePhrase(t, hour)}` };
   });
+  if (lead !== undefined) {
+    const counts = (t: Trace) => t.hour == null || inWindow(from, t.hour);
+    const load = (id: string) => out.filter((t) => counts(t) && t.pointsTo.includes(id)).reduce((a, t) => a + t.weight / Math.sqrt(t.pointsTo.length), 0);
+    for (const id of new Set(out.flatMap((t) => t.pointsTo))) {
+      while (id !== lead && load(id) >= load(lead)) {
+        const i = out.findIndex((t) => t.source.kind === "secret" && counts(t) && t.pointsTo.includes(id) && !t.pointsTo.includes(lead));
+        if (i < 0) break;
+        const hour = pick(outside);
+        out[i] = { ...traces[i]!, hour, reading: `${traces[i]!.reading}${timePhrase(traces[i]!, hour)}` };
+      }
+    }
+  }
   return { hour: from, traces: out };
 }
 

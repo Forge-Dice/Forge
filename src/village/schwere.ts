@@ -17,7 +17,7 @@ export function schwereOf(e: CaseEvidence): { grade: Schwere; points: number; wh
   if (n >= 8) why.push({ label: `${n} Beteiligte`, points: n >= 10 ? 2 : 1 });
   const crime = e.traces.filter((t) => t.source.kind === "crime" && t.place !== "totennacht");
   const readers = crime.filter((t) => t.readBy.length > 0).length;
-  if (readers >= 2) why.push({ label: `${readers} Täterspuren brauchen einen Deuter`, points: readers >= 3 ? 2 : 1 });
+  if (readers >= 3) why.push({ label: `${readers} Täterspuren brauchen einen Deuter`, points: readers >= 4 ? 2 : 1 });
   const from = e.report.hour;
   const blurred = e.traces.filter((t) => t.source.kind === "secret" && (from === undefined || t.hour === undefined || t.hour === null || inWindow(from, t.hour))).length;
   if (blurred >= 2) why.push({ label: `${blurred} falsche Fährten zur Tatzeit`, points: 1 });
