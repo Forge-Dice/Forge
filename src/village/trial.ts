@@ -54,6 +54,8 @@ function presiding(s: InvestigationState, trade: string, accusedId: string): Vil
 
 export const weigher = (s: InvestigationState, accusedId: string) => presiding(s, "Müller", accusedId);
 
+const owes = (v: Villager, to: Villager): boolean => v.bonds.some((b) => b.to === to.id && b.kind === "owes");
+
 /** Name and rules of a court as they stand in this case. */
 export function courtInfo(s: InvestigationState, court: Court, accusedId: string): { readonly name: string; readonly counts: string } {
   if (court === "kirche" && presiding(s, "Pfarrer", accusedId) === undefined) return { ...COURT_DE.kirche, name: "Dorfversammlung in der Kirche, diesmal ohne den Pfarrer am Pult" };
@@ -138,10 +140,13 @@ function weigh(s: InvestigationState, accusedId: string, exhibits: readonly Exhi
 export function caseAgainst(s: InvestigationState, accusedId: string, church: boolean): { readonly level: Verdict["level"]; readonly text: string } {
   const accused = s.village.villagers.find((v) => v.id === accusedId)!;
   const w = weigh(s, accusedId, exhibitsFor(s, accused, church ? "kirche" : courtOf(accused)));
-  if (w.level === "high") return { level: w.level, text: "Deine Beweise: stark." };
+  // Wer Crowle etwas schuldet, weiß im Dorf jeder. Ohne die Warnung hieß es „stark“, und dann kam der Freispruch.
+  const crowle = !church && courtOf(accused) === "waage" ? weigher(s, accusedId) : undefined;
+  const spared = crowle === undefined ? "" : owes(accused, crowle) ? ` Aber ${accused.name} ist ${crowle.name} etwas schuldig, und die Waage schont seine Schuldner.` : w.level === "medium" && closeness(crowle, accused) > 0 ? ` Aber ${crowle.name} hält zu ${accused.name}. Das kippt die Waage, solange deine Beweise nicht stark sind.` : "";
+  if (w.level === "high") return { level: w.level, text: `Deine Beweise: stark.${spared}` };
   if (w.level === "medium" && !church && courtOf(accused) === "kreisrichter") return { level: w.level, text: "Deine Beweise: genug für den Kreisrichter." };
   const fehlt = [w.weight >= HIGH ? "" : "Spuren, die auf wenige Leute passen", w.opportunity ? "" : "ein geplatztes Alibi oder ein Geständnis"].filter((x) => x !== "").join(" und ");
-  return { level: w.level, text: `Deine Beweise: ${w.level === "medium" ? "brauchbar, aber nicht sicher" : "dünn"}. Es ${w.weight < HIGH ? "fehlen" : "fehlt"} noch ${fehlt}.` };
+  return { level: w.level, text: `Deine Beweise: ${w.level === "medium" ? "brauchbar, aber nicht sicher" : "dünn"}. Es ${w.weight < HIGH ? "fehlen" : "fehlt"} noch ${fehlt}.${spared}` };
 }
 
 export function hold(s: InvestigationState, accusedId: string, church: boolean): Verdict {
@@ -186,11 +191,11 @@ export function hold(s: InvestigationState, accusedId: string, church: boolean):
     // Käuflich: wer Crowle etwas schuldet, wird geschont, wer ihm im Weg steht, nicht.
     const crowle = weigher(s, accusedId);
     const tie = crowle === undefined ? 0 : closeness(crowle, accused);
-    const owes = accused.bonds.some((b) => b.to === crowle?.id && b.kind === "owes");
-    if (crowle !== undefined) story.push(`${crowle.name} legt die Beweise auf die eine Schale, ${owes ? "einen Schuldschein" : "nichts"} auf die andere.`);
+    const debtor = crowle !== undefined && owes(accused, crowle);
+    if (crowle !== undefined) story.push(`${crowle.name} legt die Beweise auf die eine Schale, ${debtor ? "einen Schuldschein" : "nichts"} auf die andere.`);
     else story.push("Die Müllerknechte legen die Beweise auf die eine Schale. Auf die andere legt keiner etwas.");
-    convicted = level === "high" ? !owes : level === "medium" ? tie <= 0 && !owes : tie <= -3;
-    if (owes && level === "high") story.push("Die Schale mit dem Schuldschein wiegt schwerer. Wer Crowle schuldet, gehört Crowle.");
+    convicted = level === "high" ? !debtor : level === "medium" ? tie <= 0 && !debtor : tie <= -3;
+    if (debtor && level === "high") story.push("Die Schale mit dem Schuldschein wiegt schwerer. Wer Crowle schuldet, gehört Crowle.");
   } else if (court === "moor") {
     story.push(`Nachts geht ${accused.name} über den Bohlenweg.`);
     if (level === "high") convicted = true;

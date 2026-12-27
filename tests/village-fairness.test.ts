@@ -5,6 +5,7 @@ import { inWindow } from "../src/village/evidence.ts";
 import { startInvestigation, step } from "../src/village/investigation.ts";
 import { confirmOf, contradicts, nightOf, offHour, sawOf } from "../src/village/nacht.ts";
 import { generateRun, type RunCase } from "../src/village/run.ts";
+import { caseAgainst, courtOf, hold, weigher } from "../src/village/trial.ts";
 import { defaultBank } from "../src/village/voice/bank-files.ts";
 
 // Fairness (Seb 2026-12-27): Ein aufmerksamer Spieler kann jeden Fall lösen, ohne dass ein einzelner Hinweis reicht.
@@ -12,6 +13,7 @@ const bank = defaultBank();
 const village = hagsend();
 const cases: RunCase[] = Array.from({ length: 24 }, (_, i) => [...generateRun(village, i + 900, { bank }).cases]).flat();
 const leadOf = (c: RunCase) => c.cast.participants.find((p) => p.culpritRole === "direct_actor")!.id as string;
+const person = (c: RunCase, id: string) => c.before.villagers.find((v) => v.id === id)!;
 const culprits = (c: RunCase) => new Set(c.cast.participants.filter((p) => p.role === "culprit").map((p) => p.id as string));
 
 describe("Tatnacht", () => {
@@ -94,5 +96,22 @@ describe("Notizbuch", () => {
   it("zeigt, was man jemandem ansieht", () => {
     const v = village.villagers.find((x) => x.heartpieces.some((h) => h.kind === "animal"))!;
     expect(looksOf(v)).toMatch(/gekleidet · hängt an einem Tier/);
+  });
+});
+
+describe("Gericht", () => {
+  it("warnt vor der Anklage, wenn die Waage den Angeklagten schonen wird", () => {
+    let warned = 0;
+    for (const c of cases) {
+      const s = startInvestigation(c.before, c.cast, bank);
+      const who = person(c, leadOf(c));
+      if (courtOf(who) !== "waage" || weigher(s, who.id) === undefined) continue;
+      s.verhoer.confessed.add(who.id);
+      const text = caseAgainst(s, who.id, false).text;
+      const spared = /schont seine Schuldner/.test(text);
+      expect(hold(s, who.id, false).convicted).toBe(!spared);
+      if (spared) warned++;
+    }
+    expect(warned).toBeGreaterThan(0);
   });
 });

@@ -706,6 +706,9 @@ export function tatzeitText(from: number): string {
   return `Passiert sein muss es in der Nacht, zwischen ${hourText(from)} und ${hourText((from + 2) % 24)}.`;
 }
 
+/** Up to here a side trace falls into the hour of the crime by chance or does not tell its hour (the first fifth). */
+const BLUR = 0.6;
+
 /** The time phrase a reading ends with. */
 function timePhrase(t: Trace, h: number): string {
   if (t.kind === "statement") return ` Das soll gegen ${hourText(h)} gewesen sein.`;
@@ -729,7 +732,7 @@ export function timeTraces(traces: readonly Trace[], seed: number, lead?: string
   const out = traces.map((t) => {
     if (t.place === "totennacht") return { ...t, hour: null };
     const r = rng();
-    const hour = t.source.kind === "crime" ? (r < 0.25 ? null : pick(inside)) : r < 0.2 ? null : r < 0.4 ? pick(inside) : pick(outside);
+    const hour = t.source.kind === "crime" ? (r < 0.25 ? null : pick(inside)) : r < 0.2 ? null : r < BLUR ? pick(inside) : pick(outside);
     return hour === null ? { ...t, hour } : { ...t, hour, reading: `${t.reading}${timePhrase(t, hour)}` };
   });
   if (lead !== undefined) {
