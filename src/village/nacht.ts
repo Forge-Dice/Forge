@@ -27,6 +27,9 @@ const SPOT_WEIGHT: Readonly<Record<(typeof SPOTS)[number], number>> = { "in der 
 /** What the culprit did: he was at the crime, whatever he says. */
 export const AT_CRIME = "bei der Tat";
 
+/** Where someone was who guards an own secret and went about it alone: nobody saw them, so nobody clears them. */
+export const ON_OWN = "allein unterwegs";
+
 export type Stay = {
   /** Where the person really was. */
   readonly real: string;
@@ -57,6 +60,8 @@ export type Night = {
 
 /** How often someone who only guards an own secret lies about the night. */
 const SECRET_LIE = 0.5;
+/** How often an innocent liar was out alone. */
+const ALONE = 0.2;
 /** How often an honest person was at home. */
 const AT_HOME = 0.4;
 /** How often someone at home saw light in the house of another who says he was at home: when he was, and when he was not. */
@@ -90,6 +95,8 @@ function buildNight(village: VillageState, cast: Cast): Night {
   const lead = cast.participants.find((p) => p.role === "culprit" && p.culpritRole === "direct_actor")?.id ?? culprits[0];
   const child = (id: string) => get(id).age < 14;
 
+  const alone = prng(cast.seed ^ 0x1a7e);
+
   // Wer über die Nacht lügt.
   const liars = people.filter((p) => p.role !== "victim" && !culprits.includes(p.id) && (p.lie?.motive === "cover" || (p.lie?.motive === "own_secret" && rng() < SECRET_LIE))).map((p) => p.id as string);
   const honest = people.filter((p) => !culprits.includes(p.id) && !liars.includes(p.id)).map((p) => p.id as string);
@@ -122,7 +129,12 @@ function buildNight(village: VillageState, cast: Cast): Night {
   const manned = (skip = "") => spots.filter((x) => x !== skip && honest.some((id) => real.get(id) === x));
 
   // Unschuldige Lügner waren meist irgendwo, wo man sie gesehen hat, nur nicht dort, wo sie sagen.
+  // Manche waren allein in eigener Sache unterwegs. Sie kann keiner entlasten, und dann entscheiden die Spuren.
   for (const id of liars) {
+    if (alone() < ALONE) {
+      real.set(id, ON_OWN);
+      continue;
+    }
     const at = manned();
     real.set(id, at.length > 0 && rng() < 0.65 ? pick(at) : pick(spots));
   }
@@ -183,8 +195,15 @@ function buildNight(village: VillageState, cast: Cast): Night {
   const met = new Map<string, Meeting[]>();
   const meet = (by: string, m: Meeting) => met.set(by, [...(met.get(by) ?? []), m]);
   const inside = () => (hour + (rng() < 0.5 ? 0 : 1)) % 24;
+  // Wer dort saß, wo der andere gewesen sein will, sagt „der war nicht hier“: Das wiegt mehr als eine Begegnung draußen.
+  const missed = (w: string, of: string) => real.get(w) !== HOME && real.get(w) === stays.get(of)!.claim && real.get(of) !== real.get(w);
   // Wer mit ihm am selben Ort war, erzählt nicht auch noch, er sei ihm draußen begegnet.
-  const neutral = (of: string) => honest.filter((w) => w !== of && closeness(get(w), get(of)) < 3 && (met.get(w) ?? []).length === 0 && (real.get(w) === HOME || real.get(w) !== real.get(of)));
+  const neutral = (of: string) => honest.filter((w) => w !== of && closeness(get(w), get(of)) < 3 && (met.get(w) ?? []).length === 0 && (real.get(w) === HOME || real.get(w) !== real.get(of)) && !missed(w, of));
+  /** Whether an honest person can say that this one lies about the hour of the crime. */
+  const caught = (id: string): boolean => {
+    const claim = stays.get(id)!.claim;
+    return honest.some((w) => w !== id && (claim === `with:${w}` || (real.get(w) !== HOME && (real.get(w) === claim || real.get(w) === real.get(id))) || (met.get(w) ?? []).some((m) => m.who === id && (m.hour - hour + 24) % 24 < 2 && !spots.includes(claim))));
+  };
   for (const id of culprits) {
     const w = neutral(id);
     const s = stays.get(id)!;
@@ -196,6 +215,14 @@ function buildNight(village: VillageState, cast: Cast): Night {
     const w = neutral(id);
     // Auch wer nur ein Geheimnis hütet, lief draußen herum. Sonst wäre jede Begegnung der Täter.
     if (w.length > 0 && rng() < (spots.includes(s.claim) ? MET.innocent.spot : MET.innocent.home)) meet(pick(w), { who: id, hour: rng() < 0.6 ? inside() : (hour + 22) % 24, invented: false });
+  }
+  // Jede Lüge über die Nacht kann jemand widerlegen, die des Täters wie die der anderen: Sonst hilft gegen sie nur ein Geständnis.
+  for (const id of lead === undefined ? liars : [lead, ...liars]) {
+    if (caught(id)) continue;
+    const w = neutral(id);
+    const any = honest.filter((x) => x !== id && (real.get(x) === HOME || real.get(x) !== real.get(id)));
+    const by = w.length > 0 ? pick(w) : any.length > 0 ? pick(any) : undefined;
+    if (by !== undefined) meet(by, { who: id, hour: inside(), invented: false });
   }
   // Auch wer die Wahrheit sagt, wird gesehen: auf dem Weg dorthin.
   for (const id of honest.filter((x) => spots.includes(real.get(x)!))) {

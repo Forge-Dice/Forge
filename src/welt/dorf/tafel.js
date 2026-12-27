@@ -1,7 +1,7 @@
 // Die Tafel der Weltkarte: Gespräche, Suchorte, Markt, Notizbuch und Urteil als HTML über der Karte. Was gerade
 // möglich ist, sagt src/village/angebot.ts (dasselbe Angebot wie im Fall-Tester); jeder Knopf trägt die Handlung als
 // Kürzel des Spielstands (encodeInvestigation) und gibt sie an `welt.tu` weiter. Keine Fall-Logik hier.
-import { MOOR_NOTE, moorOffers, waterOffers, accuseView, kindOf, foundTraces, LEVERAGE_DE, nightRows, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, TOO_YOUNG, tooYoung, traceView } from '../../village/angebot.ts';
+import { MOOR_NOTE, moorOffers, waterOffers, accuseView, kindOf, fitLines, foundTraces, looksOf, LEVERAGE_DE, nightRows, openOffers, personView, sectNameOf, sectView, secondOffers, sellOffers, showOffers, TALK_STATE_DE, talkLines, talkOffers, TOO_YOUNG, tooYoung, traceView } from '../../village/angebot.ts';
 import { clockText, moonOn, phaseOf } from '../../village/clock.ts';
 import { KIND_DE } from '../../village/evidence.ts';
 import { signsOfRun } from '../../village/finale.ts';
@@ -131,7 +131,7 @@ export class Tafel {
   person(id) {
     const { s } = this.welt.sitzung();
     const v = s.village.villagers.find((x) => x.id === id);
-    const kopf = `<h2>${esc(v.name)}</h2><p class="klein">${esc(v.trade)} · ${esc(LAGER(s, v.faction))} · ${v.age} Jahre · wohnt: ${esc(v.home)}</p>`;
+    const kopf = `<h2>${esc(v.name)}</h2><p class="klein">${esc(v.trade)} · ${esc(LAGER(s, v.faction))} · ${v.age} Jahre · wohnt: ${esc(v.home)} · ${esc(looksOf(v))}</p>`;
     const bote = v.trade === 'Wachtmeister' ? `<p class="fall">${esc(s.evidence.report.text)}</p><div class="knoepfe"><button type="button" data-seite='{"art":"buch"}'>Notizbuch aufschlagen</button></div>` : '';
     const verlauf = this.verlauf(s, id);
     const kundig = [...secondOffers(s, id)];
@@ -322,10 +322,16 @@ export class Tafel {
       const p = personView(s, id);
       const da = !p.dead;
       return `<section class="mensch ${p.state}"><div class="marken">${knopf(id, 'ja', '✓', 'passt')}${knopf(id, 'nein', '✗', 'passt nicht')}${knopf(id, 'frage', '?', 'unklar')}</div><b>${esc(p.person.name)}</b> <span class="chip ${p.state}">${esc(p.dead ? p.status : TALK_STATE_DE[p.state])}</span>
-        <p class="klein">${esc(p.person.trade)} · ${kindOf(p.person)}, ${p.person.age} · ${esc(LAGER(s, p.person.faction))} · wohnt: ${esc(p.person.home)}${p.dead ? '' : ` · ${esc(p.status)}`}</p>
+        <p class="klein">${esc(p.person.trade)} · ${kindOf(p.person)}, ${p.person.age} · ${esc(LAGER(s, p.person.faction))} · wohnt: ${esc(p.person.home)} · ${esc(looksOf(p.person))}${p.dead ? '' : ` · ${esc(p.status)}`}</p>
         ${da ? `<div class="kundig"><span class="klein">Gerade: ${esc(this.welt.wo(id))}</span>${wegweiser(`person:${id}`)}</div>` : ''}
-        ${klapp(`Gespräch mit ${esc(p.person.name)}`, this.verlauf(s, id))}${da ? this.sekte(s, id) + this.anklage(s, id) : ''}</section>`;
+        ${this.passend(s, id)}${klapp(`Gespräch mit ${esc(p.person.name)}`, this.verlauf(s, id))}${da ? this.sekte(s, id) + this.anklage(s, id) : ''}</section>`;
     }).join('')}`;
+  }
+
+  /** Welche gefundenen Spuren auf diese Person passen. Gezählt und gewertet wird nichts. */
+  passend(s, id) {
+    const zeilen = fitLines(s, id);
+    return zeilen.length ? klapp(`Spuren, die auf ${esc(personView(s, id).person.name)} passen (${zeilen.length})`, `<ul class="klein">${zeilen.map((l) => `<li>${esc(l.text)}${l.note ? ` (${esc(l.note)})` : ''}</li>`).join('')}</ul>`) : '';
   }
 
   blattSpuren(s) {

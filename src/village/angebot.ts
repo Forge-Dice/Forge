@@ -1,6 +1,6 @@
 import { CHECK_DE, CHECK_WHAT, CHECKS } from "./checks.ts";
 import { investigatorLines, OPEN_TONES } from "./ermittler.ts";
-import type { Trace } from "./evidence.ts";
+import { inWindow, type Trace } from "./evidence.ts";
 import { aboutTargets, canFarewell, canReply, QUESTIONS, nightBoard, remarkOptions, REPLIES, REPLY_DE, witnessTargets } from "./interrogation.ts";
 import { allTraces, callClosed, explainedBy, hourClosed, ofAge, power, priceFor, type Action, type Entry, type InvestigationState, type Reading } from "./investigation.ts";
 import { callable, HOUR_PRICE, MOOR_WATER } from "./moor.ts";
@@ -76,6 +76,29 @@ export function personView(s: InvestigationState, id: string): PersonView {
           ? "redet nicht mehr"
           : `Geduld ${s.verhoer.patience.get(id) ?? 0}/${s.verhoer.maxPatience.get(id) ?? 1}`;
   return { person, dead, closed, talking: s.talkingTo === id && s.ended === null, state: closed ? "st-done" : greeted(s, id) ? "st-open" : "st-new", status };
+}
+
+/** What anyone sees who meets this person: clothes, and the animal that goes with them. */
+export function looksOf(v: Villager): string {
+  const animal = v.heartpieces.find((h) => h.kind === "animal");
+  return `${{ poor: "ärmlich", modest: "ordentlich", rich: "teuer" }[v.wealth ?? "modest"]} gekleidet${animal === undefined ? "" : ` · hängt an einem Tier (${animal.name})`}`;
+}
+
+export type FitLine = { readonly trace: Trace; readonly text: string; /** Why it says little about the crime; empty otherwise. */ readonly note: string };
+
+/** The found traces that fit this person, as far as the investigator can know: named by an expert, or plain to see. Judges nothing. */
+export function fitLines(s: InvestigationState, id: string): readonly FitLine[] {
+  const from = s.evidence.report.hour;
+  return foundTraces(s).flatMap((t) => {
+    const r = s.readings.get(t.id);
+    if (r === undefined) return [];
+    const all = [r, ...(s.secondOpinions.get(t.id) ?? [])];
+    const naming = r.reader === "" && r.names.length === 0 ? (t.pointsTo.includes(id) ? all : []) : all.filter((x) => x.names.includes(id));
+    if (naming.length === 0) return [];
+    const off = !naming[0]!.lied && t.hour != null && from !== undefined && !inWindow(from, t.hour);
+    const note = explainedBy(s, t) !== null ? "schon erklärt" : off ? "aus einer anderen Stunde" : naming.length < all.length ? "die Fachleute sind sich nicht einig" : "";
+    return [{ trace: t, text: naming[0]!.text, note }];
+  });
 }
 
 /** Starting or resuming a talk. The first time the tone is the player's choice; empty when the person is done. */
