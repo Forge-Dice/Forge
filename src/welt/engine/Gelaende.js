@@ -5,8 +5,8 @@ import { ding, lade, MASS } from './bilder.js';
 import { hash2, TILE } from './kacheln.js';
 
 const NAH = 110; // so weit vor dem Bildrand wird geladen
-const FERN = 420; // ab hier wird vergessen
-const VERDECKT = 82; // so weit ragt ein Dach über die Grundlinie, dahinter sieht man niemanden
+const FERN = 260; // ab hier wird vergessen
+const VERDECKT = 74; // so weit über der Grundlinie verdeckt ein Dach, wer dahinter steht
 
 const trifft = (f, v, rand) => f.x < v.right + rand && f.x + f.w > v.x - rand && f.y < v.bottom + rand && f.y + f.h > v.y - rand;
 
