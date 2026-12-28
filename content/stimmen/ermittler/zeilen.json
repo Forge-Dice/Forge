@@ -3453,23 +3453,18 @@
       "Ich hab’s nicht erfunden, so war’s:"
     ],
     "seltsam": [
-      "Mir ist {er} nicht geheuer.",
-      "Schau {ihn} dir doch an.",
-      "Bei {ihm} weiß man nie.",
+      "Ich sag dir, warum.",
       "Beweisen kann ich nichts, aber hör zu.",
-      "Das ist doch nicht normal, was {er} macht.",
-      "Mir kommt {er} halt komisch vor.",
-      "Ist nur ein Gefühl. Aber überleg mal.",
-      "Irgendwas stimmt da nicht.",
-      "Frag mal rum, das sagen alle.",
-      "Mir läuft’s da immer kalt den Rücken runter.",
-      "Ich weiß schon, das ist kein Beweis. Aber hör dir das an.",
-      "Findest du das vielleicht normal?",
-      "Da mach ich mir halt meine Gedanken.",
-      "Ich beobacht {ihn} schon länger.",
+      "Ist nur ein Gefühl, aber überleg mal.",
+      "Das ist kein Beweis, ich weiß.",
+      "Schau {ihn} dir doch an.",
       "Mich fragt ja sonst keiner, aber pass auf.",
-      "Wer so ist, der kann auch anderes.",
-      "Bei solchen Leuten trau ich keinem Frieden."
+      "Ich beobacht {ihn} schon länger.",
+      "Mir ist {er} schon lang nicht geheuer.",
+      "Da mach ich mir halt meine Gedanken.",
+      "Einer muss es ja sagen.",
+      "Lach mich nicht aus.",
+      "Das kommt nicht von ungefähr."
     ],
     "warm": [
       "Ich mag {Name}.",
@@ -3488,6 +3483,22 @@
       "{Name}? Lieber von Weitem.",
       "{Name} und ich reden nur, wenn’s sein muss.",
       "Ich bin froh, wenn {Name} woanders ist."
+    ],
+    "bekannt": [
+      "Warum, das haben dir bestimmt schon andere erzählt.",
+      "Was man sich über {ihn} erzählt, hast du ja sicher schon gehört.",
+      "Da bin ich nicht der einzige Mensch im Dorf, der so denkt.",
+      "Aus demselben Grund wie die anderen, bei denen du schon warst.",
+      "Frag herum, das sagen dir noch mehr Leute.",
+      "Es wird schon einen Grund haben, dass du {Name} öfter hörst."
+    ],
+    "gefuehl": [
+      "Einen Beweis hab ich nicht. Nur ein schlechtes Gefühl.",
+      "Gesehen hab ich nichts. Ich trau {Name} einfach nicht über den Weg.",
+      "Mehr als ein Bauchgefühl ist das nicht, das sag ich dir gleich.",
+      "Festnageln kannst du mich darauf nicht. Es ist nur so eine Ahnung.",
+      "Warum, kann ich dir nicht sauber erklären. {Er} war mir in letzter Zeit zu still.",
+      "Es ist geraten, mehr nicht. Aber du hast gefragt."
     ]
   },
   "einladung": {
@@ -4169,6 +4180,110 @@
     "Wer sonst was weiß, kommt später dran. Du bist jetzt hier.",
     "Kann sein, dass andere mehr wissen. Mich interessiert, was du weißt."
   ],
+  "gegenfrageAuf": {
+    "lohn": [
+      "Geld gibt’s vom Gericht keins. Nur meinen Dank.",
+      "Ich kann dir nichts zahlen. Ich kann dich nur bitten.",
+      "Belohnung gibt’s keine. Aber ich merk mir, wer mir geholfen hat.",
+      "Mein Beutel ist leer. Erzähl’s mir trotzdem.",
+      "Für die Wahrheit zahl ich nicht, sonst kommt jeder mit einer.",
+      "Nichts. Und wenn du’s weißt und verschweigst, wird’s für dich teuer."
+    ],
+    "folge": [
+      "Ich schreib’s auf und prüf’s nach. Von mir erfährt keiner, dass es von dir kommt.",
+      "Erst mal nichts. Ich vergleich es mit dem, was die anderen sagen.",
+      "Das bleibt in meinem Buch, bis ich weiß, ob es stimmt.",
+      "Ich geh damit nicht hausieren. Was du mir sagst, bleibt bei mir.",
+      "Dann red ich mit den Nächsten und schau, ob’s zusammenpasst.",
+      "Ich posaun nichts herum. Ich brauch’s, um den Richtigen zu finden."
+    ],
+    "verdacht": [
+      "Ich verdächtige noch keinen. Dafür weiß ich zu wenig.",
+      "Bis ich mehr weiß, kann es jeder gewesen sein. Du genauso wie die anderen.",
+      "Kann sein, kann nicht sein. Ich leg mich noch nicht fest.",
+      "Wenn ich das wüsste, müsst ich dich nicht fragen.",
+      "So weit bin ich noch nicht. Ich sammel erst.",
+      "Ich hab noch keinen Namen. Hilf mir, dass es nicht der falsche wird."
+    ],
+    "andere": [
+      "Was die anderen sagen, behalt ich für mich. So wie ich deins für mich behalt.",
+      "Ich frag das halbe Dorf. Du bist keine Ausnahme.",
+      "Wer mir was erzählt, bleibt unter uns. Das gilt auch für dich.",
+      "Ich red mit vielen. Jeder weiß ein Stück, und deins fehlt mir noch.",
+      "Das sag ich dir nicht. Sonst erzählst du mir nur, was schon andere gesagt haben.",
+      "Von den anderen hör ich genug. Jetzt will ich’s von dir."
+    ],
+    "wichtig": [
+      "Müssen musst du nicht. Aber wer schweigt, macht mich neugierig.",
+      "Ob es wichtig ist, weiß ich erst, wenn ich’s gehört hab.",
+      "Ja, es ist wichtig. Sonst würd ich nicht fragen.",
+      "Ein Satz reicht mir schon. Der darf auch kurz sein.",
+      "Für dich vielleicht nicht. Für mich schon.",
+      "Oft hängt es an einer Kleinigkeit. Darum frag ich."
+    ],
+    "schwer": [
+      "Ich weiß, es ist ein schlechter Zeitpunkt. Aber morgen ist vielleicht schon zu spät.",
+      "Es tut mir leid. Ich würd nicht fragen, wenn ich’s nicht bräuchte.",
+      "Versprechen kann ich dir nichts. Aber ich hör nicht auf, bis ich’s weiß.",
+      "Nimm dir Zeit. Ich warte.",
+      "Es hilft mir, und damit hilft es vielleicht auch dir.",
+      "Ich weiß, dass es wehtut. Ich mach’s so kurz, wie ich kann."
+    ],
+    "angst": [
+      "Solang ich nicht weiß, wer es war, sei lieber vorsichtig. Und red mit mir.",
+      "Das kann ich nicht ausschließen. Je mehr ich weiß, desto eher ist es vorbei.",
+      "Ich weiß es nicht. Aber wer mir hilft, ist sicherer als einer, der schweigt.",
+      "Bleib am Abend im Haus und sag mir jetzt, was du weißt.",
+      "Keine Sorge, hier hört uns keiner. Sag’s mir leise."
+    ],
+    "spuk": [
+      "Nein. Aber ich schreib’s auf, hier weiß man nie.",
+      "Ich hör nur dich. Und dich möcht ich verstehen.",
+      "Bisher nicht. In Hagsend schließ ich aber nichts mehr aus.",
+      "Davon weiß ich nichts. Erzähl mir lieber, was du sicher weißt.",
+      "Vielleicht bin ich dafür noch nicht lang genug hier."
+    ],
+    "fertig": [
+      "Fast. Beantworte mir das, dann lass ich dich in Ruhe.",
+      "Wenn deine Antwort stimmt, sind wir bald fertig.",
+      "Fürs Erste ja. Es kann sein, dass ich noch mal komm.",
+      "Das hängt davon ab, was du mir sagst."
+    ],
+    "besitzer": [
+      "Mit {Besitzer} red ich auch. Jetzt frag ich dich.",
+      "Was {Besitzer} sagt, ist nur die eine Seite. Ich will auch deine hören.",
+      "Wenn {Besitzer} wüsste, wer es war, bräucht man mich nicht."
+    ],
+    "klatsch": [
+      "Beides. Und du sagst mir dazu, was davon stimmt.",
+      "Die Wahrheit, auch wenn sie nicht schön ist.",
+      "Alles, was du weißt. Aussortieren kann ich selber.",
+      "Sei ehrlich zu mir. Schöner Klatsch hilft mir nicht."
+    ],
+    "person": [
+      "Das musst du {Person} selber fragen. Ich will wissen, was du denkst.",
+      "Mit {Person} red ich selber. Jetzt frag ich dich.",
+      "Was {Person} mir sagt, bleibt bei mir. Bei dir halt ich’s genauso.",
+      "Von mir erfährt {Person} nichts. Also, was denkst du?",
+      "Um {Person} kümmer ich mich schon. Von dir will ich nur wissen, wie du die Sache siehst."
+    ],
+    "glaubt": [
+      "Dann such ich einen, der dich gesehen hat. Sag mir, wo ich anfangen soll.",
+      "Ein Zeuge wär mir lieber. Aber fang mit deinem Wort an.",
+      "Ich prüf’s nach. Wenn’s stimmt, hast du nichts zu fürchten.",
+      "Ob ich dir glaub, entscheid ich, wenn ich’s gehört hab."
+    ],
+    "deswegen": [
+      "Ja, deswegen. Man hat mir den Fall gegeben, also mach ich ihn.",
+      "Ja. Auch so was gehört aufgeklärt.",
+      "Im Ernst. Hier fängt es oft klein an und hört groß auf."
+    ],
+    "nacht": [
+      "Die, in der es passiert ist. Nur die.",
+      "Die Nacht, von der das ganze Dorf redet.",
+      "Die eine, wegen der ich hier bin."
+    ]
+  },
   "gegenfrageSelbst": [
     "Gute Frage. Ich sag’s dir ein andermal, heute geht’s um was anderes.",
     "Ehrlich? Weiß ich selber nicht so genau. Aber heute geht’s nicht um mich.",
