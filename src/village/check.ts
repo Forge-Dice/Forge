@@ -139,6 +139,7 @@ export function checkVillage(village: VillageState): VillageReport {
     };
     for (const x of v.known?.now ?? []) villageLine("known.now", x, ["Name"]);
     for (const x of v.known?.gone ?? []) villageLine("known.gone", x, ["Name"]);
+    for (const x of v.known?.odd ?? []) villageLine("known.odd", x, []);
     for (const h of v.heartpieces) for (const x of h.known ?? []) villageLine(`heartpieces.${h.id}.known`, x, ["Name"]);
     for (const f of v.feuds) {
       if (f.told === undefined) continue;
