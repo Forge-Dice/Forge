@@ -688,7 +688,7 @@ export function generateEvidence(village: VillageState, cast: Cast): CaseEvidenc
 
   // Tatzeit: die Meldung sagt, wann es passiert ist; viele Spuren verraten, wann sie entstanden sind.
   // Nebenspuren stammen meist aus einer anderen Stunde der Nacht: so lassen sie sich aussortieren.
-  const timed = timeTraces(traces, cast.seed, lead);
+  const timed = timeTraces(traces, cast.seed, lead, cast.past?.cases);
   traces.splice(0, traces.length, ...timed.traces);
   report = { ...report, text: `${report.text} ${tatzeitText(timed.hour)}`, hour: timed.hour };
 
@@ -706,8 +706,11 @@ export function tatzeitText(from: number): string {
   return `Passiert sein muss es in der Nacht, zwischen ${hourText(from)} und ${hourText((from + 2) % 24)}.`;
 }
 
-/** Up to here a side trace falls into the hour of the crime by chance or does not tell its hour (the first fifth). */
-const BLUR = 0.6;
+/**
+ * Up to here a side trace falls into the hour of the crime by chance or does not tell its hour (the first fifth), by
+ * how many cases of the run came before: The first case teaches to sort by the clock, in the last ones the clock helps less.
+ */
+const BLUR = [0.4, 0.5, 0.55, 0.7, 0.75] as const;
 
 /** The time phrase a reading ends with. */
 function timePhrase(t: Trace, h: number): string {
@@ -722,17 +725,18 @@ function timePhrase(t: Trace, h: number): string {
  * With `lead` (the culprit) no innocent may end up with traces of the crime's hour that weigh as much as his:
  * then a side trace moves to another hour, so that somebody who sorts by the clock is not led astray.
  */
-export function timeTraces(traces: readonly Trace[], seed: number, lead?: string): { hour: number; traces: Trace[] } {
+export function timeTraces(traces: readonly Trace[], seed: number, lead?: string, before = 2): { hour: number; traces: Trace[] } {
   const rng = prng(seed ^ 0x70d);
   rng();
   const from = crimeHour(seed);
   const inside = [from, (from + 1) % 24];
   const outside = NIGHT.filter((h) => !inWindow((from + 23) % 24, h) && !inWindow(from, h) && !inWindow((from + 2) % 24, h));
   const pick = <T,>(xs: readonly T[]) => xs[Math.floor(rng() * xs.length)]!;
+  const blur = BLUR[Math.min(before, BLUR.length - 1)]!;
   const out = traces.map((t) => {
     if (t.place === "totennacht") return { ...t, hour: null };
     const r = rng();
-    const hour = t.source.kind === "crime" ? (r < 0.25 ? null : pick(inside)) : r < 0.2 ? null : r < BLUR ? pick(inside) : pick(outside);
+    const hour = t.source.kind === "crime" ? (r < 0.25 ? null : pick(inside)) : r < 0.2 ? null : r < blur ? pick(inside) : pick(outside);
     return hour === null ? { ...t, hour } : { ...t, hour, reading: `${t.reading}${timePhrase(t, hour)}` };
   });
   if (lead !== undefined) {

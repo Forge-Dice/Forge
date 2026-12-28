@@ -62,7 +62,7 @@ export function runPlanner(start: VillageState, seed: number, maxHeart = 2): Pla
     let best: { cast: Cast; evidence: CaseEvidence; score: number } | null = null;
     for (let a = 0; a < ATTEMPTS && best?.score !== 0; a++) {
       const caseSeed = Math.floor(rng() * 1_000_000_000);
-      const r = castCase(village, caseSeed, { excludeCulprits: culprits, excludeHeartpieces: heartpieces, crimes: allowed, seen, past: { features: [...features], places: [...places] }, caseId: `run-${seed}-${index}` });
+      const r = castCase(village, caseSeed, { excludeCulprits: culprits, excludeHeartpieces: heartpieces, crimes: allowed, seen, past: { features: [...features], places: [...places], cases: index - 1 }, caseId: `run-${seed}-${index}` });
       if (!r.ok) continue;
       // A cast counts its own problems plus those of its evidence (culprit cannot be narrowed down…).
       const evidence = generateEvidence(village, r.cast);

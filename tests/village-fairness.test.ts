@@ -61,6 +61,15 @@ describe("Spuren", () => {
     expect(astray.length / cases.length).toBeLessThan(0.05);
   });
 
+  it("legt im Lauf eines Runs mehr falsche Fährten zur Tatzeit", () => {
+    const atHour = (index: number) => {
+      const some = cases.filter((c) => c.index === index).map((c) => startInvestigation(c.before, c.cast, bank).evidence);
+      const side = some.flatMap((e) => e.traces.filter((t) => t.source.kind === "secret").map((t) => t.hour == null || inWindow(e.report.hour!, t.hour)));
+      return side.filter(Boolean).length / side.length;
+    };
+    expect(atHour(5)).toBeGreaterThan(atHour(1) + 0.1);
+  });
+
   it("lässt den Täter nie die letzte Spur einer Kette vernichten", () => {
     let gone = 0;
     for (const c of cases) {
