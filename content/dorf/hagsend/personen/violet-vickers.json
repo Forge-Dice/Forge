@@ -104,7 +104,8 @@
     {
       "with": "villager:rebecca-prowse",
       "cause": "Rebecca stand in der Traunacht mit ihrem Floß am Ufer. Ausgerechnet ihr ist aufgefallen, dass der Turm erst schlug, als Stephen schon wieder über den Markt lief. Für den nächsten Mittwoch hat sie dem Gefangenen einen Besuch versprochen.",
-      "said": "{Name} stand in der Nacht mit ihrem Floß am Ufer und hat genau gesehen, wann der Turm schlug. Nächsten Mittwoch will sie den Gefangenen besuchen."
+      "said": "{Name} stand in der Nacht mit ihrem Floß am Ufer und hat genau gesehen, wann der Turm schlug. Nächsten Mittwoch will sie den Gefangenen besuchen.",
+      "told": "{Gegner} weiß noch, dass der Turm in der Hochzeitsnacht falsch geschlagen hat. Und sie hat dem Gefangenen versprochen, dass sie ihn besucht. {Name} schläft seither nicht."
     }
   ],
   "protects": [
@@ -171,16 +172,37 @@
       "name": "die beiden Zinnlöffel",
       "text": "Zur Hochzeit schenkte Stephen ihr sein Gedeck aus der Wache. Ihren Löffel hatte sie im Arrest eingesteckt. Beide tragen die Sieben, ihre Zellennummer und seine Dienstnummer.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Zwei Löffel, beide mit einer Sieben. Der eine war ihrer in der Zelle und der andere seiner von der Wache.",
+        "Mit den zwei Löffeln spielt {Name} am Mittwoch den Hochzeitsmarsch."
+      ]
     },
     {
       "id": "sims",
       "kind": "place",
       "name": "der niedrige Sims der Waschküche",
       "text": "Stephen stützt draußen das Kinn darauf, sie von innen. Im Winter müssen beide erst eine Stelle in der Mitte der Scheibe freihauchen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Am Fenster von der Waschküche stützt {Name} innen das Kinn auf und ihr Mann draußen. So reden sie.",
+        "Im Winter hauchen die zwei ein Loch ins Eis am Glas. Einer von drinnen, einer von draußen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sammelt Lumpen. Am Mittwoch spielt sie dem Mann in der Zelle was auf Löffeln vor. Einen Hochzeitsmarsch.",
+      "{Name} hängt an jeden Zaun ein Stück Stoff, und am Heimweg ist es dann ein ganzer Anzug.",
+      "{Name} wird gesucht, und alle wissen, wo sie wohnt. Bei der Waschküche. Keiner sagt’s.",
+      "{Name} ist mit dem Nachtwächter verheiratet. Der klebt ihren Steckbrief an die eigene Tür."
+    ],
+    "gone": [
+      "An meinem Zaun hängt noch ein Ärmel. {Name} wollte ihn auf dem Rückweg wieder mitnehmen.",
+      "Es war Mittwoch, und keiner hat Löffel gespielt. Der Mann in der Zelle hat gewartet.",
+      "{Name} hat einen eingesperrt, der sie in einen Sack genäht hat. Den hätt ich mir gemerkt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

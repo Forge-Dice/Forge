@@ -103,7 +103,8 @@
     {
       "with": "villager:martin-prowse",
       "cause": "Martin nimmt ihm die Strümpfe aus der Kammer. Als beim nächtlichen Gang ein Sack fehlging, brachte der Bruder ihm ausgerechnet einen frisch gewaschenen zurück. Miles durfte das Mehl ein zweites Mal bezahlen.",
-      "said": "{Name} klaut mir die Strümpfe aus der Kammer. Und als ein Sack fehlte, durft ich das Mehl zweimal zahlen."
+      "said": "{Name} klaut mir die Strümpfe aus der Kammer. Und als ein Sack fehlte, durft ich das Mehl zweimal zahlen.",
+      "told": "{Gegner} klaut ihm die Strümpfe. Und als mal ein Sack Mehl fehlte, hat er {Name} statt dem Mehl einen Strumpf gebracht. Das Mehl musste {Name} selber zahlen."
     }
   ],
   "protects": [
@@ -176,16 +177,37 @@
       "name": "Hündin Dame",
       "text": "Vom Kreidehof geliehen. Jeden Abend geht sie bis zur Hälfte mit Pearl heim, rennt noch einmal zu ihm zurück und lässt sich die gute Nacht ins andere Ohr sagen.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Hündin heißt Dame. Beim Heimweg läuft sie noch mal zu {Name} zurück und kriegt gute Nacht gesagt.",
+        "Die Hündin zeigt auf jeden Sack und sagt damit, wem er gehört. {Name} hat ihr das beigebracht."
+      ]
     },
     {
       "id": "karte",
       "kind": "object",
       "name": "der erste Brief von Clara",
       "text": "Drei Wörter auf einem großen Bogen und ein Tropfen Fett von seinem Abendbrot. An dem Fleck erkennt er, wo er beim Küssen anfangen muss.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Drei Wörter und ein Fettfleck, das ist der erste Brief von seiner Clara. {Name} trägt ihn immer bei sich.",
+        "Was in dem Brief steht, hat {Name} keinem verraten. Aber rot wird er schon beim Hinschauen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Müllerknecht. Seine Hündin weiß, in welchem Sack was drin ist.",
+      "{Name} lernt Fluchen von seiner Clara. Jeden Finger ein Schimpfwort. Der kleine Finger ist das Bitte.",
+      "{Name} muss für den Müller Schulden eintreiben. Gern tut er’s nicht.",
+      "{Name} ist verliebt bis über beide Ohren. Rede mit ihm über was anderes, wenn du kannst."
+    ],
+    "gone": [
+      "{Name} hat für den Müller kassiert. Das hat ihm keiner gedankt, der Müller auch nicht.",
+      "Die Hündin sitzt jetzt am Tor und schaut die Straße rauf. Den ganzen Tag.",
+      "Clara hat ihm das Fluchen beigebracht. Und jetzt flucht sie allein."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

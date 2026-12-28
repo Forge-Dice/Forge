@@ -84,6 +84,8 @@ export const HeartpieceSchema = z.strictObject({
   /** Needed when the name has no article or "die" means plural ("die neun Stricke"). */
   genus: z.enum(GENERA).optional(),
   status: z.enum(HEARTPIECE_STATUSES).default("intact"),
+  /** What the neighbours know about it ({Name} = the owner), said when the case is about this piece. */
+  known: z.array(Text).optional(),
 });
 
 /** The voice as data, used by the voice filter when a text block is rendered (Stimmregeln). */
@@ -152,8 +154,11 @@ export const VillagerSchema = z.strictObject({
   hasKilled: z.boolean(),
   supernatural: z.enum(SUPERNATURAL),
   trust: z.strictObject({ investigator: Trust, villagers: z.record(z.string(), Trust) }),
-  /** `said`: the feud in the person's own words, for talks ({Name} = the other, as the speaker names them). */
-  feuds: z.array(z.strictObject({ with: VillagerIdSchema, cause: Text, said: Text.optional() })),
+  /**
+   * `said`: the feud in the person's own words, for talks ({Name} = the other, as the speaker names them).
+   * `told`: the same feud as a third person tells it ({Name} = this person, {Gegner} = the other).
+   */
+  feuds: z.array(z.strictObject({ with: VillagerIdSchema, cause: Text, said: Text.optional(), told: Text.optional() })),
   /** `said`: what the person says to shield them when asked about them ({Name}). */
   protects: z.array(z.strictObject({ who: VillagerIdSchema, why: Text, said: Text.optional() })),
   memories: z.array(MemorySchema),
@@ -161,6 +166,8 @@ export const VillagerSchema = z.strictObject({
   temperament: z.enum(TEMPERAMENTS),
   bonds: z.array(BondSchema).default([]),
   heartpieces: z.array(HeartpieceSchema).default([]),
+  /** What anyone in the village can tell about this person ({Name}): `now` while they live, `gone` when they are dead or missing. */
+  known: z.strictObject({ now: z.array(Text), gone: z.array(Text) }).optional(),
   voiceRules: VoiceRulesSchema.prefault({}),
   wealth: z.enum(WEALTH).optional(),
   price: PriceSchema.optional(),

@@ -96,12 +96,14 @@
     {
       "with": "villager:septimus-pettifer",
       "cause": "Er hat gegen Eintritt ihre Schachtelgräber vorgeführt. Seitdem muss sie jeden Sonntag erklären, warum auf einem Kreuz „Unser Herr, bis Ostern“ steht.",
-      "said": "{Name} hat meine Schachtelgräber gegen Eintritt vorgeführt. Seitdem muss ich jeden Sonntag was erklären."
+      "said": "{Name} hat meine Schachtelgräber gegen Eintritt vorgeführt. Seitdem muss ich jeden Sonntag was erklären.",
+      "told": "{Gegner} hat ihre kleinen Schachtelgräber gegen Geld hergezeigt. Seitdem muss {Name} jeden Sonntag erklären, was da draufsteht."
     },
     {
       "with": "villager:kitty-ibbot",
       "cause": "Kitty hatte ihr vom doppelten Frühstück einen ganzen Wecken versprochen. Stattdessen kam eine aus Brot gelegte Note auf Papier.",
-      "said": "{Name} hat mir einen ganzen Wecken versprochen. Gekriegt hab ich eine Note aus Brotkrumen."
+      "said": "{Name} hat mir einen ganzen Wecken versprochen. Gekriegt hab ich eine Note aus Brotkrumen.",
+      "told": "{Gegner} hat {Name} einen Wecken versprochen und ihr dann nur einen aus Papier gegeben."
     }
   ],
   "protects": [
@@ -187,9 +189,26 @@
       "name": "Maus Sommersprosse",
       "text": "Wohnt im aufgerollten Notenblatt über dem Balg. Den allerhöchsten Ton kann Nell nur pfeifen, wenn die Maus im Ärmel sitzt.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Maus wohnt in den Orgelnoten. {Name} pfeift den höchsten Ton nur, wenn sie im Ärmel sitzt.",
+        "Sommersprosse nennt {Name} die Maus. Die ist sicher ihre beste Freundin hier."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} tritt die Orgel. Jeder hier hat bei ihr einen Ton. Der Pfarrer ist das ganz tiefe Brummen.",
+      "{Name} begräbt gebrochene Versprechen in Streichholzschachteln. Hinten am Friedhof. Mit Kreuz.",
+      "{Name} ist zwölf und wohnt hinterm Schrank im Pfarrhaus. Frag sie besser nicht, wie sie da hingekommen ist.",
+      "Pfeif {Name} was vor, dann sagt sie dir, was für ein Ton du bist."
+    ],
+    "gone": [
+      "Die Orgel hat am Sonntag nicht gespielt. {Name} war nicht da zum Treten.",
+      "{Name} hatte für jeden einen Ton. Meiner war der, den man pfeifen kann. Das hat was geheißen.",
+      "Auf dem Friedhof ist eine neue Schachtel. Ich hab nicht reingeschaut."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

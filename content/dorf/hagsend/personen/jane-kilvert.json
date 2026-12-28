@@ -92,7 +92,8 @@
     {
       "with": "villager:gilbert-haxby",
       "cause": "Der Steinmetz hat ihr jüngstes Weltgericht mit „Alles Gute zum ersten Geburtstag“ beschriftet und seinen Namen darunter gesetzt.",
-      "said": "{Name} hat auf mein Weltgericht „Alles Gute zum ersten Geburtstag“ geschrieben. Mit seinem Namen drunter."
+      "said": "{Name} hat auf mein Weltgericht „Alles Gute zum ersten Geburtstag“ geschrieben. Mit seinem Namen drunter.",
+      "told": "{Gegner} hat ihr unter das neue Weltgericht einen Geburtstagsgruß gemeißelt, mit seinem Namen. {Name} hat drei Tage nicht geredet."
     }
   ],
   "protects": [
@@ -149,16 +150,37 @@
       "kind": "place",
       "name": "die Wand im Speisesaal",
       "text": "Hinter dem Ofen ist ein schmaler Streifen geblieben, auf den noch kein Gericht passt. Sie setzt jeden Morgen eine Biene dazu.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "An der Wand sind die ganzen Verdammten, und man erkennt jeden. Hinterm Ofen ist noch Platz.",
+        "Auf dem Bild sind auch Leute, die das gar nicht lustig finden. Ich hab meine Hose noch an."
+      ]
     },
     {
       "id": "pinsel",
       "kind": "object",
       "name": "der Pinsel mit dem Messingring",
       "text": "Mutter hat ihr ein halbes O um die Borsten geschlagen. So hält der alte Pinsel sogar noch die feinen Härchen an der Backe eines Ratsherrn.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Der Pinsel hat einen Messingring, den hat ihre Mutter drumgemacht.",
+        "Mit dem alten Pinsel malt {Name} die Haare. So fein kriegt sie’s mit keinem anderen hin."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} malt Schilder und Höllenbilder. Schau genau hin, du findest da den halben Gemeinderat. Nackt.",
+      "Wer {Name} höflich grüßt, dem malt sie am nächsten Tag eine Hose. Ich grüß immer.",
+      "{Name} malt an ihrem Weltgericht seit Jahren. Fertig wird’s nicht, es kommen ja immer neue Sünder dazu.",
+      "{Name} hat keine Angst vor den Herren. Die haben Angst vor ihrem Pinsel."
+    ],
+    "gone": [
+      "{Name} hat die halbe Gemeinde in die Hölle gemalt. Da war nicht jeder dankbar.",
+      "Auf ihrem Bild bin ich auch drauf. Mit Hose. Sie hat mich gemocht.",
+      "An der Wand im Kloster ist noch ein Streifen frei. Da wollte sie noch wen hinmalen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

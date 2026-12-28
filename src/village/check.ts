@@ -132,6 +132,19 @@ export function checkVillage(village: VillageState): VillageReport {
       onlyName("bonds.said", b.said);
       onlyName("bonds.mourn", b.mourn);
     }
+    // Dorfwissen: was andere über die Person, ihre Fehden und ihre Herzstücke erzählen (dorfwissen.ts).
+    const villageLine = (field: string, x: string, slots: readonly string[]) => {
+      if ([...x.matchAll(/\{([^}]*)\}/g)].some((m) => !slots.includes(m[1]!))) add("error", "KNOWN_PLACEHOLDER", v, `${field} kennt nur ${slots.map((s) => `{${s}}`).join(" und ")}: „${x}“`);
+      if (x.length > 220) add("warning", "KNOWN_LONG", v, `${field} zu lang (${x.length} Zeichen): „${x.slice(0, 60)}…“`);
+    };
+    for (const x of v.known?.now ?? []) villageLine("known.now", x, ["Name"]);
+    for (const x of v.known?.gone ?? []) villageLine("known.gone", x, ["Name"]);
+    for (const h of v.heartpieces) for (const x of h.known ?? []) villageLine(`heartpieces.${h.id}.known`, x, ["Name"]);
+    for (const f of v.feuds) {
+      if (f.told === undefined) continue;
+      villageLine("feuds.told", f.told, ["Name", "Gegner"]);
+      if (!f.told.includes("{Name}") && !f.told.includes("{Gegner}")) add("error", "FEUD_TOLD_NO_NAME", v, `feuds.told nennt keinen der beiden: „${f.told}“`);
+    }
     if ((hatedBy.get(v.id) ?? 0) === 0) add("warning", "NOBODY_HATES", v, "Niemand im Register will diese Person tot sehen (Prüffrage 4).");
 
     // Regel 8: Eine Sache ist komplett irre. Kern 2 bis 3 Eigenheiten, generiert 1.

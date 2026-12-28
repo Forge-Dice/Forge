@@ -71,17 +71,20 @@
     {
       "with": "villager:ezekiel-rush",
       "cause": "Ezekiel will seine Aussage zu Jonah Crowle immer noch machen.",
-      "said": "{Name} will seine Aussage zu Jonah Crowle immer noch machen. Nach all den Jahren."
+      "said": "{Name} will seine Aussage zu Jonah Crowle immer noch machen. Nach all den Jahren.",
+      "told": "{Gegner} wollte damals was aussagen zum Jonah. {Name} hat ihn nicht gelassen, und das nimmt er ihm heute noch übel."
     },
     {
       "with": "villager:hester-haxby",
       "cause": "Sie hat ihm vor dem Gemeinderat eine Folge von Fingerzeichen für die Amtseinführung beigebracht. Luke lachte schon beim dritten.",
-      "said": "{Name} hat mir für die Amtseinführung Fingerzeichen beigebracht. Luke hat schon beim dritten gelacht."
+      "said": "{Name} hat mir für die Amtseinführung Fingerzeichen beigebracht. Luke hat schon beim dritten gelacht.",
+      "told": "{Gegner} hat ihm für seine Rede Fingerzeichen beigebracht. {Name} hat sie vor dem ganzen Rat gemacht, und alle haben gelacht."
     },
     {
       "with": "villager:grace-ibbot",
       "cause": "Grace hat dem Gefangenen eine Erklärung seines einzigen Zeugen zugestellt. Das Schreiben trug den Abdruck eines Fischschwanzes.",
-      "said": "{Name} hat dem Gefangenen eine Erklärung von seinem Zeugen zugesteckt. Mit Fischabdruck drauf."
+      "said": "{Name} hat dem Gefangenen eine Erklärung von seinem Zeugen zugesteckt. Mit Fischabdruck drauf.",
+      "told": "{Gegner} hat {Name} die Aussage von einem Fisch zugestellt. Mit Unterschrift vom Schwanz."
     }
   ],
   "protects": [
@@ -153,9 +156,26 @@
       "name": "die neun Stricke",
       "text": "Nummeriert an der Wand der Wachstube. Nagel zehn ist leer.",
       "strength": 4,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Neun Stricke, neun Leute. {Name} hat sie nummeriert. Der vom Jonah hängt auch da.",
+        "Am zehnten Nagel hängt noch nichts. Jeder, der reinkommt, schaut da zuerst hin."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Wachtmeister. In der Wachstube hängen neun Stricke. Und ein Nagel für den zehnten.",
+      "{Name} hat den Jonah gehängt. Ob er heute noch meint, dass er’s war, sagt er nicht.",
+      "Wenn {Name} dich gehen lässt, musst du selber die Tür zusperren. Dann gratuliert er dir auch noch.",
+      "{Name} mag’s, wenn’s schnell geht. Beim Suchen und beim Hängen."
+    ],
+    "gone": [
+      "{Name} hat neun Leute gehängt. Da wird die Liste von denen, die ihn nicht mögen, lang.",
+      "Der zehnte Nagel war eingeschlagen. Er hat wohl nicht gedacht, dass er selber dran ist.",
+      "Er war grob, aber wenn’s laut war auf der Gasse, warst du froh um {Name}."
+    ]
+  },
   "voiceRules": {
     "address": "",
     "nameStyle": "surname",

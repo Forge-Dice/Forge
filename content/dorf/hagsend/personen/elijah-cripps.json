@@ -91,12 +91,14 @@
     {
       "with": "villager:edmund-dacre",
       "cause": "Edmund ließ sich vorm Kiosk laut das Datum der letzten Glaslieferung bestätigen. Dabei stand eine Witwe neben ihm.",
-      "said": "{Name} hat sich vorm Kiosk laut das Datum meiner letzten Glaslieferung bestätigen lassen. Neben einer Witwe."
+      "said": "{Name} hat sich vorm Kiosk laut das Datum meiner letzten Glaslieferung bestätigen lassen. Neben einer Witwe.",
+      "told": "{Gegner} hat vor dem Kiosk laut gefragt, wann das Glas geliefert wurde. Neben {Name} stand eine Witwe, der er eine Scherbe verkauft hatte."
     },
     {
       "with": "villager:ellen-forster",
       "cause": "Ellen hat die roten Flecken von seinen Fingern gekratzt. Auf dem Bild für den Entschädigungsantrag sah er aus, als hätte er nie Glas in der Hand gehabt.",
-      "said": "{Name} hat mir auf dem Bild für den Entschädigungsantrag die roten Flecken von den Fingern gekratzt. Jetzt seh ich aus, als hätt ich nie Glas angefasst."
+      "said": "{Name} hat mir auf dem Bild für den Entschädigungsantrag die roten Flecken von den Fingern gekratzt. Jetzt seh ich aus, als hätt ich nie Glas angefasst.",
+      "told": "{Gegner} hat ihm auf dem Bild für den Antrag die Schnitte von den Fingern gekratzt. {Name} hat keinen Penny gekriegt."
     }
   ],
   "protects": [
@@ -142,16 +144,37 @@
       "kind": "object",
       "name": "der erste rote Splitter",
       "text": "Hat ihn seiner Mutter geschenkt, als sie noch Farben unterscheiden konnte. Sie erkannte ihn später immer noch an der Form.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist ein roter Splitter, den hat er seiner Mutter geschenkt. Sie war fast blind und hat ihn mit den Fingern erkannt.",
+        "Von den roten Splittern hat {Name} viele verkauft. Den einen nie."
+      ]
     },
     {
       "id": "blase",
       "kind": "place",
       "name": "das runde Guckfenster am Güterschuppen",
       "text": "Mit einem Auge an der Blase kann man den ganzen Vorplatz auf dem Kopf sehen. Dort hat er als Lehrling die ersten Pferde fliegen lassen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In dem Fenster ist eine Luftblase. Wenn du da durchschaust, steht der ganze Vorplatz auf dem Kopf.",
+        "{Name} hat uns als Kinder durch das runde Fenster schauen lassen. Die Pferde sind oben am Himmel gelaufen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist Glaser. Beim Handeln wickelt er seine Pflaster ab, eins nach dem anderen, bis du zahlst.",
+      "{Name} schaut dich erst durch gelbes und dann durch blaues Glas an. Danach weiß er, ob du zahlst, sagt er.",
+      "Zerbrochene Fenster gibt’s hier genug. {Name} freut sich über jedes, und das merkt man.",
+      "{Name} verkauft auch Scherben als Andenken. Ich würd nicht jede Geschichte dazu glauben."
+    ],
+    "gone": [
+      "{Name} hat hier jede Scheibe eingesetzt. Und jedes Mal so getan, als wär’s die letzte.",
+      "Er war ein Halsabschneider. Aber gute Fenster hat er gemacht.",
+      "Seiner Mutter hat {Name} bunte Scherben gebracht, als sie schon fast blind war. Das war auch er."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

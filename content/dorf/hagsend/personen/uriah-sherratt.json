@@ -94,7 +94,8 @@
     {
       "with": "villager:warren-woolgar",
       "cause": "Warrens Wagen hinterließ eine braune Spur bis zu den Rosen. Beide Familien kamen am selben Morgen mit der Gießkanne an. Um sie auseinanderzuhalten, hat Uriah die eine Familie eine Stunde lang hinter der Leichenhalle herumgeführt.",
-      "said": "{Name}s Wagen hat eine Spur bis zu den Rosen gezogen. Zwei Familien kamen am selben Morgen mit der Gießkanne. Ich musste eine davon eine Stunde im Kreis führen."
+      "said": "{Name}s Wagen hat eine Spur bis zu den Rosen gezogen. Zwei Familien kamen am selben Morgen mit der Gießkanne. Ich musste eine davon eine Stunde im Kreis führen.",
+      "told": "Der Wagen von {Gegner} hat eine braune Spur bis zu den Gräbern gezogen, und {Name} musste zwei wütende Familien voneinander fernhalten."
     }
   ],
   "protects": [
@@ -159,16 +160,37 @@
       "name": "Wallach Baron",
       "text": "Hebt bei jedem gesenkten Hut selbst den Vorderfuß. Wenn er abends vor dem Stall so stehen bleibt, zieht Uriah die Mütze und bedankt sich für die Gesellschaft.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Wenn du den Hut ziehst, hebt das Pferd den Fuß. {Name} hat ihm das nicht beigebracht, sagt er.",
+        "Der Baron zieht den Leichenwagen. {Name} bedankt sich jeden Abend bei ihm."
+      ]
     },
     {
       "id": "bock",
       "kind": "object",
       "name": "der gepolsterte Kutschbock",
       "text": "Am ersten Arbeitstag reichten Uriahs Beine vom Sitz aus noch nicht bis ans Brett. William hat ihm ein kleines zweites angeschraubt. Heute stellt Winnie dort ihre Füße ab.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Am Kutschbock ist ein kleines Brett angeschraubt, weil {Name} am Anfang mit den Füßen nicht runterkam.",
+        "Der Bock ist gepolstert. Auf dem kleinen Brett hat jetzt die Winnie ihre Füße."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fährt die Toten. Und nimmt ihnen unterwegs noch ab, was sie schuldig sind. Das Pferd geht dafür jedes Mal einen Schritt zurück.",
+      "{Name} fragt dich vor der Abfahrt um ein gutes Wort über den Toten. Links legt er die Erben ab, rechts die Gläubiger.",
+      "{Name} pfändet sogar auf dem Weg zum Grab. Ich lass mich in meiner schlechten Jacke begraben.",
+      "{Name} zieht vor seinem Pferd den Hut. Vor mir nie."
+    ],
+    "gone": [
+      "Wer fährt jetzt {Name}? Das Pferd kennt ja den Weg.",
+      "Er hat den Toten die Knöpfe abgezählt. Da gibt’s Familien, die ihm das nie vergessen haben.",
+      "Unterm Kutschbock liegen lauter letzte Worte. Für {Name} hab ich noch keins."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

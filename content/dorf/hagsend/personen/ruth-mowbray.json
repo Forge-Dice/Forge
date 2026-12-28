@@ -103,7 +103,8 @@
     {
       "with": "villager:oliver-nettleby",
       "cause": "Oliver legte dem Bund die Haferbestellung als gelungene Probe vor. Seitdem soll sie den Alten auch noch den Verkauf der strittigen Weide an den Kreidehof unterschreiben lassen.",
-      "said": "{Name} hat dem Bund meine Haferbestellung als Probe vorgelegt. Jetzt soll ich die Alten auch noch den Weideverkauf unterschreiben lassen."
+      "said": "{Name} hat dem Bund meine Haferbestellung als Probe vorgelegt. Jetzt soll ich die Alten auch noch den Weideverkauf unterschreiben lassen.",
+      "told": "{Gegner} lässt {Name} für den Großvater unterschreiben. Erst Hafer, und jetzt soll sie die ganze Weide verkaufen."
     }
   ],
   "protects": [
@@ -177,7 +178,11 @@
       "kind": "object",
       "name": "die Kornbraut mit der Brille",
       "text": "Hat Großvaters eingefallenes Kinn und zwei Daumen an der rechten Hand. Einen hat Peter gemacht. Sie konnte sich nicht entschließen, welchen sie abnehmen sollte.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Kornpuppe sieht aus wie der Großvater, mit Brille. {Name} sagt, das ist seine Braut.",
+        "Die Puppe hat zwei Daumen auf einer Seite, einen hat der Peter gemacht. {Name} lässt sie dran."
+      ]
     },
     {
       "id": "schwarm",
@@ -185,9 +190,26 @@
       "name": "die drei grauen Tauben",
       "text": "Kamen zum ersten Mal, als sie nach dem Hagel auf dem Dach saß und die Halme aus der Rinne las. Eine frisst ihr aus dem Mund.",
       "strength": 4,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Die Tauben kamen das erste Mal nach dem Hagel. {Name} ist da auf dem Dach gesessen und hat Halme gezählt.",
+        "Eine von den drei Tauben frisst {Name} aus dem Mund. Appetitlich ist es nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} redet mit einer Puppe aus Korn. Die hilft ihr beim Unterschreiben für den Großvater, glaub ich.",
+      "{Name} hebt die kleinen Körner auf und legt sie aufs Fensterbrett. In der Reihenfolge der Größe.",
+      "{Name} ist gut zu allem, was klein ist. Drum merkt sie nicht, wer sie ausnützt.",
+      "{Name} siebt das Saatgut. Bei ihr wird kein Korn weggeworfen, da findet sich immer noch ein Platz."
+    ],
+    "gone": [
+      "{Name} hat die kleinsten Körner aufgehoben. Die keimen jetzt auf ihrem Fenster.",
+      "Drei Tauben sitzen auf ihrem Dach. Eine wartet, dass ihr jemand aus dem Mund füttert.",
+      "Sie hat für den Großvater unterschrieben, weil sie nicht nein sagen konnte. Das war ihr Unglück."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -103,12 +103,14 @@
     {
       "with": "villager:cyril-enderby",
       "cause": "Enderby hat die Hälfte seines Barts im Kloster abgegeben. Das Muster sieht er auf jedem zweiten Pfeifenkopf im Dorf wieder. Seit elf Jahren hat er seine Antwort auf die Entschuldigung fertig.",
-      "said": "{Name} hat die Hälfte meines Barts im Kloster abgegeben. Das Muster seh ich auf jedem zweiten Pfeifenkopf. Seit elf Jahren."
+      "said": "{Name} hat die Hälfte meines Barts im Kloster abgegeben. Das Muster seh ich auf jedem zweiten Pfeifenkopf. Seit elf Jahren.",
+      "told": "{Gegner} hat ihm den halben Schnurrbart abrasiert und ihn dann auf Pfeifenköpfe geschnitzt. {Name} wartet seit elf Jahren auf ein Wort."
     },
     {
       "with": "villager:tobias-wetherell",
       "cause": "Der Aufseher hat ihm fürs warme Wasser der ersten Rasur den Preis für eine ganze Badewanne berechnet. Wilfred hat das grüne Handtuch seitdem im Fenster.",
-      "said": "{Name} hat mir fürs warme Wasser der ersten Rasur eine ganze Badewanne berechnet."
+      "said": "{Name} hat mir fürs warme Wasser der ersten Rasur eine ganze Badewanne berechnet.",
+      "told": "{Gegner} hat ihm für ein bisschen warmes Wasser ein ganzes Bad verrechnet. Seitdem hängt bei {Name} das grüne Handtuch im Fenster."
     }
   ],
   "protects": [
@@ -173,7 +175,11 @@
       "name": "der alte Barbierstuhl",
       "text": "Stand mit der Lehne an Cyrils Stuhl. Im Holz sitzen noch die beiden Nägel, an denen sie ihr gemeinsames Handtuch aufhängten.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Stuhl hat früher Lehne an Lehne mit dem vom Enderby gestanden. Da waren die zwei noch Freunde.",
+        "Hinten im Stuhl sind noch zwei Nägel, für das Handtuch, das sie sich geteilt haben."
+      ]
     },
     {
       "id": "fensterplatz",
@@ -181,9 +187,26 @@
       "name": "der Fensterplatz unterm Glasdach",
       "text": "Wenn die Sonne von hinten durch den Laden scheint, fällt der Schatten seines Barts doppelt auf die Scheibe. Um die Zeit gönnt er sich eine ganze Viertelstunde Mittag.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Mittags wirft die Sonne den halben Bart von {Name} doppelt aufs Glas. Dann ist er ganz. Da setzt er sich hin.",
+        "Am Fenster sitzt {Name} zu Mittag. Genau eine Viertelstunde, dann ist die Sonne weg."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Barbier. Er trägt nur einen halben Schnurrbart, bis sich der Enderby entschuldigt. Seit elf Jahren.",
+      "{Name} rasiert abends einen Apfel. Dem besten Kunden lässt er den Stiel.",
+      "{Name} hat gute Hände und ein schlechtes Gedächtnis. Außer für den Enderby.",
+      "Bei {Name} erfährst du alles, wenn du still sitzt. Musst du ja, mit dem Messer am Hals."
+    ],
+    "gone": [
+      "{Name} hat elf Jahre auf eine Entschuldigung gewartet. Jetzt braucht er sie nicht mehr.",
+      "Im Fenster hängt noch das grüne Handtuch. Und auf dem Tisch liegt ein halb rasierter Apfel.",
+      "Er hat uns allen das Messer an den Hals gehalten. Und jeder hat ihm geglaubt."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

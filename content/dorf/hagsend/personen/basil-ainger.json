@@ -92,12 +92,14 @@
     {
       "with": "villager:abel-ackroyd",
       "cause": "Abel verlangte bei der letzten Prüfung, dass die Teekanne auch den Rückweg über die echte Brücke antritt.",
-      "said": "{Name} hat bei der letzten Prüfung verlangt, dass meine Teekanne den Rückweg über die echte Brücke nimmt. Vor allen."
+      "said": "{Name} hat bei der letzten Prüfung verlangt, dass meine Teekanne den Rückweg über die echte Brücke nimmt. Vor allen.",
+      "told": "{Gegner} hat bei einer Prüfung verlangt, dass {Name} seine Teekanne über die richtige Brücke trägt und wieder zurück."
     },
     {
       "with": "villager:reynard-bettany",
       "cause": "Reynard zog ihm für die amtliche Begehung die letzte Bohle vorm Fuß weg. Die Urkunde schwamm bis zur Schleuse.",
-      "said": "{Name} hat mir bei der Begehung die letzte Bohle unterm Fuß weggezogen. Meine Urkunde ist bis zur Schleuse geschwommen."
+      "said": "{Name} hat mir bei der Begehung die letzte Bohle unterm Fuß weggezogen. Meine Urkunde ist bis zur Schleuse geschwommen.",
+      "told": "{Gegner} hat ihm bei der Begehung das letzte Brett vor den Füßen weggezogen, und {Name} ist die Urkunde davongeschwommen."
     }
   ],
   "protects": [
@@ -144,16 +146,37 @@
       "kind": "object",
       "name": "der Küchentisch mit den vier Tassen",
       "text": "Seine Frau hat ihn aus der Aussteuer mitgebracht. Im Holz ist die Delle vom letzten gemeinsam geköpften Ei.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Den Tisch hat seine Frau mit in die Ehe gebracht. Vier Tassen stehen drauf, immer am selben Fleck.",
+        "Im Tisch ist eine Delle, da haben die beiden sonntags die Eier aufgeschlagen. {Name} streicht drüber, wenn er redet."
+      ]
     },
     {
       "id": "bogen",
       "kind": "place",
       "name": "der mittlere Brückenbogen",
       "text": "Genau darunter blieb sein Ruderboot beim ersten Hochwasser heil. Hat am Scheitel den schönsten Platz für seine Asche angekreuzt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Unter dem mittleren Bogen ist beim großen Hochwasser sein Boot heil geblieben. Seitdem hängt er dran.",
+        "{Name} will, dass man später seine Asche oben auf dem Bogen verstreut. Hat er jedem erzählt, auch beim Essen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat früher Brücken geprüft. Jetzt prüft er seinen Küchentisch, und du musst dich draufknien.",
+      "{Name} schreibt alles auf, was kaputt ist. Repariert hat er noch nie was.",
+      "Unter der Bahnbrücke wohnt er, in dem Steinhaus. Wenn ein Zug kommt, zählt er mit.",
+      "{Name} hält sich für die letzte Amtsperson, die hier was taugt. Sag das nicht dem Wachtmeister."
+    ],
+    "gone": [
+      "{Name} hat unter der Brücke gewohnt, die er früher geprüft hat. Getraut hat er ihr nie.",
+      "Wer {Name} besucht hat, musste auf den Tisch. Zur Probe. Dann gab’s Tee.",
+      "Er war im Ruhestand, aber das Aufschreiben konnte er nicht lassen."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

@@ -91,17 +91,20 @@
     {
       "with": "villager:ernest-ackroyd",
       "cause": "Der Ganter hat in die Kiste mit dem Unterzeug genistet. Bei der Versteigerung kam erst ein Ei zum Vorschein.",
-      "said": "{Name}s Ganter hat in meine Kiste mit dem Unterzeug genistet. Bei der Versteigerung kam als Erstes ein Ei raus."
+      "said": "{Name}s Ganter hat in meine Kiste mit dem Unterzeug genistet. Bei der Versteigerung kam als Erstes ein Ei raus.",
+      "told": "Der Ganter von {Gegner} hat {Name} in die Kiste mit der Wäsche genistet. Bei der Versteigerung kam zuerst ein Ei raus."
     },
     {
       "with": "villager:oswin-gedge",
       "cause": "Gedge hat nach der letzten Wägung im Saal verkündet, dem Alten sei das eigene Hemd schwerer als die Wahrheit.",
-      "said": "{Name} hat im Saal verkündet, mir sei das eigene Hemd schwerer als die Wahrheit. Vor allen."
+      "said": "{Name} hat im Saal verkündet, mir sei das eigene Hemd schwerer als die Wahrheit. Vor allen.",
+      "told": "{Gegner} hat vor allen Leuten gesagt, {Name} ist sein eigenes Hemd schwerer als die Wahrheit."
     },
     {
       "with": "villager:lavinia-jukes",
       "cause": "Der Rock seines Sohnes trug den Wäschezettel eines völlig anderen Mannes. Lavinia wollte für die Entfernung noch einen Penny.",
-      "said": "Am Rock meines Sohnes hing der Wäschezettel eines fremden Mannes. Und {Name} wollte fürs Abmachen noch einen Penny."
+      "said": "Am Rock meines Sohnes hing der Wäschezettel eines fremden Mannes. Und {Name} wollte fürs Abmachen noch einen Penny.",
+      "told": "{Gegner} hat den Waschzettel von einem fremden Mann im Rock seines Sohnes gelassen und wollte von {Name} fürs Rausholen noch Geld."
     }
   ],
   "protects": [
@@ -134,16 +137,37 @@
       "kind": "object",
       "name": "die Zollwaage mit der grünen Zunge",
       "text": "Auf der großen Platte standen sie am Hochzeitstag zu zweit. Er hat die Zahl hinten eingeritzt und seitdem keine Schraube mehr nachgestellt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf der Zollwaage stand {Name} am Hochzeitstag mit seiner Frau. Die Zahl hat er hinten eingeritzt.",
+        "Die Waage geht nicht richtig, das weiß jeder. {Name} hat nie eine Schraube dran gedreht, wegen der Zahl."
+      ]
     },
     {
       "id": "korb",
       "kind": "object",
       "name": "der Reisekorb aus gespaltener Weide",
       "text": "Im Henkel steckt noch das Stück Bahnsteigkarte, mit dem seine Frau ihm zum Abschied gewunken hat.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Am Griff vom Korb steckt noch ein Stück Bahnsteigkarte. Damit hat ihm seine Frau gewunken.",
+        "Ein alter Weidenkorb, die sieht man überall. Aber {Name} hat ihn nie aus der Hand gegeben."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} war Gepäckträger. Jetzt sitzt er im alten Zollschuppen und wiegt alles, sogar Hüte.",
+      "{Name} ist sechsundachtzig und sagt noch jedem, was er zu viel wiegt.",
+      "{Name} hat ständig Streit wegen seiner Waage. Mal mit Oswin, mal mit einem Ganter.",
+      "Er lässt die Unterhosen von seiner Frau wiegen, im Koffer. Vor allen Leuten. Mehr sag ich nicht."
+    ],
+    "gone": [
+      "Sechsundachtzig ist {Name} geworden. Der hat noch Koffer getragen, da war mein Vater klein.",
+      "{Name} hat alles gewogen, was in den Schuppen kam. Mich auch. Ich hab nicht nachgefragt.",
+      "Er hat seine Frau noch jeden Tag erwähnt. Sie hat ihm am Bahnsteig gewunken, das war seine Geschichte."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

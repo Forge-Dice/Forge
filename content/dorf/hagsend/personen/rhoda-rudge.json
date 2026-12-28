@@ -101,7 +101,8 @@
     {
       "with": "villager:wallace-sproat",
       "cause": "Der Kellermeister ließ die Ratsherren über ihren ersten Sud lachen und verkaufte ihr am nächsten Morgen die ausgespuckte Kostprobe im Fläschchen. Als Lehrgeld, sagte er.",
-      "said": "{Name} hat die Ratsherren über meinen ersten Sud lachen lassen. Und mir am nächsten Morgen die ausgespuckte Probe verkauft. Als Lehrgeld."
+      "said": "{Name} hat die Ratsherren über meinen ersten Sud lachen lassen. Und mir am nächsten Morgen die ausgespuckte Probe verkauft. Als Lehrgeld.",
+      "told": "{Gegner} hat den Rat über ihr erstes Bier lachen lassen. Und ihr dann das Ausgespuckte im Fläschchen verkauft."
     }
   ],
   "protects": [
@@ -142,16 +143,37 @@
       "kind": "place",
       "name": "der warme Streifen über der Darre",
       "text": "In diesem Stück Boden liegt ein Brett, unter das man die Füße schieben kann. In ihrem ersten Winter hat Orpah ihr hier die Zehen einzeln warm gerieben.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Über der Darre ist der Boden warm. Da hat die Schwester ihr im ersten Winter die Zehen gerieben.",
+        "{Name} schläft da oben, wo’s warm raufkommt. Und wo einmal beide geschlafen haben."
+      ]
     },
     {
       "id": "schild",
       "kind": "object",
       "name": "das kleine Emailschild",
       "text": "„Rudge“ steht drauf und darunter kleiner „Brauerin“. Das Häkchen für ein zweites Schild hat sie noch nicht absägen lassen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "„Rudge, Brauerin“ steht drauf. {Name} hat unten einen Haken für ein zweites Schild gelassen.",
+        "Das Schild hat {Name} von ihrem eigenen Geld. Die Schwester tut, als würd sie’s nicht sehen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht jetzt ihr eigenes Bier. Und ihre Schwester redet nicht mehr mit ihr.",
+      "{Name} zieht nachts einen Strich durch die Gerste. Drüben ist Schwester, hüben ist sie.",
+      "{Name} übt schon das Heimgehen. Allein. Sie will fort, glaub ich, sie traut sich bloß nicht.",
+      "{Name} ist dreiundzwanzig und will Rudge auf dem Fass stehen haben. Ihr Rudge."
+    ],
+    "gone": [
+      "{Name} wollte zeigen, dass sie auch brauen kann. Sie war knapp davor.",
+      "Durch die Gerste geht noch ihr Strich. Die Schwester stellt sich nicht drauf.",
+      "Sie hat die schweren Schuhe von der Schwester angezogen, wenn sie zum Bahnhof ist. Und ist jedes Mal wieder heim."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -92,7 +92,8 @@
     {
       "with": "villager:joseph-lunt",
       "cause": "Joseph hat das Boot, in dem Ivor die Karte vom Verwalter fand, im Dach versteckt und ihn dafür von der Wache suchen lassen.",
-      "said": "{Name} hat das Boot mit der Karte vom Verwalter im Dach versteckt. Und mich dafür von der Wache suchen lassen."
+      "said": "{Name} hat das Boot mit der Karte vom Verwalter im Dach versteckt. Und mich dafür von der Wache suchen lassen.",
+      "told": "{Gegner} hat ein Boot versteckt und die Wache auf {Name} gehetzt, als hätt der es gestohlen."
     }
   ],
   "protects": [
@@ -141,16 +142,37 @@
       "kind": "object",
       "name": "die Pfeife für den zwölften Vogel",
       "text": "Auf dem leeren Schaft aus Knochen steht XII. Die Entenpfeife kann er ersetzen, diesen Rohling niemals. Er stammt aus dem Fundkorb der Perlenfischerin.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf der Pfeife steht eine Zwölf. Den Vogel dazu hat {Name} nie gefunden.",
+        "Der Knochen für die Pfeife ist von der Gwendolen. Drum gibt {Name} ihn nicht her."
+      ]
     },
     {
       "id": "insel",
       "kind": "place",
       "name": "die Sandbank vorm Schilf",
       "text": "Von hier hat er sie zuerst gesehen. Kommt Wasser, trägt er jeden Morgen eine Schaufel Sand hin, bis er wieder draufstehen kann.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Von der Sandbank aus hat {Name} die Gwendolen zum ersten Mal gesehen. Seitdem schippt er da jeden Morgen Sand nach.",
+        "Die Sandbank wär längst weg. {Name} schaufelt sie jeden Tag wieder hoch."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fängt Vögel und kann elf Rufe nachmachen. Nur wenn die Gwendolen kommt, kriegt er keinen raus.",
+      "{Name} schreibt Entschuldigungen und steckt sie in Schilfrohre. An wen, das weiß jeder.",
+      "{Name} wohnt im Schilf unterm Bahndamm. Da sieht er, wer nachts übers Wasser kommt.",
+      "{Name} ist schüchtern. Mit Vögeln redet er, mit Frauen hustet er."
+    ],
+    "gone": [
+      "{Name} konnte elf Vögel. Der zwölfte hat ihm immer gefehlt.",
+      "Im Schilf stecken noch seine Zettel. Es ist lauter Entschuldigung, und keiner hat sie gelesen.",
+      "{Name} war verliebt, und zwar unglücklich. Das hat hier jeder gewusst außer ihr."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

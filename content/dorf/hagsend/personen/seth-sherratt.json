@@ -103,7 +103,8 @@
     {
       "with": "villager:temperance-sherratt",
       "cause": "Hat sie beim Abholen der Kränze sagen hören, der Holzhändler habe keine Forderung mehr gegen die Familie gehabt. Als er sie danach fragte, presste sie ihm einen ganzen Bund Nelken in die Hand und ging heim.",
-      "said": "Ich hab {Name} sagen hören, der Holzhändler hätte gar keine Forderung mehr gegen uns gehabt. Als ich gefragt hab, hat sie mir Nelken in die Hand gedrückt und ist gegangen."
+      "said": "Ich hab {Name} sagen hören, der Holzhändler hätte gar keine Forderung mehr gegen uns gehabt. Als ich gefragt hab, hat sie mir Nelken in die Hand gedrückt und ist gegangen.",
+      "told": "{Gegner} hat gesagt, dass der Holzhändler gar kein Geld mehr zu kriegen hatte. Und als {Name} nachgefragt hat, hat sie ihm Nelken in die Hand gedrückt und ist weg."
     }
   ],
   "protects": [
@@ -168,7 +169,11 @@
       "kind": "object",
       "name": "das Schulterkissen mit den zwei Mulden",
       "text": "Einmal lag er nach der Arbeit mit dem Vater zusammen darauf. Der eine wollte vom andern wissen, ob er schon schlief. Das ging bis morgens.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf dem Kissen sind zwei Mulden vom Tragen. {Name} und sein Vater sind mal zusammen drauf eingeschlafen.",
+        "Das Kissen legt sich {Name} auf die Schulter, wenn der Sarg kommt. Ohne geht er nicht los."
+      ]
     },
     {
       "id": "kraehe",
@@ -176,9 +181,26 @@
       "name": "Krähe Hü",
       "text": "Hüpft auf dem Friedhof immer drei Schritte voraus und sieht sich um. Er wirft ihr die Kruste von der freien Schulter zu.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Krähe heißt Hü und hüpft vor dem Sarg her. {Name} gibt ihr immer die Brotkruste.",
+        "Wenn {Name} trägt, geht die Krähe voraus. Die Leute sagen, die kennt den Weg."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} trägt die Särge. Vorher legt er sich selber rein und lässt sich zur Probe tragen.",
+      "{Name} isst beim Leichenschmaus für jede Schulter einen Teller. Er hat ja zwei.",
+      "{Name} macht über alles einen Witz, nur über den Vater nicht.",
+      "{Name} ist sechsundzwanzig und hat schon mehr Tote getragen als mancher Verwandte."
+    ],
+    "gone": [
+      "{Name} hat so viele getragen. Jetzt fehlt vorn links einer.",
+      "Er hat sich jedes Mal zur Probe in die Kiste gelegt. Und ist lachend wieder aufgestanden.",
+      "Die Krähe wartet am Friedhof, drei Schritte vor dem Zug. Es kommt keiner."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

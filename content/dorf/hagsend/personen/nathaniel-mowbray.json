@@ -92,7 +92,8 @@
     {
       "with": "villager:peregrine-rawdon",
       "cause": "Rawdon hat beim letzten Gedenkritt vor den Witwen gefragt, wer diesmal die vier Eisen für den Verstorbenen bezahlt. Die Bahn hat jetzt einen Prüfer angekündigt.",
-      "said": "{Name} hat beim Gedenkritt vor den Witwen gefragt, wer diesmal die Eisen für den Toten zahlt. Jetzt schickt die Bahn einen Prüfer."
+      "said": "{Name} hat beim Gedenkritt vor den Witwen gefragt, wer diesmal die Eisen für den Toten zahlt. Jetzt schickt die Bahn einen Prüfer.",
+      "told": "{Gegner} hat vor allen Witwen gefragt, wer eigentlich die Hufeisen für das tote Pferd zahlt. {Name} kriegt jetzt einen Prüfer ins Haus."
     }
   ],
   "protects": [
@@ -175,16 +176,37 @@
       "name": "Wallach Pfeffer",
       "text": "Stand nach der Unglücksnacht mit einem abgerissenen Strang vor der Tür. Seither legt Nathaniel sich bei jedem Gewitter zu ihm ins Stroh. Er behauptet, der Gaul habe Angst.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Wallach ist in der Unglücksnacht mit gerissenem Zaumzeug heimgekommen. Allein.",
+        "Pfeffer ist alt und hat einen weißen Stern. {Name} würde eher das Haus hergeben als den."
+      ]
     },
     {
       "id": "aufstieg",
       "kind": "place",
       "name": "der Aufsteigstein am Dornhof",
       "text": "Eine Stufe für den Vater, eine für Olive. Als der Stall brannte, saß die ganze Familie darauf und zählte die Pferde immer wieder durch.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf dem Stein ist {Name} schon als Kind aufs Pferd gestiegen. Wie alle Mowbrays.",
+        "Als der Stall gebrannt hat, saß die ganze Familie auf dem Stein und hat die Pferde gezählt. Es fehlten welche."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} züchtet Pferde. Vor der Gedenkfeier malt er einem den Stern schwarz und tut, als wär’s ein anderes.",
+      "{Name} lässt den Gaul die Käufer aussuchen. Nimmt er dir die Mütze ab, zahlst du ein Pfund mehr.",
+      "{Name} schläft bei Gewitter im Stall. Er sagt, der Gaul hat Angst. Der Gaul schaut anders.",
+      "{Name} spricht über das Unglück nur mit Pferden. Mit mir nie."
+    ],
+    "gone": [
+      "{Name} hat für jedes tote Pferd die Mütze abgenommen. Ich nehm jetzt meine ab.",
+      "Der alte Wallach mit dem Stern steht im Regen und wartet. {Name} hat ihn immer reingeholt.",
+      "Seit der Unglücksnacht hat {Name} nicht mehr richtig geschlafen."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

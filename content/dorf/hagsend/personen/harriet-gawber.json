@@ -91,7 +91,8 @@
     {
       "with": "villager:hamish-crowle",
       "cause": "Er hat in der letzten Fuhre das Brennholz für die Küche als halbes Fuder mitgezählt. Sie musste einem Haus die kalte Stube erklären.",
-      "said": "{Name} hat mein Küchenholz als halbes Fuder Torf mitgezählt. Ich musste einem Haus die kalte Stube erklären."
+      "said": "{Name} hat mein Küchenholz als halbes Fuder Torf mitgezählt. Ich musste einem Haus die kalte Stube erklären.",
+      "told": "{Gegner} hat bei der Torflieferung geschummelt, und {Name} musste einer Familie erklären, warum die Stube kalt bleibt."
     }
   ],
   "protects": [
@@ -165,7 +166,11 @@
       "kind": "object",
       "name": "der Pachtbrief mit dem Loch",
       "text": "Auf der leeren Rückseite hat sie die Namen der Familien vermerkt, die in ihrem ersten Winter kein Feuer hatten. Vorn sind alle versorgt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In dem Pachtbrief ist ein Loch, genau an der wichtigen Stelle. Der Müller sagt, er gilt trotzdem.",
+        "Hinten auf dem Brief hat {Name} die Familien aufgeschrieben, die mal kein Feuer hatten. Das ist ihr wichtiger als das Vordere."
+      ]
     },
     {
       "id": "glucke",
@@ -173,9 +178,26 @@
       "name": "Glucke Tante",
       "text": "Setzt sich jeden Winter in das erste Fuder und fährt bis zur letzten Hütte mit. Zur Rückkehr sagt Harriet erst Tante guten Abend, dann ihrem Mann.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Glucke fährt im Winter auf dem ersten Torfwagen mit, bis zur letzten Hütte.",
+        "Tante heißt das Huhn. Alle Kinder kennen es, und {Name} grüßt es zuerst."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} teilt den Torf aus. Bei ihr kriegt jeder was, auch der, der nicht zahlen kann.",
+      "{Name} hat einen alten Pachtbrief mit einem Loch drin. Damit ärgert sie den Müller seit Jahren.",
+      "{Name} legt jedem einen warmen Ziegel mit in den Torf. Ich hab sie noch nie krank erlebt.",
+      "{Name} kann lesen, was andere unterschreiben. Darum fragen sie alle zuerst."
+    ],
+    "gone": [
+      "{Name} hat dafür gesorgt, dass keiner friert. Der Winter kommt, und sie ist nicht da.",
+      "Sie hat jede Familie aufgeschrieben, die mal kein Feuer hatte. Vergessen hat sie keine.",
+      "{Name} hat zuerst dem Huhn guten Abend gesagt und dann ihrem Mann. Der hat das ausgehalten."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

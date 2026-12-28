@@ -100,7 +100,8 @@
     {
       "with": "villager:matthew-mowbray",
       "cause": "Die frischen Grenzsteine schneiden den Weg zur Tränke ab. Für das erste Schaf ließ der Alte ihn noch durch. Für das zweite zog er schon die Mütze zum Kassieren.",
-      "said": "{Name}s neue Grenzsteine schneiden mir den Weg zur Tränke ab. Fürs erste Schaf hat er mich noch durchgelassen. Fürs zweite wollte er Geld."
+      "said": "{Name}s neue Grenzsteine schneiden mir den Weg zur Tränke ab. Fürs erste Schaf hat er mich noch durchgelassen. Fürs zweite wollte er Geld.",
+      "told": "Der alte {Gegner} steht an den neuen Grenzsteinen und will Geld für jedes Schaf, das {Name} zum Wasser bringt."
     }
   ],
   "protects": [
@@ -174,16 +175,37 @@
       "name": "Leitschaf Näschen",
       "text": "Hat den Kopf schon als Lamm unter seine Jacke gesteckt. Wenn er auf dem Heimweg mit niemandem schimpft, kommt es nachsehen, ob er noch Luft kriegt.",
       "strength": 5,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Das alte Leitschaf steckt den Kopf unter seine Jacke. {Name} nennt es Näschen, aber nicht vor anderen.",
+        "Wenn {Name} nicht schimpft, macht sich das Schaf Sorgen. Das ist gescheiter als mancher Doktor."
+      ]
     },
     {
       "id": "traenke",
       "kind": "place",
       "name": "die Viehtränke an der alten Grenze",
       "text": "Der Rand ist von den vielen Schnauzen dünn wie eine Teetasse. An der Schmalseite ist eine Kerbe für sein Kinn. Dort hat er als Junge zwischen den Schafen mitgetrunken.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Aus der Tränke hat {Name} als Kind mit den Schafen getrunken. Vorn ist eine Kerbe für sein Kinn.",
+        "Um die Tränke streiten Dornhof und Kreidehof, seit ich denken kann. {Name} am lautesten."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Schäfer vom Kreidehof. Der wäscht seinen Schafen die Füße in der Kirchenschüssel.",
+      "{Name} schläft bei den Lämmern und legt eine Rübe in sein Bett. Damit’s keiner merkt. Merkt jeder.",
+      "{Name} schimpft den ganzen Tag. Wenn er still ist, kommt das Schaf nachschauen.",
+      "{Name} braucht das Wasser an der Tränke. Und der Dornhof will ihn nicht lassen. Das wird noch was."
+    ],
+    "gone": [
+      "{Name} hat so viel geschimpft, dass man die Schafe erst jetzt hört.",
+      "Sein altes Leitschaf steht am Gatter und schaut. Den Kopf steckt’s jetzt unter nichts mehr.",
+      "In seinem Bett lag noch die Rübe. Ich hab lachen müssen. Dann nicht mehr."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

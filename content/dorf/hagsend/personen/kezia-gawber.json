@@ -92,7 +92,8 @@
     {
       "with": "villager:charles-cripps",
       "cause": "Charles behielt die Tasche eines Mannes, der eingestiegen ist. Kezia hörte den Fahrgast noch einmal ums Öffnen bitten.",
-      "said": "{Name} hat die Tasche eines Fahrgasts behalten. Ich hab den Mann noch ums Aufmachen bitten hören."
+      "said": "{Name} hat die Tasche eines Fahrgasts behalten. Ich hab den Mann noch ums Aufmachen bitten hören.",
+      "told": "{Gegner} hat einem Fahrgast die Tasche abgenommen, bevor der eingestiegen ist, und {Name} hat gehört, wie der Mann noch mal rauswollte. Der Zug ist dann verunglückt."
     }
   ],
   "protects": [
@@ -173,16 +174,37 @@
       "kind": "object",
       "name": "die schmale Messingklinke",
       "text": "Ihr Mann hat den Griff um eine Handbreit versetzt, weil ihr der Schlüsselbund früher ans Knie schlug. Sie hält ihn heute noch auf der alten Höhe.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Klinke ist von der Tür, die in der Unglücksnacht nicht aufging. {Name} trägt sie immer bei sich.",
+        "Ihr Mann hat den Griff mal versetzt, damit sie sich nicht das Knie stößt. Das hat {Name} mir erzählt."
+      ]
     },
     {
       "id": "kueche",
       "kind": "place",
       "name": "die Schwelle der Wärterküche",
       "text": "Auf der Innenseite ist die Stelle hell geblieben, wo er abends die Schuhe auszog. Beim Wischen spart sie beide Füße aus.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf der Schwelle ist ein heller Fleck, da hat ihr Mann die Schuhe ausgezogen.",
+        "{Name} wischt die Küche jeden Tag, aber um den Fleck an der Tür wischt sie herum."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist die Witwe vom Schrankenwärter. Bei Neumond hängt sie alle Türen aus.",
+      "{Name} lässt dich klopfen, bis du klopfst wie ihr toter Mann. Dann darfst du rein. Setz dich nicht auf seinen Platz.",
+      "{Name} hat eine Klinke in der Tasche, von dem Abend damals. Die gibt sie nicht aus der Hand.",
+      "{Name} schläft bei offener Tür. Weil sie keine mehr hat."
+    ],
+    "gone": [
+      "{Name} hat immer noch auf ihn gewartet. Vielleicht ist er ja jetzt gekommen.",
+      "Ihre Türen lehnen alle an der Wand. Jeder kann rein, und sie ist nicht da.",
+      "Seit dem Unglück war {Name} wie ein Haus ohne Dach."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

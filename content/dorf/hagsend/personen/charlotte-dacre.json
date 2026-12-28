@@ -93,7 +93,8 @@
     {
       "with": "villager:euphemia-duckett",
       "cause": "Duckett hat ihr Binsenlicht als Ursache für die Sperre am Abort angegeben. Jetzt werden keine Dochte mehr bestellt.",
-      "said": "{Name} hat mein Binsenlicht für die Sperre am Abort verantwortlich gemacht. Seitdem bestellt keiner mehr Dochte bei mir."
+      "said": "{Name} hat mein Binsenlicht für die Sperre am Abort verantwortlich gemacht. Seitdem bestellt keiner mehr Dochte bei mir.",
+      "told": "{Gegner} hat behauptet, der Abort ist wegen ihrem Licht gesperrt. Seitdem kauft keiner mehr Dochte bei {Name}."
     }
   ],
   "protects": [
@@ -126,16 +127,37 @@
       "kind": "object",
       "name": "die lange Leine mit den Handschlaufen",
       "text": "Der winzige erste Griff ist ihrer. Seit sie vorn geht, darf dort jeder hinfassen, der keine Hand mehr findet.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "An der Leine sind lauter Schlaufen, für jeden eine. Die kleinste ganz vorn war mal ihre eigene.",
+        "Mit der Leine hat {Name} die Leute durchs Dunkle geführt. Ich hab mich auch schon drangehängt."
+      ]
     },
     {
       "id": "steg",
       "kind": "place",
       "name": "die drei trockenen Schritte vorm Haus",
       "text": "Hier macht sie die Augen auf. Beim Hochwasser hielt Edmund ihr drei Tage ein Brett vor die Tür.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Vor ihrer Hütte sind drei trockene Schritte, sonst nur Schlamm. Da bleibt {Name} immer kurz stehen.",
+        "Beim Hochwasser hat ihr der Edmund da drei Tage lang ein Brett vor die Tür gehalten."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} flicht die Dochte für die Laternen. Und sie führt die Leute im Dunkeln heim, mit geschlossenen Augen.",
+      "{Name} hat vor nichts Angst, was dunkel ist. Vor schlechten Rechnungen schon eher.",
+      "Wenn Nebel ist, häng dich an {Name}. Die findet jedes Haus.",
+      "{Name} ist geduldig. Die hat für jeden Angsthasen eine eigene Schlaufe an der Leine."
+    ],
+    "gone": [
+      "{Name} hat uns bei Nebel nach Hause gebracht. Jetzt müssen wir selber schauen.",
+      "Sie ist mit zuen Augen gegangen und nie gestolpert. Drum versteh ich’s nicht.",
+      "Ohne {Name} gibt’s auch keine Dochte mehr. Kauf dir Kerzen, solang noch welche da sind."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

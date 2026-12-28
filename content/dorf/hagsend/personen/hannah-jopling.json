@@ -88,7 +88,8 @@
     {
       "with": "villager:lawrence-jopling",
       "cause": "Er hat in ihrem Namen eine gesunde Frau auf Lebenszeit zur Behandlung bestellt und kassiert bei ihrem angeblichen Sohn.",
-      "said": "{Name} hat in meinem Namen eine gesunde Frau auf Lebenszeit zur Behandlung bestellt. Und kassiert bei ihrem Sohn."
+      "said": "{Name} hat in meinem Namen eine gesunde Frau auf Lebenszeit zur Behandlung bestellt. Und kassiert bei ihrem Sohn.",
+      "told": "{Gegner} hat in ihrem Namen eine gesunde Frau zur Dauerbehandlung angemeldet und dafür kassiert. {Name} hat’s als Letzte erfahren."
     }
   ],
   "protects": [
@@ -152,16 +153,37 @@
       "kind": "object",
       "name": "die links angeschlagene Tasse",
       "text": "Die Mutter rührte den Tee immer linksherum. Bei jeder Runde stieß der Löffel an die angeschlagene Stelle. Sie hört das noch gern.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Tasse ist links angeschlagen, von ihrer Mutter. Die hat immer linksrum gerührt.",
+        "{Name} hat nur aus der einen Tasse getrunken. Sie mag das Klackern vom Löffel."
+      ]
     },
     {
       "id": "beet",
       "kind": "place",
       "name": "das Kräuterbeet im alten Wagenrad",
       "text": "Für jede Speiche ein kleiner Abschnitt. In dem für den Arzt wächst eine einzige Brennnessel, die sie seit Jahren ungestört lässt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das Beet ist ein altes Wagenrad, für jede Speiche ein Kraut.",
+        "Im Beet ist ein Stück für den Doktor, da wächst eine Brennnessel. {Name} gießt die sogar."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} kennt jedes Kraut. Bezahlt wird sie erst, wenn der Kranke wieder laufen kann.",
+      "{Name} fragt bei jeder Beerdigung, wo die Hände lagen. Auf der Decke oder drunter. Merk’s dir.",
+      "Zu {Name} gehen die Leute, die dem Doktor nicht trauen. Das sind viele.",
+      "{Name} wohnt am Moorrand unter einem grünen Glasdach. Nachts leuchtet das."
+    ],
+    "gone": [
+      "{Name} hat mir mal das Fieber weggekocht. Geschmeckt hat’s wie Stiefel.",
+      "Wer krank war und kein Geld hatte, ging zu {Name}. Jetzt geht er nirgends mehr hin.",
+      "Die Kräuter in ihrem Garten blühen einfach weiter. Als wär nichts."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

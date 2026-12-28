@@ -108,12 +108,14 @@
     {
       "with": "villager:unity-toller",
       "cause": "Sie liest im Armenhaus aus der Aussage vor und lässt die Leute mit den Löffeln gegen den Topf schlagen, wenn ein Horn zu viel vorkommt. Die erste Reihe kriegt schon keinen Kredit mehr bei ihm.",
-      "said": "{Name} liest im Armenhaus aus der Aussage vor und lässt die Leute auf die Töpfe schlagen, wenn ein Horn zu viel vorkommt."
+      "said": "{Name} liest im Armenhaus aus der Aussage vor und lässt die Leute auf die Töpfe schlagen, wenn ein Horn zu viel vorkommt.",
+      "told": "{Gegner} liest im Armenhaus seine Aussage vor, und alle hauen auf die Töpfe, wenn {Name} darin lügt."
     },
     {
       "with": "villager:miriam-nettleby",
       "cause": "Miriam besteht seit dem Prozess darauf, ihm das Hörrohr beim Fleischkauf an die Stirn zu halten. Er hört die Kuh jedes Mal darin blöken.",
-      "said": "{Name} hält mir seit dem Prozess beim Fleischkauf das Hörrohr an die Stirn. Ich hör jedes Mal die Kuh darin."
+      "said": "{Name} hält mir seit dem Prozess beim Fleischkauf das Hörrohr an die Stirn. Ich hör jedes Mal die Kuh darin.",
+      "told": "Die alte {Gegner} hält ihm im Laden das Hörrohr an die Stirn und fragt, ob {Name} die Kuh auch hört."
     }
   ],
   "protects": [
@@ -162,16 +164,37 @@
       "kind": "object",
       "name": "die Kuhglocke mit dem Sprung",
       "text": "Die Glocke hing an jedem ersten Kalb, das sein Vater im Frühjahr zum Markt fuhr. Zuletzt hing sie an Tollers Roter. Beim ersten Freispruch will er läuten. Bis jetzt hat er nur geprüft, ob der Riemen hält.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Glocke hing zuletzt an der roten Kuh vom Toller. An der, um die’s vor Gericht ging.",
+        "{Name} hat gesagt, wenn mal einer freigesprochen wird, läutet er. Bis jetzt ist es still."
+      ]
     },
     {
       "id": "vorplatz",
       "kind": "place",
       "name": "das Pflaster vorm Schlachthaus",
       "text": "Hier hat sein Vater den Wagen gewendet und ihn die Zügel halten lassen. Eine einzelne Radspur läuft in den weichen Stein bis vor Mutters Tür.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Vor dem Schlachthaus hat {Name} als Bub die Zügel halten dürfen. Die Radspur vom Vater sieht man noch.",
+        "Da ist eine Rille im Pflaster, bis vor die Tür von seiner Mutter. {Name} kehrt sie jeden Samstag aus."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Schlachter. Bei ihm liegt die Kuh so auf der Bank, wie sie mal war. Fehlt was, fragt er dich.",
+      "{Name} träumt von zwölf Rinderköpfen, die über ihn urteilen. Er hat mal vor Gericht gegen einen ausgesagt.",
+      "{Name} hat gesagt, der Toller hat die Kuh gestohlen. Vor Gericht. Und jetzt schläft er schlecht.",
+      "Das Fleisch von {Name} ist gut. Die Rechnung merkst du dir länger."
+    ],
+    "gone": [
+      "{Name} hat vor Gericht was gesagt, das nicht jeder geglaubt hat. Da hat er ein paar Feinde.",
+      "Die Bank ist leer. {Name} hätte erst mal alles wieder zusammengelegt.",
+      "Nachts hat er mit Rinderköpfen verhandelt. Er hat nie gewonnen."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

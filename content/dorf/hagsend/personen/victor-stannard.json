@@ -109,7 +109,8 @@
     {
       "with": "villager:verity-tredwell",
       "cause": "Verity hat im Beisein des Notars seine Rechnung unter „Familiensorgen“ abgelegt. Seither müssen seine Bücher zur Prüfung ins Arzthaus, und der Notar prüft jedes Mal mit feuchtem Daumen.",
-      "said": "{Name} hat vor dem Notar meine Rechnung unter „Familiensorgen“ abgelegt. Jetzt müssen meine Bücher zur Prüfung ins Arzthaus."
+      "said": "{Name} hat vor dem Notar meine Rechnung unter „Familiensorgen“ abgelegt. Jetzt müssen meine Bücher zur Prüfung ins Arzthaus.",
+      "told": "{Gegner} hat seine Rechnung vor dem Notar unter „Familiensorgen“ abgelegt. Seither prüft der Notar jedes Buch von {Name}, mit nassem Daumen."
     }
   ],
   "protects": [
@@ -156,16 +157,37 @@
       "kind": "object",
       "name": "das Falzbein mit der stumpfen Nase",
       "text": "Der alte Meister hat ihm ein kleines Ohr in den Griff geschnitten. Victor hält es bei jedem neuen Band erst einmal an die Seite, die leise knackt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Falzbein hat ein kleines Ohr im Griff. Damit horcht {Name}, ob ein Buch knackt.",
+        "Das hat {Name} von seinem alten Meister. Er legt’s zuerst ans Buch und dann an sein eigenes Ohr."
+      ]
     },
     {
       "id": "fensterplatz",
       "kind": "place",
       "name": "der Fensterplatz in der Leimküche",
       "text": "Hier klemmte er seiner Mutter das Gesangbuch zwischen zwei Brettchen, als ihr die Hände zu zittern anfingen. Am unteren Brett sieht man noch, bei welchem Lied sie immer mit dem Löffel den Takt schlug.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Am Fenster hat er seiner Mutter das Gesangbuch gehalten, als sie’s nicht mehr konnte.",
+        "In der Leimküche stinkt’s, aber am Fenster geht’s. Da saß früher die Mutter von {Name} und hat den Takt geklopft."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} bindet Bücher. Nachts schläft das neue neben ihm im Bett. Er sagt, dann hört er, welche Seite nicht will.",
+      "{Name} steht sonntags an der Kirche und fragt, bei welchem Lied du rot geworden bist.",
+      "{Name} hat mehr gelesen, als ihm gehört. Und er hebt’s auf.",
+      "{Name} bindet dir auch ein Heft, das du lieber nicht zeigen willst. Dann hat er’s halt auch gesehen."
+    ],
+    "gone": [
+      "{Name} hat gelesen, was er gebunden hat. Das ist ihm vielleicht zu viel geworden. Oder wem anderen.",
+      "Im Bett liegt noch das letzte Buch. Es ist zu.",
+      "Er hat für Schweigen Geld genommen. Da freut sich jetzt der eine oder andere."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

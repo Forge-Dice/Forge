@@ -93,7 +93,8 @@
     {
       "with": "villager:sylvia-upton",
       "cause": "Mutter hat beim letzten Totenlied ihre schönste Pause für einen Witwer verbraucht. Sophy hat den Mann nachher allein auf der Treppe sitzen sehen. Die Murmel bekam sie auch nicht wieder.",
-      "said": "Meine Mutter hat ihre schönste Pause beim Totenlied für einen Witwer verbraucht. Und meine Murmel hab ich auch nicht wiedergekriegt."
+      "said": "Meine Mutter hat ihre schönste Pause beim Totenlied für einen Witwer verbraucht. Und meine Murmel hab ich auch nicht wiedergekriegt.",
+      "told": "{Gegner} hat ihre beste Pause für einen Witwer hergegeben. {Name} hat den Mann danach weinen gesehen und kriegt nicht mal ihre Murmel zurück."
     }
   ],
   "protects": [
@@ -151,7 +152,11 @@
       "name": "die kleine blaue Tintenflasche",
       "text": "Onkel Simon hat einen Korken mit zwei Spitzen geschnitzt. Einmal aufdrücken, schon schaut die Aufsicht wieder.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Aus dem Fläschchen malt sich {Name} die Augen auf die Hand. Der Onkel hat ihr den Stempel geschnitzt.",
+        "Zweimal drücken, zwei Augen. {Name} nimmt das Fläschchen überall mit, auch in die Kirche."
+      ]
     },
     {
       "id": "echo",
@@ -159,9 +164,26 @@
       "name": "das Gewölbe über dem Chor",
       "text": "Wenn sie sich beim Einsingen beeilt, hält der erste Ton noch, wenn der zweite kommt. So singt sie mit sich selbst im Duett.",
       "strength": 4,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Unterm Gewölbe hallt es so, dass {Name} mit sich selber zweistimmig singen kann.",
+        "{Name} geht da allein hin und singt gegen das Echo. Das Echo gewinnt nicht oft."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} singt im Chor und niest genau dann, wenn’s keiner brauchen kann. Der Pfarrer wartet schon drauf.",
+      "{Name} hat sich Augen auf die Hand gemalt. Die Hand passt auf, dass die anderen nicht schwätzen.",
+      "{Name} ist dreizehn und hat eine Stimme, da kriegst du Gänsehaut. Und dann niest sie.",
+      "{Name} wird für Pausen bezahlt. Also für das Niesen. Frag lieber die Mutter."
+    ],
+    "gone": [
+      "Im Chor niest keiner mehr. Der Pfarrer hat mitten im Lied aufgehört und gewartet.",
+      "Dreizehn. Beim Singen war’s, als wären es zwei. Jetzt ist es keine.",
+      "Das Tintenfläschchen mit den aufgemalten Augen steht noch auf dem Harmonium."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

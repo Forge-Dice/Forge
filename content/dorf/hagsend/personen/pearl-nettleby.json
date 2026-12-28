@@ -94,7 +94,8 @@
     {
       "with": "villager:peter-mowbray",
       "cause": "Peter hat der Wache erzählt, an ihrer Wäscheleine hätten die grünen Handschuhe des Feldhüters gehangen. Mutter musste alle frisch gewaschenen Strümpfe einzeln abnehmen.",
-      "said": "{Name} hat der Wache erzählt, an unserer Leine hingen die Handschuhe vom Feldhüter. Mama musste jeden Strumpf einzeln abnehmen."
+      "said": "{Name} hat der Wache erzählt, an unserer Leine hingen die Handschuhe vom Feldhüter. Mama musste jeden Strumpf einzeln abnehmen.",
+      "told": "{Gegner} hat der Wache erzählt, dass die Handschuhe vom toten Feldhüter bei {Name} an der Leine hängen. Die Mutter musste die ganze Wäsche runternehmen."
     }
   ],
   "protects": [
@@ -160,16 +161,37 @@
       "name": "Hütehund Knick",
       "text": "Das linke Ohr steht nur, wenn der Rest vom Hund schläft. Pearl hat ihn aus einem Korb voll spitzer Ohren genau daran erkannt.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Beim Hund steht ein Ohr nur, wenn er schläft. {Name} hat ihn sich deswegen ausgesucht.",
+        "Knick hört auf keinen außer {Name}. Und auf sie auch nur manchmal."
+      ]
     },
     {
       "id": "heft",
       "kind": "object",
       "name": "das Heft mit dem Löschblatt",
       "text": "Alle, die ihm schon etwas beigebracht haben, stehen mit ihrem Namen drin. Auf der letzten Seite ist ein Platz für die Pfote frei, wenn er ausgelernt hat.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In dem Heft steht, was der Hund schon kann und wer’s ihm beigebracht hat. Es ist nicht voll.",
+        "Auf der letzten Seite soll einmal der Hund mit der Pfote unterschreiben. {Name} freut sich da seit Monaten drauf."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} stellt dir Wasser vor die Tür, wenn ihr was leidtut. Ist der Napf leer, hast du ihr verziehen.",
+      "{Name} wollte ihrem Hund das Hüten beibringen. Jetzt läuft er verkehrt herum, und sie sagt, das war ihr Fehler.",
+      "{Name} ist zwölf und entschuldigt sich für Sachen, die sie gar nicht gemacht hat.",
+      "{Name} ist die Kleine vom Kreidehof. Die ist mit den Schafen draußen, bevor du wach bist."
+    ],
+    "gone": [
+      "Vor meiner Tür steht noch ein Napf von {Name}. Ich hab ihn jetzt ausgetrunken.",
+      "Zwölf. Da soll man mit dem Hund herumlaufen und sonst nichts.",
+      "Der Hund wartet auf den Pfiff. Auf den falschen, den nur {Name} kann."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

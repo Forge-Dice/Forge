@@ -94,7 +94,8 @@
     {
       "with": "villager:selma-whitcombe",
       "cause": "Hat dem Vorgänger gesteckt, wann Sylvia die Beschwerde verfasst hat. Jetzt sitzt der Mann am Sonntag auf der Treppe und hält ihr mit beiden Händen die Tür auf.",
-      "said": "{Name} hat meinem Vorgänger verraten, wann ich die Beschwerde geschrieben hab. Jetzt hält er mir jeden Sonntag mit beiden Händen die Tür auf."
+      "said": "{Name} hat meinem Vorgänger verraten, wann ich die Beschwerde geschrieben hab. Jetzt hält er mir jeden Sonntag mit beiden Händen die Tür auf.",
+      "told": "{Gegner} hat dem alten Organisten gesagt, wer ihn angezeigt hat. Jetzt sitzt er jeden Sonntag da und hält {Name} die Tür auf."
     }
   ],
   "protects": [
@@ -151,7 +152,11 @@
       "name": "das Harmonium mit der hellen Taste",
       "text": "Das hohe F ist aus der Knochenschnalle an Mutters Gürtel geschnitten. An einer Ecke ist noch das Loch für den Dorn.",
       "strength": 5,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Eine Taste ist hell. Die ist aus der Schnalle vom Gürtel ihrer Mutter geschnitten.",
+        "Auf dem Harmonium hat {Name} daheim gelernt. Das hohe F ist die Mutter, sagt sie."
+      ]
     },
     {
       "id": "stiege",
@@ -159,9 +164,26 @@
       "name": "die Wendeltreppe zur Empore",
       "text": "Auf der breiten Stufe auf halber Höhe hat sie Sophy zum ersten Mal allein singen lassen. Von unten hörte es sich an, als wären es zwei.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Auf der Wendeltreppe hat die Kleine zum ersten Mal allein gesungen. {Name} hat unten gestanden und geweint.",
+        "Auf halber Höhe ist eine breite Stufe. Da übt die Sophy, wenn {Name} spielt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} spielt Orgel und schließt sich die Schuhe an. Wenn’s brennt, muss sie halt barfuß raus.",
+      "{Name} lässt die Pfeifen beichten. Und dann kriegen sie die Buße vom Sonntag.",
+      "{Name} hat die Stelle gekriegt, weil sie den Vorigen angezeigt hat. Der hört ihr jetzt immer zu.",
+      "{Name} spielt schön. Wenn’s in der Orgel quietscht, war’s das Kind."
+    ],
+    "gone": [
+      "Die Orgel ist aus. In den Schuhen am Pedal steckt keiner mehr.",
+      "{Name} hat jede Pfeife einzeln gekannt. Beichten müssen die jetzt woanders.",
+      "Sie hat auch mal einen angezeigt. Vielleicht hat der das nicht vergessen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

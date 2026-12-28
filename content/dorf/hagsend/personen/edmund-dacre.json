@@ -92,7 +92,8 @@
     {
       "with": "villager:elijah-cripps",
       "cause": "Elijah hat den Leuten die Scherben mit dem Blut als die letzten Stücke aus der Lampe seines toten Kollegen verkauft.",
-      "said": "{Name} hat blutige Scherben als die Reste aus der Lampe meines toten Kollegen verkauft."
+      "said": "{Name} hat blutige Scherben als die Reste aus der Lampe meines toten Kollegen verkauft.",
+      "told": "{Gegner} hat Scherben verkauft, angeblich aus der Lampe von seinem toten Kollegen. Mit Blut dran. Das hat {Name} ihm nie vergessen."
     }
   ],
   "protects": [
@@ -135,16 +136,37 @@
       "name": "die beiden grünen Lampen",
       "text": "Die eine ist etwas trüber. Der alte Lampenputzer nannte sie sein Glasauge. Edmund putzt sie noch immer zuerst.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Zwei grüne Lampen sind das, eine ist trüb. Der alte Lampenputzer hat sie sein Glasauge genannt.",
+        "{Name} putzt immer zuerst die trübe. Wegen dem Alten, der vor ihm da war."
+      ]
     },
     {
       "id": "leiter",
       "kind": "place",
       "name": "der Absatz auf der Signalleiter",
       "text": "Von dort aus hat man beim Warten den Rücken an warmem Blech. Seine Schwester hat als Kind auf der Stufe das Binden von Schuhen gelernt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Oben auf der Leiter ist ein Absatz, da ist das Blech warm. {Name} wartet da auf die Züge.",
+        "Auf der Stufe hat seine Schwester als Kind Schuhebinden gelernt. Das erzählt er gern."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} kümmert sich um die Laternen an der Bahn. Er schläft wenig und redet noch weniger.",
+      "Wer mit dem Zug wieder umkehrt, für den zündet {Name} ein grünes Licht in der Kirche an.",
+      "{Name} macht mit deinem Feuerzeug erst mal eine Windprobe. In alle vier Richtungen. Nimm dir Zeit.",
+      "Dem {Name} kannst du trauen, wenn’s dunkel ist. Der hat noch keine Lampe ausgehen lassen."
+    ],
+    "gone": [
+      "{Name} hat die Lichter gemacht. Schau raus, heut Nacht war’s so finster wie nie.",
+      "Er hat die Lampen geputzt, bis man sich drin sehen konnte. Die trübe zuerst, immer.",
+      "Beim Hochwasser hat {Name} drei Tage ein Brett gehalten, für seine Schwester. Der war so."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

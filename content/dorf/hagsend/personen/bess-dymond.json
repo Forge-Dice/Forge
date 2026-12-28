@@ -92,12 +92,14 @@
     {
       "with": "villager:florence-cripps",
       "cause": "Florence hat ihr erklärt, auf dem neuen Fahrschein werde sie mitsamt dem Karton im Nachbardorf landen. Dort kennt sie jeder.",
-      "said": "{Name} hat mir weisgemacht, mit dem neuen Fahrschein lande ich samt Karton im Nachbardorf. Da kennt mich jeder."
+      "said": "{Name} hat mir weisgemacht, mit dem neuen Fahrschein lande ich samt Karton im Nachbardorf. Da kennt mich jeder.",
+      "told": "{Gegner} hat ihr einen Fahrschein verkauft, mit dem {Name} bloß bis ins Nachbardorf gekommen wär."
     },
     {
       "with": "villager:elsie-firbank",
       "cause": "Elsie hat ihr aus Versehen zwei angeblich beantwortete Briefe im selben Bogen rostigen Papiers zurückgegeben. Jetzt weiß Bess, wo ihr Mann die Briefe gelesen haben soll.",
-      "said": "{Name} hat mir zwei Briefe zurückgegeben, die angeblich beantwortet waren. Jetzt weiß ich, wo mein Mann sie gelesen hat."
+      "said": "{Name} hat mir zwei Briefe zurückgegeben, die angeblich beantwortet waren. Jetzt weiß ich, wo mein Mann sie gelesen hat.",
+      "told": "{Gegner} hat ihr zwei Briefe zurückgegeben, die angeblich beantwortet waren. Seitdem glaubt {Name} ihr kein Wort mehr."
     }
   ],
   "protects": [
@@ -161,7 +163,11 @@
       "kind": "object",
       "name": "die Schachtel für zwölf Zylinder",
       "text": "Ihr Mann hat vor der letzten Reise den ganzen Boden mit dem Filz seines ersten Hutes ausgelegt. Am Rand steht die Größe seines Kopfes.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In die Schachtel passen zwölf Zylinder. Ihr Mann hat sie mit dem Filz von seinem ersten Hut ausgelegt.",
+        "{Name} schläft manchmal in der Schachtel. Probeweise, sagt sie."
+      ]
     },
     {
       "id": "paket",
@@ -169,9 +175,26 @@
       "name": "Maus Paket",
       "text": "Fährt in der Seitentasche bis zum Zoll und findet von dort allein zurück. Als Einzige hat sie eine Rückfahrkarte.",
       "strength": 3,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Das ist eine Maus. Sie fährt in der Posttasche mit bis zum Zoll und läuft allein zurück.",
+        "{Name} hat für die Maus sogar eine Rückfahrkarte gelöst. Das muss man sich mal vorstellen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht die Pakete bei der Post. Die legt sich selber in die Schachtel, um zu sehen, ob sie passt.",
+      "{Name} lässt sich jeden Tag die Taille messen. Mit Paketschnur. Alle müssen mal ran.",
+      "Ihr Mann ist auf Reisen, sagt {Name}. Schon ziemlich lang, sagen die anderen.",
+      "Bei {Name} geht kein Paket verloren. Es kommt höchstens in einem anderen Dorf an."
+    ],
+    "gone": [
+      "{Name} hat immer auf ihren Mann gewartet. Den Koffer hatte sie schon halb gepackt.",
+      "Bei der Post liegen die Pakete jetzt einfach herum. {Name} hat das im Kopf gehabt, alles.",
+      "Sie hat gern gelacht, die {Name}. Meistens über sich selber."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

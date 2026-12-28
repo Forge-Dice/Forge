@@ -90,7 +90,8 @@
     {
       "with": "villager:agatha-clegg",
       "cause": "Agatha hat dem Kirchspiel für einen Monat Armenfahrten bescheinigt, obwohl Samson die ganze Zeit im Stall war.",
-      "said": "{Name} hat dem Kirchspiel einen Monat Armenfahrten bescheinigt. Dabei stand mein Samson die ganze Zeit im Stall."
+      "said": "{Name} hat dem Kirchspiel einen Monat Armenfahrten bescheinigt. Dabei stand mein Samson die ganze Zeit im Stall.",
+      "told": "{Gegner} hat dem Kirchspiel einen Monat Krankenfahrten aufgeschrieben, die es nie gab, und {Name} sollte dafür geradestehen."
     }
   ],
   "protects": [
@@ -171,16 +172,37 @@
       "name": "Wallach Samson",
       "text": "Kam blind aus dem Rangierdienst. Auf dem Hof findet er sich am Klang ihrer Schürzenringe zurecht. Verstummen sie, bleibt er stehen.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Wallach ist blind. Er geht dem Klimpern von ihrer Schürze nach, sonst bleibt er stehen.",
+        "Samson hat früher Waggons gezogen. Als er blind wurde, wollte ihn keiner, nur {Name}."
+      ]
     },
     {
       "id": "kuhle",
       "kind": "place",
       "name": "die Sandkuhle am Pfarracker",
       "text": "Sobald er die Vorderbeine einknickt, setzt sie sich dazu. Beim Wälzen pusten sich beide den Sand aus der Nase.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "In der Sandkuhle wälzt sich ihr blindes Pferd. Und {Name} sitzt daneben und lacht.",
+        "Die Kuhle ist am Pfarracker. Der Pfarrer wollte sie schon lang zuschütten lassen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} führt den Stall. Sonntags hält sie den Pferden eine Predigt, und die ist besser als die vom Pfarrer.",
+      "{Name} hat ein blindes Pferd, das ihr überallhin nachläuft. Es hört auf die Ringe an ihrer Schürze.",
+      "Wer besoffen reitet, dessen Namen hängt {Name} an die Box statt den vom Pferd.",
+      "{Name} sagt dir ins Gesicht, was sie denkt. Das vertragen hier nicht viele."
+    ],
+    "gone": [
+      "{Name} hat die Pferde besser behandelt als die Reiter. Die Pferde haben’s auch eher verdient.",
+      "Der blinde Wallach steht am Tor und wartet auf {Name}. Das hält man kaum aus.",
+      "Laut war sie, aber gerecht. Bei ihr hat jeder sein Pferd zurückgekriegt."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

@@ -93,7 +93,8 @@
     {
       "with": "villager:thomasin-bettany",
       "cause": "Hat ihm vor der ganzen Schankstube für den Boden gedankt und gefragt, ob der Fisch schon beißt.",
-      "said": "{Name} hat mir vor der ganzen Schankstube für den Boden gedankt. Und gefragt, ob der Fisch schon beißt. Alle haben gelacht."
+      "said": "{Name} hat mir vor der ganzen Schankstube für den Boden gedankt. Und gefragt, ob der Fisch schon beißt. Alle haben gelacht.",
+      "told": "{Gegner} hat sich in der Schankstube bei {Name} für den Boden bedankt und gefragt, ob schon ein Fisch beißt. Alle haben gelacht, bloß er nicht."
     }
   ],
   "protects": [
@@ -166,16 +167,37 @@
       "kind": "place",
       "name": "der Wohnwinkel im Streckenwagen",
       "text": "Hinter dem Bremsrad ist ein winziger Tisch zum Ausklappen. Hier bekommt jedes Kind sonntags einzeln den Vater für sich.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In dem Streckenwagen ist hinterm Bremsrad ein Klapptisch. Da nimmt {Name} sonntags jedes Kind einzeln mit hin.",
+        "Viel Platz ist da nicht, zwei Leute und ein Tisch. Aber für seine Kinder war’s das Schönste."
+      ]
     },
     {
       "id": "wasserwaage",
       "kind": "object",
       "name": "die Wasserwaage aus Ulme",
       "text": "Die Blase geht um eine Daumenbreite vor. Damit hat er den schiefen Boden im Elternhaus endlich gerade gekriegt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Wasserwaage zeigt falsch an, einen Daumen breit. {Name} hat trotzdem alles damit gebaut.",
+        "Mit dem Ding hat {Name} bei seinen Eltern den Boden gerade gelegt. Seitdem gibt er’s nicht mehr her."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} läuft die Gleise ab und schaut, ob alles fest ist. Im Schlaf macht er das auch, bei seiner Mutter in der Stube.",
+      "{Name} hebt jeden Nagel auf und schlägt ihn in den nächsten Meilenstein. Die sehen aus wie Igel.",
+      "{Name} ist müde, immer. Drei Schichten und einen Stall voll Kinder.",
+      "Auf {Name} ist Verlass. Nur aufwecken darf man ihn nicht, wenn er im Schlaf läuft."
+    ],
+    "gone": [
+      "{Name} hat die Strecke gekannt, jede Schwelle. Jetzt fährt hier alles auf gut Glück.",
+      "Er hat Kinder daheim. Sonntags hat er jedes einzeln drangenommen, zum Reden.",
+      "{Name} ist im Schlaf gelaufen. Da hab ich zuerst gedacht: Vielleicht ist er bloß losgelaufen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

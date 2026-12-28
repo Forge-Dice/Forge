@@ -90,7 +90,8 @@
     {
       "with": "villager:dinah-chislett",
       "cause": "Sie benutzt die Abkürzung, nach der Pettifer sucht. Jeder Kunde kann den Eselspuren folgen.",
-      "said": "{Name} nimmt die Abkürzung, nach der Pettifer sucht. Jeder kann den Eselspuren bis zu mir folgen."
+      "said": "{Name} nimmt die Abkürzung, nach der Pettifer sucht. Jeder kann den Eselspuren bis zu mir folgen.",
+      "told": "{Gegner} nimmt mit dem Esel eine Abkürzung hinter seiner Werkstatt, und {Name} hat ihr das nie verziehen."
     }
   ],
   "protects": [
@@ -122,16 +123,37 @@
       "kind": "object",
       "name": "die Messlatte mit der Daumenkerbe",
       "text": "War die Türleiste in der Werkstatt des Vaters. Die oberste Marke hat er erst nach dessen Beerdigung erreicht.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Messlatte war mal eine Türleiste bei seinem Vater. Da sind die Striche drauf, wie groß {Name} als Kind war.",
+        "{Name} hat die Latte überallhin mitgenommen, sogar in die Kirche."
+      ]
     },
     {
       "id": "spur",
       "kind": "place",
       "name": "der Weg hinter der Radkammer",
       "text": "Hier hat er das erste Rad gerollt. Mittlerweile fährt jeder in Hagsend wenigstens einmal drüber.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Hinter der Radkammer ist ein Weg, da hat {Name} als Junge sein erstes Rad gerollt.",
+        "Den Weg benutzt das halbe Dorf. {Name} tut trotzdem, als wär’s seiner."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} baut Wagen und Räder. Wer ihm Geld schuldet, dem nimmt er am Zahltag die Räder weg.",
+      "{Name} geht bei jeder Beerdigung mit einer Messlatte hinterm Sarg her. Frag ihn bloß nicht, warum, das dauert.",
+      "Gute Räder macht er. Die halten länger als die Freundschaft mit ihm.",
+      "{Name} traut keiner Abkürzung. Der misst jeden Weg selber nach."
+    ],
+    "gone": [
+      "Die Räder von {Name} fahren hier noch in zwanzig Jahren. Er nicht mehr.",
+      "{Name} hat die Räder von den Schuldnern neben seinem Bett gestapelt. Da wollte so mancher ran.",
+      "Er war genau, bis auf den halben Zoll. Bei Rechnungen auch."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

@@ -93,7 +93,8 @@
     {
       "with": "villager:francis-chislett",
       "cause": "Francis hielt beim letzten Auszug den Wagen an, bis die Schaulustigen auch noch fürs Zuschauen zahlten. Ausziehen musste Adas Sitznachbarin.",
-      "said": "{Name} hat beim letzten Auszug den Wagen angehalten, bis die Gaffer fürs Zuschauen bezahlt hatten. Und eine arme Frau musste trotzdem raus."
+      "said": "{Name} hat beim letzten Auszug den Wagen angehalten, bis die Gaffer fürs Zuschauen bezahlt hatten. Und eine arme Frau musste trotzdem raus.",
+      "told": "Bei der letzten Räumung hat {Gegner} den Wagen angehalten und von den Zuschauern Geld kassiert. {Name} hat ein Spottlied draus gemacht."
     }
   ],
   "protects": [
@@ -126,16 +127,37 @@
       "kind": "object",
       "name": "die löchrige Walze",
       "text": "Vater hat ihr den Tanz beigebracht und ihn hinterher für sie auf die Walze gesetzt. Vom Teil, in dem sie sich drehen sollte, ist fast nichts mehr übrig.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf der Walze ist der Tanz, den ihr der Vater beigebracht hat. Es fehlen immer mehr Töne.",
+        "Für jeden Rauswurf hat {Name} einen Stift aus der Walze gebrochen. Bald spielt sie gar nichts mehr."
+      ]
     },
     {
       "id": "laube",
       "kind": "place",
       "name": "das Vordach der Güterhalle",
       "text": "Zwei Haken für den Karren, einer für den Hut. Die Miete fällt jedes Mal an, wenn man drinnen die Stühle zusammenrückt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Unter dem Vordach steht ihr Karren. Zwei Haken und ein Hut, mehr hat {Name} nicht.",
+        "{Name} zahlt für das Vordach sogar Miete. Für ein Dach ohne Wände."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} spielt Drehorgel und wohnt auf dem Karren. Überall fliegt sie raus, und jedes Mal wird das Lied kürzer.",
+      "{Name} stellt den linken Schuh hin, für die Münzen. Steck lieber keinen Zettel rein, das mögen manche nicht.",
+      "Die Orgel von {Name} hinkt. Tanzen kannst du dazu nur, wenn du auch hinkst.",
+      "{Name} hat hier schon vielen das Tanzen beigebracht. Mir nicht, ich hab zwei linke Füße."
+    ],
+    "gone": [
+      "{Name} hat an der Güterhalle gespielt, jeden Tag. Jetzt merkt man erst, wie still das da ist.",
+      "Sie war arm wie eine Maus und hat trotzdem zuerst gegrüßt.",
+      "Ihr Walzer hatte lauter Löcher. Ich pfeif ihn heut noch falsch, wegen ihr."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

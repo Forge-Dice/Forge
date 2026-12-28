@@ -91,7 +91,8 @@
     {
       "with": "villager:ambrose-dymond",
       "cause": "Ihr Onkel hat für die unzustellbaren Mahnungen bei Hamish Fuhrlohn verlangt. Der ging von ihrem Lohn ab.",
-      "said": "Mein Onkel hat für die unzustellbaren Mahnungen Fuhrlohn verlangt. Der ging von meinem Lohn ab."
+      "said": "Mein Onkel hat für die unzustellbaren Mahnungen Fuhrlohn verlangt. Der ging von meinem Lohn ab.",
+      "told": "{Gegner} hat für Briefe Fuhrlohn verlangt, die gar nicht zugestellt wurden. Das Geld hat man {Name} vom Lohn abgezogen."
     }
   ],
   "protects": [
@@ -164,7 +165,11 @@
       "kind": "object",
       "name": "der Türklopfer mit dem Messingmaul",
       "text": "Miles übt daran, ehe er die Treppe hochkommt. Sie erkennt ihn an der langen Pause nach dem ersten Versuch.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Türklopfer hat so ein Maul aus Messing. Ihr Miles übt daran das Fluchen, bevor er hochdarf.",
+        "{Name} erkennt an dem Klopfer, wer draußen steht. Bei Miles kommt immer erst nichts und dann viel."
+      ]
     },
     {
       "id": "igel",
@@ -172,9 +177,26 @@
       "name": "Igel Bote",
       "text": "Geht jeden Abend denselben Weg bis zur Hintertür der Mühle. Die Ankunft meldet Clara mit dem Hut in der Hand.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Igel läuft jeden Abend vom Posthof zur Mühle. Man kann die Uhr nach ihm stellen.",
+        "{Name} hat für den Igel den Hut gezogen, wenn er ankam. Für mich noch nie."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} trägt die Post aus. Sie flucht dabei, dass die Hunde weglaufen.",
+      "{Name} hat einen Liebsten, und dem bringt sie abends vor der Tür das Fluchen bei. Laut.",
+      "Briefe kommen bei {Name} an, das schon. Ob sie noch zu sind, ist eine andere Frage.",
+      "{Name} kennt jede Haustür in Hagsend. Und wer nicht aufmacht, den kennt sie auch."
+    ],
+    "gone": [
+      "{Name} hat bei jedem Wetter die Post gebracht. Geschimpft hat sie, aber gebracht hat sie sie.",
+      "Heut war kein Brief da. Da hab ich erst begriffen, dass {Name} nicht mehr kommt.",
+      "Sie hatte ein Mundwerk, das glaubst du nicht. Und dann küsst sie ihrem Miles die Fingerspitzen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

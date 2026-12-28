@@ -93,7 +93,8 @@
     {
       "with": "villager:tabitha-tredwell",
       "cause": "Die Botin ist bei ihrem Rückwärtsgang durch Winnies ordentlich aufgereihte Tassen gelaufen. Ausgerechnet die mit dem goldenen W fürs eigene Grab hat jetzt einen Sprung.",
-      "said": "{Name} ist rückwärts durch meine Tassen gelaufen. Ausgerechnet die mit dem goldenen W für mein Grab hat jetzt einen Sprung."
+      "said": "{Name} ist rückwärts durch meine Tassen gelaufen. Ausgerechnet die mit dem goldenen W für mein Grab hat jetzt einen Sprung.",
+      "told": "{Gegner} ist rückwärts durch ihre Tassen gelaufen, und die mit dem goldenen W hat jetzt einen Sprung. {Name} hat drei Tage nicht mit ihr geredet."
     }
   ],
   "protects": [
@@ -151,7 +152,11 @@
       "kind": "object",
       "name": "die Tasse mit dem goldenen W",
       "text": "Mutter hat sie auf dem Markt aus einer Kiste mit lauter V herausgesucht. Die zwei V sitzen so dicht zusammen, dass nur Winnie die Lücke sieht.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf der Tasse steht ein W, das aus zwei V zusammengesetzt ist. {Name} hat’s nie anders gewollt.",
+        "Die Tasse ist für ihr eigenes Grab gedacht. {Name} ist vierzehn. Mehr sag ich nicht."
+      ]
     },
     {
       "id": "bandmass",
@@ -159,9 +164,26 @@
       "name": "Schnecke Bandmaß",
       "text": "Von allen Schnecken schafft sie den Weg um den dicksten Rosenstiel am schnellsten. Auf dem Häuschen sitzt ein winziger blauer Punkt, damit die Siegerin nicht aus Versehen ein zweites Mal antreten muss.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Schnecke heißt Bandmaß und hat einen blauen Punkt. Bei {Name} gibt’s Schneckenrennen.",
+        "Die Schnecke ist die schnellste am Friedhof. Viel heißt das nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} setzt den Knospen Papierhüte auf. Sie will wissen, ob die Farbe von oben kommt.",
+      "{Name} stellt den Toten Regenwasser hin. In Puppentassen. Und dann schaut sie, wer getrunken hat.",
+      "{Name} ist vierzehn und wohnt am Friedhofstor. Die hat keine Angst vor Toten, nur vor Lebenden.",
+      "{Name} gießt die Gräber. Sie weiß, wer an welchem Grab nicht weint."
+    ],
+    "gone": [
+      "Vierzehn. Die Knospen haben noch die Papierhüte auf.",
+      "An den Gräbern stehen lauter kleine Tassen. Eine hat einen Sprung und ein goldenes W.",
+      "Sie hat gewusst, wer an welchem Grab nicht geweint hat. Das hat sie auch gesagt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -103,7 +103,8 @@
     {
       "with": "villager:theophilus-upton",
       "cause": "Der Küster steckt seinen Anteil aus dem Opferstock ein und stellt ihr vor den Gläubigern die Taschen auf links. Den letzten halben Schilling hat er dabei gleich noch einmal kassiert.",
-      "said": "{Name} steckt seinen Teil aus dem Opferstock ein und stülpt mir vor den Gläubigern die Taschen um. Den letzten halben Schilling hat er gleich noch mal kassiert."
+      "said": "{Name} steckt seinen Teil aus dem Opferstock ein und stülpt mir vor den Gläubigern die Taschen um. Den letzten halben Schilling hat er gleich noch mal kassiert.",
+      "told": "{Gegner} nimmt sich seinen Teil aus dem Opferstock und dreht {Name} dann vor allen die Taschen um."
     }
   ],
   "protects": [
@@ -161,7 +162,11 @@
       "name": "die Leiter mit der krummen Sprosse",
       "text": "Titus machte ihr die Sprosse aus der Lehne ihres Küchenstuhls, als sie nach dem Brand die Arbeit wieder aufnahm. Am Mittag setzt sie sich noch immer auf ihren Stuhl.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Eine Sprosse ist krumm, die war mal die Lehne von ihrem Küchenstuhl. {Name} sitzt also beim Arbeiten auf ihrem Stuhl.",
+        "Die Leiter hat ihr der Titus nach dem Brand geflickt. {Name} nimmt keine andere."
+      ]
     },
     {
       "id": "kraehe",
@@ -169,9 +174,26 @@
       "name": "Dohle Pastorin",
       "text": "Fliegt ihr mit einem Stück Kalk im Schnabel voraus. Bei der Predigt sitzt sie auf dem Schallbrett und lässt den Kalk fallen, wenn Ursula nickt.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Das ist keine Krähe, das ist eine Dohle. Sie heißt Pastorin und wirft bei der Predigt mit Kalk.",
+        "Wenn {Name} nickt, lässt der Vogel was fallen. Meistens auf den Pfarrer."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} kehrt die Kamine und gibt jedem einen Kuss. Nur beim Pfarrhaus kommt sie sauber runter.",
+      "{Name} lässt dich unten in den Herd reinstreiten, damit sie hört, ob der Rauch abzieht. Bei uns zieht er gut.",
+      "{Name} hat nach dem Brand alles verloren und ist am nächsten Tag wieder aufs Dach.",
+      "{Name} hört durch den Kamin, was in jedem Haus geredet wird. Ich flüster nur noch."
+    ],
+    "gone": [
+      "Mein Kamin raucht. {Name} hätt ihm einen Kuss gegeben und fertig.",
+      "Sie hat in jeden Kamin hineingehört. Vielleicht einmal in den falschen.",
+      "Die Dohle sitzt auf dem Pfarrhaus und wirft Kalk runter. Und schaut, ob {Name} nickt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -93,7 +93,8 @@
     {
       "with": "villager:douglas-blencowe",
       "cause": "Douglas holte sich mit einem fremden Rock bei der Kleiderausgabe eine zweite Entschädigung und blamierte sie damit vor den Witwen.",
-      "said": "{Name} hat sich mit einem fremden Rock eine zweite Entschädigung geholt. Und mich vor den Witwen blamiert."
+      "said": "{Name} hat sich mit einem fremden Rock eine zweite Entschädigung geholt. Und mich vor den Witwen blamiert.",
+      "told": "{Gegner} hat sich in einem geborgten Rock ein zweites Mal Entschädigung geholt. {Name} stand vor allen Witwen dumm da."
     }
   ],
   "protects": [
@@ -125,16 +126,37 @@
       "kind": "object",
       "name": "der Streckenmann aus Lumpen",
       "text": "Die Mütze gehörte ihrem Vater. Seine linke Hand besteht aus ihrem ersten Paar Strümpfe, fünfmal gestopft und noch einmal für jeden Finger.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist eine Puppe aus Lumpen, so groß wie ein Mann. Die Mütze war von ihrem Vater.",
+        "Für {Name} ist der Streckenmann keine Puppe. Sie hat ihm guten Morgen gesagt."
+      ]
     },
     {
       "id": "wagen",
       "kind": "place",
       "name": "der Packwagen am Bruchweg",
       "text": "Alle Haken haben einen Namen. An der Tür hängt der kleine Besen, mit dem sie morgens jedem die Nacht von den Schultern kehrt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "{Name} wohnt im alten Packwagen. An der Tür hängt ein Besen, mit dem kehrt sie dir die Nacht von den Schultern.",
+        "Der Wagen steht schief und regnet rein. Aber {Name} wollte nie woanders hin."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sammelt Lumpen und macht Scheuchen draus. Denen liest sie die Zeitung vor.",
+      "Wer lügt, kriegt bei {Name} einen Papierkragen. An der Scheuche. Meine steht schon länger da.",
+      "{Name} wohnt im alten Packwagen am Bruch. Jeder Haken da drin hat einen Namen.",
+      "In den Kleidern findet {Name} Sachen, die einer vergessen hat. Und die hebt sie auf."
+    ],
+    "gone": [
+      "{Name} hat die Kleider von den Toten gesammelt. Vielleicht hat sie was gefunden, was sie nicht hätte finden sollen.",
+      "Die Scheuchen stehen noch da. Sie sehen dich an.",
+      "{Name} hat jede Todesanzeige nachgerechnet. Und immer fehlte einer, hat sie gesagt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

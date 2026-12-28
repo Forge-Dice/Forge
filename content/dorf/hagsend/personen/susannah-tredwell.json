@@ -103,7 +103,8 @@
     {
       "with": "villager:vashti-underdown",
       "cause": "Hat die beiden einzelnen Schühchen in der Wäsche erkannt und sie zum Trocknen an derselben Klammer vor Vantrys Fenster aufgehängt. Am Abend wollte er auch noch das silberne Milchkännchen haben.",
-      "said": "{Name} hat die zwei einzelnen Schühchen vor Vantrys Fenster aufgehängt. An dieselbe Klammer. Jeder konnte sie sehen."
+      "said": "{Name} hat die zwei einzelnen Schühchen vor Vantrys Fenster aufgehängt. An dieselbe Klammer. Jeder konnte sie sehen.",
+      "told": "{Gegner} hat zwei kleine Schuhe an dieselbe Klammer gehängt, genau vor dem Fenster vom Pfarrer. {Name} ist kreidebleich gewesen."
     }
   ],
   "protects": [
@@ -168,16 +169,37 @@
       "name": "die beiden einzelnen Schühchen",
       "text": "Auf jedem sitzt ein halber blauer Vogel. Beim Tauschen legt sie die Schühchen auf der Fensterbank kurz aneinander. Montags hat er für einen Augenblick beide Flügel.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "Zwei Schühchen, ein halber Vogel auf jedem. Montags tauscht {Name} sie. Mehr sagt sie nicht.",
+        "Ein Schuh steht im einen Fenster und der andere im anderen Haus. Überleg selber, was das heißt."
+      ]
     },
     {
       "id": "sessel",
       "kind": "place",
       "name": "der Platz am Erkerfenster",
       "text": "Hier hat sie die eigene Tochter in der Nacht zum ersten Mal laut lachen hören. Sie hat einen Keil unter den Sessel geschoben, damit das Knarren sie nie mehr übertönt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Im Sessel am Erker hat {Name} ihre Tochter zum ersten Mal lachen gehört. Mitten in der Nacht.",
+        "Der Sessel knarrt nicht, weil {Name} einen Keil drunter hat. Damit sie das Kind hört."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist die Hebamme. Sie hat die meisten von uns zuerst gesehen, und ein paar Sachen gesehen, die sonst keiner weiß.",
+      "{Name} stellt für jedes Kind Schühchen ins Fenster. Bei zweien steht immer nur einer. Seltsam, oder?",
+      "{Name} lässt junge Väter mit einem Kohlkopf üben. Redest du zu viel, kriegst du noch einen.",
+      "{Name} schweigt, wenn du fragst, wer der Vater ist. Und genau dran merkst du’s."
+    ],
+    "gone": [
+      "{Name} war bei jedem dabei, der hier angefangen hat. Bei keinem ihrer eigenen Sachen hat sie was gesagt.",
+      "Im Fenster steht noch der eine Schuh. Und drüben der andere.",
+      "Sie hat gewusst, wer mit wem verwandt ist. Wirklich verwandt."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

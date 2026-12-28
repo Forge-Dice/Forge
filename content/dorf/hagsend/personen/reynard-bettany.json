@@ -98,7 +98,8 @@
     {
       "with": "villager:basil-ainger",
       "cause": "Ainger hat den alten Fußsteg für sicher erklärt, während Reynard noch im Wasser stand und die Trümmer einsammelte.",
-      "said": "{Name} hat den alten Steg für sicher erklärt, während ich noch im Wasser stand und die Trümmer aufgesammelt hab."
+      "said": "{Name} hat den alten Steg für sicher erklärt, während ich noch im Wasser stand und die Trümmer aufgesammelt hab.",
+      "told": "{Gegner} hat den alten Steg für sicher erklärt. Da stand {Name} grad im Wasser und hat die Trümmer rausgefischt."
     }
   ],
   "protects": [
@@ -145,16 +146,37 @@
       "kind": "object",
       "name": "die Bohle mit dem Strick",
       "text": "Ein Astloch ist das Auge, zwei alte Sohleneisen sind die Ohren. Auf der Unterseite steht Thomasins erster Versuch, den Namen zu schreiben.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist ein Brett mit Strick und Ohren. {Name} hat’s „Komm her“ getauft. Es kommt aber nicht.",
+        "Unten auf dem Brett hat die Thomasin das Schreiben geübt. Drum gibt {Name} es nicht zum Verheizen her."
+      ]
     },
     {
       "id": "ofenbett",
       "kind": "place",
       "name": "das Bett am Ofen",
       "text": "Für zwei zu eng. Er schob es trotzdem nie von der Wand weg, weil Thomasin sonst nachts an den kalten Putz kam.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das Bett ist zu schmal für zwei. {Name} rückt’s nicht von der Wand, weil sonst eine friert.",
+        "Am Ofen ist der einzige warme Fleck in der Hütte. {Name} hat ihn immer hergegeben."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hat die Stege im Moor gelegt. Seine letzte Bohle hat er an der Schnur heimgezogen wie einen Hund.",
+      "{Name} hat das Lügen vorm Ofen geübt. Und trotzdem glaubt ihm keiner was.",
+      "{Name} schläft in einem viel zu engen Bett, mit Absicht. Damit die Thomasin nicht an die kalte Wand muss.",
+      "Wenn {Name} sagt, der Steg hält, geh. Wenn der Ainger das sagt, bleib da."
+    ],
+    "gone": [
+      "{Name} hat gewusst, welche Bohle hält. Das wissen jetzt nur noch die Bohlen.",
+      "Die Bohle mit dem Strick liegt vor der Hütte, als würd sie warten.",
+      "Er war ein schlechter Lügner. Das ist im Moor gefährlich."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

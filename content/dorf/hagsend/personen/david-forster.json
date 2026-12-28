@@ -102,7 +102,8 @@
     {
       "with": "villager:cyril-enderby",
       "cause": "Der Barbier hat seinen zweiten Stuhl so aufgestellt, dass man im Spiegel die heimlichen Kunden des Ateliers erkennt.",
-      "said": "{Name} hat seinen zweiten Stuhl so gestellt, dass man im Spiegel meine heimlichen Kunden sieht."
+      "said": "{Name} hat seinen zweiten Stuhl so gestellt, dass man im Spiegel meine heimlichen Kunden sieht.",
+      "told": "{Gegner} hat einen Spiegel so hingestellt, dass man alle sieht, die heimlich zu {Name} ins Atelier gehen."
     }
   ],
   "protects": [
@@ -172,16 +173,37 @@
       "kind": "object",
       "name": "der Stuhl mit der hohen Lehne",
       "text": "Auf der Innenseite sind die Namen aller Paare eingeritzt, die sich hier einmal einig waren. Sein Name steht ganz oben, Ellens gleich darunter.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In die Lehne sind die Namen von Paaren geritzt. {Name} steht ganz oben, mit seiner Ellen.",
+        "Auf dem Stuhl hat sich das halbe Dorf fotografieren lassen. Ich auch, mit nassen Schuhen."
+      ]
     },
     {
       "id": "atelier",
       "kind": "place",
       "name": "das Glasdachatelier",
       "text": "Das große Milchglas fing beim letzten Hagel genau über der Kamera an zu springen. Ellen hat den Riss mit Blattgold nachgezogen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das große Glas hat beim Hagel einen Sprung gekriegt. Den hat Ellen mit Blattgold nachgemalt.",
+        "Wenn oben Licht brennt, siehst du das Atelier vom ganzen Bahnhof aus. {Name} hat da mehr gewohnt als gearbeitet."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht die Fotos am Bahnhof. Auch von Toten, da nimmt er sich mehr Zeit.",
+      "Setz dich bei {Name} nicht auf den mittleren Stuhl. Den zieht er dir weg, bevor’s blitzt.",
+      "{Name} weiß, wer mit wem auf einem Bild war und wer nicht drauf sein wollte.",
+      "{Name} und seine Ellen haben früher zusammen gearbeitet und zusammen gelacht. Früher."
+    ],
+    "gone": [
+      "Von {Name} gibt’s kein einziges Bild. Er stand ja immer dahinter.",
+      "{Name} hat mich mal fotografiert. Ich seh drauf aus wie tot, und er war zufrieden.",
+      "Er hat gewartet, bis die Leute die Hand vom leeren Stuhl nehmen. Erst dann hat er das Bild gemacht."
+    ]
+  },
   "wealth": "rich",
   "price": {
     "takes": [

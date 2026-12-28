@@ -101,12 +101,14 @@
     {
       "with": "villager:mary-newbold",
       "cause": "Mary schnürte um jeden Birnenstiel ein Haar ihres Sohnes. Verity hat ihr die ganze Arztrechnung erstattet. In der Klosterasche fand sie am nächsten Morgen noch eine halbe Strähne mit einem Stückchen Zaumleder dran.",
-      "said": "{Name} hat an jeden Birnenstiel ein Haar ihres Sohnes gebunden. Ich hab ihr die ganze Arztrechnung bezahlt. Am Morgen lag eine halbe Strähne in der Asche."
+      "said": "{Name} hat an jeden Birnenstiel ein Haar ihres Sohnes gebunden. Ich hab ihr die ganze Arztrechnung bezahlt. Am Morgen lag eine halbe Strähne in der Asche.",
+      "told": "{Gegner} hat Haare von dem Buben um Birnenstiele gebunden und verkauft. {Name} hat alles zurückgezahlt und ist sogar noch in der Asche suchen gegangen."
     },
     {
       "with": "villager:victor-stannard",
       "cause": "Hat dem Mann für jeden Abzug Schweigegeld bezahlt. Jetzt verlangt er einen Platz auf dem nächsten Bild, um selber zu sehen, wo er beim Ausschneiden bleibt.",
-      "said": "Ich hab {Name} für jeden Abzug Schweigegeld gezahlt. Jetzt will er auch noch aufs nächste Bild."
+      "said": "Ich hab {Name} für jeden Abzug Schweigegeld gezahlt. Jetzt will er auch noch aufs nächste Bild.",
+      "told": "{Name} zahlt {Gegner} Geld, damit er den Mund hält. Und jetzt will er auch noch aufs Bild."
     }
   ],
   "protects": [
@@ -171,16 +173,37 @@
       "kind": "object",
       "name": "das Glas mit den grünen Walnüssen",
       "text": "Als Silas seine erste eigene Praxis bekam, hat sie die Nüsse mit ihm zusammen eingelegt. Unter dem Gesicht sitzen noch die beiden braunen Daumenabdrücke.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf dem Glas klebt das Gesicht vom Doktor. {Name} hat ihn wieder mal aus dem Testament gestrichen.",
+        "Die Nüsse hat {Name} mit ihm eingelegt, als er seine erste Praxis gekriegt hat. Man sieht noch zwei Daumen."
+      ]
     },
     {
       "id": "herdstelle",
       "kind": "place",
       "name": "der Alkoven am Herd",
       "text": "An der Wand hängt das Bild, das sie damals mit in den Alkoven nahm, weil der Junge wissen wollte, wie sein Vater aussah. Sie hat ihm die Pferde auf der Rückseite gezeigt.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Am Herd ist ein Bett in der Wand. Da hat {Name} dem Buben ein Bild von seinem Vater gezeigt.",
+        "Im Alkoven hat {Name} geschlafen, damit sie den Buben hört, wenn er weint. Das ist lang her."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} schneidet dich aus dem Familienbild, wenn du aus dem Testament fliegst. Und klebt dich auf ein Glas.",
+      "{Name} fragt den Kranken, auf welcher Seite der Tod schon gesessen ist. Da setzt sie sich dann hin.",
+      "{Name} hat den Doktor großgezogen. Seither muss er grüne Walnüsse essen, und das Bild steht drauf.",
+      "{Name} ist dreiundsiebzig und wacht bei jedem. Der Tod muss bei ihr hinten anstehen."
+    ],
+    "gone": [
+      "{Name} hat bei so vielen gewacht. Wer hat bei ihr gewacht? Eben.",
+      "Im Regal stehen die Gläser mit den Gesichtern. Da schaut jetzt jeder nach, ob er dabei ist.",
+      "Sie hat ihr Testament oft umgeschrieben. Da schaut mancher heute sehr genau hin."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

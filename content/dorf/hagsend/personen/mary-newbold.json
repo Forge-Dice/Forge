@@ -96,12 +96,14 @@
     {
       "with": "villager:william-sherratt",
       "cause": "Für Ediths Eintrag hatte der Tischler ihr einen neuen Boden im Dörrhaus versprochen. Jetzt behauptet er vor Marl, Mary allein habe sich das mit der falschen Leichenwäsche ausgedacht. Beim nächsten Besuch der Erben soll sie es erklären.",
-      "said": "{Name} hat mir einen neuen Boden im Dörrhaus versprochen. Jetzt erzählt er Marl, ich allein hätt mir das mit der Leichenwäsche ausgedacht."
+      "said": "{Name} hat mir einen neuen Boden im Dörrhaus versprochen. Jetzt erzählt er Marl, ich allein hätt mir das mit der Leichenwäsche ausgedacht.",
+      "told": "{Gegner} hat ihr für einen gefälschten Eintrag einen neuen Boden versprochen. Jetzt sagt er, {Name} hat sich das allein ausgedacht."
     },
     {
       "with": "villager:edith-scrope",
       "cause": "Edith hat vor den Frauen der Wache ihre rechte Hand auf den Tisch gelegt und gefragt, wer sie beim Schreiben geführt hat. Pfennig blieb ausgerechnet an Marys Schürze sitzen.",
-      "said": "{Name} hat vor den Frauen der Wache gefragt, wer ihr beim Schreiben die Hand geführt hat. Und alle haben auf mich geschaut."
+      "said": "{Name} hat vor den Frauen der Wache gefragt, wer ihr beim Schreiben die Hand geführt hat. Und alle haben auf mich geschaut.",
+      "told": "{Gegner} hat vor allen gefragt, wer ihr da die Hand beim Schreiben geführt hat, und dabei {Name} angeschaut."
     }
   ],
   "protects": [
@@ -149,16 +151,37 @@
       "kind": "object",
       "name": "das geschwärzte Gebetbuch",
       "text": "Ihre Mutter hat bei jedem Apostel den Tag angekreuzt, an dem Mary den Namen endlich lesen konnte. Pfennig darf auf den Text, nie auf die Zahlen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In dem Gebetbuch hat ihre Mutter angekreuzt, wann {Name} welches Wort lesen konnte.",
+        "Die Seiten sind ganz schwarz von einer Katzenpfote. Für {Name} ist das Buch trotzdem heilig."
+      ]
     },
     {
       "id": "reihe",
       "kind": "place",
       "name": "die letzte Reihe alter Birnbäume",
       "text": "Als der Mühlgraben breiter wurde, hob sie jeden Baum mit den Nachbarn einzeln aus. Von der alten Reihe zum neuen Platz sind es achtzehn Schritte. Sie zählt sie bei jeder Ernte.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Die Birnbäume hat {Name} alle umgesetzt, als der Mühlgraben breiter wurde. Jeden einzeln.",
+        "Das ist die letzte Reihe von den alten Bäumen. {Name} zählt bei der Ernte jedes Mal die Schritte."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} dörrt Birnen. Du sagst, wie alt du sein willst, und so viele Ringe kriegst du.",
+      "{Name} lässt eine Katze in ihr Gebetbuch treten. Die Apostel sind schon ganz schwarz.",
+      "{Name} hat was mit dem Tischler am Laufen. Geschäftlich, sagt sie. Irgendwas mit Erbschaften.",
+      "Die Birnen von {Name} sind gut. Von ihren Papieren würd ich die Finger lassen."
+    ],
+    "gone": [
+      "{Name} hat jeden Baum in ihrer Reihe beim Namen gekannt. Achtzehn Schritte, hat sie immer gesagt.",
+      "Es riecht nicht mehr nach Birnen am Kirchweg. Da merkst du’s erst.",
+      "{Name} hat gern gerechnet, wer was erbt. Sich selber hat sie da vergessen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

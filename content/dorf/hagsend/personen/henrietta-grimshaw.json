@@ -93,7 +93,8 @@
     {
       "with": "villager:felix-dymond",
       "cause": "Felix hat ihr das letzte Schälchen zum Schlüpfen mit schwarzem Rand zugestellt. Keins der Kinder wollte bei der Taufe dabeisein.",
-      "said": "{Name} hat mir das letzte Schälchen zum Schlüpfen mit schwarzem Rand gebracht. Keins von den Kindern wollte zur Taufe."
+      "said": "{Name} hat mir das letzte Schälchen zum Schlüpfen mit schwarzem Rand gebracht. Keins von den Kindern wollte zur Taufe.",
+      "told": "{Gegner} hat ihr zu einer Kükentaufe einen Umschlag mit schwarzem Rand gebracht. Da wollte kein Kind mehr kommen, und {Name} hat geheult."
     }
   ],
   "protects": [
@@ -135,9 +136,26 @@
       "kind": "place",
       "name": "die Nestkuhle im Kopfweidenstumpf",
       "text": "Ausgepolstert mit dem Futter eines alten Hutes. Die Küken sollen sich nach dem Umzug gleich zu Hause fühlen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In dem Weidenstumpf ist ein Nest, ausgepolstert mit einem alten Hut. {Name} hat’s für die Küken gebaut.",
+        "Da sollten die Küken einziehen. {Name} hat jeden Tag nachgeschaut, ob’s noch weich ist."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} sucht Enteneier. Die Namen für die Küken schreibt sie auf Spielkarten.",
+      "{Name} ist acht und verlangt vom Leichenbitter, dass er leise geht. Und der macht das auch.",
+      "{Name} tauft jedes Küken. Mit Wasser und allem. Der Pfarrer weiß das besser nicht.",
+      "{Name} ist oft bei der Oma im gelben Haus. Kartenspielen kann sie schon besser als ich."
+    ],
+    "gone": [
+      "Acht. {Name} hat jedem Küken einen Namen gegeben, und jetzt ruft sie keiner mehr.",
+      "{Name} wollte nicht, dass einer bei Beerdigungen laut geht. Ich geh jetzt auf Zehenspitzen.",
+      "Die Karten mit den Entennamen liegen noch auf dem Tisch. Ein König war noch frei."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

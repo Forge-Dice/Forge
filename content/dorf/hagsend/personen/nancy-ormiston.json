@@ -93,12 +93,14 @@
     {
       "with": "villager:mabel-ormiston",
       "cause": "Mutter verkaufte den Wochenlaib ausgerechnet an den Müller. Als Nancy mit den Löffeln kam, hatte der die Hälfte schon an die Schnitter als Lohn ausgegeben.",
-      "said": "Meine Mutter hat den Wochenkäse ausgerechnet an den Müller verkauft. Der hat ihn gleich an die Schnitter verteilt."
+      "said": "Meine Mutter hat den Wochenkäse ausgerechnet an den Müller verkauft. Der hat ihn gleich an die Schnitter verteilt.",
+      "told": "{Gegner} hat den Käse für die Armen an den Müller verkauft, und {Name} kam mit den Kindern umsonst."
     },
     {
       "with": "villager:rachel-ormiston",
       "cause": "Die Tante hat ihr für den Weg zum Käufer den falschen Hof genannt. Die ganze Schar saß mit Tellern vor einem leeren Schweinestall.",
-      "said": "{Name} hat mir den falschen Hof genannt. Wir saßen alle mit Tellern vor einem leeren Schweinestall."
+      "said": "{Name} hat mir den falschen Hof genannt. Wir saßen alle mit Tellern vor einem leeren Schweinestall.",
+      "told": "{Gegner} hat ihr den falschen Hof genannt. {Name} stand dann mit allen Kindern vor einem leeren Schweinestall."
     }
   ],
   "protects": [
@@ -155,16 +157,37 @@
       "kind": "object",
       "name": "der große Hornlöffel",
       "text": "Als sie am Tisch noch aufstehen musste, um sich selbst zu bedienen, hat Mark ihr den langen Griff angesetzt. Jetzt kommt sie bis in die letzte Ecke der Schüssel.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Den Löffel hat ihr der Mark verlängert, damit sie bis ganz unten in die Schüssel kommt.",
+        "Mit dem großen Löffel klopft {Name} bei den Reichen an. Den fürchten ein paar mehr als den Pfarrer."
+      ]
     },
     {
       "id": "stiege",
       "kind": "place",
       "name": "die Freitreppe am Armenhaus",
       "text": "Ganz oben lässt der Wind die Teller in Ruhe. Hier teilen sich die Kinder zum Schluss die Stückchen, die auf dem Papier kleben geblieben sind.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Oben auf der Treppe am Armenhaus teilen die Kinder den Rest. Da ist kein Wind.",
+        "Auf der Stiege sitzt {Name} immer als Letzte und isst die Krümel vom Papier."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} lernt Käsemachen. Und danach steht sie mit zwanzig Kindern vor deiner Tür und will den Käse zurück.",
+      "{Name} tauft die Löcher im Käse nach den Ratsherren. Das größte ist immer der Müller.",
+      "{Name} ist vierzehn und hat mehr Mut als der halbe Rat.",
+      "Wenn {Name} mit dem Löffel klopft, mach auf. Sonst klopft sie weiter."
+    ],
+    "gone": [
+      "{Name} ist mit den hungrigen Kindern überallhin gegangen. Die sitzen jetzt da und wissen nicht, wer klopft.",
+      "Vierzehn. Und hat sich mit den Reichen angelegt, als wär’s Spiel.",
+      "Der große Löffel hängt noch am Haken. Den nimmt keiner runter."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

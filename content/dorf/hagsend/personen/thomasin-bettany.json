@@ -69,12 +69,14 @@
     {
       "with": "villager:hamish-crowle",
       "cause": "Sein Damm hat die Torfstiche ihrer Familie ertränkt.",
-      "said": "{Name}s Damm hat die Torfstiche meiner Familie ersäuft."
+      "said": "{Name}s Damm hat die Torfstiche meiner Familie ersäuft.",
+      "told": "Der Damm vom {Gegner} hat das ganze Land von ihrer Familie unter Wasser gesetzt. {Name} vergisst ihm das nicht."
     },
     {
       "with": "villager:clement-ackroyd",
       "cause": "Seit Clement den neuen Steg unterm Bett versteckt, muss sie die Frauen mit gepackten Taschen durch den Graben führen.",
-      "said": "{Name} versteckt den neuen Steg unterm Bett. Jetzt muss ich die Frauen mit gepackten Taschen durch den Graben führen."
+      "said": "{Name} versteckt den neuen Steg unterm Bett. Jetzt muss ich die Frauen mit gepackten Taschen durch den Graben führen.",
+      "told": "{Gegner} versteckt den neuen Steg unterm Bett. {Name} muss die Frauen jetzt durch den Graben führen, bis zur Brust im Wasser."
     }
   ],
   "protects": [
@@ -181,9 +183,26 @@
       "kind": "object",
       "name": "der Moormann im Sessel",
       "text": "Zweitausend Jahre alt, ihr Ehemann. Sie deckt ihm abends den Tisch.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist ihr Mann. Aus dem Moor gezogen, zweitausend Jahre alt, und {Name} deckt ihm den Tisch.",
+        "Der Moormann sitzt in ihrem Sessel. Er sagt nichts. {Name} sagt, das ist das Beste an ihm."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist mit einer Moorleiche verheiratet. Zweitausend Jahre alt. Sie deckt ihm abends den Tisch.",
+      "{Name} ruft bei Nebel die Leute mit Geräuschen. Für den Reynard zieht sie ein Brett über den Boden. Und er kommt.",
+      "{Name} sticht Torf. Und sie weiß, wo man geht und wo man nicht mehr geht.",
+      "{Name} sagt dir im Nebel nie deinen Namen. Bei ihr da draußen ist das vernünftig."
+    ],
+    "gone": [
+      "Der alte Mann sitzt noch in ihrem Sessel. Der Tisch ist gedeckt. Keiner traut sich, was wegzunehmen.",
+      "{Name} hat im Nebel jeden heimgeholt. Jetzt kommt vom Moor kein Geräusch mehr.",
+      "Sie hat jemand gehabt, der zweitausend Jahre alt war. Und dann ist sie zuerst weg."
+    ]
+  },
   "voiceRules": {
     "address": "",
     "nameStyle": "firstname",

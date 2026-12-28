@@ -98,17 +98,20 @@
     {
       "with": "villager:lettice-gawber",
       "cause": "Sie hat ihm auf dem einzigen noch ungeteilten Blatt den Absatz ihres Stiefels hinterlassen und behauptet vor Thomasin, er sei seiner.",
-      "said": "{Name} hat ihren Stiefelabsatz auf meinem letzten Blatt hinterlassen und behauptet, das sei meiner."
+      "said": "{Name} hat ihren Stiefelabsatz auf meinem letzten Blatt hinterlassen und behauptet, das sei meiner.",
+      "told": "{Gegner} hat ihren Stiefel auf seinen einzigen guten Plan gesetzt und gesagt, der Abdruck ist von ihm. {Name} kocht heut noch."
     },
     {
       "with": "villager:kate-harbottle",
       "cause": "Sie hat beide Hälften seiner Grenzzeichnung mit demselben Klumpen Lehm zusammengeklebt. Jetzt ist der einzige Zeuge vom alten Rain unter einem Daumenabdruck.",
-      "said": "{Name} hat meine Grenzzeichnung mit Lehm zusammengeklebt. Der einzige Beweis für den alten Rain ist jetzt ein Daumenabdruck."
+      "said": "{Name} hat meine Grenzzeichnung mit Lehm zusammengeklebt. Der einzige Beweis für den alten Rain ist jetzt ein Daumenabdruck.",
+      "told": "{Gegner} hat die zwei Hälften von seinem Plan mit einem Klumpen Lehm zusammengeklebt. Jetzt sieht man die alte Grenze nicht mehr."
     },
     {
       "with": "villager:harold-haxby",
       "cause": "Harold ließ ausgerechnet auf seiner Grenzmarke einen riesigen Block abladen und verlangte fürs Abräumen eine zweite Vermessung.",
-      "said": "{Name} hat genau auf meine Grenzmarke einen riesigen Block gekippt. Und will fürs Wegräumen eine zweite Vermessung."
+      "said": "{Name} hat genau auf meine Grenzmarke einen riesigen Block gekippt. Und will fürs Wegräumen eine zweite Vermessung.",
+      "told": "{Gegner} hat ihm einen riesigen Stein genau auf die Grenzmarke gelegt. Fürs Wegräumen wollte er von {Name} auch noch was."
     }
   ],
   "protects": [
@@ -141,9 +144,26 @@
       "kind": "object",
       "name": "das halbe Lot aus Messing",
       "text": "Die andere Hälfte trägt seine Frau in der Tasche. Zusammen gaben sie ein tadelloses Lot ab, heute zieht er jeden Strich ein wenig schief.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das Lot ist halb. Die andere Hälfte hat seine Frau, seit der Scheidung.",
+        "Mit dem halben Lot wird alles schief. {Name} weiß das und misst trotzdem weiter."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} vermisst das Land. Und bei der Scheidung hat er sogar den Tisch vermessen und zersägt.",
+      "{Name} wohnt im Zelt. Bei ihm musst du das freie Ende vom Tisch halten, der hat nur zwei Beine.",
+      "Wenn {Name} eine Schnur spannt, gibt’s danach Streit. Immer.",
+      "{Name} kann dir sagen, wo jede Grenze läuft. Fragt sich nur, für wen."
+    ],
+    "gone": [
+      "{Name} hat jedem gesagt, wo sein Land aufhört. Das hört keiner gern.",
+      "Sein halber Tisch steht noch da. Der ist jetzt umgefallen.",
+      "{Name} war genau, und das haben ihm viele übel genommen. Ich könnt dir drei Höfe nennen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

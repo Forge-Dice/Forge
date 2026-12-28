@@ -94,7 +94,8 @@
     {
       "with": "villager:owen-prowse",
       "cause": "Owen hat ihm für die Bergung des Fasses zwölf Jahre Liegegeld vorgerechnet. Den Tag, an dem es bei ihm angekommen sein soll, streicht er auf jeder Rechnung aus.",
-      "said": "{Name} rechnet mir zwölf Jahre Liegegeld fürs Fass vor. Und streicht auf jeder Rechnung den Tag aus, an dem es angekommen ist."
+      "said": "{Name} rechnet mir zwölf Jahre Liegegeld fürs Fass vor. Und streicht auf jeder Rechnung den Tag aus, an dem es angekommen ist.",
+      "told": "{Gegner} hat das Fass von seinem Vater gefunden und verlangt zwölf Jahre Liegegeld. Aber wann er’s gefunden hat, sagt er {Name} nicht."
     }
   ],
   "protects": [
@@ -143,16 +144,37 @@
       "kind": "object",
       "name": "der kleinste Fassreif",
       "text": "Am letzten Abend hat Vater zwei Schilling gewettet, dass er bei der Heimkehr noch durchpasst. Percival hat den Einsatz schon dreimal ausgeben müssen und immer wieder zurückgelegt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Vater hat gewettet, dass er durch den kleinen Reifen noch durchpasst. Um zwei Schilling. Die liegen immer noch da.",
+        "Das ist der kleinste Reifen in der Werkstatt. Den gibt {Name} nicht her, da hängt der letzte Abend mit dem Vater dran."
+      ]
     },
     {
       "id": "stiege",
       "kind": "place",
       "name": "die Treppe vom Küferhof zum Wasser",
       "text": "Jede Stufe hat am Rand eine Mulde. Da haben die beiden auf dem Heimweg das schwere Ende abgesetzt und den nächsten Sonntag verabredet.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf der Treppe zum Wasser haben {Name} und sein Vater immer die Fässer abgesetzt. Man sieht’s an den Stufen.",
+        "Jeden Sonntag sind die zwei da runter ans Wasser. {Name} geht jetzt allein."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht Fässer. In eins davon ist sein Vater gestiegen und nicht mehr heimgekommen. Vor zwölf Jahren.",
+      "{Name} hält dir Fassreifen hin und fragt, ob du da durchpasst. Zieh den Bauch ein und lass ihn.",
+      "{Name} redet abends in die leeren Fässer. Er bestellt Grüße an den Vater.",
+      "Die Fässer von {Name} sind dicht. Er hat ja auch Grund, dass er da aufpasst."
+    ],
+    "gone": [
+      "{Name} hat zwölf Jahre auf den Vater gewartet. Jetzt wartet keiner mehr.",
+      "Im Hof liegen noch die Reifen. Durch den kleinsten hat nie einer gepasst.",
+      "Er hat gut gearbeitet und schlecht geschlafen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

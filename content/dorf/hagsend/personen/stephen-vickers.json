@@ -105,12 +105,14 @@
     {
       "with": "villager:theodore-twigg",
       "cause": "Der Schreiber ließ sich von Walter fürs Abschreiben eines einzigen Ja so viel zahlen wie für ein ganzes Geständnis. Stephen fand eine zweite Abschrift unter der eigenen Küchentür.",
-      "said": "{Name} hat sich fürs Abschreiben eines einzigen Ja so viel zahlen lassen wie für ein Geständnis. Und eine Abschrift lag unter meiner Küchentür."
+      "said": "{Name} hat sich fürs Abschreiben eines einzigen Ja so viel zahlen lassen wie für ein Geständnis. Und eine Abschrift lag unter meiner Küchentür.",
+      "told": "{Gegner} hat sich für das Abschreiben von einem Wort zahlen lassen, und das Ganze landet dann bei {Name} unter der Küchentür."
     },
     {
       "with": "villager:reuben-dunnage",
       "cause": "Dunnage lässt ihn die Steckbriefe der eigenen Frau vor der Waschküche ankleben. Er stellt sich daneben, bis der Leim trocken ist.",
-      "said": "{Name} lässt mich die Steckbriefe meiner eigenen Frau ankleben. Und steht daneben, bis der Leim trocken ist."
+      "said": "{Name} lässt mich die Steckbriefe meiner eigenen Frau ankleben. Und steht daneben, bis der Leim trocken ist.",
+      "told": "{Gegner} lässt {Name} den Steckbrief von seiner eigenen Frau ankleben und schaut zu, bis der Leim trocken ist."
     }
   ],
   "protects": [
@@ -197,7 +199,11 @@
       "name": "das Bild von den zwei Geschwistern",
       "text": "Vorn schauen beide so ernst wie bestellt. Auf der Rückseite hat Violet zwei lachende Gesichter hingezeichnet. Das ist die Seite, die sie den Gästen zeigen.",
       "strength": 5,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Vorn schauen {Name} und seine Violet ganz ernst. Hinten hat sie ihnen lachende Gesichter gemalt.",
+        "Auf dem Bild sollen das Geschwister sein, sagen sie. Schau dir die Rückseite an."
+      ]
     },
     {
       "id": "stufe",
@@ -205,9 +211,26 @@
       "name": "die Stufe vor der Waschküche",
       "text": "Unter dem Überstand bleiben zwei Paar Füße trocken. Wenn es regnet, setzen sie sich mit aufgespanntem Schirm hin und warten auf Feierabend.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Unter dem Dach vor der Waschküche bleiben genau zwei trocken. {Name} und seine Frau sitzen da mit Schirm.",
+        "Auf der Stufe wartet {Name} auf seine Frau. Oder sie auf ihn. Bis der Dunnage kommt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist der Nachtwächter. Vor dem eigenen Haus ruft er nur die Minuten aus. Bis der Dunnage kommt.",
+      "{Name} hängt dir einen Löffel an die Tür, wenn du ihn nachäffst. Dann klopft’s leiser.",
+      "Die Frau von {Name} wird gesucht. Und er klebt die Zettel selber an.",
+      "{Name} ruft jede Stunde, aber er sagt nie, was er in der Stunde gesehen hat."
+    ],
+    "gone": [
+      "{Name} hat die Stunden ausgerufen. Letzte Nacht hat’s um zwei aufgehört.",
+      "Er hat den Steckbrief von der eigenen Frau ankleben müssen. Und danebenstehen, bis der Leim trocken war.",
+      "An manchen Türen hängt noch ein Löffel von {Name}. Es klopft jetzt ganz leise."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

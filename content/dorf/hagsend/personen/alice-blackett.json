@@ -93,12 +93,14 @@
     {
       "with": "villager:emmie-ackroyd",
       "cause": "Emmie hat den Pfarrer gefragt, ob der Prinz schon im Rechenbuch vorkomme. Jetzt soll Alice seine Jahre vorrechnen.",
-      "said": "{Name} hat den Pfarrer gefragt, ob mein Prinz im Rechenbuch vorkommt. Jetzt muss ich vor allen seine Jahre ausrechnen."
+      "said": "{Name} hat den Pfarrer gefragt, ob mein Prinz im Rechenbuch vorkommt. Jetzt muss ich vor allen seine Jahre ausrechnen.",
+      "told": "{Gegner} hat behauptet, der Prinz aus dem Märchen steht im Rechenbuch, und jetzt muss {Name} dem Pfarrer sein Alter ausrechnen."
     },
     {
       "with": "villager:fanny-forster",
       "cause": "Fanny hat den Prinzen mit den Goldknien für ein Gruppenbild aus dem Buch ausgeschnitten. Jetzt kommt er in der Geschichte nicht mehr vor.",
-      "said": "{Name} hat meinen Prinzen aus dem Buch geschnitten, für ein Gruppenbild. Jetzt ist er aus der Geschichte weg."
+      "said": "{Name} hat meinen Prinzen aus dem Buch geschnitten, für ein Gruppenbild. Jetzt ist er aus der Geschichte weg.",
+      "told": "{Gegner} hat {Name} den Prinzen aus dem Märchenbuch geschnitten, für ein Bild."
     }
   ],
   "protects": [
@@ -156,9 +158,26 @@
       "kind": "object",
       "name": "die letzte Seite vom Prinzenbuch",
       "text": "Noch ungefaltet. Mutter und Tochter wollen sie zusammen aufschneiden, wenn es einen ganzen Abend lang still bleibt.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Das ist die letzte Seite von ihrem Märchenbuch. Die war noch zugeklebt, und keiner weiß, wie’s ausgeht.",
+        "{Name} wollte die Seite mit ihrer Mutter zusammen aufschneiden. Sie haben nur nie einen ruhigen Abend gehabt."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} ist die Kleine von der Telegrafistin. Sieben, und fragt dir Löcher in den Bauch.",
+      "{Name} schiebt dem Pfarrer gemalte Rätsel unter der Tür durch. Und wehe, er löst sie nicht.",
+      "Wenn {Name} ein Märchen anfängt, musst du’s zu Ende erzählen. Sonst lässt sie dich nicht gehen.",
+      "Das Kind ist viel allein. Die Mutter sitzt ja immer an der Leitung."
+    ],
+    "gone": [
+      "Sieben ist {Name}. Gestern hat sie mich noch gefragt, wie ein Märchen ausgeht, und ich hab gesagt, morgen.",
+      "{Name} hat immer gemalt. Auf alles, was herumlag.",
+      "Man hat {Name} überall gehört, weil sie dauernd was gefragt hat. Jetzt ist es still."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

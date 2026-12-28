@@ -91,7 +91,8 @@
     {
       "with": "villager:ben-blackett",
       "cause": "Der Drahtsammler hat aus dem Keller das Gitter vor der Zucht mitgenommen. Die Kleinen wohnen jetzt unter der Wirtshaustreppe.",
-      "said": "{Name} hat mir das Gitter vor der Zucht aus dem Keller geklaut. Meine Kleinen wohnen jetzt unter der Wirtshaustreppe."
+      "said": "{Name} hat mir das Gitter vor der Zucht aus dem Keller geklaut. Meine Kleinen wohnen jetzt unter der Wirtshaustreppe.",
+      "told": "{Gegner} hat das Gitter vom Rattenkeller geklaut, wegen dem Draht. Seitdem wohnen die Viecher von {Name} unter der Wirtshaustreppe."
     }
   ],
   "protects": [
@@ -133,16 +134,37 @@
       "name": "Ratte Königin",
       "text": "Gibt links Pfötchen. Rechts hält sie dabei Berts Trauring fest. Er trägt ihn schon lange an einer Schnur um den Hals, damit sie ihn besser greifen kann.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Ratte hat Pfötchen gegeben. {Name} trägt extra den Ring am Hals, damit sie sich festhalten kann.",
+        "Königin hat {Name} sie genannt. Andere hätten draufgetreten, er hat ihr Käse gekauft."
+      ]
     },
     {
       "id": "lied",
       "kind": "object",
       "name": "die Mundharmonika mit der Zahnlücke",
       "text": "Ein Ton fehlt. Amelia singt ihn für ihn, wenn sie sich wieder vertragen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "An der Mundharmonika fehlt ein Ton. Den hat früher seine Tochter gesungen.",
+        "Mit der Mundharmonika holt {Name} die Ratten raus. Ohne die ist er bloß ein Mann im Keller."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fängt Ratten. Er ruft sie mit der Mundharmonika, und sie kommen wirklich.",
+      "{Name} gibt den Ratten Vornamen und backt sie sonntags ins Brot. Die Namen, nicht die Ratten. Hoff ich.",
+      "Seine Tochter putzt oben Schuhe, {Name} haust unten im Keller. Viel reden die zwei nicht.",
+      "Keiner will {Name} im Haus haben, bis er eine Ratte sieht. Dann schreien alle nach ihm."
+    ],
+    "gone": [
+      "{Name} hat uns die Ratten vom Hals gehalten. Hör mal hin, jetzt raschelt’s wieder.",
+      "Er hat jede Ratte beim Namen gekannt. Um die eine hat er sogar getrauert.",
+      "Man hat {Name} abends im Keller spielen hören. Ein Ton hat immer gefehlt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

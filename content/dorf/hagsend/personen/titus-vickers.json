@@ -94,12 +94,14 @@
     {
       "with": "villager:stephen-vickers",
       "cause": "Sein Sohn brachte ein verkohltes Stück ihrer Hüttentür zur Wache. Dunnage benutzte es als Unterlage für den Freispruch des Brandstifters. Stephen hat ihm auch noch die Tinte getrocknet.",
-      "said": "Mein eigener Sohn hat ein verkohltes Stück unserer Hüttentür zur Wache gebracht. Damit haben sie den Brandstifter freigesprochen."
+      "said": "Mein eigener Sohn hat ein verkohltes Stück unserer Hüttentür zur Wache gebracht. Damit haben sie den Brandstifter freigesprochen.",
+      "told": "Sein eigener Sohn hat der Wache ein verkohltes Stück von der Tür gebracht. Und der Brandstifter ist freigekommen. {Name} hat danach drei Tage nicht geredet."
     },
     {
       "with": "villager:theodore-twigg",
       "cause": "Der Schreiber hat die abgebrannte Hütte unter die überfluteten Häuser gezählt und das Geld dafür selbst abgeholt. Titus will den Bottich auch bei Nacht im Auge behalten.",
-      "said": "{Name} hat unsere abgebrannte Hütte als überflutet gemeldet und das Geld selbst abgeholt."
+      "said": "{Name} hat unsere abgebrannte Hütte als überflutet gemeldet und das Geld selbst abgeholt.",
+      "told": "{Gegner} hat das Geld für die abgebrannte Hütte von {Name} selber kassiert. Unter „Hochwasser“."
     }
   ],
   "protects": [
@@ -157,7 +159,11 @@
       "name": "die eiserne Türklinke",
       "text": "Vom alten Holz steckt noch ein Splitter in der Rosette. Die Klinke sitzt jetzt wieder so tief, wie die Jungen damals langen konnten.",
       "strength": 5,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Die Klinke ist von der Hütte, die abgebrannt ist. Da steckt noch ein Splitter Holz drin.",
+        "{Name} hat die Klinke so tief gesetzt wie damals, als seine Buben noch klein waren."
+      ]
     },
     {
       "id": "wartepunkt",
@@ -165,9 +171,26 @@
       "name": "der Eckstein am Gasbehälter",
       "text": "Hier saßen beide nach dem Brand bis zum Morgen. Die zwei flachen Stellen hat Ursula mit dem Rock vom Ruß befreit. An der dunklen Stelle dazwischen fehlt der Hund.",
       "strength": 4,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Am Eckstein haben {Name} und seine Frau nach dem Brand bis zum Morgen gesessen. Zwischen ihnen hat der Hund gefehlt.",
+        "Auf dem Stein sind zwei saubere Flecken und dazwischen ist es schwarz. Vom Brand."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} zündet die Laternen an. An jeder Ecke wartet er auf den Toten, der hinter ihm geht.",
+      "{Name} schaut durch rußige Gläser in die Sonne und schimpft mit dem Wind.",
+      "{Name} hat ein Licht am Rücken. Für den, der ihm nachgeht. Ich dreh mich da nie um.",
+      "Die Hütte von {Name} ist abgebrannt, und einer hat’s angezündet. Der läuft frei herum."
+    ],
+    "gone": [
+      "Heut sind die Laternen aus. Und mir ist, als ging der Tote jetzt ohne {Name} herum.",
+      "Er hat ein Licht am Rücken gehabt, für einen, der nie gekommen ist. Vielleicht ist er jetzt gekommen.",
+      "Die Klinke von der alten Hütte hat er wieder eingebaut. Ganz tief, für die Buben."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

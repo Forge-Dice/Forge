@@ -93,12 +93,14 @@
     {
       "with": "villager:constance-chislett",
       "cause": "Constance ließ die angeblich hochansteckenden Frauen in aller Öffentlichkeit auf dem Pferd reiten.",
-      "said": "{Name} hat meine Kranken vor dem ganzen Dorf aufs Pferd gesetzt. Die sollten ansteckend sein, und alle haben zugeschaut."
+      "said": "{Name} hat meine Kranken vor dem ganzen Dorf aufs Pferd gesetzt. Die sollten ansteckend sein, und alle haben zugeschaut.",
+      "told": "{Name} hat ein paar Frauen für ansteckend erklärt, und {Gegner} hat sie vor allen Leuten auf dem Pferd reiten lassen."
     },
     {
       "with": "villager:lucy-haxby",
       "cause": "Lucy hat drei Männer aus der Baracke für eine Reise an die See abgeworben, bevor ihre Frauen zur Empore hinauf konnten.",
-      "said": "{Name} hat mir drei Männer aus der Baracke weggelockt, angeblich an die See. Ihre Frauen haben sie nie wiedergesehen."
+      "said": "{Name} hat mir drei Männer aus der Baracke weggelockt, angeblich an die See. Ihre Frauen haben sie nie wiedergesehen.",
+      "told": "{Gegner} hat {Name} drei Männer aus der Krankenbaracke abgeworben, für eine Reise ans Meer."
     }
   ],
   "protects": [
@@ -131,16 +133,37 @@
       "kind": "place",
       "name": "die Baracke mit dem blauen Fenster",
       "text": "Die Betten sind fortlaufend nummeriert, nur die Nummer ihres Mannes hat sie herausgesägt. Der Platz bleibt für ihre Nachtwache frei.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In der Baracke sind alle Betten nummeriert. Eine Nummer fehlt, das war das Bett von ihrem Mann.",
+        "Da mit dem blauen Fenster hat {Name} jede Nacht gesessen, auch wenn kein Kranker da war."
+      ]
     },
     {
       "id": "glockenband",
       "kind": "object",
       "name": "das rote Zugband",
       "text": "Auf der flachen Seite kann sie die Finger aller Patienten fühlen, die ihr zu schwach zum Läuten waren. Sie wäscht es immer nur auf der Rückseite.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "An dem roten Band haben die Kranken geläutet, wenn sie was brauchten. Es ist an einer Seite ganz dünn gegriffen.",
+        "{Name} hat das Band selber gewaschen, und zwar nur hinten. Vorne wollte sie die Finger der Leute drauflassen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} pflegt die Kranken in der alten Baracke. Wer gesund ist, entscheidet bei ihr nicht nur der Arzt.",
+      "Sonntags führt {Name} ihre Männer im Nachthemd vor die Kirche. Da lacht das halbe Dorf.",
+      "{Name} hat ein Glas auf dem Bord und sagt, da ist Gähnen drin. Ich hab nicht nachgefragt.",
+      "Bei {Name} liegt man sauber und warm. Raus kommt man bloß schwer."
+    ],
+    "gone": [
+      "Wer in Hagsend krank war, lag irgendwann bei {Name}. Jetzt weiß keiner, wer die Nachtwache macht.",
+      "{Name} hat vierzig Jahre Kranke gewaschen. Zimperlich war sie nie.",
+      "Sie konnte streng sein. Aber wenn einer Fieber hatte, ist sie sitzen geblieben."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

@@ -105,12 +105,14 @@
     {
       "with": "villager:sophy-upton",
       "cause": "Mitten in ihre erste echte Entschuldigung vor der Gemeinde hat Sophy so laut geniest, dass der Pfarrer dem Kind gute Besserung wünschte und Selma wieder hinter den Altar schickte.",
-      "said": "{Name} hat mitten in meine erste echte Entschuldigung vor der Gemeinde geniest. Der Pfarrer hat dem Kind gute Besserung gewünscht und mich wieder hinter den Altar geschickt."
+      "said": "{Name} hat mitten in meine erste echte Entschuldigung vor der Gemeinde geniest. Der Pfarrer hat dem Kind gute Besserung gewünscht und mich wieder hinter den Altar geschickt.",
+      "told": "{Gegner} hat genau in dem Moment geniest, als {Name} sich endlich vor allen entschuldigt hat. Der Pfarrer hat {Name} dann wieder weggeschickt."
     },
     {
       "with": "villager:theophilus-upton",
       "cause": "Der Küster hat den Spalt vernagelt, durch den sie mit dem Ratsherrn sprach. Er kündigt ihr jeden Sonntag an, wessen Klopfen sie beim nächsten Mal übertönen soll.",
-      "said": "{Name} hat den Spalt vernagelt, durch den ich mit dem Ratsherrn geredet hab. Und sagt mir jeden Sonntag an, wessen Klopfen ich übertönen soll."
+      "said": "{Name} hat den Spalt vernagelt, durch den ich mit dem Ratsherrn geredet hab. Und sagt mir jeden Sonntag an, wessen Klopfen ich übertönen soll.",
+      "told": "{Gegner} hat ihr die Ritze zugenagelt, durch die sie mit einem vom Rat gesprochen hat. {Name} ist seitdem noch stiller."
     }
   ],
   "protects": [
@@ -152,7 +154,11 @@
       "name": "Hund Segen",
       "text": "Der alte Hund der abgewiesenen Frau. Wenn Selma seinen Namen sagt, kriecht er unter der Treppe vor und hält ihr die Pfote hin. Beim ersten Mal lag noch ein Hausschlüssel darunter.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Hund hat einer Frau gehört, die sie an der Kirche weggeschickt haben. {Name} hat ihn behalten.",
+        "Segen heißt der Hund. Gibst du ihm die Hand, gibt er dir die Pfote. {Name} hat’s ihm nicht beigebracht, sagt sie."
+      ]
     },
     {
       "id": "brett",
@@ -160,9 +166,26 @@
       "name": "die unterste Stufe der Freitreppe",
       "text": "Von unten ist das Holz an der Stelle blank, wo die anderen ihren Fuß abstellen. Wenn sie Edgar kommen hört, legt sie die Hand dagegen.",
       "strength": 4,
-      "genus": "f"
+      "genus": "f",
+      "known": [
+        "Unter der ersten Stufe liegt {Name} und hört, wer kommt. Den Edgar hört sie am liebsten.",
+        "Wenn du auf der Treppe zum Pfarrhaus stehst, stehst du auf {Name} ihrer Decke. Das wissen nicht viele."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} putzt die Kirche. Weinen kann sie nur, wenn einer mitweint. Bei Hochzeiten geht’s dann los.",
+      "{Name} fängt das Wachs von den Kerzen in Fingerhüten auf und zieht den Tropfen Hauben an.",
+      "{Name} hat ein Auge auf den Vorleser. Der Edgar weiß das nicht. Alle anderen schon.",
+      "{Name} wohnt unter der Kirchentreppe. Die kennt jeden im Dorf an den Schuhen."
+    ],
+    "gone": [
+      "{Name} hat unter der Treppe gewohnt. Jetzt geh ich da ganz leise drüber.",
+      "Sie konnte nur weinen, wenn einer mitgeweint hat. Heut hätt’s gereicht.",
+      "Der Hund ist unter der Treppe geblieben. Er kommt nur vor, wenn einer Segen sagt. Und dann schaut er, ob sie’s war."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

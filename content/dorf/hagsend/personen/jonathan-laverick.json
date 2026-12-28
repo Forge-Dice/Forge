@@ -93,7 +93,8 @@
     {
       "with": "villager:lawrence-jopling",
       "cause": "Er hat bei der alten Frau nachgefragt, was Lawrence ihr eigentlich gibt. Sie kannte nicht einmal den Namen des Egelmanns.",
-      "said": "Ich hab die alte Frau gefragt, was {Name} ihr eigentlich gibt. Sie kannte nicht mal seinen Namen."
+      "said": "Ich hab die alte Frau gefragt, was {Name} ihr eigentlich gibt. Sie kannte nicht mal seinen Namen.",
+      "told": "{Name} hat bei einer alten Frau nachgefragt, was {Gegner} ihr eigentlich zahlt. Die kannte ihn gar nicht, und da war klar, dass der lügt."
     }
   ],
   "protects": [
@@ -126,16 +127,37 @@
       "kind": "object",
       "name": "der kleine Spiegel zum Aufklappen",
       "text": "Hatte Platz für zwei Gesichter, als er noch nicht gebrochen war. Die Mutter trägt die zweite Hälfte in der Schürze.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Der Spiegel ist in der Mitte durchgebrochen. Die andere Hälfte hat die alte Frau.",
+        "{Name} schaut in den Spiegel und kämmt sich wie jemand anderer. Ich hab’s gesehen."
+      ]
     },
     {
       "id": "bank",
       "kind": "place",
       "name": "die Ruhebank über der Nordwand",
       "text": "Hier tauscht er vor dem Abstieg die beiden Mützen und liest die Briefe mit seinem eigenen Namen.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Oben über der Wand steht eine Bank. Da setzt sich {Name} hin und liest seine Briefe.",
+        "Auf der Bank wechselt {Name} immer die Mütze, bevor er runtergeht. Warum, sagt er nicht."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} arbeitet im Steinbruch. Beim Appell niest immer einer, wenn sein Name kommt. Komisch, oder?",
+      "{Name} lässt sich von einer alten Frau die Haare schneiden, und beide heulen dabei.",
+      "{Name} redet nicht gern über früher. Frag ihn, und er schaut auf seine Mütze.",
+      "Als Arbeiter ist {Name} gut. Als Lügner nicht, der wird rot."
+    ],
+    "gone": [
+      "{Name} ist zu der alten Frau gegangen wie ein Sohn. Ob er’s war, das hab ich nie rausgekriegt.",
+      "Er hatte zwei Mützen. Ich hab nie verstanden, wozu.",
+      "{Name} war einer von den Stillen. Im Bruch haben sie ihn gemocht."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

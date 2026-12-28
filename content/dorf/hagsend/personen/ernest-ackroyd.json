@@ -93,7 +93,8 @@
     {
       "with": "villager:douglas-blencowe",
       "cause": "Douglas wog den Herrn aus London ohne Erlaubnis und gab das Ergebnis in Portionen an.",
-      "said": "{Name} hat den Herrn aus London ohne Erlaubnis gewogen und das Ergebnis häppchenweise verkauft."
+      "said": "{Name} hat den Herrn aus London ohne Erlaubnis gewogen und das Ergebnis häppchenweise verkauft.",
+      "told": "{Gegner} hat seinen Ganter auf die Zollwaage gesetzt und jedem gesagt, wie viele Portionen das wären. {Name} hat geweint."
     }
   ],
   "protects": [
@@ -167,9 +168,26 @@
       "name": "Ganter Lord",
       "text": "Beißt in jedes blanke Besteck. Ernest deckt seinen Platz mit zwei kleinen Holzlöffeln.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Ganter heißt Lord und beißt in alles, was glänzt. {Name} deckt ihm den Tisch mit Holzlöffeln.",
+        "Vor dem Ganter hat das halbe Dorf Angst. {Name} klopft bei ihm an und fragt, ob er gut geschlafen hat."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hütet die Gänse am Bahndamm. Den Ganter siezt er.",
+      "Jede Gans bei {Name} hat einen Wochentag. Ich hab mal Donnerstag getreten, das hat er sich gemerkt.",
+      "{Name} ist fünfzehn und benimmt sich wie ein Hotelportier. Bei den Gänsen.",
+      "Pass auf den Ganter auf. {Name} ruft ihn erst zurück, wenn’s ihm passt."
+    ],
+    "gone": [
+      "{Name} hat die Gänse gehütet. Fünfzehn. Die laufen jetzt einfach auf den Gleisen herum.",
+      "Er hat jeden Morgen beim Ganter angeklopft. Ich hab gelacht, und jetzt fehlt’s mir.",
+      "Höflich war {Name}. Zu den Gänsen mehr als zu uns, aber höflich."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

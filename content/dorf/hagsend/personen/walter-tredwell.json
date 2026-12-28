@@ -105,7 +105,8 @@
     {
       "with": "villager:theodore-twigg",
       "cause": "Erst hat der Schreiber sein Nein verkauft, dann hat er dem Mann im Arrest für einen Penny vorgelesen, wer ihn hineingebracht hat.",
-      "said": "{Name} hat erst mein Nein verkauft. Dann hat er dem Mann im Arrest für einen Penny vorgelesen, wer ihn reingebracht hat."
+      "said": "{Name} hat erst mein Nein verkauft. Dann hat er dem Mann im Arrest für einen Penny vorgelesen, wer ihn reingebracht hat.",
+      "told": "{Gegner} hat im Prozess sein Nein verkauft und dem Mann im Arrest dann verraten, dass {Name} ihn reingebracht hat."
     }
   ],
   "protects": [
@@ -171,7 +172,11 @@
       "name": "der Teppichrand vorm Herd",
       "text": "Großmutter hat die Fransen vor dem Herd so kurz geschnitten, dass sie ihm beim Hinfallen die Wange frei lassen. Hier hat sie sich mal neben ihn gelegt und gefragt, ob der Unterricht auch für alte Damen sei.",
       "strength": 5,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Vor dem Herd sind die Fransen vom Teppich ganz kurz, damit {Name} sich beim Hinfallen nicht wehtut.",
+        "Vor dem Herd übt {Name} das Umfallen. Seine Großmutter hat sich mal dazugelegt."
+      ]
     },
     {
       "id": "hase",
@@ -179,9 +184,26 @@
       "name": "Kaninchen Doktor",
       "text": "Sitzt bei der Übungsstunde auf seiner Brust und mümmelt. Solange Walter stillhält, setzt es ihm zum Dank eine Pfote aufs Kinn.",
       "strength": 4,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "Das Kaninchen sitzt auf {Name}, wenn er sich tot stellt. Es isst dabei weiter.",
+        "Doktor heißt das Kaninchen. {Name} sagt, der ist der bessere von den zwei Doktoren."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} arbeitet beim Doktor und hat das Umfallen geübt. Jetzt fällt er schon um, wenn einer „Tee“ ruft.",
+      "{Name} bringt die Schuhe von den Kranken heim. Auf allen vieren. Mit den Händen drin.",
+      "{Name} hat vor Gericht was sagen wollen und ist umgekippt. Mitten im Satz.",
+      "{Name} ist vierundzwanzig und traut sich nicht. Dann übt er sich ins Umfallen, damit ihn keiner fragt."
+    ],
+    "gone": [
+      "{Name} ist so oft umgefallen. Diesmal ist er nicht wieder aufgestanden.",
+      "Vor Gericht hat er nur den halben Satz gesagt. Die andere Hälfte hätt ich gern gehört.",
+      "Vor der Tür stehen noch die Schuhe von einem Kranken. {Name} wollte sie zurückbringen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

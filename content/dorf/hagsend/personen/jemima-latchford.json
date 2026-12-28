@@ -106,12 +106,14 @@
     {
       "with": "villager:una-wetherell",
       "cause": "Verkaufte einem Mann den Hut seiner Frau mit der Haltestelle im Futter. Jemima musste der Frau die Schuhe nachtragen. Im doppelten Boden war für die Absätze kein Platz mehr.",
-      "said": "{Name} hat einem Mann den Hut seiner Frau verkauft, mit der Haltestelle im Futter. Ich durfte der Frau hinterherlaufen."
+      "said": "{Name} hat einem Mann den Hut seiner Frau verkauft, mit der Haltestelle im Futter. Ich durfte der Frau hinterherlaufen.",
+      "told": "{Gegner} hat einen Hut verkauft, in dem ein Treffpunkt eingenäht war. {Name} musste der Ehefrau dann die Schuhe hinterhertragen."
     },
     {
       "with": "villager:jasper-snaith",
       "cause": "Verkaufte einem der Männer die Landestelle, während Jemima noch am Fenster stand. Er kam am nächsten Tag mit seiner Frau zurück und bat vor der ganzen Mühle um den passenden Pelz.",
-      "said": "{Name} hat einem Mann verraten, wo die Boote anlegen, während ich noch am Fenster stand. Am nächsten Tag kam er mit seiner Frau zu mir."
+      "said": "{Name} hat einem Mann verraten, wo die Boote anlegen, während ich noch am Fenster stand. Am nächsten Tag kam er mit seiner Frau zu mir.",
+      "told": "{Gegner} hat einem Kunden verraten, wo {Name} ihre heimlichen Gäste an Land lässt. Am nächsten Tag stand der Mann mit seiner Frau da."
     }
   ],
   "protects": [
@@ -173,7 +175,11 @@
       "name": "die Hausschlüssel in der Schublade",
       "text": "An jedem hängt ein Rest vom Futter des Pelzes. Den vom ersten Mantel hat sie so oft zwischen zwei Fingern gerieben, dass man durch die Seide lesen kann.",
       "strength": 5,
-      "genus": "pl"
+      "genus": "pl",
+      "known": [
+        "In der Schublade liegen Hausschlüssel von Männern. An jedem hängt ein Fetzen Futter vom Mantel.",
+        "{Name} hat gesagt, sie gibt die Schlüssel zurück, wenn sich einer ordentlich entschuldigt. Bis jetzt sind alle noch da."
+      ]
     },
     {
       "id": "fensterbrett",
@@ -181,9 +187,26 @@
       "name": "das breite Fensterbrett in der Mühle",
       "text": "An der Unterkante hat Prudence eine Schlaufe befestigt. Wer im Hof die richtige Stimme trifft, merkt nie, wie fest die Frau oben sich daran festhält.",
       "strength": 4,
-      "genus": "n"
+      "genus": "n",
+      "known": [
+        "An dem Fensterbrett in der Mühle haben schon viele Frauen gestanden und in den Hof gehorcht.",
+        "Unten am Brett ist eine Schlaufe zum Festhalten. Wenn man da oben steht und wartet, braucht man die."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht Pelze. In einer Schublade hat sie lauter Hausschlüssel, und keiner davon ist ihrer.",
+      "{Name} streicht innen an jedem Kragen das Fell falsch rum. Damit die Frauen merken, wenn einer an sie denkt.",
+      "Zu {Name} kommen Männer, die einen Pelz brauchen, um daheim was gutzumachen.",
+      "{Name} wartet, dass sich mal einer richtig entschuldigt. Da kann sie lang warten."
+    ],
+    "gone": [
+      "{Name} hat die Schlüssel von allen Männern gehabt, die hier was gutzumachen hatten. Such da.",
+      "Ihre Kragen waren die wärmsten. Ich hab nie gefragt, von welchem Tier.",
+      "Die Schublade mit den Schlüsseln ist noch zu. Ein paar Herren schlafen schlecht, seit {Name} weg ist."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -6,6 +6,7 @@ import { MOOR_EDGE, TAVERN } from "./moor.ts";
 import { confirmOf, contradicts, HOME, nightOf, offHour, sawOf, SPOTS, type Night, type Testimony } from "./nacht.ts";
 import { inVoice, investigatorLines, namesTrade, OPEN_TONES, openOutcome, pickLine, pickLine as pickShared, questionLine, reactionPool, registerFor, REMARK_TONES, remarkOutcome, remarksFor, type OpenTone, type Outcome, type RemarkTone } from "./ermittler.ts";
 import { blockById, type Bank, type Occasion, type Transition } from "./voice/blocks.ts";
+import { akin, canTell, feudBetween } from "./dorfwissen.ts";
 import { nameAs, tidy, unstrange } from "./voice/voice.ts";
 
 // Verhör (interrogation): the player questions the people of one case. Two rules from Seb:
@@ -197,9 +198,9 @@ export function brackLines(s: InterrogationState): string[] {
   const all = investigatorLines();
   // Auch die Ortsfarben („Hab noch Strümpfe gestopft, bis die Kerze aus war.“) und die Farben zu Verdacht und Meinung
   // („Frag mich nicht warum. Mein Bauch sagt’s.“): sonst sagten sie im selben Lauf drei Leute.
-  const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze), ...Object.values(all.farbe?.ort ?? {}).flat(), ...Object.values(all.farbe?.verdacht ?? {}).flat(), ...Object.values(all.farbe?.meinung ?? {}).flat(), ...farewellPools(all), ...NIGHT_POOLS.flatMap((k) => all.nacht[k])]);
+  const pools = new Set([...Object.values(all.einstiege).flatMap((x) => x.saetze), ...Object.values(all.einwuerfe).flatMap((x) => x.saetze), ...Object.values(all.farbe?.ort ?? {}).flat(), ...Object.values(all.farbe?.verdacht ?? {}).flat(), ...Object.values(all.farbe?.meinung ?? {}).flat(), ...Object.values(all.wissen ?? {}).flat(), ...farewellPools(all), ...NIGHT_POOLS.flatMap((k) => all.nacht[k])]);
   // Die Hinweissätze („Red mal mit … Da erfährst du vielleicht mehr als bei mir.“) auch: als eigene Schlüssel für den Lauf.
-  return [...s.saidLines].flatMap((x) => (pools.has(x) ? [x] : /^(erwaehnung|abschied)\|\d+$/.test(x) ? [`lauf:${x}`] : []));
+  return [...s.saidLines].flatMap((x) => (pools.has(x) ? [x] : /^(erwaehnung|abschied)\|\d+$|^wissen\|/.test(x) ? [`lauf:${x}`] : []));
 }
 
 /** An accusation of an earlier case of the run and how it ended. */
@@ -378,6 +379,8 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
     const rng = momentRng(s, "nochmal", key);
     said = rephrase(s.ctx, v, a, rng, giveIn ? "truth" : undefined);
     if (said.blockId === "standardluege") said = { ...said, text: withoutStockOpener(said.text) };
+    // Wer noch einmal gefragt wird, erzählt etwas Neues über das Opfer oder den Menschen, statt dieselbe Leere zu wiederholen.
+    if (occasion === "about_victim" || occasion === "about_person") said = villageLine(s, who, v, said, rng, true) ?? said;
     // Ein Auftakt verbindet die zweite Antwort mit der ersten, und er muss zu dem passen, was folgt:
     // wer nachgibt, lenkt ein („Na schön.“); wer wieder ausweicht, wehrt ab („Du lässt nicht locker.“);
     // wer zu einer Meinung noch etwas sagt, legt nach („Was willst du noch hören?“); nur wer dieselbe
@@ -1078,7 +1081,7 @@ function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   if (farbe === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts === undefined) return a;
   const rng = momentRng(s, "farbe", who, a.occasion);
   const v = person(s, who);
-  const story = feudLine(s, who, v, a, rng) ?? tieLine(s, who, v, a, rng);
+  const story = feudLine(s, who, v, a, rng) ?? tieLine(s, who, v, a, rng) ?? villageLine(s, who, v, a, rng);
   if (story !== undefined) return story;
   if (rng() >= RELATED_COLOUR) return a;
   let pool: readonly string[] | undefined;
@@ -1186,8 +1189,13 @@ function pronounAfter(before: string, line: string, other: Villager): string {
   const parts = other.name.split(/\s+/);
   const forms = [other.name, parts[0]!, parts.at(-1)!].filter((x) => x.length > 2);
   const ends = forms.some((n) => new RegExp(`\\b${n}[.!]\\s*$`).test(before));
-  if (!ends) return line;
-  for (const n of forms) {
+  return ends ? withPronoun(line, other) : line;
+}
+
+/** „Frank macht …“ → „Er macht …“, for a line right after a sentence about the same person. */
+function withPronoun(line: string, other: Villager): string {
+  const parts = other.name.split(/\s+/);
+  for (const n of [other.name, parts[0]!, parts.at(-1)!].filter((x) => x.length > 2)) {
     const m = line.match(new RegExp(`^${n}\\s+(?=\\p{Ll})`, "u"));
     if (m !== null) return `${other.sex === "f" ? "Sie" : "Er"} ${line.slice(m[0].length)}`;
   }
@@ -1199,6 +1207,126 @@ function pronounsIn(text: string, other: Villager): string {
   const parts = text.split(/(?<=[.!?])\s+/);
   for (let i = 1; i < parts.length; i++) parts[i] = pronounAfter(parts[i - 1]!, parts[i]!, other);
   return parts.join(" ");
+}
+
+/** How often an answer comes from what the village knows, by what it is about. */
+export const VILLAGE_TOLD = { piece: 0.92, victim: 0.78, neutral: 0.85, toned: 0.6, feud: 0.35, reason: 0.9, odd: 0.7 } as const;
+
+/** People a line cannot speak of as if they were around: dead, gone or the victim of the case. */
+function missingPeople(s: InterrogationState): ReadonlySet<string> {
+  const out = new Set<string>(s.village.villagers.filter((x) => x.status !== "alive" && x.status !== "cursed").map((x) => x.id));
+  for (const id of s.slain) out.add(id);
+  if (DEAD_CRIMES.includes(s.cast.crime)) for (const p of s.cast.participants) if (p.role === "victim") out.add(p.id);
+  return out;
+}
+
+/** Sentences of a feud that speak of today („Seither redet er nicht mehr“) do not fit when one of the two is dead. */
+const TODAY = /(?<!\p{L})(jetzt|heute|heut|seither|seitdem|noch immer|immer noch|vergisst|jeden|jedes Mal|bis heute|will|muss|lässt)(?!\p{L})/iu;
+function untilToday(line: string): string | undefined {
+  const parts = line.split(/(?<=[.!?])\s+/);
+  const at = parts.findIndex((x) => TODAY.test(x));
+  return at === 0 ? undefined : at < 0 ? line : parts.slice(0, at).join(" ");
+}
+
+/**
+ * What the village knows (dorfwissen.ts), told by someone with no tie of their own: a fact about the victim
+ * or the stolen piece, a quarrel the victim had with someone in the case, a fact about the person asked for,
+ * the reason behind a suspicion. It takes the place of the bank's general remark, so the answer is about what
+ * was asked. No line twice in a run. `more`: asked again, always something new if there is anything.
+ */
+function villageLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng: () => number, more = false): Answer | undefined {
+  if (a.facts === undefined || (a.stance !== "truth" && a.stance !== "lie")) return undefined;
+  const pools = investigatorLines().wissen;
+  if (pools === undefined) return undefined;
+  const surname = s.ctx.investigatorSurname ?? "Brack";
+  const missing = missingPeople(s);
+  const dead = DEAD_CRIMES.includes(s.cast.crime);
+  const fresh = (line: string) => !s.saidLines.has(`wissen|${line}`) && !s.saidLines.has(`lauf:wissen|${line}`);
+  const say = (line: string, name: string, other = "") => {
+    s.saidLines.add(`wissen|${line}`);
+    const fill = (x: string, slot: string, n: string) => x.replace(new RegExp(`\\{${slot}\\}(?:(s)(?!\\p{L}))?`, "gu"), (_, gen: string | undefined) => withGenitive(n, gen));
+    return inVoice(fill(fill(line, "Name", name), "Gegner", other), v, surname, false);
+  };
+  const choose = (lines: readonly string[], about: Villager) => anyOf(lines.filter((x) => fresh(x) && canTell(x, v, [about], s.village.villagers, missing)), rng);
+  const lead = (lines: readonly string[]) => pickLine(lines, rng, s.saidLines);
+  const victims = s.cast.participants.filter((p) => p.role === "victim" && p.id !== who).map((p) => person(s, p.id));
+
+  if (a.occasion === "about_victim" && a.stance === "truth") {
+    // Ein Streit des Opfers mit jemandem im Fall: ein Hinweis, kein Beweis (auch Unschuldige haben Fehden mit dem Opfer).
+    if (more || rng() < VILLAGE_TOLD.feud) {
+      for (const p of s.cast.participants) {
+        const x = person(s, p.id);
+        if (p.role === "victim" || p.id === who || s.slain.has(p.id) || akin(v, x) || relationOf(v, x) === "treue") continue;
+        for (const o of victims) {
+          const feud = feudBetween(x, o);
+          const line = feud === undefined ? undefined : dead ? untilToday(feud.line) : feud.line;
+          if (feud === undefined || line === undefined || !fresh(feud.line) || s.saidLines.has(`fehde|${x.id}|${o.id}`) || !canTell(line, v, [x, o], s.village.villagers, missing)) continue;
+          s.saidLines.add(`fehde|${x.id}|${o.id}`);
+          s.saidLines.add(`wissen|${feud.line}`);
+          const told = say(line, callIn(s, v, feud.name), callIn(s, v, feud.other));
+          const opener = inVoice(lead(pools.fehde).replaceAll("{Opfer}", callIn(s, v, o)).replaceAll("{Gegner}", callIn(s, v, x)), v, surname, false);
+          return { ...a, text: pronounsIn(`${opener} ${told}`, x) };
+        }
+      }
+    }
+    const t = s.cast.target;
+    if (t !== null) {
+      if (t.owner === who || (!more && rng() >= VILLAGE_TOLD.piece)) return undefined;
+      const owner = person(s, t.owner);
+      const line = choose(owner.heartpieces.find((h) => h.id === t.heartpiece.id)?.known ?? [], owner);
+      if (line !== undefined) return { ...a, text: say(line, callIn(s, v, owner)) };
+      // Über das Stück ist alles gesagt: dann über den Menschen, dem es gehört.
+      const next = choose(owner.known?.now ?? [], owner);
+      if (next === undefined) return undefined;
+      const name = callIn(s, v, owner);
+      return { ...a, text: pronounsIn(`${inVoice(lead(pools.besitzer).replaceAll("{Name}", name), v, surname, false)} ${say(next, name)}`, owner) };
+    }
+    if (!more && rng() >= VILLAGE_TOLD.victim) return undefined;
+    for (const o of victims) {
+      // Angehörige haben eigene Sätze über den Toten (bonds.mourn), keine vom Zaun.
+      if (dead && akin(v, o)) continue;
+      const line = choose((dead ? o.known?.gone : o.known?.now) ?? [], o);
+      if (line === undefined) continue;
+      const name = callIn(s, v, o);
+      // „Die Teller stehen noch auf dem Tisch.“ braucht erst den Menschen, um den es geht.
+      const opener = dead && !line.includes("{Name}") ? `${inVoice(lead(pools.fort).replaceAll("{Name}", name), v, surname, false)} ` : "";
+      return { ...a, text: `${opener}${say(line, name)}` };
+    }
+    return undefined;
+  }
+
+  if (a.occasion === "about_person" && a.about?.person !== undefined && !s.saidLines.has(`tie|${who}|${a.about.person}`)) {
+    const o = person(s, a.about.person);
+    const name = a.facts.Person ?? callIn(s, v, o);
+    const tone = a.toward ?? "neutral";
+    if (missing.has(o.id) || (!more && rng() >= (tone === "neutral" ? VILLAGE_TOLD.neutral : VILLAGE_TOLD.toned))) return undefined;
+    const line = choose((o.known?.now ?? []).filter((x) => x.includes("{Name}")), o);
+    if (line === undefined) return undefined;
+    // Wer warm oder kalt über jemanden denkt, sagt das zuerst; beim zweiten Mal weiß Brack es schon.
+    const opener = tone === "neutral" || more ? "" : `${inVoice(lead(pools[tone]).replaceAll("{Name}", name), v, surname, false)} `;
+    return { ...a, text: `${opener}${opener === "" ? say(line, name) : withPronoun(say(line, name), o)}` };
+  }
+
+  if (a.occasion === "suspicion" && a.about?.suspect !== undefined && s.cast.participants.some((p) => p.id === a.about!.suspect && p.role !== "victim")) {
+    const x = person(s, a.about.suspect);
+    for (const o of victims) {
+      const feud = feudBetween(x, o);
+      const line = feud === undefined ? undefined : dead ? untilToday(feud.line) : feud.line;
+      if (feud === undefined || line === undefined || !fresh(feud.line) || !canTell(line, v, [x, o], s.village.villagers, missing) || rng() >= VILLAGE_TOLD.reason) continue;
+      s.saidLines.add(`fehde|${x.id}|${o.id}`);
+      s.saidLines.add(`wissen|${feud.line}`);
+      const nameOf = (p: Villager) => (p.id === x.id ? (a.facts!.Verdaechtiger ?? callIn(s, v, p)) : callIn(s, v, p));
+      return { ...a, text: `${toFact(a.text, [a.facts.Verdaechtiger])} ${lead(pools.grund)} ${say(line, nameOf(feud.name), nameOf(feud.other))}` };
+    }
+    // Ohne Streit bleibt, was einem an dem Menschen seltsam vorkommt: ein schwacher Grund, aber einer, den man prüfen kann.
+    if (!["fremd", "misstrauen"].includes(relationOf(v, x)) || missing.has(x.id) || rng() >= VILLAGE_TOLD.odd) return undefined;
+    const odd = choose((x.known?.now ?? []).filter((l) => l.startsWith("{Name} ")), x);
+    if (odd === undefined) return undefined;
+    const f = x.sex === "f";
+    const opener = lead(pools.seltsam).replaceAll("{er}", f ? "sie" : "er").replaceAll("{ihn}", f ? "sie" : "ihn").replaceAll("{ihm}", f ? "ihr" : "ihm");
+    return { ...a, text: `${toFact(a.text, [a.facts.Verdaechtiger])} ${opener} ${withPronoun(say(odd, a.facts.Verdaechtiger ?? callIn(s, v, x)), x)}` };
+  }
+  return undefined;
 }
 
 function tieLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng: () => number): Answer | undefined {

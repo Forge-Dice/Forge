@@ -93,7 +93,8 @@
     {
       "with": "villager:dora-ackroyd",
       "cause": "Dora hat im Wartesaal die falsche Bettstelle als die des Vorarbeiters bezeichnet. Seitdem schläft auf der teuersten Liege kein zahlender Gast mehr.",
-      "said": "{Name} hat im Wartesaal die falsche Liege dem Vorarbeiter zugeschrieben. Seitdem schläft auf meiner teuersten keiner mehr, der zahlt."
+      "said": "{Name} hat im Wartesaal die falsche Liege dem Vorarbeiter zugeschrieben. Seitdem schläft auf meiner teuersten keiner mehr, der zahlt.",
+      "told": "{Gegner} hat im Wartesaal herumerzählt, auf der teuersten Liege schläft der Vorarbeiter. Seitdem will die bei {Name} keiner mehr."
     }
   ],
   "protects": [
@@ -141,16 +142,37 @@
       "kind": "place",
       "name": "die grüne Bank vorm Ofen",
       "text": "Drei Generationen ihrer Leute haben hier der Abfahrt entgegengesehen. Sie ist die Einzige, die die Bank gekauft hat.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Auf der grünen Bank haben schon ihre Großeltern auf den Zug gewartet. {Name} hat sie der Bahn abgekauft.",
+        "Die Bank steht vorm Ofen, da ist’s warm. Da streiten sich die Schläfer drum."
+      ]
     },
     {
       "id": "wecker",
       "kind": "object",
       "name": "der Reisewecker aus Blech",
       "text": "In der Nacht nach der Stilllegung hat Bert zwei Hände statt Zeigern daraufgemalt. Um zwölf halten sie einander fest.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Auf den Wecker hat ihr Mann zwei Hände statt Zeiger gemalt. Um zwölf halten die sich fest.",
+        "Der Wecker geht falsch, aber {Name} lässt ihn stehen. Ist halt von ihrem Bert."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} vermietet Betten im Wartesaal. Wer umsonst schläft, kriegt vorm Einschlafen Todesanzeigen vorgelesen.",
+      "{Name} steckt den Schläfern die Uhren ins Kissen. Aufwecken tut sie erst, wenn alle gleich gehen.",
+      "Bei {Name} schlafen Leute, die sonst keiner nimmt. Sie weiß von jedem den Namen und den Grund.",
+      "{Name} nimmt’s mit jedem auf. Auch mit ihrem Mann im Keller und seinen Ratten."
+    ],
+    "gone": [
+      "{Name} hat jedem ein Bett gegeben, der zahlen konnte. Und manchem, der’s nicht konnte.",
+      "Bei {Name} hat man schlecht geschlafen, aber man war nie allein.",
+      "Die Gäste sitzen jetzt im Wartesaal herum, und keiner weiß, wem er zahlen soll."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

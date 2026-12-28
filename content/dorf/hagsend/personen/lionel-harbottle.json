@@ -91,7 +91,8 @@
     {
       "with": "villager:cyril-enderby",
       "cause": "Cyril grinst ihn mit der Lücke eines Mannes an, den er für Dunnage schon mit einem vollständigen Gebiss geliefert hat.",
-      "said": "{Name} grinst mich mit der Zahnlücke eines Mannes an, den ich mit vollem Gebiss abgeliefert hab."
+      "said": "{Name} grinst mich mit der Zahnlücke eines Mannes an, den ich mit vollem Gebiss abgeliefert hab.",
+      "told": "{Gegner} lacht {Name} immer mit der Zahnlücke von einem Mann an, für den er das Gebiss gemacht hat. Damit alle es wissen."
     }
   ],
   "protects": [
@@ -147,7 +148,11 @@
       "kind": "object",
       "name": "die Schublade mit den Sonntagsgebissen",
       "text": "Ganz hinten steckt der Unterkieferabdruck seiner Mutter. Horace hat ihm den Mund aus Ton ein letztes Mal lächeln lassen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "In der Schublade sind die Sonntagsgebisse. Ganz hinten liegt das Lächeln von seiner Mutter, aus Ton.",
+        "Wer an die Schublade geht, findet lauter Leute aus dem Dorf. Halt nur die Zähne."
+      ]
     },
     {
       "id": "gaukler",
@@ -155,9 +160,26 @@
       "name": "Star Gaukler",
       "text": "Pfeift nur, wenn irgendwo ein Gebiss klappert. Lionel hält den Käfig dicht am Waschbecken.",
       "strength": 3,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Star pfeift, sobald irgendwo ein Gebiss klappert. In der Kirche war das mal peinlich.",
+        "Gaukler hat {Name} ihn genannt. Der Käfig steht neben dem Waschbecken, da hört er die Zähne."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} macht Pfeifen und Gebisse. Wenn er dich anlacht, ist es vielleicht dein eigenes Lachen.",
+      "{Name} stopft neue Pfeifen mit Blumen aus dem letzten Grabkranz. Zieh da nicht dran.",
+      "{Name} macht jeden nach. Mich auch, mit den Zähnen. Ich hab mich nicht erkannt.",
+      "{Name} kommt dir freundlich, bis du merkst, dass er dein Gebiss anhat."
+    ],
+    "gone": [
+      "{Name} hatte für jeden hier ein Gebiss in der Schublade. Jetzt lacht er selber nicht mehr.",
+      "Er war ein Spaßvogel. Und nicht jeder hat mitgelacht.",
+      "Ihm hab ich meine Vorderzähne zu verdanken. Die falschen."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [

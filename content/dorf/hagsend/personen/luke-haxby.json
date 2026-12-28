@@ -91,7 +91,8 @@
     {
       "with": "villager:frank-eldred",
       "cause": "Frank hat Luke mit dem Löffel die eine Frage verdorben, auf die er vor Gericht eine eigene Antwort geben wollte.",
-      "said": "{Name} hat mir die eine Frage verdorben, auf die ich vor Gericht selber antworten wollte."
+      "said": "{Name} hat mir die eine Frage verdorben, auf die ich vor Gericht selber antworten wollte.",
+      "told": "{Gegner} hat vor Gericht mit dem Löffel dazwischengeklopft, als {Name} endlich selber antworten wollte."
     }
   ],
   "protects": [
@@ -156,16 +157,37 @@
       "kind": "object",
       "name": "der Fisch im Stein",
       "text": "Eine Flosse steht noch ab, als wollte er wenden. Luke hatte ihm versprochen, ihn ans Wasser zu bringen, wenn der Block sich löst.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Im Stein ist ein Fisch, uralt. {Name} hat ihm versprochen, dass er ihn ans Wasser bringt.",
+        "Der Fisch ist aus zwei Hälften. Für {Name} sind das zwei Zeugen, sag ich dir."
+      ]
     },
     {
       "id": "lager",
       "kind": "place",
       "name": "die Mulde unter dem Überhang",
       "text": "An dieser Stelle hört er die ganze Schicht, auch mit geschlossenen Augen. Für Besuch liegt neben der eigenen Mulde eine zweite.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Unter dem Überhang hat sich {Name} eine Mulde gegraben, da hört er die Schicht durch den Stein.",
+        "Neben seiner Mulde ist noch eine zweite, für Besuch. Meistens liegt da keiner."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} hört nichts. Er spürt’s durch den Stein, wenn ein Wagen kommt.",
+      "{Name} redet mit den Händen, und seine Schwester sagt’s dann laut. Und noch ein bisschen mehr.",
+      "{Name} schläft mit dem Ohr auf dem Fels. Du kannst ihn nicht erschrecken, der weiß, dass du kommst.",
+      "Red mit {Name} von vorn, dann sieht er dich. Von hinten ist unhöflich."
+    ],
+    "gone": [
+      "{Name} hat gewusst, wann im Bruch was runterkommt, vor allen anderen. Diesmal nicht.",
+      "Er hat nichts gehört und trotzdem mehr verstanden als die meisten.",
+      "{Name} hat gelacht, mitten im Schwören. Wegen seiner Schwester. Das vergess ich nie."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

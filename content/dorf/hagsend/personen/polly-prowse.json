@@ -103,12 +103,14 @@
     {
       "with": "villager:newton-ormiston",
       "cause": "Er hat zwei ihrer besten Männer durch den Schweinepferch entwischen lassen. Rush will nun Miles selber kommen lassen, wenn der Nächste auch noch abspringt.",
-      "said": "{Name} hat zwei meiner besten Männer durch den Schweinepferch entwischen lassen."
+      "said": "{Name} hat zwei meiner besten Männer durch den Schweinepferch entwischen lassen.",
+      "told": "{Gegner} hat zwei ihrer Männer durch den Schweinestall entwischen lassen. Der Rush hat’s dann an {Name} ausgelassen."
     },
     {
       "with": "villager:harold-haxby",
       "cause": "Haxby nennt ihren Bruder einen Pfuscher. Beim Abholen der letzten Fuhre hat er ihr den Lohn für Martins Mörtel vom Fuhrgeld abgezogen.",
-      "said": "{Name} nennt meinen Bruder einen Pfuscher. Und hat mir seinen Mörtel vom Fuhrgeld abgezogen."
+      "said": "{Name} nennt meinen Bruder einen Pfuscher. Und hat mir seinen Mörtel vom Fuhrgeld abgezogen.",
+      "told": "{Gegner} nennt ihren Bruder einen Pfuscher und zieht {Name} den Mörtel vom Lohn ab."
     }
   ],
   "protects": [
@@ -173,16 +175,37 @@
       "kind": "place",
       "name": "die Rampe der Güterhalle",
       "text": "Hier hat Miles sie beim ersten Abladen so lange auf dem Rücken herumgetragen, bis sie sich nicht mehr fürs Umkippen des Wagens schämte.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "An der Rampe ist {Name} mal mit dem Wagen umgekippt. Der Bruder hat sie dann auf dem Rücken herumgetragen, bis sie wieder gelacht hat.",
+        "Bei der Rampe wird {Name} noch rot. Da ist ihr der erste Wagen umgefallen."
+      ]
     },
     {
       "id": "zaum",
       "kind": "object",
       "name": "das Zaumzeug mit den gelben Quasten",
       "text": "Eine Quaste für jedes Kind aus dem Schleusenhaus. Die kleinste hat der Vater mit dem Band seiner eigenen Mütze nachgebunden.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "An dem Zaumzeug hängt für jedes Kind aus dem Schleusenhaus eine gelbe Quaste. Die kleinste ist ihre.",
+        "Das Zaumzeug haben {Name} und ihre Geschwister alle miteinander geputzt. Fremde dürfen’s nicht anfassen."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} fährt Mehl aus und lässt sich beim Fahren umwerben. Wer schlecht Abschied nimmt, muss von vorne.",
+      "{Name} malt den Mehlsäcken traurige Gesichter, wenn sie umkippen. In dem Sack bist manchmal du.",
+      "{Name} hat an jedem Halt einen, der auf sie wartet. Und jeder denkt, er ist der Einzige.",
+      "{Name} bringt jeden Sack an. Und jeden Mann wieder heim."
+    ],
+    "gone": [
+      "{Name} hat an jeder Ecke gewinkt. Jetzt steht an jeder Ecke einer und weiß nicht, wohin mit der Hand.",
+      "Sie ist gefahren wie der Teufel. Umgeworfen hat sie nur einmal.",
+      "Auf dem Bock sitzt noch ein Mehlsack mit Gesicht. Den hat {Name} gemalt."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

@@ -102,7 +102,8 @@
     {
       "with": "villager:naomi-quick",
       "cause": "Die Schwester hat für morgen schon ein Probegesicht vom Fischdieb gebacken. Den Namen will sie zur ersten Wägung mitnehmen. Martha hat den Mund im Teig zweimal zugedrückt.",
-      "said": "Meine Schwester hat schon ein Gesicht vom Fischdieb aus Teig gebacken und will den Namen zur Wägung mitnehmen. Ich hab ihm zweimal den Mund zugedrückt."
+      "said": "Meine Schwester hat schon ein Gesicht vom Fischdieb aus Teig gebacken und will den Namen zur Wägung mitnehmen. Ich hab ihm zweimal den Mund zugedrückt.",
+      "told": "{Gegner} hat einen Teigkopf von einem Mann gebacken, den {Name} versteckt. {Name} hat ihm den Mund zugedrückt, damit man ihn nicht erkennt."
     }
   ],
   "protects": [
@@ -167,16 +168,37 @@
       "kind": "place",
       "name": "die niedrige Durchreiche der alten Backstube",
       "text": "Vater ließ sie auf Marthas Höhe einbauen, damit sie ihre erste Pastete selber verkaufen konnte. Zum Durchreichen muss sie sich heute auf die Knie setzen.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Durchreiche ist so niedrig, weil {Name} als Kind da ihre erste Pastete verkauft hat. Der Vater hat sie extra so gebaut.",
+        "Jetzt muss sich {Name} hinknien, wenn sie da was durchreicht. Umbauen lässt sie’s trotzdem nicht."
+      ]
     },
     {
       "id": "form",
       "kind": "object",
       "name": "das kleine Ohr aus Zinn",
       "text": "Nach dem Ohr ihrer Mutter gegossen. Jahrzehntelang bekamen alle Gesichter auf dem Backblech zwei linke Ohren, bis Philip es ihr vorm Spiegel zeigte.",
-      "strength": 4
+      "strength": 4,
+      "known": [
+        "Das ist ein Ohr aus Zinn, zum Backen. Gemacht nach dem Ohr von ihrer Mutter.",
+        "Mit der Form hatten jahrelang alle Pasteten zwei linke Ohren. Gemerkt hat’s erst ihr Bruder."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} backt Pasteten. Wenn der Deckel aussieht wie der Wachtmeister, ist der grad da. Dann bleibt man still.",
+      "Findest du bei {Name} eine Gräte, kriegst du dein Geld zurück. Sie sammelt die Gräten.",
+      "Im Backhaus bei {Name} sitzt manchmal einer, den’s gar nicht gibt. Hast du nicht von mir.",
+      "{Name} hat ein gutes Herz und heiße Finger. Angebrannt ist bei ihr noch nie was."
+    ],
+    "gone": [
+      "{Name} hat vielen eine Pastete geschenkt, die’s nicht zahlen konnten. Und noch ein bisschen mehr.",
+      "Das Backhaus ist kalt. Das war es noch nie.",
+      "Auf dem letzten Deckel war ein Gesicht. Ich weiß nicht, wessen."
+    ]
+  },
   "wealth": "poor",
   "price": {
     "takes": [

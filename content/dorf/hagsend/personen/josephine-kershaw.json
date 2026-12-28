@@ -101,7 +101,8 @@
     {
       "with": "villager:harold-haxby",
       "cause": "Harold will das Geld der einen Gegenstimme einbehalten. Sie kennt die Frau und den halbfertigen Herd, den die Entschädigung hätte bezahlen sollen.",
-      "said": "{Name} will das Geld der einen Gegenstimme behalten. Ich kenn die Frau und den halben Herd, den sie davon bezahlen wollte."
+      "said": "{Name} will das Geld der einen Gegenstimme behalten. Ich kenn die Frau und den halben Herd, den sie davon bezahlen wollte.",
+      "told": "{Gegner} will das Geld von einer Frau einbehalten, die gegen ihn gestimmt hat. {Name} kennt sie, die hat nicht mal einen fertigen Herd."
     }
   ],
   "protects": [
@@ -140,7 +141,11 @@
       "kind": "object",
       "name": "die Faust aus fünf Handschuhen",
       "text": "Der Daumen gehörte zum letzten Paar ihres Vaters. Einen eigenen Anspruch auf Geld konnte sie für ihn nie durchsetzen, weil er ledig im Buch stand.",
-      "strength": 5
+      "strength": 5,
+      "known": [
+        "Die Faust ist aus fünf Handschuhen, von Männern, denen Finger fehlen. Der Daumen ist von ihrem Vater.",
+        "{Name} hat dem Harold mit der Faust gedroht, unterm Tisch. Lustig war das nicht gemeint."
+      ]
     },
     {
       "id": "kanarien",
@@ -148,9 +153,26 @@
       "name": "Kanarienvogel Zahltag",
       "text": "Pfeift das Lied vor dem Laufschritt zur Kasse. Sie braucht keinen Boten mehr, solange er nicht in der Mauser ist.",
       "strength": 3,
-      "genus": "m"
+      "genus": "m",
+      "known": [
+        "Der Kanarienvogel singt, wenn Zahltag ist. {Name} schwört, er weiß den Tag vor ihr.",
+        "Zahltag heißt er. Wenn der pfeift, laufen die Männer zur Kasse."
+      ]
     }
   ],
+  "known": {
+    "now": [
+      "{Name} schreibt die Löhne im Steinbruch. Unterm Tisch hat sie eine Faust aus alten Handschuhen. Für den Harold.",
+      "{Name} rechnet jeden Penny nach. Und dann rechnet sie nach, wer ihn dem Arbeiter weggenommen hat.",
+      "{Name} ist jung, aber wenn die am Zahltag den Mund aufmacht, hört der ganze Bruch zu.",
+      "Die Arbeiter sagen: Geh zu {Name}. Die Chefs sagen: Ach, die schon wieder."
+    ],
+    "gone": [
+      "{Name} hat für die gestritten, die sich nicht getraut haben. Jetzt gibt’s wieder weniger Lohn, wetten?",
+      "Ihr Vater ist im Bruch geblieben, und sie hat nichts gekriegt. Das hat sie nie vergessen.",
+      "{Name} hat gewusst, wer im Bruch Geld unterschlägt. Vielleicht zu genau."
+    ]
+  },
   "wealth": "modest",
   "price": {
     "takes": [
