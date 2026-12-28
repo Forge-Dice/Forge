@@ -11,7 +11,6 @@
 {"id":"antwort.john-ibbot.011","occasion":"whereabouts","feeling":"*","stance":"lie","text":"Die Kälte hab ich {Ort} aus den Fingern geknetet.","villager":"villager:john-ibbot","tags":[]}
 {"id":"antwort.john-ibbot.012","occasion":"whereabouts","feeling":"*","stance":"lie","text":"Von {Zeuge} kriegst du mein „{Ort}“ noch mal, laut genug zum Auftauen.","villager":"villager:john-ibbot","tags":[]}
 {"id":"antwort.john-ibbot.013","occasion":"whereabouts","feeling":"anger","stance":"evade","text":"Meine Wege verrat ich nicht, ich hab meine eigene Stelle für den ersten Frost!","villager":"villager:john-ibbot","tags":[]}
-{"id":"antwort.john-ibbot.014","occasion":"whereabouts","feeling":"greed","stance":"evade","text":"Erst Geld auf den Stuhl, dann gibt’s den Ort für die Nacht.","villager":"villager:john-ibbot","tags":[]}
 {"id":"antwort.john-ibbot.015","occasion":"about_victim","feeling":"*","stance":"truth","text":"{Opfer} kauft Eis mit den Augen, beim Wiegen wird’s jedes Mal weniger.","villager":"villager:john-ibbot","victimKind":["human"],"victimForm":["m","f"],"tags":[]}
 {"id":"antwort.john-ibbot.016","occasion":"about_victim","feeling":"*","stance":"truth","text":"Über die Dicke vom ersten Frost hab ich mit {Opfer} schon gestritten.","villager":"villager:john-ibbot","victimKind":["human"],"tags":[]}
 {"id":"antwort.john-ibbot.017","occasion":"about_victim","feeling":"grief","stance":"truth","text":"{Opfer} sagt mir noch „Zieh was an“, wie früher die Alten.","villager":"villager:john-ibbot","victimKind":["human"],"victimForm":["m","f"],"tags":[]}
@@ -22,7 +21,6 @@
 {"id":"antwort.john-ibbot.022","occasion":"about_victim","feeling":"greed","stance":"lie","text":"Für {Opfer} hol ich das Geld, ehe ich säg, besserer Preis.","villager":"villager:john-ibbot","victimKind":["human"],"tags":[]}
 {"id":"antwort.john-ibbot.023","occasion":"about_victim","feeling":"anger","stance":"lie","text":"Wegen Schwund hab ich mit {Opfer} kein einziges Mal gestritten, NIE!","villager":"villager:john-ibbot","victimKind":["human"],"tags":[]}
 {"id":"antwort.john-ibbot.024","occasion":"about_victim","feeling":"*","stance":"evade","text":"{Opfer}? Warten bis zum ersten Frost, vorher komm ich zum Reden nicht raus.","villager":"villager:john-ibbot","tags":[]}
-{"id":"antwort.john-ibbot.025","occasion":"about_victim","feeling":"fear","stance":"evade","text":"Sag „{Opfer}“ leiser, dann red ich vielleicht, die Tür schließt schlecht.","villager":"villager:john-ibbot","tags":[]}
 {"id":"antwort.john-ibbot.026","occasion":"suspicion","feeling":"*","stance":"truth","text":"Nimm {Verdaechtiger} ins Verhör, bis der Stuhl taut. Da liegt mein Verdacht.","villager":"villager:john-ibbot","tags":[]}
 {"id":"antwort.john-ibbot.027","occasion":"suspicion","feeling":"anger","stance":"truth","text":"Verdacht auf {Verdaechtiger}, schreib’s, ehe die Tinte friert!","villager":"villager:john-ibbot","tags":[]}
 {"id":"antwort.john-ibbot.028","occasion":"suspicion","feeling":"greed","stance":"truth","text":"{Verdaechtiger} ist mir ein Pfund Eis als Wette wert.","villager":"villager:john-ibbot","tags":[]}
@@ -46,5 +44,4 @@
 {"id":"antwort.john-ibbot.046","occasion":"about_person","feeling":"relief","stance":"lie","text":"Ist {Person} zur Stelle, kann ich sogar im Tauwetter ruhig schlafen.","villager":"villager:john-ibbot","toward":"warm","tags":[]}
 {"id":"antwort.john-ibbot.047","occasion":"about_person","feeling":"anger","stance":"lie","text":"{Person} geht mir auf die Nerven mit dem Gejammer über kalte Füße!","villager":"villager:john-ibbot","toward":"cold","tags":[]}
 {"id":"antwort.john-ibbot.048","occasion":"about_person","feeling":"*","stance":"lie","text":"Ein Tropfen im Nacken ist mir lieber als ein Wort von {Person}.","villager":"villager:john-ibbot","toward":"cold","tags":[]}
-{"id":"antwort.john-ibbot.049","occasion":"about_person","feeling":"greed","stance":"evade","text":"Ein Schilling für meine Meinung von {Person}, sonst bleibt sie kalt.","villager":"villager:john-ibbot","tags":[]}
 {"id":"antwort.john-ibbot.050","occasion":"about_person","feeling":"*","stance":"evade","text":"Zu {Person} kein Urteil, solange du hier jeden Atemstoß mitzählst.","villager":"villager:john-ibbot","tags":[]}

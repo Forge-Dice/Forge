@@ -412,11 +412,12 @@ function ask(s: InterrogationState, who: string, occasion: Occasion, aboutId?: s
   if (occasion === "about_victim") {
     const before = said.text;
     said = finderDodge(s, who, v, griefDodge(s, who, v, said));
-    // Wer mit seiner Trauer oder dem Fund ausweicht, stellt sich nicht unwissend: die Notiz sagt „weicht aus“.
-    if (said.text !== before && said.stance === "feign") {
+    // Wer mit seiner Trauer oder dem Fund ausweicht, stellt sich nicht unwissend und fragt nichts zurück: die Notiz sagt „weicht aus“.
+    if (said.text !== before && (said.stance === "feign" || said.stance === "deflect")) {
+      const old = DODGE_NOTE[said.stance]!;
       said = { ...said, stance: "evade" };
-      const i = effects.findIndex((x) => x.endsWith(`${v.name} ${DODGE_NOTE.feign}`) || x.startsWith(`${v.name} ${DODGE_NOTE.feign}`));
-      if (i >= 0) effects[i] = effects[i]!.replace(DODGE_NOTE.feign!, DODGE_NOTE.evade!);
+      const i = effects.findIndex((x) => x.startsWith(`${v.name} ${old}`));
+      if (i >= 0) effects[i] = effects[i]!.replace(old, DODGE_NOTE.evade!);
     }
   }
   if (hinted !== undefined) said = { ...said, text: `${said.text} ${hintLine(s, who, hinted.against, said.text)}` };
@@ -1078,7 +1079,9 @@ export function canVouch(s: InterrogationState, who: string, line: string): bool
 
 function withColour(s: InterrogationState, who: string, a: Answer): Answer {
   const farbe = investigatorLines().farbe;
-  if (farbe === undefined || (a.stance !== "truth" && a.stance !== "lie") || a.facts === undefined) return a;
+  if (farbe === undefined || a.facts === undefined) return a;
+  if (a.occasion === "suspicion" && a.stance === "deflect") return villageLine(s, who, person(s, who), a, momentRng(s, "farbe", who, a.occasion)) ?? a;
+  if (a.stance !== "truth" && a.stance !== "lie") return a;
   const rng = momentRng(s, "farbe", who, a.occasion);
   const v = person(s, who);
   const story = feudLine(s, who, v, a, rng) ?? tieLine(s, who, v, a, rng) ?? villageLine(s, who, v, a, rng);
@@ -1210,7 +1213,7 @@ function pronounsIn(text: string, other: Villager): string {
 }
 
 /** How often an answer comes from what the village knows, by what it is about. */
-export const VILLAGE_TOLD = { piece: 0.92, victim: 0.78, neutral: 0.85, toned: 0.6, feud: 0.35, reason: 0.9, odd: 0.7 } as const;
+export const VILLAGE_TOLD = { piece: 0.92, victim: 0.78, neutral: 0.85, toned: 0.6, feud: 0.35, reason: 0.9, odd: 0.4 } as const;
 
 /** People a line cannot speak of as if they were around: dead, gone or the victim of the case. */
 function missingPeople(s: InterrogationState): ReadonlySet<string> {
@@ -1235,7 +1238,9 @@ function untilToday(line: string): string | undefined {
  * was asked. No line twice in a run. `more`: asked again, always something new if there is anything.
  */
 function villageLine(s: InterrogationState, who: string, v: Villager, a: Answer, rng: () => number, more = false): Answer | undefined {
-  if (a.facts === undefined || (a.stance !== "truth" && a.stance !== "lie")) return undefined;
+  // Auch wer nur weiterschickt („Geh zu Mark.“), sagt dazu, was an dem Menschen auffällt.
+  const sends = a.occasion === "suspicion" && a.stance === "deflect";
+  if (a.facts === undefined || (a.stance !== "truth" && a.stance !== "lie" && !sends)) return undefined;
   const pools = investigatorLines().wissen;
   if (pools === undefined) return undefined;
   const surname = s.ctx.investigatorSurname ?? "Brack";
@@ -1316,15 +1321,31 @@ function villageLine(s: InterrogationState, who: string, v: Villager, a: Answer,
       s.saidLines.add(`fehde|${x.id}|${o.id}`);
       s.saidLines.add(`wissen|${feud.line}`);
       const nameOf = (p: Villager) => (p.id === x.id ? (a.facts!.Verdaechtiger ?? callIn(s, v, p)) : callIn(s, v, p));
-      return { ...a, text: `${toFact(a.text, [a.facts.Verdaechtiger])} ${lead(pools.grund)} ${say(line, nameOf(feud.name), nameOf(feud.other))}` };
+      return { ...a, text: `${sends ? a.text : toFact(a.text, [a.facts.Verdaechtiger])} ${lead(pools.grund)} ${say(line, nameOf(feud.name), nameOf(feud.other))}` };
     }
-    // Ohne Streit bleibt, was einem an dem Menschen seltsam vorkommt: ein schwacher Grund, aber einer, den man prüfen kann.
-    if (!["fremd", "misstrauen"].includes(relationOf(v, x)) || missing.has(x.id) || rng() >= VILLAGE_TOLD.odd) return undefined;
-    const odd = choose((x.known?.now ?? []).filter((l) => l.startsWith("{Name} ")), x);
-    if (odd === undefined) return undefined;
+    // Ohne Streit bleibt, was einem an dem Menschen seltsam vorkommt (known.odd): ein schwacher Grund, aber
+    // jeder Verdacht hat einen (Seb 2026-12-28: „fertig machen“, vorher blieb etwa jeder dritte ohne).
+    const odd = choose(x.known?.odd ?? [], x);
+    const rel = relationOf(v, x);
+    const name = a.facts.Verdaechtiger ?? callIn(s, v, x);
     const f = x.sex === "f";
-    const opener = lead(pools.seltsam).replaceAll("{er}", f ? "sie" : "er").replaceAll("{ihn}", f ? "sie" : "ihn").replaceAll("{ihm}", f ? "ihr" : "ihm");
-    return { ...a, text: `${toFact(a.text, [a.facts.Verdaechtiger])} ${opener} ${withPronoun(say(odd, a.facts.Verdaechtiger ?? callIn(s, v, x)), x)}` };
+    if (odd === undefined) {
+      // Alles schon erzählt: dann verweist er auf die anderen; sonst sagt er offen, dass er nur ein Gefühl hat.
+      const heard = (x.known?.odd ?? []).some((l) => s.saidLines.has(`wissen|${l}`));
+      const reason = lead(heard ? pools.bekannt : pools.gefuehl).replaceAll("{Name}", name).replaceAll("{Er}", f ? "Sie" : "Er").replaceAll("{ihn}", f ? "sie" : "ihn");
+      return { ...a, text: `${sends ? a.text : toFact(a.text, [a.facts.Verdaechtiger])} ${inVoice(reason, v, surname, false)}` };
+    }
+    let opener = "";
+    // Wer dem Beschuldigten nahesteht oder ihm etwas schuldet, sagt das zuerst.
+    const told = `farbe|${who}|${x.id}`;
+    const ties = sends || rel === "fremd" || s.saidLines.has(told) ? undefined : investigatorLines().farbe?.verdacht[rel]?.filter((l) => !s.saidLines.has(l));
+    if (ties !== undefined && ties.length > 0) {
+      s.saidLines.add(told);
+      opener = `${inVoice(lead(ties).replaceAll("{Name}", name), v, surname, false)} `;
+    } else if (!sends && rng() < VILLAGE_TOLD.odd) {
+      opener = `${lead(pools.seltsam).replaceAll("{er}", f ? "sie" : "er").replaceAll("{ihn}", f ? "sie" : "ihn")} `;
+    }
+    return { ...a, text: `${sends ? a.text : toFact(a.text, [a.facts.Verdaechtiger])} ${opener}${say(odd, name)}` };
   }
   return undefined;
 }
@@ -1928,11 +1949,33 @@ const OVER_TO = /^(Jetzt zu|Und|Noch mal zu|Zurück zu) [^.?!]*[.?!]/;
 
 /** The same question turned on the investigator: „Wo warst du denn?“, „Was verschweigst du?“. */
 const TURNED: Partial<Record<Occasion, RegExp>> = {
-  whereabouts: /\bwo (warst|bist|hast|steckst) du\b|wo sucht man dich|wo du (selber |selbst )?warst|und du\?/i,
+  whereabouts: /\bwo (warst|bist|hast|steckst) (denn )?du\b|wo sucht man dich|wo du (selber |selbst )?warst|und du\?/i,
   about_person: /\b(hältst|meinst|denkst|findest|glaubst|schätzt) du (denn |selber |selbst )*(was |viel )?(von|über|an)\b|\bwas (meinst|denkst|glaubst) du (denn |selber |selbst )|in deinen augen|\bwürdest du\b|\bund du\?/i,
-  about_victim: /\bweißt du (denn |selber |selbst )*(schon )?(über|von)\b|\b(hältst|meinst|denkst|glaubst) du (denn |selber |selbst )|\bwürdest du\b|\bund du\?/i,
+  about_victim: /\berzähl mir zuerst\b|\bweißt du (denn |selber |selbst )*(schon )?(über|von)\b|\b(hältst|meinst|denkst|glaubst) du (denn |selber |selbst )|\bwürdest du\b|\bund du\?/i,
   own_secret: /\b(verschweigst|verbirgst|versteckst|verheimlichst) du\b|deine (eigenen )?(geheimnisse|sünden)|hast du (denn )?(nichts )?zu verbergen|und du\?/i,
 };
+
+/**
+ * What a counter-question is after, first match wins; „Weil ich jeden frag …“ only fits a why. Keys are
+ * those of zeilen.json `gegenfrageAuf`.
+ */
+export const COUNTER_KINDS: readonly (readonly [string, RegExp])[] = [
+  ["nacht", /\bwelche nacht\b/i],
+  ["glaubt", /\bkeiner glaubt\b|\bmein wort\b/i],
+  ["deswegen", /\bdeswegen\b/i],
+  ["spuk", /\bmoor\b|\bflüster|\bohne schatten\b|\bhörst du\b|\bin der nacht auch gerufen\b|\bgewinkt\b|\bmeinen füßen\b/i],
+  ["lohn", /\bkrieg ich\b|\bwert\b|\bzahl(st|t)\b|\bbelohnung\b|\bwas angeboten\b/i],
+  ["schwer", /\bausgerechnet heute\b|\bmorgen fragen\b|\bhilft es\b|\bversprichst\b|\ban die nacht denken\b|\bnoch eine rolle\b|\bverhindern können\b|\bschon gefragt worden\b|\bjetzt wichtig\b/i],
+  ["angst", /\bmir auch passieren\b|\bnoch im dorf\b|\bangst haben\b|\bjeder zuhört\b/i],
+  ["fertig", /\bin ruhe\b|\baus dem schneider\b|\bbald vorbei\b|\bbin ich fertig\b|^nur\b|\bnicht nach mir\b|\bwie oft soll\b/i],
+  ["klatsch", /\boder die (wahrheit|gute)\b|\bdas gerede oder\b|\bdarf ich ehrlich\b|\boder mit wem\b/i],
+  ["folge", /\bwas dann\b|\bwas machst du\b|\bwas willst du mit\b|\bdavon\?|\berfährt davon\b|\bschreibst du\b|\bdein buch\b/i],
+  ["verdacht", /\bverdächtig(st)?\b|\bin verdacht\b|\bwas damit zu tun\b|\bgewesen\?|\bangestellt\b|\bpassiert( ist)?\?|\bjemand von hier\b|\bwas glaubst du\b|\bdass ich das war\b/i],
+  ["person", /^hat .*\b(über mich|zu mir geschickt|nach mir)\b|\bschon selber geredet\b|\bdass du hier bist\b|\bnicht selber\b|\bauch so blöd\b/i],
+  ["besitzer", /\b(sagt denn|geschickt|geredet)\b.*\?|\bnicht einfach\b|\bkennst du .* überhaupt\b/i],
+  ["andere", /\bdie anderen\b|\bsonst noch\b|\bwer hat (dir|was)\b|\bhat (mich )?jemand\b|\bnach mir\b|\büber mich\b|\bzu mir geschickt\b|\bdas ganze dorf\b/i],
+  ["wichtig", /\bwichtig\b|^muss (ich|mich)\b|\breicht (es|mein)\b|\bkümmern\b|\bmerkt sich\b/i],
+];
 
 /**
  * What Brack says to a counter-question: honestly, to what was asked (about the person, the night, the
@@ -1956,6 +1999,12 @@ function replyLine(s: InterrogationState, who: string, how: ReplyHow, rng: () =>
   const motive = /\b(warum|wieso|weshalb|wozu|was (interessiert|kümmert|geht) dich|was willst du)\b/i.test(text);
   const topic = name !== undefined && name.split(/\s+/).some((w) => w.length > 2 && text.includes(w));
   const personal = /\b(du|dir|dich|dein\w*)\b/i.test(text);
+  const owner = pend.answer.facts?.Besitzer;
+  if (!turned && all.gegenfrageAuf !== undefined) {
+    const kind = COUNTER_KINDS.find(([k, re]) => re.test(text) && (k !== "besitzer" || (owner !== undefined && owner !== "" && text.includes(owner))) && (k !== "person" || topic))?.[0];
+    const fitting = kind === undefined ? undefined : all.gegenfrageAuf[kind];
+    if (fitting !== undefined) return tidy(pickLine(fitting, rng, s.saidLines).replaceAll("{Besitzer}", owner ?? "").replaceAll("{Person}", name ?? ""));
+  }
   if (!turned && !motive && !topic && personal && all.gegenfrageSelbst !== undefined) return pickLine(all.gegenfrageSelbst, rng, s.saidLines);
   // „Wer redet am meisten über Melling?“ fragt nach anderen Leuten, nicht nach Bracks Meinung: vorher kam
   // „Ich hab mir über Reginald Melling noch kein Urteil gebildet.“

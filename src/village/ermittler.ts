@@ -54,6 +54,11 @@ const LinesSchema = z.strictObject({
   gegenfrageSelbst: lines.optional(),
   /** Brack to a counter-question asking who else knows („Wer redet am meisten über Melling?“). */
   gegenfrageWer: lines.optional(),
+  /**
+   * Honest answers by what the counter-question is after (reward, consequences, suspicion …), keyed like
+   * `COUNTER_KINDS` in interrogation.ts. Placeholders {Besitzer} only under `besitzer`, {Person} only under `person`.
+   */
+  gegenfrageAuf: z.record(z.string(), lines).optional(),
   /** The person's answer to „Was verschweigst du?“ once the secret behind their standing lie is out. */
   geheimnisBekannt: lines.optional(),
   /** A hint the person adds to an honest opinion when they know a secret of that person ({Name}), so the leverage is heard. */
@@ -131,7 +136,14 @@ const LinesSchema = z.strictObject({
    */
   farbe: z.strictObject({ ort: z.record(z.string(), lines), verdacht: z.record(z.string(), lines), meinung: z.record(z.string(), lines), fehdeOpfer: lines.optional() }).optional(),
   /** Leads into what the village knows (dorfwissen.ts): a feud of the victim ({Opfer}, {Gegner}, ends on {Gegner}), the owner of the lost piece, a thought of the dead, the reason for a suspicion, what seems odd about the suspect ({er}, {ihn}, {ihm}), a tone before a fact about {Name}. */
-  wissen: z.strictObject({ fehde: lines, besitzer: lines, fort: lines, grund: lines, seltsam: lines, warm: lines, cold: lines }).optional(),
+  wissen: z.strictObject({
+    fehde: lines, besitzer: lines, fort: lines, grund: lines, seltsam: lines,
+    /** Every odd fact about the suspect was already told in this case ({Name}, {ihn}). */
+    bekannt: lines,
+    /** The person has no reason to name and says so ({Name}, {Er}). */
+    gefuehl: lines,
+    warm: lines, cold: lines,
+  }).optional(),
   /**
    * After a tone reaction (gut/schlecht) the person hands the talk over in one short sentence that shows
    * how they feel („Aber bitte sprich leise.“), by shown feeling. Replaces the old stack of tone

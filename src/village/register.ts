@@ -166,8 +166,8 @@ export const VillagerSchema = z.strictObject({
   temperament: z.enum(TEMPERAMENTS),
   bonds: z.array(BondSchema).default([]),
   heartpieces: z.array(HeartpieceSchema).default([]),
-  /** What anyone in the village can tell about this person ({Name}): `now` while they live, `gone` when they are dead or missing. */
-  known: z.strictObject({ now: z.array(Text), gone: z.array(Text) }).optional(),
+  /** What anyone in the village can tell about this person ({Name}): `now` while they live, `gone` when they are dead or missing, `odd` what makes someone suspect them. */
+  known: z.strictObject({ now: z.array(Text), gone: z.array(Text), odd: z.array(Text).optional() }).optional(),
   voiceRules: VoiceRulesSchema.prefault({}),
   wealth: z.enum(WEALTH).optional(),
   price: PriceSchema.optional(),

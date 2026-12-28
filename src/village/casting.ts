@@ -23,7 +23,7 @@ export type Motive = (typeof MOTIVES)[number];
 const MOTIVE_WEIGHT: Readonly<Record<Motive, number>> = { feud: 1.5, silence: 1.2, debt: 1.2, family: 0.7, love: 1, complicity: 0.8, shield: 1, sect: 0.6, faction: 0.5, chance: 0.3 };
 
 /** What earlier cases of the run already used, so this one looks different. */
-export type Past = { readonly features: readonly string[]; readonly places: readonly string[] };
+export type Past = { readonly features: readonly string[]; readonly places: readonly string[]; /** Cases of the run before this one. */ readonly cases?: number };
 
 export type CulpritRole = "direct_actor" | "planner" | "facilitator";
 
