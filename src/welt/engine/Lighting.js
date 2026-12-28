@@ -1,4 +1,5 @@
-// Übernommen aus Nebelakten (src/world/Lighting.js), unverändert.
+// Übernommen aus Nebelakten (src/world/Lighting.js). Geändert: Die Dunkelheit wird mit dem Bild multipliziert statt
+// darübergelegt, damit die gemalten Farben nachts nicht grau werden.
 import Phaser from 'phaser';
 
 // Nachtbeleuchtung: eine bildschirmgroße Dunkelheits-Textur, aus der jede Lichtquelle
@@ -19,7 +20,7 @@ export class Lighting {
     this.nightAlpha = 0.88;
     this.lage = NEUTRAL;
     this.blitz = 0; // 0..1, von außen gesetzt (Gewitterblitz)
-    this.darkness = scene.add.renderTexture(0, 0, width, height).setOrigin(0, 0).setScrollFactor(0).setDepth(DEPTH.dark);
+    this.darkness = scene.add.renderTexture(0, 0, width, height).setOrigin(0, 0).setScrollFactor(0).setDepth(DEPTH.dark).setBlendMode(Phaser.BlendModes.MULTIPLY);
     this.brush = scene.make.image({ key: 'light', add: false }).setOrigin(0.5);
     this.statischGefuellt = null;
   }

@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readVillageDir } from '../village/load.ts';
+import { gemalteBilder } from './bilder/werk.js';
 import { loadBankFiles, BANK_DIR } from '../village/voice/bank-files.ts';
 
 const dorfDir = new URL('../../content/dorf/hagsend/', import.meta.url);
@@ -74,6 +75,6 @@ export function readdirSync(ordner) { throw new Error('Nicht im Bündel der Welt
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   base: './',
-  plugins: [dateien(), hagsendModul(), stimmenDatei()],
+  plugins: [dateien(), hagsendModul(), stimmenDatei(), gemalteBilder()],
   build: { outDir: fileURLToPath(new URL('../../dist/welt', import.meta.url)), emptyOutDir: true, chunkSizeWarningLimit: 4000 },
 });

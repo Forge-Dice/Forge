@@ -3,10 +3,11 @@
 // erscheint an der Tür und läuft zu seinem Platz. Wegsuche auf dem Kachelraster, gedrosselt auf wenige Wege pro Bild.
 // Nach dem Muster der Nebelakten-Roamers (src/world/Roamers.js), neu geschrieben, ohne Kampf, Furcht und Beute.
 import Phaser from 'phaser';
-import { TILE, TEX_SCALE, createCharacterSheet } from './platzhalter.js';
+import { ding, figurFertig, figurKey, figurMasse, lade, standbild } from './bilder.js';
+import { TILE } from './kacheln.js';
 
 const SPEED = 34;
-const DIRS = ['down', 'left', 'right', 'up'];
+const SICHT = 90; // so weit vor dem Bildrand wird das Bild einer Person geladen
 const WEGE_PRO_BILD = 6;
 
 /** Breitensuche auf dem Kachelraster (8 Richtungen, keine Ecken schneiden). grid: 1 = zu. */
@@ -39,24 +40,6 @@ export function wegsuche(grid, w, h, [sx, sy], [zx, zy]) {
   const out = [];
   for (let i = ziel; i !== start; i = prev[i]) out.push([i % w, Math.floor(i / w)]);
   return out.reverse();
-}
-
-const LAGER_FARBE = {
-  'faction:kirchspiel': '#3e3a52', 'faction:muehle': '#8a7a5a', 'faction:moorleute': '#4a5a3a', 'faction:bahnleute': '#5a3a32',
-};
-
-/** Ein gemeinsames Figurenblatt je Lager, Geschlecht und Alter (spart Speicher bei 200 Personen). */
-function blattFuer(scene, b) {
-  const alt = b.age < 14 ? 'k' : b.age >= 65 ? 'a' : 'e';
-  const key = `bew_${b.faction?.split(':')[1] ?? 'x'}_${b.sex}_${alt}`;
-  if (!scene.textures.exists(key)) {
-    const skin = alt === 'a' ? '#c8b0a0' : b.sex === 'f' ? '#e0bca0' : '#d0a888';
-    createCharacterSheet(scene, key, { coat: LAGER_FARBE[b.faction] ?? '#6a6a6a', skin });
-    for (const [row, dir] of DIRS.entries()) {
-      scene.anims.create({ key: `${key}-walk-${dir}`, frames: scene.anims.generateFrameNumbers(key, { start: row * 4, end: row * 4 + 3 }), frameRate: 6, repeat: -1 });
-    }
-  }
-  return key;
 }
 
 export class Einwohner {
@@ -92,17 +75,27 @@ export class Einwohner {
 
   spawn(b, kachel) {
     const s = this.scene;
-    const key = blattFuer(s, b);
+    const key = figurKey(b.id);
     const [tx, ty] = kachel;
-    const spr = s.physics.add.sprite(tx * TILE + 8, ty * TILE + 15, key, 0).setOrigin(0.5, 1).setScale(TEX_SCALE * (b.age < 14 ? 0.8 : 1));
-    const R = 1 / TEX_SCALE;
-    spr.body.setSize(10 * R, 6 * R).setOffset(3 * R, 26 * R);
+    const spr = figurMasse(s.physics.add.sprite(tx * TILE + 8, ty * TILE + 15, 'figur-leer', 0));
     s.physics.add.collider(spr, s.groundLayer);
-    const e = { b, spr, key, path: [], pause: 0, ziel: null, geht: false };
+    const e = { b, spr, key, path: [], pause: 0, ziel: null, geht: false, blick: 'down', bild: false };
     if (this.scene.abschnitt === 'abend' && this.welt.echo?.fackeln.has(b.id)) this.fackel(e);
     this.list.set(b.id, e);
     s.interactables.push({ kind: 'npc', get x() { return spr.x; }, get y() { return spr.y - 3; }, reach: 22, get active() { return spr.active; }, person: b });
     return e;
+  }
+
+  /** Das eigene Bild einer Person kommt, sobald sie ins Blickfeld läuft. Bis dahin ist sie unsichtbar. */
+  ankleiden(e, v) {
+    const { x, y } = e.spr;
+    if (e.bild || x < v.x - SICHT || x > v.right + SICHT || y < v.y - SICHT || y > v.bottom + SICHT + 40) return;
+    e.bild = true;
+    lade(this.scene.textures, e.key, () => {
+      if (!e.spr.active) return;
+      figurFertig(e.spr.scene, e.key);
+      e.spr.setTexture(e.key, standbild(e.blick));
+    });
   }
 
   /** Abschnittswechsel (und Start): Ziele neu setzen, Personen auftauchen oder gehen lassen. */
@@ -138,8 +131,8 @@ export class Einwohner {
 
   /** Eine Fackel in der Hand: ein Licht, das mitläuft. */
   fackel(e) {
-    e.fackel = this.scene.add.image(0, 0, 'lampe').setScale(TEX_SCALE * 0.32).setTint(0xffa050);
-    e.licht = this.scene.lighting.add({ follow: e.spr, offsetX: 6, offsetY: -20, radius: 40, intensity: 0.85, color: 0xff9040, glowAlpha: 0.3, flicker: 0.35 });
+    e.fackel = ding(this.scene, 'fackel', 0, 0);
+    e.licht = this.scene.lighting.add({ follow: e.spr, offsetX: 6, offsetY: -20, radius: 40, intensity: 0.85, color: 0xff9040, glowAlpha: 0.16, flicker: 0.35 });
   }
 
   loesche(e) {
@@ -188,12 +181,14 @@ export class Einwohner {
       if (e.spr.active && e.ziel) e.path = this.route(e, e.ziel, grid, w, h);
     }
     this.murmeln(delta, player);
+    const v = this.scene.cameras.main.worldView;
     for (const e of this.list.values()) {
       if (!e.spr.active) continue;
+      this.ankleiden(e, v);
       this.beschriften(e);
-      e.fackel?.setPosition(e.spr.x + 6, e.spr.y - 14).setDepth(101 + e.spr.y);
+      e.fackel?.setPosition(e.spr.x + 6, e.spr.y - 9).setDepth(101 + e.spr.y);
       // Mit wem man redet, der bleibt stehen.
-      if (e.b.id === this.welt.imGespraech) { e.spr.setVelocity(0, 0); e.spr.anims.stop(); continue; }
+      if (e.b.id === this.welt.imGespraech) { this.steht(e); continue; }
       if (!e.path.length) {
         if (e.geht) { this.weg(e); continue; }
         // vor Ort schlendern: drinnen und auf Plätzen draußen ab und zu ein paar Schritte
@@ -230,17 +225,24 @@ export class Einwohner {
     return (wegsuche(grid, w, h, [sx, sy], [zx, zy]) ?? []).map(([x, y]) => ({ x: x * TILE + 8, y: y * TILE + 11 }));
   }
 
+  steht(e) {
+    e.spr.setVelocity(0, 0).setDepth(100 + e.spr.y);
+    e.spr.anims.stop();
+    e.spr.setFrame(standbild(e.blick));
+  }
+
   step(e) {
     const s = e.spr;
     const wp = e.path[0];
-    if (!wp) { s.setVelocity(0, 0); s.anims.stop(); s.setDepth(100 + s.y); return; }
+    if (!wp) { this.steht(e); return; }
     const dx = wp.x - s.x;
     const dy = wp.y - (s.y - 3);
     if (Math.hypot(dx, dy) < 2) { e.path.shift(); return; }
     const v = new Phaser.Math.Vector2(dx, dy).normalize().scale(SPEED);
     s.setVelocity(v.x, v.y);
     const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
-    s.anims.play(`${e.key}-walk-${dir}`, true);
+    e.blick = dir;
+    s.anims.play(`${s.texture.key}-walk-${dir}`, true);
     s.setDepth(100 + s.y);
   }
 }

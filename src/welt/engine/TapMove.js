@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { TILE } from './platzhalter.js';
+import { TILE } from './kacheln.js';
 
 // Tap-to-run fürs Handy (geht auch mit der Maus): irgendwo hintippen, die Figur läuft hin.
 // Tippt man auf eine Person oder einen Gegenstand, läuft sie hin und spricht/untersucht.

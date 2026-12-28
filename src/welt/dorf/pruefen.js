@@ -10,8 +10,8 @@ import { pruefeKonzept, konzeptAusRegeln } from './konzept.js';
 import { baueDorf } from './karte.js';
 import { innenraum } from './plan.js';
 import { tagesplan, ABSCHNITTE } from './tagesplan.js';
-import { pruefeKarte, tileIndexFor } from '../engine/tiles.js';
-import { SOLID_KEYS, TILE_INDEX } from '../engine/platzhalter.js';
+import { pruefeKarte } from '../engine/tiles.js';
+import { erreichbar } from './wege.js';
 
 const dir = new URL('../../../content/dorf/hagsend/', import.meta.url);
 const datei = fileURLToPath(new URL('orte.json', dir));
@@ -34,27 +34,6 @@ const { fehler, hinweise } = pruefeKonzept(konzept, personen);
 // Gegenprüfung: Orte, die Fälle, Spuren und Verhöre nennen (braucht TypeScript-Import)
 const { gegenpruefung } = await import('./gegenpruefung.js');
 fehler.push(...gegenpruefung(konzept, personen));
-const solid = new Set(SOLID_KEYS.map((k) => TILE_INDEX[k]));
-
-/** Alle Kacheln, die man von `start` aus erreicht (Ziele dürfen selbst fest sein, man steht davor). */
-export function erreichbar(rows, start) {
-  const w = rows[0].length;
-  const fest = (x, y) => rows[y][x] === 'L' || solid.has(tileIndexFor(rows, x, y));
-  const seen = new Set([`${start[0]},${start[1]}`]);
-  const q = [start];
-  while (q.length) {
-    const [x, y] = q.pop();
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const nx = x + dx;
-      const ny = y + dy;
-      const k = `${nx},${ny}`;
-      if (nx < 0 || ny < 0 || nx >= w || ny >= rows.length || seen.has(k) || fest(nx, ny)) continue;
-      seen.add(k);
-      q.push([nx, ny]);
-    }
-  }
-  return seen;
-}
 
 let dorf = null;
 if (!fehler.length) {

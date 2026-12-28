@@ -1,6 +1,6 @@
 // Kartenzeichen -> Kachel. Zeichensatz wie in Nebelakten, damit Karten dort und hier gleich gelesen werden.
 // Eine Karte ist ein Textraster (rows); jedes Zeichen ist eine 16x16-Kachel.
-import { hash2, TILE_INDEX } from './platzhalter.js';
+import { hash2, TILE_INDEX } from './kacheln.js';
 
 /** Legende aller Kartenzeichen (auch für den späteren Karten-Editor). */
 export const LEGENDE = {

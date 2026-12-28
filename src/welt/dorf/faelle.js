@@ -1,5 +1,6 @@
 // Fälle in der Welt: wo Tatort, Leiche und Suchorte eines Falls auf der Karte liegen. Die Fall-Logik selbst kommt
 // unverändert aus src/village; gespielt wird ein Run über sitzung.js.
+import { erreichbar } from './wege.js';
 import { planRun } from '../../village/plan.ts';
 import { hashText } from './plan.js';
 
@@ -29,16 +30,19 @@ export const MORD_ORTE = {
 export const SPUR_HAEUSER = { leiche: 'leichenhalle', taverne: 'taverne', schuldbuch: 'muehle', kirchenbuch: 'kirche', totennacht: 'leichenhalle' };
 
 const BEGEHBAR = '.,pgsP';
+const hinkommen = new WeakMap();
 
-/** Nächste begehbare Kachel zu (x, y), die keine Haustür blockiert. */
+/** Nächste begehbare Kachel zu (x, y), die man zu Fuß erreicht und die keine Haustür blockiert. */
 function freieKachelNahe(dorf, [x, y], seed) {
+  if (!hinkommen.has(dorf)) hinkommen.set(dorf, erreichbar(dorf.rows, dorf.start));
+  const da = hinkommen.get(dorf);
   const tueren = new Set(dorf.gebaeude.map((h) => h.vor.join(',')));
   for (let r = 1; r < 12; r++) {
     const kand = [];
     for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
       const c = dorf.rows[y + dy]?.[x + dx];
-      if (c && BEGEHBAR.includes(c) && !tueren.has(`${x + dx},${y + dy}`)) kand.push([x + dx, y + dy]);
+      if (c && BEGEHBAR.includes(c) && da.has(`${x + dx},${y + dy}`) && !tueren.has(`${x + dx},${y + dy}`)) kand.push([x + dx, y + dy]);
     }
     if (kand.length) return kand[Math.floor(hashText(`${x},${y}`, seed) * kand.length)];
   }

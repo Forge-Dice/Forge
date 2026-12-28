@@ -243,7 +243,7 @@ function spielStarten() {
   // liegt es nicht an der Auflösung, und das scharfe Bild kommt zurück.
   let vorher = 0;
   const waechter = setInterval(() => {
-    if (document.hidden || tafel.offen || welt.szene?.wechselt) return;
+    if (document.hidden || tafel.offen || welt.szene?.wechselt || welt.szene?.uebersichtAn) return;
     const bilder = game.loop.actualFps;
     if (!vorher && bilder >= 40) return;
     if (vorher) {

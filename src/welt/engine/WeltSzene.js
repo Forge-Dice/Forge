@@ -1,9 +1,12 @@
 // Weltszene: eine Karte (draußen das ganze Dorf oder drinnen ein Gebäude), Laufen (Tastatur, Gamepad, Tippen), Kamera,
 // Laternen, Tag/Nacht-Licht, Nebel, Bewohner nach Tagesplan, Türen rein und raus.
 // Aufbau nach dem Muster der Nebelakten-WorldScene, neu und schlank geschrieben; Lighting, lichtPlan und TapMove
-// sind aus Nebelakten übernommen. Keine Grafik aus Nebelakten: alles kommt aus platzhalter.js.
+// sind aus Nebelakten übernommen. Keine Grafik aus Nebelakten: Alle Bilder malt bilder/ beim Bauen.
 import Phaser from 'phaser';
-import { TILE, TILE_INDEX, SOLID_KEYS, TEX_SCALE, TILE_RAND, createTextures, createCharacterSheet } from './platzhalter.js';
+import { FEIN, FENSTER_HOCH } from '../bilder/masse.js';
+import { ding, figurFertig, figurKey, figurMasse, hilfsTexturen, lade, MASS, standbild, vorladen } from './bilder.js';
+import { Gelaende, texturenBei } from './Gelaende.js';
+import { TILE, TILE_INDEX, SOLID_KEYS } from './kacheln.js';
 import { tileIndexFor, pruefeKarte } from './tiles.js';
 import { Lighting, DEPTH } from './Lighting.js';
 import { lichtLage } from './lichtPlan.js';
@@ -21,7 +24,7 @@ import { abschnitt } from '../dorf/tagesplan.js';
 export const VIEW = { w: 480, h: 270, r: 1, css: 2 };
 /** Schriftgröße in Welteinheiten für Schilder auf der Karte: auf jedem Bildschirm etwa so groß wie die Schrift der Tafel. */
 const schrift = (punkte = 13) => `${Math.min(9, Math.max(4, punkte / VIEW.css)).toFixed(1)}px`;
-export const FEINHEIT = 3;
+export const FEINHEIT = FEIN; // feiner sind die Bilder nicht gemalt
 export const leinwand = () => [Math.floor(VIEW.w * VIEW.r), Math.floor(VIEW.h * VIEW.r)];
 export function passeAusschnittAn(breite, hoehe, punkte = 1, hoechstens = FEINHEIT) {
   const lang = Math.round(270 * Math.min(2.2, Math.max(breite, hoehe) / Math.min(breite, hoehe)));
@@ -35,7 +38,6 @@ export function passeAusschnittAn(breite, hoehe, punkte = 1, hoechstens = FEINHE
   return neu;
 }
 const SPEED = 72;
-const DIRS = ['down', 'left', 'right', 'up'];
 
 /** Tageszeit der Szene aus der Falluhr (Minuten seit Mitternacht vor Tag 1). */
 export const spielzeitAus = (t) => ((((t - 360) % 1440) + 1440) % 1440) / 1440 * DAY_SECONDS;
@@ -61,23 +63,40 @@ export class WeltSzene extends Phaser.Scene {
     this.dorf = welt.dorf;
     this.haus = ort === 'aussen' ? null : this.dorf.gebaeude.find((h) => h.id === ort);
     this.innen = this.haus ? innenraum(this.haus) : null;
-    this.mapDef = this.innen ?? { id: 'hagsend', name: 'Hagsend', rows: this.dorf.rows, ambient: { night: 0.86, fog: 0.4 } };
+    this.mapDef = this.innen ?? { id: 'hagsend', name: 'Hagsend', rows: this.dorf.rows, ambient: { night: 0.86, fog: 0.16 } };
     this.spawnKachel = spawn ?? (this.innen ? this.innen.eingang : this.dorf.start);
     this.ui = { isBlocking: () => welt.ui?.offen?.() ?? false, holdClicks: () => {} };
     this.state = { spiritVision: false };
     this.interactables = [];
     this.facing = this.innen ? 'up' : 'down';
     this.wechselt = false;
+    this.uebersichtAn = false;
+    this.gebietsNamen = null;
   }
 
   get playTime() { return this.welt.playTime; }
   isNight() { return isNightAt(this.playTime); }
 
+  /** Was gleich im Bild ist, wird vor dem Aufblenden geladen; den Rest holt Gelaende beim Laufen. */
+  preload() {
+    const keys = (this.welt.fall?.leiche ?? []).map((l) => figurKey(l.id));
+    if (this.welt.echo?.rivale) keys.push('figur-rivale');
+    if (this.innen) keys.push(`innen-${this.ort}`);
+    else {
+      const [x, y] = this.spawnKachel.map((k) => k * TILE + 8);
+      const [W, H] = [this.dorf.rows[0].length * TILE, this.dorf.rows.length * TILE];
+      const l = Phaser.Math.Clamp(x - VIEW.w / 2, 0, Math.max(0, W - VIEW.w));
+      const o = Phaser.Math.Clamp(y - VIEW.h / 2, 0, Math.max(0, H - VIEW.h));
+      keys.push(...texturenBei(this.dorf, { x: l, y: o, right: l + VIEW.w, bottom: o + VIEW.h }));
+    }
+    vorladen(this, keys);
+  }
+
   create() {
     this.welt.szene = this;
     const fehler = pruefeKarte({ rows: this.mapDef.rows });
     if (fehler.length) throw new Error(`Karte ${this.mapDef.id}: ${fehler.slice(0, 5).join('; ')}`);
-    createTextures(this);
+    hilfsTexturen(this);
     this.blockers = this.physics.add.staticGroup();
     this.buildMap();
     this.buildLights();
@@ -132,12 +151,17 @@ export class WeltSzene extends Phaser.Scene {
     this.mapW = rows[0].length * TILE;
     this.mapH = rows.length * TILE;
     const data = rows.map((row, y) => [...row].map((_, x) => tileIndexFor(rows, x, y)));
-    const S = TILE / TEX_SCALE;
-    const map = this.make.tilemap({ data, tileWidth: S, tileHeight: S });
-    const tileset = map.addTilesetImage('tiles', 'tiles', S, S, TILE_RAND, 2 * TILE_RAND);
-    this.groundLayer = map.createLayer(0, tileset, 0, 0).setDepth(0).setScale(TEX_SCALE);
+    // Die Kacheln sieht man nicht, sie sagen nur, wo man laufen kann
+    const map = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
+    this.groundLayer = map.createLayer(0, map.addTilesetImage('tiles', 'tiles', TILE, TILE), 0, 0).setVisible(false);
     this.groundLayer.setCollision(SOLID_KEYS.map((k) => TILE_INDEX[k]));
     this.physics.world.setBounds(0, 0, this.mapW, this.mapH);
+    if (this.innen) this.add.image(0, 0, `innen-${this.ort}`).setOrigin(0).setDisplaySize(this.mapW, this.mapH).setDepth(0);
+    this.gelaende = this.innen ? null : new Gelaende(this, this.dorf, this.leereHaeuser());
+    this.events.once('shutdown', () => {
+      this.gelaende?.ende();
+      if (this.innen) this.textures.remove(`innen-${this.ort}`);
+    });
   }
 
   forEachTile(chars, fn) {
@@ -154,18 +178,20 @@ export class WeltSzene extends Phaser.Scene {
   buildLights() {
     this.lighting = new Lighting(this, { width: VIEW.w, height: VIEW.h });
     this.lighting.darkness.setPosition(...this.bildEcke());
+    this.lampen = [];
+    this.lampenBild = 'lampe';
     this.forEachTile(['L'], (tx, ty) => {
       const x = tx * TILE + 8;
       const y = ty * TILE + 15;
-      this.add.image(x, y + 1, 'lampe').setOrigin(0.5, 1).setScale(TEX_SCALE).setDepth(100 + y);
+      this.lampen.push(ding(this, 'lampe', x, y));
       this.addBlocker(x, y - 2, 6, 4);
-      this.lighting.add({ x, y: y - 36, radius: 78, intensity: 1, color: 0xffb860, glowAlpha: 0.32, flicker: 0.12 });
+      this.lighting.add({ x, y: y - 34, radius: 84, nacht: 0.9, intensity: 1, color: 0xffb860, glowAlpha: 0.32, flicker: 0.12 });
     });
     // Fenster leuchten nachts
     const dunkel = this.leereHaeuser();
     this.forEachTile(['W'], (tx, ty) => {
       if (dunkel.some((h) => ty === h.tuer[1] && tx >= h.x && tx < h.x + h.w)) return;
-      this.lighting.add({ x: tx * TILE + 8, y: ty * TILE + 10, radius: 30, intensity: 0.6, color: 0xffc070, glowAlpha: 0.18, flicker: 0.04, nacht: 1 });
+      this.lighting.add({ x: tx * TILE + 8, y: (ty + 1) * TILE - FENSTER_HOCH, radius: 34, intensity: 0.75, color: 0xffc070, glowAlpha: 0.18, flicker: 0.04, nacht: 1 });
     });
     if (this.innen && this.welt.echo?.haeuser.get(this.ort) !== 'leer') {
       const w = this.mapDef.rows[0].length;
@@ -177,14 +203,8 @@ export class WeltSzene extends Phaser.Scene {
   }
 
   buildPlayer() {
-    createCharacterSheet(this, 'spieler', { coat: '#7a6040', skin: '#e0b894' });
-    for (const [row, dir] of DIRS.entries()) {
-      if (!this.anims.exists(`spieler-walk-${dir}`)) this.anims.create({ key: `spieler-walk-${dir}`, frames: this.anims.generateFrameNumbers('spieler', { start: row * 4, end: row * 4 + 3 }), frameRate: 8, repeat: -1 });
-    }
     const [sx, sy] = this.spawnKachel;
-    this.player = this.physics.add.sprite(sx * TILE + 8, sy * TILE + 15, 'spieler', DIRS.indexOf(this.facing) * 4).setOrigin(0.5, 1).setScale(TEX_SCALE);
-    const R = 1 / TEX_SCALE;
-    this.player.body.setSize(10 * R, 6 * R).setOffset(3 * R, 26 * R);
+    this.player = figurMasse(this.physics.add.sprite(sx * TILE + 8, sy * TILE + 15, 'figur-ermittler', standbild(this.facing)));
     this.player.setCollideWorldBounds(true);
     this.physics.add.collider(this.player, this.groundLayer);
     this.physics.add.collider(this.player, this.blockers);
@@ -250,8 +270,8 @@ export class WeltSzene extends Phaser.Scene {
     for (const l of fall.leiche) {
       if (!hier(l.ort)) continue;
       const [x, y] = mitte(this.freierPlatz(`leiche:${l.id}`, belegt));
-      createCharacterSheet(this, 'leiche', { coat: '#4a4a52', skin: '#a8a8a0' });
-      this.add.sprite(x, y + 2, 'leiche', 0).setScale(TEX_SCALE).setAngle(90).setDepth(90).setTint(0xb0b0b0);
+      const key = figurKey(l.id);
+      if (this.textures.exists(key)) { figurFertig(this, key); this.add.image(x, y + 4, key, 0).setScale(MASS).setAngle(90).setDepth(90).setTint(0xa8aab8); }
       this.interactables.push({ kind: 'leiche', x, y, reach: 20, active: true, leiche: l });
     }
     // Suchorte: ein Schimmer am Boden, matt, wenn hier schon gesucht wurde. Liegt einer in einem Haus, schimmert die Tür.
@@ -289,33 +309,28 @@ export class WeltSzene extends Phaser.Scene {
     if (this.innen) return;
     for (const g of e.graeber) {
       const [x, y] = [g.kachel[0] * TILE + 8, g.kachel[1] * TILE + 8];
-      const b = this.add.graphics({ x, y }).setDepth(62);
-      b.fillStyle(0x3a2a1c).fillEllipse(0, 3, 14, 9).fillStyle(0x4c3826).fillEllipse(0, 2, 11, 6);
       // Gehenkte bekommen ein Brett, die anderen ein Kreuz und etwas Grünes.
-      if (g.gehenkt) b.fillStyle(0x6a5a44).fillRect(-3, -7, 6, 8);
-      else b.fillStyle(0xb8a888).fillRect(-1, -9, 2, 11).fillRect(-4, -6, 8, 2).fillStyle(0x5a7a48).fillCircle(-4, 4, 1.6).fillCircle(4, 4, 1.6).fillStyle(0xd8d0c0).fillCircle(0, 5, 1.4);
+      ding(this, g.gehenkt ? 'grab_brett' : 'grab_kreuz', x, y + 5);
       this.interactables.push({ kind: 'grab', x, y: y + 6, reach: 20, active: true, name: `Grab: ${g.name}`, grab: g });
     }
     for (const [id, art] of e.haeuser) {
       const h = this.dorf.gebaeude.find((g) => g.id === id);
-      const b = this.add.graphics({ x: h.tuer[0] * TILE + 8, y: h.tuer[1] * TILE + 8 }).setDepth(61);
-      if (art === 'trauer') b.fillStyle(0x08080c).fillRect(-7, -8, 14, 3).fillTriangle(-7, -5, -2, -5, -6, 5).fillTriangle(7, -5, 2, -5, 6, 5);
+      const unten = (h.y + 4) * TILE;
+      const amHaus = (name, tx, hoch = 0) => ding(this, name, tx * TILE + 8, unten - hoch).setDepth(100 + unten + 0.2);
+      if (art === 'trauer') amHaus('tuch', h.tuer[0]);
       else {
-        b.lineStyle(2.4, 0x7a6448).lineBetween(-7, -5, 7, 3).lineBetween(-7, 3, 7, -5);
-        for (let x = h.x; x < h.x + h.w; x++) if (this.mapDef.rows[h.tuer[1]][x] === 'W') b.fillStyle(0x14141c).fillRect((x - h.tuer[0]) * TILE - 5.5, -5.5, 11, 11);
+        amHaus('tuerbretter', h.tuer[0]);
+        for (let x = h.x; x < h.x + h.w; x++) if (this.mapDef.rows[h.tuer[1]][x] === 'W') amHaus('bretter', x, FENSTER_HOCH - 8);
       }
     }
     if (e.galgen) this.buildGalgen(e.galgen);
   }
 
-  /** Galgen auf dem Markt (Platzhalter: Podest, Pfosten, abgeschnittenes Seil). */
+  /** Galgen auf dem Markt: Podest, Pfosten, abgeschnittenes Seil. */
   buildGalgen(g) {
     const [tx, ty] = this.welt.galgenplatz.kachel;
     const [x, y] = [tx * TILE + 8, ty * TILE + 12];
-    const b = this.add.graphics({ x, y }).setDepth(100 + y);
-    b.fillStyle(0x4a3826).fillRect(-18, -6, 36, 8).fillStyle(0x33261a).fillRect(-18, 0, 36, 2);
-    b.fillStyle(0x5c4630).fillRect(-14, -50, 3, 46).fillRect(-14, -50, 24, 3).lineStyle(1.6, 0x5c4630).lineBetween(-12, -40, -4, -48);
-    b.lineStyle(1.2, 0xc8b890).lineBetween(6, -47, 6, -34);
+    ding(this, 'galgen', x, y + 2);
     this.addBlocker(x, y - 2, 36, 8);
     this.interactables.push({ kind: 'galgen', x, y, reach: 30, active: true, name: 'Galgen', galgen: g });
   }
@@ -327,8 +342,7 @@ export class WeltSzene extends Phaser.Scene {
     if (abends ? this.ort !== 'taverne' : !!this.innen) return;
     const [tx, ty] = abends ? this.platzDrinnen('rivale') : this.welt.galgenplatz.ringsum.at(-1);
     const [x, y] = [tx * TILE + 8, ty * TILE + 15];
-    createCharacterSheet(this, 'rivale', { coat: '#1e4a44', skin: '#dcc0a4' });
-    this.add.sprite(x, y, 'rivale', 0).setOrigin(0.5, 1).setScale(TEX_SCALE).setDepth(100 + y);
+    if (this.textures.exists('figur-rivale')) { figurFertig(this, 'figur-rivale'); figurMasse(this.add.sprite(x, y, 'figur-rivale', 0)).setDepth(100 + y); }
     this.interactables.push({ kind: 'rivale', x, y: y - 3, reach: 22, active: true, name, rivale: name });
   }
 
@@ -370,13 +384,10 @@ export class WeltSzene extends Phaser.Scene {
     return g;
   }
 
-  /** Marktstand (Platzhalter: Tisch mit gestreifter Plane). */
+  /** Marktstand: Tisch mit Obst unter gestreifter Plane. */
   buildMarkt([x, y]) {
-    const g = this.add.graphics({ x, y }).setDepth(100 + y);
-    g.fillStyle(0x5a4430).fillRect(-14, -8, 28, 10);
-    for (let i = 0; i < 7; i++) g.fillStyle(i % 2 ? 0x8a3a30 : 0xd8c8a0).fillRect(-14 + i * 4, -22, 4, 6);
-    g.fillStyle(0x3a2a20).fillRect(-14, -16, 1.5, 18).fillRect(12.5, -16, 1.5, 18);
-    this.addBlocker(x, y - 3, 28, 8);
+    ding(this, 'stand', x, y + 2);
+    this.addBlocker(x, y - 3, 42, 8);
     this.interactables.push({ kind: 'markt', x, y, reach: 26, active: true });
   }
 
@@ -514,6 +525,7 @@ export class WeltSzene extends Phaser.Scene {
       this.fogA.setVisible(true);
       this.fogB.setVisible(true);
       this.gebietsNamen?.forEach((t) => t.destroy());
+      this.gebietsNamen = null;
       return;
     }
     if (this.innen) return;
@@ -532,8 +544,17 @@ export class WeltSzene extends Phaser.Scene {
       // In Bildgröße gezeichnet und mit der Karte gegengezoomt, damit die Schrift scharf bleibt.
       return this.add.text((x0 + x1) / 2 * TILE, (y0 + y1) / 2 * TILE, g.name, { fontFamily: 'Georgia, serif', fontSize: '10px', color: '#f0e0b0', stroke: '#000', strokeThickness: 2, align: 'center', wordWrap: { width: (x1 - x0) * TILE * klein }, resolution: VIEW.r }).setOrigin(0.5).setScale(1 / klein).setDepth(5000);
     });
+    // Die Bilder der ganzen Karte wären zu viele auf einmal: Hier liegt ein verkleinertes Bild über allem
+    lade(this.textures, 'uebersicht', () => { if (this.uebersichtAn && this.gebietsNamen) this.gebietsNamen.push(this.add.image(0, 0, 'uebersicht').setOrigin(0).setDisplaySize(this.mapW, this.mapH).setDepth(4900)); });
     // Wo man selbst steht
     this.gebietsNamen.push(this.add.circle(this.player.x, this.player.y, 3 / klein, 0xf0c860).setStrokeStyle(1 / klein, 0x1a1408).setDepth(5001));
+  }
+
+  /** Farbe und Stärke der Dunkelheit. Sie wird mit dem Bild multipliziert: Bei Nacht bleibt alles blau und lesbar, auch auf dem Handy in der Sonne. */
+  stimmung(grad) {
+    if (this.innen) return this.welt.echo?.haeuser.get(this.ort) === 'leer' ? { alpha: 0.8, color: 0x5c6484 } : { alpha: 0.35 + 0.4 * grad, color: 0x8a6a58 };
+    const m = (a, b) => Math.round(a + (b - a) * grad);
+    return { alpha: Math.min(1, grad * 1.2), color: (m(236, 98) << 16) | (m(160, 112) << 8) | m(132, 156) };
   }
 
   padDir() {
@@ -563,10 +584,10 @@ export class WeltSzene extends Phaser.Scene {
     this.player.setVelocity(v.x, v.y);
     if (vx || vy) {
       this.facing = Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'right' : 'left') : vy > 0 ? 'down' : 'up';
-      this.player.anims.play(`spieler-walk-${this.facing}`, true);
+      this.player.anims.play(`figur-ermittler-walk-${this.facing}`, true);
     } else {
       this.player.anims.stop();
-      this.player.setFrame(DIRS.indexOf(this.facing) * 4);
+      this.player.setFrame(standbild(this.facing));
     }
     this.player.setDepth(100 + this.player.y);
 
@@ -590,7 +611,11 @@ export class WeltSzene extends Phaser.Scene {
     const cam = this.cameras.main;
     this.fogA.setTilePosition(cam.scrollX * 0.9 + time * 0.006, cam.scrollY * 0.9 + time * 0.002);
     this.fogB.setTilePosition(cam.scrollX * 1.1 - time * 0.004, cam.scrollY * 1.1);
-    this.lighting.setLage(lichtLage({ nacht: this.mapDef.ambient?.night ?? 0.86, outdoor: !this.innen, playTime: this.playTime }));
+    const lage = lichtLage({ nacht: this.mapDef.ambient?.night ?? 0.86, outdoor: !this.innen, playTime: this.playTime });
+    this.lighting.setLage({ ...lage, ...this.stimmung(lage.grad) });
+    if (!this.uebersichtAn) this.gelaende?.update(this.player, lage.grad);
+    const lampe = lage.grad > 0.15 ? 'lampe_an' : 'lampe';
+    if (lampe !== this.lampenBild) { this.lampenBild = lampe; for (const l of this.lampen) l.setFrame(lampe); }
     if (!this.uebersichtAn) this.lighting.update(time);
     if (time > (this.hudZeit ?? 0)) {
       this.hudZeit = time + 250;
