@@ -3,13 +3,15 @@
 //
 // Aufbau: jedes Gebiet ist eine Zelle im Raster (bis 4 Spalten x 3 Zeilen), dazwischen breite Hauptwege.
 // Im Gebiet: Straßenring, zuerst die Flächen (Platz, Friedhof, Anleger, Feld, Torfstich), dann Häuserzeilen mit
-// Straße davor. Wird es zu eng, wachsen alle Zellen, bis alles passt.
+// Straße davor. Jede Spalte und Zeile des Rasters ist so klein wie möglich: Sie wächst nur, wenn eines ihrer Gebiete
+// überläuft. So steht das Dorf dicht. Hinter und zwischen gepflasterten Zeilen liegen Gärten.
 import { hashText } from './plan.js';
 import { ARTEN, BODEN, HAUS_BREITE, FLAECHE } from './konzept.js';
 
-const HAUS_H = 4; // Dach 3 Zeilen + Wand mit Tür
+export const HAUS_H = 4; // Dach 3 Zeilen + Wand mit Tür
 const ZEILE_H = HAUS_H + 3; // plus Straße (2) und Abstand (1)
 const WEG = 'p';
+const RAND = 4; // Waldrand ringsum
 const STRASSE = { pflaster: '.', gras: 'p', stein: 'p', moor: 'p', wasser: 'P' };
 
 function rechteck(rows, x0, y0, w, h, ch) {
@@ -34,14 +36,16 @@ function flaechenSetzen(rect, flaechen, belegt) {
       const d = Math.abs(x + w / 2 - cx) + Math.abs(y + h / 2 - cy) * 1.5;
       if (d < bestD) { bestD = d; best = r; }
     }
-    if (!best) throw new Ueberlauf(`Fläche ${f.id} passt nicht ins Gebiet ${f.gebiet}`);
+    if (!best) throw new Ueberlauf(`Fläche ${f.id} passt nicht ins Gebiet ${f.gebiet}`, f.gebiet, w + 8 > x1 - x0 ? 'breit' : 'hoch');
     belegt.push(best);
     out.push({ ...f, rect: best });
   }
   return out;
 }
 
-class Ueberlauf extends Error {}
+class Ueberlauf extends Error {
+  constructor(text, gebiet, wohin) { super(text); this.gebiet = gebiet; this.wohin = wohin; }
+}
 
 /** Häuser eines Gebiets in Zeilen packen, an den reservierten Flächen vorbei. */
 function packen(gebiet, rect, haeuser, rows, strasse, belegt, wege) {
@@ -56,24 +60,32 @@ function packen(gebiet, rect, haeuser, rows, strasse, belegt, wege) {
   weg(x1 - 2, y0, 2, y1 - y0);
   const out = [];
   const liste = [...haeuser];
-  const breite = x1 - x0 - 6;
-  const reihen = Math.max(1, Math.ceil(liste.reduce((s, h) => s + h.b + 2, 0) / (breite * 0.8)));
-  const platz = y1 - 2 - (y0 + 3) - HAUS_H - 2;
-  const schritt = reihen > 1 ? Math.min(ZEILE_H * 2, Math.max(ZEILE_H, Math.floor(platz / (reihen - 1)))) : ZEILE_H;
   const frei = (r) => !belegt.some((b) => trifft([r[0] - 1, r[1] - 1, r[2] + 2, r[3] + 3], b, 0));
-  for (let y = y0 + 3; y + HAUS_H + 2 <= y1 - 2 && liste.length; y += schritt) {
-    weg(x0 + 2, y + HAUS_H, x1 - x0 - 4, 2);
-    let x = x0 + 3;
-    while (liste.length) {
-      const h = liste[0];
-      if (x + h.b > x1 - 3) break;
-      if (!frei([x, y, h.b, HAUS_H])) { x += 1; continue; }
-      liste.shift();
+  for (let y = y0 + 3; y + HAUS_H + 2 <= y1 - 2 && liste.length; y += ZEILE_H) {
+    const vorher = out.length;
+    let x = x0 + 3 + Math.floor(hashText(`${gebiet}:${y}`, 21) * 3);
+    while (liste.length && x < x1 - 3) {
+      // Das erste Haus der Liste, das hier passt: Lücken neben Plätzen füllen sich mit kleinen Häusern
+      const i = liste.findIndex((h) => x + h.b <= x1 - 3 && frei([x, y, h.b, HAUS_H]));
+      if (i < 0) { x += 1; continue; }
+      const [h] = liste.splice(i, 1);
       out.push({ ...h, x, y, w: h.b, h: HAUS_H });
-      x += h.b + 2;
+      x += h.b + 2 + Math.floor(hashText(h.id, 22) * 2);
     }
+    // Die Straße der Zeile reicht so weit, wie Türen und Flächen sie brauchen, und von dort zu einer Seite oder beiden:
+    // Nicht jede Zeile ist eine Durchgangsstraße, dazwischen wachsen die Gärten zusammen.
+    const s = y + HAUS_H;
+    const [sx, sb] = [x0 + 2, x1 - x0 - 4];
+    const braucht = [...out.slice(vorher).map((h) => [h.x + Math.floor(h.w / 2) - 1, 3]), ...belegt.filter((b) => b[1] <= s + 2 && b[1] + b[3] >= s).map((b) => [b[0] - 1, b[2] + 2])];
+    if (!braucht.length) continue;
+    const links = Math.max(sx, Math.min(...braucht.map((b) => b[0])));
+    const rechts = Math.min(sx + sb, Math.max(...braucht.map((b) => b[0] + b[1])));
+    const art = hashText(`${gebiet}:${y}`, 23);
+    const von = art < 0.42 && links - sx > 2 ? links : sx;
+    const bis = art >= 0.42 && art < 0.84 && sx + sb - rechts > 2 ? rechts : sx + sb;
+    weg(von, s, bis - von, 2);
   }
-  if (liste.length) throw new Ueberlauf(`Gebiet ${gebiet}: ${liste.length} Häuser passen nicht (${liste.map((h) => h.id).join(', ')})`);
+  if (liste.length) throw new Ueberlauf(`Gebiet ${gebiet}: ${liste.length} Häuser passen nicht (${liste.map((h) => h.id).join(', ')})`, gebiet);
   return out;
 }
 
@@ -96,7 +108,7 @@ function flaecheZeichnen(rows, f, wege) {
     let ch;
     switch (f.art) {
       case 'platz': ch = '.'; break;
-      case 'friedhof': ch = weg || rand ? (rand && !weg ? (r < 0.5 ? 'f' : 'g') : 'p') : (x - x0) % 2 === 1 && (y - y0) % 2 === 1 ? (r < 0.08 ? 'U' : 'G') : 'g'; break;
+      case 'friedhof': ch = weg || rand ? (rand && !weg ? 'f' : 'p') : (x - x0) % 2 === 1 && (y - y0) % 2 === 1 ? (r < 0.08 ? 'U' : 'G') : 'g'; break;
       case 'anleger': {
         // unten Wasser, darüber Kaimauer mit Stegen hinaus
         const wasser = y >= y0 + Math.ceil(h / 2);
@@ -120,34 +132,55 @@ function flaecheZeichnen(rows, f, wege) {
     // Brunnen in der Mitte
     const bx = x0 + Math.floor(w / 2) - 2;
     const by = y0 + Math.floor(h / 2) - 1;
-    if (w >= 10 && h >= 5) { rechteck(rows, bx, by, 4, 3, 'Q'); rows[by + 1][bx + 1] = '~'; rows[by + 1][bx + 2] = '~'; }
+    if (w >= 10 && h >= 5) { f.brunnen = [bx, by]; rechteck(rows, bx, by, 4, 3, 'Q'); rows[by + 1][bx + 1] = '~'; rows[by + 1][bx + 2] = '~'; }
   }
 }
 
 /**
  * Baut die Karte aus Personen und Konzept.
  * personen: [{ id, name, home, trade, age, faction, sex }], konzept: Inhalt von orte.json.
- * Gibt { rows, gebaeude, flaechen, bewohner, start, gebiete, orte } zurück.
+ * Gibt { rows, gebaeude, flaechen, bewohner, start, gebiete, orte, gebietAn } zurück.
  */
 export function baueDorf(personen, konzept) {
   const spalten = Math.max(...konzept.gebiete.map((g) => g.lage[0])) + 1;
   const zeilen = Math.max(...konzept.gebiete.map((g) => g.lage[1])) + 1;
-  let letzter;
-  for (const [zw, zh] of [[61, 41], [61, 48], [68, 48], [68, 55], [76, 55], [76, 62], [84, 62], [84, 70]]) {
-    try {
-      return bauen(personen, konzept, spalten, zeilen, zw, zh);
-    } catch (e) {
-      if (!(e instanceof Ueberlauf)) throw e;
-      letzter = e;
+  const lage = new Map(konzept.gebiete.map((g) => [g.id, g.lage]));
+  // Verschieden gestreckte Versuche, der mit der kleinsten Fläche gewinnt
+  let bestes = null;
+  for (const verhaeltnis of [0.9, 1.2, 1.5, 1.9]) {
+    const breiten = Array(spalten).fill(30);
+    const hoehen = Array(zeilen).fill(20);
+    let d = null;
+    let fehler = '';
+    while (!d && Math.max(...breiten, ...hoehen) <= 120) {
+      try {
+        d = bauen(personen, konzept, breiten, hoehen);
+      } catch (e) {
+        if (!(e instanceof Ueberlauf)) throw e;
+        fehler = e.message;
+        const [c, r] = lage.get(e.gebiet);
+        if (e.wohin === 'breit' || (e.wohin !== 'hoch' && breiten[c] < hoehen[r] * verhaeltnis)) breiten[c] += 3; else hoehen[r] += ZEILE_H;
+      }
     }
+    if (!d && !bestes) bestes = { fehler };
+    if (d && !(bestes?.rows?.length * bestes?.rows?.[0].length <= d.rows.length * d.rows[0].length)) bestes = d;
   }
-  throw new Error(`Das Dorf passt nicht auf die Karte: ${letzter.message}`);
+  if (!bestes.rows) throw new Error(`Das Dorf passt nicht auf die Karte: ${bestes.fehler}`);
+  return bestes;
 }
 
-function bauen(personen, konzept, spalten, zeilen, zw, zh) {
-  const W = 3 + spalten * (zw + 6) - 6 + 4;
-  const H = 3 + zeilen * (zh + 6) - 6 + 4;
+function bauen(personen, konzept, breiten, hoehen) {
+  const [spalten, zeilen] = [breiten.length, hoehen.length];
+  const anfang = (liste) => liste.map((_, i) => RAND + liste.slice(0, i).reduce((s, v) => s + v, 0));
+  const [xs, ys] = [anfang(breiten), anfang(hoehen)];
+  const W = xs.at(-1) + breiten.at(-1) + RAND;
+  const H = ys.at(-1) + hoehen.at(-1) + RAND;
   const rows = Array.from({ length: H }, () => Array(W).fill(WEG));
+  // Waldrand: ganz außen dicht, nach innen lichter
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const tiefe = Math.min(x, y, W - 1 - x, H - 1 - y);
+    if (tiefe < RAND) rows[y][x] = (tiefe < 1 || (x + y * 2) % 3 === 0) && hashText(`wald:${x},${y}`) < 0.85 - tiefe * 0.2 ? 'Y' : 'g';
+  }
   const orte = new Map(konzept.orte.map((o) => [o.id, o]));
   const sortiert = [...personen].sort((a, b) => a.id.localeCompare(b.id));
   const imHaus = {};
@@ -160,16 +193,19 @@ function bauen(personen, konzept, spalten, zeilen, zw, zh) {
   const gebiete = {};
   for (const g of konzept.gebiete) {
     const [c, r] = g.lage;
-    const x0 = 3 + c * (zw + 6);
-    const y0 = 3 + r * (zh + 6);
+    const [x0, y0, zw, zh] = [xs[c], ys[r], breiten[c], hoehen[r]];
     const rect = [x0, y0, x0 + zw, y0 + zh];
     gebiete[g.id] = { id: g.id, name: g.name, beschreibung: g.beschreibung, weg: g.weg, boden: BODEN[g.boden], bodenArt: g.boden, strasse: STRASSE[g.boden], rect };
     rechteck(rows, x0, y0, zw, zh, BODEN[g.boden]);
   }
-  // Leere Rasterzellen (kein Gebiet): Wiese
+  // Leere Rasterzellen (kein Gebiet): Wald mit Lichtungen, durch den man noch hindurchkommt
   for (let c = 0; c < spalten; c++) for (let r = 0; r < zeilen; r++) {
     if (konzept.gebiete.some((g) => g.lage[0] === c && g.lage[1] === r)) continue;
-    rechteck(rows, 3 + c * (zw + 6), 3 + r * (zh + 6), zw, zh, 'g');
+    rechteck(rows, xs[c], ys[r], breiten[c], hoehen[r], 'g');
+    for (let y = ys[r] + 1; y < ys[r] + hoehen[r] - 1; y++) for (let x = xs[c] + 1; x < xs[c] + breiten[c] - 1; x++) {
+      const licht = hashText(`${Math.floor(x / 7)},${Math.floor(y / 6)}`, 12) < 0.3;
+      if ((x + y * 2) % 3 === 0 && hashText(`${x},${y}`, 13) < (licht ? 0.08 : 0.62)) rows[y][x] = 'Y';
+    }
   }
 
   const gebaeude = [];
@@ -181,7 +217,7 @@ function bauen(personen, konzept, spalten, zeilen, zw, zh) {
     const belegt = [];
     // Mühlbach: am linken Rand des Gebiets mit der Mühle
     if (hier.some((o) => o.art === 'muehle')) {
-      geb.bach = [geb.rect[0] + 2, geb.rect[1] + 2, 4, zh - 4];
+      geb.bach = [geb.rect[0] + 2, geb.rect[1] + 2, 4, geb.rect[3] - geb.rect[1] - 4];
       belegt.push(geb.bach);
     }
     flaechen.push(...flaechenSetzen(geb.rect, hier.filter((o) => ARTEN[o.art].flaeche), belegt));
@@ -190,8 +226,15 @@ function bauen(personen, konzept, spalten, zeilen, zw, zh) {
       id: o.id, name: o.name, gebiet: g.id, ortArt: o.art, art: ARTEN[o.art].einrichtung, beschreibung: o.beschreibung, details: o.details ?? [], offen: o.offen ?? [],
       b: HAUS_BREITE[o.groesse] + (o.art === 'wohnhaus' || o.art === 'huette' ? Math.floor(hashText(o.id) * 2) : 0), bewohner: imHaus[o.id] ?? [], reihe: i,
     }));
-    haeuser.sort((a, b) => (['wohnhaus', 'huette'].includes(a.ortArt) - ['wohnhaus', 'huette'].includes(b.ortArt)) || (a.ortArt === 'wohnhaus' || a.ortArt === 'huette' ? a.id.localeCompare(b.id) : a.reihe - b.reihe));
+    // Die Kirche steht in der ersten Zeile: Ihr Turm ragt weit nach oben und verdeckt dort keine Tür
+    haeuser.sort((a, b) => ((b.ortArt === 'kirche') - (a.ortArt === 'kirche')) || (['wohnhaus', 'huette'].includes(a.ortArt) - ['wohnhaus', 'huette'].includes(b.ortArt)) || (a.ortArt === 'wohnhaus' || a.ortArt === 'huette' ? a.id.localeCompare(b.id) : a.reihe - b.reihe));
     gebaeude.push(...packen(g.id, geb.rect, haeuser, rows, geb.strasse, belegt, wege));
+  }
+  // Gepflastert sind nur Straßen und Plätze, dahinter liegen Gärten
+  for (const geb of Object.values(gebiete)) {
+    if (geb.bodenArt !== 'pflaster') continue;
+    const [x0, y0, x1, y1] = geb.rect;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (!wege.has(`${x},${y}`)) rows[y][x] = 'g';
   }
   for (const h of gebaeude) hausZeichnen(rows, h);
   for (const f of flaechen) flaecheZeichnen(rows, f, wege);
@@ -210,14 +253,17 @@ function bauen(personen, konzept, spalten, zeilen, zw, zh) {
     }
     return true;
   };
-  const DEKO = { gras: ['Y', 0.03, 'f', 0.02], stein: ['r', 0.1, 'K', 0.06], moor: ['~', 0.18, 'Y', 0.03], pflaster: [], wasser: [] };
+  const DEKO = { gras: ['Y', 0.1], stein: ['r', 0.09, 'K', 0.07, 'Y', 0.03], moor: ['~', 0.16, 'Y', 0.07], pflaster: ['Y', 0.08, 'V', 0.02, 'C', 0.02], wasser: [] };
+  // Wo viel frei ist, steht ein Wäldchen
   for (const geb of Object.values(gebiete)) {
     const regeln = DEKO[geb.bodenArt];
     const [x0, y0, x1, y1] = geb.rect;
     for (let y = y0 + 2; y < y1 - 2; y++) for (let x = x0 + 2; x < x1 - 2; x++) {
-      if (rows[y][x] !== geb.boden || !istFrei(x, y) || flaechen.some((f) => trifft([x, y, 1, 1], f.rect, 0))) continue;
+      if (rows[y][x] !== (geb.bodenArt === 'pflaster' ? 'g' : geb.boden) || !istFrei(x, y) || flaechen.some((f) => trifft([x, y, 1, 1], f.rect, 0))) continue;
       const r = hashText(`${x},${y}`, 3);
       let acc = 0;
+      const weit = 'Yg'.includes(rows[y][x]) && hashText(`${Math.floor(x / 6)},${Math.floor(y / 5)}`, 8) < 0.45 && [[-5, 0], [5, 0], [0, -4], [0, 4]].every(([dx, dy]) => 'gY~'.includes(rows[y + dy]?.[x + dx] ?? 'g'));
+      if (weit && r > 0.45 && r < 0.75) { rows[y][x] = 'Y'; continue; }
       for (let i = 0; i < regeln.length; i += 2) { acc += regeln[i + 1]; if (r < acc) { rows[y][x] = regeln[i]; break; } }
     }
     if (geb.bodenArt === 'wasser') {
@@ -231,18 +277,19 @@ function bauen(personen, konzept, spalten, zeilen, zw, zh) {
   // Gleise im Gebiet mit dem Bahnhof
   for (const g of new Set(konzept.orte.filter((o) => o.art === 'bahnhof').map((o) => o.gebiet))) {
     const [x0, , x1, y1] = gebiete[g].rect;
-    for (let x = x0 + 2; x < x1 - 2; x++) if (rows[y1 - 3][x] === gebiete[g].boden) rows[y1 - 3][x] = 'P';
+    for (let x = x0 + 2; x < x1 - 2; x++) if ('gs.'.includes(rows[y1 - 3][x])) rows[y1 - 3][x] = 'P';
   }
   // Laternen in gepflasterten Gebieten neben jedem zweiten Haus
   gebaeude.filter((h) => gebiete[h.gebiet].bodenArt === 'pflaster').forEach((h, i) => {
     const x = h.x + h.w;
     const y = h.y + HAUS_H - 1;
-    if (i % 2 === 0 && rows[y][x] === gebiete[h.gebiet].boden) rows[y][x] = 'L';
+    if (i % 2 === 0 && rows[y][x] === 'g') rows[y][x] = 'L';
   });
 
   const liste = gebaeude.map(({ b, reihe, ...h }) => h);
   const wache = liste.find((h) => h.id === 'wachstube');
   // Start-Area: Kutschenhalt vor der Wachstube. Hier steigt der Ermittler aus und bekommt den ersten Fall.
   const start = [wache.vor[0], wache.vor[1] + 1];
-  return { rows: rows.map((r) => r.join('')), gebaeude: liste, flaechen, bewohner, start, gebiete, orte };
+  const gebietAn = (x, y) => Object.values(gebiete).find(({ rect: [x0, y0, x1, y1] }) => x >= x0 && x < x1 && y >= y0 && y < y1);
+  return { rows: rows.map((r) => r.join('')), gebaeude: liste, flaechen, bewohner, start, gebiete, orte, gebietAn };
 }

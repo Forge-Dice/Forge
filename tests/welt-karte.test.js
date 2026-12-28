@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 vi.mock('phaser', () => ({ default: {} }));
 const { tileIndexFor, pruefeKarte, LEGENDE } = await import('../src/welt/engine/tiles.js');
-const { TILE_KEYS, SOLID_KEYS, TILE_INDEX } = await import('../src/welt/engine/platzhalter.js');
+const { TILE_KEYS, SOLID_KEYS, TILE_INDEX } = await import('../src/welt/engine/kacheln.js');
 const { wegsuche } = await import('../src/welt/engine/Einwohner.js');
 const { innenraum } = await import('../src/welt/dorf/plan.js');
 const { baueDorf } = await import('../src/welt/dorf/karte.js');

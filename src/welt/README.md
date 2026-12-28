@@ -14,8 +14,8 @@ ein ganzer Run spielen, vom ersten Fall bis zur Neumondnacht.
   Gebiete im Raster bis 4x3, Orte (Häuser nach Art und Größe, Flächen: Platz, Friedhof, Anleger, Feld, Torfstich),
   für jede Person Zuhause, Arbeit und Tagesablauf. Prüfen: `npm run check:orte` (`dorf/pruefen.js`).
 - `konzept.js`: Format, Prüfung (`pruefeKonzept`), feste Orte für die Fälle, Start-Konzept aus Regeln (`konzeptAusRegeln`).
-- `karte.js` baut daraus die Karte: Straßenring je Gebiet, Flächen zuerst, dann Häuserzeilen; wird es zu eng, wachsen
-  alle Zellen. `plan.js` hält die Regeln (Wohnort -> Gebiet, Beruf -> Arbeit) für das Start-Konzept und die Innenräume.
+- `karte.js` baut daraus die Karte: Straßenring je Gebiet, Flächen zuerst, dann Häuserzeilen; wird es zu eng,
+  wächst nur die Spalte oder Zeile dieses Gebiets. So bleibt das Dorf dicht. `plan.js` hält die Regeln (Wohnort -> Gebiet, Beruf -> Arbeit) für das Start-Konzept und die Innenräume.
 - Jedes Gebäude ist betretbar: `innenraum()` erzeugt den Raum nach Art (Taverne, Kirche, Wache, Werkstatt ...).
 - `tagesplan.js`: Morgen, Tag, Abend, Nacht je Person aus `orte.json` (Haus, Fläche oder draußen im Gebiet).
 - Start-Area: Kutschenhalt vor der Wachstube, dort wartet der Wachtmeister mit dem ersten Fall.
@@ -51,14 +51,14 @@ Nur Engine-Code, keine Grafik und keine Karten (Seb 2026-12-16):
 
 | Datei | Herkunft |
 |---|---|
-| `engine/Lighting.js` | Nebelakten `src/world/Lighting.js`, unverändert |
+| `engine/Lighting.js` | Nebelakten `src/world/Lighting.js`; die Dunkelheit wird hier mit dem Bild multipliziert |
 | `engine/lichtPlan.js` | Nebelakten `src/world/lichtPlan.js` (Tag/Nacht/Dämmerung/Wetter-Licht) |
 | `engine/TapMove.js` | Nebelakten `src/world/TapMove.js` (Tippen/Ziehen zum Laufen, Wegsuche) |
 | `engine/clock.js` | Tag/Nacht-Teil von Nebelakten `src/core/Clock.js` |
 | `engine/tiles.js` | Zeichensatz des Kartenformats wie in Nebelakten (`weltThemen.js`), auf eigene Kacheln abgebildet |
 | `engine/WeltSzene.js`, `engine/Einwohner.js` | neu geschrieben nach dem Muster von WorldScene/Roamers |
 | `dorf/*` | neu |
-| `engine/platzhalter.js` | neu: stilneutrale Platzhalter (Stil noch offen, evtl. kein Pixel) |
+| `engine/kacheln.js`, `engine/bilder.js`, `engine/Gelaende.js`, `bilder/*` | neu |
 
 ## Kartenformat
 
@@ -66,8 +66,19 @@ JSON mit `rows` (Textraster, ein Zeichen = eine Kachel, Legende in `engine/tiles
 `ambient` (`night`, `fog`). `pruefeKarte()` prüft Zeilenlängen, Zeichen und Spawns; `tests/welt-karte.test.js` prüft
 Dorfkarte, alle Innenräume, Erreichbarkeit jeder Tür und jedes Tagesplan-Orts.
 
-Grafik tauschen: nur `engine/platzhalter.js` ersetzen (Texturschlüssel `tiles`, Figurenblätter 4x4, `lampe`, `light`, `glow`, `fog_a`, `fog_b`).
+## Grafik (`bilder/`)
 
-## Stilprobe
+Stil „Gemalt“ (Gouache), von Seb am 27.12.2026 aus drei Proben gewählt. Es gibt keine Bilddateien im Repo: Alles wird
+beim Bauen in Node mit Pinselstrichen gemalt (`@napi-rs/canvas`), deterministisch aus Karte, Orten und Personen.
 
-`stilprobe/` zeichnet dieselbe gestellte Dorfszene in drei Grafikstilen (Tusche, Gouache, Papiertheater) und mit den heutigen Platzhaltern. Ansehen mit `npm run welt`, dann `/stilprobe/index.html?stil=tusche|gouache|papier|heute&nacht=1`. Die Seite gehört nicht zum Bau der Weltkarte.
+- `pinsel.js` Striche, Flächen, Schatten, Farben; `masse.js` alle Maße, auch für den Browser.
+- `boden.js` Boden in Stücken von 16x16 Kacheln; `haus.js` jedes Haus nach Art und Id, dazu ein zweites Bild mit den
+  erleuchteten Fenstern; `figur.js` jede Person nach Beruf, Alter, Geschlecht und Lager; `innen.js` jeder Innenraum;
+  `dinge.js` Bäume, Laternen, Galgen, Marktstand, Gräber auf einem Bogen.
+- `malen.js` kennt alle Bildnamen, `werk.js` ist das Vite-Plugin. `build:welt` malt rund 550 Bilder auf allen Kernen
+  (etwa anderthalb Minuten, danach aus `node_modules/.cache/welt-bilder`), `npm run welt` malt jedes Bild auf Anfrage.
+  `fassung()` hängt an jeder Bildadresse, damit nach einer Änderung kein altes Bild erscheint.
+- Im Browser lädt `engine/bilder.js` die Bilder; `engine/Gelaende.js` hält nur, was nah an der Kamera ist. Das Textraster
+  bleibt unsichtbar und regelt, wo man laufen kann. Häuser sind höher als ihr Grundriss; steht man dahinter, werden sie
+  durchscheinend.
+- Nacht: `stimmung()` in `engine/WeltSzene.js`.
